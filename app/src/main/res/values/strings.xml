@@ -84,4 +84,77 @@
     <string name="duration_h">%1$d h</string>
     <string name="duration_h_min">%1$d h %2$d min</string>
     <string name="list_separator">" · "</string>
+
+    <!-- Shared: the privacy promise badge (onboarding, home, privacy settings) -->
+    <string name="no_internet_badge">No internet permission</string>
+
+    <!-- Onboarding: chrome -->
+    <string name="onboarding_step_of">Step %1$d of %2$d</string>
+    <string name="onboarding_back">Back</string>
+    <string name="onboarding_continue">Continue</string>
+    <string name="onboarding_get_started">Get started</string>
+    <string name="onboarding_skip">Skip for now</string>
+    <string name="onboarding_set_up_later">Set up later</string>
+
+    <!-- Onboarding 1: welcome -->
+    <string name="onboarding_welcome_title">Meet Cardo</string>
+    <string name="onboarding_welcome_body">Your voice assistant, living right on this phone. Just say its name.</string>
+    <string name="onboarding_welcome_note">Setup takes about a minute.</string>
+
+    <!-- Onboarding 2: privacy -->
+    <string name="onboarding_privacy_title">Private by design</string>
+    <string name="onboarding_privacy_body">Cardo hears, thinks and answers on this phone. What you say never leaves it.</string>
+    <string name="onboarding_privacy_offline">No account and no cloud. It works fully offline.</string>
+    <string name="onboarding_privacy_audio">Audio stays in memory and is never saved.</string>
+    <string name="onboarding_privacy_history">History is off unless you turn it on.</string>
+
+    <!-- Onboarding 3: microphone -->
+    <string name="onboarding_mic_title">Let Cardo hear you</string>
+    <string name="onboarding_mic_body">Cardo needs the microphone to hear its name. It listens only on this phone.</string>
+    <string name="onboarding_mic_card">Microphone</string>
+    <string name="onboarding_mic_needed">Needed to hear “Cardo”</string>
+    <string name="onboarding_mic_allowed">Allowed</string>
+    <string name="onboarding_mic_allow">Allow microphone</string>
+
+    <!-- Onboarding 4: digital assistant -->
+    <string name="onboarding_assistant_title">Make Cardo your assistant</string>
+    <string name="onboarding_assistant_body">Then your phone’s assistant shortcut, like holding the home button, opens Cardo too.</string>
+    <string name="onboarding_assistant_path">Settings › Default apps › Digital assistant app</string>
+    <string name="onboarding_assistant_choose">Choose Cardo here</string>
+    <string name="onboarding_assistant_selected">Selected</string>
+    <string name="onboarding_assistant_open">Open Settings</string>
+
+    <!-- Onboarding 5: battery -->
+    <string name="onboarding_battery_title">Keep Cardo awake</string>
+    <string name="onboarding_battery_body">To save power, Android may pause apps in the background. Let Cardo run so it can always hear you.</string>
+    <string name="onboarding_battery_card">Battery use</string>
+    <string name="onboarding_battery_restricted">May pause in the background</string>
+    <string name="onboarding_battery_unrestricted">Unrestricted</string>
+    <string name="onboarding_battery_open">Open battery settings</string>
+    <string name="onboarding_battery_guide">On your %1$s</string>
+    <string name="onboarding_battery_guide_other">On most phones</string>
+    <string name="onboarding_battery_pixel">Pixel</string>
+    <string name="onboarding_battery_step">Step %1$d</string>
+    <string name="onboarding_battery_xiaomi_autostart">Turn on Autostart</string>
+    <string name="onboarding_battery_xiaomi_autostart_path">Settings › Apps › Manage apps › Cardo › Autostart</string>
+    <string name="onboarding_battery_xiaomi_saver">Set Battery saver to No restrictions</string>
+    <string name="onboarding_battery_xiaomi_saver_path">Settings › Apps › Manage apps › Cardo › Battery saver</string>
+    <string name="onboarding_battery_samsung_unrestricted">Set battery to Unrestricted</string>
+    <string name="onboarding_battery_samsung_unrestricted_path">Settings › Apps › Cardo › Battery</string>
+    <string name="onboarding_battery_samsung_never_sleeping">Add Cardo to Never sleeping apps</string>
+    <string name="onboarding_battery_samsung_never_sleeping_path">Settings › Battery › Background usage limits</string>
+    <string name="onboarding_battery_pixel_unrestricted">Set app battery usage to Unrestricted</string>
+    <string name="onboarding_battery_pixel_unrestricted_path">Settings › Apps › Cardo › App battery usage</string>
+    <string name="onboarding_battery_other_unrestricted">Set battery to Unrestricted</string>
+    <string name="onboarding_battery_other_unrestricted_path">Settings › Apps › Cardo › Battery</string>
+    <string name="onboarding_battery_other_autostart">Let Cardo start on its own</string>
+    <string name="onboarding_battery_other_autostart_path">If there is an Autostart or App launch setting, turn it on too</string>
+
+    <!-- Onboarding 6: try it -->
+    <string name="onboarding_try_title">Say “Cardo”</string>
+    <string name="onboarding_try_body">Speak normally, from where you are. The flower is listening.</string>
+    <string name="onboarding_try_heard_title">Cardo heard you</string>
+    <string name="onboarding_try_heard_body">You’re all set. Say “Cardo” any time, then ask for what you need.</string>
+    <string name="onboarding_try_finish">Start using Cardo</string>
+    <string name="onboarding_try_later">Try later</string>
 </resources>

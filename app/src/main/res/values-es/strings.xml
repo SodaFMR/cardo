@@ -84,4 +84,77 @@
     <string name="duration_h">%1$d h</string>
     <string name="duration_h_min">%1$d h %2$d min</string>
     <string name="list_separator">" · "</string>
+
+    <!-- Compartido: la insignia de privacidad (bienvenida, inicio, ajustes de privacidad) -->
+    <string name="no_internet_badge">Sin permiso de internet</string>
+
+    <!-- Bienvenida: controles -->
+    <string name="onboarding_step_of">Paso %1$d de %2$d</string>
+    <string name="onboarding_back">Atrás</string>
+    <string name="onboarding_continue">Continuar</string>
+    <string name="onboarding_get_started">Empezar</string>
+    <string name="onboarding_skip">Omitir por ahora</string>
+    <string name="onboarding_set_up_later">Configurar más tarde</string>
+
+    <!-- Bienvenida 1 -->
+    <string name="onboarding_welcome_title">Conoce a Cardo</string>
+    <string name="onboarding_welcome_body">Tu asistente de voz, aquí mismo en tu móvil. Solo tienes que decir su nombre.</string>
+    <string name="onboarding_welcome_note">Configurarlo lleva un minuto.</string>
+
+    <!-- Bienvenida 2: privacidad -->
+    <string name="onboarding_privacy_title">Privado por diseño</string>
+    <string name="onboarding_privacy_body">Cardo escucha, piensa y responde en este móvil. Lo que dices nunca sale de él.</string>
+    <string name="onboarding_privacy_offline">Sin cuenta y sin nube. Funciona totalmente sin conexión.</string>
+    <string name="onboarding_privacy_audio">El audio se queda en memoria y nunca se guarda.</string>
+    <string name="onboarding_privacy_history">El historial está desactivado salvo que tú lo actives.</string>
+
+    <!-- Bienvenida 3: micrófono -->
+    <string name="onboarding_mic_title">Deja que Cardo te oiga</string>
+    <string name="onboarding_mic_body">Cardo necesita el micrófono para oír su nombre. Solo escucha en este móvil.</string>
+    <string name="onboarding_mic_card">Micrófono</string>
+    <string name="onboarding_mic_needed">Necesario para oír «Cardo»</string>
+    <string name="onboarding_mic_allowed">Permitido</string>
+    <string name="onboarding_mic_allow">Permitir el micrófono</string>
+
+    <!-- Bienvenida 4: asistente digital -->
+    <string name="onboarding_assistant_title">Haz de Cardo tu asistente</string>
+    <string name="onboarding_assistant_body">Así, el atajo del asistente de tu móvil, como mantener pulsado el botón de inicio, también abrirá Cardo.</string>
+    <string name="onboarding_assistant_path">Ajustes › Aplicaciones predeterminadas › Aplicación de asistente digital</string>
+    <string name="onboarding_assistant_choose">Elige Cardo aquí</string>
+    <string name="onboarding_assistant_selected">Seleccionado</string>
+    <string name="onboarding_assistant_open">Abrir Ajustes</string>
+
+    <!-- Bienvenida 5: batería -->
+    <string name="onboarding_battery_title">Mantén a Cardo despierto</string>
+    <string name="onboarding_battery_body">Para ahorrar batería, Android puede pausar las apps en segundo plano. Deja que Cardo siga activo para que siempre te oiga.</string>
+    <string name="onboarding_battery_card">Uso de batería</string>
+    <string name="onboarding_battery_restricted">Puede pausarse en segundo plano</string>
+    <string name="onboarding_battery_unrestricted">Sin restricciones</string>
+    <string name="onboarding_battery_open">Abrir ajustes de batería</string>
+    <string name="onboarding_battery_guide">En tu %1$s</string>
+    <string name="onboarding_battery_guide_other">En la mayoría de los móviles</string>
+    <string name="onboarding_battery_pixel">Pixel</string>
+    <string name="onboarding_battery_step">Paso %1$d</string>
+    <string name="onboarding_battery_xiaomi_autostart">Activa el Inicio automático</string>
+    <string name="onboarding_battery_xiaomi_autostart_path">Ajustes › Aplicaciones › Administrar aplicaciones › Cardo › Inicio automático</string>
+    <string name="onboarding_battery_xiaomi_saver">Pon el Ahorro de batería en Sin restricciones</string>
+    <string name="onboarding_battery_xiaomi_saver_path">Ajustes › Aplicaciones › Administrar aplicaciones › Cardo › Ahorro de batería</string>
+    <string name="onboarding_battery_samsung_unrestricted">Pon la batería en Sin restricciones</string>
+    <string name="onboarding_battery_samsung_unrestricted_path">Ajustes › Aplicaciones › Cardo › Batería</string>
+    <string name="onboarding_battery_samsung_never_sleeping">Añade Cardo a Aplicaciones que nunca se suspenden</string>
+    <string name="onboarding_battery_samsung_never_sleeping_path">Ajustes › Batería › Límites de uso en segundo plano</string>
+    <string name="onboarding_battery_pixel_unrestricted">Pon el uso de batería de la aplicación en Sin restricciones</string>
+    <string name="onboarding_battery_pixel_unrestricted_path">Ajustes › Aplicaciones › Cardo › Uso de batería de la aplicación</string>
+    <string name="onboarding_battery_other_unrestricted">Pon la batería en Sin restricciones</string>
+    <string name="onboarding_battery_other_unrestricted_path">Ajustes › Aplicaciones › Cardo › Batería</string>
+    <string name="onboarding_battery_other_autostart">Deja que Cardo se inicie solo</string>
+    <string name="onboarding_battery_other_autostart_path">Si hay un ajuste de Inicio automático o Inicio de aplicaciones, actívalo también</string>
+
+    <!-- Bienvenida 6: pruébalo -->
+    <string name="onboarding_try_title">Di «Cardo»</string>
+    <string name="onboarding_try_body">Habla con normalidad, desde donde estés. La flor te está escuchando.</string>
+    <string name="onboarding_try_heard_title">Cardo te ha oído</string>
+    <string name="onboarding_try_heard_body">Ya está todo listo. Di «Cardo» cuando quieras y pide lo que necesites.</string>
+    <string name="onboarding_try_finish">Empezar a usar Cardo</string>
+    <string name="onboarding_try_later">Probar más tarde</string>
 </resources>
