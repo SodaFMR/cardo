@@ -1,0 +1,906 @@
+en	alarm	7	date=2026-11-04;time=19:00
+en	alarm	at 7	date=2026-11-04;time=19:00
+en	alarm	7 am	date=2026-11-05;time=07:00
+en	alarm	7 AM	date=2026-11-05;time=07:00
+en	alarm	7am	date=2026-11-05;time=07:00
+en	alarm	7 a.m.	date=2026-11-05;time=07:00
+en	alarm	7 pm	date=2026-11-04;time=19:00
+en	alarm	7pm	date=2026-11-04;time=19:00
+en	alarm	7 p.m.	date=2026-11-04;time=19:00
+en	alarm	7:30	date=2026-11-04;time=19:30
+en	alarm	7:30 am	date=2026-11-05;time=07:30
+en	alarm	7:30 pm	date=2026-11-04;time=19:30
+en	alarm	7:30pm	date=2026-11-04;time=19:30
+en	alarm	7:30 p.m.	date=2026-11-04;time=19:30
+en	alarm	07:30	date=2026-11-05;time=07:30
+en	alarm	19:30	date=2026-11-04;time=19:30
+en	alarm	19:30:15	date=2026-11-04;time=19:30:15
+en	alarm	10:15:30	date=2026-11-04;time=10:15:30
+en	alarm	10	date=2026-11-04;time=22:00
+en	alarm	at 10	date=2026-11-04;time=22:00
+en	alarm	10 am	date=2026-11-05;time=10:00
+en	alarm	10 pm	date=2026-11-04;time=22:00
+en	alarm	10:00	date=2026-11-04;time=22:00
+en	alarm	10:14	date=2026-11-04;time=22:14
+en	alarm	10:15	date=2026-11-04;time=22:15
+en	alarm	10:16	date=2026-11-04;time=10:16
+en	alarm	10:30	date=2026-11-04;time=10:30
+en	alarm	11	date=2026-11-04;time=11:00
+en	alarm	11 o'clock	date=2026-11-04;time=11:00
+en	alarm	9 o'clock	date=2026-11-04;time=21:00
+en	alarm	at 9 o'clock	date=2026-11-04;time=21:00
+en	alarm	12	date=2026-11-04;time=12:00
+en	alarm	12 pm	date=2026-11-04;time=12:00
+en	alarm	12 am	date=2026-11-05;time=00:00
+en	alarm	12:30	date=2026-11-04;time=12:30
+en	alarm	12:30 am	date=2026-11-05;time=00:30
+en	alarm	12:30 pm	date=2026-11-04;time=12:30
+en	alarm	1	date=2026-11-04;time=13:00
+en	alarm	1:05	date=2026-11-04;time=13:05
+en	alarm	3	date=2026-11-04;time=15:00
+en	alarm	3 am	date=2026-11-05;time=03:00
+en	alarm	3 pm	date=2026-11-04;time=15:00
+en	alarm	6	date=2026-11-04;time=18:00
+en	alarm	6:45	date=2026-11-04;time=18:45
+en	alarm	8	date=2026-11-04;time=20:00
+en	alarm	9	date=2026-11-04;time=21:00
+en	alarm	0:30	date=2026-11-05;time=00:30
+en	alarm	00:00	date=2026-11-05;time=00:00
+en	alarm	00:30	date=2026-11-05;time=00:30
+en	alarm	23:59	date=2026-11-04;time=23:59
+en	alarm	13:00	date=2026-11-04;time=13:00
+en	alarm	22:00	date=2026-11-04;time=22:00
+en	alarm	09:00	date=2026-11-05;time=09:00
+en	alarm	24:00	null
+en	alarm	25:00	null
+en	alarm	7:60	null
+en	alarm	7:30:75	null
+en	alarm	99	null
+en	alarm	100	null
+en	alarm	seven	date=2026-11-04;time=19:00
+en	alarm	seven am	date=2026-11-05;time=07:00
+en	alarm	seven pm	date=2026-11-04;time=19:00
+en	alarm	ten	date=2026-11-04;time=22:00
+en	alarm	eleven	date=2026-11-04;time=11:00
+en	alarm	twelve	date=2026-11-04;time=12:00
+en	alarm	one	date=2026-11-04;time=13:00
+en	alarm	nine thirty	date=2026-11-04;time=21:30
+en	alarm	ten thirty	date=2026-11-04;time=10:30
+en	alarm	seven thirty	date=2026-11-04;time=19:30
+en	alarm	seven thirty am	date=2026-11-05;time=07:30
+en	alarm	seven thirty pm	date=2026-11-04;time=19:30
+en	alarm	seven fifteen	date=2026-11-04;time=19:15
+en	alarm	seven forty five	date=2026-11-04;time=19:45
+en	alarm	seven oh five	date=2026-11-04;time=19:05
+en	alarm	seven 30	date=2026-11-04;time=19:30
+en	alarm	7 30	date=2026-11-04;time=19:30
+en	alarm	7 45 pm	date=2026-11-04;time=19:45
+en	alarm	eleven fifty	date=2026-11-04;time=11:50
+en	alarm	nineteen thirty	date=2026-11-04;time=19:30
+en	alarm	twenty one thirty	date=2026-11-04;time=21:30
+en	alarm	seven-thirty	date=2026-11-04;time=19:30
+en	alarm	half past seven	date=2026-11-04;time=19:30
+en	alarm	half past 7	date=2026-11-04;time=19:30
+en	alarm	half past ten	date=2026-11-04;time=10:30
+en	alarm	half past nine	date=2026-11-04;time=21:30
+en	alarm	half past twelve	date=2026-11-04;time=12:30
+en	alarm	half past seven pm	date=2026-11-04;time=19:30
+en	alarm	half past seven am	date=2026-11-05;time=07:30
+en	alarm	quarter past seven	date=2026-11-04;time=19:15
+en	alarm	quarter past ten	date=2026-11-04;time=22:15
+en	alarm	a quarter past eleven	date=2026-11-04;time=11:15
+en	alarm	quarter to eight	date=2026-11-04;time=19:45
+en	alarm	quarter to eleven	date=2026-11-04;time=10:45
+en	alarm	quarter to one	date=2026-11-04;time=12:45
+en	alarm	a quarter to eight	date=2026-11-04;time=19:45
+en	alarm	quarter to eight am	date=2026-11-05;time=07:45
+en	alarm	ten to eight	date=2026-11-04;time=19:50
+en	alarm	ten past eight	date=2026-11-04;time=20:10
+en	alarm	twenty past eight	date=2026-11-04;time=20:20
+en	alarm	twenty five past six	date=2026-11-04;time=18:25
+en	alarm	five to ten	date=2026-11-04;time=21:55
+en	alarm	five minutes to ten	date=2026-11-04;time=21:55
+en	alarm	ten minutes past seven	date=2026-11-04;time=19:10
+en	alarm	20 to 11	date=2026-11-04;time=10:40
+en	alarm	10 past 7	date=2026-11-04;time=19:10
+en	alarm	noon	date=2026-11-04;time=12:00
+en	alarm	at noon	date=2026-11-04;time=12:00
+en	alarm	midday	date=2026-11-04;time=12:00
+en	alarm	midnight	date=2026-11-05;time=00:00
+en	alarm	at midnight	date=2026-11-05;time=00:00
+en	alarm	7 in the morning	date=2026-11-05;time=07:00
+en	alarm	6 in the morning	date=2026-11-05;time=06:00
+en	alarm	2 in the morning	date=2026-11-05;time=02:00
+en	alarm	7 in the evening	date=2026-11-04;time=19:00
+en	alarm	5 in the evening	date=2026-11-04;time=17:00
+en	alarm	3 in the afternoon	date=2026-11-04;time=15:00
+en	alarm	9 at night	date=2026-11-04;time=21:00
+en	alarm	11 at night	date=2026-11-04;time=23:00
+en	alarm	12 at night	date=2026-11-05;time=00:00
+en	alarm	2 at night	date=2026-11-05;time=02:00
+en	alarm	9 tonight	date=2026-11-04;time=21:00
+en	alarm	11 tonight	date=2026-11-04;time=23:00
+en	alarm	12 tonight	date=2026-11-05;time=00:00
+en	alarm	7 this evening	date=2026-11-04;time=19:00
+en	alarm	8 this morning	date=2026-11-05;time=08:00
+en	alarm	tonight	date=2026-11-04;time=21:00
+en	alarm	this evening	date=2026-11-04;time=19:00
+en	alarm	this afternoon	date=2026-11-04;time=16:00
+en	alarm	at night	date=2026-11-04;time=21:00
+en	alarm	in the morning	date=2026-11-05;time=09:00
+en	alarm	morning	date=2026-11-05;time=09:00
+en	alarm	tomorrow morning	date=2026-11-05;time=09:00
+en	alarm	tomorrow afternoon	date=2026-11-05;time=16:00
+en	alarm	tomorrow evening	date=2026-11-05;time=19:00
+en	alarm	tomorrow night	date=2026-11-05;time=21:00
+en	alarm	tomorrow in the morning	date=2026-11-05;time=09:00
+en	alarm	tomorrow at 7 in the morning	date=2026-11-05;time=07:00
+en	alarm	tomorrow at 7 in the evening	date=2026-11-05;time=19:00
+en	alarm	tomorrow evening at 7	date=2026-11-05;time=19:00
+en	alarm	tomorrow morning at 8	date=2026-11-05;time=08:00
+en	alarm	tomorrow night at 11	date=2026-11-05;time=23:00
+en	alarm	friday morning	date=2026-11-06;time=09:00
+en	alarm	friday evening at 8	date=2026-11-06;time=20:00
+en	alarm	at 7 o'clock tonight	date=2026-11-04;time=19:00
+en	event	tomorrow at 7	date=2026-11-05;time=07:00
+en	event	tomorrow at 7 pm	date=2026-11-05;time=19:00
+en	event	tomorrow at 7:30	date=2026-11-05;time=07:30
+en	event	tomorrow at 3	date=2026-11-05;time=03:00
+en	event	tomorrow at 12	date=2026-11-05;time=00:00
+en	event	tomorrow at 12 pm	date=2026-11-05;time=12:00
+en	event	tomorrow at noon	date=2026-11-05;time=12:00
+en	event	tomorrow at midnight	date=2026-11-06;time=00:00
+en	event	today at midnight	date=2026-11-05;time=00:00
+en	event	friday at midnight	date=2026-11-07;time=00:00
+en	event	today at 7	date=2026-11-04;time=19:00
+en	event	today at 10	date=2026-11-04;time=22:00
+en	event	today at 11	date=2026-11-04;time=11:00
+en	event	today at 7 am	date=2026-11-04;time=07:00
+en	event	today at 3	date=2026-11-04;time=15:00
+en	event	today at noon	date=2026-11-04;time=12:00
+en	event	today at 10:15	date=2026-11-04;time=22:15
+en	event	friday at 7	date=2026-11-06;time=07:00
+en	event	on friday at 7:30 pm	date=2026-11-06;time=19:30
+en	event	friday at 19:00	date=2026-11-06;time=19:00
+en	event	next monday at 8	date=2026-11-09;time=08:00
+en	event	next monday at 8 am	date=2026-11-09;time=08:00
+en	event	november 12 at 9	date=2026-11-12;time=09:00
+en	event	november 12 at 9 pm	date=2026-11-12;time=21:00
+en	event	day after tomorrow at 6	date=2026-11-06;time=06:00
+en	event	the day after tomorrow at noon	date=2026-11-06;time=12:00
+en	event	at 7 tomorrow	date=2026-11-05;time=07:00
+en	event	7 pm tomorrow	date=2026-11-05;time=19:00
+en	event	7 pm on friday	date=2026-11-06;time=19:00
+en	event	tomorrow at 19:00	date=2026-11-05;time=19:00
+en	event	tomorrow at 07:00	date=2026-11-05;time=07:00
+en	event	tomorrow at half past seven	date=2026-11-05;time=07:30
+en	event	tomorrow at quarter to nine	date=2026-11-05;time=08:45
+en	event	tomorrow at seven	date=2026-11-05;time=07:00
+en	event	the 12th at 7 pm	date=2026-11-12;time=19:00
+en	event	the 12th at 7	date=2026-11-12;time=07:00
+en	event	on the 20th at 6 pm	date=2026-11-20;time=18:00
+en	event	friday	date=2026-11-06
+en	event	Friday	date=2026-11-06
+en	event	on friday	date=2026-11-06
+en	event	for friday	date=2026-11-06
+en	event	this friday	date=2026-11-06
+en	event	next friday	date=2026-11-06
+en	event	wednesday	date=2026-11-11
+en	event	on wednesday	date=2026-11-11
+en	event	next wednesday	date=2026-11-11
+en	event	this wednesday	date=2026-11-04
+en	event	thursday	date=2026-11-05
+en	event	next thursday	date=2026-11-05
+en	event	saturday	date=2026-11-07
+en	event	this saturday	date=2026-11-07
+en	event	sunday	date=2026-11-08
+en	event	this sunday	date=2026-11-08
+en	event	next sunday	date=2026-11-08
+en	event	monday	date=2026-11-09
+en	event	next monday	date=2026-11-09
+en	event	tuesday	date=2026-11-10
+en	event	next tuesday	date=2026-11-10
+en	query	today	date=2026-11-04
+en	query	tomorrow	date=2026-11-05
+en	query	for tomorrow	date=2026-11-05
+en	query	day after tomorrow	date=2026-11-06
+en	query	the day after tomorrow	date=2026-11-06
+en	query	Tomorrow.	date=2026-11-05
+en	reminder	tomorrow	date=2026-11-05
+en	reminder	today	date=2026-11-04
+en	reminder	friday	date=2026-11-06
+en	reminder	next monday	date=2026-11-09
+en	event	november 12	date=2026-11-12
+en	event	on november 12	date=2026-11-12
+en	event	november 12th	date=2026-11-12
+en	event	november the 12th	date=2026-11-12
+en	event	the 12th of november	date=2026-11-12
+en	event	12th of november	date=2026-11-12
+en	event	12 november	date=2026-11-12
+en	event	november twelfth	date=2026-11-12
+en	event	november twelve	date=2026-11-12
+en	event	november 1	date=2027-11-01
+en	event	november 1st	date=2027-11-01
+en	event	november 3	date=2027-11-03
+en	event	november 4	date=2026-11-04
+en	event	november 5	date=2026-11-05
+en	event	november 30	date=2026-11-30
+en	event	november 31	null
+en	event	november 21st	date=2026-11-21
+en	event	november twenty first	date=2026-11-21
+en	event	november thirtieth	date=2026-11-30
+en	event	december 25	date=2026-12-25
+en	event	december 25th	date=2026-12-25
+en	event	december the 31st	date=2026-12-31
+en	event	december 1st 2026	date=2026-12-01
+en	event	january 1	date=2027-01-01
+en	event	february 29	date=2028-02-29
+en	event	february 30	null
+en	event	april 31	null
+en	event	march 3rd	date=2027-03-03
+en	event	july 4th	date=2027-07-04
+en	event	september 10	date=2027-09-10
+en	event	may 5	date=2027-05-05
+en	event	june twenty first	date=2027-06-21
+en	event	october thirty first	date=2027-10-31
+en	event	november 12 2027	date=2027-11-12
+en	event	november 12th 2027	date=2027-11-12
+en	event	the 12th of november 2027	date=2027-11-12
+en	event	november 12 2025	date=2025-11-12
+en	event	november 0	null
+en	event	november 32	null
+en	event	the 12th	date=2026-11-12
+en	event	on the 12th	date=2026-11-12
+en	event	for the 12th	date=2026-11-12
+en	event	the twelfth	date=2026-11-12
+en	event	the 4th	date=2026-11-04
+en	event	the 5th	date=2026-11-05
+en	event	the 3rd	date=2026-12-03
+en	event	the 1st	date=2026-12-01
+en	event	the 29th	date=2026-11-29
+en	event	the 30th	date=2026-11-30
+en	event	the 31st	date=2026-12-31
+en	event	the twenty first	date=2026-11-21
+en	event	the 12	date=2026-11-04;time=12:00
+en	event	the 32nd	null
+en	event	the 0th	null
+en	query	what's on november 12	null
+en	event	november	null
+en	event	yesterday	null
+en	event	last friday	null
+en	event	next week	null
+en	event	this week	null
+en	event	next month	null
+en	event	friday tomorrow	null
+en	event	today tomorrow	null
+en	event	tomorrow tomorrow	null
+en	event	friday november 12	null
+en	event	tomorrow at 7 at 8	null
+en	event	7 8	null
+en	event	7 pm am	null
+en	event	7 pm 8 pm	null
+en	event	noon midnight	null
+en	event	noon at 7	null
+en	event	7 noon	null
+en	event	midnight at 7	null
+en	event	midnight tonight	null
+en	event	tonight in the morning	null
+en	event	pm	null
+en	event	am	null
+en	event	o'clock	null
+en	event	at	null
+en	event	the	null
+en	event	at the	null
+en	event	on for the	null
+en	event		null
+en	event	   	null
+en	event	hello	null
+en	event	call mom	null
+en	event	set an alarm	null
+en	event	banana	null
+en	event	tomorrow banana	null
+en	event	tomorrow at banana	null
+en	event	remind me tomorrow at 7	null
+en	event	7 minutes	null
+en	event	12/11	null
+en	event	19:30 hrs	null
+en	event	ten to	null
+en	event	half past	null
+en	event	half to eight	null
+en	event	seven hundred	null
+en	event	seven thirty thirty	null
+en	alarm	every day	days=MON,TUE,WED,THU,FRI,SAT,SUN
+en	alarm	every day at 7	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=07:00
+en	alarm	every day at 7 am	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=07:00
+en	alarm	every day at 7 pm	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=19:00
+en	alarm	every day at 6:30	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=06:30
+en	alarm	every day at 11	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=11:00
+en	alarm	every day at 12	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=12:00
+en	alarm	every day at 12 am	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=00:00
+en	alarm	every day at 12 pm	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=12:00
+en	alarm	every day at noon	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=12:00
+en	alarm	every day at midnight	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=00:00
+en	alarm	every day at 19:30	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=19:30
+en	alarm	every day at 07:30	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=07:30
+en	alarm	every day at half past six	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=06:30
+en	alarm	every day at quarter to eight	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=07:45
+en	alarm	every day at seven thirty	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=07:30
+en	alarm	every day at 9 at night	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=21:00
+en	alarm	every day at 7 in the evening	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=19:00
+en	alarm	daily	days=MON,TUE,WED,THU,FRI,SAT,SUN
+en	alarm	daily at 8	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=08:00
+en	alarm	everyday	days=MON,TUE,WED,THU,FRI,SAT,SUN
+en	alarm	each day	days=MON,TUE,WED,THU,FRI,SAT,SUN
+en	alarm	each day at 9	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=09:00
+en	alarm	weekdays	days=MON,TUE,WED,THU,FRI
+en	alarm	every weekday	days=MON,TUE,WED,THU,FRI
+en	alarm	each weekday	days=MON,TUE,WED,THU,FRI
+en	alarm	weekdays at 7	days=MON,TUE,WED,THU,FRI;time=07:00
+en	alarm	on weekdays at 6:45	days=MON,TUE,WED,THU,FRI;time=06:45
+en	alarm	every weekday at 6:45	days=MON,TUE,WED,THU,FRI;time=06:45
+en	alarm	every weekday at 6:45 pm	days=MON,TUE,WED,THU,FRI;time=18:45
+en	alarm	every weekday at 6:45 am	days=MON,TUE,WED,THU,FRI;time=06:45
+en	alarm	every weekday at 7 in the morning	days=MON,TUE,WED,THU,FRI;time=07:00
+en	alarm	every weekday morning	days=MON,TUE,WED,THU,FRI;time=09:00
+en	alarm	every weekday morning at 6	days=MON,TUE,WED,THU,FRI;time=06:00
+en	alarm	every workday	days=MON,TUE,WED,THU,FRI
+en	alarm	workdays	days=MON,TUE,WED,THU,FRI
+en	alarm	business days	days=MON,TUE,WED,THU,FRI
+en	alarm	every business day at 8	days=MON,TUE,WED,THU,FRI;time=08:00
+en	alarm	monday to friday	days=MON,TUE,WED,THU,FRI
+en	alarm	monday through friday	days=MON,TUE,WED,THU,FRI
+en	alarm	monday thru friday	days=MON,TUE,WED,THU,FRI
+en	alarm	from monday to friday	days=MON,TUE,WED,THU,FRI
+en	alarm	from monday to friday at 7	days=MON,TUE,WED,THU,FRI;time=07:00
+en	alarm	monday to friday at 7 pm	days=MON,TUE,WED,THU,FRI;time=19:00
+en	alarm	monday to saturday	days=MON,TUE,WED,THU,FRI,SAT
+en	alarm	friday to monday	days=MON,FRI,SAT,SUN
+en	alarm	sunday to tuesday	days=MON,TUE,SUN
+en	alarm	saturday to sunday	days=SAT,SUN
+en	alarm	weekends	days=SAT,SUN
+en	alarm	every weekend	days=SAT,SUN
+en	alarm	each weekend	days=SAT,SUN
+en	alarm	weekends at 9	days=SAT,SUN;time=09:00
+en	alarm	every weekend at 10 am	days=SAT,SUN;time=10:00
+en	alarm	saturday and sunday	days=SAT,SUN
+en	alarm	every saturday and sunday	days=SAT,SUN
+en	alarm	every saturday and sunday at 10	days=SAT,SUN;time=10:00
+en	alarm	every monday	days=MON
+en	alarm	every monday at 9	days=MON;time=09:00
+en	alarm	every monday at 9 pm	days=MON;time=21:00
+en	alarm	every sunday at 10 am	days=SUN;time=10:00
+en	alarm	every friday	days=FRI
+en	alarm	each friday	days=FRI
+en	alarm	mondays	days=MON
+en	alarm	on mondays at 7	days=MON;time=07:00
+en	alarm	fridays	days=FRI
+en	alarm	on saturdays	days=SAT
+en	alarm	every tuesday and thursday	days=TUE,THU
+en	alarm	every tuesday and thursday at 8	days=TUE,THU;time=08:00
+en	alarm	every monday wednesday and friday	days=MON,WED,FRI
+en	alarm	every monday, wednesday and friday at 7:30	days=MON,WED,FRI;time=07:30
+en	alarm	monday and wednesday	days=MON,WED
+en	alarm	mondays and wednesdays	days=MON,WED
+en	alarm	every monday and wednesday	days=MON,WED
+en	alarm	every monday and wednesday at 6 pm	days=MON,WED;time=18:00
+en	alarm	tuesdays and thursdays at 7	days=TUE,THU;time=07:00
+en	alarm	every morning	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=09:00
+en	alarm	every morning at 7	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=07:00
+en	alarm	every morning at 6:30	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=06:30
+en	alarm	each morning at 8	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=08:00
+en	alarm	every afternoon	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=16:00
+en	alarm	every afternoon at 3	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=15:00
+en	alarm	every evening	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=19:00
+en	alarm	every evening at 8	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=20:00
+en	alarm	every night	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=21:00
+en	alarm	every night at 11	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=23:00
+en	alarm	every monday morning	days=MON;time=09:00
+en	alarm	every friday evening at 7	days=FRI;time=19:00
+en	reminder	every day	days=MON,TUE,WED,THU,FRI,SAT,SUN
+en	reminder	every monday	days=MON
+en	reminder	every weekday at 9	days=MON,TUE,WED,THU,FRI;time=09:00
+en	event	every friday	days=FRI
+en	event	every day at 7	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=07:00
+en	query	every monday	days=MON
+en	alarm	every other day	null
+en	alarm	every	null
+en	alarm	every 2 days	null
+en	alarm	every hour	null
+en	alarm	every monday tomorrow	null
+en	alarm	every day tomorrow	null
+en	alarm	friday every day	null
+en	alarm	every day every day	null
+en	alarm	weekdays weekends	null
+en	alarm	every weekday and saturday	null
+en	alarm	every day at banana	null
+en	alarm	every next monday	null
+en	alarm	next monday and tuesday	null
+en	alarm	every	null
+en	alarm	in 20 minutes	date=2026-11-04;time=10:35;relative=true
+en	alarm	in 30 minutes	date=2026-11-04;time=10:45;relative=true
+en	alarm	in 5 minutes	date=2026-11-04;time=10:20;relative=true
+en	alarm	in 1 minute	date=2026-11-04;time=10:16;relative=true
+en	alarm	in a minute	date=2026-11-04;time=10:16;relative=true
+en	alarm	in an hour	date=2026-11-04;time=11:15;relative=true
+en	alarm	in 1 hour	date=2026-11-04;time=11:15;relative=true
+en	alarm	in 2 hours	date=2026-11-04;time=12:15;relative=true
+en	alarm	in two hours	date=2026-11-04;time=12:15;relative=true
+en	alarm	in half an hour	date=2026-11-04;time=10:45;relative=true
+en	alarm	in an hour and a half	date=2026-11-04;time=11:45;relative=true
+en	alarm	in 90 minutes	date=2026-11-04;time=11:45;relative=true
+en	alarm	in 1 hour 30 minutes	date=2026-11-04;time=11:45;relative=true
+en	alarm	in two hours and 15 minutes	date=2026-11-04;time=12:30;relative=true
+en	alarm	in 45 seconds	date=2026-11-04;time=10:15:45;relative=true
+en	alarm	in 10 hours	date=2026-11-04;time=20:15;relative=true
+en	alarm	in 14 hours	date=2026-11-05;time=00:15;relative=true
+en	alarm	in 24 hours	date=2026-11-05;time=10:15;relative=true
+en	alarm	in twenty minutes	date=2026-11-04;time=10:35;relative=true
+en	alarm	In 20 minutes.	date=2026-11-04;time=10:35;relative=true
+en	reminder	in 20 minutes	date=2026-11-04;time=10:35;relative=true
+en	event	in 20 minutes	date=2026-11-04;time=10:35;relative=true
+en	query	in 20 minutes	date=2026-11-04;time=10:35;relative=true
+en	reminder	in 3 days	null
+en	reminder	in	null
+en	reminder	in 0 minutes	null
+en	reminder	in 5	null
+en	reminder	in banana	null
+en	reminder	in the	null
+en	reminder	in 20 minutes tomorrow	null
+en	reminder	in 20 minutes at 7	null
+en	reminder	20 minutes	null
+en	reminder	in 20 minutes in 20 minutes	null
+en	reminder	in 99999999999999 hours	null
+en	reminder	in 30 minutes	date=2026-11-05;time=00:20;relative=true	2026-11-04T23:50
+en	reminder	in 20 minutes	date=2026-11-05;time=00:10;relative=true	2026-11-04T23:50
+en	reminder	in 10 minutes	date=2026-11-05;time=00:00;relative=true	2026-11-04T23:50
+en	reminder	in 5 minutes	date=2026-11-04;time=23:55;relative=true	2026-11-04T23:50
+en	reminder	in 2 hours	date=2026-11-05;time=01:50;relative=true	2026-11-04T23:50
+en	reminder	in 20 minutes	date=2026-11-04;time=10:35:30;relative=true	2026-11-04T10:15:30
+en	reminder	in 3 hours	date=2027-01-01;time=01:00;relative=true	2026-12-31T22:00
+en	reminder	in 1 hour	date=2028-02-29;time=00:30;relative=true	2028-02-28T23:30
+en	alarm	at 7	date=2026-11-05;time=07:00	2026-11-04T23:50
+en	alarm	7 pm	date=2026-11-05;time=19:00	2026-11-04T23:50
+en	alarm	10:30	date=2026-11-05;time=10:30	2026-11-04T23:50
+en	alarm	12	date=2026-11-05;time=00:00	2026-11-04T23:50
+en	alarm	midnight	date=2026-11-05;time=00:00	2026-11-04T23:50
+en	alarm	tomorrow at 7	date=2026-11-05;time=07:00	2026-11-04T23:50
+en	alarm	friday	date=2026-11-06	2026-11-04T23:50
+en	alarm	7 am	date=2026-11-04;time=07:00	2026-11-04T03:00
+en	alarm	at 7	date=2026-11-04;time=07:00	2026-11-04T03:00
+en	alarm	at 2	date=2026-11-04;time=14:00	2026-11-04T03:00
+en	alarm	12	date=2026-11-04;time=12:00	2026-11-04T03:00
+en	alarm	tonight	date=2026-11-04;time=21:00	2026-11-04T03:00
+en	alarm	at 7	date=2026-11-04;time=19:00	2026-11-04T07:30
+en	alarm	noon	date=2026-11-05;time=12:00	2026-11-04T12:00
+en	alarm	noon	date=2026-11-04;time=12:00	2026-11-04T11:59:59
+en	alarm	12	date=2026-11-05;time=00:00	2026-11-04T13:00
+en	alarm	at 8	date=2026-11-04;time=08:00	2026-11-04T07:59
+en	event	sunday	date=2026-11-15	2026-11-08T09:00
+en	event	monday	date=2026-11-09	2026-11-08T09:00
+en	event	this sunday	date=2026-11-08	2026-11-08T09:00
+en	event	next sunday	date=2026-11-15	2026-11-08T09:00
+en	event	the 8th	date=2026-11-08	2026-11-08T09:00
+en	event	the 7th	date=2026-12-07	2026-11-08T09:00
+en	event	tomorrow	date=2027-01-01	2026-12-31T22:00
+en	event	january 1	date=2027-01-01	2026-12-31T22:00
+en	event	december 31	date=2026-12-31	2026-12-31T22:00
+en	event	the 1st	date=2027-01-01	2026-12-31T22:00
+en	event	february 29	date=2028-02-29	2028-02-28T10:00
+en	event	tomorrow	date=2028-02-29	2028-02-28T10:00
+en	event	the day after tomorrow	date=2028-03-01	2028-02-28T10:00
+en	event	february 29	date=2032-02-29	2028-03-01T10:00
+en	event	the 31st	date=2026-12-31	2026-11-30T10:00
+en	event	the 30th	date=2026-12-30	2026-12-01T10:00
+es	alarm	a las 7	date=2026-11-04;time=19:00
+es	alarm	las 7	date=2026-11-04;time=19:00
+es	alarm	para las 7	date=2026-11-04;time=19:00
+es	alarm	7	date=2026-11-04;time=19:00
+es	alarm	a las 7 de la mañana	date=2026-11-05;time=07:00
+es	alarm	a las 7 de la tarde	date=2026-11-04;time=19:00
+es	alarm	a las 7 de la noche	date=2026-11-04;time=19:00
+es	alarm	a las 7 am	date=2026-11-05;time=07:00
+es	alarm	a las 7 pm	date=2026-11-04;time=19:00
+es	alarm	a las 7 a.m.	date=2026-11-05;time=07:00
+es	alarm	a las 10	date=2026-11-04;time=22:00
+es	alarm	a las 10 de la mañana	date=2026-11-05;time=10:00
+es	alarm	a las 10 de la noche	date=2026-11-04;time=22:00
+es	alarm	a las 11	date=2026-11-04;time=11:00
+es	alarm	a las 11 de la mañana	date=2026-11-04;time=11:00
+es	alarm	a las 11 de la noche	date=2026-11-04;time=23:00
+es	alarm	a las 12	date=2026-11-04;time=12:00
+es	alarm	a las 12 de la noche	date=2026-11-05;time=00:00
+es	alarm	a las 1 de la madrugada	date=2026-11-05;time=01:00
+es	alarm	a las 3 de la madrugada	date=2026-11-05;time=03:00
+es	alarm	a las 5 de la madrugada	date=2026-11-05;time=05:00
+es	alarm	a las 5 de la tarde	date=2026-11-04;time=17:00
+es	alarm	a las 4 de la tarde	date=2026-11-04;time=16:00
+es	alarm	a las 8 de la tarde	date=2026-11-04;time=20:00
+es	alarm	a las 8 de la mañana	date=2026-11-05;time=08:00
+es	alarm	a las 9 por la mañana	date=2026-11-05;time=09:00
+es	alarm	a las 9 por la noche	date=2026-11-04;time=21:00
+es	alarm	a las 3 por la tarde	date=2026-11-04;time=15:00
+es	alarm	a las 3 en la tarde	date=2026-11-04;time=15:00
+es	alarm	a las 6 en la mañana	date=2026-11-05;time=06:00
+es	alarm	a la una	date=2026-11-04;time=13:00
+es	alarm	a la 1	date=2026-11-04;time=13:00
+es	alarm	a la una y media	date=2026-11-04;time=13:30
+es	alarm	a la una y cuarto	date=2026-11-04;time=13:15
+es	alarm	a la una menos cuarto	date=2026-11-04;time=12:45
+es	alarm	a las dos	date=2026-11-04;time=14:00
+es	alarm	a las dos y media	date=2026-11-04;time=14:30
+es	alarm	a las tres y cuarto	date=2026-11-04;time=15:15
+es	alarm	a las cuatro menos veinte	date=2026-11-04;time=15:40
+es	alarm	a las ocho	date=2026-11-04;time=20:00
+es	alarm	a las ocho y media	date=2026-11-04;time=20:30
+es	alarm	a las ocho menos cuarto	date=2026-11-04;time=19:45
+es	alarm	a las ocho menos diez	date=2026-11-04;time=19:50
+es	alarm	a las nueve menos cuarto	date=2026-11-04;time=20:45
+es	alarm	a las once menos cuarto	date=2026-11-04;time=10:45
+es	alarm	a las once menos diez	date=2026-11-04;time=10:50
+es	alarm	a las diez y cuarto	date=2026-11-04;time=22:15
+es	alarm	a las diez y media	date=2026-11-04;time=10:30
+es	alarm	a las siete y media	date=2026-11-04;time=19:30
+es	alarm	a las siete y cuarto	date=2026-11-04;time=19:15
+es	alarm	a las siete y veinte	date=2026-11-04;time=19:20
+es	alarm	a las siete y cinco	date=2026-11-04;time=19:05
+es	alarm	a las siete y treinta	date=2026-11-04;time=19:30
+es	alarm	a las siete y treinta y cinco	date=2026-11-04;time=19:35
+es	alarm	a las siete y 30	date=2026-11-04;time=19:30
+es	alarm	a las 7 y 30	date=2026-11-04;time=19:30
+es	alarm	a las 7 y media	date=2026-11-04;time=19:30
+es	alarm	a las 7 y cuarto	date=2026-11-04;time=19:15
+es	alarm	a las 7 y 15	date=2026-11-04;time=19:15
+es	alarm	a las 7 y 5	date=2026-11-04;time=19:05
+es	alarm	a las 7 y 5 minutos	date=2026-11-04;time=19:05
+es	alarm	a las siete cuarenta y cinco	date=2026-11-04;time=19:45
+es	alarm	a las 7 45	date=2026-11-04;time=19:45
+es	alarm	a las 19:30	date=2026-11-04;time=19:30
+es	alarm	a las 7:30	date=2026-11-04;time=19:30
+es	alarm	a las 07:30	date=2026-11-05;time=07:30
+es	alarm	a las 7.30	date=2026-11-04;time=19:30
+es	alarm	a las doce y media	date=2026-11-04;time=12:30
+es	alarm	a las doce y cuarto	date=2026-11-04;time=12:15
+es	alarm	a las doce menos cuarto	date=2026-11-04;time=11:45
+es	alarm	a las veinte	date=2026-11-04;time=20:00
+es	alarm	a las veinte treinta	date=2026-11-04;time=20:30
+es	alarm	a las veintiuna	date=2026-11-04;time=21:00
+es	alarm	a las veintitrés	date=2026-11-04;time=23:00
+es	alarm	a las veintitres	date=2026-11-04;time=23:00
+es	alarm	a las veintidós y cuarto	date=2026-11-04;time=22:15
+es	alarm	a las cero	date=2026-11-05;time=00:00
+es	alarm	a las 0	date=2026-11-05;time=00:00
+es	alarm	a las cero treinta	date=2026-11-05;time=00:30
+es	alarm	a las 7 en punto	date=2026-11-04;time=19:00
+es	alarm	a las siete en punto	date=2026-11-04;time=19:00
+es	alarm	a las 10 en punto	date=2026-11-04;time=22:00
+es	alarm	a las 8 y media de la noche	date=2026-11-04;time=20:30
+es	alarm	a las 8 y media de la mañana	date=2026-11-05;time=08:30
+es	alarm	a las 8 menos cuarto de la mañana	date=2026-11-05;time=07:45
+es	alarm	a las 9 menos cuarto de la noche	date=2026-11-04;time=20:45
+es	alarm	a las seis y media de la tarde	date=2026-11-04;time=18:30
+es	alarm	A las 7 de la tarde.	date=2026-11-04;time=19:00
+es	alarm	a las 7 y media.	date=2026-11-04;time=19:30
+es	alarm	mediodía	date=2026-11-04;time=12:00
+es	alarm	mediodia	date=2026-11-04;time=12:00
+es	alarm	a mediodía	date=2026-11-04;time=12:00
+es	alarm	al mediodía	date=2026-11-04;time=12:00
+es	alarm	medianoche	date=2026-11-05;time=00:00
+es	alarm	a medianoche	date=2026-11-05;time=00:00
+es	alarm	a la medianoche	date=2026-11-05;time=00:00
+es	alarm	esta tarde	date=2026-11-04;time=16:00
+es	alarm	esta noche	date=2026-11-04;time=21:00
+es	alarm	por la tarde	date=2026-11-04;time=16:00
+es	alarm	por la mañana	date=2026-11-05;time=09:00
+es	alarm	por la noche	date=2026-11-04;time=21:00
+es	alarm	hoy por la noche	date=2026-11-04;time=21:00
+es	alarm	hoy por la tarde	date=2026-11-04;time=16:00
+es	alarm	esta noche a las 11	date=2026-11-04;time=23:00
+es	alarm	esta noche a las 12	date=2026-11-05;time=00:00
+es	alarm	esta tarde a las 5	date=2026-11-04;time=17:00
+es	alarm	hoy a las 7	date=2026-11-04;time=19:00
+es	alarm	hoy a las 10	date=2026-11-04;time=22:00
+es	alarm	hoy a las 11 de la mañana	date=2026-11-04;time=11:00
+es	alarm	hoy a las 9 de la mañana	date=2026-11-04;time=09:00
+es	alarm	hoy a mediodía	date=2026-11-04;time=12:00
+es	alarm	hoy a medianoche	date=2026-11-05;time=00:00
+es	reminder	mañana por la mañana	date=2026-11-05;time=09:00
+es	reminder	mañana por la tarde	date=2026-11-05;time=16:00
+es	reminder	mañana por la noche	date=2026-11-05;time=21:00
+es	reminder	mañana en la mañana	date=2026-11-05;time=09:00
+es	reminder	mañana en la tarde	date=2026-11-05;time=16:00
+es	reminder	mañana tarde	date=2026-11-05;time=16:00
+es	reminder	mañana noche	date=2026-11-05;time=21:00
+es	reminder	mañana por la manana	date=2026-11-05;time=09:00
+es	reminder	Mañana, por la mañana	date=2026-11-05;time=09:00
+es	reminder	MAÑANA POR LA MAÑANA	date=2026-11-05;time=09:00
+es	reminder	pasado mañana por la tarde	date=2026-11-06;time=16:00
+es	reminder	pasado mañana a las 8 de la mañana	date=2026-11-06;time=08:00
+es	reminder	mañana a las 7	date=2026-11-05;time=07:00
+es	reminder	mañana a las 7 de la tarde	date=2026-11-05;time=19:00
+es	reminder	mañana por la tarde a las 7	date=2026-11-05;time=19:00
+es	reminder	mañana por la mañana a las 8	date=2026-11-05;time=08:00
+es	reminder	mañana a las 8 de la mañana	date=2026-11-05;time=08:00
+es	reminder	mañana a las 19:30	date=2026-11-05;time=19:30
+es	reminder	mañana a las siete y media	date=2026-11-05;time=07:30
+es	reminder	mañana a las 7 y media de la tarde	date=2026-11-05;time=19:30
+es	reminder	mañana a las 10	date=2026-11-05;time=10:00
+es	reminder	mañana a medianoche	date=2026-11-06;time=00:00
+es	reminder	mañana a mediodía	date=2026-11-05;time=12:00
+es	reminder	mañana al mediodía	date=2026-11-05;time=12:00
+es	reminder	mañana a las 12 de la noche	date=2026-11-05;time=00:00
+es	reminder	para mañana a las 7	date=2026-11-05;time=07:00
+es	reminder	para el lunes a las 8	date=2026-11-09;time=08:00
+es	reminder	el viernes a las 7	date=2026-11-06;time=07:00
+es	reminder	el viernes a las 7 de la tarde	date=2026-11-06;time=19:00
+es	reminder	el viernes por la tarde	date=2026-11-06;time=16:00
+es	reminder	el viernes por la mañana	date=2026-11-06;time=09:00
+es	reminder	el próximo lunes a las 9	date=2026-11-09;time=09:00
+es	reminder	el 12 de noviembre a las 9	date=2026-11-12;time=09:00
+es	reminder	el día 15 a las 9	date=2026-11-15;time=09:00
+es	reminder	el 12 a las 7 de la tarde	date=2026-11-12;time=19:00
+es	reminder	a las 7 mañana	date=2026-11-05;time=07:00
+es	reminder	a las 7 de la tarde del viernes	null
+es	event	hoy	date=2026-11-04
+es	event	mañana	date=2026-11-05
+es	event	para mañana	date=2026-11-05
+es	event	pasado mañana	date=2026-11-06
+es	event	pasado manana	date=2026-11-06
+es	event	el viernes	date=2026-11-06
+es	event	viernes	date=2026-11-06
+es	event	para el viernes	date=2026-11-06
+es	event	el próximo viernes	date=2026-11-06
+es	event	el proximo viernes	date=2026-11-06
+es	event	el viernes que viene	date=2026-11-06
+es	event	el viernes próximo	date=2026-11-06
+es	event	este viernes	date=2026-11-06
+es	event	el lunes	date=2026-11-09
+es	event	lunes	date=2026-11-09
+es	event	el lunes que viene	date=2026-11-09
+es	event	el próximo lunes	date=2026-11-09
+es	event	este lunes	date=2026-11-09
+es	event	el martes	date=2026-11-10
+es	event	el miércoles	date=2026-11-11
+es	event	el miercoles	date=2026-11-11
+es	event	el miércoles que viene	date=2026-11-11
+es	event	el próximo miércoles	date=2026-11-11
+es	event	el miércoles próximo	date=2026-11-11
+es	event	este miércoles	date=2026-11-04
+es	event	el jueves	date=2026-11-05
+es	event	el sábado	date=2026-11-07
+es	event	el sábado que viene	date=2026-11-07
+es	event	el domingo	date=2026-11-08
+es	event	el próximo domingo	date=2026-11-08
+es	event	el 12 de noviembre	date=2026-11-12
+es	event	12 de noviembre	date=2026-11-12
+es	event	el doce de noviembre	date=2026-11-12
+es	event	el día 12 de noviembre	date=2026-11-12
+es	event	para el 12 de noviembre	date=2026-11-12
+es	event	noviembre 12	date=2026-11-12
+es	event	el 1 de noviembre	date=2027-11-01
+es	event	el primero de noviembre	date=2027-11-01
+es	event	el 4 de noviembre	date=2026-11-04
+es	event	el 3 de noviembre	date=2027-11-03
+es	event	el 30 de noviembre	date=2026-11-30
+es	event	el 31 de noviembre	null
+es	event	el 25 de diciembre	date=2026-12-25
+es	event	el 1 de enero	date=2027-01-01
+es	event	el 29 de febrero	date=2028-02-29
+es	event	el 30 de febrero	null
+es	event	el 31 de abril	null
+es	event	el 15 de agosto	date=2027-08-15
+es	event	el 5 de septiembre	date=2027-09-05
+es	event	el 5 de setiembre	date=2027-09-05
+es	event	el 7 de mayo	date=2027-05-07
+es	event	el veintiuno de noviembre	date=2026-11-21
+es	event	el veintiuno de diciembre	date=2026-12-21
+es	event	el treinta y uno de diciembre	date=2026-12-31
+es	event	el 31 de diciembre	date=2026-12-31
+es	event	el 12 de noviembre de 2027	date=2027-11-12
+es	event	el 12 de noviembre 2027	date=2027-11-12
+es	event	el 1 de diciembre de 2026	date=2026-12-01
+es	event	el 0 de noviembre	null
+es	event	el 32 de noviembre	null
+es	event	el día 12	date=2026-11-12
+es	event	el 12	date=2026-11-12
+es	event	día 12	date=2026-11-12
+es	event	el 4	date=2026-11-04
+es	event	el 3	date=2026-12-03
+es	event	el día 1	date=2026-12-01
+es	event	el 31	date=2026-12-31
+es	event	el doce	date=2026-11-12
+es	event	el primero	date=2026-12-01
+es	event	el 12 de	date=2026-11-12
+es	event	ayer	null
+es	event	el viernes pasado	null
+es	event	la semana que viene	null
+es	event	esta semana	null
+es	event	noviembre	null
+es	event	el próximo	null
+es	event	el viernes mañana	null
+es	event	hoy mañana	null
+es	event	mañana mañana	null
+es	event	mañana hoy	null
+es	event	el lunes el martes	null
+es	event	a	null
+es	event	a las	null
+es	event	el	null
+es	event	de	null
+es	event	por la	null
+es	event	a las 7 de la	date=2026-11-04;time=19:00
+es	event	a las 25	null
+es	event	a las 24	null
+es	event	a las 7 y 61	null
+es	event	a las 7 y	null
+es	event	a las 7 menos	null
+es	event	a las 7 menos 60	null
+es	event	hola	null
+es	event	llama a mamá	null
+es	event	pon una alarma	null
+es	event	recuérdame mañana a las 7	null
+es	event	a las 7 y media y 5	null
+es	event	a las 7 a las 8	null
+es	event	mediodía medianoche	null
+es	event	tarde	date=2026-11-04;time=16:00
+es	event	noche	date=2026-11-04;time=21:00
+es	event	manana	date=2026-11-05
+es	alarm	todos los días	days=MON,TUE,WED,THU,FRI,SAT,SUN
+es	alarm	todos los dias	days=MON,TUE,WED,THU,FRI,SAT,SUN
+es	alarm	todos los días a las 7	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=07:00
+es	alarm	todos los días a las 7 de la tarde	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=19:00
+es	alarm	todos los días a las 7:30	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=07:30
+es	alarm	todos los días a las 11	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=11:00
+es	alarm	todos los días a las 12	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=12:00
+es	alarm	todos los días a las 12 de la noche	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=00:00
+es	alarm	todos los días a mediodía	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=12:00
+es	alarm	todos los días a medianoche	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=00:00
+es	alarm	todos los días a las siete y media	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=07:30
+es	alarm	todos los días a las ocho menos cuarto	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=07:45
+es	alarm	cada día	days=MON,TUE,WED,THU,FRI,SAT,SUN
+es	alarm	cada día a las 8	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=08:00
+es	alarm	cada día a las 8 de la tarde	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=20:00
+es	alarm	cada día a mediodía	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=12:00
+es	alarm	diariamente	days=MON,TUE,WED,THU,FRI,SAT,SUN
+es	alarm	diario	days=MON,TUE,WED,THU,FRI,SAT,SUN
+es	alarm	a diario	days=MON,TUE,WED,THU,FRI,SAT,SUN
+es	alarm	a diario a las 9	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=09:00
+es	alarm	entre semana	days=MON,TUE,WED,THU,FRI
+es	alarm	entre semana a las 6:45	days=MON,TUE,WED,THU,FRI;time=06:45
+es	alarm	entre semana a las 7	days=MON,TUE,WED,THU,FRI;time=07:00
+es	alarm	entre semana a las 7 de la mañana	days=MON,TUE,WED,THU,FRI;time=07:00
+es	alarm	de lunes a viernes	days=MON,TUE,WED,THU,FRI
+es	alarm	de lunes a viernes a las 7	days=MON,TUE,WED,THU,FRI;time=07:00
+es	alarm	de lunes a viernes a las 7 de la tarde	days=MON,TUE,WED,THU,FRI;time=19:00
+es	alarm	lunes a viernes	days=MON,TUE,WED,THU,FRI
+es	alarm	de lunes a sábado	days=MON,TUE,WED,THU,FRI,SAT
+es	alarm	de viernes a lunes	days=MON,FRI,SAT,SUN
+es	alarm	de lunes a viernes por la mañana	days=MON,TUE,WED,THU,FRI;time=09:00
+es	alarm	los días laborables	days=MON,TUE,WED,THU,FRI
+es	alarm	los dias laborables a las 7	days=MON,TUE,WED,THU,FRI;time=07:00
+es	alarm	días laborables	days=MON,TUE,WED,THU,FRI
+es	alarm	todos los días laborables	days=MON,TUE,WED,THU,FRI
+es	alarm	cada día laborable	days=MON,TUE,WED,THU,FRI
+es	alarm	días de semana	days=MON,TUE,WED,THU,FRI
+es	alarm	los días de semana a las 8	days=MON,TUE,WED,THU,FRI;time=08:00
+es	alarm	los fines de semana	days=SAT,SUN
+es	alarm	los fines de semana a las 10	days=SAT,SUN;time=10:00
+es	alarm	fines de semana	days=SAT,SUN
+es	alarm	cada fin de semana	days=SAT,SUN
+es	alarm	todos los fines de semana	days=SAT,SUN
+es	alarm	todos los fines de semana a las 11 de la mañana	days=SAT,SUN;time=11:00
+es	alarm	sábado y domingo	days=SAT,SUN
+es	alarm	los sábados y domingos	days=SAT,SUN
+es	alarm	todos los lunes	days=MON
+es	alarm	todos los lunes a las 9	days=MON;time=09:00
+es	alarm	todos los lunes a las 9 de la noche	days=MON;time=21:00
+es	alarm	cada lunes	days=MON
+es	alarm	cada lunes a las 8 y media	days=MON;time=08:30
+es	alarm	los lunes	days=MON
+es	alarm	los lunes a las 7	days=MON;time=07:00
+es	alarm	los viernes	days=FRI
+es	alarm	los sábados	days=SAT
+es	alarm	sábados	days=SAT
+es	alarm	los domingos a las 11	days=SUN;time=11:00
+es	alarm	todos los domingos	days=SUN
+es	alarm	cada domingo	days=SUN
+es	alarm	los lunes y miércoles	days=MON,WED
+es	alarm	lunes y miércoles	days=MON,WED
+es	alarm	los lunes y los miércoles	days=MON,WED
+es	alarm	todos los lunes y miércoles	days=MON,WED
+es	alarm	todos los lunes, miércoles y viernes	days=MON,WED,FRI
+es	alarm	todos los lunes, miércoles y viernes a las 7	days=MON,WED,FRI;time=07:00
+es	alarm	cada martes y jueves a las 7	days=TUE,THU;time=07:00
+es	alarm	cada martes y jueves a las 19:00	days=TUE,THU;time=19:00
+es	alarm	todas las mañanas	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=09:00
+es	alarm	todas las mañanas a las 7	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=07:00
+es	alarm	todas las noches a las 11	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=23:00
+es	alarm	todas las noches	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=21:00
+es	alarm	todas las tardes a las 5	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=17:00
+es	alarm	todas las tardes	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=16:00
+es	alarm	cada mañana a las 7	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=07:00
+es	alarm	cada mañana	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=09:00
+es	alarm	cada noche a las 10	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=22:00
+es	alarm	cada tarde	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=16:00
+es	alarm	todos los lunes por la mañana	days=MON;time=09:00
+es	alarm	los viernes por la tarde a las 6	days=FRI;time=18:00
+es	reminder	todos los días	days=MON,TUE,WED,THU,FRI,SAT,SUN
+es	reminder	todos los lunes	days=MON
+es	reminder	de lunes a viernes a las 9	days=MON,TUE,WED,THU,FRI;time=09:00
+es	event	todos los viernes	days=FRI
+es	event	cada día a las 7	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=07:00
+es	query	los lunes	days=MON
+es	alarm	cada	null
+es	alarm	todos los	null
+es	alarm	todos los días mañana	null
+es	alarm	mañana todos los días	null
+es	alarm	el viernes todos los días	null
+es	alarm	cada día cada día	null
+es	alarm	entre semana los fines de semana	null
+es	alarm	todos los días a las ocho y	null
+es	alarm	cada otro día	null
+es	alarm	cada 2 días	null
+es	alarm	cada hora	null
+es	alarm	de lunes a	null
+es	alarm	de lunes a banana	null
+es	alarm	el próximo todos los lunes	null
+es	alarm	en 20 minutos	date=2026-11-04;time=10:35;relative=true
+es	alarm	dentro de 20 minutos	date=2026-11-04;time=10:35;relative=true
+es	alarm	dentro de veinte minutos	date=2026-11-04;time=10:35;relative=true
+es	alarm	en 5 minutos	date=2026-11-04;time=10:20;relative=true
+es	alarm	en un minuto	date=2026-11-04;time=10:16;relative=true
+es	alarm	dentro de un minuto	date=2026-11-04;time=10:16;relative=true
+es	alarm	dentro de una hora	date=2026-11-04;time=11:15;relative=true
+es	alarm	dentro de media hora	date=2026-11-04;time=10:45;relative=true
+es	alarm	dentro de hora y media	date=2026-11-04;time=11:45;relative=true
+es	alarm	dentro de una hora y media	date=2026-11-04;time=11:45;relative=true
+es	alarm	dentro de 2 horas	date=2026-11-04;time=12:15;relative=true
+es	alarm	dentro de dos horas y media	date=2026-11-04;time=12:45;relative=true
+es	alarm	dentro de 90 minutos	date=2026-11-04;time=11:45;relative=true
+es	alarm	dentro de cuarenta y cinco minutos	date=2026-11-04;time=11:00;relative=true
+es	alarm	dentro de 30 segundos	date=2026-11-04;time=10:15:30;relative=true
+es	alarm	en 10 horas	date=2026-11-04;time=20:15;relative=true
+es	alarm	en 1,5 horas	date=2026-11-04;time=11:45;relative=true
+es	alarm	Dentro de 20 minutos.	date=2026-11-04;time=10:35;relative=true
+es	reminder	dentro de 20 minutos	date=2026-11-04;time=10:35;relative=true
+es	event	dentro de 20 minutos	date=2026-11-04;time=10:35;relative=true
+es	query	dentro de 20 minutos	date=2026-11-04;time=10:35;relative=true
+es	reminder	en	null
+es	reminder	dentro de	null
+es	reminder	dentro	null
+es	reminder	dentro de cero minutos	null
+es	reminder	dentro de un rato	null
+es	reminder	dentro de 3 días	null
+es	reminder	dentro de 5	null
+es	reminder	dentro de 20 minutos mañana	null
+es	reminder	dentro de 20 minutos a las 7	null
+es	reminder	en la	null
+es	reminder	dentro de 30 minutos	date=2026-11-05;time=00:20;relative=true	2026-11-04T23:50
+es	reminder	en 10 minutos	date=2026-11-05;time=00:00;relative=true	2026-11-04T23:50
+es	reminder	en 5 minutos	date=2026-11-04;time=23:55;relative=true	2026-11-04T23:50
+es	reminder	dentro de 2 horas	date=2026-11-05;time=01:50;relative=true	2026-11-04T23:50
+es	reminder	dentro de 20 minutos	date=2026-11-04;time=10:35:30;relative=true	2026-11-04T10:15:30
+es	alarm	a las 7	date=2026-11-05;time=07:00	2026-11-04T23:50
+es	alarm	a las 7 de la tarde	date=2026-11-05;time=19:00	2026-11-04T23:50
+es	alarm	a las 12	date=2026-11-05;time=00:00	2026-11-04T23:50
+es	alarm	medianoche	date=2026-11-05;time=00:00	2026-11-04T23:50
+es	alarm	a las 7	date=2026-11-04;time=07:00	2026-11-04T03:00
+es	alarm	a las 2	date=2026-11-04;time=14:00	2026-11-04T03:00
+es	alarm	esta tarde	date=2026-11-04;time=16:00	2026-11-04T03:00
+es	alarm	esta noche	date=2026-11-04;time=21:00	2026-11-04T03:00
+es	alarm	a las 7	date=2026-11-04;time=19:00	2026-11-04T07:30
+es	alarm	mediodía	date=2026-11-05;time=12:00	2026-11-04T12:00
+es	alarm	a las 12	date=2026-11-05;time=00:00	2026-11-04T13:00
+es	event	el domingo	date=2026-11-15	2026-11-08T09:00
+es	event	el lunes	date=2026-11-09	2026-11-08T09:00
+es	event	este domingo	date=2026-11-08	2026-11-08T09:00
+es	event	el domingo que viene	date=2026-11-15	2026-11-08T09:00
+es	event	el 8	date=2026-11-08	2026-11-08T09:00
+es	event	el 7	date=2026-12-07	2026-11-08T09:00
+es	event	mañana	date=2027-01-01	2026-12-31T22:00
+es	event	el 1 de enero	date=2027-01-01	2026-12-31T22:00
+es	event	el 31 de diciembre	date=2026-12-31	2026-12-31T22:00
+es	event	el 1	date=2027-01-01	2026-12-31T22:00
+es	event	el 29 de febrero	date=2028-02-29	2028-02-28T10:00
+es	event	pasado mañana	date=2028-03-01	2028-02-28T10:00
+es	event	el 29 de febrero	date=2032-02-29	2028-03-01T10:00
+es	event	el 31	date=2026-12-31	2026-11-30T10:00
+es	alarm	a las 7 de la tarde	date=2026-11-05;time=19:00	2026-11-04T19:00
