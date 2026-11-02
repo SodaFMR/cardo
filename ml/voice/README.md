@@ -116,3 +116,87 @@ Also not included:
    `espeakng-loader` + `phonemizer-fork` resolve for Python 3.12. This decides whether Piper/Kokoro Spanish can ship in an app.
 2. Kokoro v1.0 in the sherpa packaging has only one Spanish voice.
 3. Whisper, Canary, Parakeet, FastConformer and KWS models load with 2.0.1; Whisper tiny int8 transcribed its sample wav.
+
+## Test fixtures (Task 2)
+
+Everything lands in `out/fixtures/` (git-ignored; ~4.4 GB, plus ~0.13 GB noise in `out/noise/`). Fixed seeds, resumable.
+
+```
+uv run python -m cardo_voice.corpora            # LibriSpeech dev/test-clean, MLS Spanish dev+test subset, DEMAND noise
+uv run python -m cardo_voice.synth prepare      # fixture-only voices (+ Kokoro, Whisper small)
+uv run python -m cardo_voice.synth sanity       # render every voice, transcribe with Whisper small, write voice_sanity.json
+uv run python -m cardo_voice.synth noise        # babble + TV-like tracks
+uv run python -m cardo_voice.synth clips        # positives, hard negatives, commands (+ noisy copies); ~30 min on 6 cores
+uv run python -m cardo_voice.synth manifest     # positives.jsonl, negatives.jsonl, stats.json
+```
+
+Manifests (`out/fixtures/{positives,negatives}.jsonl`, one JSON object per line, `path` relative to `out/fixtures/`):
+`path, text, lang, speaker, snr, wake_end_s` plus `kind` (`positive`/`hard_negative`/`command`/`corpus`), `id`, `base_id`
+(the clean clip a noisy copy was made from), `voice`, `noise`/`noise_type`, `pause_ms`, `wake_text`, `wake_start_s`,
+`command_start_s`, `speed`, `pitch_st`, `duration_s`. `snr` is null for clean clips, `wake_end_s` null for negatives.
+Audio is 16 kHz mono PCM16 wav. `stats.json` has the counts (per lang / kind / SNR), hours, speakers and licences.
+
+- **Positives**: 1,600 clean clips per language, plus a copy at 20, 10 and 5 dB each (12,800 files). `lead-in (0.5-1.5 s of
+  -80..-65 dBFS room tone) + wake + pause + command + tail`; the wake phrase and the command are rendered separately, so
+  `wake_end_s` is the exact sample boundary (checked by transcribing the two halves with Whisper small). Pause is 0 ms for
+  25% of clips (run-together "Cardoponuntemporizador"), else 50-400 ms in 50 ms steps. EN: "Cardo"/"Hey Cardo"; ES:
+  "Cardo" 55% / "Oye Cardo" 35% / "Hey Cardo" 10%. Commands come from `data/commands/*.txt`.
+- **Negatives**: LibriSpeech dev-clean + test-clean (10.79 h, CC BY 4.0, 80 speakers) and a seeded 10.00 h subset of MLS
+  Spanish dev+test (CC BY 4.0, 40 speakers), 23.3 h in all with synthesized ones; every hard-negative line x 20 speakers
+  (a bare word such as "Ricardo" is rendered in both languages), every command without the wake word. Each synthesized
+  negative also has one noisy copy (SNR cycling 20/10/5). The read-speech corpora are clean only.
+- **Noise** (`mix.mix(clean, noise, snr_db)`): SNR = active-speech power of the clean clip (25 ms frames within 35 dB of the
+  loudest) over the full power of the noise segment; noise is looped/cropped; if the sum would clip, speech and noise are
+  scaled together (SNR preserved). Sources: generated pink and brown noise; DEMAND cafe (PCAFETER), street traffic
+  (STRAFFIC), car (TCAR), living room (DLIVING), town square (SPSQUARE), 16 kHz, channels 1 and 9, licence CC BY 4.0
+  per Zenodo record 1227121 (the original DEMAND release was CC BY-SA 3.0; attribution to Thiemann, Ito and Vincent);
+  `babble` (4-5 overlapped synthetic talkers, 40 s) and `tv` (two synthetic talkers in turn, band-limited 250-5500 Hz,
+  soft-clipped, over a synthetic chord bed, 60 s), 8 + 4 tracks per language. A babble/TV track is only chosen if it does
+  not contain the clip's own voice. Each noisy copy's noise type rotates over the nine types, so every SNR sees all of them.
+
+### Speakers, and how many are real
+
+A *pair* is (voice, speaker id); a *speaker* in the manifest is a pair plus a fixed (pitch shift, base speed) variant,
+`<voice>[:<sid>]@p<pitch>s<speed>` (pitch within +-2 semitones, speed 0.85-1.2, +-3% jitter per clip). Variants are
+used only where a language lacks 60 pairs.
+
+| | EN | ES |
+|---|---|---|
+| true (voice, sid) pairs | 122 | **16** |
+| distinct TTS voices/models (Kokoro voices counted singly) | 34 | **6** |
+| speaker-variants used (target >= 60) | 122 (1 per pair) | 80 (5 per pair) |
+
+EN pairs: Kokoro 27 voices, Piper libritts_r 40 of 904 speakers, vctk 30 of 109, aru 12, three single-speaker Piper voices,
+Supertonic 10. ES pairs: Supertonic 10 styles (one model), Piper sharvard 2, carlfm, daniela, Kokoro em_alex, em_santa.
+So the Spanish fixtures hold **16 real voices from 6 models, and 10 of the 16 are one TTS model**; the other 64 ES speaker-variants are
+pitch/speed shifts of those. The Spanish wake-word recall numbers therefore under-represent speaker diversity.
+Hard negatives use 20 consecutive speaker-variants (variant-major order), 16 distinct pairs in Spanish.
+
+Fixture-only voices (never in `candidates.json`; `cardo_voice/fixture_voices.json`):
+
+| voice | licence |
+|---|---|
+| Piper es_ES-carlfm-x_low | Public domain |
+| Piper es_AR-daniela-high | CC BY-SA 4.0 (fine-tuned from the Blizzard-licensed lessac checkpoint) |
+| Supertonic 3 (sherpa int8 build), EN+ES | OpenRAIL-M weights, MIT code |
+| Piper es_MX-ald-medium (Unlicense) | fetched but **excluded**: Whisper-small mean WER 0.69 on four sentences (> 0.6 gate) |
+| rhasspy es_ES-mls_9972-low / mls_10246-low (CC BY 4.0) | tried and dropped: converted by hand for sherpa, mean WER about 1.9, unintelligible |
+
+Everything else used is a Task 1 candidate (Kokoro Apache-2.0, Piper libritts_r / vctk / aru CC BY 4.0, kathleen / reza_ibrahim
+CC0, sam Apache-2.0, sharvard CC BY 3.0). libritts-high is skipped (same speakers as libritts_r).
+
+**Held-back ship pool** (`synth.HELD_BACK`; fixtures and noise never use these): EN `kokoro/af_heart`,
+`piper/en_GB-alba-medium`, `piper/en_US-joe-medium`; ES `kokoro/ef_dora`, `piper/es_ES-davefx-medium`,
+`piper/es_MX-voice-high`. Chosen from the model cards and community listening notes, not measured. If Task 5 ships a voice
+outside this list, drop its clips with `voice_of(row["speaker"]) == <voice id>` (equivalently, the `speaker` string starts
+with the voice id: `kokoro/af_bella`, `piper/en_US-libritts_r-medium:`, ...).
+
+### Phonemes
+
+sherpa-onnx 2.0.1 has no espeak-ng, so `synth.py` phonemizes with espeak-ng 1.52 (`phonemizer-fork` + `espeakng-loader`) and
+passes `GenerationConfig.phoneme_codepoints`. Piper: the voice's own espeak voice from its `.onnx.json`, NFD-normalised,
+characters not in `tokens.txt` dropped (only the Spanish `¿`). Kokoro ES: espeak `es` as is; Kokoro EN: espeak `en-us`/`en-gb`
+mapped to Kokoro's set (`eɪ`->`A`, `aɪ`->`I`, `oʊ`->`O`, `aʊ`->`W`, `ɔɪ`->`Y`, `tʃ`->`ʧ`, `ɚ`->`əɹ`, no length marks), because the
+lexicon route silently skips unknown words. Supertonic takes plain text plus `extra={"lang": ...}`. `synth sanity` checks all of it:
+every EN voice scores mean WER <= 0.13 with Whisper small, ES voices 0.06-0.46.
+Whisper often hears a lone "Cardo" as "Carlos"/"Carto"; the wake phrase is a short, hard word for small TTS voices.

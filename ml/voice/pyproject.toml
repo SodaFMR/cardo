@@ -4,8 +4,13 @@ version = "0.1.0"
 description = "Host-side bench for Cardo's wake word / ASR / TTS bake-off (not shipped)"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "espeakng-loader>=0.2.4",
     "numpy>=2.5.4",
+    "phonemizer-fork>=3.3.2",
+    "pyarrow>=26.0.0",
+    "scipy>=1.18.1",
     "sherpa-onnx==2.0.1",
+    "soundfile>=0.14.0",
 ]
 
 [dependency-groups]
