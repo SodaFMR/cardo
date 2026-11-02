@@ -18,8 +18,11 @@ data class DateTimeValue(
 )
 
 /**
- * Where the phrase will be used. Every rule in [DateTimeParser] is context independent (a time
- * without a date always gets its next future date), so the context does not change the result; it
- * exists so callers state their intent and the rules can diverge later without an API change.
+ * Where the phrase will be used. It only matters for an ambiguous 12-hour time (1-12, no am/pm, no
+ * day-part) on a date other than today or with a recurrence, where "now" cannot choose between am and pm:
+ *  - [ALARM]: am, except 12 which is noon ("tomorrow at 3" -> 03:00).
+ *  - [REMINDER], [EVENT], [QUERY]: 7-11 am, 12 noon, 1-6 pm ("tomorrow at 3" -> 15:00).
+ *
+ * Times with no date, or dated today, always take the next future occurrence, in every context.
  */
 enum class TimeContext { ALARM, REMINDER, EVENT, QUERY }

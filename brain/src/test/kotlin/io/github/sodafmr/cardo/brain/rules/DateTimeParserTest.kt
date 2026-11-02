@@ -88,11 +88,16 @@ class DateTimeParserTest {
     }
 
     @Test
-    fun contextNeverChangesTheResult() {
+    fun contextOnlyPicksAmOrPmForAmbiguousHoursOnOtherDays() {
+        // REMINDER, EVENT and QUERY always agree; ALARM may differ from them only in the time of day.
         val failures = cases.mapNotNull { c ->
             val parser = parserAt(c.now)
-            val results = TimeContext.entries.map { parser.parse(c.input, c.lang, it)?.let(::format) }
-            if (results.distinct().size == 1) null else "${c.lang} '${c.input}' -> $results"
+            fun at(context: TimeContext) = parser.parse(c.input, c.lang, context)
+            val others = listOf(TimeContext.REMINDER, TimeContext.EVENT, TimeContext.QUERY).map { at(it)?.let(::format) }
+            val alarm = at(TimeContext.ALARM)
+            val sameShape = (alarm == null) == (others[0] == null) &&
+                (alarm == null || at(TimeContext.REMINDER)!!.copy(time = alarm.time) == alarm)
+            if (others.distinct().size == 1 && sameShape) null else "${c.lang} '${c.input}' -> alarm=$alarm others=$others"
         }
         assertTrue(failures.isEmpty(), "${failures.size} context-dependent rows:\n" + failures.joinToString("\n"))
     }

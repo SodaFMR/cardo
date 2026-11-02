@@ -145,8 +145,8 @@ en	alarm	at 7 o'clock tonight	date=2026-11-04;time=19:00
 en	event	tomorrow at 7	date=2026-11-05;time=07:00
 en	event	tomorrow at 7 pm	date=2026-11-05;time=19:00
 en	event	tomorrow at 7:30	date=2026-11-05;time=07:30
-en	event	tomorrow at 3	date=2026-11-05;time=03:00
-en	event	tomorrow at 12	date=2026-11-05;time=00:00
+en	event	tomorrow at 3	date=2026-11-05;time=15:00
+en	event	tomorrow at 12	date=2026-11-05;time=12:00
 en	event	tomorrow at 12 pm	date=2026-11-05;time=12:00
 en	event	tomorrow at noon	date=2026-11-05;time=12:00
 en	event	tomorrow at midnight	date=2026-11-06;time=00:00
@@ -166,7 +166,7 @@ en	event	next monday at 8	date=2026-11-09;time=08:00
 en	event	next monday at 8 am	date=2026-11-09;time=08:00
 en	event	november 12 at 9	date=2026-11-12;time=09:00
 en	event	november 12 at 9 pm	date=2026-11-12;time=21:00
-en	event	day after tomorrow at 6	date=2026-11-06;time=06:00
+en	event	day after tomorrow at 6	date=2026-11-06;time=18:00
 en	event	the day after tomorrow at noon	date=2026-11-06;time=12:00
 en	event	at 7 tomorrow	date=2026-11-05;time=07:00
 en	event	7 pm tomorrow	date=2026-11-05;time=19:00
@@ -904,3 +904,371 @@ es	event	pasado mañana	date=2028-03-01	2028-02-28T10:00
 es	event	el 29 de febrero	date=2032-02-29	2028-03-01T10:00
 es	event	el 31	date=2026-12-31	2026-11-30T10:00
 es	alarm	a las 7 de la tarde	date=2026-11-05;time=19:00	2026-11-04T19:00
+en	alarm	tomorrow at 1	date=2026-11-05;time=01:00
+es	alarm	mañana a las 1	date=2026-11-05;time=01:00
+en	alarm	tomorrow at 2	date=2026-11-05;time=02:00
+es	alarm	mañana a las 2	date=2026-11-05;time=02:00
+en	alarm	tomorrow at 3	date=2026-11-05;time=03:00
+es	alarm	mañana a las 3	date=2026-11-05;time=03:00
+en	alarm	tomorrow at 4	date=2026-11-05;time=04:00
+es	alarm	mañana a las 4	date=2026-11-05;time=04:00
+en	alarm	tomorrow at 5	date=2026-11-05;time=05:00
+es	alarm	mañana a las 5	date=2026-11-05;time=05:00
+en	alarm	tomorrow at 6	date=2026-11-05;time=06:00
+es	alarm	mañana a las 6	date=2026-11-05;time=06:00
+en	alarm	tomorrow at 7	date=2026-11-05;time=07:00
+es	alarm	mañana a las 7	date=2026-11-05;time=07:00
+en	alarm	tomorrow at 8	date=2026-11-05;time=08:00
+es	alarm	mañana a las 8	date=2026-11-05;time=08:00
+en	alarm	tomorrow at 9	date=2026-11-05;time=09:00
+es	alarm	mañana a las 9	date=2026-11-05;time=09:00
+en	alarm	tomorrow at 10	date=2026-11-05;time=10:00
+es	alarm	mañana a las 10	date=2026-11-05;time=10:00
+en	alarm	tomorrow at 11	date=2026-11-05;time=11:00
+es	alarm	mañana a las 11	date=2026-11-05;time=11:00
+en	alarm	tomorrow at 12	date=2026-11-05;time=12:00
+es	alarm	mañana a las 12	date=2026-11-05;time=12:00
+en	alarm	friday at 3	date=2026-11-06;time=03:00
+es	alarm	el viernes a las 3	date=2026-11-06;time=03:00
+en	alarm	every day at 3	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=03:00
+es	alarm	todos los días a las 3	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=03:00
+en	alarm	friday at 6	date=2026-11-06;time=06:00
+es	alarm	el viernes a las 6	date=2026-11-06;time=06:00
+en	alarm	every day at 6	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=06:00
+es	alarm	todos los días a las 6	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=06:00
+en	alarm	friday at 7	date=2026-11-06;time=07:00
+es	alarm	el viernes a las 7	date=2026-11-06;time=07:00
+en	alarm	every day at 7	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=07:00
+es	alarm	todos los días a las 7	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=07:00
+en	alarm	friday at 11	date=2026-11-06;time=11:00
+es	alarm	el viernes a las 11	date=2026-11-06;time=11:00
+en	alarm	every day at 11	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=11:00
+es	alarm	todos los días a las 11	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=11:00
+en	alarm	friday at 12	date=2026-11-06;time=12:00
+es	alarm	el viernes a las 12	date=2026-11-06;time=12:00
+en	alarm	every day at 12	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=12:00
+es	alarm	todos los días a las 12	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=12:00
+en	alarm	november 12 at 3	date=2026-11-12;time=03:00
+es	alarm	el 12 de noviembre a las 3	date=2026-11-12;time=03:00
+en	alarm	november 12 at 9	date=2026-11-12;time=09:00
+es	alarm	el 12 de noviembre a las 9	date=2026-11-12;time=09:00
+en	alarm	november 12 at 12	date=2026-11-12;time=12:00
+es	alarm	el 12 de noviembre a las 12	date=2026-11-12;time=12:00
+en	alarm	every weekday at 6:45	days=MON,TUE,WED,THU,FRI;time=06:45
+es	alarm	entre semana a las 6:45	days=MON,TUE,WED,THU,FRI;time=06:45
+en	alarm	every monday at 5:30	days=MON;time=05:30
+es	alarm	cada lunes a las 5 y media	days=MON;time=05:30
+en	alarm	tomorrow at half past three	date=2026-11-05;time=03:30
+es	alarm	mañana a las tres y media	date=2026-11-05;time=03:30
+en	alarm	tomorrow at quarter to seven	date=2026-11-05;time=06:45
+es	alarm	mañana a las siete menos cuarto	date=2026-11-05;time=06:45
+en	alarm	friday at 12:30	date=2026-11-06;time=12:30
+en	alarm	every day at noon	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=12:00
+en	alarm	tomorrow at 3 pm	date=2026-11-05;time=15:00
+en	alarm	tomorrow at 3 am	date=2026-11-05;time=03:00
+en	alarm	tomorrow at 15:00	date=2026-11-05;time=15:00
+en	alarm	tomorrow at 03:00	date=2026-11-05;time=03:00
+en	alarm	tomorrow at 3 in the afternoon	date=2026-11-05;time=15:00
+en	alarm	tomorrow at 12 am	date=2026-11-05;time=00:00
+en	alarm	tomorrow at noon	date=2026-11-05;time=12:00
+es	alarm	mañana a las 3 de la tarde	date=2026-11-05;time=15:00
+es	alarm	mañana a las 3 de la madrugada	date=2026-11-05;time=03:00
+es	alarm	mañana a las 15:00	date=2026-11-05;time=15:00
+es	alarm	mañana a las 03:00	date=2026-11-05;time=03:00
+es	alarm	mañana a las 12 de la noche	date=2026-11-05;time=00:00
+en	alarm	today at 3	date=2026-11-04;time=15:00
+es	alarm	hoy a las 3	date=2026-11-04;time=15:00
+en	alarm	at 3	date=2026-11-04;time=15:00
+es	alarm	a las 3	date=2026-11-04;time=15:00
+en	alarm	today at 7	date=2026-11-04;time=19:00
+es	alarm	hoy a las 7	date=2026-11-04;time=19:00
+en	alarm	at 7	date=2026-11-04;time=19:00
+es	alarm	a las 7	date=2026-11-04;time=19:00
+en	alarm	today at 10	date=2026-11-04;time=22:00
+es	alarm	hoy a las 10	date=2026-11-04;time=22:00
+en	alarm	at 10	date=2026-11-04;time=22:00
+es	alarm	a las 10	date=2026-11-04;time=22:00
+en	alarm	today at 11	date=2026-11-04;time=11:00
+es	alarm	hoy a las 11	date=2026-11-04;time=11:00
+en	alarm	at 11	date=2026-11-04;time=11:00
+es	alarm	a las 11	date=2026-11-04;time=11:00
+en	alarm	today at 12	date=2026-11-04;time=12:00
+es	alarm	hoy a las 12	date=2026-11-04;time=12:00
+en	alarm	at 12	date=2026-11-04;time=12:00
+es	alarm	a las 12	date=2026-11-04;time=12:00
+en	reminder	tomorrow at 1	date=2026-11-05;time=13:00
+es	reminder	mañana a las 1	date=2026-11-05;time=13:00
+en	reminder	tomorrow at 2	date=2026-11-05;time=14:00
+es	reminder	mañana a las 2	date=2026-11-05;time=14:00
+en	reminder	tomorrow at 3	date=2026-11-05;time=15:00
+es	reminder	mañana a las 3	date=2026-11-05;time=15:00
+en	reminder	tomorrow at 4	date=2026-11-05;time=16:00
+es	reminder	mañana a las 4	date=2026-11-05;time=16:00
+en	reminder	tomorrow at 5	date=2026-11-05;time=17:00
+es	reminder	mañana a las 5	date=2026-11-05;time=17:00
+en	reminder	tomorrow at 6	date=2026-11-05;time=18:00
+es	reminder	mañana a las 6	date=2026-11-05;time=18:00
+en	reminder	tomorrow at 7	date=2026-11-05;time=07:00
+es	reminder	mañana a las 7	date=2026-11-05;time=07:00
+en	reminder	tomorrow at 8	date=2026-11-05;time=08:00
+es	reminder	mañana a las 8	date=2026-11-05;time=08:00
+en	reminder	tomorrow at 9	date=2026-11-05;time=09:00
+es	reminder	mañana a las 9	date=2026-11-05;time=09:00
+en	reminder	tomorrow at 10	date=2026-11-05;time=10:00
+es	reminder	mañana a las 10	date=2026-11-05;time=10:00
+en	reminder	tomorrow at 11	date=2026-11-05;time=11:00
+es	reminder	mañana a las 11	date=2026-11-05;time=11:00
+en	reminder	tomorrow at 12	date=2026-11-05;time=12:00
+es	reminder	mañana a las 12	date=2026-11-05;time=12:00
+en	reminder	friday at 3	date=2026-11-06;time=15:00
+es	reminder	el viernes a las 3	date=2026-11-06;time=15:00
+en	reminder	every day at 3	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=15:00
+es	reminder	todos los días a las 3	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=15:00
+en	reminder	friday at 6	date=2026-11-06;time=18:00
+es	reminder	el viernes a las 6	date=2026-11-06;time=18:00
+en	reminder	every day at 6	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=18:00
+es	reminder	todos los días a las 6	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=18:00
+en	reminder	friday at 7	date=2026-11-06;time=07:00
+es	reminder	el viernes a las 7	date=2026-11-06;time=07:00
+en	reminder	every day at 7	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=07:00
+es	reminder	todos los días a las 7	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=07:00
+en	reminder	friday at 11	date=2026-11-06;time=11:00
+es	reminder	el viernes a las 11	date=2026-11-06;time=11:00
+en	reminder	every day at 11	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=11:00
+es	reminder	todos los días a las 11	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=11:00
+en	reminder	friday at 12	date=2026-11-06;time=12:00
+es	reminder	el viernes a las 12	date=2026-11-06;time=12:00
+en	reminder	every day at 12	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=12:00
+es	reminder	todos los días a las 12	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=12:00
+en	reminder	november 12 at 3	date=2026-11-12;time=15:00
+es	reminder	el 12 de noviembre a las 3	date=2026-11-12;time=15:00
+en	reminder	november 12 at 9	date=2026-11-12;time=09:00
+es	reminder	el 12 de noviembre a las 9	date=2026-11-12;time=09:00
+en	reminder	november 12 at 12	date=2026-11-12;time=12:00
+es	reminder	el 12 de noviembre a las 12	date=2026-11-12;time=12:00
+en	reminder	every weekday at 6:45	days=MON,TUE,WED,THU,FRI;time=18:45
+es	reminder	entre semana a las 6:45	days=MON,TUE,WED,THU,FRI;time=18:45
+en	reminder	every monday at 5:30	days=MON;time=17:30
+es	reminder	cada lunes a las 5 y media	days=MON;time=17:30
+en	reminder	tomorrow at half past three	date=2026-11-05;time=15:30
+es	reminder	mañana a las tres y media	date=2026-11-05;time=15:30
+en	reminder	tomorrow at quarter to seven	date=2026-11-05;time=18:45
+es	reminder	mañana a las siete menos cuarto	date=2026-11-05;time=18:45
+en	reminder	friday at 12:30	date=2026-11-06;time=12:30
+en	reminder	every day at noon	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=12:00
+en	reminder	tomorrow at 3 pm	date=2026-11-05;time=15:00
+en	reminder	tomorrow at 3 am	date=2026-11-05;time=03:00
+en	reminder	tomorrow at 15:00	date=2026-11-05;time=15:00
+en	reminder	tomorrow at 03:00	date=2026-11-05;time=03:00
+en	reminder	tomorrow at 3 in the afternoon	date=2026-11-05;time=15:00
+en	reminder	tomorrow at 12 am	date=2026-11-05;time=00:00
+en	reminder	tomorrow at noon	date=2026-11-05;time=12:00
+es	reminder	mañana a las 3 de la tarde	date=2026-11-05;time=15:00
+es	reminder	mañana a las 3 de la madrugada	date=2026-11-05;time=03:00
+es	reminder	mañana a las 15:00	date=2026-11-05;time=15:00
+es	reminder	mañana a las 03:00	date=2026-11-05;time=03:00
+es	reminder	mañana a las 12 de la noche	date=2026-11-05;time=00:00
+en	reminder	today at 3	date=2026-11-04;time=15:00
+es	reminder	hoy a las 3	date=2026-11-04;time=15:00
+en	reminder	at 3	date=2026-11-04;time=15:00
+es	reminder	a las 3	date=2026-11-04;time=15:00
+en	reminder	today at 7	date=2026-11-04;time=19:00
+es	reminder	hoy a las 7	date=2026-11-04;time=19:00
+en	reminder	at 7	date=2026-11-04;time=19:00
+es	reminder	a las 7	date=2026-11-04;time=19:00
+en	reminder	today at 10	date=2026-11-04;time=22:00
+es	reminder	hoy a las 10	date=2026-11-04;time=22:00
+en	reminder	at 10	date=2026-11-04;time=22:00
+es	reminder	a las 10	date=2026-11-04;time=22:00
+en	reminder	today at 11	date=2026-11-04;time=11:00
+es	reminder	hoy a las 11	date=2026-11-04;time=11:00
+en	reminder	at 11	date=2026-11-04;time=11:00
+es	reminder	a las 11	date=2026-11-04;time=11:00
+en	reminder	today at 12	date=2026-11-04;time=12:00
+es	reminder	hoy a las 12	date=2026-11-04;time=12:00
+en	reminder	at 12	date=2026-11-04;time=12:00
+es	reminder	a las 12	date=2026-11-04;time=12:00
+en	event	tomorrow at 1	date=2026-11-05;time=13:00
+es	event	mañana a las 1	date=2026-11-05;time=13:00
+en	event	tomorrow at 2	date=2026-11-05;time=14:00
+es	event	mañana a las 2	date=2026-11-05;time=14:00
+en	event	tomorrow at 3	date=2026-11-05;time=15:00
+es	event	mañana a las 3	date=2026-11-05;time=15:00
+en	event	tomorrow at 4	date=2026-11-05;time=16:00
+es	event	mañana a las 4	date=2026-11-05;time=16:00
+en	event	tomorrow at 5	date=2026-11-05;time=17:00
+es	event	mañana a las 5	date=2026-11-05;time=17:00
+en	event	tomorrow at 6	date=2026-11-05;time=18:00
+es	event	mañana a las 6	date=2026-11-05;time=18:00
+en	event	tomorrow at 7	date=2026-11-05;time=07:00
+es	event	mañana a las 7	date=2026-11-05;time=07:00
+en	event	tomorrow at 8	date=2026-11-05;time=08:00
+es	event	mañana a las 8	date=2026-11-05;time=08:00
+en	event	tomorrow at 9	date=2026-11-05;time=09:00
+es	event	mañana a las 9	date=2026-11-05;time=09:00
+en	event	tomorrow at 10	date=2026-11-05;time=10:00
+es	event	mañana a las 10	date=2026-11-05;time=10:00
+en	event	tomorrow at 11	date=2026-11-05;time=11:00
+es	event	mañana a las 11	date=2026-11-05;time=11:00
+en	event	tomorrow at 12	date=2026-11-05;time=12:00
+es	event	mañana a las 12	date=2026-11-05;time=12:00
+en	event	friday at 3	date=2026-11-06;time=15:00
+es	event	el viernes a las 3	date=2026-11-06;time=15:00
+en	event	every day at 3	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=15:00
+es	event	todos los días a las 3	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=15:00
+en	event	friday at 6	date=2026-11-06;time=18:00
+es	event	el viernes a las 6	date=2026-11-06;time=18:00
+en	event	every day at 6	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=18:00
+es	event	todos los días a las 6	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=18:00
+en	event	friday at 7	date=2026-11-06;time=07:00
+es	event	el viernes a las 7	date=2026-11-06;time=07:00
+en	event	every day at 7	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=07:00
+es	event	todos los días a las 7	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=07:00
+en	event	friday at 11	date=2026-11-06;time=11:00
+es	event	el viernes a las 11	date=2026-11-06;time=11:00
+en	event	every day at 11	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=11:00
+es	event	todos los días a las 11	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=11:00
+en	event	friday at 12	date=2026-11-06;time=12:00
+es	event	el viernes a las 12	date=2026-11-06;time=12:00
+en	event	every day at 12	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=12:00
+es	event	todos los días a las 12	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=12:00
+en	event	november 12 at 3	date=2026-11-12;time=15:00
+es	event	el 12 de noviembre a las 3	date=2026-11-12;time=15:00
+en	event	november 12 at 9	date=2026-11-12;time=09:00
+es	event	el 12 de noviembre a las 9	date=2026-11-12;time=09:00
+en	event	november 12 at 12	date=2026-11-12;time=12:00
+es	event	el 12 de noviembre a las 12	date=2026-11-12;time=12:00
+en	event	every weekday at 6:45	days=MON,TUE,WED,THU,FRI;time=18:45
+es	event	entre semana a las 6:45	days=MON,TUE,WED,THU,FRI;time=18:45
+en	event	every monday at 5:30	days=MON;time=17:30
+es	event	cada lunes a las 5 y media	days=MON;time=17:30
+en	event	tomorrow at half past three	date=2026-11-05;time=15:30
+es	event	mañana a las tres y media	date=2026-11-05;time=15:30
+en	event	tomorrow at quarter to seven	date=2026-11-05;time=18:45
+es	event	mañana a las siete menos cuarto	date=2026-11-05;time=18:45
+en	event	friday at 12:30	date=2026-11-06;time=12:30
+en	event	every day at noon	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=12:00
+en	event	tomorrow at 3 pm	date=2026-11-05;time=15:00
+en	event	tomorrow at 3 am	date=2026-11-05;time=03:00
+en	event	tomorrow at 15:00	date=2026-11-05;time=15:00
+en	event	tomorrow at 03:00	date=2026-11-05;time=03:00
+en	event	tomorrow at 3 in the afternoon	date=2026-11-05;time=15:00
+en	event	tomorrow at 12 am	date=2026-11-05;time=00:00
+en	event	tomorrow at noon	date=2026-11-05;time=12:00
+es	event	mañana a las 3 de la tarde	date=2026-11-05;time=15:00
+es	event	mañana a las 3 de la madrugada	date=2026-11-05;time=03:00
+es	event	mañana a las 15:00	date=2026-11-05;time=15:00
+es	event	mañana a las 03:00	date=2026-11-05;time=03:00
+es	event	mañana a las 12 de la noche	date=2026-11-05;time=00:00
+en	event	today at 3	date=2026-11-04;time=15:00
+es	event	hoy a las 3	date=2026-11-04;time=15:00
+en	event	at 3	date=2026-11-04;time=15:00
+es	event	a las 3	date=2026-11-04;time=15:00
+en	event	today at 7	date=2026-11-04;time=19:00
+es	event	hoy a las 7	date=2026-11-04;time=19:00
+en	event	at 7	date=2026-11-04;time=19:00
+es	event	a las 7	date=2026-11-04;time=19:00
+en	event	today at 10	date=2026-11-04;time=22:00
+es	event	hoy a las 10	date=2026-11-04;time=22:00
+en	event	at 10	date=2026-11-04;time=22:00
+es	event	a las 10	date=2026-11-04;time=22:00
+en	event	today at 11	date=2026-11-04;time=11:00
+es	event	hoy a las 11	date=2026-11-04;time=11:00
+en	event	at 11	date=2026-11-04;time=11:00
+es	event	a las 11	date=2026-11-04;time=11:00
+en	event	today at 12	date=2026-11-04;time=12:00
+es	event	hoy a las 12	date=2026-11-04;time=12:00
+en	event	at 12	date=2026-11-04;time=12:00
+es	event	a las 12	date=2026-11-04;time=12:00
+en	query	tomorrow at 1	date=2026-11-05;time=13:00
+es	query	mañana a las 1	date=2026-11-05;time=13:00
+en	query	tomorrow at 2	date=2026-11-05;time=14:00
+es	query	mañana a las 2	date=2026-11-05;time=14:00
+en	query	tomorrow at 3	date=2026-11-05;time=15:00
+es	query	mañana a las 3	date=2026-11-05;time=15:00
+en	query	tomorrow at 4	date=2026-11-05;time=16:00
+es	query	mañana a las 4	date=2026-11-05;time=16:00
+en	query	tomorrow at 5	date=2026-11-05;time=17:00
+es	query	mañana a las 5	date=2026-11-05;time=17:00
+en	query	tomorrow at 6	date=2026-11-05;time=18:00
+es	query	mañana a las 6	date=2026-11-05;time=18:00
+en	query	tomorrow at 7	date=2026-11-05;time=07:00
+es	query	mañana a las 7	date=2026-11-05;time=07:00
+en	query	tomorrow at 8	date=2026-11-05;time=08:00
+es	query	mañana a las 8	date=2026-11-05;time=08:00
+en	query	tomorrow at 9	date=2026-11-05;time=09:00
+es	query	mañana a las 9	date=2026-11-05;time=09:00
+en	query	tomorrow at 10	date=2026-11-05;time=10:00
+es	query	mañana a las 10	date=2026-11-05;time=10:00
+en	query	tomorrow at 11	date=2026-11-05;time=11:00
+es	query	mañana a las 11	date=2026-11-05;time=11:00
+en	query	tomorrow at 12	date=2026-11-05;time=12:00
+es	query	mañana a las 12	date=2026-11-05;time=12:00
+en	query	friday at 3	date=2026-11-06;time=15:00
+es	query	el viernes a las 3	date=2026-11-06;time=15:00
+en	query	every day at 3	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=15:00
+es	query	todos los días a las 3	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=15:00
+en	query	friday at 6	date=2026-11-06;time=18:00
+es	query	el viernes a las 6	date=2026-11-06;time=18:00
+en	query	every day at 6	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=18:00
+es	query	todos los días a las 6	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=18:00
+en	query	friday at 7	date=2026-11-06;time=07:00
+es	query	el viernes a las 7	date=2026-11-06;time=07:00
+en	query	every day at 7	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=07:00
+es	query	todos los días a las 7	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=07:00
+en	query	friday at 11	date=2026-11-06;time=11:00
+es	query	el viernes a las 11	date=2026-11-06;time=11:00
+en	query	every day at 11	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=11:00
+es	query	todos los días a las 11	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=11:00
+en	query	friday at 12	date=2026-11-06;time=12:00
+es	query	el viernes a las 12	date=2026-11-06;time=12:00
+en	query	every day at 12	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=12:00
+es	query	todos los días a las 12	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=12:00
+en	query	november 12 at 3	date=2026-11-12;time=15:00
+es	query	el 12 de noviembre a las 3	date=2026-11-12;time=15:00
+en	query	november 12 at 9	date=2026-11-12;time=09:00
+es	query	el 12 de noviembre a las 9	date=2026-11-12;time=09:00
+en	query	november 12 at 12	date=2026-11-12;time=12:00
+es	query	el 12 de noviembre a las 12	date=2026-11-12;time=12:00
+en	query	every weekday at 6:45	days=MON,TUE,WED,THU,FRI;time=18:45
+es	query	entre semana a las 6:45	days=MON,TUE,WED,THU,FRI;time=18:45
+en	query	every monday at 5:30	days=MON;time=17:30
+es	query	cada lunes a las 5 y media	days=MON;time=17:30
+en	query	tomorrow at half past three	date=2026-11-05;time=15:30
+es	query	mañana a las tres y media	date=2026-11-05;time=15:30
+en	query	tomorrow at quarter to seven	date=2026-11-05;time=18:45
+es	query	mañana a las siete menos cuarto	date=2026-11-05;time=18:45
+en	query	friday at 12:30	date=2026-11-06;time=12:30
+en	query	every day at noon	days=MON,TUE,WED,THU,FRI,SAT,SUN;time=12:00
+en	query	tomorrow at 3 pm	date=2026-11-05;time=15:00
+en	query	tomorrow at 3 am	date=2026-11-05;time=03:00
+en	query	tomorrow at 15:00	date=2026-11-05;time=15:00
+en	query	tomorrow at 03:00	date=2026-11-05;time=03:00
+en	query	tomorrow at 3 in the afternoon	date=2026-11-05;time=15:00
+en	query	tomorrow at 12 am	date=2026-11-05;time=00:00
+en	query	tomorrow at noon	date=2026-11-05;time=12:00
+es	query	mañana a las 3 de la tarde	date=2026-11-05;time=15:00
+es	query	mañana a las 3 de la madrugada	date=2026-11-05;time=03:00
+es	query	mañana a las 15:00	date=2026-11-05;time=15:00
+es	query	mañana a las 03:00	date=2026-11-05;time=03:00
+es	query	mañana a las 12 de la noche	date=2026-11-05;time=00:00
+en	query	today at 3	date=2026-11-04;time=15:00
+es	query	hoy a las 3	date=2026-11-04;time=15:00
+en	query	at 3	date=2026-11-04;time=15:00
+es	query	a las 3	date=2026-11-04;time=15:00
+en	query	today at 7	date=2026-11-04;time=19:00
+es	query	hoy a las 7	date=2026-11-04;time=19:00
+en	query	at 7	date=2026-11-04;time=19:00
+es	query	a las 7	date=2026-11-04;time=19:00
+en	query	today at 10	date=2026-11-04;time=22:00
+es	query	hoy a las 10	date=2026-11-04;time=22:00
+en	query	at 10	date=2026-11-04;time=22:00
+es	query	a las 10	date=2026-11-04;time=22:00
+en	query	today at 11	date=2026-11-04;time=11:00
+es	query	hoy a las 11	date=2026-11-04;time=11:00
+en	query	at 11	date=2026-11-04;time=11:00
+es	query	a las 11	date=2026-11-04;time=11:00
+en	query	today at 12	date=2026-11-04;time=12:00
+es	query	hoy a las 12	date=2026-11-04;time=12:00
+en	query	at 12	date=2026-11-04;time=12:00
+es	query	a las 12	date=2026-11-04;time=12:00

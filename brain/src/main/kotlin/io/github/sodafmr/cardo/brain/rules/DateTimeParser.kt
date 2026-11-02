@@ -23,9 +23,11 @@ import java.time.temporal.ChronoUnit
  *    it is still ahead, otherwise tomorrow ("a las 10" -> today 22:00). With a recurrence `date` stays null.
  *  - **12-hour ambiguity.** An hour 1-12 with no am/pm and no day-part (also "10:30", "half past seven",
  *    "a las siete y media") is the earliest future of h:mm and (h+12):mm; for 12 the candidates are 12:mm
- *    and 00:mm. With an explicit date the earliest of the two on that date that is still in the future
- *    wins, else the am one ("tomorrow at 7" -> 07:00, "tomorrow at 3" -> 03:00). With a recurrence there is
- *    no "now" to beat, so the am one is used ("every weekday at 6:45" -> 06:45), except 12 which is noon.
+ *    and 00:mm. That "next future occurrence" rule also covers an explicit date of today. On any other
+ *    explicit date, and with a recurrence, there is no "now" to beat and the [TimeContext] decides:
+ *    ALARM reads it as am (12 is noon): "tomorrow at 3" -> 03:00, "every weekday at 6:45" -> 06:45.
+ *    REMINDER, EVENT and QUERY read 7-11 as am, 12 as noon and 1-6 as pm: "tomorrow at 3" -> 15:00,
+ *    "tomorrow at 9" -> 09:00. See `contextReading`.
  *    A leading zero ("07:30") or an hour of 0 or 13+ is 24-hour and never ambiguous.
  *  - **Day-parts.** "7 pm", "7 de la tarde", "7 in the evening" -> 19:00; "de la manana"/"am" -> morning.
  *    A day-part alone uses the defaults: morning 09:00, afternoon 16:00, evening 19:00, tonight/night
@@ -43,11 +45,11 @@ import java.time.temporal.ChronoUnit
  *    weekday lists and ranges combine ("lunes y miercoles", "monday to friday"). "every morning" is daily
  *    plus the morning default.
  *
- * [TimeContext] does not influence any rule; see its KDoc.
+ * [TimeContext] only matters for the 12-hour ambiguity above; every other rule is context independent.
  */
 class DateTimeParser(private val clock: Clock) {
-    fun parse(text: String, lang: Lang, @Suppress("UNUSED_PARAMETER") context: TimeContext): DateTimeValue? =
-        guarded { Scan(RuleText.tokens(text), lang, LocalDateTime.now(clock)).run() }
+    fun parse(text: String, lang: Lang, context: TimeContext): DateTimeValue? =
+        guarded { Scan(RuleText.tokens(text), lang, context, LocalDateTime.now(clock)).run() }
 
     /**
      * Ranges for calendar queries: today/hoy, tomorrow/manana, "this week" (today..Sunday), "this weekend"
@@ -329,7 +331,12 @@ private sealed interface TimeSpec {
     object Midnight : TimeSpec
 }
 
-private class Scan(private val t: List<String>, private val lang: Lang, private val now: LocalDateTime) {
+private class Scan(
+    private val t: List<String>,
+    private val lang: Lang,
+    private val context: TimeContext,
+    private val now: LocalDateTime,
+) {
     private val w = wordsFor(lang)
     private val today: LocalDate = now.toLocalDate()
 
@@ -801,7 +808,7 @@ private class Scan(private val t: List<String>, private val lang: Lang, private 
             val time = when (spec) {
                 null -> null
                 is TimeSpec.Single -> spec.time
-                is TimeSpec.Either -> if (spec.first.hour == 0) spec.second else spec.first
+                is TimeSpec.Either -> contextReading(spec)
                 TimeSpec.Midnight -> LocalTime.MIDNIGHT
             }
             return DateTimeValue(null, time, Recurrence(recurrence), false)
@@ -812,10 +819,28 @@ private class Scan(private val t: List<String>, private val lang: Lang, private 
             is TimeSpec.Single -> if (d != null) d to spec.time else nextFuture(listOf(spec.time))
             is TimeSpec.Either -> {
                 val options = listOf(spec.first, spec.second)
-                if (d != null) d to (options.firstOrNull { d.atTime(it).isAfter(now) } ?: spec.first) else nextFuture(options)
+                when {
+                    d == null -> nextFuture(options)
+                    d == today -> d to (options.firstOrNull { d.atTime(it).isAfter(now) } ?: spec.first)
+                    else -> d to contextReading(spec)
+                }
             }
         }
         return DateTimeValue(resultDate, resultTime, Recurrence(emptySet()), false)
+    }
+
+    /**
+     * The one reading of an ambiguous hour when "now" cannot pick it (a date other than today, or a
+     * recurrence). ALARM: am, 12 is noon. Other contexts: 7-11 am, 12 noon, 1-6 pm.
+     */
+    private fun contextReading(spec: TimeSpec.Either): LocalTime {
+        val raw = if (spec.first.hour == 0) 12 else spec.first.hour
+        val hour24 = when {
+            raw == 12 -> 12
+            context == TimeContext.ALARM || raw >= 7 -> raw
+            else -> raw + 12
+        }
+        return spec.first.withHour(hour24)
     }
 
     /** The first of [options] (chronological) still ahead today, else the first one tomorrow. */
