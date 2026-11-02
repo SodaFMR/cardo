@@ -75,6 +75,7 @@ import io.github.sodafmr.cardo.brain.schema.UiAction
 import io.github.sodafmr.cardo.ui.flower.CardoFlower
 import io.github.sodafmr.cardo.ui.flower.FlowerFrame
 import io.github.sodafmr.cardo.ui.flower.FlowerState
+import io.github.sodafmr.cardo.ui.icons.CardoIcons
 import io.github.sodafmr.cardo.ui.panel.cards.CardHost
 import io.github.sodafmr.cardo.ui.panel.cards.InLanguage
 import io.github.sodafmr.cardo.ui.theme.CardoColors
@@ -332,9 +333,9 @@ private fun BottomControls(
                         .padding(bottom = ControlBottomMargin),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    CircleButton(PanelIcons.Keyboard, stringResource(R.string.panel_type_to_cardo), onType, enabled = enabled)
+                    CircleButton(CardoIcons.Keyboard, stringResource(R.string.panel_type_to_cardo), onType, enabled = enabled)
                     Spacer(Modifier.weight(1f))
-                    CircleButton(PanelIcons.Close, stringResource(R.string.panel_close), onDismiss, enabled = enabled)
+                    CircleButton(CardoIcons.Close, stringResource(R.string.panel_close), onDismiss, enabled = enabled)
                 }
             }
         }

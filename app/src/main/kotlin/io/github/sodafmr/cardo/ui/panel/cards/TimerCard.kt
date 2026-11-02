@@ -36,7 +36,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.brain.schema.Card
-import io.github.sodafmr.cardo.ui.panel.PanelIcons
+import io.github.sodafmr.cardo.ui.icons.CardoIcons
 import io.github.sodafmr.cardo.ui.theme.CardoColors
 import io.github.sodafmr.cardo.ui.theme.LocalReducedMotion
 import kotlinx.coroutines.delay
@@ -78,7 +78,7 @@ fun TimerCard(card: Card.Timer, modifier: Modifier = Modifier) {
 
     val description = stringResource(R.string.card_timer_description, formats.duration(Duration.ofSeconds(secondsLeft)))
     PanelCard(modifier) {
-        CardHeader(PanelIcons.Timer, card.label ?: stringResource(R.string.card_timer))
+        CardHeader(CardoIcons.Timer, card.label ?: stringResource(R.string.card_timer))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
@@ -133,6 +133,6 @@ private fun TimerRing(fraction: Float, modifier: Modifier = Modifier) {
                 drawArc(RingBrush, 0f, 360f * fraction, false, Offset(inset, inset), arcSize, style = Stroke(stroke, cap = StrokeCap.Round))
             }
         }
-        Icon(PanelIcons.Timer, contentDescription = null, tint = PanelPalette.Accent, modifier = Modifier.size(26.dp))
+        Icon(CardoIcons.Timer, contentDescription = null, tint = PanelPalette.Accent, modifier = Modifier.size(26.dp))
     }
 }

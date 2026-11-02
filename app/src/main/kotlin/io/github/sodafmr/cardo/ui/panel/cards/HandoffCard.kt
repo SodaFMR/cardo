@@ -19,7 +19,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.brain.schema.Card
-import io.github.sodafmr.cardo.ui.panel.PanelIcons
+import io.github.sodafmr.cardo.ui.icons.CardoIcons
 
 /** Handing over to another app: a compact chip, "Opening Weather…" with the query under it. */
 @Composable
@@ -41,7 +41,7 @@ fun HandoffCard(card: Card.Handoff, modifier: Modifier = Modifier) {
                 }
             }
             Spacer(Modifier.width(12.dp))
-            Icon(PanelIcons.OpenInNew, contentDescription = null, tint = PanelPalette.Accent, modifier = Modifier.size(22.dp))
+            Icon(CardoIcons.OpenInNew, contentDescription = null, tint = PanelPalette.Accent, modifier = Modifier.size(22.dp))
         }
     }
 }

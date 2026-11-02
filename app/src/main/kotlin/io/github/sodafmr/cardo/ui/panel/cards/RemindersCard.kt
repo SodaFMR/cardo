@@ -22,14 +22,14 @@ import androidx.compose.ui.unit.dp
 import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.brain.schema.Card
 import io.github.sodafmr.cardo.brain.schema.ReminderItem
-import io.github.sodafmr.cardo.ui.panel.PanelIcons
+import io.github.sodafmr.cardo.ui.icons.CardoIcons
 
 /** Reminders as a to-do list: an open circle, the task, and when (with a repeat glyph for repeating ones). */
 @Composable
 fun RemindersCard(card: Card.Reminders, modifier: Modifier = Modifier) {
     val formats = rememberPanelFormats()
     PanelCard(modifier) {
-        CardHeader(PanelIcons.Notifications, stringResource(R.string.card_reminders))
+        CardHeader(CardoIcons.Notifications, stringResource(R.string.card_reminders))
         CardList(card.items, max = 5, emptyText = stringResource(R.string.card_no_reminders)) { item ->
             ReminderRow(item, formats)
         }
@@ -47,7 +47,7 @@ private fun ReminderRow(item: ReminderItem, formats: PanelFormats) {
                 Text(formats.dayTime(item.at), style = PanelType.Caption, color = PanelPalette.Secondary, maxLines = 1)
                 if (item.repeat.days.isNotEmpty()) {
                     Spacer(Modifier.width(6.dp))
-                    Icon(PanelIcons.Repeat, contentDescription = stringResource(R.string.card_repeats), tint = PanelPalette.Secondary, modifier = Modifier.size(14.dp))
+                    Icon(CardoIcons.Repeat, contentDescription = stringResource(R.string.card_repeats), tint = PanelPalette.Secondary, modifier = Modifier.size(14.dp))
                 }
             }
         }

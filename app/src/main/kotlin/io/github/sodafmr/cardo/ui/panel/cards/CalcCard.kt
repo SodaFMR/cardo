@@ -12,13 +12,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
 import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.brain.schema.Card
-import io.github.sodafmr.cardo.ui.panel.PanelIcons
+import io.github.sodafmr.cardo.ui.icons.CardoIcons
 
 /** A calculation, calculator-style: the expression small and the result large, both right-aligned. */
 @Composable
 fun CalcCard(card: Card.Calc, modifier: Modifier = Modifier) {
     PanelCard(modifier) {
-        CardHeader(PanelIcons.Calculate, stringResource(R.string.card_calculator))
+        CardHeader(CardoIcons.Calculate, stringResource(R.string.card_calculator))
         Text(
             card.expression,
             style = PanelType.Title.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, textAlign = TextAlign.End),

@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.brain.schema.Card
 import io.github.sodafmr.cardo.brain.schema.UiAction
+import io.github.sodafmr.cardo.ui.icons.CardoIcons
 import io.github.sodafmr.cardo.ui.panel.cards.PanelPalette
 import io.github.sodafmr.cardo.ui.panel.cards.PanelType
 
@@ -119,14 +120,14 @@ private fun isFilled(action: UiAction) = action == UiAction.Confirm || action is
 @Composable
 private fun actionLabel(action: UiAction, card: Card?): Pair<String, ImageVector?> = when (action) {
     UiAction.Confirm -> when (card) {
-        is Card.Message -> stringResource(R.string.action_send) to PanelIcons.Send
-        is Card.Contact -> stringResource(R.string.action_call) to PanelIcons.Call
+        is Card.Message -> stringResource(R.string.action_send) to CardoIcons.Send
+        is Card.Contact -> stringResource(R.string.action_call) to CardoIcons.Call
         else -> stringResource(R.string.action_yes) to null
     }
     UiAction.CancelAction -> stringResource(R.string.action_cancel) to null
-    is UiAction.Grant -> stringResource(R.string.action_allow_in_settings) to PanelIcons.Settings
-    UiAction.Unlock -> stringResource(R.string.action_unlock) to PanelIcons.Lock
-    UiAction.Type -> stringResource(R.string.action_type) to PanelIcons.Keyboard
+    is UiAction.Grant -> stringResource(R.string.action_allow_in_settings) to CardoIcons.Settings
+    UiAction.Unlock -> stringResource(R.string.action_unlock) to CardoIcons.Lock
+    UiAction.Type -> stringResource(R.string.action_type) to CardoIcons.Keyboard
     is UiAction.Pick -> action.choice.label to null
 }
 

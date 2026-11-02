@@ -25,7 +25,7 @@ import androidx.compose.foundation.layout.padding
 import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.brain.schema.Card
 import io.github.sodafmr.cardo.brain.schema.Recurrence
-import io.github.sodafmr.cardo.ui.panel.PanelIcons
+import io.github.sodafmr.cardo.ui.icons.CardoIcons
 import java.time.DayOfWeek
 import java.time.LocalDateTime
 import java.time.format.TextStyle
@@ -46,7 +46,7 @@ fun AlarmCard(card: Card.Alarm, modifier: Modifier = Modifier) {
         else -> repeatSummary(card.repeat, formats.locale)
     }
     PanelCard(modifier) {
-        CardHeader(PanelIcons.Alarm, card.label ?: stringResource(R.string.card_alarm), trailing = formats.relative(next))
+        CardHeader(CardoIcons.Alarm, card.label ?: stringResource(R.string.card_alarm), trailing = formats.relative(next))
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row(
                 verticalAlignment = Alignment.Bottom,

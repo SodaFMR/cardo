@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.dp
 import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.brain.schema.Card
 import io.github.sodafmr.cardo.brain.schema.EventItem
-import io.github.sodafmr.cardo.ui.panel.PanelIcons
+import io.github.sodafmr.cardo.ui.icons.CardoIcons
 
 /** Events shown before "+N more". */
 internal const val EVENTS_SHOWN = 5
@@ -46,7 +46,7 @@ fun EventsCard(card: Card.Events, modifier: Modifier = Modifier) {
     // The time column grows with the font so "11:00 AM" stays on one line, up to a point.
     val timeWidth = 76.dp * LocalDensity.current.fontScale.coerceIn(1f, 1.5f)
     PanelCard(modifier) {
-        CardHeader(PanelIcons.Event, title)
+        CardHeader(CardoIcons.Event, title)
         if (card.items.isEmpty()) {
             EmptyLabel(stringResource(R.string.card_no_events))
             return@PanelCard

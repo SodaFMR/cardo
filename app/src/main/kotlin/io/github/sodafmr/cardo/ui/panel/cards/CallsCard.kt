@@ -16,14 +16,14 @@ import androidx.compose.ui.unit.dp
 import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.brain.schema.CallEntry
 import io.github.sodafmr.cardo.brain.schema.Card
-import io.github.sodafmr.cardo.ui.panel.PanelIcons
+import io.github.sodafmr.cardo.ui.icons.CardoIcons
 
 /** Recent calls: who (or the number), when, and missed calls in rose with a missed-call glyph. */
 @Composable
 fun CallsCard(card: Card.Calls, modifier: Modifier = Modifier) {
     val formats = rememberPanelFormats()
     PanelCard(modifier) {
-        CardHeader(PanelIcons.Call, stringResource(R.string.card_calls))
+        CardHeader(CardoIcons.Call, stringResource(R.string.card_calls))
         CardList(card.entries, max = 5, emptyText = stringResource(R.string.card_no_calls)) { entry ->
             CallRow(entry, formats)
         }
@@ -35,9 +35,9 @@ private fun CallRow(entry: CallEntry, formats: PanelFormats) {
     val missed = entry.missed
     Row(Modifier.semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically) {
         if (missed) {
-            GlyphBadge(PanelIcons.CallMissed, 40.dp, tint = PanelPalette.Missed, container = PanelPalette.MissedContainer)
+            GlyphBadge(CardoIcons.CallMissed, 40.dp, tint = PanelPalette.Missed, container = PanelPalette.MissedContainer)
         } else {
-            GlyphBadge(PanelIcons.Call, 40.dp)
+            GlyphBadge(CardoIcons.Call, 40.dp)
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {

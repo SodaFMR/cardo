@@ -8,13 +8,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
 import io.github.sodafmr.cardo.brain.schema.Card
-import io.github.sodafmr.cardo.ui.panel.PanelIcons
+import io.github.sodafmr.cardo.ui.icons.CardoIcons
 
 /** A single fact (battery, date, a conversion): its title, and the value large. */
 @Composable
 fun InfoCard(card: Card.Info, modifier: Modifier = Modifier) {
     PanelCard(modifier) {
-        CardHeader(PanelIcons.Info, card.title)
+        CardHeader(CardoIcons.Info, card.title)
         BasicText(
             card.value,
             style = PanelType.Big.copy(color = PanelPalette.Text),

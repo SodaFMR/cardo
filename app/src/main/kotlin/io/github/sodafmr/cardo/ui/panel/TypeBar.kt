@@ -33,6 +33,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import io.github.sodafmr.cardo.R
+import io.github.sodafmr.cardo.ui.icons.CardoIcons
 import io.github.sodafmr.cardo.ui.panel.cards.PanelPalette
 import io.github.sodafmr.cardo.ui.panel.cards.PanelType
 
@@ -82,7 +83,7 @@ fun TypeBar(onSubmit: (String) -> Unit, onClose: () -> Unit, modifier: Modifier 
             )
             Spacer(Modifier.width(8.dp))
             CircleButton(
-                PanelIcons.ArrowUpward,
+                CardoIcons.ArrowUpward,
                 contentDescription = stringResource(R.string.panel_send_typed),
                 onClick = submit,
                 size = 48.dp,
@@ -90,7 +91,7 @@ fun TypeBar(onSubmit: (String) -> Unit, onClose: () -> Unit, modifier: Modifier 
             )
         }
         Spacer(Modifier.width(12.dp))
-        CircleButton(PanelIcons.Close, stringResource(R.string.panel_close), onClose)
+        CircleButton(CardoIcons.Close, stringResource(R.string.panel_close), onClose)
     }
 }
 

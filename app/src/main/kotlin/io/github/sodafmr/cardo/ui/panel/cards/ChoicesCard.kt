@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.brain.schema.Card
 import io.github.sodafmr.cardo.brain.schema.Choice
-import io.github.sodafmr.cardo.ui.panel.PanelIcons
+import io.github.sodafmr.cardo.ui.icons.CardoIcons
 
 /**
  * "Which one?": numbered rows the user can tap (or say the number of). Each row shows the label and, for phone numbers,
@@ -40,7 +40,7 @@ import io.github.sodafmr.cardo.ui.panel.PanelIcons
 fun ChoicesCard(card: Card.Choices, onPick: (Choice) -> Unit, modifier: Modifier = Modifier) {
     val formats = rememberPanelFormats()
     PanelCard(modifier, contentPadding = PaddingValues(top = 20.dp, bottom = 8.dp)) {
-        CardHeader(PanelIcons.Person, stringResource(R.string.card_choose), Modifier.padding(horizontal = 20.dp))
+        CardHeader(CardoIcons.Person, stringResource(R.string.card_choose), Modifier.padding(horizontal = 20.dp))
         Column {
             card.options.forEachIndexed { i, choice ->
                 if (i > 0) Hairline(Modifier.padding(start = 66.dp, end = 20.dp))

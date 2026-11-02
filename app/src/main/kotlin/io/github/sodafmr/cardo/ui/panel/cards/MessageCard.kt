@@ -29,7 +29,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.brain.schema.Card
-import io.github.sodafmr.cardo.ui.panel.PanelIcons
+import io.github.sodafmr.cardo.ui.icons.CardoIcons
 import io.github.sodafmr.cardo.ui.theme.LocalReducedMotion
 
 /** Lines of the message shown before "Show more". */
@@ -47,7 +47,7 @@ fun MessageCard(card: Card.Message, modifier: Modifier = Modifier) {
     var clamped by rememberSaveable(card) { mutableStateOf(false) }
     val reduced = LocalReducedMotion.current
     PanelCard(modifier) {
-        CardHeader(PanelIcons.ChatBubble, formats.appName(card.app))
+        CardHeader(CardoIcons.ChatBubble, formats.appName(card.app))
         Text(
             stringResource(R.string.card_message_to, card.recipient),
             style = PanelType.TitleSmall,

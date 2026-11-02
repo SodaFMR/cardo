@@ -16,14 +16,14 @@ import androidx.compose.ui.unit.dp
 import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.brain.schema.Card
 import io.github.sodafmr.cardo.brain.schema.IncomingMessage
-import io.github.sodafmr.cardo.ui.panel.PanelIcons
+import io.github.sodafmr.cardo.ui.icons.CardoIcons
 
 /** Incoming messages Cardo is reading out: sender, app and time, two lines of text each; up to four, then "+N more". */
 @Composable
 fun MessagesCard(card: Card.Messages, modifier: Modifier = Modifier) {
     val formats = rememberPanelFormats()
     PanelCard(modifier) {
-        CardHeader(PanelIcons.ChatBubble, stringResource(R.string.card_messages))
+        CardHeader(CardoIcons.ChatBubble, stringResource(R.string.card_messages))
         CardList(card.items, max = 4, emptyText = stringResource(R.string.card_no_messages)) { message ->
             MessageRow(message, formats)
         }

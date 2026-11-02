@@ -1,4 +1,4 @@
-package io.github.sodafmr.cardo.ui.panel
+package io.github.sodafmr.cardo.ui.icons
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -8,11 +8,16 @@ import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
 /**
- * The Material Icons (Rounded) glyphs the panel uses, copied from `androidx.compose.material:material-icons-extended`
- * 1.7.8 (Apache License 2.0, the same licence as the Compose libraries already shipped). Copying the 21 paths keeps the
- * multi-megabyte icon library out of the APK; release builds are not minified, so it would otherwise ship whole.
+ * Every icon Cardo draws, in one place: the panel, its cards and the app screens share this set.
+ *
+ * The glyphs are Material Icons (Rounded), copied from `androidx.compose.material:material-icons-extended` 1.7.8.
+ * Material Symbols / Icons are © Google, licensed under the Apache License 2.0 (the same licence as the Compose
+ * libraries already shipped); the licences screen credits them. Copying only the paths we use keeps the multi-megabyte
+ * icon library out of the APK; release builds are not minified, so it would otherwise ship whole.
+ *
+ * Add new icons here (one `by lazy` property each) instead of per-screen copies.
  */
-internal object PanelIcons {
+internal object CardoIcons {
     val Keyboard: ImageVector by lazy {
         icon("Keyboard", autoMirror = false) {
             materialPath {
