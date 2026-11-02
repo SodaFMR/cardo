@@ -169,3 +169,21 @@ def test_gold_slots_and_multiset_match() -> None:
     assert gold == [("datetime", "a las 7"), ("datetime", "a las 8")]
     assert same_slots([("datetime", "a las 8"), ("datetime", "A las 7")], gold)
     assert not same_slots([("datetime", "a las 7")], gold)
+
+
+def test_report_lists_language_errors() -> None:
+    from cardo_nlu.evaluate import Prediction, Report, Result
+    from cardo_nlu.example import Example
+
+    def result(text: str, gold_lang: str, pred_lang: str) -> Result:
+        words = normalize(text).split()
+        ex = Example(text, words, ["O"] * len(words), "cardo.yes", gold_lang)
+        pred = Prediction(normalize(text), "out_of_scope", 0.9, [("out_of_scope", 0.9)], [], pred_lang)
+        return Result(ex, pred, [])
+
+    report = Report(Path("x"), results={"ES": [result("vale", "ES", "ES"), result("okey dokey", "ES", "EN")]})
+    assert [r.pred.normalized for r in report.lang_errors()] == ["okey dokey"]
+    md = report.markdown()
+    assert "## Language errors (1, up to 30 shown)" in md
+    assert "| ES | EN | okey dokey | cardo.yes | out_of_scope |" in md
+    assert "| ES | ES | vale |" not in md

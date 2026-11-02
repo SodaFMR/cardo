@@ -13,9 +13,9 @@ lang = argmax. Pieces past the 46-piece truncation carry no prediction. A slot e
 predicted multiset of ``(type, text)`` equals the gold multiset (texts normalized).
 
 The report: per-language intent accuracy, slot exact-match and language accuracy on held-out; the ten
-most-confused intent pairs; the 30 worst examples; host latency (p50/p95, 1 intra-op thread, 1 inter-op
-thread, sequential, 1,000 runs after warm-up, median of 3 rounds); model size; base model, licence and
-training data size (from ``model-info.json`` written by ``export``).
+most-confused intent pairs; the 30 worst examples; up to 30 language errors (predicted lang ≠ gold);
+host latency (p50/p95, 1 intra-op thread, 1 inter-op thread, sequential, 1,000 runs after warm-up, median
+of 3 rounds); model size; base model, licence and training data size (from ``model-info.json`` written by ``export``).
 """
 
 import argparse
@@ -236,6 +236,10 @@ class Report:
         bad = [r for r in self.all_results() if r.badness > 0]
         return sorted(bad, key=lambda r: (-r.badness, r.example.lang, r.pred.normalized))[:k]
 
+    def lang_errors(self, k: int = 30) -> list[Result]:
+        bad = [r for r in self.all_results() if not r.lang_ok]
+        return sorted(bad, key=lambda r: (r.example.lang, r.pred.normalized))[:k]
+
     def passes(self) -> dict[str, bool]:
         out = {}
         for lang in self.results:
@@ -290,6 +294,13 @@ class Report:
                 f"| {r.example.intent} | {r.pred.intent} ({r.pred.confidence:.2f}){mark} "
                 f"| {_md(_fmt_slots(r.gold))} | {_md(_fmt_slots(r.pred.slots))}{'' if r.slots_ok else ' ✗'} |"
             )
+        lang_errors = [r for r in self.all_results() if not r.lang_ok]
+        lines += ["", f"## Language errors ({len(lang_errors)}, up to 30 shown)", ""]
+        lines += ["| Gold lang | Predicted lang | Text | Gold intent | Predicted intent |", "|---|---|---|---|---|"]
+        lines += [
+            f"| {r.example.lang} | {r.pred.lang} | {_md(r.pred.normalized)} | {r.example.intent} | {r.pred.intent} |"
+            for r in self.lang_errors()
+        ]
         return "\n".join(lines) + "\n"
 
 
