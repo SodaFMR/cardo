@@ -1,0 +1,678 @@
+# lang	text	intent	slots (type=value|type=value, or -). Slot values are as they appear in the normalized text.
+# call.contact
+en	call ana	call.contact	contact=ana
+en	Call mum on speaker	call.contact	contact=mum
+en	phone José at work	call.contact	contact=josé|number_label=work
+en	call my brother on his mobile	call.contact	contact=my brother|number_label=mobile
+en	ring dad	call.contact	contact=dad
+en	give ana a call	call.contact	contact=ana
+en	make a call to doctor smith on speakerphone	call.contact	contact=doctor smith
+es	llama a ana	call.contact	contact=ana
+es	llama a mamá al móvil	call.contact	contact=mamá|number_label=móvil
+es	Llama a Pedro con el altavoz	call.contact	contact=pedro
+es	llámale a josé	call.contact	contact=josé
+es	telefonea a la abuela a casa	call.contact	contact=la abuela|number_label=casa
+es	haz una llamada a lucía en manos libres	call.contact	contact=lucía
+es	llama al fontanero al trabajo	call.contact	contact=fontanero|number_label=trabajo
+# call.number
+en	call 612 345 678	call.number	phone_number=612 345 678
+en	dial 555-0199	call.number	phone_number=555-0199
+en	call +34 612 345 678 on speaker	call.number	phone_number=+34 612 345 678
+en	call six one two three four five	call.number	phone_number=six one two three four five
+en	phone the number 112	call.number	phone_number=112
+en	ring 0044 20 7946 0958	call.number	phone_number=0044 20 7946 0958
+es	llama al 612 345 678	call.number	phone_number=612 345 678
+es	marca el 112	call.number	phone_number=112
+es	llama al número seis uno dos tres cuatro cinco	call.number	phone_number=seis uno dos tres cuatro cinco
+es	marca 91 555 12 34	call.number	phone_number=91 555 12 34
+es	llama a +34 600 111 222 con el altavoz	call.number	phone_number=+34 600 111 222
+es	llama al teléfono 900 100 200	call.number	phone_number=900 100 200
+# call.last
+en	redial	call.last	-
+en	call them back	call.last	-
+en	call the last number again	call.last	-
+en	return the last call	call.last	-
+en	call back the last caller	call.last	-
+en	call again	call.last	-
+es	vuelve a llamar	call.last	-
+es	rellamar	call.last	-
+es	devuelve la llamada	call.last	-
+es	llama al último número	call.last	-
+es	devuélveme la última llamada perdida	call.last	-
+es	llama a quien me ha llamado	call.last	-
+# call.history
+en	show my missed calls	call.history	-
+en	who called me	call.history	-
+en	open the call log	call.history	-
+en	did anyone call me	call.history	-
+en	recent calls	call.history	-
+en	do i have any missed calls	call.history	-
+es	llamadas perdidas	call.history	-
+es	¿quién me ha llamado?	call.history	-
+es	muéstrame el historial de llamadas	call.history	-
+es	¿tengo llamadas perdidas?	call.history	-
+es	mis últimas llamadas	call.history	-
+es	alguien me ha llamado	call.history	-
+# message.send
+en	text mum I'm late	message.send	contact=mum|message_body=i'm late
+en	send a message to ana saying see you at eight	message.send	contact=ana|message_body=see you at eight
+en	text 612 345 678 on my way	message.send	phone_number=612 345 678|message_body=on my way
+en	send a whatsapp to dad	message.send	contact=dad
+en	whatsapp pedro that i'm home	message.send	contact=pedro|message_body=i'm home
+en	tell lucy that dinner is ready	message.send	contact=lucy|message_body=dinner is ready
+en	message john running ten minutes behind	message.send	contact=john|message_body=running ten minutes behind
+es	manda un mensaje a ana que llego tarde	message.send	contact=ana|message_body=llego tarde
+es	dile a mamá que ya voy	message.send	contact=mamá|message_body=ya voy
+es	envía un whatsapp a pedro diciendo que estoy en casa	message.send	contact=pedro|message_body=estoy en casa
+es	escríbele a lucía	message.send	contact=lucía
+es	manda un sms al 612 345 678 que diga hola	message.send	phone_number=612 345 678|message_body=hola
+es	envíale un telegram a juan que mañana no puedo	message.send	contact=juan|message_body=mañana no puedo
+# message.read
+en	read my messages	message.read	-
+en	read my whatsapp messages	message.read	messaging_app=whatsapp
+en	read my messages from ana	message.read	contact=ana
+en	do i have any new messages	message.read	-
+en	what did pedro say	message.read	contact=pedro
+en	check my telegram	message.read	messaging_app=telegram
+es	lee mis mensajes	message.read	-
+es	léeme los mensajes de whatsapp	message.read	messaging_app=whatsapp
+es	lee los mensajes de ana	message.read	contact=ana
+es	¿tengo mensajes nuevos?	message.read	-
+es	qué me ha dicho pedro	message.read	contact=pedro
+es	mira mi telegram	message.read	messaging_app=telegram
+# message.reply
+en	reply ok see you	message.reply	message_body=ok see you
+en	reply	message.reply	-
+en	reply to her i'm on my way	message.reply	message_body=i'm on my way
+en	respond with sounds good	message.reply	message_body=sounds good
+en	reply saying thanks a lot	message.reply	message_body=thanks a lot
+en	answer that i'll call later	message.reply	message_body=i'll call later
+es	responde vale nos vemos	message.reply	message_body=vale nos vemos
+es	contesta	message.reply	-
+es	respóndele que ya voy	message.reply	message_body=ya voy
+es	contéstale con un gracias	message.reply	message_body=un gracias
+es	responde a ese mensaje que sí	message.reply	message_body=sí
+es	responder diciendo que llego en cinco minutos	message.reply	message_body=llego en cinco minutos
+# email.compose
+en	send an email to ana	email.compose	contact=ana
+en	email john about the budget	email.compose	contact=john|email_subject=the budget
+en	write an email to my boss about friday saying i'll be late	email.compose	contact=my boss|email_subject=friday|message_body=i'll be late
+en	compose a new email	email.compose	-
+en	e-mail lucy saying the report is done	email.compose	contact=lucy|message_body=the report is done
+en	draft an email to the team regarding the launch	email.compose	contact=the team|email_subject=the launch
+es	manda un correo a ana	email.compose	contact=ana
+es	envía un email a juan sobre la reunión	email.compose	contact=juan|email_subject=la reunión
+es	escribe un correo electrónico a mi jefe diciendo que llego tarde	email.compose	contact=mi jefe|message_body=llego tarde
+es	redacta un nuevo correo	email.compose	-
+es	nuevo email para lucía con el asunto factura	email.compose	contact=lucía|email_subject=factura
+es	envíale un mail a pedro sobre el viaje que diga ya tengo los billetes	email.compose	contact=pedro|email_subject=el viaje|message_body=ya tengo los billetes
+# alarm.set
+en	set an alarm for 7 am	alarm.set	datetime=for 7 am
+en	wake me up tomorrow at 6:30	alarm.set	datetime=tomorrow at 6:30
+en	set an alarm	alarm.set	-
+en	set an alarm at 8 called gym	alarm.set	datetime=at 8|label=gym
+en	create an alarm every weekday at 6:45	alarm.set	datetime=every weekday at 6:45
+en	alarm for 5:30	alarm.set	datetime=5:30
+en	wake me up in 20 minutes	alarm.set	datetime=in 20 minutes
+es	pon una alarma a las 7	alarm.set	datetime=a las 7
+es	despiértame mañana a las seis y media	alarm.set	datetime=mañana a las seis y media
+es	pon una alarma	alarm.set	-
+es	programa una alarma para las 8 llamada gimnasio	alarm.set	datetime=para las 8|label=gimnasio
+es	ponme una alarma todos los días a las 7	alarm.set	datetime=todos los días a las 7
+es	alarma a las 9 de la mañana	alarm.set	datetime=las 9 de la mañana
+# alarm.show
+en	show my alarms	alarm.show	-
+en	what alarms do i have	alarm.show	-
+en	list all my alarms	alarm.show	-
+en	my alarms	alarm.show	-
+en	do i have any alarms set	alarm.show	-
+en	alarms	alarm.show	-
+es	muéstrame mis alarmas	alarm.show	-
+es	¿qué alarmas tengo?	alarm.show	-
+es	mis alarmas	alarm.show	-
+es	alarmas	alarm.show	-
+es	enséñame todas las alarmas	alarm.show	-
+es	tengo alarmas puestas	alarm.show	-
+# alarm.next
+en	when is my next alarm	alarm.next	-
+en	what time is my next alarm	alarm.next	-
+en	next alarm	alarm.next	-
+en	what time is my alarm set for	alarm.next	-
+en	when will my alarm go off	alarm.next	-
+en	what's my next alarm	alarm.next	-
+es	¿a qué hora es mi próxima alarma?	alarm.next	-
+es	próxima alarma	alarm.next	-
+es	cuándo suena la siguiente alarma	alarm.next	-
+es	a qué hora suena mi alarma	alarm.next	-
+es	cuál es mi próxima alarma	alarm.next	-
+es	mi siguiente alarma	alarm.next	-
+# timer.set
+en	set a timer for 5 minutes	timer.set	duration=5 minutes
+en	set a timer for 10 minutes for the pasta	timer.set	duration=10 minutes|label=pasta
+en	start a 20 minute timer	timer.set	duration=20 minute
+en	timer for an hour and a half	timer.set	duration=an hour and a half
+en	set a timer	timer.set	-
+en	five minute timer	timer.set	duration=five minute
+en	count down from 90 seconds	timer.set	duration=90 seconds
+es	pon un temporizador de diez minutos	timer.set	duration=diez minutos
+es	pon un temporizador de 10 minutos para la pasta	timer.set	duration=10 minutos|label=pasta
+es	temporizador de media hora	timer.set	duration=media hora
+es	programa un temporizador para una hora y cuarto	timer.set	duration=una hora y cuarto
+es	pon un temporizador	timer.set	-
+es	cuenta atrás de 30 segundos	timer.set	duration=30 segundos
+# timer.show
+en	show my timers	timer.show	-
+en	how much time is left	timer.show	-
+en	how long is left on the timer	timer.show	-
+en	how's my timer doing	timer.show	-
+en	time left on my timer	timer.show	-
+en	timers	timer.show	-
+es	muéstrame los temporizadores	timer.show	-
+es	¿cuánto queda?	timer.show	-
+es	cuánto tiempo le queda al temporizador	timer.show	-
+es	cómo va el temporizador	timer.show	-
+es	¿qué temporizadores tengo?	timer.show	-
+es	temporizadores	timer.show	-
+# stopwatch.start
+en	start the stopwatch	stopwatch.start	-
+en	start a stopwatch	stopwatch.start	-
+en	stopwatch	stopwatch.start	-
+en	start timing	stopwatch.start	-
+en	time me	stopwatch.start	-
+en	begin a new stopwatch	stopwatch.start	-
+es	inicia el cronómetro	stopwatch.start	-
+es	cronómetro	stopwatch.start	-
+es	pon el cronómetro	stopwatch.start	-
+es	cronométrame	stopwatch.start	-
+es	empieza un cronómetro	stopwatch.start	-
+es	arranca el cronómetro	stopwatch.start	-
+# stopwatch.stop
+en	stop the stopwatch	stopwatch.stop	-
+en	pause the stopwatch	stopwatch.stop	-
+en	stop timing	stopwatch.stop	-
+en	end the stopwatch	stopwatch.stop	-
+en	stopwatch stop	stopwatch.stop	-
+en	halt my stopwatch	stopwatch.stop	-
+es	para el cronómetro	stopwatch.stop	-
+es	detén el cronómetro	stopwatch.stop	-
+es	pausa el cronómetro	stopwatch.stop	-
+es	parar cronómetro	stopwatch.stop	-
+es	termina el cronómetro	stopwatch.stop	-
+es	apaga el cronómetro	stopwatch.stop	-
+# reminder.create
+en	remind me to buy milk	reminder.create	task=buy milk
+en	remind me to call mum tomorrow at 5	reminder.create	task=call mum|datetime=tomorrow at 5
+en	remind me at 6 to take the pills	reminder.create	datetime=at 6|task=take the pills
+en	remind me to look at the stars	reminder.create	task=look at the stars
+en	set a reminder to pay rent every monday at 9	reminder.create	task=pay rent|datetime=every monday at 9
+en	remind me to call the doctor in the morning	reminder.create	task=call the doctor|datetime=in the morning
+en	remind me to take 2 pills	reminder.create	task=take 2 pills
+en	remind me in 20 minutes to check the oven	reminder.create	datetime=in 20 minutes|task=check the oven
+es	recuérdame mañana llamar a pedro	reminder.create	datetime=mañana|task=llamar a pedro
+es	recuérdame comprar leche	reminder.create	task=comprar leche
+es	recuérdame comprar pan a las 5	reminder.create	task=comprar pan|datetime=a las 5
+es	recuérdame mañana comprar pan a las 5	reminder.create	datetime=mañana|task=comprar pan|datetime=a las 5
+es	pon un recordatorio para el lunes de pagar el alquiler	reminder.create	datetime=para el lunes|task=pagar el alquiler
+es	recuérdame que tengo que llamar a ana	reminder.create	task=tengo que llamar a ana
+es	recuérdame ir a la farmacia	reminder.create	task=ir a la farmacia
+es	recuérdame en diez minutos sacar la pizza	reminder.create	datetime=en diez minutos|task=sacar la pizza
+# reminder.list
+en	show my reminders	reminder.list	-
+en	what reminders do i have today	reminder.list	datetime=today
+en	list my reminders for tomorrow	reminder.list	datetime=for tomorrow
+en	my reminders	reminder.list	-
+en	reminders this week	reminder.list	datetime=this week
+en	do i have any reminders	reminder.list	-
+es	muéstrame mis recordatorios	reminder.list	-
+es	¿qué recordatorios tengo hoy?	reminder.list	datetime=hoy
+es	recordatorios de mañana	reminder.list	datetime=de mañana
+es	mis recordatorios	reminder.list	-
+es	léeme los recordatorios de esta semana	reminder.list	datetime=de esta semana
+es	tengo recordatorios	reminder.list	-
+# reminder.cancel
+en	cancel the reminder	reminder.cancel	-
+en	cancel the reminder about the dentist	reminder.cancel	task=the dentist
+en	delete my reminder to buy milk	reminder.cancel	task=buy milk
+en	remove the rent reminder	reminder.cancel	task=rent
+en	clear that reminder	reminder.cancel	-
+en	delete the gym reminder	reminder.cancel	task=gym
+es	cancela el recordatorio	reminder.cancel	-
+es	borra el recordatorio de comprar leche	reminder.cancel	task=comprar leche
+es	elimina mi recordatorio	reminder.cancel	-
+es	quita el recordatorio del dentista	reminder.cancel	task=dentista
+es	cancelar recordatorio para llamar a ana	reminder.cancel	task=llamar a ana
+es	borra ese recordatorio	reminder.cancel	-
+# note.create
+en	take a note buy eggs	note.create	note_text=buy eggs
+en	make a note that the car is on level 3	note.create	note_text=the car is on level 3
+en	note down the wifi password is cardo123	note.create	note_text=the wifi password is cardo123
+en	write down call the plumber	note.create	note_text=call the plumber
+en	new note	note.create	-
+en	note to self buy flowers	note.create	note_text=buy flowers
+es	toma una nota comprar huevos	note.create	note_text=comprar huevos
+es	apunta que el coche está en la planta 3	note.create	note_text=el coche está en la planta 3
+es	crea una nota que diga llamar al fontanero	note.create	note_text=llamar al fontanero
+es	anota comprar flores	note.create	note_text=comprar flores
+es	nueva nota	note.create	-
+es	haz una nota de que la clave es cardo	note.create	note_text=la clave es cardo
+# note.show
+en	show my notes	note.show	-
+en	read my notes	note.show	-
+en	open my notes	note.show	-
+en	what notes do i have	note.show	-
+en	my notes	note.show	-
+en	notes	note.show	-
+es	muéstrame mis notas	note.show	-
+es	lee mis notas	note.show	-
+es	abre las notas	note.show	-
+es	¿qué notas tengo?	note.show	-
+es	mis notas	note.show	-
+es	notas	note.show	-
+# calendar.create
+en	schedule lunch with ana friday at 2	calendar.create	event_title=lunch with ana|datetime=friday at 2
+en	add dentist to my calendar tomorrow at 5	calendar.create	event_title=dentist|datetime=tomorrow at 5
+en	create an event called team dinner on saturday at 9 pm	calendar.create	event_title=team dinner|datetime=on saturday at 9 pm
+en	set up a meeting with john tomorrow at 3 for an hour	calendar.create	event_title=meeting with john|datetime=tomorrow at 3|duration=an hour
+en	add a dentist appointment on monday at 10 at the clinic	calendar.create	event_title=dentist appointment|datetime=on monday at 10|location=the clinic
+en	add vacation to my calendar tomorrow all day	calendar.create	event_title=vacation|datetime=tomorrow all day
+en	schedule a call with the bank	calendar.create	event_title=call with the bank
+es	pon una reunión con juan mañana a las 3	calendar.create	event_title=reunión con juan|datetime=mañana a las 3
+es	crea un evento llamado cena de equipo el sábado a las 9 de la noche	calendar.create	event_title=cena de equipo|datetime=el sábado a las 9 de la noche
+es	añade dentista a mi calendario el lunes a las 10	calendar.create	event_title=dentista|datetime=el lunes a las 10
+es	agenda una cita con el médico el viernes a las 12 en el hospital	calendar.create	event_title=cita con el médico|datetime=el viernes a las 12|location=el hospital
+es	apunta en el calendario cumpleaños de ana el sábado todo el día	calendar.create	event_title=cumpleaños de ana|datetime=el sábado todo el día
+es	programa una reunión el jueves a las 4 durante una hora y media	calendar.create	event_title=reunión|datetime=el jueves a las 4|duration=una hora y media
+# calendar.query
+en	what's on my calendar today	calendar.query	datetime=today
+en	what do i have tomorrow	calendar.query	datetime=tomorrow
+en	show me my schedule for next week	calendar.query	datetime=for next week
+en	what's my next meeting	calendar.query	-
+en	do i have any meetings this week	calendar.query	datetime=this week
+en	am i free on friday	calendar.query	datetime=on friday
+en	my calendar	calendar.query	-
+es	¿qué tengo hoy?	calendar.query	datetime=hoy
+es	qué hay en mi calendario mañana	calendar.query	datetime=mañana
+es	muéstrame la agenda de la semana que viene	calendar.query	datetime=de la semana que viene
+es	cuál es mi próxima reunión	calendar.query	-
+es	¿tengo algo el viernes?	calendar.query	datetime=el viernes
+es	mi agenda	calendar.query	-
+# app.open
+en	open spotify	app.open	app_name=spotify
+en	launch the youtube app	app.open	app_name=youtube
+en	start google maps	app.open	app_name=google maps
+en	open settings	app.open	app_name=settings
+en	run the calculator	app.open	app_name=calculator
+en	open whatsapp	app.open	app_name=whatsapp
+es	abre spotify	app.open	app_name=spotify
+es	abre la app de youtube	app.open	app_name=youtube
+es	abre ajustes	app.open	app_name=ajustes
+es	inicia la calculadora	app.open	app_name=calculadora
+es	lanza google maps	app.open	app_name=google maps
+es	abre la aplicación de correos	app.open	app_name=correos
+# camera.open
+en	open the camera	camera.open	-
+en	take a selfie	camera.open	camera_mode=selfie
+en	take a picture	camera.open	camera_mode=picture
+en	record a video	camera.open	camera_mode=video
+en	open the front camera	camera.open	camera_mode=front
+en	open the camera in video mode	camera.open	camera_mode=video
+es	abre la cámara	camera.open	-
+es	hazme un selfie	camera.open	camera_mode=selfie
+es	saca una foto	camera.open	camera_mode=foto
+es	graba un vídeo	camera.open	camera_mode=vídeo
+es	abre la cámara frontal	camera.open	camera_mode=frontal
+es	abre la cámara en modo vídeo	camera.open	camera_mode=vídeo
+# device.flashlight
+en	turn on the flashlight	device.flashlight	on_off=on
+en	turn the torch off	device.flashlight	on_off=off
+en	flashlight	device.flashlight	-
+en	disable the flashlight	device.flashlight	on_off=disable
+en	flashlight on	device.flashlight	on_off=on
+en	switch off the light	device.flashlight	on_off=off
+es	enciende la linterna	device.flashlight	on_off=enciende
+es	apaga la linterna	device.flashlight	on_off=apaga
+es	linterna	device.flashlight	-
+es	activa el flash	device.flashlight	on_off=activa
+es	necesito luz	device.flashlight	-
+es	prende la linterna del móvil	device.flashlight	on_off=prende
+# device.volume
+en	turn up the volume	device.volume	-
+en	set the volume to 50%	device.volume	level=50%
+en	set the alarm volume to 80 percent	device.volume	volume_stream=alarm|level=80 percent
+en	mute	device.volume	-
+en	turn it down	device.volume	-
+en	louder	device.volume	-
+en	max volume	device.volume	-
+en	lower the ringtone volume	device.volume	volume_stream=ringtone
+es	sube el volumen	device.volume	-
+es	baja el volumen del timbre	device.volume	volume_stream=timbre
+es	pon el volumen al 30 por ciento	device.volume	level=30 por ciento
+es	volumen al máximo	device.volume	level=máximo
+es	silencia el sonido	device.volume	-
+es	más alto	device.volume	-
+es	baja el volumen de la alarma al 20%	device.volume	volume_stream=alarma|level=20%
+# device.ringer
+en	put the phone on vibrate	device.ringer	ringer_mode=vibrate
+en	silence my phone	device.ringer	-
+en	switch to silent mode	device.ringer	ringer_mode=silent
+en	set the ringer to normal	device.ringer	ringer_mode=normal
+en	vibrate mode	device.ringer	ringer_mode=vibrate
+en	make my phone silent	device.ringer	ringer_mode=silent
+es	pon el móvil en silencio	device.ringer	ringer_mode=silencio
+es	ponlo en vibración	device.ringer	ringer_mode=vibración
+es	silencia el teléfono	device.ringer	-
+es	modo silencio	device.ringer	ringer_mode=silencio
+es	activa la vibración	device.ringer	ringer_mode=vibración
+es	pon el teléfono en modo normal	device.ringer	ringer_mode=normal
+# device.dnd
+en	turn on do not disturb	device.dnd	on_off=on
+en	turn off do not disturb	device.dnd	on_off=off
+en	do not disturb for an hour	device.dnd	duration=an hour
+en	enable dnd for 30 minutes	device.dnd	on_off=enable|duration=30 minutes
+en	don't disturb me	device.dnd	-
+en	do not disturb	device.dnd	-
+es	activa no molestar	device.dnd	on_off=activa
+es	desactiva el modo no molestar	device.dnd	on_off=desactiva
+es	no molestar durante una hora	device.dnd	duration=una hora
+es	pon no molestar por 30 minutos	device.dnd	on_off=pon|duration=30 minutos
+es	no me molestes	device.dnd	-
+es	quita el no molestar	device.dnd	on_off=quita
+# device.brightness
+en	turn the brightness up	device.brightness	-
+en	set brightness to 70%	device.brightness	level=70%
+en	dim the screen	device.brightness	-
+en	maximum brightness	device.brightness	-
+en	lower the brightness	device.brightness	-
+en	make the screen brighter	device.brightness	-
+es	sube el brillo	device.brightness	-
+es	baja el brillo	device.brightness	-
+es	pon el brillo al 40%	device.brightness	level=40%
+es	brillo al máximo	device.brightness	level=máximo
+es	más brillo	device.brightness	-
+es	pon la pantalla más oscura	device.brightness	-
+# device.panel
+en	turn on wifi	device.panel	on_off=on|setting=wifi
+en	turn bluetooth off	device.panel	setting=bluetooth|on_off=off
+en	open the airplane mode settings	device.panel	setting=airplane mode
+en	enable dark mode	device.panel	on_off=enable|setting=dark mode
+en	turn on the hotspot	device.panel	on_off=on|setting=hotspot
+en	location settings	device.panel	setting=location
+en	disable mobile data	device.panel	on_off=disable|setting=mobile data
+es	activa el wifi	device.panel	on_off=activa|setting=wifi
+es	desactiva el bluetooth	device.panel	on_off=desactiva|setting=bluetooth
+es	pon el modo avión	device.panel	on_off=pon|setting=modo avión
+es	abre los ajustes de ubicación	device.panel	setting=ubicación
+es	activa el ahorro de batería	device.panel	on_off=activa|setting=ahorro de batería
+es	apaga los datos móviles	device.panel	on_off=apaga|setting=datos móviles
+es	activa la zona wifi	device.panel	on_off=activa|setting=zona wifi
+# device.battery
+en	how much battery do i have	device.battery	-
+en	what's my battery level	device.battery	-
+en	battery	device.battery	-
+en	how much battery is left	device.battery	-
+en	check the battery	device.battery	-
+en	how's my battery	device.battery	-
+es	¿cuánta batería me queda?	device.battery	-
+es	nivel de batería	device.battery	-
+es	batería	device.battery	-
+es	cómo está la batería	device.battery	-
+es	qué batería tengo	device.battery	-
+es	porcentaje de batería	device.battery	-
+# media.control
+en	pause the music	media.control	media_action=pause
+en	stop	media.control	media_action=stop
+en	next song	media.control	media_action=next
+en	skip this track	media.control	media_action=skip
+en	go back	media.control	media_action=back
+en	play the previous song	media.control	media_action=previous
+en	resume	media.control	media_action=resume
+en	play	media.control	media_action=play
+es	pausa la música	media.control	media_action=pausa
+es	para	media.control	media_action=para
+es	siguiente canción	media.control	media_action=siguiente
+es	pon la canción anterior	media.control	media_action=anterior
+es	sigue	media.control	media_action=sigue
+es	reanuda la música	media.control	media_action=reanuda
+es	salta esta canción	media.control	media_action=salta
+# media.play
+en	play despacito	media.play	media_query=despacito
+en	play queen on spotify	media.play	media_query=queen|app_name=spotify
+en	play some jazz	media.play	media_query=some jazz
+en	put on the beatles	media.play	media_query=the beatles
+en	i want to listen to radio 3	media.play	media_query=radio 3
+en	play my workout playlist on youtube music	media.play	media_query=my workout playlist|app_name=youtube music
+es	pon despacito	media.play	media_query=despacito
+es	pon música de queen en spotify	media.play	media_query=música de queen|app_name=spotify
+es	reproduce rosalía	media.play	media_query=rosalía
+es	quiero escuchar jazz	media.play	media_query=jazz
+es	ponme la radio	media.play	media_query=la radio
+es	toca algo de flamenco en youtube	media.play	media_query=algo de flamenco|app_name=youtube
+# info.time
+en	what time is it	info.time	-
+en	what time is it in tokyo	info.time	place=tokyo
+en	what's the time	info.time	-
+en	tell me the time	info.time	-
+en	time in new york	info.time	place=new york
+en	what's the time right now in london	info.time	place=london
+es	¿qué hora es?	info.time	-
+es	qué hora es en tokio	info.time	place=tokio
+es	dime la hora	info.time	-
+es	la hora	info.time	-
+es	hora en buenos aires	info.time	place=buenos aires
+es	me dices la hora en méxico	info.time	place=méxico
+# info.date
+en	what's the date	info.date	-
+en	what day is it today	info.date	-
+en	what's today's date	info.date	-
+en	what day is it tomorrow	info.date	datetime=tomorrow
+en	what's the date tomorrow	info.date	datetime=tomorrow
+en	what day is next friday	info.date	datetime=next friday
+es	¿qué día es hoy?	info.date	-
+es	a qué fecha estamos	info.date	-
+es	¿a cuántos estamos?	info.date	-
+es	dime la fecha	info.date	-
+es	qué día es mañana	info.date	datetime=mañana
+es	qué día cae el 25 de diciembre	info.date	datetime=el 25 de diciembre
+# calc.evaluate
+en	what's 5 plus 3	calc.evaluate	expression=5 plus 3
+en	calculate 12 times 7	calc.evaluate	expression=12 times 7
+en	what is 15 percent of 80	calc.evaluate	expression=15 percent of 80
+en	how much is 100 divided by 4	calc.evaluate	expression=100 divided by 4
+en	square root of 144	calc.evaluate	expression=square root of 144
+en	twenty five times four	calc.evaluate	expression=twenty five times four
+es	cuánto es 5 más 3	calc.evaluate	expression=5 más 3
+es	calcula 12 por 7	calc.evaluate	expression=12 por 7
+es	cuánto es el 15 por ciento de 80	calc.evaluate	expression=el 15 por ciento de 80
+es	100 entre 4	calc.evaluate	expression=100 entre 4
+es	raíz cuadrada de 144	calc.evaluate	expression=raíz cuadrada de 144
+es	cuánto son veinticinco por cuatro	calc.evaluate	expression=veinticinco por cuatro
+# convert.units
+en	convert 5 km to miles	convert.units	quantity=5|unit_from=km|unit_to=miles
+en	how many cups are in a liter	convert.units	unit_to=cups|quantity=a|unit_from=liter
+en	what's 100 fahrenheit in celsius	convert.units	quantity=100|unit_from=fahrenheit|unit_to=celsius
+en	10 pounds to kilos	convert.units	quantity=10|unit_from=pounds|unit_to=kilos
+en	how much is 3 feet in meters	convert.units	quantity=3|unit_from=feet|unit_to=meters
+en	convert two and a half gallons to liters	convert.units	quantity=two and a half|unit_from=gallons|unit_to=liters
+es	convierte 5 kilómetros a millas	convert.units	quantity=5|unit_from=kilómetros|unit_to=millas
+es	cuántas tazas hay en un litro	convert.units	unit_to=tazas|quantity=un|unit_from=litro
+es	cuánto es 100 grados fahrenheit en celsius	convert.units	quantity=100|unit_from=grados fahrenheit|unit_to=celsius
+es	10 libras a kilos	convert.units	quantity=10|unit_from=libras|unit_to=kilos
+es	pasa 3 pies a metros	convert.units	quantity=3|unit_from=pies|unit_to=metros
+es	convierte dos y medio galones a litros	convert.units	quantity=dos y medio|unit_from=galones|unit_to=litros
+# web.search
+en	search for the eiffel tower	web.search	search_query=the eiffel tower
+en	google best pizza recipe	web.search	search_query=best pizza recipe
+en	look up the population of japan	web.search	search_query=the population of japan
+en	who is the president of france	web.search	search_query=who is the president of france
+en	search the web for cheap flights	web.search	search_query=cheap flights
+en	how tall is mount everest	web.search	search_query=how tall is mount everest
+es	busca la torre eiffel	web.search	search_query=la torre eiffel
+es	busca en internet recetas de paella	web.search	search_query=recetas de paella
+es	googlea el precio del oro	web.search	search_query=el precio del oro
+es	¿quién es el presidente de francia?	web.search	search_query=quién es el presidente de francia
+es	qué es la fotosíntesis	web.search	search_query=qué es la fotosíntesis
+es	háblame de cervantes	web.search	search_query=cervantes
+# weather.query
+en	what's the weather	weather.query	-
+en	what's the weather in paris tomorrow	weather.query	place=paris|datetime=tomorrow
+en	weather in new york	weather.query	place=new york
+en	will it rain tomorrow	weather.query	datetime=tomorrow
+en	what's the weather like today	weather.query	datetime=today
+en	what's the forecast tomorrow in london	weather.query	datetime=tomorrow|place=london
+en	do i need an umbrella	weather.query	-
+en	what's the weather this weekend	weather.query	datetime=this weekend
+es	¿qué tiempo hace?	weather.query	-
+es	qué tiempo hace en madrid	weather.query	place=madrid
+es	qué tiempo hará mañana en sevilla	weather.query	datetime=mañana|place=sevilla
+es	¿va a llover mañana?	weather.query	datetime=mañana
+es	el tiempo en barcelona	weather.query	place=barcelona
+es	hace frío en burgos	weather.query	place=burgos
+es	necesito paraguas	weather.query	-
+es	qué tiempo hará este fin de semana	weather.query	datetime=este fin de semana
+# maps.search
+en	find a pharmacy near me	maps.search	search_query=pharmacy
+en	restaurants nearby	maps.search	search_query=restaurants
+en	where's the nearest gas station	maps.search	search_query=gas station
+en	show me coffee shops near here	maps.search	search_query=coffee shops
+en	closest atm	maps.search	search_query=atm
+en	find the louvre on the map	maps.search	search_query=the louvre
+es	busca una farmacia cerca	maps.search	search_query=farmacia
+es	restaurantes cerca de aquí	maps.search	search_query=restaurantes
+es	¿dónde está la gasolinera más cercana?	maps.search	search_query=gasolinera
+es	cajero más cercano	maps.search	search_query=cajero
+es	hay algún supermercado por aquí	maps.search	search_query=supermercado
+es	busca el museo del prado en el mapa	maps.search	search_query=el museo del prado
+# maps.directions
+en	directions to the airport	maps.directions	destination=the airport
+en	take me home	maps.directions	destination=home
+en	navigate to 5 main street	maps.directions	destination=5 main street
+en	how do i get to the station by bus	maps.directions	destination=the station|travel_mode=bus
+en	walk me to the park	maps.directions	travel_mode=walk|destination=the park
+en	get directions to work on foot	maps.directions	destination=work|travel_mode=foot
+es	llévame a casa	maps.directions	destination=casa
+es	cómo llego a la plaza mayor andando	maps.directions	destination=la plaza mayor|travel_mode=andando
+es	indicaciones para ir al aeropuerto	maps.directions	destination=aeropuerto
+es	navega hasta la calle mayor 5	maps.directions	destination=la calle mayor 5
+es	llévame al centro en transporte público	maps.directions	destination=centro|travel_mode=transporte público
+es	ruta a valencia en coche	maps.directions	destination=valencia|travel_mode=coche
+# cardo.help
+en	what can you do	cardo.help	-
+en	help	cardo.help	-
+en	how does this work	cardo.help	-
+en	what can i say	cardo.help	-
+en	i need help	cardo.help	-
+en	Can you help me?	cardo.help	-
+es	qué puedes hacer	cardo.help	-
+es	ayuda	cardo.help	-
+es	¿cómo funcionas?	cardo.help	-
+es	qué sabes hacer	cardo.help	-
+es	necesito ayuda	cardo.help	-
+es	¿puedes ayudarme?	cardo.help	-
+# cardo.cancel
+en	cancel	cardo.cancel	-
+en	never mind	cardo.cancel	-
+en	forget it	cardo.cancel	-
+en	nevermind	cardo.cancel	-
+en	cancel that	cardo.cancel	-
+en	nothing	cardo.cancel	-
+es	déjalo	cardo.cancel	-
+es	olvídalo	cardo.cancel	-
+es	cancela	cardo.cancel	-
+es	da igual	cardo.cancel	-
+es	nada	cardo.cancel	-
+es	no importa	cardo.cancel	-
+# cardo.yes
+en	yes	cardo.yes	-
+en	ok	cardo.yes	-
+en	yeah	cardo.yes	-
+en	sure	cardo.yes	-
+en	go ahead	cardo.yes	-
+en	yes please	cardo.yes	-
+en	that's right	cardo.yes	-
+es	sí	cardo.yes	-
+es	vale	cardo.yes	-
+es	ok	cardo.yes	-
+es	claro	cardo.yes	-
+es	de acuerdo	cardo.yes	-
+es	sí, por favor	cardo.yes	-
+es	adelante	cardo.yes	-
+# cardo.no
+en	no	cardo.no	-
+en	nope	cardo.no	-
+en	no thanks	cardo.no	-
+en	don't	cardo.no	-
+en	not now	cardo.no	-
+en	no way	cardo.no	-
+es	no	cardo.no	-
+es	no gracias	cardo.no	-
+es	mejor no	cardo.no	-
+es	ahora no	cardo.no	-
+es	para nada	cardo.no	-
+es	no lo hagas	cardo.no	-
+# cardo.repeat
+en	repeat	cardo.repeat	-
+en	say that again	cardo.repeat	-
+en	what did you say	cardo.repeat	-
+en	can you repeat that	cardo.repeat	-
+en	pardon	cardo.repeat	-
+en	come again	cardo.repeat	-
+es	repite	cardo.repeat	-
+es	¿qué has dicho?	cardo.repeat	-
+es	repítelo	cardo.repeat	-
+es	¿puedes repetir?	cardo.repeat	-
+es	otra vez	cardo.repeat	-
+es	no te he oído	cardo.repeat	-
+# chitchat.greeting
+en	hello	chitchat.greeting	-
+en	hi	chitchat.greeting	-
+en	hey there	chitchat.greeting	-
+en	good morning	chitchat.greeting	-
+en	how are you	chitchat.greeting	-
+en	hello cardo	chitchat.greeting	-
+es	hola	chitchat.greeting	-
+es	buenos días	chitchat.greeting	-
+es	buenas tardes	chitchat.greeting	-
+es	¿qué tal?	chitchat.greeting	-
+es	¿cómo estás?	chitchat.greeting	-
+es	hola cardo	chitchat.greeting	-
+# chitchat.thanks
+en	thanks	chitchat.thanks	-
+en	thank you	chitchat.thanks	-
+en	thank you so much	chitchat.thanks	-
+en	cheers	chitchat.thanks	-
+en	thanks cardo	chitchat.thanks	-
+en	much appreciated	chitchat.thanks	-
+es	gracias	chitchat.thanks	-
+es	muchas gracias	chitchat.thanks	-
+es	mil gracias	chitchat.thanks	-
+es	gracias cardo	chitchat.thanks	-
+es	te lo agradezco	chitchat.thanks	-
+es	muy amable	chitchat.thanks	-
+# chitchat.identity
+en	who are you	chitchat.identity	-
+en	what's your name	chitchat.identity	-
+en	what are you	chitchat.identity	-
+en	who made you	chitchat.identity	-
+en	are you a robot	chitchat.identity	-
+en	introduce yourself	chitchat.identity	-
+es	¿quién eres?	chitchat.identity	-
+es	¿cómo te llamas?	chitchat.identity	-
+es	cuál es tu nombre	chitchat.identity	-
+es	qué eres	chitchat.identity	-
+es	¿quién te ha creado?	chitchat.identity	-
+es	preséntate	chitchat.identity	-
+# out_of_scope (must stay below 0.5)
+en	ricardo dice hola	out_of_scope	-
+en	the cat sat quietly	out_of_scope	-
+en	i like turtles	out_of_scope	-
+en	purple elephants dance	out_of_scope	-
+en	banana	out_of_scope	-
+en	my favourite colour is green	out_of_scope	-
+en	please	out_of_scope	-
+es	ricardo dice hola	out_of_scope	-
+es	el perro come pienso	out_of_scope	-
+es	me gustan las tortugas	out_of_scope	-
+es	elefantes morados bailan	out_of_scope	-
+es	plátano	out_of_scope	-
+es	mi color favorito es el verde	out_of_scope	-
+es	por favor	out_of_scope	-
