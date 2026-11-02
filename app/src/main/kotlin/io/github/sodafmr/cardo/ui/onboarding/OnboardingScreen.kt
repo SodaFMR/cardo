@@ -60,10 +60,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -89,7 +87,10 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import io.github.sodafmr.cardo.R
+import io.github.sodafmr.cardo.ui.components.HeroFlower
 import io.github.sodafmr.cardo.ui.components.NoInternetBadge
+import io.github.sodafmr.cardo.ui.components.cardoCardColor
+import io.github.sodafmr.cardo.ui.components.isLightTheme
 import io.github.sodafmr.cardo.ui.flower.CardoFlower
 import io.github.sodafmr.cardo.ui.flower.FlowerFrame
 import io.github.sodafmr.cardo.ui.flower.FlowerState
@@ -493,15 +494,11 @@ private fun Medallion(icon: ImageVector) {
     }
 }
 
-private val isLightTheme: Boolean
-    @Composable get() = MaterialTheme.colorScheme.background.luminance() > 0.5f
-
 /** Card fill: white on Petal White (light), a lifted night violet (dark). */
 private val cardColor: Color
     @Composable get() = onboardingCardColor(MaterialTheme.colorScheme)
 
-internal fun onboardingCardColor(scheme: ColorScheme): Color =
-    if (scheme.background.luminance() > 0.5f) scheme.surfaceContainerLowest else scheme.surfaceContainer
+internal fun onboardingCardColor(scheme: ColorScheme): Color = cardoCardColor(scheme)
 
 private val CardShape = RoundedCornerShape(24.dp)
 
@@ -519,47 +516,6 @@ internal fun OnboardingCard(modifier: Modifier = Modifier, borderColor: Color? =
         content = content,
     )
 }
-
-// --- the flower hero ---------------------------------------------------------------------------------
-
-/**
- * The flower in a square box (its resting bloom sits on the box's bottom edge). The flower is drawn for a dark
- * backdrop; on Petal White a soft lilac halo behind the crown gives its glow somewhere to land, so it reads as lit
- * rather than smudged. Here there is no bezel for the stem to grow out of, so it dissolves into the page instead of
- * ending on a cut.
- */
-@Composable
-private fun HeroFlower(state: FlowerState, level: () -> Float, frame: FlowerFrame?, size: Dp) {
-    val light = isLightTheme
-    val background = MaterialTheme.colorScheme.background
-    Box(
-        Modifier
-            .size(size)
-            .drawWithCache {
-                val center = Offset(this.size.width / 2f, this.size.height * 0.42f)
-                val radius = this.size.width * 0.5f
-                val halo = Brush.radialGradient(
-                    0f to CardoColors.Lilac.copy(alpha = if (light) 0.42f else 0.16f),
-                    0.55f to CardoColors.Lilac.copy(alpha = if (light) 0.16f else 0.05f),
-                    1f to CardoColors.Lilac.copy(alpha = 0f),
-                    center = center,
-                    radius = radius,
-                )
-                val fadeTop = this.size.height - StemFade.toPx()
-                val stemFade = Brush.verticalGradient(listOf(background.copy(alpha = 0f), background), startY = fadeTop, endY = this.size.height)
-                onDrawWithContent {
-                    drawCircle(halo, radius, center)
-                    drawContent()
-                    drawRect(stemFade, topLeft = Offset(0f, fadeTop))
-                }
-            },
-    ) {
-        CardoFlower(state = state, level = level, modifier = Modifier.fillMaxSize(), frameOverride = frame)
-    }
-}
-
-/** How much of the stem fades into the page under the hero flower. */
-private val StemFade = 16.dp
 
 // --- steps -------------------------------------------------------------------------------------------
 
