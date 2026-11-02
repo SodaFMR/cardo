@@ -129,7 +129,7 @@ object NumberParser {
     /** "three point one four", "tres coma cinco", "point five"; the digits after the point are read one token each. */
     private fun decimalWords(tokens: List<String>, pointAt: Int, lang: Lang): BigDecimal? {
         val whole = if (pointAt == 0) BigDecimal.ZERO else integer(tokens.subList(0, pointAt), lang) ?: return null
-        if (!isIntegral(whole)) return null
+        if (whole.scale() > 0) return null // a literal that already has a fraction ("2.0 point 5") is malformed
         val table = NumberWords.table(lang)
         val digits = StringBuilder()
         val fractionTokens = tokens.subList(pointAt + 1, tokens.size)
@@ -143,7 +143,7 @@ object NumberParser {
             if (word.kind == WordKind.HUNDREDS || word.kind == WordKind.HUNDRED_MULT || word.kind == WordKind.SCALE) return null
             digits.append(word.value)
         }
-        return BigDecimal("$whole.$digits")
+        return whole + BigDecimal(digits.toString()).movePointLeft(digits.length)
     }
 
     /**

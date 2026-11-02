@@ -248,3 +248,8 @@ es	1:30	null
 es	cien cien	null
 es	veintiuno cinco	null
 es	treinta y y cinco	null
+en	2.0 point 5	null
+en	2.00 point 5	null
+en	1.5 million point 5	null
+es	2,0 coma 5	null
+en	1,500 point 5	1500.5

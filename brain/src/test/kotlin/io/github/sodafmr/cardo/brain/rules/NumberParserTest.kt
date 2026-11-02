@@ -82,11 +82,21 @@ class NumberParserTest {
     }
 
     @Test
+    fun decimalWordAfterAFractionalLiteralIsNull() {
+        assertNull(NumberParser.parse("2.0 point 5", Lang.EN))
+        assertNull(NumberParser.parse("2.00 point 5", Lang.EN))
+        assertNull(NumberParser.parse("1.5 million point 5", Lang.EN))
+        assertNull(NumberParser.parse("2,0 coma 5", Lang.ES))
+        assertEquals(1500.5, NumberParser.parse("1,500 point 5", Lang.EN))
+        assertEquals(2.5, NumberParser.parse("2 point 5", Lang.EN))
+    }
+
+    @Test
     fun neverThrowsOnOddInput() {
         val odd = listOf(
             "", " ", "-", "+", "--5", "1e5", "9".repeat(400), "1." + "9".repeat(400), "1,".repeat(50),
             "mil ".repeat(30), "million ".repeat(30), "ciento ".repeat(5), "\u0000", "😀", "٣", "५",
-            "minus minus", "de de", "y y y", "a a a", "1 2 3 4 5", "point point", "coma", "half half",
+            "minus minus", "2.0 point 5", "2.00 point 5", "1.5 million point 5", "2,0 coma 5", "de de", "y y y", "a a a", "1 2 3 4 5", "point point", "coma", "half half",
         )
         for (lang in Lang.entries) for (s in odd) {
             NumberParser.parse(s, lang)
