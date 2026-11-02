@@ -1414,7 +1414,7 @@
 {"text": "¿Qué tengo próximamente?", "intent": "calendar.query", "slots": []}
 {"text": "¿Tengo alguna cita esta tarde?", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "esta tarde"}]}
 {"text": "qué hay en mi calendario el 15", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "el 15"}]}
-{"text": "Abre mi calendario", "intent": "calendar.query", "slots": []}
+{"text": "Abre mi calendario", "intent": "app.open", "slots": [{"type": "app_name", "text": "calendario"}]}
 {"text": "¿Cómo tengo la agenda el martes que viene?", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "el martes que viene"}]}
 {"text": "este algo en mi calendario esta noche", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "esta noche"}]}
 {"text": "¿A qué hora es mi próxima reunión?", "intent": "calendar.query", "slots": []}
