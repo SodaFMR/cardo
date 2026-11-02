@@ -1,0 +1,65 @@
+# info.date (EN); {datetime.infodate} = date-like spans (d1 variant of B1's datetime), {datetime.infoposs} = today's / tomorrow's
+what's the date
+what is the date
+what's the date today
+what's today's date
+what is today's date
+tell me the date
+tell me today's date
+what day is it
+what day is it today
+what day is today
+what's the day today
+which day is it
+which day is it today
+what day of the week is it
+what day of the week is it today
+what's today
+what's the date today please
+can you tell me the date
+could you tell me what day it is
+do you know what day it is
+do you know today's date
+today's date please
+the date please
+date?
+current date
+what is the current date
+what's the date and day today
+what's the date {datetime}
+what day will it be {datetime}
+what day is it {datetime}
+what day of the week is {datetime.infodate}
+what day is {datetime.infodate}
+what day is {datetime.infodate} this year
+what day does {datetime.infodate} fall on
+what day does {datetime.infodate} fall on this year
+what day will {datetime.infodate} be
+what day was {datetime.infodate}
+which day is {datetime.infodate}
+which day of the week is {datetime.infodate}
+what weekday is {datetime.infodate}
+what weekday does {datetime.infodate} land on
+tell me what day {datetime.infodate} is
+tell me the day of the week for {datetime.infodate}
+can you tell me what day {datetime.infodate} falls on
+could you tell me what weekday {datetime.infodate} is
+do you know what day {datetime.infodate} is
+I need to know what day {datetime.infodate} is
+hey what day is {datetime.infodate}
+um what day of the week is {datetime.infodate}
+is {datetime.infodate} a weekday
+what's {datetime.infoposs} date
+what is {datetime.infoposs} date
+what's the day of the week {datetime.infodate}
+{datetime.infodate} is what day of the week
+what day of the week will {datetime.infodate} be
+what day of the week was {datetime.infodate}
+what day of the week does {datetime.infodate} fall on
+which weekday is {datetime.infodate}
+what is the day today
+what's the day of the week
+what day's today
+what's the date for {datetime.infodate}
+which day will {datetime.infodate} be on
+what day do we have today

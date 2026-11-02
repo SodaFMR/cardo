@@ -1,0 +1,119 @@
+# weather.query (ES); {datetime.date} = B1's datetime values
+¿qué tiempo hace?
+¿qué tiempo hace hoy?
+¿qué tiempo hace {datetime.date}?
+¿qué tiempo hace en {place}?
+¿qué tiempo hace en {place} {datetime}?
+¿qué tiempo va a hacer {datetime.part}?
+¿qué tiempo va a hacer en {place} {datetime.date}?
+¿qué tiempo hará {datetime.date}?
+¿qué tiempo hará en {place}?
+¿qué tiempo tenemos?
+¿qué tiempo tenemos {datetime}?
+¿qué tiempo hace fuera?
+¿cómo está el tiempo?
+¿cómo está el tiempo en {place}?
+¿cómo está el clima?
+¿cómo está el clima en {place}?
+¿cómo va a estar el tiempo {datetime.part}?
+¿cómo estará el tiempo en {place} {datetime.date}?
+¿cómo estará el clima {datetime.date}?
+¿cómo está el día?
+¿cómo está afuera?
+¿cómo está el clima afuera?
+el tiempo
+el tiempo {datetime}
+el tiempo en {place}
+el tiempo en {place} {datetime.part}
+el clima
+el clima {datetime.date}
+el clima en {place}
+el clima en {place} {datetime.date}
+clima en {place}
+tiempo en {place} {datetime}
+dime el tiempo
+dime el tiempo {datetime.part}
+dime el tiempo en {place}
+dime el clima en {place} {datetime.date}
+dime qué tiempo hace en {place}
+dime cómo está el clima
+dame el pronóstico
+dame el pronóstico {datetime.date}
+dame el pronóstico del tiempo en {place}
+dame el pronóstico para {place} {datetime}
+el pronóstico del tiempo
+el pronóstico {datetime.part}
+el pronóstico en {place} {datetime.date}
+pronóstico del tiempo en {place}
+pronóstico del clima {datetime.date}
+muéstrame el tiempo en {place}
+consulta el tiempo en {place}
+consulta el clima {datetime}
+¿me dices el tiempo {datetime.part}?
+¿me puedes decir qué tiempo hace en {place}?
+¿puedes decirme el clima en {place} {datetime.date}?
+¿podrías decirme el tiempo {datetime.date} por favor?
+¿cuál es la temperatura?
+¿cuál es la temperatura en {place}?
+¿cuál es la temperatura en {place} {datetime}?
+¿qué temperatura hace en {place}?
+¿qué temperatura hace afuera?
+¿qué temperatura va a hacer {datetime.part}?
+¿cuántos grados hay en {place}?
+¿cuántos grados hace afuera?
+¿cuántos grados hará {datetime.date}?
+¿cuánto frío hace en {place}?
+¿cuánto calor hace en {place}?
+¿cuánto calor hace afuera?
+¿hace frío?
+¿hace frío afuera?
+¿hace frío en {place}?
+¿hace calor?
+¿hace calor en {place}?
+¿hará calor {datetime.date}?
+¿hará frío en {place} {datetime}?
+¿va a hacer frío {datetime.part}?
+¿va a hacer calor en {place} {datetime.date}?
+¿va a llover?
+¿va a llover {datetime.date}?
+¿va a llover en {place}?
+¿va a llover en {place} {datetime}?
+¿lloverá {datetime.part}?
+¿lloverá en {place} {datetime.date}?
+¿está lloviendo?
+¿está lloviendo en {place}?
+¿está lloviendo afuera?
+¿va a nevar en {place} {datetime.date}?
+¿está nevando en {place}?
+¿va a salir el sol {datetime}?
+¿hará sol {datetime.part}?
+¿hará sol en {place}?
+¿hará viento {datetime.date}?
+¿va a hacer buen tiempo {datetime.date}?
+¿va a hacer buen día {datetime}?
+¿hace buen tiempo en {place}?
+¿necesito paraguas?
+¿necesito paraguas {datetime.part}?
+¿necesito paraguas en {place}?
+¿necesito chaqueta {datetime.date}?
+¿necesito abrigo hoy?
+¿me llevo el paraguas {datetime.date}?
+¿llevo chamarra {datetime}?
+¿cuál es la probabilidad de lluvia {datetime.part}?
+probabilidad de lluvia en {place} {datetime.date}
+probabilidad de lluvia {datetime.date}
+¿cuál es la máxima {datetime}?
+¿cuál es la mínima en {place} {datetime.part}?
+¿cómo está el cielo?
+¿qué tal el tiempo {datetime.date}?
+¿qué tal el tiempo en {place}?
+¿qué tal el clima en {place} {datetime.date}?
+oye qué tiempo hace en {place}
+a ver qué tiempo hace {datetime}
+este qué tiempo hace en {place}
+pues cómo está el clima {datetime.part}
+voy a {place} ¿qué tiempo hará {datetime.date}?
+dime si va a llover {datetime.date}
+¿qué tiempo hace in {place}?
+what's el clima en {place}
+¿cómo está el weather en {place}?

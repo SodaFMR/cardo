@@ -1,0 +1,12 @@
+bytes
+kilobytes
+megabytes
+gigabytes
+terabytes
+bits
+kb
+mb
+gb
+tb
+megabits
+gigabits

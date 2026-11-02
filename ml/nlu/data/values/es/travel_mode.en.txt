@@ -1,0 +1,13 @@
+coche
+carro
+auto
+autobús
+metro
+tren
+bici
+coche
+autobús
+metro
+bici
+carro
+auto

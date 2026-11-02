@@ -1,0 +1,87 @@
+# task.noun (ES): noun phrases for 'recuérdame lo de {task.noun}' / 'recordatorio de {task.noun}'. Domain B2
+la cita con el dentista
+la cita del dentista
+la cita con el médico
+la cita del médico
+la cita en el ambulatorio
+la cita con el fisio
+la reunión con Sara
+la reunión de equipo
+la reunión del consejo
+la tutoría del colegio
+la función del colegio
+el partido de fútbol
+el partido de los niños
+mi vuelo
+el vuelo a Chicago
+el tren
+el autobús
+el alquiler
+la factura de la luz
+la factura de internet
+el seguro del coche
+el cambio de aceite
+la revisión del coche
+la itv
+el cumpleaños de mamá
+el cumpleaños de papá
+la fiesta de cumpleaños de Emma
+nuestro aniversario
+la boda
+la barbacoa
+la comida con los compañeros
+el club de lectura
+la clase de yoga
+la clase de piano
+el corte de pelo
+la cita con el veterinario
+la basura
+la recogida de basura
+el día del reciclaje
+la colada
+la compra
+el paquete
+la entrega
+la receta
+la medicina
+las vitaminas
+la renovación del pasaporte
+la declaración de la renta
+la entrevista de trabajo
+la entrevista
+el examen
+el examen de conducir
+la presentación
+la fecha límite del proyecto
+el informe
+la factura
+la llamada de trabajo
+la videollamada
+la llamada con el cliente
+el gimnasio
+el entrenamiento
+el fontanero
+el electricista
+la señora de la limpieza
+el casero
+la canguro
+el jardín
+las plantas
+los aspersores
+el césped
+la carrera solidaria
+la salida del colegio
+las comidas de los niños
+los libros de la biblioteca
+la tintorería
+las llaves
+el paraguas
+las pastillas
+el concierto
+la película
+la excursión del colegio
+el pago de la comunidad
+la cuota del gimnasio
+el cumpleaños de Lucía
+la reserva del restaurante
+la reserva del hotel

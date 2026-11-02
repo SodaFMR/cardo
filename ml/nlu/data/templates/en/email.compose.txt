@@ -1,0 +1,86 @@
+# email.compose (EN): start an email (handed off to the mail app)
+email {contact}
+email {contact} about {email_subject}
+email {contact} regarding {email_subject}
+email {contact} re {email_subject}
+email {contact} with the subject {email_subject}
+email {contact} subject {email_subject}
+email {contact} saying {message_body}
+email {contact} that {message_body}
+email {contact} about {email_subject} saying {message_body}
+email my {contact.relation}
+email my {contact.relation} about {email_subject}
+email my {contact.relation} saying {message_body}
+email the {contact.role} about {email_subject}
+email {contact.email}
+email {contact.email} about {email_subject}
+send an email to {contact}
+send an email to {contact} about {email_subject}
+send an email to {contact} regarding {email_subject}
+send an email to {contact} with the subject {email_subject}
+send an email to {contact} saying {message_body}
+send an email to {contact} that says {message_body}
+send an email to {contact} with the subject {email_subject} saying {message_body}
+send an email to {contact} about {email_subject} saying {message_body}
+send an email to my {contact.relation}
+send an email to my {contact.relation} about {email_subject}
+send an email to {contact.email}
+send an email to {contact.email} saying {message_body}
+send an email to {contact.email} about {email_subject}
+send {contact} an email
+send {contact} an email about {email_subject}
+send {contact} an email saying {message_body}
+send my {contact.relation} an email
+send my {contact.relation} an email about {email_subject}
+send an email about {email_subject}
+send an email with the subject {email_subject}
+send an email saying {message_body} to {contact}
+send a mail to {contact}
+send a mail to {contact} about {email_subject}
+write an email to {contact}
+write an email to {contact} about {email_subject}
+write an email to {contact} saying {message_body}
+write an email to {contact.email} about {email_subject}
+write {contact} an email
+write {contact} an email about {email_subject}
+write a mail to {contact}
+write an email
+write an email about {email_subject}
+compose an email to {contact}
+compose an email to {contact} about {email_subject}
+compose an email
+compose a new email
+compose an email about {email_subject}
+draft an email to {contact}
+draft an email to {contact} about {email_subject}
+draft an email about {email_subject}
+draft an email
+create an email to {contact}
+create a new email
+start an email to {contact}
+start a new email
+start an email about {email_subject}
+open a new email to {contact}
+open a new email
+new email
+new email to {contact}
+new email about {email_subject}
+new mail to {contact}
+mail {contact}
+mail {contact} about {email_subject}
+I need to email {contact}
+I need to send an email to {contact}
+I want to email {contact} about {email_subject}
+I want to send an email
+I'd like to write an email to {contact}
+can you email {contact}
+can you email {contact} saying {message_body}
+can you send an email to {contact} about {email_subject}?
+could you send an email to my {contact.relation}
+could you write an email to {contact}
+please email {contact} about {email_subject}
+please send an email to {contact}
+hey email {contact}
+um send an email to {contact} about {email_subject}
+okay write an email to {contact}
+send an email to {contact} por favor

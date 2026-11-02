@@ -1,0 +1,89 @@
+# event_title (ES): works with no article. Domain B2
+reunión con Juan
+reunión con Sara
+reunión de equipo
+reunión de proyecto
+reunión con el cliente
+reunión del consejo
+reunión de presupuesto
+reunión con mi jefe
+comida con Marta
+comida con el equipo
+comida con papá
+café con Emma
+café con una amiga
+cena con los padres
+cena con amigos
+cena con Álex y Priya
+copas con el equipo
+desayuno con Sam
+desayuno con el cliente
+cita con el dentista
+cita con el médico
+cita con el veterinario
+cita en la peluquería
+revisión de la vista
+fisioterapia
+clase de yoga
+clase de spinning
+clase de piano
+clase de guitarra
+clase de inglés
+clase de natación
+entrenamiento de fútbol
+partido de fútbol
+partido de pádel con Miguel
+tenis con Mike
+cena romántica
+noche de cine
+noche de juegos
+club de lectura
+noche de póquer
+fiesta de cumpleaños de Lucía
+cumpleaños de Juan
+cena de cumpleaños de mamá
+cena de aniversario
+despedida de soltera
+baby shower
+ensayo de la boda
+graduación
+función del colegio
+tutoría del colegio
+entrevista de trabajo
+entrevista telefónica
+entrevista con Acme
+llamada con el cliente
+videollamada con Londres
+seminario web
+presentación al consejo
+revisión del coche
+cambio de aceite
+vuelo a Chicago
+tren a París
+check in del hotel
+recogida en el aeropuerto
+visita del fontanero
+visita del electricista
+visita a la abuela
+visita al piso
+visita a un apartamento
+cita con la gestoría
+reunión con el abogado
+reunión con la contable
+excursión a la playa
+ruta de senderismo con el grupo
+mercadillo
+carrera solidaria
+concierto
+evaluación de desempeño
+revisión de diseño
+planificación del sprint
+retrospectiva
+formación
+taller
+evento de networking
+comida de empresa
+fiesta de Navidad
+barbacoa en casa
+cumple de Ana
+paseo con el perro

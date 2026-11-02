@@ -1,0 +1,54 @@
+# call.number (ES): llamada a un número dicho
+llama al {phone_number}
+llama al {phone_number} por favor
+por favor llama al {phone_number}
+llama al número {phone_number}
+llama al número de teléfono {phone_number}
+llama al teléfono {phone_number}
+llama a este número {phone_number}
+llama a ese número {phone_number}
+llama a este teléfono {phone_number}
+llama a {phone_number}
+llama {phone_number}
+llamar al {phone_number}
+llamar al número {phone_number}
+quiero llamar al {phone_number}
+necesito llamar al {phone_number}
+tengo que llamar al {phone_number}
+¿puedes llamar al {phone_number}?
+¿puedes llamar al número {phone_number}?
+¿podrías llamar al {phone_number}?
+¿me puedes llamar al {phone_number}?
+¿puedes marcar el {phone_number}?
+haz una llamada al {phone_number}
+haz una llamada al número {phone_number}
+hazme una llamada al {phone_number}
+telefonea al {phone_number}
+marca el {phone_number}
+marca {phone_number}
+marca el número {phone_number}
+marca al {phone_number}
+márcame el {phone_number}
+dale un toque al {phone_number}
+dale una llamada al {phone_number}
+échale una llamada al {phone_number}
+ponme con el {phone_number}
+comunícame con el {phone_number}
+llama ahora al {phone_number}
+llama ya al {phone_number}
+llama al {phone_number} ahora
+llama al {phone_number} ahorita
+llama al {phone_number} en altavoz
+llama al {phone_number} por altavoz
+oye llama al {phone_number}
+pues llama al {phone_number}
+este llama al {phone_number}
+a ver llama al {phone_number}
+llámale al {phone_number}
+llama a Pedro al {phone_number}
+llama a mi madre al {phone_number}
+llama a la oficina al {phone_number}
+llama al restaurante al {phone_number}
+llama a la clínica al {phone_number}
+llama al {phone_number} please
+vuelve a llamar al {phone_number}

@@ -1,0 +1,11 @@
+kilómetros
+km
+millas
+metros
+pies
+pulgadas
+yardas
+centímetros
+cm
+milímetros
+millas náuticas

@@ -1,0 +1,81 @@
+# email.compose (ES): empezar un correo (se pasa a la app de correo)
+escribe un correo a {contact}
+escribe un correo a {contact} sobre {email_subject}
+escribe un correo a {contact} acerca de {email_subject}
+escribe un correo a {contact} con asunto {email_subject}
+escribe un correo a {contact} con el asunto {email_subject}
+escribe un email a {contact}
+escribe un email a {contact} sobre {email_subject}
+escribe un mail a {contact}
+escribe un correo a {contact.email}
+escribe un email a {contact.email} sobre {email_subject}
+escribe un correo
+escribe un correo sobre {email_subject}
+escríbele un correo a {contact}
+escríbele un correo a {contact} sobre {email_subject}
+escríbele un email a mi {contact.relation}
+escríbele un correo a {contact} diciendo que {message_body}
+manda un correo a {contact}
+manda un correo a {contact} sobre {email_subject}
+manda un correo a {contact} con asunto {email_subject}
+manda un correo a {contact} diciendo que {message_body}
+manda un correo a {contact} con asunto {email_subject} diciendo que {message_body}
+manda un correo a {contact} sobre {email_subject} diciendo que {message_body}
+manda un correo a {contact.email}
+manda un correo a {contact.email} sobre {email_subject}
+manda un correo
+manda un correo sobre {email_subject}
+manda un email a {contact}
+mándale un correo a {contact}
+mándale un correo a {contact} diciendo que {message_body}
+mándale un email a {contact} sobre {email_subject}
+mándale un correo a mi {contact.relation}
+mándale un correo a mi {contact.relation} sobre {email_subject}
+mándale un correo electrónico a {contact} con el título {email_subject}
+manda un correo al {contact.role_m} sobre {email_subject}
+manda un correo a la {contact.role_f}
+envía un correo a {contact}
+envía un correo a {contact} sobre {email_subject}
+envía un correo a {contact} con asunto {email_subject}
+envía un correo electrónico a {contact}
+envía un email a {contact} con asunto {email_subject}
+envía un email a {contact} diciendo que {message_body}
+envíale un correo a {contact} diciendo que {message_body}
+envíale un correo a {contact}
+redacta un correo para {contact}
+redacta un correo para {contact} sobre {email_subject}
+redacta un correo para {contact} con asunto {email_subject}
+redacta un correo a {contact} diciendo que {message_body}
+redacta un email
+redacta un correo
+redacta un correo sobre {email_subject}
+redactar un correo
+crea un correo para {contact}
+crea un nuevo correo
+crea un correo nuevo para {contact}
+nuevo correo
+nuevo correo para {contact}
+nuevo correo sobre {email_subject}
+nuevo email
+nuevo mail para {contact}
+empieza un correo para {contact}
+empieza un correo nuevo
+abre un correo nuevo para {contact}
+abre un nuevo correo
+correo a {contact} sobre {email_subject}
+correo para {contact}
+correo para {contact} con asunto {email_subject}
+quiero escribir un correo a {contact}
+quiero mandar un correo a {contact} sobre {email_subject}
+quiero escribirle un correo a {contact}
+necesito enviar un correo a {contact}
+necesito escribirle un email a {contact}
+tengo que mandar un correo a {contact}
+¿puedes escribir un correo a {contact}?
+¿puedes mandar un correo a {contact} sobre {email_subject}?
+¿podrías enviar un email a {contact}?
+¿puedes mandarle un correo a mi {contact.relation}?
+por favor manda un correo a {contact}
+oye escribe un correo a {contact}
+pues manda un correo a {contact} sobre {email_subject}
+escribe un email a {contact} por favor

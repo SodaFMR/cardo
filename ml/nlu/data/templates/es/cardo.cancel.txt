@@ -1,0 +1,135 @@
+# cardo.cancel (es)
+cancela
+cancela eso
+cancelar
+cancélalo
+cancela todo
+cancela la petición
+cancela la orden
+cancela, por favor
+por favor cancela
+cancela eso por favor
+déjalo
+déjalo así
+déjalo, no importa
+déjalo, gracias
+déjalo estar
+déjalo ya
+dejalo
+dejalo así
+olvídalo
+olvídalo, no importa
+olvídalo, gracias
+olvida eso
+olvídate
+olvídate de eso
+olvida lo que dije
+olvida lo que te pedí
+olvídate del asunto
+olvidalo
+no, olvídalo
+no, déjalo
+no, cancela
+no, cancela eso
+no, déjalo, gracias
+no importa
+no pasa nada
+no te preocupes
+no te molestes
+no hace falta
+no hace falta, gracias
+no es nada
+nada
+nada, gracias
+nada, déjalo
+nada, olvídalo
+nada, no importa
+nada, olvida
+nada más
+nada más, gracias
+eso es todo
+eso es todo, gracias
+eso es todo por ahora
+es todo
+es todo, gracias
+ya está
+ya está, gracias
+ya está, déjalo
+nada, ya está
+ya no
+ya no quiero
+ya no hace falta
+ya no es necesario
+ya no importa
+ya no, olvídalo
+cambié de opinión
+he cambiado de opinión
+he cambiado de idea
+me lo pensé mejor
+mejor déjalo
+mejor olvídalo
+mejor cancela
+mejor cancélalo
+mejor no hagas nada
+en realidad, déjalo
+en realidad, olvídalo
+en realidad, cancela
+bueno, déjalo
+bueno, olvídalo
+pues déjalo
+pues olvídalo
+pues nada
+da igual
+da igual, déjalo
+da igual, olvídalo
+tira eso
+anula eso
+anula
+anúlalo
+aborta
+abortar
+aborta eso
+borra eso
+borra lo que dije
+ignora eso
+ignóralo
+haz como que no dije nada
+haz como si no hubiera dicho nada
+no he dicho nada
+no dije nada
+espera, cancela
+espera, déjalo
+espera, olvídalo
+espera, no
+perdona, déjalo
+perdona, olvídalo
+perdón, cancela
+perdón, olvídalo
+huy, cancela
+uy, olvídalo
+para
+para ya
+para eso
+para, por favor
+para, gracias
+por favor para
+basta
+basta ya
+ya basta
+suficiente
+es suficiente
+detente
+detente ya
+alto
+cállate
+cállate ya
+cállate, por favor
+chitón
+chist
+# code-switched
+cancel
+never mind
+forget it
+olvídalo, never mind
+déjalo, forget it
+cancela, please

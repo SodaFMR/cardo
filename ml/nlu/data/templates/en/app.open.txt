@@ -1,0 +1,69 @@
+open {app_name}
+open {app_name} please
+please open {app_name}
+launch {app_name}
+start {app_name}
+run {app_name}
+fire up {app_name}
+pull up {app_name}
+bring up {app_name}
+go to {app_name}
+switch to {app_name}
+take me to {app_name}
+show me {app_name}
+open up {app_name}
+open the {app_name} app
+open {app_name} app
+open the app {app_name}
+launch the {app_name} app
+start the {app_name} app
+can you open {app_name}
+can you open {app_name} for me
+could you open {app_name}
+could you please open {app_name}
+could you launch {app_name} for me
+would you open {app_name}
+will you open {app_name} please
+can you open up the {app_name} app
+can you launch {app_name}
+can you start {app_name} please
+open {app_name} for me
+open {app_name} for me please
+launch {app_name} for me
+hey open {app_name}
+uh open {app_name}
+um open {app_name}
+okay open {app_name}
+ok open {app_name}
+so open {app_name}
+just open {app_name}
+open {app_name} real quick
+open {app_name} quickly
+open {app_name} now
+open {app_name} right now
+i want to open {app_name}
+i wanna open {app_name}
+i need to open {app_name}
+i need {app_name}
+i want to use {app_name}
+i'd like to open {app_name}
+i would like to open {app_name}
+i'd like to use {app_name}
+i want to check {app_name}
+let me use {app_name}
+let's open {app_name}
+get me {app_name}
+get {app_name} open
+open my {app_name}
+open my {app_name} app
+open the app called {app_name}
+open the application {app_name}
+open the {app_name} application
+i want to see {app_name}
+i have to open {app_name}
+{app_name} open
+{app_name} app open please
+{app_name} please open it
+open {app_name} and let me in
+open {app_name} por favor
+launch {app_name} please

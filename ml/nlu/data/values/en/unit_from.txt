@@ -1,0 +1,100 @@
+kilometers
+kilometres
+km
+miles
+meters
+metres
+feet
+inches
+yards
+centimeters
+centimetres
+cm
+millimeters
+nautical miles
+ft
+kilograms
+kilos
+kg
+pounds
+lbs
+ounces
+grams
+tons
+stone
+milligrams
+metric tons
+liters
+litres
+gallons
+quarts
+pints
+cups
+milliliters
+ml
+tablespoons
+teaspoons
+fluid ounces
+us gallons
+cubic meters
+celsius
+fahrenheit
+kelvin
+degrees celsius
+degrees fahrenheit
+degrees centigrade
+km/h
+mph
+miles per hour
+kilometers per hour
+meters per second
+m/s
+knots
+kph
+feet per second
+kilometres per hour
+square meters
+square feet
+acres
+hectares
+square kilometers
+square miles
+square yards
+square centimeters
+square inches
+square metres
+seconds
+minutes
+hours
+days
+weeks
+months
+years
+milliseconds
+bytes
+kilobytes
+megabytes
+gigabytes
+terabytes
+bits
+kb
+mb
+gb
+tb
+megabits
+gigabits
+calories
+kilocalories
+joules
+kilojoules
+kcal
+watt hours
+kilowatt hours
+btus
+psi
+bar
+pascals
+atmospheres
+kilopascals
+millibars
+mmhg

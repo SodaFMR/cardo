@@ -1,0 +1,9 @@
+metros cuadrados
+pies cuadrados
+acres
+hectáreas
+kilómetros cuadrados
+millas cuadradas
+yardas cuadradas
+centímetros cuadrados
+pulgadas cuadradas

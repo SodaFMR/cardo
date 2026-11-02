@@ -1,0 +1,8 @@
+calories
+kilocalories
+joules
+kilojoules
+kcal
+watt hours
+kilowatt hours
+btus

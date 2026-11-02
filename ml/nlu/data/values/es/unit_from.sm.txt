@@ -1,0 +1,27 @@
+kilómetro
+metro
+pie
+centímetro
+milímetro
+kilo
+kilogramo
+gramo
+miligramo
+litro
+galón
+mililitro
+metro cúbico
+minuto
+día
+segundo
+año
+mes
+metro cuadrado
+pie cuadrado
+kilómetro cuadrado
+acre
+byte
+kilobyte
+megabyte
+gigabyte
+terabyte

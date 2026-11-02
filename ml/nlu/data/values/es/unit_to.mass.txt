@@ -1,0 +1,8 @@
+kilos
+kilogramos
+kg
+libras
+onzas
+gramos
+toneladas
+miligramos

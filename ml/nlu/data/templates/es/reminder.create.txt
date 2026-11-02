@@ -1,0 +1,83 @@
+# reminder.create (ES) - domain B2. task.inf = infinitive phrase, task.subj = clause after "que", task.noun = noun phrase after "de/sobre"
+recuérdame {datetime} que {task.subj}
+recuérdame que {task.subj} {datetime}
+recuérdame {task.inf} {datetime}
+recuérdame {datetime} {task.inf}
+{datetime} recuérdame {task.inf}
+{datetime}, recuérdame que {task.subj}
+me puedes recordar {datetime} que {task.subj}
+¿me puedes recordar {task.inf} {datetime}?
+¿puedes recordarme {datetime} que {task.subj}?
+¿me recuerdas {task.inf} {datetime}?
+¿me recuerdas {datetime} que {task.subj}?
+¿podrías recordarme {task.inf} {datetime}?
+por favor recuérdame {task.inf} {datetime}
+por favor recuérdame {datetime} que {task.subj}
+recuérdame {task.inf} {datetime} por favor
+recuérdame {datetime} que {task.subj} porfa
+ponme un recordatorio {datetime} para {task.inf}
+ponme un recordatorio para {task.inf} {datetime}
+pon un recordatorio para {task.inf} {datetime}
+pon un recordatorio {datetime} de que {task.subj}
+pon un recordatorio para {datetime.bare} de {task.inf}
+crea un recordatorio para {task.inf} {datetime}
+crea un recordatorio {datetime} para {task.inf}
+crea un recordatorio para {datetime.bare} para {task.inf}
+crea un recordatorio de {task.inf} {datetime}
+crea un recordatorio de {task.noun} {datetime}
+añade un recordatorio para {task.inf} {datetime}
+agrega un recordatorio para {task.inf} {datetime}
+haz un recordatorio para {task.inf} {datetime}
+programa un recordatorio para {task.inf} {datetime}
+nuevo recordatorio {datetime}: {task.inf}
+nuevo recordatorio: {task.inf} {datetime}
+recordatorio {datetime} para {task.inf}
+recordatorio para {datetime.bare}: {task.inf}
+recordatorio: {task.inf} {datetime}
+recuérdame lo de {task.noun} {datetime}
+recuérdame {datetime} lo de {task.noun}
+recuérdame {task.noun} {datetime}
+recuérdame sobre {task.noun} {datetime}
+pon un recordatorio sobre {task.noun} {datetime}
+avísame {datetime} de que {task.subj}
+avísame {datetime} para {task.inf}
+avísame {task.inf} {datetime}
+avísame que {task.subj} {datetime}
+avísame {datetime} que {task.subj}
+no me dejes olvidar {task.inf} {datetime}
+no me dejes olvidar {datetime} {task.inf}
+no me dejes olvidar que {task.subj} {datetime}
+que no se me olvide {task.inf} {datetime}
+que no se me olvide que {task.subj} {datetime}
+acuérdame {datetime} de {task.inf}
+acuérdame de {task.inf} {datetime}
+acuérdame que {task.subj} {datetime}
+recuérdame {recurrence} que {task.subj}
+recuérdame {task.inf} {recurrence}
+recuérdame {recurrence} {task.inf}
+recuérdame {task.inf} {recurrence} {datetime.bb_clock}
+recuérdame {recurrence} {datetime.bb_clock} que {task.subj}
+recuérdame {recurrence} {datetime.bb_clock} {task.inf}
+pon un recordatorio {recurrence} para {task.inf}
+pon un recordatorio {recurrence} {datetime.bb_clock} para {task.inf}
+crea un recordatorio periódico {recurrence} para {task.inf}
+recordatorio {recurrence}: {task.inf}
+avísame {recurrence} {datetime.bb_clock} de que {task.subj}
+recuérdame {task.inf}
+recuérdame que {task.subj}
+recuérdame {task.inf} cuando llegue a casa
+recuérdame {task.inf} cuando salga del trabajo
+recuérdame que {task.subj} cuando llegue a la oficina
+recuérdame {task.inf} en cuanto llegue a casa
+pon un recordatorio para {task.inf}
+recordatorio para {task.inf}
+tengo que {task.inf} {datetime}, recuérdamelo
+{datetime} tengo que {task.inf}, recuérdamelo
+recuérdamelo {datetime}: {task.inf}
+hazme un recordatorio {datetime} para {task.inf}
+ponme una alerta {datetime} para {task.inf}
+oye recuérdame {task.inf} {datetime}
+este recuérdame {datetime} que {task.subj}
+pues recuérdame {task.inf} {datetime}
+pon un reminder para {task.inf} {datetime}
+ponme un reminder {datetime} para {task.inf}

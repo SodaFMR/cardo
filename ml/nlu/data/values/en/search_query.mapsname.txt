@@ -1,0 +1,62 @@
+starbucks
+mcdonald's
+burger king
+subway
+kfc
+taco bell
+wendy's
+domino's
+pizza hut
+dunkin
+costa coffee
+pret a manger
+walmart
+target
+costco
+trader joe's
+whole foods
+tesco
+sainsbury's
+aldi
+lidl
+asda
+waitrose
+carrefour
+home depot
+ikea
+cvs
+walgreens
+boots
+shell
+bp
+chevron
+7 eleven
+best buy
+apple store
+zara
+primark
+decathlon
+chipotle
+five guys
+nando's
+panera bread
+wells fargo
+chase bank
+bank of america
+barclays
+hsbc
+central park
+hyde park
+heathrow airport
+jfk airport
+union station
+penn station
+king's cross
+times square
+golden gate park
+grand central terminal
+madison square garden
+wembley stadium
+disneyland
+university hospital
+city hall

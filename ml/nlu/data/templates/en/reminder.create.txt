@@ -1,0 +1,75 @@
+# reminder.create (EN) - domain B2. task=verb phrase after "to"; task.noun=noun phrase after "about"
+remind me {datetime} to {task}
+remind me to {task} {datetime}
+{datetime} remind me to {task}
+can you remind me {datetime} to {task}
+could you remind me to {task} {datetime}?
+can you remind me to {task} {datetime}
+please remind me {datetime} to {task}
+please remind me to {task} {datetime}
+would you mind reminding me to {task} {datetime}
+I need a reminder to {task} {datetime}
+set a reminder to {task} {datetime}
+set a reminder {datetime} to {task}
+set a reminder for {datetime.bare} to {task}
+set me a reminder to {task} {datetime}
+create a reminder to {task} {datetime}
+create a reminder {datetime} to {task}
+add a reminder to {task} {datetime}
+make a reminder to {task} {datetime}
+new reminder {datetime} to {task}
+new reminder: {task} {datetime}
+reminder {datetime} to {task}
+reminder to {task} {datetime}
+reminder for {datetime.bare} to {task}
+reminder: {task} {datetime}
+remind me about {task.noun} {datetime}
+remind me {datetime} about {task.noun}
+can you remind me about {task.noun} {datetime}
+set a reminder about {task.noun} {datetime}
+reminder about {task.noun} {datetime}
+don't let me forget to {task} {datetime}
+do not let me forget to {task} {datetime}
+don't let me forget {datetime} to {task}
+make sure you remind me to {task} {datetime}
+make sure I remember to {task} {datetime}, remind me
+ping me {datetime} to {task}
+nudge me {datetime} to {task}
+give me a nudge {datetime} to {task}
+tell me {datetime} to {task}
+alert me {datetime} to {task}
+notify me {datetime} to {task}
+um remind me to {task} {datetime}
+uh can you remind me {datetime} to {task}
+hey remind me to {task} {datetime}
+so remind me {datetime} to {task} okay
+remind me to {task} {datetime} please
+remind me {datetime} to {task} please
+remind me {recurrence} to {task}
+remind me to {task} {recurrence}
+remind me {recurrence} {datetime.bb_clock} to {task}
+remind me to {task} {recurrence} {datetime.bb_clock}
+set a reminder to {task} {recurrence} {datetime.bb_clock}
+set a recurring reminder to {task} {recurrence}
+create a repeating reminder {recurrence} to {task}
+reminder {recurrence} to {task}
+can you remind me {recurrence} to {task}
+please remind me to {task} {recurrence} {datetime.bb_clock}
+remind me to {task}
+remind me to {task} when I get home
+remind me to {task} when I leave work
+remind me to {task} when I get to the office
+remind me to {task} as soon as I get home
+set a reminder to {task}
+reminder to {task}
+remind me about {task.noun}
+I have to {task} {datetime}, can you remind me
+I need to {task} {datetime}, remind me
+remind me to {task} {datetime} so I don't forget
+remind me to {task} {datetime} or I'll forget
+quick reminder {datetime} to {task}
+set up a reminder to {task} {datetime}
+schedule a reminder to {task} {datetime}
+remind me {datetime} que {task}
+remind me to {task} {datetime} por favor
+set a reminder para {datetime.bare} to {task}

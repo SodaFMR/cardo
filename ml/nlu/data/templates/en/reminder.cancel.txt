@@ -1,0 +1,69 @@
+# reminder.cancel (EN) - domain B2. also covers delete / mark done
+cancel the reminder to {task}
+cancel my reminder to {task}
+cancel the reminder about {task.noun}
+cancel my reminder about {task.noun}
+cancel the reminder for {datetime.bare}
+cancel my reminder for {datetime.bare}
+cancel the reminder {datetime}
+cancel my reminder {datetime}
+cancel the reminder to {task} {datetime}
+cancel my reminder to {task} for {datetime.bare}
+cancel that reminder
+cancel the reminder
+cancel my reminder
+cancel reminder
+cancel all my reminders
+delete the reminder to {task}
+delete my reminder to {task}
+delete the reminder about {task.noun}
+delete the reminder for {datetime.bare}
+delete my reminder {datetime}
+delete the reminder
+delete my last reminder
+delete that reminder
+delete all reminders
+remove the reminder to {task}
+remove my reminder about {task.noun}
+remove the reminder for {datetime.bare}
+remove the reminder {datetime}
+remove that reminder
+remove reminder
+clear the reminder to {task}
+clear my reminder for {datetime.bare}
+clear all my reminders
+get rid of the reminder to {task}
+get rid of my reminder about {task.noun}
+get rid of the reminder for {datetime.bare}
+drop the reminder to {task}
+scrap the reminder to {task}
+turn off the reminder to {task}
+turn off my reminder for {datetime.bare}
+stop reminding me to {task}
+stop reminding me about {task.noun}
+stop reminding me
+don't remind me to {task} anymore
+don't remind me about {task.noun} anymore
+do not remind me to {task} {datetime}
+never mind the reminder to {task}
+forget the reminder to {task}
+forget about the reminder for {datetime.bare}
+I don't need the reminder to {task} anymore
+I don't need that reminder anymore
+no need to remind me to {task}
+you don't need to remind me about {task.noun} anymore
+mark the reminder to {task} as done
+mark my reminder about {task.noun} as done
+mark the reminder for {datetime.bare} as done
+mark that reminder as done
+reminder to {task} is done
+I already did it, delete the reminder to {task}
+I already did that, cancel the reminder to {task}
+can you cancel the reminder to {task}
+can you delete my reminder for {datetime.bare}
+could you remove the reminder about {task.noun}
+please cancel the reminder to {task}
+please delete the reminder for {datetime.bare}
+please cancel my reminder
+um cancel the reminder to {task}
+hey delete the reminder about {task.noun}

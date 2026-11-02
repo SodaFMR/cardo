@@ -1,0 +1,110 @@
+no molestar
+no molestar por favor
+{on_off.verb} no molestar
+{on_off.verb} no molestar por favor
+{on_off.verb} no molestar porfa
+por favor {on_off.verb} no molestar
+¿puedes {on_off.inf} no molestar?
+¿me puedes {on_off.inf} no molestar?
+¿podrías {on_off.inf} no molestar?
+quiero {on_off.inf} no molestar
+necesito {on_off.inf} no molestar
+{on_off.verb} no molestar durante {duration}
+{on_off.verb} no molestar por {duration}
+{on_off.verb} no molestar hasta {datetime.bare}
+{on_off.verb} no molestar durante {duration} por favor
+{on_off.verb} no molestar hasta {datetime.bare} por favor
+no molestar durante {duration}
+no molestar por {duration}
+no molestar hasta {datetime.bare}
+no molestar {on_off.part_m}
+oye {on_off.verb} no molestar
+vale {on_off.verb} no molestar
+bueno {on_off.verb} no molestar
+este {on_off.verb} no molestar
+pues {on_off.verb} no molestar
+a ver {on_off.verb} no molestar
+venga {on_off.verb} no molestar
+¿puedes {on_off.inf} no molestar durante {duration}?
+¿puedes {on_off.inf} no molestar hasta {datetime.bare}?
+quiero {on_off.inf} no molestar durante {duration}
+quiero {on_off.inf} no molestar hasta {datetime.bare}
+el modo no molestar
+el modo no molestar por favor
+{on_off.verb} el modo no molestar
+{on_off.verb} el modo no molestar por favor
+{on_off.verb} el modo no molestar porfa
+por favor {on_off.verb} el modo no molestar
+¿puedes {on_off.inf} el modo no molestar?
+¿me puedes {on_off.inf} el modo no molestar?
+¿podrías {on_off.inf} el modo no molestar?
+quiero {on_off.inf} el modo no molestar
+necesito {on_off.inf} el modo no molestar
+{on_off.verb} el modo no molestar durante {duration}
+{on_off.verb} el modo no molestar por {duration}
+{on_off.verb} el modo no molestar hasta {datetime.bare}
+{on_off.verb} el modo no molestar durante {duration} por favor
+{on_off.verb} el modo no molestar hasta {datetime.bare} por favor
+el modo no molestar durante {duration}
+el modo no molestar por {duration}
+el modo no molestar hasta {datetime.bare}
+el modo no molestar {on_off.part_m}
+oye {on_off.verb} el modo no molestar
+vale {on_off.verb} el modo no molestar
+bueno {on_off.verb} el modo no molestar
+este {on_off.verb} el modo no molestar
+pues {on_off.verb} el modo no molestar
+a ver {on_off.verb} el modo no molestar
+venga {on_off.verb} el modo no molestar
+¿puedes {on_off.inf} el modo no molestar durante {duration}?
+¿puedes {on_off.inf} el modo no molestar hasta {datetime.bare}?
+quiero {on_off.inf} el modo no molestar durante {duration}
+quiero {on_off.inf} el modo no molestar hasta {datetime.bare}
+{on_off.pon} el móvil en no molestar
+{on_off.pon} el móvil en no molestar durante {duration}
+{on_off.pon} el móvil en no molestar hasta {datetime.bare}
+{on_off.pon} el celular en no molestar
+{on_off.pon} el teléfono en no molestar hasta {datetime.bare}
+{on_off.pon} el móvil en modo no molestar
+{on_off.pon} el móvil en modo no molestar durante {duration}
+{on_off.pon} el celular en modo no molestar hasta {datetime.bare}
+{on_off.pon} no molestar
+{on_off.pon} no molestar durante {duration}
+{on_off.pon} no molestar hasta {datetime.bare}
+{on_off.pon} en no molestar hasta {datetime.bare}
+{on_off.pon} en modo no molestar
+{on_off.quita} el no molestar
+{on_off.quita} el modo no molestar
+{on_off.quita} el modo no molestar del móvil
+no me molestes
+no me molestes durante {duration}
+no me molestes por {duration}
+no me molestes hasta {datetime.bare}
+no me molesten durante {duration}
+no quiero que me molesten
+no quiero que me molesten durante {duration}
+no quiero que me molesten hasta {datetime.bare}
+no quiero que me molesten por {duration}
+que no me molesten durante {duration}
+que no me molesten hasta {datetime.bare}
+no molestar {on_off.part_m} durante {duration}
+no molestar {on_off.part_m} hasta {datetime.bare}
+modo no molestar {on_off.part_m}
+modo no molestar {on_off.part_m} hasta {datetime.bare}
+modo no molestar durante {duration}
+modo no molestar hasta {datetime.bare}
+me voy a dormir {on_off.verb} no molestar
+me voy a dormir {on_off.verb} no molestar hasta {datetime.bare}
+estoy en una reunión {on_off.verb} no molestar durante {duration}
+estoy en una reunión no me molestes durante {duration}
+estoy estudiando {on_off.verb} no molestar durante {duration}
+voy a dormir la siesta no molestar durante {duration}
+necesito concentrarme {on_off.verb} no molestar durante {duration}
+necesito concentrarme no molestar hasta {datetime.bare}
+durante {duration} no molestar
+hasta {datetime.bare} no molestar
+dnd
+{on_off.verb} dnd
+{on_off.verb} dnd durante {duration}
+{on_off.verb} dnd hasta {datetime.bare}
+do not disturb

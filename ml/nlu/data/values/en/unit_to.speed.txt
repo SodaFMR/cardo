@@ -1,0 +1,10 @@
+km/h
+mph
+miles per hour
+kilometers per hour
+meters per second
+m/s
+knots
+kph
+feet per second
+kilometres per hour

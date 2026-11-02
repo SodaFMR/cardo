@@ -1,0 +1,14 @@
+car
+driving
+bus
+train
+metro
+transit
+public transport
+bike
+walking
+foot
+subway
+cycling
+walk
+drive

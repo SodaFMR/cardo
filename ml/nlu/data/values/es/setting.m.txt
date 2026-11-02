@@ -1,0 +1,36 @@
+wifi
+wifi
+wi-fi
+wi-fi
+bluetooth
+bluetooth
+modo avión
+modo avión
+modo oscuro
+modo oscuro
+tema oscuro
+tema oscuro
+ahorro de batería
+ahorro de batería
+ahorro de energía
+ahorro de energía
+modo ahorro de batería
+modo ahorro de batería
+gps
+gps
+nfc
+nfc
+punto de acceso
+punto de acceso
+internet móvil
+internet móvil
+modo vuelo
+modo vuelo
+wifi
+bluetooth
+modo avión
+modo oscuro
+ahorro de batería
+gps
+nfc
+punto de acceso

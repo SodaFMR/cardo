@@ -1,0 +1,104 @@
+# alarm.set (EN)
+set an alarm {datetime}
+set an alarm for {datetime.bare}
+set the alarm for {datetime.bare}
+set alarm {datetime}
+set my alarm for {datetime.bare}
+set an alarm please
+set an alarm
+set me an alarm for {datetime.bare}
+set me an alarm {datetime}
+set an alarm {datetime} please
+set a new alarm for {datetime.bare}
+set the alarm clock for {datetime.bare}
+set my alarm clock {datetime}
+set up an alarm for {datetime.bare}
+alarm {datetime}
+alarm for {datetime.bare}
+new alarm {datetime}
+new alarm for {datetime.bare}
+new alarm
+alarm clock for {datetime.bare}
+create an alarm for {datetime.bare}
+create an alarm {datetime}
+create an alarm
+add an alarm for {datetime.bare}
+add an alarm
+make an alarm for {datetime.bare}
+make me an alarm {datetime}
+schedule an alarm for {datetime.bare}
+put an alarm on for {datetime.bare}
+put on an alarm {datetime}
+pop an alarm on for {datetime.bare}
+turn on an alarm for {datetime.bare}
+can you set an alarm for {datetime.bare}?
+can you set an alarm {datetime}?
+can you set an alarm for me?
+could you set an alarm for {datetime.bare} please?
+could you please set an alarm {datetime}
+would you set an alarm for {datetime.bare}
+please set an alarm for {datetime.bare}
+please set an alarm {datetime}
+I need an alarm for {datetime.bare}
+I need an alarm {datetime}
+I need an alarm
+I want an alarm for {datetime.bare}
+I'd like an alarm for {datetime.bare}
+wake me up {datetime}
+wake me {datetime}
+wake me up
+can you wake me up {datetime}?
+could you please wake me up {datetime}
+would you wake me up {datetime}
+please wake me up {datetime}
+wake me up {datetime} please
+get me up {datetime}
+I need to wake up {datetime}
+I need to be up {datetime}
+I need to get up {datetime}
+I have to get up {datetime}
+I have to wake up {datetime}
+I want to wake up {datetime}
+I gotta get up {datetime}
+I wanna wake up {datetime}
+I'd like to wake up {datetime}
+I need a wake up call {datetime}
+{datetime} set an alarm
+{datetime} wake me up
+{datetime} alarm
+{datetime.bare} alarm please
+alarm called {label} {datetime}
+alarm for {datetime.bare} called {label}
+set an alarm for {datetime.bare} called {label}
+set an alarm called {label} for {datetime.bare}
+set an alarm called {label} {datetime}
+set an alarm named {label} for {datetime.bare}
+set an alarm for the {label.noun} {datetime}
+set an alarm {datetime} for the {label.noun}
+set an alarm for {datetime.bare} labeled {label}
+alarm {datetime} for {label}
+alarm for {label} {datetime}
+set a {label.noun} alarm {datetime}
+set a {label.noun} alarm for {datetime.bare}
+create an alarm labelled {label} {datetime}
+wake me up {datetime} for the {label.noun}
+set an alarm {recurrence} {datetime.clock}
+set an alarm for {datetime.bare} {recurrence}
+set an alarm {recurrence}
+wake me up {recurrence} {datetime.clock}
+alarm {recurrence} {datetime.clock}
+alarm {datetime.clock} {recurrence}
+set a repeating alarm {recurrence} {datetime.clock}
+set a recurring alarm for {datetime.bare} {recurrence}
+{recurrence} wake me up {datetime.clock}
+I need to wake up {recurrence} {datetime.clock}
+create an alarm {recurrence} {datetime.clock} called {label}
+set a repeating alarm for {datetime.bare} {recurrence}
+wake me {recurrence} {datetime.clock}
+um set an alarm {datetime}
+hey set an alarm for {datetime.bare}
+okay set an alarm {datetime}
+uh wake me up {datetime}
+set the alarma para {datetime.bare}
+wake me up {datetime} por favor
+set a alarma for {datetime.bare}

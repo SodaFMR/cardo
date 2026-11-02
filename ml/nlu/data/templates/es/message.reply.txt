@@ -1,0 +1,57 @@
+# message.reply (ES): contestar al último mensaje sin nombrar destinatario
+contesta que {message_body}
+contéstale que {message_body}
+contesta diciendo que {message_body}
+contéstale diciendo que {message_body}
+contéstale diciendo {message_body}
+contesta al mensaje diciendo que {message_body}
+contesta al último mensaje diciendo que {message_body}
+contesta a ese mensaje con {message_body.short}
+contesta con el mensaje {message_body}
+contéstale con el mensaje {message_body}
+contéstale y dile que {message_body}
+contéstale y ponle {message_body}
+contesta {message_body.short}
+contéstale {message_body.short}
+contesta rápido {message_body.short}
+contesta rápido que {message_body}
+responde que {message_body}
+responde diciendo que {message_body}
+responde diciendo {message_body}
+respóndele que {message_body}
+respóndele diciendo que {message_body}
+respóndele diciendo {message_body}
+respóndele {message_body.short}
+responde {message_body.short}
+responde al mensaje diciendo que {message_body}
+responde al último mensaje que {message_body}
+responde a ese mensaje diciendo que {message_body}
+responde con el mensaje {message_body}
+responde y dile que {message_body}
+responde rápido que {message_body}
+envía una respuesta diciendo que {message_body}
+manda una respuesta diciendo que {message_body}
+manda una respuesta diciendo {message_body}
+escríbele de vuelta que {message_body}
+escríbele de vuelta diciendo que {message_body}
+respóndele de vuelta que {message_body}
+mándale de vuelta un mensaje diciendo que {message_body}
+devuélvele el mensaje diciendo que {message_body}
+¿puedes contestar diciendo que {message_body}?
+¿puedes responder que {message_body}?
+¿puedes contestar {message_body.short}?
+¿podrías contestarle que {message_body}?
+¿podrías responder diciendo que {message_body}?
+por favor contesta que {message_body}
+por favor responde diciendo que {message_body}
+por favor respóndele {message_body.short}
+quiero responder que {message_body}
+quiero contestar diciendo {message_body}
+necesito responderle que {message_body}
+necesito contestar que {message_body}
+oye contéstale que {message_body}
+este responde que {message_body}
+pues contesta que {message_body}
+a ver contesta que {message_body}
+eh contéstale que {message_body}
+contéstale que {message_body} please

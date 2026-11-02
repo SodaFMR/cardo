@@ -1,0 +1,7 @@
+day
+week
+minute
+second
+year
+month
+decade

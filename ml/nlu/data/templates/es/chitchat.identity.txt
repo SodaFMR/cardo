@@ -1,0 +1,119 @@
+# chitchat.identity (es)
+¿quién eres?
+¿quién eres tú?
+¿tú quién eres?
+¿quién eres tú exactamente?
+¿quién eres en realidad?
+¿quién eres realmente?
+¿quién es?
+¿quién habla?
+¿con quién hablo?
+¿con quién estoy hablando?
+¿con quién estoy hablando ahora?
+¿qué eres?
+¿qué eres exactamente?
+¿qué eres tú?
+¿tú qué eres?
+¿qué tipo de asistente eres?
+¿qué clase de asistente eres?
+¿qué tipo de cosa eres?
+¿qué es Cardo?
+¿qué es esto?
+¿qué es esta aplicación?
+¿qué es esta app?
+¿quién es Cardo?
+¿cómo te llamas?
+¿cómo te llamas tú?
+¿cómo te llaman?
+¿cómo te llamo?
+¿cómo puedo llamarte?
+¿cómo quieres que te llame?
+¿cuál es tu nombre?
+¿cómo es tu nombre?
+¿tienes nombre?
+¿tienes un nombre?
+¿no tienes nombre?
+dime tu nombre
+dime cómo te llamas
+dime quién eres
+dime qué eres
+dime algo sobre ti
+cuéntame sobre ti
+cuéntame algo de ti
+cuéntame quién eres
+háblame de ti
+háblame sobre ti
+preséntate
+preséntate, por favor
+presentate
+¿te puedes presentar?
+¿puedes presentarte?
+¿podrías presentarte?
+descríbete
+quiero saber quién eres
+quiero saber cómo te llamas
+quisiera saber quién eres
+necesito saber quién eres
+¿quién te hizo?
+¿quién te creó?
+¿quién te ha creado?
+¿quién te construyó?
+¿quién te programó?
+¿quién te desarrolló?
+¿quién te diseñó?
+¿quién te inventó?
+¿quién te hizo a ti?
+¿quién es tu creador?
+¿quién es tu desarrollador?
+¿quién es tu dueño?
+¿quién es tu programador?
+¿quién está detrás de ti?
+¿quién está detrás de esta app?
+¿quién es el responsable de esta app?
+¿quién es tu fabricante?
+¿de quién eres?
+¿para quién trabajas?
+¿eres un robot?
+¿eres un bot?
+¿eres un robot o una persona?
+¿eres una persona?
+¿eres una persona real?
+¿eres una persona de verdad?
+¿eres humano?
+¿eres humana?
+¿eres real?
+¿eres de verdad?
+¿eres una máquina?
+¿eres una inteligencia artificial?
+¿eres una IA?
+¿eres un asistente virtual?
+¿eres un asistente de voz?
+¿eres un chatbot?
+¿eres una computadora?
+¿eres un ordenador?
+¿eres Siri?
+¿eres Alexa?
+¿eres Google?
+¿eres el asistente de Google?
+¿eres como Siri?
+¿eres como Alexa?
+¿eres ChatGPT?
+¿es esto un robot?
+¿esto es un robot?
+¿esto es una persona?
+¿estoy hablando con un robot?
+¿estoy hablando con una máquina?
+¿estoy hablando con una persona?
+¿estoy hablando con una persona real?
+¿estoy hablando con una IA?
+¿estoy hablando con un humano?
+¿hablo con un robot?
+¿hablo con una máquina?
+¿hablo con una persona?
+¿hablo con una IA?
+# code-switched
+who are you, ¿quién eres?
+¿cómo te llamas? what's your name
+are you un robot
+¿eres un robot, are you AI?
+what's tu nombre

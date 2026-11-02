@@ -1,0 +1,102 @@
+# chitchat.greeting (en)
+hello
+hello there
+hello Cardo
+hi
+hi there
+hi Cardo
+hey
+hey there
+hey Cardo
+hiya
+howdy
+yo
+yo yo
+heya
+hullo
+good morning
+good morning Cardo
+good morning to you
+morning
+morning Cardo
+good afternoon
+good afternoon Cardo
+afternoon
+good evening
+good evening Cardo
+evening
+good night
+good night Cardo
+night night
+nighty night
+hi, good morning
+hello, good morning
+hello, how are you
+hi, how are you
+hey, how are you
+hey there, how are you
+hello there, how are you doing
+how are you
+how are you doing
+how are you doing today
+how are you today
+how are you feeling
+how are you feeling today
+how's it going
+how's it going today
+how is it going
+how's everything
+how's everything going
+how's your day
+how's your day going
+how's your day been
+how has your day been
+how do you do
+how you doing
+how you doing today
+how ya doing
+what's up
+what's up Cardo
+wassup
+sup
+what's new
+what's going on
+what's happening
+what's good
+what's cracking
+what's shaking
+how have you been
+how've you been
+you alright
+nice to meet you
+pleased to meet you
+good to see you
+good to see you again
+good to hear you
+long time no see
+hello again
+hi again
+hey again
+greetings
+salutations
+good day
+top of the morning
+rise and shine
+good morning sunshine
+hello friend
+hi friend
+hey buddy
+hey pal
+hey you
+oi
+ahoy
+cheers
+hi, it's me
+hello, it's me
+# code-switched
+hola
+hola, how are you
+hi, qué tal
+hey, buenos días
+buenas, good morning
+hello, ¿qué tal?

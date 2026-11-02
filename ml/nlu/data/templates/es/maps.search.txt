@@ -1,0 +1,101 @@
+# maps.search (ES). variants: .maps_m / .maps_f singular generics by gender, .mapspl plural, .mapsname chains/landmarks, .mapsarea generic+area
+busca un {search_query.maps_m}
+busca una {search_query.maps_f}
+busca un {search_query.maps_m} cerca de aquí
+busca una {search_query.maps_f} cerca de aquí
+busca el {search_query.maps_m} más cercano
+busca la {search_query.maps_f} más cercana
+busca {search_query.mapspl} cerca de mí
+busca {search_query.mapspl} cerca
+busca {search_query.mapspl} por aquí
+busca {search_query.mapsname} por aquí
+busca {search_query.mapsname} cerca de aquí
+busca {search_query.mapsarea} en el mapa
+búscame un {search_query.maps_m} cerca
+búscame una {search_query.maps_f} por aquí
+búscame {search_query.mapsarea} en maps
+encuentra el {search_query.maps_m} más cercano
+encuentra la {search_query.maps_f} más cercana
+encuentra {search_query.mapspl} cerca de aquí
+encuentra {search_query.mapsname}
+encuentra {search_query.mapsarea}
+muéstrame {search_query.mapspl} cerca de aquí
+muéstrame {search_query.mapspl} en el mapa
+muéstrame el {search_query.maps_m} más cercano
+muéstrame la {search_query.maps_f} más cercana
+muéstrame {search_query.mapsname} en el mapa
+muéstrame {search_query.mapsarea}
+enséñame {search_query.mapspl} cerca de mí
+¿dónde está el {search_query.maps_m} más cercano?
+¿dónde está la {search_query.maps_f} más cercana?
+¿dónde hay un {search_query.maps_m} cerca?
+¿dónde hay una {search_query.maps_f} cerca?
+¿dónde hay {search_query.mapspl} por aquí?
+¿dónde hay {search_query.mapspl} cerca de aquí?
+¿dónde queda el {search_query.maps_m} más cercano?
+¿dónde queda la {search_query.maps_f} más cercana?
+¿dónde queda {search_query.mapsname}?
+¿dónde está {search_query.mapsname}?
+¿dónde puedo encontrar un {search_query.maps_m} por aquí?
+¿dónde puedo encontrar una {search_query.maps_f} cerca?
+¿dónde puedo encontrar {search_query.mapspl} cerca?
+¿hay algún {search_query.maps_m} cerca?
+¿hay alguna {search_query.maps_f} cerca?
+¿hay algún {search_query.maps_m} por aquí?
+¿hay alguna {search_query.maps_f} por aquí cerca?
+¿hay {search_query.mapspl} cerca de aquí?
+¿hay un {search_query.maps_m} cerca de aquí?
+¿hay una {search_query.maps_f} cerca de aquí?
+¿hay {search_query.mapsname} cerca?
+necesito un {search_query.maps_m}
+necesito una {search_query.maps_f}
+necesito un {search_query.maps_m} cerca
+necesito una {search_query.maps_f} cerca de aquí
+necesito encontrar un {search_query.maps_m}
+necesito encontrar una {search_query.maps_f}
+estoy buscando un {search_query.maps_m}
+estoy buscando una {search_query.maps_f}
+estoy buscando {search_query.mapspl} cerca
+estoy buscando {search_query.mapsname}
+estoy buscando {search_query.mapsarea}
+ando buscando un {search_query.maps_m} por aquí
+ando buscando una {search_query.maps_f} cerca
+busco {search_query.mapspl} por aquí cerca
+busco un {search_query.maps_m} cerca de aquí
+busco una {search_query.maps_f} cerca de mí
+localiza el {search_query.maps_m} más cercano
+localiza la {search_query.maps_f} más cercana
+localiza {search_query.mapsname}
+{search_query.mapspl} cerca de mí
+{search_query.mapspl} cerca de aquí
+{search_query.mapspl} por aquí
+{search_query.mapsname} cerca de mí
+{search_query.mapsname} cerca de aquí
+{search_query.mapsarea}
+{search_query.mapsarea} cerca de mí
+el {search_query.maps_m} más cercano
+la {search_query.maps_f} más cercana
+{search_query.maps_m} más cercano
+{search_query.maps_f} más cercana
+{search_query.mapsname} más cercano
+¿me puedes buscar un {search_query.maps_m} cerca?
+¿me puedes buscar una {search_query.maps_f} cerca de aquí?
+¿puedes encontrar {search_query.mapspl} por aquí?
+¿podrías buscar {search_query.mapsname} cerca de mí?
+¿me dices dónde está el {search_query.maps_m} más cercano?
+¿me dices dónde queda la {search_query.maps_f} más cercana?
+¿sabes dónde hay un {search_query.maps_m} cerca?
+¿sabes dónde hay una {search_query.maps_f} por aquí?
+¿sabes dónde puedo encontrar {search_query.mapspl}?
+oye busca un {search_query.maps_m} cerca de aquí
+oye dónde hay una {search_query.maps_f} cerca
+a ver busca {search_query.mapspl} cerca de mí
+este busca una {search_query.maps_f} cerca
+en el mapa busca {search_query.mapspl} cerca
+abre el mapa y busca {search_query.mapspl} cerca de mí
+abre maps y busca {search_query.mapsname}
+busca en el mapa {search_query.mapsname}
+busca en maps {search_query.mapspl} cerca
+marca en el mapa {search_query.mapsname}
+find un {search_query.maps_m} cerca de aquí
+busca {search_query.mapspl} near me

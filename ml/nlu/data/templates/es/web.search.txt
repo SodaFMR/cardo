@@ -1,0 +1,100 @@
+# web.search (ES)
+busca {search_query}
+busca {search_query} por favor
+busca {search_query} porfa
+busca en google {search_query}
+busca en google sobre {search_query}
+busca en internet {search_query}
+busca en la web {search_query}
+busca en la red {search_query}
+busca en línea {search_query}
+busca en el navegador {search_query}
+búscame {search_query}
+búscame {search_query} en google
+búscame {search_query} en internet
+búscalo {search_query}
+buscar {search_query}
+buscar en google {search_query}
+buscar en internet {search_query}
+googlea {search_query}
+googlea {search_query} por favor
+googléame {search_query}
+googlear {search_query}
+google {search_query}
+en google {search_query}
+mira en internet {search_query}
+mira en google {search_query}
+mira a ver en internet {search_query}
+consulta en internet {search_query}
+consulta en google {search_query}
+consulta en la web sobre {search_query}
+haz una búsqueda de {search_query}
+haz una búsqueda en google de {search_query}
+haz una búsqueda en internet sobre {search_query}
+haz una búsqueda web de {search_query}
+haz una búsqueda sobre {search_query}
+realiza una búsqueda de {search_query}
+hazme una búsqueda de {search_query}
+búsqueda web de {search_query}
+búsqueda en google de {search_query}
+búsqueda en internet {search_query}
+quiero buscar {search_query}
+quiero buscar {search_query} en google
+quiero que busques {search_query}
+quiero que busques {search_query} en internet
+quiero que me busques {search_query}
+necesito buscar {search_query}
+necesito que busques {search_query}
+necesito buscar {search_query} en google
+necesito que googlees {search_query}
+¿puedes buscar {search_query}?
+¿puedes buscar {search_query} en google?
+¿puedes buscar {search_query} en internet?
+¿puedes googlear {search_query}?
+¿me puedes buscar {search_query}?
+¿me puedes buscar {search_query} en internet?
+¿me buscas {search_query}?
+¿me buscas {search_query} en google?
+¿me googleas {search_query}?
+¿podrías buscar {search_query}?
+¿podrías buscar {search_query} en google por favor?
+¿podrías buscar en internet {search_query}?
+¿podrías hacer una búsqueda de {search_query}?
+¿serías tan amable de buscar {search_query}?
+oye busca {search_query}
+oye busca en google {search_query}
+oye googlea {search_query}
+a ver busca {search_query}
+a ver busca en internet {search_query}
+este busca {search_query}
+pues busca {search_query}
+bueno busca en google {search_query}
+o sea busca {search_query}
+ándale busca {search_query}
+abre google y busca {search_query}
+abre el navegador y busca {search_query}
+abre chrome y busca {search_query}
+entra en google y busca {search_query}
+entra en internet y busca {search_query}
+usa google para buscar {search_query}
+usa internet para buscar {search_query}
+ve a google y busca {search_query}
+vete a internet y busca {search_query}
+navega por internet y busca {search_query}
+pon en google {search_query}
+pon en el buscador {search_query}
+escribe en google {search_query}
+teclea en google {search_query}
+{search_query} en google
+{search_query} en internet
+{search_query} búscalo en internet
+{search_query} búscalo en google
+búscalo en internet {search_query}
+búscalo en google {search_query}
+búsqueda rápida de {search_query}
+busca rápido {search_query}
+busca algo de {search_query}
+google busca {search_query}
+search {search_query} en google
+busca {search_query} on google
+look up {search_query} en internet

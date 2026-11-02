@@ -1,0 +1,78 @@
+# reminder.list (ES) - domain B2
+¿cuáles son mis recordatorios?
+¿cuáles son mis recordatorios {datetime}?
+¿cuáles son mis recordatorios para {datetime.bare}?
+¿qué recordatorios tengo?
+¿qué recordatorios tengo {datetime}?
+¿qué recordatorios tengo para {datetime.bare}?
+¿qué recordatorios hay {datetime}?
+¿tengo algún recordatorio?
+¿tengo algún recordatorio {datetime}?
+¿tengo algún recordatorio para {datetime.bare}?
+¿tengo recordatorios {datetime}?
+¿tengo recordatorios pendientes?
+¿hay algún recordatorio {datetime}?
+muéstrame mis recordatorios
+muéstrame mis recordatorios {datetime}
+muéstrame los recordatorios para {datetime.bare}
+muéstrame todos mis recordatorios
+enséñame mis recordatorios
+enséñame los recordatorios {datetime}
+ver mis recordatorios
+ver recordatorios
+ver recordatorios para {datetime.bare}
+lista de recordatorios
+lista mis recordatorios
+lista mis recordatorios {datetime}
+lista los recordatorios para {datetime.bare}
+dame la lista de recordatorios
+dame mis recordatorios {datetime}
+léeme mis recordatorios
+léeme mis recordatorios {datetime}
+léeme los recordatorios para {datetime.bare}
+léeme los recordatorios que tengo {datetime}
+dime mis recordatorios
+dime mis recordatorios {datetime}
+dime qué recordatorios tengo
+dime qué recordatorios tengo {datetime}
+dime qué tengo que recordar {datetime}
+dime qué recordatorios hay para {datetime.bare}
+mis recordatorios
+mis recordatorios {datetime}
+recordatorios
+recordatorios {datetime}
+recordatorios para {datetime.bare}
+recordatorios pendientes
+recordatorios pendientes {datetime}
+próximos recordatorios
+mis próximos recordatorios
+abre mis recordatorios
+abre los recordatorios
+revisa mis recordatorios
+revisa mis recordatorios {datetime}
+revisa los recordatorios para {datetime.bare}
+consulta mis recordatorios
+comprueba mis recordatorios {datetime}
+¿me puedes decir qué recordatorios tengo?
+¿me puedes leer mis recordatorios {datetime}?
+¿puedes mostrarme mis recordatorios?
+¿podrías leerme los recordatorios para {datetime.bare}?
+¿me dices qué recordatorios tengo {datetime}?
+por favor muéstrame mis recordatorios
+por favor léeme mis recordatorios {datetime}
+muéstrame mis recordatorios por favor
+oye qué recordatorios tengo {datetime}
+este qué recordatorios tengo
+a ver qué recordatorios tengo {datetime}
+a ver mis recordatorios
+¿qué me pediste que te recordara?
+¿qué te pedí que me recordaras {datetime}?
+¿qué recordatorios he puesto?
+¿qué recordatorios he creado?
+¿cuántos recordatorios tengo?
+¿cuántos recordatorios tengo {datetime}?
+¿qué tengo que recordar {datetime}?
+¿qué hay en mi lista de recordatorios?
+¿qué hay en mi lista de recordatorios {datetime}?
+dime qué reminders tengo {datetime}
+muéstrame mis reminders

@@ -1,0 +1,162 @@
+# maps.directions (EN). destination.home = adverbial destinations (home, downtown); travel_mode.by / .the / .ing / .verb / .foot
+directions to {destination}
+directions to {destination} please
+give me directions to {destination}
+get me directions to {destination}
+show me directions to {destination}
+show me the way to {destination}
+show me the route to {destination}
+route to {destination}
+the route to {destination}
+find me a route to {destination}
+directions
+give me directions
+navigate to {destination}
+navigate me to {destination}
+navigate {destination.home}
+navigate to {destination} by {travel_mode.by}
+navigation to {destination}
+start navigation to {destination}
+start navigation
+start navigating to {destination}
+start the navigation to {destination}
+begin navigation to {destination}
+take me to {destination}
+take me {destination.home}
+take me to {destination} by {travel_mode.by}
+take me there
+take me to {destination} please
+drive me to {destination}
+drive me {destination.home}
+{travel_mode.verb} me to {destination}
+{travel_mode.verb} to {destination}
+{travel_mode.verb} {destination.home}
+I want to {travel_mode.verb} to {destination}
+I want to {travel_mode.verb} {destination.home}
+how do I {travel_mode.verb} to {destination}
+how long to {travel_mode.verb} to {destination}
+how do I get to {destination}
+how do I get to {destination} by {travel_mode.by}
+how do I get to {destination} on {travel_mode.foot}
+how do I get to {destination} on the {travel_mode.the}
+how do I get {destination.home}
+how do I get {destination.home} by {travel_mode.by}
+how can I get to {destination}
+how can I get to {destination} by {travel_mode.by}
+how can I get to {destination} on {travel_mode.foot}
+how can I get {destination.home} on {travel_mode.foot}
+how would I get to {destination}
+how do I go to {destination}
+how do I go to {destination} by {travel_mode.by}
+how to get to {destination}
+how to get to {destination} by {travel_mode.by}
+what's the best way to get to {destination}
+what's the best way to get to {destination} by {travel_mode.by}
+what's the fastest way to {destination}
+what's the fastest way to get {destination.home}
+what's the quickest route to {destination}
+what's the quickest way to get to {destination} by {travel_mode.by}
+what's the best route to {destination}
+what's the shortest way to {destination}
+which way to {destination}
+which way is {destination}
+which route to {destination} by {travel_mode.by}
+how far is {destination}
+how far is it to {destination}
+how far is {destination} from here
+how far away is {destination}
+how far is {destination} by {travel_mode.by}
+how far is {destination} on {travel_mode.foot}
+how far is {destination} {travel_mode.ing}
+how long does it take to get to {destination}
+how long does it take to get to {destination} by {travel_mode.by}
+how long does it take to get to {destination} on {travel_mode.foot}
+how long does it take to get {destination.home}
+how long does it take to get {destination.home} by {travel_mode.by}
+how long will it take to get to {destination} on the {travel_mode.the}
+how long is the trip to {destination}
+how long to get to {destination}
+how long to {destination} by {travel_mode.by}
+how long to get {destination.home}
+{travel_mode.ing} directions to {destination}
+{travel_mode.ing} directions {destination.home}
+{travel_mode.ing} route to {destination}
+{travel_mode.ing} navigation to {destination}
+directions to {destination} {travel_mode.ing}
+directions to {destination} by {travel_mode.by}
+directions to {destination} on {travel_mode.foot}
+directions to {destination} on the {travel_mode.the}
+directions to {destination} by {travel_mode.by} please
+directions to {destination} using {travel_mode.pubfull}
+public transport directions to {destination}
+route to {destination} by {travel_mode.by}
+navigate me {destination.home} by {travel_mode.by}
+get me to {destination}
+get me to {destination} by {travel_mode.by}
+get me {destination.home}
+get me to {destination} on {travel_mode.foot}
+I need to get to {destination}
+I need to get to {destination} by {travel_mode.by}
+I need directions to {destination}
+I need to get {destination.home}
+I need to go to {destination}
+I need a route to {destination}
+I want to go to {destination}
+I want to get to {destination}
+I want to go {destination.home}
+I want directions to {destination}
+I'd like to go to {destination}
+I'd like directions to {destination}
+let's go to {destination}
+let's go {destination.home}
+can you give me directions to {destination}
+can you navigate me to {destination}
+can you take me to {destination}
+can you take me {destination.home}
+can you show me the way to {destination}
+could you give me directions to {destination} please
+could you take me to {destination}
+could you navigate to {destination} by {travel_mode.by}
+can you tell me how to get to {destination}
+can you tell me how to get to {destination} by {travel_mode.by}
+do you know how to get to {destination}
+do you know the way to {destination}
+tell me how to get to {destination}
+tell me the way to {destination}
+hey take me to {destination}
+hey navigate to {destination}
+um directions to {destination}
+um how do I get to {destination}
+so how do I get to {destination}
+head to {destination}
+head {destination.home}
+go to {destination} by {travel_mode.by}
+go to {destination}
+open maps and navigate to {destination}
+open maps and get directions to {destination}
+open google maps and take me to {destination}
+use maps to get to {destination}
+use gps to get to {destination}
+gps to {destination}
+gps {destination.home}
+maps to {destination}
+maps directions to {destination}
+guide me to {destination}
+guide me {destination.home}
+lead me to {destination}
+route me to {destination}
+set a route to {destination}
+set a course for {destination}
+set the destination to {destination}
+set the navigation to {destination}
+plan a route to {destination}
+plan a route to {destination} by {travel_mode.by}
+plan my trip to {destination}
+how's the traffic to {destination}
+how's traffic to {destination} by {travel_mode.by}
+is it far to {destination}
+is {destination} far from here
+how do I {travel_mode.verb} {destination.home}
+navigate a {destination}
+directions a {destination}
+take me a {destination}

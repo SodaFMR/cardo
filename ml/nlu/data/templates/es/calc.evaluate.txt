@@ -1,0 +1,59 @@
+# calc.evaluate (ES)
+¿cuánto es {expression}?
+¿cuánto son {expression}?
+¿cuánto da {expression}?
+¿cuánto sale {expression}?
+¿cuánto va a ser {expression}?
+¿cuánto serían {expression}?
+¿cuánto resulta {expression}?
+calcula {expression}
+calcula {expression} por favor
+calcúlame {expression}
+calcula cuánto es {expression}
+calcula cuánto son {expression}
+calcular {expression}
+dime {expression}
+dime cuánto es {expression}
+dime cuánto son {expression}
+dime cuánto da {expression}
+dime el resultado de {expression}
+dime el resultado de {expression} porfa
+¿qué es {expression}?
+¿cuál es el resultado de {expression}?
+¿cuál es la respuesta de {expression}?
+¿cuál es el total de {expression}?
+¿cuál es el valor de {expression}?
+¿me puedes calcular {expression}?
+¿me puedes decir cuánto es {expression}?
+¿me calculas {expression}?
+¿puedes calcular {expression}?
+¿podrías calcular {expression} por favor?
+¿sabes cuánto es {expression}?
+{expression} ¿cuánto es?
+{expression} ¿cuánto da?
+{expression} igual a qué
+{expression} es igual a qué
+{expression} es igual a
+{expression}?
+resuelve {expression}
+resuélveme {expression}
+haz la cuenta {expression}
+haz la cuenta de {expression}
+haz el cálculo de {expression}
+hazme la cuenta de {expression}
+saca la cuenta de {expression}
+sácame {expression}
+necesito saber cuánto es {expression}
+necesito calcular {expression}
+quiero saber cuánto son {expression}
+oye cuánto es {expression}
+a ver cuánto es {expression}
+este cuánto es {expression}
+pues cuánto son {expression}
+calculadora {expression}
+usa la calculadora para {expression}
+suma esto {expression}
+cálculo {expression}
+cuánto es {expression} más o menos
+what's {expression} en total
+calculate {expression} porfa

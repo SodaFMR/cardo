@@ -1,0 +1,67 @@
+# datetime.bb_clock (ES): clock time or day-part after a recurrence ("todos los días a las 8"). Variant owned by B2, spans follow LABELING section 4
+a las 8
+a las 8 de la mañana
+a las 8 de la tarde
+a las 6:30
+a las 6:45
+a las 7
+a las 7 de la mañana
+a las 7:30
+a las 7:30 de la tarde
+a las 9
+a las 9 de la mañana
+a las 9:15
+a las 9:30 de la noche
+a las 10
+a las 10 de la noche
+a las 10:30
+a las 11 de la mañana
+a las 12
+a las 12:30
+a la 1
+a la 1 de la tarde
+a la 1:30
+a las 2
+a las 2 de la tarde
+a las 3
+a las 3:30 de la tarde
+a las 4
+a las 5
+a las 5 de la tarde
+a las 5:30
+a las 6
+a las 6 de la tarde
+a las ocho
+a las ocho de la mañana
+a las ocho y media
+a las siete
+a las siete y media
+a las nueve
+a las nueve de la noche
+a las diez y media
+a las seis y cuarto
+a las cinco de la tarde
+a las ocho menos cuarto
+a las siete menos diez
+a las doce
+al mediodía
+a mediodía
+a medianoche
+a la una
+a la una y media
+a las dos de la tarde
+a las dos y media
+a las tres
+a las cuatro y cuarto
+por la mañana
+por la tarde
+por la noche
+a primera hora
+a última hora
+a eso de las 8
+a eso de las nueve
+sobre las 7
+hacia las 10
+como a las 6
+a las 20:30
+a las 17:00

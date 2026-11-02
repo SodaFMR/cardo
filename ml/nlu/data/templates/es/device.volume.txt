@@ -1,0 +1,323 @@
+volumen
+más alto
+más bajo
+más fuerte
+más flojo
+más bajito
+más alto por favor
+más bajo por favor
+más fuerte por favor
+más bajito por favor
+un poco más alto
+un poco más bajo
+un poco más fuerte
+un poco más bajito
+mucho más alto
+mucho más bajo
+algo más alto
+algo más bajo
+subir volumen
+bajar volumen
+sube
+baja
+sube un poco
+baja un poco
+súbele
+bájale
+súbele un poco
+bájale un poco
+súbele más
+bájale más
+súbele un poquito
+bájale un poquito
+súbele por favor
+bájale por favor
+sube el volumen
+baja el volumen
+sube el volumen por favor
+baja el volumen por favor
+sube un poco el volumen
+baja un poco el volumen
+sube el volumen un poco
+baja el volumen un poco
+sube el volumen un poquito
+baja el volumen un poquito
+subir el volumen
+bajar el volumen
+aumenta el volumen
+reduce el volumen
+disminuye el volumen
+súbele al volumen
+bájale al volumen
+súbele al volumen un poco
+bájale al volumen un poco
+sube más el volumen
+baja más el volumen
+pon el volumen más alto
+pon el volumen más bajo
+pon más volumen
+pon menos volumen
+más volumen
+menos volumen
+más volumen por favor
+menos volumen por favor
+ponlo más alto
+ponlo más bajo
+ponlo más fuerte
+hazlo más alto
+hazlo más bajo
+hazlo más fuerte
+hazlo más bajito
+bájalo
+súbelo
+súbelo un poco
+bájalo un poco
+súbelo más
+bájalo más
+volumen máximo
+volumen mínimo
+volumen al máximo
+volumen al mínimo
+volumen a tope
+volumen a la mitad
+volumen a media
+pon el volumen al máximo
+pon el volumen al mínimo
+pon el volumen a tope
+pon el volumen a la mitad
+pon el volumen a media
+sube el volumen al máximo
+baja el volumen al mínimo
+sube el volumen a tope
+máximo volumen
+mínimo volumen
+mute
+mutea
+desmutea
+quita el sonido
+quítale el sonido
+activa el sonido
+quita el mute
+sin sonido
+es muy alto
+es muy bajo
+está muy alto
+está muy bajo
+está muy fuerte
+está muy flojo
+está demasiado alto
+está demasiado bajo
+está demasiado fuerte
+no se oye
+no se oye nada
+no oigo nada
+no te oigo
+casi no se oye
+suena muy alto
+suena muy bajo
+suena muy flojo
+demasiado alto
+demasiado bajo
+muy alto
+muy bajo
+muy fuerte
+muy flojo
+no se oye bien
+¿puedes subir el volumen?
+¿puedes bajar el volumen?
+¿puedes subir el volumen por favor?
+¿puedes bajar el volumen por favor?
+¿puedes subirle un poco?
+¿puedes bajarle un poco?
+¿me puedes subir el volumen?
+¿me puedes bajar el volumen?
+¿me subes el volumen?
+¿me bajas el volumen?
+¿me subes el volumen por favor?
+¿podrías subir el volumen?
+¿podrías bajar el volumen?
+¿podrías subirle al volumen?
+¿podrías bajarle al volumen un poco?
+¿puedes ponerlo más alto?
+¿puedes ponerlo más bajo?
+¿puedes ponerlo más bajito?
+¿puedes subirlo?
+¿puedes bajarlo?
+oye sube el volumen
+oye baja el volumen
+oye súbele
+oye bájale
+vale baja el volumen
+bueno sube el volumen
+este baja el volumen
+eh sube el volumen
+pues baja el volumen
+a ver sube el volumen
+venga súbele
+ándale bájale
+quiero más volumen
+quiero menos volumen
+quiero el volumen más alto
+quiero el volumen más bajo
+necesito más volumen
+necesito que suba el volumen
+necesito que baje el volumen
+quiero que suene más alto
+quiero que suene más bajo
+silencia el sonido
+silencia la {volume_stream.media}
+mutea la {volume_stream.media}
+sube la {volume_stream.media}
+sube la {volume_stream.media} por favor
+sube un poco la {volume_stream.media}
+sube la {volume_stream.media} un poco
+baja la {volume_stream.media}
+baja la {volume_stream.media} por favor
+baja un poco la {volume_stream.media}
+baja la {volume_stream.media} un poco
+súbele a la {volume_stream.media}
+bájale a la {volume_stream.media}
+súbele un poco a la {volume_stream.media}
+bájale un poco a la {volume_stream.media}
+¿puedes subir la {volume_stream.media}?
+¿puedes bajar la {volume_stream.media}?
+¿me puedes bajar la {volume_stream.media}?
+¿me subes la {volume_stream.media}?
+¿me bajas la {volume_stream.media}?
+¿puedes silenciar la {volume_stream.media}?
+más alta la {volume_stream.media}
+más baja la {volume_stream.media}
+la {volume_stream.media} más alta
+la {volume_stream.media} más baja
+la {volume_stream.media} más fuerte
+la {volume_stream.media} más bajita
+la {volume_stream.media} está muy alta
+la {volume_stream.media} está muy baja
+volumen de la {volume_stream.media}
+volumen de {volume_stream.media}
+sube el volumen de la {volume_stream.media}
+baja el volumen de la {volume_stream.media}
+sube el volumen de {volume_stream.media}
+baja el volumen de {volume_stream.media}
+pon el volumen al {level}
+pon el volumen a {level}
+pon el volumen en {level}
+pon el volumen al {level} por favor
+pon volumen al {level}
+pon volumen a {level}
+ponlo al {level}
+ponlo a {level}
+ponlo en {level}
+volumen al {level}
+volumen a {level}
+volumen en {level}
+volumen {level}
+volumen al {level} por favor
+el volumen al {level}
+el volumen a {level}
+sube el volumen al {level}
+sube el volumen a {level}
+baja el volumen al {level}
+baja el volumen a {level}
+sube el volumen hasta {level}
+baja el volumen hasta {level}
+súbele al volumen al {level}
+bájale al volumen al {level}
+súbelo al {level}
+bájalo al {level}
+sube el volumen hasta el {level}
+ajusta el volumen al {level}
+ajusta el volumen a {level}
+ajusta el volumen en {level}
+cambia el volumen al {level}
+cambia el volumen a {level}
+configura el volumen al {level}
+fija el volumen al {level}
+deja el volumen al {level}
+deja el volumen en {level}
+mueve el volumen al {level}
+quiero el volumen al {level}
+quiero el volumen a {level}
+quiero el volumen en {level}
+quiero volumen al {level}
+necesito el volumen al {level}
+me gustaría el volumen al {level}
+¿puedes poner el volumen al {level}?
+¿puedes poner el volumen a {level}?
+¿puedes ajustar el volumen al {level}?
+¿puedes subir el volumen al {level}?
+¿puedes bajar el volumen al {level}?
+¿me pones el volumen al {level}?
+¿me pones el volumen a {level}?
+¿me puedes poner el volumen en {level}?
+¿podrías poner el volumen al {level}?
+¿podrías ajustar el volumen a {level}?
+oye pon el volumen al {level}
+oye volumen al {level}
+vale pon el volumen al {level}
+bueno pon el volumen al {level}
+este pon el volumen al {level}
+pues pon el volumen al {level}
+a ver pon el volumen al {level}
+venga pon el volumen al {level}
+pon el volumen de {volume_stream.f} al {level}
+pon el volumen del {volume_stream.m} al {level}
+pon el volumen de la {volume_stream.f} al {level}
+pon el volumen de la {volume_stream.f} a {level}
+pon el volumen del {volume_stream.m} a {level}
+pon el volumen de la {volume_stream.f} en {level}
+pon el volumen del {volume_stream.m} en {level}
+volumen de la {volume_stream.f} al {level}
+volumen del {volume_stream.m} al {level}
+volumen de la {volume_stream.f} a {level}
+volumen del {volume_stream.m} a {level}
+volumen de {volume_stream} al {level}
+volumen de {volume_stream} a {level}
+volumen {volume_stream} al {level}
+sube el volumen de la {volume_stream.f}
+sube el volumen del {volume_stream.m}
+baja el volumen de la {volume_stream.f}
+baja el volumen del {volume_stream.m}
+sube el volumen de la {volume_stream.f} por favor
+baja el volumen del {volume_stream.m} por favor
+sube el volumen de la {volume_stream.f} al {level}
+baja el volumen del {volume_stream.m} al {level}
+sube el volumen de la {volume_stream.f} a {level}
+baja el volumen de la {volume_stream.f} a {level}
+sube el volumen del {volume_stream.m} a {level}
+sube el volumen de la {volume_stream.f} al máximo
+baja el volumen de la {volume_stream.f} al mínimo
+sube el volumen del {volume_stream.m} al máximo
+baja el volumen del {volume_stream.m} al mínimo
+sube la {volume_stream.f}
+baja la {volume_stream.f}
+sube la {volume_stream.f} un poco
+baja el {volume_stream.m} un poco
+más alta la {volume_stream.f}
+más bajo el {volume_stream.m}
+más alto el {volume_stream.m}
+más baja la {volume_stream.f}
+el {volume_stream.m} más alto
+el {volume_stream.m} más bajo
+la {volume_stream.f} más alta
+la {volume_stream.f} más baja
+volumen máximo de la {volume_stream.f}
+volumen mínimo del {volume_stream.m}
+volumen de la {volume_stream.f} al máximo
+volumen del {volume_stream.m} al mínimo
+volumen de la {volume_stream.f} a tope
+volumen del {volume_stream.m} a tope
+bájale a la {volume_stream.f}
+súbele a la {volume_stream.f}
+bájale al {volume_stream.m}
+súbele al {volume_stream.m}
+¿puedes subir el volumen de la {volume_stream.f}?
+¿puedes bajar el volumen del {volume_stream.m}?
+¿me subes el volumen de la {volume_stream.f}?
+¿me bajas el volumen del {volume_stream.m}?
+¿me puedes subir la {volume_stream.f}?
+oye sube el volumen de la {volume_stream.f}
+oye baja el volumen del {volume_stream.m}
+quiero el volumen de la {volume_stream.f} más alto
+quiero el volumen del {volume_stream.m} más bajo
+necesito subir el volumen de la {volume_stream.f}

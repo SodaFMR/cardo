@@ -1,0 +1,53 @@
+# call.number (EN): call a spoken phone number
+call {phone_number}
+call {phone_number} please
+please call {phone_number}
+can you call {phone_number}
+can you call {phone_number} please?
+could you dial {phone_number}
+could you please call {phone_number}
+would you call {phone_number}
+dial {phone_number}
+dial {phone_number} for me
+dial the number {phone_number}
+dial number {phone_number}
+phone {phone_number}
+ring {phone_number}
+ring up {phone_number}
+call up {phone_number}
+give {phone_number} a call
+give {phone_number} a ring
+make a call to {phone_number}
+make a phone call to {phone_number}
+place a call to {phone_number}
+call the number {phone_number}
+call the number {phone_number} for me
+call number {phone_number}
+call this number {phone_number}
+call this number {phone_number} please
+call the following number {phone_number}
+call the phone number {phone_number}
+call {phone_number} on speaker
+call {phone_number} now
+I want to call {phone_number}
+I need to call {phone_number}
+I need to phone {phone_number}
+I'd like to call {phone_number}
+let's call {phone_number}
+try {phone_number}
+try calling {phone_number}
+get {phone_number} on the phone
+hey can you call {phone_number}
+um call {phone_number}
+okay call {phone_number}
+uh dial {phone_number}
+so call {phone_number}
+can you ring {phone_number} for me?
+call mom at {phone_number}
+call john on {phone_number}
+call ana at {phone_number}
+call the office at {phone_number}
+call the restaurant on {phone_number}
+call the clinic at {phone_number}
+call {phone_number} ahora
+call back {phone_number}

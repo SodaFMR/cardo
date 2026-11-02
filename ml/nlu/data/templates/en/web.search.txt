@@ -1,0 +1,114 @@
+# web.search (EN)
+search for {search_query}
+search for {search_query} please
+search {search_query}
+search the web for {search_query}
+search the internet for {search_query}
+search online for {search_query}
+search google for {search_query}
+search on google for {search_query}
+search the web {search_query}
+web search {search_query}
+web search for {search_query}
+do a web search for {search_query}
+do a search for {search_query}
+do an internet search on {search_query}
+run a search for {search_query}
+run a web search on {search_query}
+make a search for {search_query}
+perform a search for {search_query}
+google {search_query}
+google for {search_query}
+google search {search_query}
+google search for {search_query}
+google it {search_query}
+just google {search_query}
+please google {search_query}
+look up {search_query}
+look up {search_query} online
+look up {search_query} on the web
+look up {search_query} on google
+look {search_query} up
+look it up {search_query}
+look online for {search_query}
+find {search_query} online
+find {search_query} on the web
+find {search_query} on google
+find out about {search_query} online
+find results for {search_query}
+get me results for {search_query}
+get me search results for {search_query}
+show me search results for {search_query}
+show me results for {search_query}
+show me web results for {search_query}
+pull up {search_query} on google
+pull up search results for {search_query}
+bring up {search_query} online
+can you search for {search_query}
+can you search the web for {search_query}
+can you google {search_query}
+can you look up {search_query}
+can you look up {search_query} online
+can you look up {search_query} for me
+can you search online for {search_query}
+could you search for {search_query}
+could you google {search_query} please
+could you look up {search_query} for me
+could you do a web search for {search_query}
+would you search for {search_query}
+would you google {search_query}
+I want you to search for {search_query}
+I want to search for {search_query}
+I'd like to search for {search_query}
+I need you to look up {search_query}
+I need to look up {search_query}
+I need to google {search_query}
+I wanna google {search_query}
+I want to look up {search_query}
+I want to find out about {search_query} online
+let's google {search_query}
+let's search for {search_query}
+let's look up {search_query}
+help me search for {search_query}
+help me look up {search_query}
+go on google and search for {search_query}
+go online and look up {search_query}
+go to google and search for {search_query}
+open google and search for {search_query}
+open the browser and search for {search_query}
+open chrome and search for {search_query}
+use google to search for {search_query}
+use the internet to look up {search_query}
+check online for {search_query}
+check google for {search_query}
+check the web for {search_query}
+check the internet for {search_query}
+browse the web for {search_query}
+surf the web for {search_query}
+hey google {search_query}
+hey search for {search_query}
+um search for {search_query}
+um google {search_query}
+so search for {search_query}
+ok search for {search_query}
+okay google {search_query}
+quick search for {search_query}
+quick google {search_query}
+search the web about {search_query}
+search the internet about {search_query}
+{search_query} google it
+{search_query} search the web
+{search_query} on google
+search {search_query} on google
+search {search_query} online
+search {search_query} on the internet
+search up {search_query}
+search up {search_query} for me
+searching for {search_query}
+web {search_query}
+internet search {search_query}
+online search for {search_query}
+buscar {search_query} on google
+search en google {search_query}
+look up {search_query} en internet
+google {search_query} por favor

@@ -1,0 +1,91 @@
+# calendar.query (EN) - domain B2. "next" is a keyword, not a datetime
+what's on my calendar
+what's on my calendar {datetime}
+what's on my calendar for {datetime.bare}
+what is on my calendar {datetime}
+what's on my schedule {datetime}
+what's on my schedule for {datetime.bare}
+what's on my agenda {datetime}
+what do I have {datetime}
+what do I have on my calendar {datetime}
+what do I have scheduled {datetime}
+what do I have planned {datetime}
+what do I have coming up
+what have I got {datetime}
+what have I got on my calendar
+what events do I have
+what events do I have {datetime}
+what appointments do I have {datetime}
+what meetings do I have {datetime}
+do I have any meetings {datetime}
+do I have any events {datetime}
+do I have any appointments {datetime}
+do I have anything {datetime}
+do I have anything on my calendar {datetime}
+do I have anything scheduled {datetime}
+am I free {datetime}
+am I busy {datetime}
+am I available {datetime}
+is my calendar clear {datetime}
+is there anything on my calendar {datetime}
+is there anything on my schedule {datetime}
+any meetings {datetime}
+any events {datetime}
+any appointments {datetime}
+any plans {datetime}
+my calendar for {datetime.bare}
+my schedule for {datetime.bare}
+my agenda for {datetime.bare}
+my events {datetime}
+my appointments {datetime}
+my meetings {datetime}
+my next meeting
+my next event
+my next appointment
+when is my next meeting
+when's my next meeting
+when is my next appointment
+when's my next appointment
+when is my next event
+when's my next event
+what's my next meeting
+what is my next appointment
+what's my next event
+what's next on my calendar
+what's next on my schedule
+what's coming up on my calendar
+what's coming up {datetime}
+what's the next thing on my calendar
+what's the next thing on my agenda
+show me my calendar for {datetime.bare}
+show me my schedule {datetime}
+show me my events {datetime}
+show me my agenda for {datetime.bare}
+show my appointments {datetime}
+show me my upcoming events
+show me my upcoming appointments
+tell me my schedule {datetime}
+tell me what's on my calendar {datetime}
+tell me my next meeting
+read me my calendar for {datetime.bare}
+read me my schedule {datetime}
+read me my agenda for {datetime.bare}
+read my next appointment
+check my calendar {datetime}
+check my calendar for {datetime.bare}
+check my schedule {datetime}
+check what I have {datetime}
+look at my calendar {datetime}
+can you tell me what's on my calendar {datetime}
+can you check my calendar for {datetime.bare}
+could you tell me my next meeting
+could you read me my schedule {datetime}
+please tell me what's on my calendar {datetime}
+please check my schedule {datetime}
+um what's on my calendar {datetime}
+hey what do I have {datetime}
+what's {datetime.date}
+upcoming events
+upcoming meetings
+upcoming appointments
+whats on my calendar {datetime}

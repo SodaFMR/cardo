@@ -1,0 +1,82 @@
+# message.send (ES): mensaje nuevo a un destinatario o número
+dile a {contact} que {message_body}
+dile a {contact} que {message_body.subj}
+dile a {contact} que {message_body.short}
+dile a mi {contact.relation} que {message_body}
+dile a mi {contact.relation} que {message_body.subj}
+dile a mi {contact.relation} que {message_body.short}
+dile a {contact} por {messaging_app} que {message_body}
+dile al {contact.role_m} que {message_body.subj}
+dile a la {contact.role_f} que {message_body}
+avísale a {contact} que {message_body}
+avísale a mi {contact.relation} que {message_body}
+avisa a {contact} de que {message_body}
+pregúntale a {contact} {message_body.question}
+pregúntale a mi {contact.relation} {message_body.question}
+pregunta a {contact} {message_body.question}
+pregúntale a {contact} por {messaging_app} {message_body.question}
+mándale un mensaje a {contact} diciendo que {message_body}
+mándale un mensaje a {contact} diciendo {message_body}
+mándale un mensaje a {contact} con el mensaje {message_body}
+mándale un mensaje a mi {contact.relation} diciendo que {message_body}
+mándale a {contact} un mensaje diciendo que {message_body}
+mándale un mensajito a {contact} diciendo que {message_body}
+mándale un mensaje de texto a {contact} diciendo que {message_body}
+mándale un mensaje a {contact} por {messaging_app} diciendo que {message_body}
+mándale un mensaje por {messaging_app} a {contact} diciendo que {message_body}
+mándale un {messaging_app} a {contact} diciendo que {message_body}
+mándale un {messaging_app} a mi {contact.relation} diciendo que {message_body}
+mándale un {messaging_app} a {contact}
+mándale un mensaje a {contact}
+mándale un mensaje a mi {contact.relation}
+manda un mensaje a {contact}
+manda un mensaje a {contact} diciendo que {message_body}
+manda un mensaje a {contact} por {messaging_app}
+manda un texto a {contact} diciendo que {message_body}
+manda un {messaging_app} a {contact} diciendo {message_body}
+manda un mensaje al {phone_number} diciendo que {message_body}
+mensaje para {contact} diciendo que {message_body}
+mensaje a {contact} por {messaging_app}
+envía un mensaje a {contact} diciendo que {message_body}
+envía un mensaje a {contact} diciendo {message_body}
+envía un sms a {contact} diciendo que {message_body}
+envía un {messaging_app} a {contact} diciendo que {message_body}
+envía un mensaje a {contact}
+envíale un mensaje a {contact} diciendo que {message_body}
+envíale un mensaje a mi {contact.relation} diciendo que {message_body}
+envíale un {messaging_app} a {contact}
+envía un sms al {phone_number} diciendo que {message_body}
+envía un mensaje al {phone_number} diciendo {message_body}
+escríbele a {contact} que {message_body}
+escríbele a {contact} diciendo que {message_body}
+escríbele a mi {contact.relation} que {message_body}
+escríbele un mensaje a {contact} diciendo {message_body}
+escríbele a {contact} por {messaging_app} que {message_body}
+escríbele a {contact}
+escribe a {contact} que {message_body}
+escribe al {phone_number} que {message_body}
+escribe un mensaje a {contact} diciendo que {message_body}
+textea a {contact} que {message_body}
+{messaging_app.verb} a {contact} que {message_body}
+{messaging_app.verb} a mi {contact.relation} que {message_body}
+{messaging_app.verb} a {contact} diciendo que {message_body}
+¿puedes mandarle un mensaje a {contact} diciendo que {message_body}?
+¿puedes decirle a {contact} que {message_body}?
+¿puedes decirle a mi {contact.relation} que {message_body.subj}?
+¿podrías decirle a {contact} que {message_body}?
+¿podrías escribirle a {contact} que {message_body}?
+¿me puedes mandar un mensaje para {contact} diciendo que {message_body}?
+por favor dile a {contact} que {message_body}
+por favor mándale un mensaje a {contact} diciendo que {message_body}
+quiero mandarle un mensaje a {contact} diciendo que {message_body}
+quiero escribirle a {contact}
+quiero decirle a {contact} que {message_body}
+necesito decirle a {contact} que {message_body}
+necesito mandarle un mensaje a {contact}
+tengo que avisar a {contact} de que {message_body}
+oye dile a {contact} que {message_body}
+este dile a {contact} que {message_body}
+pues mándale un mensaje a {contact} diciendo que {message_body}
+a ver dile a {contact} que {message_body}
+mándale un text a {contact} diciendo que {message_body}
+dile a {contact} que {message_body} please

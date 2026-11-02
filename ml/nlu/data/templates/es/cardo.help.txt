@@ -1,0 +1,107 @@
+# cardo.help (es)
+ayuda
+ayúdame
+ayuda por favor
+por favor ayúdame
+necesito ayuda
+necesito un poco de ayuda
+me puedes ayudar
+¿puedes ayudarme?
+¿podrías ayudarme?
+¿me ayudas?
+¿qué puedes hacer?
+¿qué puedes hacer por mí?
+¿qué sabes hacer?
+¿qué haces?
+¿qué cosas puedes hacer?
+¿qué cosas sabes hacer?
+¿qué tipo de cosas puedes hacer?
+¿qué puedo pedirte?
+¿qué te puedo pedir?
+¿qué puedo decirte?
+¿qué te puedo decir?
+¿qué puedo preguntarte?
+¿qué te puedo preguntar?
+¿qué puedo decir?
+¿qué puedo hacer contigo?
+¿para qué sirves?
+¿para qué sirve esto?
+¿en qué me puedes ayudar?
+¿en qué puedes ayudarme?
+¿con qué me puedes ayudar?
+¿cómo me puedes ayudar?
+¿cómo puedes ayudarme?
+¿cuáles son tus funciones?
+¿cuáles son tus comandos?
+¿qué comandos entiendes?
+¿qué comandos conoces?
+¿qué comandos puedo usar?
+¿qué comandos hay?
+¿cuáles son tus capacidades?
+¿cuáles son tus características?
+¿qué funciones tienes?
+¿de qué eres capaz?
+¿qué eres capaz de hacer?
+¿cómo te uso?
+¿cómo te utilizo?
+¿cómo se usa esto?
+¿cómo funciona esto?
+¿cómo funcionas?
+¿cómo funciona Cardo?
+¿cómo se usa Cardo?
+¿cómo te hablo?
+¿cómo te doy órdenes?
+¿cómo te pido las cosas?
+¿cómo empiezo?
+¿por dónde empiezo?
+no sé cómo usarte
+no sé cómo funciona esto
+no sé qué decir
+no sé qué pedirte
+no sé qué puedo preguntarte
+no sé qué hacer
+estoy perdido
+estoy perdida
+estoy confundido
+estoy confundida
+no entiendo cómo funciona esto
+muéstrame qué puedes hacer
+muéstrame lo que sabes hacer
+dime qué puedes hacer
+dime lo que puedes hacer
+dime qué sabes hacer
+dime qué puedo decirte
+dime tus comandos
+dime tus funciones
+lista de comandos
+lista tus comandos
+lista tus funciones
+enséñame qué puedes hacer
+enséñame a usarte
+enséñame cómo funcionas
+dame ejemplos
+dame un ejemplo
+dame algunos ejemplos
+dame ejemplos de comandos
+dame ejemplos de lo que puedo decir
+muéstrame ejemplos
+ejemplos
+ejemplos por favor
+menú de ayuda
+abre la ayuda
+muestra la ayuda
+instrucciones
+cómo se usa
+modo de uso
+¿qué le digo ahora?
+¿qué digo ahora?
+¿qué puedo hacer aquí?
+¿qué puedes hacer sin conexión?
+¿puedes decirme qué sabes hacer?
+¿me puedes decir qué sabes hacer?
+# code-switched
+help
+what can you do
+ayuda, help me
+¿qué can you do?
+no sé qué decir, help

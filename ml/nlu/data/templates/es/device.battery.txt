@@ -1,0 +1,222 @@
+batería
+la batería
+mi batería
+nivel de batería
+el nivel de batería
+nivel de la batería
+porcentaje de batería
+el porcentaje de batería
+porcentaje de la batería
+estado de la batería
+el estado de la batería
+carga del móvil
+la carga del móvil
+carga del celular
+la carga del teléfono
+carga de la batería
+nivel de carga
+batería restante
+batería del móvil
+batería del celular
+batería del teléfono
+la batería del móvil
+la batería del celular
+la batería del teléfono
+batería por favor
+la batería por favor
+batería del móvil por favor
+comprueba la batería
+comprueba la batería del móvil
+comprobar la batería
+revisa la batería
+revisa la batería del móvil
+revisa mi batería
+checa la batería
+checa la batería del celular
+chequea la batería
+muéstrame la batería
+muéstrame el nivel de batería
+muéstrame el porcentaje de batería
+enséñame la batería
+dime la batería
+dime el nivel de batería
+dime el porcentaje de batería
+dime cuánta batería tengo
+dime cuánta batería me queda
+dime cuánta batería queda
+dime cuánta carga tengo
+dime cómo está la batería
+dime el estado de la batería
+dime la carga del móvil
+léeme el nivel de batería
+léeme el porcentaje de batería
+dame el nivel de batería
+dame el porcentaje de batería
+dame el estado de la batería
+quiero saber la batería
+quiero saber el nivel de batería
+quiero saber cuánta batería tengo
+quiero saber cuánta batería me queda
+quiero saber el porcentaje de batería
+necesito saber cuánta batería tengo
+necesito saber cuánta batería me queda
+necesito saber el nivel de batería
+me gustaría saber cuánta batería tengo
+me gustaría saber el nivel de batería
+déjame ver la batería
+déjame ver cuánta batería me queda
+¿cuánta batería tengo?
+¿cuánta batería me queda?
+¿cuánta batería queda?
+¿cuánta batería me queda en el móvil?
+¿cuánta batería le queda al móvil?
+¿cuánta batería le queda al celular?
+¿cuánta batería tiene el móvil?
+¿cuánta batería tiene el celular?
+¿cuánta batería tiene mi móvil?
+¿cuánta carga tengo?
+¿cuánta carga me queda?
+¿cuánta carga le queda al móvil?
+¿cuánta carga tiene el teléfono?
+¿cuánta pila me queda?
+¿cuánta pila tiene el celular?
+¿cuánta pila tengo?
+¿cuánto le queda al móvil?
+¿cuánto le queda al celular?
+¿cuánto me queda de batería?
+¿cuánto me queda de carga?
+¿cuánto tengo de batería?
+¿cuánto tengo de carga?
+¿cuánto queda de batería?
+¿cuánta energía le queda al móvil?
+¿qué batería tengo?
+¿qué batería me queda?
+¿qué batería tiene el móvil?
+¿qué carga tengo?
+¿qué carga tiene el móvil?
+¿qué porcentaje de batería tengo?
+¿qué porcentaje de batería me queda?
+¿qué porcentaje de batería tiene el móvil?
+¿qué porcentaje de carga tengo?
+¿qué porcentaje tengo de batería?
+¿qué porcentaje me queda?
+¿qué nivel de batería tengo?
+¿qué nivel de batería tiene el móvil?
+¿qué nivel de carga tengo?
+¿qué nivel de batería me queda?
+¿a qué porcentaje está la batería?
+¿a qué porcentaje está el móvil?
+¿a qué nivel está la batería?
+¿en qué porcentaje está la batería?
+¿en qué porcentaje de batería estoy?
+¿en cuánto está la batería?
+¿en cuánto está mi batería?
+¿en cuánto está el móvil de batería?
+¿cómo está la batería?
+¿cómo está mi batería?
+¿cómo va la batería?
+¿cómo andamos de batería?
+¿cómo andamos de pila?
+¿cómo vamos de batería?
+¿cómo estoy de batería?
+¿cómo está la carga del móvil?
+¿cómo está el móvil de batería?
+¿cómo está de batería el móvil?
+¿me queda mucha batería?
+¿me queda poca batería?
+¿me queda batería?
+¿me queda suficiente batería?
+¿me queda batería suficiente?
+¿tengo mucha batería?
+¿tengo poca batería?
+¿tengo batería suficiente?
+¿tengo suficiente batería?
+¿tengo batería?
+¿le queda mucha batería al móvil?
+¿le queda poca batería al móvil?
+¿le queda batería al celular?
+¿está baja la batería?
+¿está baja mi batería?
+¿está llena la batería?
+¿está cargado el móvil?
+¿está cargado el celular?
+¿está cargado el teléfono?
+¿está completamente cargado el móvil?
+¿está cargando el móvil?
+¿está cargando el celular?
+¿se está cargando el móvil?
+¿se está cargando el celular?
+¿se está cargando el teléfono?
+¿se está cargando?
+¿está cargando?
+¿estoy cargando?
+¿se carga el móvil?
+¿ya se cargó el celular?
+¿ya se cargó el móvil?
+¿ya está cargado?
+¿ya está cargado el móvil?
+¿tengo que cargar el móvil?
+¿tengo que cargar el celular?
+¿tengo que cargar el teléfono?
+¿tengo que cargar?
+¿debo cargar el móvil?
+¿debería cargar el móvil?
+¿debería cargar el celular?
+¿hay que cargar el móvil?
+¿cuánto tiempo me dura la batería?
+¿cuánto me va a durar la batería?
+¿cuánto me durará la batería?
+¿cuánto dura la batería que me queda?
+¿cuánto tarda en cargarse el móvil?
+¿puedes decirme la batería?
+¿puedes decirme cuánta batería tengo?
+¿puedes decirme cuánta batería me queda?
+¿puedes decirme el nivel de batería?
+¿puedes comprobar la batería?
+¿puedes revisar la batería?
+¿puedes mirar la batería?
+¿puedes mostrarme la batería?
+¿me puedes decir cuánta batería tengo?
+¿me puedes decir cuánta batería me queda?
+¿me puedes decir el nivel de batería?
+¿me puedes decir el porcentaje de batería?
+¿me puedes comprobar la batería?
+¿me dices cuánta batería tengo?
+¿me dices cuánta batería me queda?
+¿me dices el nivel de batería?
+¿me dices la batería?
+¿me das el porcentaje de batería?
+¿me muestras la batería?
+¿podrías decirme cuánta batería me queda?
+¿podrías decirme el nivel de batería?
+¿podrías comprobar la batería?
+por favor dime la batería
+por favor dime cuánta batería tengo
+por favor comprueba la batería
+por favor revisa la batería
+oye ¿cuánta batería me queda?
+oye ¿cuánta batería tengo?
+oye dime cuánta batería tengo
+oye comprueba la batería
+oye ¿cómo está la batería?
+vale dime la batería
+bueno dime cuánta batería tengo
+este ¿cuánta batería me queda?
+eh ¿cuánta batería tengo?
+pues dime cuánta batería me queda
+a ver ¿cuánta batería me queda?
+a ver dime la batería
+venga dime la batería
+ándale dime cuánta pila me queda
+mira a ver cuánta batería tengo
+mira a ver cuánta batería me queda
+mira la batería
+mira cuánta batería tengo
+a ver cómo está la batería
+¿qué tal la batería?
+¿qué tal de batería?
+¿qué tal de batería ando?
+cuánto de batería me queda
+porcentaje de batería por favor
+nivel de batería por favor
+estado de la batería por favor

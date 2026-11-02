@@ -1,0 +1,114 @@
+# cardo.repeat (es)
+¿qué?
+¿cómo?
+¿cómo dices?
+¿cómo has dicho?
+¿cómo dijiste?
+¿qué dices?
+¿qué has dicho?
+¿qué dijiste?
+¿qué fue eso?
+¿qué fue lo que dijiste?
+¿perdón?
+¿perdona?
+¿disculpa?
+¿mande?
+¿eh?
+¿eh, qué?
+¿cómo?, no te oí
+¿cómo, perdona?
+¿qué, perdona?
+repite
+repite eso
+repite, por favor
+repítelo
+repítelo, por favor
+repítemelo
+repítemelo, por favor
+repite eso, por favor
+repítelo otra vez
+repite otra vez
+repite eso otra vez
+repite de nuevo
+repítelo de nuevo
+repíteme eso
+repíteme eso otra vez
+¿puedes repetir?
+¿puedes repetir eso?
+¿puedes repetirlo?
+¿puedes repetirlo, por favor?
+¿me puedes repetir eso?
+¿me lo puedes repetir?
+¿me lo repites?
+¿me lo repites, por favor?
+¿lo repites?
+¿podrías repetir eso?
+¿podrías repetirlo?
+¿podrías repetirlo, por favor?
+¿puedes decirlo otra vez?
+¿puedes decir eso otra vez?
+¿puedes decirlo de nuevo?
+¿me lo puedes decir otra vez?
+¿me lo dices otra vez?
+dilo otra vez
+dime otra vez
+dímelo otra vez
+dime eso otra vez
+dime de nuevo
+dilo de nuevo
+dilo otra vez, por favor
+otra vez
+otra vez, por favor
+de nuevo
+de nuevo, por favor
+una vez más
+una vez más, por favor
+otra vez eso
+vuelve a decirlo
+vuelve a decir eso
+vuelve a repetirlo
+vuelve a leerlo
+léelo otra vez
+léelo de nuevo
+léemelo otra vez
+lee eso otra vez
+no te he oído
+no te oí
+no te escuché
+no te he escuchado
+no te he entendido
+no te entendí
+no entendí
+no entendí lo que dijiste
+no oí lo que dijiste
+no oí bien
+no he oído bien
+no lo he oído
+no lo oí
+no lo he entendido
+no lo capté
+no capté eso
+no pillé lo último
+no pillé eso
+se me pasó
+me lo perdí
+perdona, no te oí
+perdona, no te he oído
+perdona, no te entendí
+perdona, ¿puedes repetir?
+perdona, ¿cómo?
+perdón, no te oí
+perdón, ¿puedes repetirlo?
+perdón, ¿qué dijiste?
+disculpa, no te oí
+disculpa, ¿puedes repetir?
+¿qué me decías?
+¿qué estabas diciendo?
+¿qué decías?
+# code-switched
+what?
+¿puedes repetir that?
+repeat please
+otra vez, please
+say that again
+¿qué? what was that

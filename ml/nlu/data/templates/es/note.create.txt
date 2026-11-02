@@ -1,0 +1,74 @@
+# note.create (ES) - domain B2. note_text.fact = statement usable after "apunta que"
+apunta que {note_text.fact}
+apúntame que {note_text.fact}
+anota que {note_text.fact}
+anótame que {note_text.fact}
+toma nota de que {note_text.fact}
+toma nota que {note_text.fact}
+toma una nota que {note_text.fact}
+guarda una nota de que {note_text.fact}
+guarda una nota diciendo que {note_text.fact}
+crea una nota diciendo que {note_text.fact}
+haz una nota de que {note_text.fact}
+escribe que {note_text.fact}
+apunta {note_text}
+apunta esto {note_text}
+apúntame {note_text}
+apúntalo {note_text}
+apunta en mis notas {note_text}
+apunta en las notas {note_text}
+anota {note_text}
+anota esto {note_text}
+anótame {note_text}
+anota en mis notas {note_text}
+toma nota de {note_text}
+toma nota: {note_text}
+toma una nota {note_text}
+guarda una nota {note_text}
+guarda esta nota {note_text}
+guarda esto como nota {note_text}
+guarda en mis notas {note_text}
+guarda esto en mis notas {note_text}
+crea una nota {note_text}
+crea una nota nueva {note_text}
+nueva nota {note_text}
+nota: {note_text}
+nota rápida {note_text}
+haz una nota {note_text}
+haz una nota de {note_text}
+haz una nota rápida {note_text}
+añade una nota {note_text}
+añade a mis notas {note_text}
+añade esto a mis notas {note_text}
+agrega una nota {note_text}
+agrega esto a mis notas {note_text}
+escribe una nota {note_text}
+escribe esto {note_text}
+escribe en mis notas {note_text}
+escríbelo en mis notas {note_text}
+pon en mis notas {note_text}
+pon una nota {note_text}
+pon esto en mis notas {note_text}
+mete en mis notas {note_text}
+deja una nota {note_text}
+¿puedes apuntar {note_text}?
+¿puedes anotar {note_text}?
+¿puedes tomar una nota {note_text}?
+¿puedes guardar una nota {note_text}?
+¿me apuntas {note_text}?
+¿me anotas que {note_text.fact}?
+¿podrías tomar nota de {note_text}?
+¿podrías apuntar que {note_text.fact}?
+por favor apunta {note_text}
+por favor anota que {note_text.fact}
+por favor toma nota de {note_text}
+{note_text}, apúntalo
+{note_text}, anótalo
+{note_text}, guárdalo como nota
+{note_text}, ponlo en mis notas
+{note_text}, toma nota de eso
+este apunta que {note_text.fact}
+pues anota {note_text}
+a ver apunta {note_text}
+oye toma una nota {note_text}
+apunta en mis notes que {note_text.fact}

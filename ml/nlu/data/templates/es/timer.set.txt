@@ -1,0 +1,76 @@
+# timer.set (ES)
+pon un temporizador de {duration}
+pon un temporizador para {duration}
+ponme un temporizador de {duration}
+pon el temporizador de {duration}
+pon el temporizador {duration}
+pon temporizador de {duration}
+programa un temporizador de {duration}
+programa un temporizador para {duration}
+inicia un temporizador de {duration}
+activa un temporizador de {duration}
+crea un temporizador de {duration}
+configura un temporizador de {duration}
+empieza un temporizador de {duration}
+arranca un temporizador de {duration}
+nuevo temporizador de {duration}
+temporizador de {duration}
+temporizador {duration}
+temporizador para {duration}
+temporizador de {duration.short} ya
+pon un temporizador de {duration.short} ya
+{duration} de temporizador
+un temporizador de {duration}
+{duration}
+quiero un temporizador de {duration}
+necesito un temporizador de {duration}
+¿puedes poner un temporizador de {duration}?
+¿me pones un temporizador de {duration}?
+por favor pon un temporizador de {duration}
+pon un temporizador de {duration} por favor
+cuenta atrás de {duration}
+cuenta atrás {duration}
+cuenta atrás para {duration}
+pon una cuenta atrás de {duration}
+inicia una cuenta atrás de {duration}
+programa una cuenta atrás de {duration}
+cuenta regresiva de {duration}
+pon una cuenta regresiva de {duration}
+pon un timer de {duration}
+timer de {duration}
+timer {duration}
+ponme un timer de {duration}
+poné un temporizador de {duration}
+poneme un temporizador de {duration}
+pon un temporizador de {duration} para {label}
+pon un temporizador de {duration} para el {label.m}
+pon un temporizador de {duration} para la {label.f}
+temporizador de {duration} para la {label.f}
+temporizador de {duration} para el {label.m}
+temporizador de {label.noun} de {duration}
+pon un temporizador de {label.noun} de {duration}
+temporizador de {duration} llamado {label}
+pon un temporizador llamado {label} de {duration}
+temporizador de {duration} que se llame {label}
+temporizador para {label} de {duration}
+ponme un temporizador para la {label.f} de {duration}
+ponme un temporizador para el {label.m} de {duration}
+pon un temporizador de {duration} con la etiqueta {label}
+eh pon un temporizador de {duration}
+oye pon un temporizador de {duration}
+pues pon un temporizador de {duration}
+pon un timer for {duration}
+pon un temporizador de {duration} please
+pon un temporizador
+ponme un temporizador
+necesito un temporizador
+crea un temporizador
+programa un temporizador
+nuevo temporizador
+temporizador
+pon un timer
+activa un temporizador
+quiero un temporizador
+¿puedes poner un temporizador?
+pon una cuenta atrás
+inicia un temporizador

@@ -1,0 +1,10 @@
+500mb
+2gb
+16gb
+1tb
+64gb
+256gb
+100kb
+8gb
+1.5gb
+512mb

@@ -1,0 +1,58 @@
+# timer.show (ES): ver y gestionar temporizadores
+cuánto tiempo queda en el temporizador
+cuánto tiempo le queda al temporizador
+cuánto queda en el temporizador
+cuánto le queda al temporizador
+cuánto falta para que suene el temporizador
+cuánto falta en el temporizador
+cuánto tiempo falta
+cuánto tiempo falta en mi temporizador
+cuánto queda de la cuenta atrás
+cuánto falta de la cuenta atrás
+cuántos minutos faltan
+tiempo restante del temporizador
+tiempo que queda del temporizador
+qué temporizadores tengo
+qué temporizadores hay
+qué temporizadores están en marcha
+muestra los temporizadores
+muéstrame mis temporizadores
+enséñame el temporizador
+ver temporizadores
+mis temporizadores
+temporizadores
+estado del temporizador
+revisa el temporizador
+comprueba el temporizador
+tengo algún temporizador en marcha
+hay algún temporizador activo
+sigue el temporizador en marcha
+cuándo suena el temporizador
+cancela el temporizador
+cancela mi temporizador
+cancela todos los temporizadores
+borra el temporizador
+borra los temporizadores
+elimina el temporizador
+quita el temporizador
+apaga el temporizador
+desactiva el temporizador
+para el temporizador
+detén el temporizador
+detén la cuenta atrás
+para la cuenta atrás
+cancela la cuenta atrás
+pausa el temporizador
+pausa la cuenta atrás
+reanuda el temporizador
+reinicia el temporizador
+resetea el temporizador
+abre el temporizador
+abre mis temporizadores
+cuánto tiempo falta en la cuenta regresiva
+cancela la cuenta regresiva
+cuánto queda en el timer
+cancela el timer
+para el timer
+¿puedes cancelar el temporizador?
+por favor para el temporizador

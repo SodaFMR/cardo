@@ -1,0 +1,22 @@
+millas
+pulgadas
+yardas
+millas náuticas
+libras
+onzas
+toneladas
+tazas
+cucharadas
+cucharaditas
+onzas líquidas
+pintas
+horas
+semanas
+hectáreas
+millas cuadradas
+yardas cuadradas
+pulgadas cuadradas
+calorías
+kilocalorías
+atmósferas
+millas por hora

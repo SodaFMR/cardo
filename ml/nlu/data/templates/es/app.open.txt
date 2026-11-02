@@ -1,0 +1,88 @@
+abre {app_name}
+abre {app_name} por favor
+por favor abre {app_name}
+abre {app_name} porfa
+ábreme {app_name}
+ábreme {app_name} por favor
+abre la app de {app_name}
+abre la aplicación de {app_name}
+abre la aplicación {app_name}
+abre la app {app_name}
+abre el {app_name}
+abre mi {app_name}
+abre la app de {app_name} por favor
+ábreme la app de {app_name}
+ábreme la aplicación de {app_name}
+abrir {app_name}
+abrir la app de {app_name}
+abre {app_name} ahora
+abre {app_name} rápido
+abre {app_name} un momento
+abre {app_name} ya
+inicia {app_name}
+inicia la app de {app_name}
+lanza {app_name}
+lanza la aplicación de {app_name}
+arranca {app_name}
+ejecuta {app_name}
+pon en marcha {app_name}
+entra en {app_name}
+entra a {app_name}
+ve a {app_name}
+ir a {app_name}
+llévame a {app_name}
+muéstrame {app_name}
+enséñame {app_name}
+cambia a {app_name}
+abre {app_name} y déjame verlo
+quiero abrir {app_name}
+quiero abrir la app de {app_name}
+quiero usar {app_name}
+quiero usar la app de {app_name}
+quiero entrar en {app_name}
+quiero ver {app_name}
+quiero revisar {app_name}
+necesito abrir {app_name}
+necesito {app_name}
+necesito usar {app_name}
+necesito entrar en {app_name}
+tengo que abrir {app_name}
+tengo que abrir la app de {app_name}
+tengo que mirar {app_name}
+me gustaría abrir {app_name}
+me gustaría usar {app_name}
+¿puedes abrir {app_name}?
+¿puedes abrir {app_name} por favor?
+¿puedes abrirme {app_name}?
+¿puedes abrir la app de {app_name}?
+¿me puedes abrir {app_name}?
+¿me puedes abrir la app de {app_name}?
+¿me abres {app_name}?
+¿me abres {app_name} por favor?
+¿me abres la app de {app_name}?
+¿podrías abrir {app_name}?
+¿podrías abrirme {app_name} por favor?
+¿puedes lanzar {app_name}?
+¿puedes iniciar {app_name}?
+¿puedes entrar en {app_name}?
+oye abre {app_name}
+oye ábreme {app_name}
+vale abre {app_name}
+bueno abre {app_name}
+este abre {app_name}
+eh abre {app_name}
+pues abre {app_name}
+a ver abre {app_name}
+o sea abre {app_name}
+venga abre {app_name}
+dale abre {app_name}
+andale abre {app_name}
+ándale ábreme {app_name}
+{app_name} ábrelo
+abre {app_name} y ya
+open {app_name} por favor
+abre la app {app_name} porfa
+abre {app_name} en el móvil
+abre {app_name} en el celular
+abre {app_name} en el teléfono
+abre la app de {app_name} en mi móvil

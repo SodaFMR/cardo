@@ -1,0 +1,86 @@
+# message.read (ES): leer mensajes nuevos o sin leer
+lee mis mensajes
+léeme mis mensajes
+léeme los mensajes nuevos
+léeme los mensajes sin leer
+lee mis mensajes nuevos
+lee mis mensajes sin leer
+lee mis mensajes de texto
+léeme mis mensajes de texto
+léeme los mensajes en voz alta
+léeme mis sms
+¿tengo mensajes nuevos?
+¿tengo algún mensaje?
+¿tengo mensajes?
+¿tengo algún mensaje nuevo?
+¿tengo mensajes sin leer?
+¿tengo algún mensaje sin leer?
+¿hay mensajes nuevos?
+¿mensajes nuevos?
+¿he recibido algún mensaje?
+¿me ha escrito alguien?
+¿me escribió alguien?
+revisa mis mensajes
+revisa mis mensajes nuevos
+comprueba mis mensajes
+mira si tengo mensajes
+mira si tengo mensajes nuevos
+dime si tengo mensajes
+dime mis mensajes nuevos
+dime mis mensajes
+¿puedes leerme los mensajes?
+quiero oír mis mensajes
+quiero escuchar mis mensajes
+oye lee mis mensajes
+por favor lee mis mensajes
+este lee mis mensajes
+léeme mis {messaging_app.plural}
+léeme los {messaging_app.plural} nuevos
+lee mis {messaging_app.plural}
+léeme los mensajes de {messaging_app}
+lee mis mensajes de {messaging_app}
+lee los mensajes nuevos de {messaging_app}
+¿tengo mensajes de {messaging_app}?
+¿tengo mensajes nuevos en {messaging_app}?
+¿tengo {messaging_app.plural} nuevos?
+revisa {messaging_app}
+revisa mis mensajes de {messaging_app}
+mira el {messaging_app}
+¿qué dijo {contact}?
+¿qué ha dicho {contact}?
+¿qué me dijo {contact}?
+¿qué me escribió {contact}?
+¿qué me ha escrito {contact}?
+¿qué me mandó {contact}?
+¿qué dijo mi {contact.relation}?
+¿qué me escribió mi {contact.relation}?
+¿qué dijo {contact} por {messaging_app}?
+léeme los mensajes de {contact}
+léeme el mensaje de {contact}
+léeme el último mensaje de {contact}
+lee los mensajes de {contact}
+lee el último mensaje de {contact}
+lee el mensaje de mi {contact.relation}
+léeme los mensajes de mi {contact.relation}
+léeme los {messaging_app.plural} de {contact}
+léeme los mensajes de {contact} en {messaging_app}
+lee los {messaging_app.plural} de mi {contact.relation}
+¿tengo mensajes de {contact}?
+¿tengo algún mensaje de {contact}?
+¿tengo mensajes de mi {contact.relation}?
+¿me ha escrito {contact}?
+¿me escribió {contact}?
+¿me ha mandado algo {contact}?
+¿ha escrito {contact}?
+¿me ha enviado algún mensaje {contact}?
+¿hay algún mensaje de {contact}?
+¿hay mensajes de mi {contact.relation}?
+mira si {contact} me ha escrito
+mira si me ha escrito {contact}
+mira si me escribió mi {contact.relation}
+¿cuál es el último mensaje de {contact}?
+dime qué dijo {contact}
+dime qué me escribió mi {contact.relation}
+revisa los mensajes de {contact}
+¿qué dice el mensaje de {contact}?
+¿puedes leerme los mensajes de {contact}?

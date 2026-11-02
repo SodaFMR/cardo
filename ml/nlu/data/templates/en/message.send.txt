@@ -1,0 +1,93 @@
+# message.send (EN): new text/WhatsApp/etc. to a named recipient or number
+text {contact} that {message_body}
+text {contact} {message_body}
+text {contact} saying {message_body}
+text {contact} and say {message_body}
+text {contact} {message_body.short}
+text my {contact.relation} that {message_body}
+text my {contact.relation} saying {message_body}
+text my {contact.relation} {message_body.short}
+text {contact} on {messaging_app} that {message_body}
+text {contact} through {messaging_app} saying {message_body}
+text {contact}
+text my {contact.relation}
+send a text to {contact} saying {message_body}
+send a text to {contact} that says {message_body}
+send a text message to {contact} saying {message_body}
+send {contact} a text saying {message_body}
+send {contact} a text that says {message_body}
+send {contact} a message saying {message_body}
+send {contact} a message that says {message_body}
+send a message to {contact} saying {message_body}
+send a message to {contact} that says {message_body}
+send a message to {contact} saying that {message_body}
+send a message to {contact} with the message {message_body}
+send a message to {contact} on {messaging_app} saying {message_body}
+send a message to my {contact.relation} saying {message_body}
+send a message saying {message_body} to {contact}
+send a text saying {message_body} to {contact}
+send a {messaging_app} message to {contact} saying {message_body}
+send a {messaging_app} to {contact} saying {message_body}
+send {contact} a {messaging_app} message saying {message_body}
+send {contact} a {messaging_app} that says {message_body}
+send my {contact.relation} a {messaging_app} message saying {message_body}
+send a message to {contact}
+send a text to {contact}
+send {contact} a text
+send a {messaging_app} to {contact}
+send a {messaging_app} message to my {contact.relation}
+message {contact} that {message_body}
+message {contact} {message_body}
+message {contact} saying {message_body}
+message {contact} on {messaging_app}
+message {contact} via {messaging_app} saying {message_body}
+message my {contact.relation} saying {message_body}
+{messaging_app.verb} {contact} that {message_body}
+{messaging_app.verb} {contact} saying {message_body}
+{messaging_app.verb} {contact} {message_body.short}
+{messaging_app.verb} my {contact.relation} that {message_body}
+tell {contact} that {message_body}
+tell {contact} {message_body}
+tell {contact} {message_body.short}
+tell {contact} on {messaging_app} that {message_body}
+tell my {contact.relation} that {message_body}
+tell my {contact.relation} {message_body}
+tell {contact} to {message_body.imperative}
+tell my {contact.relation} to {message_body.imperative}
+tell the {contact.role} {message_body}
+ask {contact} {message_body.question}
+ask my {contact.relation} {message_body.question}
+ask {contact} on {messaging_app} {message_body.question}
+let {contact} know that {message_body}
+let my {contact.relation} know that {message_body}
+let {contact} know {message_body}
+text {phone_number} saying {message_body}
+text {phone_number} that {message_body}
+send a text to {phone_number} saying {message_body}
+send a message to {phone_number} that says {message_body}
+message {phone_number} that {message_body}
+send {phone_number} a text saying {message_body}
+send a {messaging_app} to {phone_number} saying {message_body}
+can you text {contact} that {message_body}
+can you text my {contact.relation} saying {message_body}
+could you send a message to {contact} saying {message_body}
+could you send {contact} a text that says {message_body}
+could you message {contact} on {messaging_app} saying {message_body}
+would you tell {contact} that {message_body}
+please text {contact} saying {message_body}
+please tell {contact} that {message_body}
+please tell my {contact.relation} to {message_body.imperative}
+I need to text {contact} that {message_body}
+I need to tell {contact} that {message_body}
+I want to send a message to {contact}
+I want to text {contact} saying {message_body}
+I'd like to send a text to {contact} saying {message_body}
+I'd like to tell {contact} that {message_body}
+hey tell {contact} that {message_body}
+hey text {contact} saying {message_body}
+um text {contact} saying {message_body}
+uh tell {contact} that {message_body}
+okay send a message to {contact} saying {message_body}
+so text {contact} that {message_body}
+text {contact} {message_body} por favor
+send a text to {contact} diciendo {message_body}

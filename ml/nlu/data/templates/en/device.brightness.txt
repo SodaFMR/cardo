@@ -1,0 +1,167 @@
+brightness
+brightness up
+brightness down
+brighter
+dimmer
+darker
+more brightness
+less brightness
+max brightness
+maximum brightness
+full brightness
+min brightness
+minimum brightness
+lowest brightness
+highest brightness
+brightness max
+brightness min
+brightness to max
+brightness to minimum
+brightness to half
+half brightness
+set the brightness to max
+set the brightness to maximum
+set the brightness to minimum
+set the brightness to half
+set brightness to max
+set brightness to minimum
+put the brightness at half
+turn up the brightness
+turn the brightness up
+turn down the brightness
+turn the brightness down
+turn up the screen brightness
+turn down the screen brightness
+raise the brightness
+lower the brightness
+increase the brightness
+decrease the brightness
+raise the screen brightness
+lower the screen brightness
+increase the screen brightness
+decrease the screen brightness
+dim the screen
+dim the display
+dim the screen a bit
+brighten the screen
+brighten the display
+brighten the screen a bit
+make the screen brighter
+make the screen dimmer
+make the screen darker
+make the display brighter
+make the display dimmer
+make it brighter
+make it dimmer
+make it darker
+make it a bit brighter
+make it a little dimmer
+make the screen a bit brighter
+make the screen a little darker
+a bit brighter
+a little dimmer
+a bit darker
+bump up the brightness
+bring the brightness down
+bring the brightness up
+crank up the brightness
+screen brighter
+screen dimmer
+screen darker
+display brighter
+can you turn up the brightness
+can you turn down the brightness
+could you turn the brightness down
+could you make the screen brighter
+could you dim the screen
+could you brighten the screen please
+can you lower the brightness
+can you raise the brightness
+can you make it brighter
+please turn up the brightness
+please turn down the brightness
+please dim the screen
+please brighten the screen
+hey make the screen brighter
+okay dim the screen
+um turn the brightness down
+uh turn up the brightness
+the screen is too bright
+the screen's too bright
+the screen is too dark
+the screen is too dim
+the screen's too dark
+the screen is way too bright
+it's too bright
+it's too dark
+it's too dim
+too bright
+too dark
+too dim
+i can't see the screen
+i can't see my screen
+it hurts my eyes
+the display is too bright
+the display is too dark
+set the brightness to {level}
+set brightness to {level}
+set the brightness at {level}
+set the screen brightness to {level}
+set the brightness to {level} please
+set the screen brightness at {level}
+set it to {level} brightness
+brightness to {level}
+brightness at {level}
+brightness {level}
+screen brightness {level}
+screen brightness to {level}
+screen brightness at {level}
+display brightness to {level}
+turn the brightness to {level}
+turn the brightness up to {level}
+turn the brightness down to {level}
+turn up the brightness to {level}
+turn down the brightness to {level}
+turn the screen brightness to {level}
+put the brightness at {level}
+put the brightness to {level}
+put the brightness on {level}
+put the screen brightness at {level}
+make the brightness {level}
+make the screen brightness {level}
+change the brightness to {level}
+change the screen brightness to {level}
+adjust the brightness to {level}
+adjust the screen brightness to {level}
+raise the brightness to {level}
+lower the brightness to {level}
+increase the brightness to {level}
+decrease the brightness to {level}
+bring the brightness to {level}
+bring the brightness down to {level}
+bring the brightness up to {level}
+can you set the brightness to {level}
+could you set the brightness to {level}
+could you set the brightness to {level} please
+can you put the brightness at {level}
+can you turn the brightness to {level}
+can you lower the brightness to {level}
+please set the brightness to {level}
+please put the brightness at {level}
+hey set the brightness to {level}
+okay brightness to {level}
+um set the brightness to {level}
+i want the brightness at {level}
+i want the brightness to be {level}
+i'd like the brightness at {level}
+i want brightness {level}
+i need the brightness at {level}
+{level} brightness
+{level} brightness please
+brightness {level} please
+the brightness at {level}
+the brightness to {level}
+dim the screen to {level}
+dim the display to {level}
+dim the screen to {level} brightness
+brighten the screen to {level}

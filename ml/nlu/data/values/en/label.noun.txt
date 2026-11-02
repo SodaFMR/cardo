@@ -1,0 +1,94 @@
+pasta
+eggs
+tea
+laundry
+gym
+workout
+meeting
+medication
+pills
+oven
+cookies
+bread
+pizza
+rice
+coffee
+nap
+power nap
+study session
+homework
+yoga
+meditation
+school run
+stretching
+lunch
+dinner
+standup
+interview
+flight
+train
+bus
+dryer
+steak
+chicken
+potatoes
+soup
+brownies
+cake
+french press
+tea bags
+parking meter
+car wash
+dentist
+doctor
+class
+practice
+piano practice
+reading
+running
+jog
+walk
+dog walk
+plants
+watering
+sauna
+face mask
+hair dye
+laundry load
+dishwasher
+bath
+baby bottle
+soccer practice
+pickup
+bedtime
+rest
+break
+pomodoro
+focus time
+exercise
+plank
+push ups
+rest period
+presentation
+exam
+call
+work
+school
+church
+brunch
+breakfast
+snack
+vitamins
+insulin
+antibiotics
+grill
+barbecue
+roast
+turkey
+cupcakes
+muffins
+popcorn
+noodles
+dumplings
+curry
+stew

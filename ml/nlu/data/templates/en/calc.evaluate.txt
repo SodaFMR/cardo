@@ -1,0 +1,66 @@
+# calc.evaluate (EN)
+what's {expression}
+what is {expression}
+whats {expression}
+how much is {expression}
+how much is {expression} equal to
+calculate {expression}
+calculate {expression} for me
+compute {expression}
+work out {expression}
+figure out {expression}
+can you calculate {expression}
+can you work out {expression}
+could you tell me what {expression} is
+could you calculate {expression} please
+tell me {expression}
+tell me what {expression} is
+what does {expression} come to
+what does {expression} equal
+what does {expression} make
+what is the answer to {expression}
+what's the answer to {expression}
+{expression} equals what
+{expression} equals?
+{expression}?
+{expression} is what
+{expression} is how much
+how much do you get for {expression}
+how much does {expression} come to
+what do you get for {expression}
+what do you get if you do {expression}
+do the math {expression}
+do the maths {expression}
+do {expression}
+run the numbers {expression}
+solve {expression}
+give me {expression}
+give me the result of {expression}
+I need {expression}
+I need to know {expression}
+I need to work out {expression}
+quick maths {expression}
+quick question what's {expression}
+hey what's {expression}
+um what's {expression}
+so what's {expression}
+calc {expression}
+calculator {expression}
+math {expression}
+use the calculator for {expression}
+open the calculator and do {expression}
+please calculate {expression}
+can you do {expression}
+can you tell me what {expression} is
+what would {expression} be
+what will {expression} be
+how much would {expression} be
+how much is it {expression}
+add it up {expression}
+work this out {expression}
+what's the result of {expression}
+what is the result of {expression}
+what's the total of {expression}
+what is the value of {expression}
+cuánto es {expression}
+what's {expression} en total

@@ -1,0 +1,153 @@
+casa
+trabajo
+oficina
+aeropuerto
+hospital
+estación de tren
+estación de autobuses
+estación de metro
+estación de atocha
+estación de sants
+estación central
+estación de chamartín
+aeropuerto de barajas
+aeropuerto el prat
+aeropuerto de málaga
+aeropuerto benito juárez
+aeropuerto de ezeiza
+aeropuerto el dorado
+ayuntamiento
+plaza mayor
+plaza de españa
+plaza de cataluña
+puerta del sol
+parque del retiro
+parque de chapultepec
+parque güell
+palacio real
+museo del prado
+museo reina sofía
+museo del louvre
+museo de antropología
+la sagrada familia
+la alhambra
+torre eiffel
+coliseo
+estatua de la libertad
+machu picchu
+chichén itzá
+teotihuacán
+cataratas del iguazú
+estadio santiago bernabéu
+camp nou
+estadio azteca
+estadio de la cerámica
+universidad
+universidad complutense
+unam
+campus
+centro
+centro de la ciudad
+casco antiguo
+puerto
+playa
+gimnasio
+casa de mi madre
+casa de mi padre
+casa de mi abuela
+casa de mis padres
+casa de mi hermana
+casa de mi tío
+casa de carlos
+casa de ana
+casa de mis suegros
+casa de un amigo
+dentista
+consulta del médico
+centro de salud
+farmacia
+supermercado
+centro comercial
+biblioteca
+correos
+colegio de los niños
+colegio de mi hija
+guardería
+iglesia
+banco
+calle mayor 12
+calle alcalá 45
+calle serrano 100
+paseo de la castellana 200
+avenida de américa 15
+gran vía 32
+calle de atocha 8
+calle fuencarral 77
+avenida diagonal 405
+paseo de gracia 92
+rambla de cataluña 20
+calle larios 5
+avenida insurgentes sur 1200
+paseo de la reforma 222
+avenida juárez 50
+calle 5 de mayo 10
+avenida 9 de julio 1000
+calle florida 300
+carrera séptima 72
+avenida corrientes 1500
+calle tres número cinco
+madrid
+barcelona
+valencia
+sevilla
+zaragoza
+málaga
+bilbao
+granada
+salamanca
+toledo
+córdoba
+alicante
+ciudad de méxico
+guadalajara
+monterrey
+puebla
+cancún
+oaxaca
+buenos aires
+bogotá
+medellín
+lima
+santiago
+quito
+montevideo
+caracas
+la habana
+la paz
+los ángeles
+nueva york
+miami
+lisboa
+parís
+roma
+londres
+berlín
+mercadona
+el corte inglés
+carrefour
+ikea
+leroy merlin
+decathlon
+mediamarkt
+walmart
+soriana
+costco
+oxxo
+starbucks
+mcdonald's
+burger king
+casa
+casa
+casa
+trabajo
+trabajo

@@ -1,0 +1,72 @@
+# reminder.list (EN) - domain B2
+what are my reminders
+what are my reminders {datetime}
+what are my reminders for {datetime.bare}
+what reminders do I have
+what reminders do I have {datetime}
+what reminders do I have for {datetime.bare}
+show my reminders
+show me my reminders
+show me my reminders {datetime}
+show me my reminders for {datetime.bare}
+show all my reminders
+show me all reminders
+show the reminders I set
+list my reminders
+list my reminders {datetime}
+list all reminders
+list reminders for {datetime.bare}
+read my reminders
+read my reminders {datetime}
+read me my reminders
+read out my reminders for {datetime.bare}
+read me the reminders I have {datetime}
+tell me my reminders
+tell me my reminders for {datetime.bare}
+tell me what I have to remember {datetime}
+do I have any reminders
+do I have any reminders {datetime}
+do I have any reminders set for {datetime.bare}
+do I have reminders {datetime}
+any reminders
+any reminders {datetime}
+any reminders for {datetime.bare}
+reminders
+my reminders
+reminders {datetime}
+reminders for {datetime.bare}
+my reminders {datetime}
+open my reminders
+open reminders
+check my reminders
+check my reminders {datetime}
+check reminders for {datetime.bare}
+can you show me my reminders
+can you read me my reminders {datetime}
+could you list my reminders for {datetime.bare}
+could you tell me what reminders I have
+please show me my reminders
+please list my reminders {datetime}
+um what reminders do I have {datetime}
+hey what are my reminders {datetime}
+what did I ask you to remind me of
+what did I ask you to remind me about {datetime}
+what have I set reminders for
+what reminders have I set
+what reminders are set {datetime}
+which reminders do I have {datetime}
+how many reminders do I have
+how many reminders do I have {datetime}
+what's on my reminder list
+what's on my reminder list {datetime}
+what am I supposed to remember {datetime}
+what do I need to remember {datetime}
+what's coming up on my reminders {datetime}
+upcoming reminders
+upcoming reminders {datetime}
+pending reminders
+see my reminders
+view my reminders
+display my reminders
+show me mis recordatorios
+what reminders tengo {datetime}

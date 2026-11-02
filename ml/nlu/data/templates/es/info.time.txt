@@ -1,0 +1,64 @@
+# info.time (ES)
+¿qué hora es?
+dime la hora
+dime qué hora es
+¿me dices la hora?
+¿me puedes decir la hora?
+¿tienes hora?
+¿tienes la hora?
+la hora
+la hora por favor
+hora actual
+¿qué hora es ahora?
+¿qué hora es ahora mismo?
+¿sabes qué hora es?
+¿podrías decirme qué hora es?
+¿qué horas son?
+¿qué hora tenemos?
+oye qué hora es
+a ver qué hora es
+este qué hora es
+consulta la hora
+¿hora?
+¿qué hora es en {place}?
+dime la hora en {place}
+la hora en {place}
+hora en {place}
+hora actual en {place}
+¿qué hora es ahora en {place}?
+¿qué hora es allá en {place}?
+¿qué hora es ahorita en {place}?
+¿qué hora es en {place} ahora mismo?
+¿me dices qué hora es en {place}?
+¿me puedes decir la hora de {place}?
+¿puedes decirme la hora en {place} por favor?
+¿sabes qué hora es en {place}?
+¿cuál es la hora en {place}?
+¿cuál es la hora local en {place}?
+hora local de {place}
+quiero saber qué hora es en {place}
+necesito saber la hora en {place}
+¿qué hora es en {place} en este momento?
+¿qué hora marca el reloj en {place}?
+¿qué hora es por {place}?
+¿qué hora es allí en {place}?
+dime qué hora es ahora en {place}
+a ver qué hora es en {place}
+pues qué hora es en {place}
+oye qué hora es en {place}
+¿es tarde en {place}?
+¿qué hora es en {place} ahora?
+la hora de {place} por favor
+¿qué hora será en {place}?
+¿qué hora es right now en {place}?
+what time es en {place}
+¿qué hora es in {place}?
+dime la hora de {place} porfa
+¿qué hora es actualmente en {place}?
+hora ahora en {place}
+¿qué hora es allá en {place} ahorita?
+¿qué hora tienen en {place}?
+dime la hora exacta en {place}
+¿qué hora es allá por {place}?
+¿y qué hora es en {place}?
+y en {place} qué hora es

@@ -1,0 +1,100 @@
+# calendar.query (ES) - domain B2. "próximo/siguiente" is a keyword, not a datetime
+¿qué tengo en mi calendario?
+¿qué tengo en mi calendario {datetime}?
+¿qué tengo en el calendario para {datetime.bare}?
+¿qué hay en mi calendario {datetime}?
+¿qué hay en mi agenda {datetime}?
+¿qué hay en mi agenda para {datetime.bare}?
+¿qué tengo en la agenda {datetime}?
+¿qué tengo {datetime}?
+¿qué tengo apuntado {datetime}?
+¿qué tengo agendado {datetime}?
+¿qué tengo programado {datetime}?
+¿qué tengo para {datetime.bare}?
+¿qué tengo pendiente en el calendario?
+¿qué eventos tengo?
+¿qué eventos tengo {datetime}?
+¿qué citas tengo {datetime}?
+¿qué reuniones tengo {datetime}?
+¿tengo alguna reunión {datetime}?
+¿tengo algún evento {datetime}?
+¿tengo alguna cita {datetime}?
+¿tengo algo {datetime}?
+¿tengo algo en el calendario {datetime}?
+¿tengo algo en la agenda para {datetime.bare}?
+¿tengo algo apuntado {datetime}?
+¿tengo planes {datetime}?
+¿estoy libre {datetime}?
+¿estoy ocupado {datetime}?
+¿tengo hueco {datetime}?
+¿hay algo en mi calendario {datetime}?
+¿hay algo en mi agenda {datetime}?
+¿hay alguna reunión {datetime}?
+¿hay algún evento {datetime}?
+¿hay alguna cita {datetime}?
+¿cuándo es mi próxima reunión?
+¿cuándo es mi próxima cita?
+¿cuándo es mi próximo evento?
+¿cuándo tengo mi próxima reunión?
+¿cuándo es mi siguiente cita?
+¿cuál es mi próxima reunión?
+¿cuál es mi próxima cita?
+¿cuál es mi próximo evento?
+¿cuál es mi siguiente evento?
+¿qué es lo siguiente en mi calendario?
+¿qué es lo próximo en mi agenda?
+¿qué viene ahora en mi calendario?
+mi próxima reunión
+mi próxima cita
+mi próximo evento
+próximo evento
+próxima reunión
+próxima cita
+mi calendario para {datetime.bare}
+mi agenda para {datetime.bare}
+mis eventos {datetime}
+mis citas {datetime}
+mis reuniones {datetime}
+mi agenda {datetime}
+mi calendario {datetime}
+eventos {datetime}
+reuniones {datetime}
+citas {datetime}
+muéstrame mi calendario para {datetime.bare}
+muéstrame mi agenda {datetime}
+muéstrame mis eventos {datetime}
+muéstrame mis citas {datetime}
+muéstrame mis próximos eventos
+muéstrame mis próximas citas
+enséñame mi agenda para {datetime.bare}
+enséñame el calendario {datetime}
+dime qué tengo en el calendario {datetime}
+dime qué tengo en la agenda {datetime}
+dime qué tengo {datetime}
+dime mi próxima reunión
+dime cuál es mi próxima cita
+dime mis eventos {datetime}
+dime mi agenda {datetime}
+léeme mi calendario para {datetime.bare}
+léeme mi agenda {datetime}
+léeme mis eventos {datetime}
+léeme mi próxima cita
+revisa mi calendario {datetime}
+revisa mi calendario para {datetime.bare}
+revisa mi agenda {datetime}
+revisa qué tengo {datetime}
+consulta mi agenda {datetime}
+mira mi calendario {datetime}
+¿me puedes decir qué tengo en el calendario {datetime}?
+¿me puedes decir mi próxima reunión?
+¿puedes revisar mi agenda para {datetime.bare}?
+¿puedes leerme mi calendario {datetime}?
+¿podrías decirme qué tengo {datetime}?
+¿me dices qué tengo en la agenda {datetime}?
+por favor dime qué tengo en el calendario {datetime}
+por favor revisa mi agenda {datetime}
+oye qué tengo {datetime}
+este qué tengo en el calendario {datetime}
+a ver qué tengo {datetime}
+¿cómo tengo la agenda {datetime}?
+¿qué tengo en mi calendar {datetime}?

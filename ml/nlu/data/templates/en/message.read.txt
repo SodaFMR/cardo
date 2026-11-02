@@ -1,0 +1,90 @@
+# message.read (EN): read out new or unread messages
+read my messages
+read my new messages
+read my unread messages
+read my texts
+read my text messages
+read my new texts
+read new messages
+read messages
+read me my messages
+read me my new messages
+read out my messages
+read my texts out loud
+read the new messages out loud
+read my latest messages
+read me my unread messages
+tell me my new messages
+any new messages
+any new texts
+any messages
+do I have any new messages
+do I have any messages
+do I have any texts
+do I have any unread messages
+do I have new texts
+did I get any messages
+did I get any texts
+did I get any new messages
+what messages do I have
+what are my new messages
+what are my unread messages
+check my messages
+check my texts
+check messages
+check my new messages
+check my unread messages
+could you read my messages
+can you read my unread texts
+please read my messages
+hey any new messages
+um read my messages
+I want to hear my messages
+let me hear my messages
+read my {messaging_app} messages
+read me my {messaging_app} messages
+read my new {messaging_app} messages
+any new {messaging_app} messages
+check my {messaging_app}
+check my {messaging_app} messages
+do I have any {messaging_app} messages
+do I have any new {messaging_app} messages
+read my latest {messaging_app} messages
+what did {contact} say
+what did {contact} say to me
+what did {contact} text me
+what did {contact} send me
+what did {contact} write
+what did my {contact.relation} say
+what did my {contact.relation} text me
+what did {contact} say on {messaging_app}
+read {contact.possessive} message
+read {contact.possessive} messages
+read {contact.possessive} last message
+read {contact.possessive} text
+read me {contact.possessive} messages
+read {contact.possessive} {messaging_app} messages
+check {contact.possessive} messages
+read the message from {contact}
+read the messages from {contact}
+read the last message from {contact}
+read the new messages from {contact}
+read me the text from {contact}
+read messages from my {contact.relation}
+read the last message from my {contact.relation}
+read my {messaging_app} messages from {contact}
+any messages from {contact}
+any new messages from {contact}
+any texts from my {contact.relation}
+any {messaging_app} messages from {contact}
+do I have any messages from {contact}
+do I have any messages from my {contact.relation}
+did {contact} text me
+did {contact} message me
+has {contact} texted me
+has {contact} messaged me
+has my {contact.relation} texted me
+check if {contact} messaged me
+what's the last message from {contact}
+what was the last message from {contact}
+read my messages por favor

@@ -1,0 +1,1335 @@
+# out_of_scope (es) - sin slots.
+# --- alarma / reloj ---
+cómo pongo una alarma en el iPhone
+cómo se pone una alarma en Android
+cómo pongo una alarma en mi Samsung
+cómo cambio el sonido de la alarma
+cómo hago que la alarma suene más fuerte
+cómo funciona un despertador
+cómo funciona un reloj de arena
+quién inventó el despertador
+quién inventó el reloj
+cuándo se inventó el despertador
+cuál es la historia del despertador
+cuál es la mejor app de alarma
+cuál es el mejor despertador
+qué es una alarma de incendios
+qué significa la alarma de la ambulancia
+por qué no suena mi alarma
+por qué mi alarma no sonó esta mañana
+por qué siempre me quedo dormido
+por qué me cuesta tanto despertarme
+cómo apago la alarma del coche
+por qué se dispara la alarma de mi coche
+odio los despertadores
+los despertadores son un rollo
+cuántas horas tengo que dormir
+cuántas horas hay que dormir
+a qué hora es mejor acostarse
+cómo me levanto temprano
+cómo me hago madrugador
+es sano madrugar
+qué es el modo snooze
+qué significa posponer la alarma
+cuéntame un cuento para dormir
+cántame una canción de cuna
+ayúdame a dormir
+# --- temporizador / cronómetro / hora ---
+cómo pongo un temporizador en el iPhone
+cómo uso el temporizador del móvil
+cómo funciona un cronómetro
+cuál es la mejor app de temporizador
+qué es la técnica Pomodoro
+cuánto tiempo se hierve un huevo
+cuánto tiempo hay que hervir la pasta
+cuánto tarda en cocerse el arroz
+cuánto tarda en hervir el agua
+cuántos minutos tiene un día
+cuántos segundos tiene una hora
+cuántas horas tiene una semana
+cuánto mide una maratón
+cuál es el récord del mundo de los cien metros
+quién tiene el récord de maratón
+quién inventó el cronómetro
+qué es un huso horario
+cómo funcionan los husos horarios
+por qué cambian la hora en verano
+cuándo cambia la hora
+cuándo es el cambio de hora
+cambió la hora anoche
+cuál es la diferencia horaria entre Madrid y Nueva York
+cuál es la diferencia horaria entre México y España
+en qué huso horario está Chicago
+qué significa GMT
+qué significa a.m.
+qué es la hora militar
+qué es el tiempo
+cuál es el significado del tiempo
+es posible viajar en el tiempo
+cuántos días tiene un año bisiesto
+cuántos días faltan para Navidad
+cuántos días faltan para mi cumpleaños
+cuántos días faltan para el fin de semana
+cuántas semanas faltan para el verano
+cuántos días quedan del año
+cuántos días faltan para el año nuevo
+cuántos días faltan para las vacaciones
+en qué siglo estamos
+cuánto falta para Navidad
+qué hora es en Tokio cuando son las tres en Madrid
+convierte las tres de la tarde de Madrid a hora de Tokio
+qué hora es allí cuando aquí son las cinco
+# --- llamadas / contactos / mensajes / correo ---
+cómo hago una llamada en el iPhone
+cómo bloqueo un número en el móvil
+cómo grabo una llamada
+cómo desvío las llamadas
+cómo activo el desvío de llamadas
+cómo reviso el buzón de voz
+cómo configuro el buzón de voz
+cómo hago una llamada en conferencia
+cómo agrego un contacto
+cómo borro un contacto
+cómo comparto un contacto
+cómo mando un mensaje en el iPhone
+cómo envío un mensaje de WhatsApp
+cómo programo un mensaje de texto
+cómo borro un mensaje de WhatsApp para todos
+cómo silencio un grupo de WhatsApp
+cómo salgo de un grupo de WhatsApp
+cómo recupero mensajes borrados
+cómo funcionan las confirmaciones de lectura
+cómo mando un correo desde el móvil
+cómo escribo un buen correo
+cómo escribo un correo profesional
+cómo empiezo un correo a mi jefe
+cómo termino un correo formal
+quién inventó el teléfono
+quién inventó el teléfono móvil
+cuándo se hizo la primera llamada telefónica
+cuál fue el primer mensaje de texto de la historia
+qué significa SMS
+qué significa CC en un correo
+cuál es la diferencia entre CC y CCO
+cuál es la diferencia entre SMS y WhatsApp
+es seguro WhatsApp
+es mejor Telegram o Signal
+es Signal más seguro que WhatsApp
+por qué no suena mi teléfono
+por qué me llegan tantas llamadas de spam
+por qué recibo tanto spam por SMS
+de quién es este número de teléfono
+cómo dejo de recibir llamadas comerciales
+es de mala educación mandar mensajes durante la cena
+está bien llamar a alguien a medianoche
+debería llamar a mi ex
+debería contestarle el mensaje
+qué le digo a mi jefe
+qué le escribo a mi novia
+cuál es el prefijo de España
+cuál es el prefijo de México
+cuál es el número de emergencias en Europa
+cuál es el número de emergencias en Argentina
+cuál es el teléfono de información
+cuál es el número de Shakira
+dame el número de teléfono de Messi
+cuántos contactos tengo
+cuánto tiempo guarda los mensajes el buzón de voz
+haz una videollamada con mi madre
+hazme una videollamada con mi hermano
+videollamada a mi hermana
+inicia una videollamada con Ana
+llama por FaceTime a mi hermano
+hazle un FaceTime a mi amigo
+llámame un taxi
+llámame un Uber
+pídeme un taxi
+llámame por mi apodo
+cómo se llama un grupo de cuervos
+qué es un call center
+qué hace un centro de llamadas
+qué es una cabina telefónica
+cuántos teléfonos hay en el mundo
+# --- música / medios ---
+cómo descargo música en el móvil
+cómo hago una lista de reproducción en Spotify
+cómo cancelo mi suscripción de Spotify
+cuánto cuesta Spotify
+cuánto cuesta Apple Music
+cómo conecto los auriculares
+cómo emparejo los audífonos
+cómo conecto el móvil al equipo del coche
+cómo mando música a la tele
+cuál es el mejor servicio de música en streaming
+cuál es la mejor app de música
+quién canta Bohemian Rhapsody
+quién cantaba Yesterday
+quién escribió Imagine
+quién compuso las Cuatro Estaciones
+quién es el mejor guitarrista de la historia
+quién es el rey del pop
+quién es el artista más escuchado
+quién ganó el Grammy al mejor álbum
+quién ganó Eurovisión el año pasado
+cuándo se separaron los Beatles
+cuántos álbumes sacó Queen
+cuántas canciones ha escrito Taylor Swift
+cuántos miembros tiene BTS
+cuál es la canción más larga del mundo
+cuál es el álbum más vendido de la historia
+qué es el jazz
+cuál es la diferencia entre el jazz y el blues
+qué es una sinfonía
+qué significa allegro
+qué instrumento es el violonchelo
+cuántas cuerdas tiene una guitarra
+cómo aprendo a tocar el piano
+cómo afino una guitarra
+cómo se lee una partitura
+cómo se llama esta canción
+qué canción es esta
+qué canción tengo en la cabeza
+cuál es la letra de Despacito
+cuál es la letra de Bailando
+te gusta la música
+cuál es tu canción favorita
+cuál es tu grupo favorito
+qué tipo de música te gusta
+escuchas música
+sabes cantar
+cántame una canción
+canta cumpleaños feliz
+canta algo
+tararea una melodía
+rapea algo
+hazme un beatbox
+cómo pongo una canción como tono de llamada
+es mejor el vinilo que el streaming
+por qué la música me da escalofríos
+por qué se me pegan las canciones
+cuál es el concierto más ruidoso de la historia
+cómo grabo un pódcast
+cuál es un buen pódcast
+cuál es el pódcast más escuchado
+cuál es la mejor película de todos los tiempos
+quién ganó el Óscar a la mejor película
+quién dirigió Titanic
+quién hace de Batman
+qué ponen en el cine
+qué hay en la tele esta noche
+qué hay en Netflix
+qué debería ver esta noche
+recomiéndame una película
+recomiéndame un libro
+recomiéndame un pódcast
+# --- mapas / lugares / geografía ---
+cómo saco indicaciones en Google Maps
+cómo descargo mapas sin conexión
+cómo guardo un sitio en Google Maps
+cómo comparto mi ubicación con un amigo
+cómo desactivo el rastreo de ubicación
+cómo funciona el GPS
+quién inventó el GPS
+cuál es la mejor app de navegación
+es mejor Waze o Google Maps
+cuál es la capital de Australia
+cuál es la capital de Canadá
+cuál es la capital de Perú
+cuál es el río más largo del mundo
+cuál es la montaña más alta del mundo
+cuál es la ciudad más grande de Brasil
+cuál es el país más grande del mundo
+cuál es el país más pequeño del mundo
+cuánto mide la Torre Eiffel
+cuánto mide el Everest
+qué profundidad tiene el océano Pacífico
+cuánto mide Texas
+cuántos países hay en África
+cuánta gente vive en Tokio
+cuánta gente vive en la Ciudad de México
+cuántos habitantes tiene España
+qué idioma se habla en Brasil
+qué moneda usan en Japón
+dónde está Tombuctú
+dónde está el Kilimanjaro
+dónde está el Sahara
+de dónde viene la pizza
+de dónde viene el café
+dónde viven los pingüinos
+quién construyó la Muralla China
+quién construyó las pirámides
+cuándo se construyó la Torre Eiffel
+cuándo se construyó el Coliseo
+cuál es la historia de Roma
+cuál es la historia de Madrid
+cuál es la historia del Imperio romano
+existe la Atlántida
+creo que voy por el camino equivocado
+por qué hay tanto tráfico
+qué causa los atascos
+por qué no carga el mapa
+por qué mi GPS se equivoca
+por qué mi GPS dice que estoy en el mar
+es mejor ir en coche o en tren
+es mejor ir andando o en autobús
+es más rápido volar o ir en tren
+caminar es bueno para la salud
+cuántos pasos hay que caminar al día
+cuántas calorías se queman caminando
+# --- cosas que Cardo no puede hacer ---
+reserva una mesa en un restaurante
+reserva un taxi al aeropuerto
+reserva un hotel en París
+reserva un vuelo a Roma
+resérvame un vuelo a Londres
+reserva dos entradas para el concierto
+reserva una mesa para cuatro esta noche
+reserva una habitación en el Hilton
+cómprame un billete de tren
+pídeme una pizza
+pide una pizza
+pide algo de comer
+pídeme un café
+pide una hamburguesa
+pide la compra
+pídeme un coche
+compra leche
+compra esto en Amazon
+cómprame un móvil nuevo
+compra entradas para el partido
+compra dos entradas para el cine
+añade leche a mi carrito de Amazon
+paga mi factura del móvil
+paga el alquiler
+paga la luz
+manda dinero a mi hermano
+hazle una transferencia a Ana
+transfiere dinero a mis ahorros
+consulta el saldo de mi cuenta
+cuánto dinero tengo
+cuál es el saldo de mi cuenta
+hazme un Bizum
+hazle un Bizum a mi amigo
+paga mi café
+recarga mi móvil
+renueva mi pasaporte
+haz mi declaración de la renta
+cancela mi suscripción de Netflix
+suscríbeme al boletín
+apúntame al gimnasio
+apúntame a la maratón
+inscríbeme en el curso
+publica esto en Instagram
+sube una foto a Instagram
+publica un tuit
+tuitea esto
+pon un estado en WhatsApp
+sube esto a Facebook
+comparte esto en TikTok
+dale me gusta a esta foto
+sigue a Ana en Instagram
+manda un DM a mi amigo
+imprime este documento
+imprime mi tarjeta de embarque
+escanea este documento
+envía una invitación a todos
+invita a mi equipo a la reunión
+únete a mi llamada de Zoom
+entra en la reunión de Teams
+comparte mi pantalla
+# --- tiempo atmosférico (historia, curiosidades, cómo se hace) ---
+por qué el cielo es azul
+por qué el cielo es rojo al atardecer
+por qué el mar es salado
+por qué llueve
+cómo se forma la lluvia
+cómo se forman las nubes
+cómo se nombran los huracanes
+cómo se forma un tornado
+qué causa los truenos
+qué causa los relámpagos
+qué causa la nieve
+qué es un monzón
+qué es El Niño
+qué es una ola de calor
+cuál es la temperatura del sol
+cuál es la temperatura más alta registrada
+cuál es el lugar más frío de la Tierra
+cuál es la ciudad más lluviosa del mundo
+cuál es el lugar más ventoso del planeta
+cuál es la temperatura media de la Antártida
+quién inventó el termómetro
+quién inventó el paraguas
+quién inventó la previsión del tiempo
+cómo predicen el tiempo los meteorólogos
+qué tan precisas son las previsiones del tiempo
+cómo se lee un mapa del tiempo
+cómo cambio la app del tiempo a grados Celsius
+cómo añado una ciudad a la app del tiempo
+cómo recibo alertas meteorológicas en el móvil
+cuál es la mejor app del tiempo
+cuál es la app del tiempo más precisa
+existe el cambio climático
+qué es el calentamiento global
+qué es el efecto invernadero
+es verdad que nunca llueve en Egipto
+cuál es la época de lluvias en la India
+qué mes es el más frío en Moscú
+qué me pongo para la nieve
+cómo me visto para la lluvia
+qué es un arcoíris
+pueden llover peces
+háblame de los huracanes
+háblame de los tornados
+háblame de la Edad de Hielo
+me encantan los días soleados
+odio la lluvia
+el invierno es mi estación favorita
+te gusta la lluvia
+te gusta la nieve
+cuál es tu estación favorita
+# --- notas / recordatorios / calendario / planificación ---
+cómo tomo apuntes más rápido
+cómo tomo mejores apuntes en clase
+cómo hago un buen resumen
+cuál es la mejor app para tomar notas
+es mejor Notion o Evernote
+qué es el método Cornell
+cómo hago una lista de tareas
+cuál es la mejor app de tareas
+cómo uso la matriz de Eisenhower
+cómo recuerdo mejor las cosas
+cómo dejo de olvidar las cosas
+por qué se me olvida todo
+por qué siempre olvido las llaves
+cómo funciona la memoria
+cómo puedo mejorar mi memoria
+qué es la memoria a corto plazo
+cuál es la mejor forma de memorizar un discurso
+cuál es la mejor forma de recordar nombres
+cómo pongo un recordatorio en el iPhone
+cómo pongo un recordatorio en Android
+cómo creo un recordatorio en Google Calendar
+cómo añado un evento al calendario del iPhone
+cómo comparto un calendario
+cómo sincronizo mi calendario
+cómo hago un calendario en Excel
+cómo programo una reunión en Teams
+cómo programo una reunión de Zoom
+cómo planeo un viaje
+cómo planifico mi día
+cómo organizo mi horario
+cuál es la mejor app de calendario
+cuál es la mejor forma de organizar mi semana
+cuántos meses tienen 31 días
+cuál es la historia del calendario
+quién inventó el calendario
+quién inventó el calendario gregoriano
+qué es un año fiscal
+cuál es una buena hora para una reunión
+cuánto debería durar una reunión
+cómo dirijo una buena reunión
+por qué las reuniones duran tanto
+las reuniones son aburridas
+odio las reuniones
+tengo demasiadas reuniones
+tengo muchísimo que hacer
+estoy muy liado hoy
+estoy muy ocupado hoy
+tengo mucho trabajo
+se me olvidó lo que iba a decir
+se me olvidaron las llaves
+se me olvidó la cartera
+no recuerdo dónde dejé el móvil
+dónde dejé las llaves
+dónde están mis gafas
+# --- móvil / dispositivo / ajustes ---
+cómo hago una captura de pantalla
+cómo grabo la pantalla en Android
+cómo giro la pantalla
+activa la rotación automática
+desactiva la rotación automática
+activa el brillo automático
+desactiva el brillo adaptativo
+gira la pantalla
+bloquea la pantalla
+desbloquea mi móvil
+bloquea mi móvil
+reinicia el móvil
+reinicia mi teléfono
+apaga el móvil
+apaga mi teléfono
+actualiza el móvil
+actualiza el software
+busca actualizaciones
+actualiza todas mis apps
+instala esta app
+descarga esta aplicación
+descarga Spotify
+desinstala esta app
+borra esta aplicación
+borra la caché
+limpia la caché
+borra mi historial de navegación
+borra mi historial
+cómo vacío la caché en Android
+cómo restauro el móvil de fábrica
+cómo hago una copia de seguridad del móvil
+cómo libero espacio en el móvil
+cuánto almacenamiento me queda
+cuánto espacio libre tengo
+cuánta memoria RAM tiene mi móvil
+qué móvil tengo
+cuál es el modelo de mi móvil
+cuál es mi dirección IP
+cuál es la contraseña del wifi
+cuál es mi número de teléfono
+cuál es mi correo electrónico
+cómo me llamo
+cuál es mi dirección
+estoy conectado a internet
+cuánta cobertura tengo
+cuántas barras tengo
+cuál es la potencia de mi señal
+haz un test de velocidad
+mide la velocidad de mi internet
+cuál es mi velocidad de descarga
+por qué mi móvil va tan lento
+por qué mi móvil se calienta tanto
+por qué se me gasta tanto la batería
+cómo hago que me dure más la batería
+cuánto dura la batería de un móvil
+cuánto tarda en cargarse un móvil
+por qué no carga mi móvil
+es malo cargar el móvil toda la noche
+es mala la carga inalámbrica para la batería
+cómo funciona una linterna
+quién inventó la linterna
+qué es un lumen
+qué tan brillante es el sol
+por qué mi linterna no funciona
+qué es el bluetooth
+cómo funciona el bluetooth
+qué es el wifi
+cómo funciona el wifi
+qué es el modo avión
+para qué sirve el modo avión
+qué es un punto de acceso
+qué es el NFC
+qué es el modo oscuro
+es mejor el modo oscuro para la vista
+qué significa no molestar
+cuántos decibelios tiene una conversación normal
+cuántos decibelios tiene un avión
+es malo escuchar música muy alta
+por qué mi volumen está tan bajo
+por qué mi móvil está en silencio
+por qué no hay sonido
+por qué mi móvil no suena
+por qué mi móvil vibra solo
+cierra la puerta con llave
+enciende las luces del salón
+apaga las luces de la cocina
+enciende la tele
+apaga la tele
+cambia de canal
+enciende el aire acondicionado
+sube la calefacción
+pon el termostato a veintiún grados
+baja las persianas
+pon en marcha el robot aspirador
+pon la lavadora
+enciende la cafetera
+enciende el ventilador
+enciende la estufa
+# --- divisas / traducción / cálculo teórico / diccionario ---
+cuánto son veinte euros en dólares
+cuánto vale un dólar en pesos
+cambia cincuenta euros a dólares
+convierte cien dólares a libras
+cuál es el tipo de cambio del euro
+a cuánto está el euro
+a cuánto está el dólar hoy
+cuánto vale el Bitcoin
+cuánto cuesta un Bitcoin hoy
+cuál es el precio de las acciones de Apple
+cómo va la bolsa
+cuál es el precio del oro
+cuál es el precio del petróleo
+cuánto cuesta la gasolina
+cuánto cuesta un Big Mac
+cuánto cuesta un billete de avión
+cuánto cuesta un iPhone
+cuánto cuesta el nuevo iPhone
+cuánto cuesta vivir en París
+traduce hola al francés
+traduce esto al inglés
+traduce buenos días al alemán
+traduce gracias al japonés
+cómo se dice hola en italiano
+cómo se dice gracias en chino
+cómo se dice adiós en portugués
+cómo se dice gato en inglés
+cuál es la palabra para perro en francés
+qué significa bonjour
+qué significa carpe diem
+qué significa hasta la vista
+cómo se escribe necesario
+cómo se escribe restaurante
+cómo se escribe exhausto
+cómo se pronuncia quinoa
+cuál es el plural de lápiz
+cuál es un sinónimo de feliz
+cuál es el contrario de caliente
+cuál es la definición de serendipia
+qué significa ubicuo
+qué significa ironía
+cuál es el sentido de la vida
+cuál es el significado del amor
+qué rima con naranja
+cuál es la palabra más larga del español
+qué es pi
+cuál es el valor de pi
+cuál es el dígito cien de pi
+es siete un número primo
+cuál es el siguiente número primo después del noventa y siete
+cuál es el siguiente número de la secuencia dos cuatro ocho
+qué es la sucesión de Fibonacci
+qué es un exponente
+qué dice el teorema de Pitágoras
+cómo calculo un porcentaje
+cómo calculo la propina
+cómo calculo mi IMC
+cómo resuelvo una ecuación de segundo grado
+cuál es la fórmula del área de un círculo
+cuál es la fórmula del volumen de una esfera
+cómo se pasa de Celsius a Fahrenheit
+qué pesa más, un kilo de plumas o un kilo de plomo
+quién inventó la calculadora
+quién inventó el álgebra
+quién inventó el cero
+quién descubrió América
+quién descubrió la gravedad
+quién descubrió la penicilina
+quién inventó la bombilla
+quién inventó internet
+quién inventó el avión
+quién inventó la imprenta
+quién inventó la rueda
+quién inventó la pizza
+quién inventó el chocolate
+quién pintó la Mona Lisa
+quién pintó la Capilla Sixtina
+quién escribió Hamlet
+quién escribió Don Quijote
+quién escribió Harry Potter
+quién escribió Cien años de soledad
+quién fue el primer hombre en la Luna
+quién fue el primer presidente de Estados Unidos
+quién es el presidente de Francia
+quién es el presidente de México
+quién es el presidente de Argentina
+quién es la persona más rica del mundo
+quién es el hombre más alto del mundo
+quién es la persona más vieja del mundo
+quién es Shakira
+quién es Cristiano Ronaldo
+quién es Elon Musk
+quién es Albert Einstein
+quién fue Napoleón
+quién fue Cleopatra
+quién fue Julio César
+quién ganó el Mundial de 2018
+quién ganó el Mundial de 2022
+quién ganó la Champions
+quién ganó el Nobel de física
+quién ganó las elecciones
+cuántos años tiene Shakira
+cuántos años tiene Messi
+cuántos años tiene el universo
+cuántos años tiene la Tierra
+cuántos años tengo
+cómo quedó el partido del Madrid
+cómo quedó el Barça
+cuál es el resultado del partido
+cuánto va el partido
+quién juega esta noche
+cuándo es el próximo partido del Barcelona
+cuándo es el próximo Mundial
+cuándo son los próximos Juegos Olímpicos
+cuáles son las últimas noticias
+cuáles son las noticias de hoy
+dame las noticias
+léeme los titulares
+qué ha pasado hoy
+qué es tendencia
+qué es tendencia en Twitter
+qué está pasando en el mundo
+cuál es la noticia principal de hoy
+cómo va la economía
+# --- cultura general / ciencia / historia ---
+cuántas patas tiene una araña
+cuántos planetas hay en el sistema solar
+cuántos continentes hay
+cuántos huesos tiene el cuerpo humano
+cuántos dientes tiene un adulto
+cuántos corazones tiene un pulpo
+cuántas lunas tiene Júpiter
+cuántos países hay en el mundo
+cuántos estados tiene Estados Unidos
+cuántos jugadores tiene un equipo de fútbol
+cuántos minutos dura un partido de fútbol
+cuántos anillos tiene la bandera olímpica
+cuántas teclas tiene un piano
+cuántas letras tiene el abecedario
+cuántos días tarda la Tierra en dar la vuelta al sol
+cuánto mide Michael Jordan
+cuánto mide la Estatua de la Libertad
+cuánto mide una jirafa
+cuánto pesa un elefante
+a qué velocidad corre un guepardo
+a qué velocidad viaja la luz
+a qué velocidad va el sonido
+qué tan caliente está el sol
+qué temperatura tiene la lava
+qué temperatura hace en el espacio
+cuánto viven los elefantes
+cuánto viven los perros
+cuánto puede vivir una persona sin agua
+cuánto mide la Muralla China
+cuánto mide el Nilo
+cómo vuela un avión
+cómo vuelan los pájaros
+cómo funcionan los imanes
+cómo funciona la electricidad
+cómo funciona internet
+cómo funcionan las vacunas
+cómo respiran los peces
+cómo hacen miel las abejas
+cómo se hacen los panqueques
+cómo se hace el guacamole
+cómo se hace un avión de papel
+cómo se hace el nudo de la corbata
+cómo se hace un huevo duro
+cómo se hace un filete
+cómo se hace el té
+cómo se hace el café
+cómo hago pasta carbonara
+cómo hago una tortilla de patatas
+cómo se hace la paella
+cómo se me quita el hipo
+cómo quito una mancha de la camisa
+cómo adelgazo
+cómo me pongo en forma
+cómo aprendo inglés rápido
+cómo aprendo a programar
+cómo mejoro al ajedrez
+cómo medito
+cómo dejo de procrastinar
+cómo me duermo más rápido
+cómo lidio con el estrés
+cómo hago amigos
+cómo le pido una cita a alguien
+cómo escribo un currículum
+cómo consigo trabajo
+cómo me hago piloto
+cómo me hago rico
+cómo cambio una rueda
+cómo arranco un coche con pinzas
+qué causa el hipo
+qué causa los terremotos
+qué causa las mareas
+qué causa la inflación
+qué es la fotosíntesis
+qué es la gravedad
+qué es un agujero negro
+qué es el ADN
+qué es un átomo
+qué es la velocidad de la luz
+qué es la tabla periódica
+cuál es el punto de ebullición del agua
+cuál es el punto de congelación del agua
+cuál es el océano más grande
+cuál es el animal más grande
+cuál es el planeta más pequeño
+cuál es la estrella más cercana a la Tierra
+cuál es el planeta más grande del sistema solar
+cuál es el edificio más alto del mundo
+cuál es la ciudad más antigua del mundo
+cuál es el puente más largo del mundo
+qué es la democracia
+qué es el capitalismo
+qué es el comunismo
+qué es la cadena de bloques
+qué es el Bitcoin
+qué es el aprendizaje automático
+qué es la inteligencia artificial
+cuál es la diferencia entre un virus y una bacteria
+cuál es la diferencia entre tiempo y clima
+cuál es la diferencia entre un cocodrilo y un caimán
+cuál es la diferencia entre Gran Bretaña y Reino Unido
+cuál es la diferencia entre una rana y un sapo
+cuál es la capital de Francia
+cuál es el desierto más grande del mundo
+cuál es el plato nacional de España
+cuál es el himno nacional de México
+cuál es la mejor forma de aprender un idioma
+cuál es el mejor ingrediente para la pizza
+cuál es el mejor lenguaje de programación
+cuál es el mejor móvil ahora mismo
+cuál es el mejor portátil para estudiantes
+cuál es el mejor coche del mundo
+cuál es la comida más sana
+cuál es una buena receta para la cena
+qué le regalo a mi madre
+qué ceno hoy
+qué cocino esta noche
+qué le regalo a mi padre por su cumpleaños
+cómo le pongo nombre a mi perro
+qué hago este fin de semana
+qué hago hoy
+qué me pongo hoy
+en qué año terminó la Segunda Guerra Mundial
+en qué año se hundió el Titanic
+en qué año se fundó Google
+en qué año cayó el Muro de Berlín
+qué pasó en 1492
+qué pasó con los dinosaurios
+qué pasó con el Imperio romano
+cuándo llegó el hombre a la Luna
+cuándo cayó el Imperio romano
+cuándo se fundó Google
+cuándo salió el primer iPhone
+cuándo se fundó Spotify
+cuándo es el próximo eclipse solar
+cuándo es la próxima luna llena
+cuándo es el próximo año bisiesto
+es plana la Tierra
+es Plutón un planeta
+es el tomate una fruta
+es la ballena un pez
+es malo el café
+es bueno el chocolate
+es seguro comer huevos crudos
+hay vida en otros planetas
+hay agua en Marte
+existen los fantasmas
+son inteligentes los delfines
+son insectos las arañas
+pueden comer chocolate los perros
+ven los gatos en la oscuridad
+pueden dormir los peces
+pueden volar los pingüinos
+se puede congelar la leche
+por qué ronronean los gatos
+por qué soñamos
+por qué bostezamos
+por qué las cebollas nos hacen llorar
+por qué el mar es azul
+por qué la hierba es verde
+por qué las hojas cambian de color
+por qué las cebras tienen rayas
+por qué la luna está roja esta noche
+por qué hay años bisiestos
+por qué cayó el Imperio romano
+por qué se extinguieron los dinosaurios
+por qué Plutón ya no es un planeta
+por qué hay diferencia horaria entre países
+por qué los aviones dejan estelas blancas
+por qué ladra mi perro
+por qué me mira mi gato
+por qué estoy tan cansado
+por qué siempre tengo hambre
+por qué me duele la cabeza
+# --- opiniones / charla fuera de saludo, gracias e identidad ---
+cuéntame un chiste
+cuéntame otro chiste
+cuéntame un chiste malo
+cuéntame algo gracioso
+dime un chiste
+dime otro chiste
+dime algo gracioso
+sabes algún chiste
+hazme reír
+di algo gracioso
+cuéntame una adivinanza
+cuéntame un cuento
+cuéntame una historia
+cuéntame una historia de miedo
+cuéntame un dato curioso
+cuéntame una curiosidad
+cuéntame algo interesante
+cuéntame algo que no sepa
+cuéntame un secreto
+dime un trabalenguas
+dime un dato curioso
+cuál es tu color favorito
+cuál es tu comida favorita
+cuál es tu película favorita
+cuál es tu animal favorito
+cuál es tu número favorito
+cuál es tu libro favorito
+cuál es tu deporte favorito
+qué opinas de la piña en la pizza
+qué piensas de la piña en la pizza
+qué piensas de los gatos
+qué piensas de los perros
+qué opinas de Elon Musk
+qué opinas de la política
+qué piensas de mí
+qué opinas del tiempo que hace
+qué crees que debería hacer
+qué harías tú en mi lugar
+te gusta la pizza
+te gustan los gatos
+te gustan los perros
+te gusto
+te gusta tu trabajo
+te gusta hablar conmigo
+me quieres
+me odias
+crees que soy gracioso
+te cansas
+te aburres
+comes
+sueñas
+te sientes solo a veces
+crees en Dios
+crees en los extraterrestres
+crees en los fantasmas
+crees que los robots dominarán el mundo
+tienes hermanos
+tienes novia
+tienes amigos
+quieres ser mi amigo
+quieres jugar a algo
+vamos a jugar
+vamos a jugar a las veinte preguntas
+vamos a jugar a las adivinanzas
+vamos a jugar al ahorcado
+juguemos a piedra papel o tijera
+juega conmigo
+hazme un quiz
+hazme una pregunta
+pregúntame algo
+elige un número del uno al diez
+lanza una moneda
+tira una moneda
+tira un dado
+cara o cruz
+piedra papel o tijera
+elige una carta
+elige un nombre al azar
+elige por mí
+decide por mí
+te quiero
+te quiero Cardo
+me caes bien
+te odio
+te echo de menos
+eres tonto
+eres tonta
+eres un pesado
+eres un inútil
+eres gracioso
+eres lista
+eres listo
+eres genial
+eres el mejor
+eres una pasada
+estás equivocado
+estás equivocada
+eres muy lento
+eres aburrido
+vete
+déjame en paz
+lárgate
+buen trabajo
+buen trabajo, Cardo
+bien hecho
+lo hiciste muy bien
+qué gracioso
+qué chiste más bueno
+eso no tiene gracia
+qué interesante
+qué guay
+qué increíble
+qué raro
+qué triste
+qué horror
+qué locura
+no es eso lo que te pedí
+no es lo que quise decir
+eso no es lo que pregunté
+me has entendido mal
+te has equivocado
+no me sirve eso
+estoy aburrido
+estoy aburrida
+estoy cansado
+estoy cansada
+tengo hambre
+tengo sed
+estoy triste
+estoy contento
+estoy contenta
+estoy enfadado
+estoy enfadada
+estoy estresado
+estoy estresada
+estoy nervioso
+estoy nerviosa
+estoy emocionado
+tengo miedo
+estoy enfermo
+estoy enferma
+me siento solo
+me siento sola
+tengo frío
+tengo calor
+me siento mal
+me siento genial
+me apetece pizza
+he tenido un mal día
+he tenido un día genial
+he tenido un día horrible
+he tenido un sueño raro
+me acaban de ascender
+me acabo de comprometer
+tengo un trabajo nuevo
+es mi cumpleaños
+hoy es mi cumpleaños
+es viernes
+otra vez lunes
+es tarde
+es temprano
+qué día más bonito
+qué día tan bonito
+la vida es dura
+la vida es bella
+la vida es corta
+no puedo dormir
+no me decido
+no me lo puedo creer
+necesito un consejo
+necesito un abrazo
+necesito un descanso
+necesito unas vacaciones
+necesito un café
+necesito desahogarme
+necesito hablar con alguien
+quiero pizza
+quiero irme de vacaciones
+quiero aprender algo nuevo
+quiero ser millonario
+quiero dejar mi trabajo
+ojalá pudiera volar
+me pregunto qué hay para comer
+sabes bailar
+sabes cocinar
+sabes conducir
+me ves
+puedes verme
+puedes pensar
+puedes sentir
+sabes mentir
+sabes decir palabrotas
+sabes guardar un secreto
+hazme los deberes
+escríbeme el trabajo
+escríbeme un poema
+escríbeme una canción
+escríbeme un haiku
+escribe un poema sobre el mar
+escribe una canción de amor
+escribe un cuento corto
+escríbeme una historia de dragones
+escribe un ensayo sobre el cambio climático
+escríbeme una carta de presentación
+compón un poema
+rima algo
+di algo
+di algo bonito
+di algo malo
+di algo en francés
+di algo en inglés
+di un trabalenguas
+di una palabrota
+di tu palabra favorita
+di hola en chino
+di patata
+dime mi nombre
+llámame jefe
+llámame señor
+llámame Álex de ahora en adelante
+habla francés
+habla inglés
+habla alemán
+habla como un pirata
+habla como un robot
+háblame
+hablemos
+vamos a hablar
+vamos a charlar
+hablemos de cine
+hablemos de comida
+hablemos del espacio
+podemos hablar
+puedo hacerte una pregunta
+puedo preguntarte algo
+tengo una pregunta
+tengo una pregunta para ti
+puedes responder una pregunta
+lo sabes todo
+eres inteligente
+eres más listo que yo
+eres mejor que Siri
+eres mejor que Alexa
+eres mejor que Google
+eres feliz
+estás triste
+estás enfadado
+estás cansado
+tienes hambre
+estás ocupado
+estás libre
+estás soltero
+estás casado
+eres malo
+eres bueno
+tienes miedo de algo
+tienes miedo a la oscuridad
+vas a dominar el mundo
+es esto un pájaro
+es esto un avión
+es un perrito caliente un sándwich
+qué fue primero, el huevo o la gallina
+cuál es el sentido de la vida, el universo y todo lo demás
+cuál es el secreto del universo
+cuál es el mejor consejo que tienes
+qué es lo más raro que sabes
+qué es lo más gracioso que sabes
+qué harías con un millón de euros
+qué harías si fueras humano
+y si te dijera que soy un robot
+y si la Tierra dejara de girar
+y si no existiera la electricidad
+y si me tocara la lotería
+preferirías volar o ser invisible
+preferirías ser rico o famoso
+preferirías tener un perro o un gato
+si pudieras tener un superpoder cuál sería
+si pudieras viajar a cualquier sitio adónde irías
+si fueras un color cuál serías
+si fueras un animal cuál serías
+si fueras una comida cuál serías
+qué es mejor, gatos o perros
+qué es mejor, verano o invierno
+qué es mejor, café o té
+qué es mejor, Android o iPhone
+qué es mejor, Mac o PC
+qué es mejor, Coca-Cola o Pepsi
+cuál es el mejor país del mundo
+cuál es la mejor ciudad del mundo
+cuál es el mejor equipo de fútbol
+quién es el mejor futbolista
+quién es el mejor cantante
+quién es el mejor actor
+quién es tu cantante favorito
+quién es tu actor favorito
+quién es tu mejor amigo
+quién es tu héroe
+quién soy yo
+quién soy yo en realidad
+quién quiere ser millonario
+a quién le importa
+quién sabe
+quién dijo eso
+quién es el jefe
+quién va a ganar
+quién se tiró un pedo
+# --- fragmentos, ruido, sinsentido ---
+em
+mmm
+hmm
+hum
+ah
+ay
+uy
+oh
+vaya
+anda
+caramba
+madre mía
+dios mío
+ostras
+hostia
+joder
+mierda
+qué barbaridad
+guau
+uf
+buf
+jo
+jolines
+ja ja
+jaja
+jajaja
+jeje
+xd
+lol
+ufff
+y
+y luego
+y entonces
+pero
+pero por qué
+pero cómo
+pero qué
+porque
+o
+o no
+o algo
+o quizá
+quizá
+quizás
+tal vez
+a lo mejor
+puede ser
+supongo
+no sé
+ni idea
+yo qué sé
+da lo mismo
+lo que tú digas
+me da igual
+como quieras
+tú decides
+interesante
+en efecto
+de verdad
+en serio
+no me digas
+anda ya
+no jodas
+sigue contándome
+cuéntame más
+y qué
+ahora qué
+y ahora qué
+qué sigue
+y qué más
+cómo así
+qué pasó aquí
+qué ocurre
+cuál es el problema
+qué quieres
+qué necesitas
+dónde
+dónde está
+dónde está él
+dónde está ella
+dónde están
+adónde fue
+dónde se fueron todos
+cuándo
+cuándo es
+cuándo fue eso
+quién
+quién es él
+quién es ella
+quién es ese
+quiénes son
+cuál
+cuál de ellos
+por dónde
+cuál es
+cómo es
+cuántos
+cuánto
+qué tal eso
+cómo es posible
+cómo lo supiste
+cómo lo sabes
+por qué
+por qué no
+por qué yo
+por qué es así
+por qué pasó eso
+por qué dices eso
+por qué preguntas
+por qué haces eso
+la
+el
+la cosa
+la cosa es que
+cosa
+el coso
+eso
+ese
+este
+el otro
+el primero
+el último
+el rojo
+el número uno
+número dos
+opción uno
+opción dos
+opción tres
+uno
+uno dos tres
+uno dos tres cuatro
+probando
+probando probando
+probando uno dos tres
+prueba
+prueba prueba
+un dos tres
+bla bla bla
+bla
+la la la
+na na na
+tra la la
+abracadabra
+alakazam
+ábrete sésamo
+supercalifragilístico
+asdf
+qwerty
+lorem ipsum
+tres tristes tigres tragaban trigo en un trigal
+erre con erre cigarro
+cumpleaños feliz
+estrellita dónde estás
+arroz con leche
+sí y no
+blanco o negro
+arriba y abajo
+izquierda y derecha
+helado
+perrito caliente
+pizza
+café
+gatos
+perros
+cerveza
+plátanos
+espaguetis
+fútbol
+# code-switched
+cómo pongo una alarm en el iPhone
+who is el presidente de México
+cuéntame a joke
+tell me un chiste
+quién inventó the telephone
+cuál es la capital of France
+how do you say gracias in English
+qué es la photosynthesis
+dime un joke please
+te quiero mucho, Cardo, really
+pide una pizza please
+reserva un flight a Roma
+por qué el sky es azul
+what does hasta luego significa
+can you cantar algo

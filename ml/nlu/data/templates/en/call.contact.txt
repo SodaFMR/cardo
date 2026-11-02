@@ -1,0 +1,79 @@
+# call.contact (EN): phone call to a named person or relation
+call {contact}
+call {contact} please
+please call {contact}
+can you call {contact}
+can you call {contact} please?
+could you call {contact} for me?
+could you please call {contact}
+would you call {contact}
+will you call {contact}
+call up {contact}
+give {contact} a call
+give {contact} a ring
+give {contact} a buzz
+ring {contact}
+ring up {contact}
+phone {contact}
+dial {contact}
+make a call to {contact}
+make a phone call to {contact}
+place a call to {contact}
+I want to call {contact}
+I need to call {contact}
+I'd like to call {contact}
+I wanna call {contact}
+I need to phone {contact}
+I have to call {contact}
+let's call {contact}
+get {contact} on the phone
+get {contact} on the line
+try {contact}
+try calling {contact}
+call {contact} now
+call {contact} right now
+call back {contact}
+call {contact} back
+return {contact.possessive} call
+hey can you call {contact}
+hey call {contact} for me
+um call {contact}
+uh call {contact} please
+okay call {contact}
+so call {contact}
+I'd like to speak to {contact}
+I want to talk to {contact}
+can I talk to {contact}
+call my {contact.relation}
+call my {contact.relation} please
+can you call my {contact.relation}?
+give my {contact.relation} a call
+give my {contact.relation} a ring
+ring my {contact.relation}
+phone my {contact.relation}
+I need to call my {contact.relation}
+could you ring my {contact.relation}
+can you get my {contact.relation} on the phone
+call the {contact.role}
+phone the {contact.role}
+give the {contact.role} a ring
+call {contact} on speaker
+call {contact} on speakerphone
+call {contact} on {number_label.mobile}
+call {contact} {number_label.mobile}
+call {contact} at {number_label.at}
+call {contact} at the {number_label.office}
+call {contact} on the {number_label} number
+call {contact} {number_label} number
+call {contact.possessive} {number_label} number
+call {contact.possessive} {number_label.mobile}
+dial {contact.possessive} {number_label} number
+phone {contact.possessive} {number_label.mobile}
+ring {contact.possessive} {number_label} number
+call my {contact.relpos} {number_label} number
+call my {contact.relation} on {number_label.mobile}
+call my {contact.relation} at {number_label.at}
+can you call {contact} on {number_label.mobile} please
+could you ring {contact} on the {number_label} number
+can you call {contact} ahora mismo
+call {contact} ahora

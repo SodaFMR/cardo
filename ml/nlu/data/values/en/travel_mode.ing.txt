@@ -1,0 +1,4 @@
+walking
+driving
+cycling
+biking

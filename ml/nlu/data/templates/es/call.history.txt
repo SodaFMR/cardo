@@ -1,0 +1,76 @@
+# call.history (ES): ver o leer el registro de llamadas
+muestra el historial de llamadas
+muéstrame el historial de llamadas
+abre el historial de llamadas
+abre el registro de llamadas
+muestra el registro de llamadas
+muéstrame el registro de llamadas
+muestra mis llamadas recientes
+muéstrame las llamadas recientes
+lee mi historial de llamadas
+léeme el historial de llamadas
+léeme las llamadas recientes
+léeme las últimas llamadas
+¿quién me ha llamado?
+¿quién me llamó?
+¿quién me ha llamado hoy?
+¿quién me llamó hoy?
+¿quién me llamó ayer?
+¿quién me llamó anoche?
+¿quién me acaba de llamar?
+¿quién llamó?
+¿quién ha llamado?
+¿quién me ha llamado últimamente?
+¿quién me llamaba?
+¿quién me marcó?
+¿quién me ha telefoneado?
+¿quién intentó llamarme?
+¿quién fue la última llamada?
+¿de quién fue esa llamada?
+¿me ha llamado alguien?
+¿me llamó alguien?
+¿me llamó alguien hoy?
+¿alguien me ha llamado?
+¿ha llamado alguien?
+¿me ha llamado mi madre?
+¿me ha llamado Pedro?
+¿hubo alguna llamada para mí?
+¿recibí alguna llamada?
+¿recibí llamadas hoy?
+¿he perdido alguna llamada?
+¿he perdido llamadas hoy?
+¿tengo llamadas perdidas?
+¿tengo alguna llamada perdida?
+¿tengo llamadas perdidas hoy?
+¿cuántas llamadas perdidas tengo?
+¿cuántas llamadas he perdido?
+¿qué llamadas he perdido?
+¿qué llamadas tengo perdidas?
+¿cuál fue la última llamada?
+¿cuáles son mis llamadas recientes?
+muestra las llamadas perdidas
+muéstrame mis llamadas perdidas
+léeme las llamadas perdidas
+lee mis llamadas perdidas
+lista de llamadas perdidas
+llamadas perdidas
+llamadas recientes
+historial de llamadas
+registro de llamadas
+últimas llamadas
+ver llamadas recientes
+ver mis llamadas perdidas
+revisa mis llamadas perdidas
+revisa el registro de llamadas
+revisa el historial de llamadas
+dime quién me ha llamado
+dime quién me llamó
+dime las llamadas que perdí
+dime mis llamadas perdidas
+¿puedes mostrarme el historial de llamadas?
+¿puedes leerme las llamadas perdidas?
+¿me puedes decir quién me llamó?
+quiero ver mis llamadas recientes
+quiero ver las llamadas perdidas
+muestra las llamadas entrantes
+muestra las llamadas salientes

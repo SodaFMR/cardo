@@ -1,0 +1,118 @@
+# weather.query (EN); {datetime.date} = B1's datetime values
+what's the weather
+what's the weather like
+what's the weather like today
+what's the weather like outside
+what's the weather like {datetime.date}
+what's the weather like in {place}
+what's the weather like in {place} {datetime}
+what's the weather in {place}
+what's the weather in {place} {datetime.part}
+how's the weather
+how's the weather in {place}
+how's the weather {datetime.date}
+how's the weather looking {datetime.date}
+how's the weather in {place} {datetime}
+weather
+weather {datetime.part}
+weather in {place}
+weather in {place} {datetime.date}
+{place} weather
+{place} weather {datetime.date}
+weather forecast
+weather forecast {datetime}
+weather forecast for {place}
+forecast for {place} {datetime.part}
+the forecast {datetime.date}
+the forecast in {place} {datetime.date}
+give me the forecast
+give me the weather for {place}
+show me the weather in {place}
+tell me the weather in {place}
+tell me the weather {datetime}
+tell me what the weather is like in {place}
+can you tell me the weather {datetime.part}
+could you check the weather in {place} please
+check the weather in {place}
+check the weather {datetime.date}
+what's the temperature
+what's the temperature outside
+what's the temperature in {place}
+what's the temperature in {place} {datetime.date}
+what temperature is it in {place}
+how hot is it in {place}
+how cold is it in {place}
+how cold is it outside
+how hot is it outside
+how warm is it in {place}
+how warm will it be {datetime}
+how cold will it get {datetime.part}
+how cold will it be in {place} {datetime.date}
+is it cold outside
+is it hot outside
+is it cold in {place}
+is it warm in {place}
+is it going to rain
+is it going to rain {datetime.date}
+is it going to rain in {place}
+is it going to rain in {place} {datetime}
+will it rain
+will it rain {datetime.part}
+will it rain in {place}
+will it rain in {place} {datetime.date}
+is it raining
+is it raining in {place}
+is it raining outside
+is it snowing in {place}
+is it going to snow {datetime.date}
+will it snow in {place} {datetime}
+will it be sunny {datetime.part}
+will it be sunny in {place}
+will it be windy {datetime.date}
+will it be nice {datetime.date}
+will it be nice out {datetime}
+will it be hot in {place} {datetime.part}
+is it sunny in {place}
+is it nice out
+is it nice out in {place}
+do I need an umbrella
+do I need an umbrella {datetime.date}
+do I need an umbrella in {place}
+should I take an umbrella {datetime.date}
+should I bring a jacket {datetime}
+do I need a jacket
+do I need a coat today
+do I need a jacket in {place} {datetime.part}
+what's the chance of rain {datetime.date}
+what's the chance of rain in {place}
+chance of rain {datetime.date}
+rain forecast {datetime}
+what's it like outside
+what's it like out
+what's it like in {place}
+what's it like in {place} {datetime.part}
+what are the temperatures {datetime.date}
+what's the high {datetime.date}
+what's the high in {place} {datetime}
+what's the low tonight
+what's the low in {place} {datetime.part}
+how's it looking weather wise {datetime.date}
+how's the weather looking in {place}
+what's the weather going to be like {datetime.date}
+what's the weather going to be like in {place} {datetime}
+what will the weather be like {datetime.part}
+what will the weather be like in {place}
+what will the temperature be {datetime.date}
+what will the temperature be in {place} {datetime.date}
+look up the weather in {place}
+look up the weather {datetime}
+um what's the weather like
+hey what's the weather in {place}
+is it chucking it down
+is it nippy out
+is it going to be a scorcher {datetime.part}
+what's the weather doing in {place}
+tell me if it's going to rain {datetime.date}
+I'm heading to {place} what's the weather like {datetime.date}
+what's the weather like en {place}
+what's the tiempo in {place}

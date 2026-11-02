@@ -1,0 +1,10 @@
+mile
+yard
+foot
+kilometer
+meter
+centimeter
+millimeter
+kilometre
+metre
+nautical mile

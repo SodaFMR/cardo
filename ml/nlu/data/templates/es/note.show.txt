@@ -1,0 +1,87 @@
+# note.show (ES) - domain B2. no slots. Cardo's own notes (never a named notes app)
+muéstrame mis notas
+muéstrame las notas
+muéstrame todas mis notas
+muéstrame mi última nota
+muéstrame las notas que guardé
+muéstrame lo que apunté
+enséñame mis notas
+enséñame las notas que guardé
+enséñame mi última nota
+abre mis notas
+abre las notas
+abre notas
+abre mis notas por favor
+abre mi última nota
+abre mis notas guardadas
+léeme mis notas
+léeme las notas
+léeme las notas que guardé
+léeme mi última nota
+léeme la última nota
+léeme la nota que acabo de guardar
+léeme lo que apunté
+léeme lo último que apunté
+léeme esa nota
+lee mis notas
+lee mis notas en voz alta
+lee mi última nota
+lee las notas
+dime mis notas
+dime qué notas tengo
+dime qué hay en mis notas
+dime qué apunté
+dime cuál fue mi última nota
+¿qué notas tengo?
+¿qué notas he guardado?
+¿qué hay en mis notas?
+¿qué apunté?
+¿qué anoté?
+¿qué guardé en mis notas?
+¿cuál fue mi última nota?
+¿cuál es mi última nota?
+¿cuál fue la última nota que guardé?
+¿tengo alguna nota?
+¿tengo notas guardadas?
+¿tengo alguna nota guardada?
+lista mis notas
+lista las notas que guardé
+muestra mis notas
+muestra las notas
+ver mis notas
+ver notas
+ver mis notas guardadas
+revisa mis notas
+revisa mis notas guardadas
+consulta mis notas
+ir a mis notas
+ve a mis notas
+mis notas
+notas
+las notas
+notas guardadas
+mis notas guardadas
+mis apuntes
+¿puedes mostrarme mis notas?
+¿puedes leerme mis notas?
+¿puedes abrir mis notas?
+¿me lees mis notas?
+¿me enseñas mis notas?
+¿me muestras mis notas?
+¿podrías leerme mi última nota?
+¿podrías mostrarme las notas que guardé?
+por favor muéstrame mis notas
+por favor léeme mis notas
+por favor abre mis notas
+oye léeme mis notas
+este muéstrame mis notas
+a ver mis notas
+a ver qué notas tengo
+quiero ver mis notas
+quiero leer mis notas
+quiero oír mis notas
+necesito ver mis notas
+déjame ver mis notas
+déjame oír mis notas
+quisiera ver mis notas
+abre mis notes

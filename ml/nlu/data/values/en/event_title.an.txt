@@ -1,0 +1,33 @@
+# event_title.an (EN): vowel-sound count nouns, used after "an". Domain B2
+appointment with the dentist
+appointment with doctor lee
+appointment with the accountant
+appointment with the lawyer
+eye exam
+eye appointment
+interview with acme
+interview at google
+online meeting
+online class
+all hands meeting
+early meeting
+extra training session
+evening class
+afternoon meeting
+office party
+open house
+oil change
+hour with the trainer
+exam
+orientation
+annual review
+update call
+introduction call
+inspection
+event at the school
+engagement party
+art class
+english class
+anniversary dinner
+important meeting
+informal chat

@@ -1,0 +1,106 @@
+# chitchat.identity (en)
+who are you
+who are you exactly
+who are you really
+who exactly are you
+who is this
+who's this
+who am I talking to
+who am I speaking to
+who am I speaking with
+who am I talking with
+what are you
+what are you exactly
+what exactly are you
+what is Cardo
+what's Cardo
+what is this app
+what's this app
+what is this assistant
+what kind of assistant are you
+what kind of app are you
+what kind of thing are you
+what's your name
+what is your name
+what's your name again
+what's your name, assistant
+what do they call you
+what should I call you
+what do I call you
+what can I call you
+do you have a name
+have you got a name
+tell me your name
+tell me about yourself
+tell me who you are
+tell me what you are
+tell me more about yourself
+say your name
+introduce yourself
+introduce yourself please
+please introduce yourself
+can you introduce yourself
+could you introduce yourself
+describe yourself
+I want to know who you are
+I'd like to know who you are
+I wanna know who you are
+I want to know your name
+who made you
+who created you
+who built you
+who designed you
+who developed you
+who programmed you
+who wrote you
+who's your creator
+who is your creator
+who's your maker
+who is your developer
+who's behind you
+who's behind this app
+who's responsible for you
+who do you work for
+who do you belong to
+who owns you
+are you a robot
+are you a real person
+are you a person
+are you human
+are you real
+are you an AI
+are you an AI assistant
+are you artificial intelligence
+are you a bot
+are you a chatbot
+are you a computer
+are you a machine
+are you a virtual assistant
+are you a voice assistant
+are you Siri
+are you Alexa
+are you Google
+are you like Siri
+are you like Alexa
+are you Google Assistant
+are you ChatGPT
+are you the Google assistant
+is this a robot
+is this a real person
+is this a person
+am I talking to a robot
+am I talking to a machine
+am I talking to a real person
+am I talking to a human
+am I talking to an AI
+am I speaking to a human
+am I speaking to a machine
+who is Cardo
+who's Cardo
+# code-switched
+¿quién eres?
+who are you, tú
+what's tu nombre
+quién eres you
+are you un robot
+who made you, quién te hizo

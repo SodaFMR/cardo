@@ -1,0 +1,78 @@
+# call.contact (ES): llamada a una persona o parentesco
+llama a {contact}
+llama a {contact} por favor
+por favor llama a {contact}
+llámale a {contact}
+llámala a {contact}
+llamar a {contact}
+quiero llamar a {contact}
+necesito llamar a {contact}
+tengo que llamar a {contact}
+me gustaría llamar a {contact}
+¿puedes llamar a {contact}?
+¿me puedes llamar a {contact}?
+¿podrías llamar a {contact}?
+¿podrías llamar a {contact} por favor?
+¿puedes llamarle a {contact}?
+¿puedes hacer una llamada a {contact}?
+hazle una llamada a {contact}
+haz una llamada a {contact}
+haz una llamada a mi {contact.relation}
+ponme con {contact}
+ponme con mi {contact.relation}
+comunícame con {contact}
+telefonea a {contact}
+telefonea a mi {contact.relation}
+marca a {contact}
+márcale a {contact}
+marca el número de {contact}
+dale un toque a {contact}
+dale un telefonazo a {contact}
+pégale un telefonazo a {contact}
+échale una llamada a {contact}
+dale una llamada a {contact}
+llama a {contact} ahora
+llama a {contact} ahora mismo
+llama ya a {contact}
+llámale a {contact} ahorita
+oye llama a {contact}
+este llama a {contact}
+pues llama a {contact}
+a ver llama a {contact}
+eh llama a {contact} por favor
+devuelve la llamada a {contact}
+devuélvele la llamada a {contact}
+devuélvele la llamada a mi {contact.relation}
+regrésale la llamada a {contact}
+vuelve a llamar a {contact}
+quiero hablar con {contact}
+necesito hablar con {contact}
+hablar con {contact}
+llama a mi {contact.relation}
+llama a mi {contact.relation} por favor
+llámale a mi {contact.relation}
+¿puedes llamar a mi {contact.relation}?
+llama a mi {contact.relation} ahora
+llama al {contact.role_m}
+llama a la {contact.role_f}
+llama a mi {contact.relation} en altavoz
+llama a {contact} en altavoz
+llama a {contact} por altavoz
+llama a {contact} al {number_label.al}
+llama a {contact} al móvil
+llama a {contact} a su {number_label}
+llama a {contact} a {number_label.casa}
+llama a {contact} al número de {number_label.num}
+llama a {contact} {number_label}
+llama al {number_label.al} de {contact}
+llama al número de {number_label.num} de {contact}
+llámale al {number_label.al} de {contact}
+llama a mi {contact.relation} al {number_label.al}
+llama a mi {contact.relation} a su {number_label}
+¿puedes llamar a {contact} al {number_label.al}?
+dale un toque a {contact} al {number_label.al}
+marca el {number_label.al} de {contact}
+call a mi {contact.relation}
+llama a {contact} please
+please llama a {contact}
+llama a {contact} now

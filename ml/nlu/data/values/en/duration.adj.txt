@@ -1,0 +1,56 @@
+1 minute
+one minute
+2 minute
+two minute
+3 minute
+three minute
+4 minute
+four minute
+5 minute
+five minute
+6 minute
+six minute
+8 minute
+eight minute
+10 minute
+ten minute
+12 minute
+twelve minute
+15 minute
+fifteen minute
+20 minute
+twenty minute
+25 minute
+twenty five minute
+30 minute
+thirty minute
+40 minute
+forty minute
+45 minute
+forty five minute
+60 minute
+90 minute
+10 second
+15 second
+20 second
+30 second
+45 second
+60 second
+90 second
+thirty second
+ninety second
+fifteen second
+1 hour
+one hour
+2 hour
+two hour
+3 hour
+half hour
+1 hr
+30 sec
+10 min
+5 min
+15 min
+90 min
+1h
+one and a half hour

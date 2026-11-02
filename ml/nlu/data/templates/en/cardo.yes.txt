@@ -1,0 +1,85 @@
+# cardo.yes (en) - affirmative answers, many very short
+yes
+yeah
+yep
+yup
+yes please
+sure
+sure thing
+sure, go ahead
+okay
+ok
+okay, do it
+ok do it
+alright
+all right
+right
+correct
+that's right
+exactly
+absolutely
+definitely
+of course
+by all means
+go ahead
+go for it
+do it
+please do
+yes do it
+yes, go ahead
+yes that's right
+yes that's correct
+yeah go ahead
+yeah sure
+yeah, that's fine
+yeah that works
+yes that works
+that works
+sounds good
+sounds great
+that sounds good
+fine
+fine by me
+works for me
+perfect
+affirmative
+confirm
+confirmed
+yes confirm
+proceed
+please proceed
+yes please go ahead
+yep that's the one
+yeah that one
+that's the one
+yes, that one
+uh huh
+mm hmm
+yeah okay
+yes yes
+yeah yeah
+sure why not
+why not
+let's do it
+let's go
+make it so
+you bet
+for sure
+yes sir
+roger that
+yes, send it
+yes, call them
+yes please do that
+yes I do
+yes I am
+yeah I'm sure
+I'm sure
+yes, I'm sure
+# code-switched
+sí
+sí, go ahead
+yeah vale
+yes, dale
+vale, yes
+okay, sí
+yes por favor

@@ -1,0 +1,5 @@
+minuto
+día
+segundo
+año
+mes

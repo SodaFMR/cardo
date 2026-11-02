@@ -1,0 +1,169 @@
+# maps.directions (ES). travel_mode.en = coche/metro/etc after "en"; travel_mode.el = after "en el"; travel_mode.pie = pie after "a"; travel_mode.bare = andando/caminando/conduciendo
+cómo llego a {destination}
+¿cómo llego a {destination} en {travel_mode.en}?
+¿cómo llego a {destination} en el {travel_mode.el}?
+¿cómo llego a {destination} a {travel_mode.pie}?
+¿cómo llego a {destination} {travel_mode.bare}?
+¿cómo llego a {destination} en {travel_mode.pub}?
+¿cómo voy a {destination}?
+¿cómo voy a {destination} en {travel_mode.en}?
+¿cómo voy a {destination} en el {travel_mode.el}?
+¿cómo voy a {destination} a {travel_mode.pie}?
+¿cómo voy a {destination} {travel_mode.bare}?
+¿cómo se va a {destination}?
+¿cómo se va a {destination} en {travel_mode.en}?
+¿cómo puedo llegar a {destination}?
+¿cómo puedo llegar a {destination} en {travel_mode.en}?
+¿cómo puedo llegar a {destination} a {travel_mode.pie}?
+¿cómo puedo ir a {destination}?
+¿cómo puedo ir a {destination} en el {travel_mode.el}?
+¿cómo puedo ir a {destination} {travel_mode.bare}?
+¿cómo se llega a {destination}?
+¿cómo se llega a {destination} en {travel_mode.en}?
+¿cómo se llega a {destination} desde aquí?
+¿cuál es la mejor ruta a {destination}?
+¿cuál es la mejor ruta a {destination} en {travel_mode.en}?
+¿cuál es la mejor forma de llegar a {destination}?
+¿cuál es la mejor manera de llegar a {destination} en {travel_mode.en}?
+¿cuál es el camino más rápido a {destination}?
+¿cuál es el camino más corto a {destination}?
+¿cuál es la ruta más rápida a {destination}?
+¿qué camino tomo para llegar a {destination}?
+¿por dónde se va a {destination}?
+¿por dónde voy a {destination}?
+¿para dónde queda {destination}?
+cómo ir a {destination}
+cómo ir a {destination} en {travel_mode.en}
+cómo ir a {destination} a {travel_mode.pie}
+cómo llegar a {destination}
+cómo llegar a {destination} en {travel_mode.en}
+cómo llegar a {destination} en el {travel_mode.el}
+cómo llegar a {destination} {travel_mode.bare}
+indicaciones a {destination}
+indicaciones para llegar a {destination}
+indicaciones para ir a {destination} en {travel_mode.en}
+dame indicaciones a {destination}
+dame indicaciones para llegar a {destination}
+dame indicaciones para llegar a {destination} en {travel_mode.en}
+dame direcciones a {destination}
+dame la ruta a {destination}
+dame la ruta a {destination} en {travel_mode.en}
+muéstrame la ruta a {destination}
+muéstrame el camino a {destination}
+muéstrame cómo llegar a {destination}
+muéstrame cómo llegar a {destination} en {travel_mode.en}
+enséñame cómo llegar a {destination}
+indícame cómo llegar a {destination}
+indícame el camino a {destination}
+ruta a {destination}
+ruta a {destination} en {travel_mode.en}
+ruta a {destination} a {travel_mode.pie}
+la ruta a {destination}
+direcciones a {destination}
+navega a {destination}
+navega a {destination} en {travel_mode.en}
+navégame a {destination}
+navegar a {destination}
+navegación a {destination}
+inicia la navegación a {destination}
+inicia la navegación a {destination} en {travel_mode.en}
+inicia la navegación
+empieza la navegación a {destination}
+empieza a navegar a {destination}
+activa la navegación a {destination}
+pon la navegación a {destination}
+pon la ruta a {destination}
+pon rumbo a {destination}
+pon el gps a {destination}
+gps a {destination}
+mapa a {destination}
+llévame a {destination}
+llévame a {destination} en {travel_mode.en}
+llévame a {destination} a {travel_mode.pie}
+llévame a {destination} por favor
+guíame a {destination}
+guíame a {destination} en {travel_mode.en}
+acompáñame a {destination}
+quiero ir a {destination}
+quiero ir a {destination} en {travel_mode.en}
+quiero ir a {destination} a {travel_mode.pie}
+quiero ir a {destination} {travel_mode.bare}
+quiero llegar a {destination}
+quiero llegar a {destination} en el {travel_mode.el}
+necesito ir a {destination}
+necesito llegar a {destination}
+necesito llegar a {destination} en {travel_mode.en}
+necesito indicaciones para llegar a {destination}
+necesito la ruta a {destination}
+vamos a {destination}
+vamos a {destination} en {travel_mode.en}
+vámonos a {destination}
+quiero {travel_mode.verb} a {destination}
+¿cuánto se tarda en llegar a {destination}?
+¿cuánto se tarda en llegar a {destination} en {travel_mode.en}?
+¿cuánto se tarda en llegar a {destination} a {travel_mode.pie}?
+¿cuánto tardo en llegar a {destination}?
+¿cuánto tardo en llegar a {destination} en {travel_mode.en}?
+¿cuánto tardo en llegar a {destination} en el {travel_mode.el}?
+¿cuánto tardo en llegar a {destination} {travel_mode.bare}?
+¿cuánto tiempo se tarda en llegar a {destination}?
+¿cuánto tiempo tardo en llegar a {destination} a {travel_mode.pie}?
+¿cuánto tiempo se tarda de aquí a {destination}?
+¿cuánto dura el viaje a {destination}?
+¿cuánto dura el trayecto a {destination} en {travel_mode.en}?
+¿a qué distancia está {destination}?
+¿a qué distancia queda {destination}?
+¿a qué distancia está {destination} de aquí?
+¿qué tan lejos está {destination}?
+¿qué tan lejos queda {destination}?
+¿qué tan lejos queda {destination} a {travel_mode.pie}?
+¿qué tan lejos está {destination} en {travel_mode.en}?
+¿está lejos {destination}?
+¿queda lejos {destination}?
+¿cuánto falta para llegar a {destination}?
+¿cuántos kilómetros hay hasta {destination}?
+¿cuántos kilómetros hay de aquí a {destination}?
+¿cuánto hay de aquí a {destination}?
+¿cómo está el tráfico a {destination}?
+¿cómo está el tráfico a {destination} en {travel_mode.en}?
+ruta en {travel_mode.en} a {destination}
+ruta {travel_mode.bare} a {destination}
+indicaciones {travel_mode.bare} a {destination}
+indicaciones en {travel_mode.en} a {destination}
+cómo llegar a {destination} usando {travel_mode.pub}
+ruta a {destination} usando {travel_mode.pub}
+oye cómo llego a {destination}
+oye llévame a {destination}
+a ver cómo llego a {destination}
+este cómo voy a {destination}
+pues indicaciones a {destination}
+¿me puedes dar indicaciones para llegar a {destination}?
+¿me puedes llevar a {destination}?
+¿me puedes guiar a {destination}?
+¿me dices cómo llegar a {destination}?
+¿me dices cómo llegar a {destination} en {travel_mode.en}?
+¿me indicas cómo llegar a {destination}?
+¿puedes llevarme a {destination}?
+¿puedes darme la ruta a {destination}?
+¿podrías indicarme cómo llegar a {destination} por favor?
+¿sabes cómo llegar a {destination}?
+¿sabes cómo llegar a {destination} a {travel_mode.pie}?
+¿sabes cuál es el camino a {destination}?
+abre maps y llévame a {destination}
+abre maps y dame la ruta a {destination}
+abre google maps y navega a {destination}
+abre el mapa y llévame a {destination}
+usa el gps para llegar a {destination}
+traza una ruta a {destination}
+traza la ruta a {destination} en {travel_mode.en}
+calcula la ruta a {destination}
+calcula la ruta a {destination} en {travel_mode.en}
+planifica la ruta a {destination}
+planifica un viaje a {destination}
+planea una ruta a {destination} a {travel_mode.pie}
+indicaciones
+dame indicaciones
+cómo llego
+cómo llegar
+cómo llego a {destination} please
+llévame to {destination}

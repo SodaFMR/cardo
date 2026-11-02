@@ -1,0 +1,6 @@
+celsius
+fahrenheit
+kelvin
+degrees celsius
+degrees fahrenheit
+degrees centigrade

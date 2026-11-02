@@ -1,0 +1,90 @@
+5
+10
+3
+12
+100
+2
+7
+20
+50
+1000
+15
+30
+8
+25
+60
+200
+45
+90
+6
+150
+500
+75
+4
+9
+16
+35
+42
+250
+2,5
+3,5
+0,5
+1,5
+12,5
+7,25
+100,5
+2.5
+3.5
+0.75
+18.6
+cinco
+diez
+dos
+doce
+quince
+veinte
+treinta
+cuarenta
+cincuenta
+seis
+ocho
+nueve
+siete
+cuatro
+tres
+once
+cien
+ciento cincuenta
+doscientos
+trescientos
+quinientos
+mil
+dos mil
+setenta
+ochenta
+noventa
+veinticinco
+treinta y cinco
+cuarenta y cinco
+sesenta y cinco
+dos y medio
+tres y medio
+uno y medio
+cinco y medio
+diez y medio
+dos coma cinco
+tres coma cinco
+uno coma cinco
+siete coma dos
+cero coma cinco
+nueve coma ocho
+medio
+tres cuartos
+un tercio
+1/2
+1/4
+3/4
+3 1/2
+2 1/4
+dos con cinco
+tres con cinco

@@ -1,0 +1,72 @@
+# alarm.show (EN): show and manage alarms, no slots
+show my alarms
+show me my alarms
+show all my alarms
+show alarms
+what alarms do I have
+what alarms have I set
+what alarms are on
+what alarms are active
+which alarms are set
+list my alarms
+list all alarms
+list the alarms
+open my alarms
+open the alarm list
+check my alarms
+see my alarms
+view my alarms
+view alarms
+let me see my alarms
+can you show me my alarms
+could you show my alarms please
+display my alarms
+read out my alarms
+tell me my alarms
+my alarms
+alarms
+alarm list
+cancel my alarm
+cancel the alarm
+cancel all alarms
+cancel all my alarms
+cancel that alarm
+delete my alarm
+delete the alarm
+delete all alarms
+delete all my alarms
+remove my alarm
+remove the alarm
+turn off my alarm
+turn off the alarm
+turn off all alarms
+turn my alarm off
+turn the alarm off
+switch off the alarm
+disable my alarm
+disable the alarm
+disable all my alarms
+clear my alarms
+clear all alarms
+get rid of my alarm
+shut off the alarm
+stop the alarm
+dismiss the alarm
+change my alarm
+change the alarm
+edit my alarm
+edit the alarm
+modify my alarm
+manage my alarms
+I want to change my alarm
+I want to delete an alarm
+I want to cancel my alarm
+can you cancel my alarm
+could you delete my alarm please
+please cancel the alarm
+please turn off my alarm
+cancel my 7 am alarm
+delete the alarm for tomorrow
+turn off the 6:30 alarm
+remove my alarm for monday
+cancel the alarm I just set

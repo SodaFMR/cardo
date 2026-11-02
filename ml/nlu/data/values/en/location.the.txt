@@ -1,0 +1,52 @@
+# location.the (EN): used after "the"; the article is written in the template. Domain B2
+office
+gym
+library
+airport
+park
+beach
+restaurant
+cafe
+conference room
+boardroom
+meeting room
+lobby
+main entrance
+hospital
+clinic
+dentist's office
+doctor's office
+school
+town hall
+community center
+train station
+bus station
+stadium
+mall
+supermarket
+bakery
+pub
+bar
+hotel
+theater
+cinema
+museum
+studio
+garden
+courtyard
+cafeteria
+canteen
+front desk
+rooftop
+waterfront
+marina
+lake
+marriott
+hilton downtown
+blue door
+italian place on fifth
+cafe on the corner
+new thai place
+third floor
+lake house
+town square

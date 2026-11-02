@@ -1,0 +1,8 @@
+segundos
+minutos
+horas
+días
+semanas
+meses
+años
+milisegundos

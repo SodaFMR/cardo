@@ -1,0 +1,74 @@
+# reminder.cancel (ES) - domain B2. also covers borrar / eliminar / marcar como hecho
+cancela el recordatorio de {task.inf}
+cancela mi recordatorio de {task.inf}
+cancela el recordatorio de {task.noun}
+cancela mi recordatorio de {task.noun}
+cancela el recordatorio para {task.inf}
+cancela el recordatorio de {datetime.bare}
+cancela el recordatorio para {datetime.bare}
+cancela mi recordatorio para {datetime.bare}
+cancela el recordatorio {datetime}
+cancela el recordatorio de {task.inf} para {datetime.bare}
+cancela ese recordatorio
+cancela el recordatorio
+cancela mi recordatorio
+cancela recordatorio
+cancela todos mis recordatorios
+borra el recordatorio de {task.inf}
+borra mi recordatorio de {task.inf}
+borra el recordatorio de {task.noun}
+borra el recordatorio de {datetime.bare}
+borra el recordatorio para {datetime.bare}
+borra el recordatorio {datetime}
+borra el recordatorio de {task.inf} {datetime}
+borra el recordatorio
+borra mi último recordatorio
+borra ese recordatorio
+borra todos los recordatorios
+elimina el recordatorio de {task.inf}
+elimina mi recordatorio de {task.noun}
+elimina el recordatorio de {datetime.bare}
+elimina el recordatorio {datetime}
+elimina ese recordatorio
+quita el recordatorio de {task.inf}
+quita mi recordatorio de {task.noun}
+quita el recordatorio de {datetime.bare}
+quita ese recordatorio
+quítame el recordatorio de {task.inf}
+quítame el recordatorio para {datetime.bare}
+anula el recordatorio de {task.inf}
+anula el recordatorio para {datetime.bare}
+desactiva el recordatorio de {task.inf}
+desactiva el recordatorio para {datetime.bare}
+suprime el recordatorio de {task.noun}
+olvida el recordatorio de {task.inf}
+olvídate del recordatorio de {task.noun}
+olvida el recordatorio para {datetime.bare}
+deja de recordarme {task.inf}
+deja de recordarme lo de {task.noun}
+deja de recordármelo
+ya no me recuerdes {task.inf}
+ya no me recuerdes lo de {task.noun}
+no me recuerdes {task.inf} {datetime}
+no me recuerdes más {task.inf}
+ya no necesito el recordatorio de {task.inf}
+ya no necesito ese recordatorio
+no hace falta que me recuerdes {task.inf}
+marca como hecho el recordatorio de {task.inf}
+marca el recordatorio de {task.noun} como hecho
+marca el recordatorio para {datetime.bare} como hecho
+marca ese recordatorio como completado
+el recordatorio de {task.inf} ya está hecho
+ya lo hice, borra el recordatorio de {task.inf}
+ya lo hice, cancela el recordatorio de {task.inf}
+¿puedes cancelar el recordatorio de {task.inf}?
+¿puedes borrar mi recordatorio para {datetime.bare}?
+¿podrías eliminar el recordatorio de {task.noun}?
+¿me cancelas el recordatorio de {task.inf}?
+por favor cancela el recordatorio de {task.inf}
+por favor borra el recordatorio para {datetime.bare}
+cancela el recordatorio de {task.inf} por favor
+oye borra el recordatorio de {task.noun}
+este cancela el recordatorio para {datetime.bare}
+cancela el reminder de {task.inf}
+borra el reminder para {datetime.bare}

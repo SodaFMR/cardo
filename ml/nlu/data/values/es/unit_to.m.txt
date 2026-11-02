@@ -1,0 +1,43 @@
+kilómetros
+metros
+pies
+centímetros
+milímetros
+kilos
+kilogramos
+gramos
+miligramos
+litros
+galones
+mililitros
+grados celsius
+grados fahrenheit
+grados centígrados
+segundos
+minutos
+días
+meses
+años
+nudos
+metros cuadrados
+pies cuadrados
+kilómetros cuadrados
+metros cúbicos
+bytes
+kilobytes
+megabytes
+gigabytes
+terabytes
+bits
+julios
+kilojulios
+pascales
+milibares
+centímetros cuadrados
+acres
+kilómetros por hora
+metros por segundo
+milisegundos
+kilopascales
+kilovatios hora
+btus
