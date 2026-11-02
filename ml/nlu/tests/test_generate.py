@@ -6,10 +6,10 @@ from pathlib import Path
 
 import pytest
 
-from cardo_nlu import noise
+from cardo_nlu import noise, numwords
 from cardo_nlu.catalog import find_repo_root, load_catalog
 from cardo_nlu.example import Example
-from cardo_nlu.generate import generate, generate_detailed, main, split_train_dev
+from cardo_nlu.generate import all_heldout_texts, generate, generate_detailed, main, split_train_dev
 from cardo_nlu.heldout import load_heldout
 from cardo_nlu.noise import NoiseRates, Tok
 from cardo_nlu.normalize import normalize
@@ -88,11 +88,29 @@ def test_intents_are_balanced(lang: str) -> None:
     assert all(abs(c - N) <= N * 0.05 for c in counts.values()), counts
 
 
+def test_heldout_set_used_by_default_covers_both_languages() -> None:
+    expected = {" ".join(e.words) for lang in ("en", "es") for e in load_heldout(lang)}
+    assert all_heldout_texts() == expected
+
+
 @pytest.mark.parametrize("lang", ["en", "es"])
-def test_no_text_equals_a_heldout_text(lang: str) -> None:
-    heldout = {" ".join(e.words) for e in load_heldout(lang)}
+def test_no_text_equals_a_heldout_text_of_either_language(lang: str) -> None:
+    # 60 per intent covers the short slotless intents (cardo.yes/no/cancel/help, chitchat.*) where
+    # noise (lowercase, politeness, ...) can recreate a held-out line from a template.
+    heldout = all_heldout_texts()
     assert heldout
-    assert not [ex.text for ex in sample(lang) if " ".join(ex.words) in heldout]
+    texts = [normalize(ex.text) for ex in generate(lang, 60, 7)]
+    assert len(texts) == 60 * len(CATALOG.intents)
+    assert not [t for t in texts if t in heldout]
+
+
+def test_heldout_is_checked_after_noise(tmp_path: Path) -> None:
+    root = _mini_root(tmp_path, {"cardo.yes": ["yes", "sure"]}, {})
+    polite = NoiseRates(0, 0, 0, 0, 0, 1, 0)  # "please yes" / "yes thanks" appear only through noise
+    out = generate("en", 200, 1, data_root=root, rates=polite, heldout={"please yes"})
+    assert len(out) == 200
+    assert {normalize(ex.text) for ex in out} >= {"yes thanks", "please sure"}
+    assert "please yes" not in {normalize(ex.text) for ex in out}
 
 
 def test_heldout_texts_are_always_rejected(tmp_path: Path) -> None:
@@ -209,12 +227,29 @@ def test_long_extension_joins_a_second_value_inside_the_span(tmp_path: Path) -> 
 # --------------------------------------------------------------------------- split / CLI
 
 
-def test_split_is_stratified_and_deterministic() -> None:
-    examples = list(sample("en", 20)) + list(sample("es", 20))
+def _group_counts(rows: list[Example]) -> Counter:
+    return Counter((e.lang, e.intent) for e in rows)
+
+
+def test_split_is_stratified_deterministic_and_leak_free() -> None:
+    examples = list(sample("en", 60)) + list(sample("es", 60))
     train, dev = split_train_dev(examples, 1)
     assert (train, dev) == split_train_dev(examples, 1)
     assert len(train) + len(dev) == len(examples)
-    assert Counter((e.lang, e.intent) for e in dev) == {(l, i): 1 for l in ("EN", "ES") for i in CATALOG.intents}
+    key = lambda e: (e.lang, " ".join(e.words))  # noqa: E731
+    assert not {key(e) for e in dev} & {key(e) for e in train}
+    assert 0.03 < len(dev) / len(examples) < 0.07
+    dev_counts = _group_counts(dev)
+    assert set(dev_counts) == {(lang, i) for lang in ("EN", "ES") for i in CATALOG.intents}  # every group
+    assert all(1 <= c <= 4 for c in dev_counts.values()), dev_counts  # target is 3 of 60
+
+
+def test_split_moves_repeated_texts_together() -> None:
+    same = [Example("Yes", ["yes"], ["O"], "cardo.yes", "EN")] * 10
+    others = [Example(f"w{i}", [f"w{i}"], ["O"], "cardo.yes", "EN") for i in range(90)]
+    train, dev = split_train_dev(same + others, 2)
+    assert (sum(e.words == ["yes"] for e in train), sum(e.words == ["yes"] for e in dev)) in {(10, 0), (0, 10)}
+    assert len(dev) <= 5
 
 
 def test_cli_writes_train_and_dev(tmp_path: Path) -> None:
@@ -223,7 +258,8 @@ def test_cli_writes_train_and_dev(tmp_path: Path) -> None:
     train = [json.loads(line) for line in (out / "train.jsonl").read_text(encoding="utf-8").splitlines()]
     dev = [json.loads(line) for line in (out / "dev.jsonl").read_text(encoding="utf-8").splitlines()]
     assert len(train) + len(dev) == 2 * len(CATALOG.intents) * 20
-    assert len(dev) == 2 * len(CATALOG.intents)
+    assert 0.03 < len(dev) / (len(train) + len(dev)) < 0.07
+    assert not {(r["lang"], " ".join(r["words"])) for r in dev} & {(r["lang"], " ".join(r["words"])) for r in train}
     assert {r["lang"] for r in train + dev} == {"EN", "ES"}
     assert set(train[0]) == {"text", "words", "tags", "intent", "lang"}
     again = tmp_path / "again"
@@ -248,17 +284,17 @@ def _parts(tokens: list[Tok], types: dict[int, str]) -> tuple[list[str], list[st
 @pytest.mark.parametrize("lang", ["en", "es"])
 def test_number_speller_and_parser_round_trip(lang: str) -> None:
     for n in range(10000):
-        words = noise.spell_number(n, lang)
-        assert noise.parse_number(words, 0, lang) == (n, len(words)), (n, words)
+        words = numwords.spell_number(n, lang)
+        assert numwords.parse_number(words, 0, lang) == (n, len(words)), (n, words)
 
 
 def test_number_speller_known_values() -> None:
-    assert noise.spell_number(2025, "en") == ["two", "thousand", "twenty", "five"]
-    assert noise.spell_number(115, "en") == ["one", "hundred", "fifteen"]
-    assert noise.spell_number(2025, "es") == ["dos", "mil", "veinticinco"]
-    assert noise.spell_number(35, "es") == ["treinta", "y", "cinco"]
-    assert noise.spell_number(100, "es") == ["cien"] and noise.spell_number(101, "es") == ["ciento", "uno"]
-    assert noise.spell_number(1000, "es") == ["mil"]
+    assert numwords.spell_number(2025, "en") == ["two", "thousand", "twenty", "five"]
+    assert numwords.spell_number(115, "en") == ["one", "hundred", "fifteen"]
+    assert numwords.spell_number(2025, "es") == ["dos", "mil", "veinticinco"]
+    assert numwords.spell_number(35, "es") == ["treinta", "y", "cinco"]
+    assert numwords.spell_number(100, "es") == ["cien"] and numwords.spell_number(101, "es") == ["ciento", "uno"]
+    assert numwords.spell_number(1000, "es") == ["mil"]
 
 
 def _flip(text: str, lang: str, types: dict[int, str] | None = None, spans: dict[str, int] | None = None, seed: int = 0) -> str:
@@ -380,3 +416,56 @@ def test_lower_and_strip_drops_punctuation_but_keeps_numbers() -> None:
 def test_join_values_uses_and_or_y() -> None:
     assert noise.join_values(["buy milk.", "call dad?", "pay rent"], "en") == "buy milk and call dad and pay rent"
     assert noise.join_values(["comprar pan", "llamar a mamá"], "es") == "comprar pan y llamar a mamá"
+
+
+# --------------------------------------------------------------------------- ES clock and number agreement
+
+
+def _clock_forms(h: int, m: int, lang: str) -> set[str]:
+    return {" ".join(numwords.spell_clock(h, m, lang, random.Random(s), False)) for s in range(60)}
+
+
+def test_es_clock_wraps_the_hour_correctly() -> None:
+    assert _clock_forms(23, 45, "es") == {"doce menos cuarto", "veintitrés cuarenta y cinco"}
+    assert _clock_forms(12, 45, "es") == {"una menos cuarto", "doce cuarenta y cinco"}
+    assert _clock_forms(11, 45, "es") == {"doce menos cuarto", "once cuarenta y cinco"}
+    assert _clock_forms(0, 45, "es") == {"una menos cuarto", "doce cuarenta y cinco"}
+    assert _clock_forms(0, 15, "es") == {"doce y cuarto", "doce quince", "doce y quince"}
+    assert _clock_forms(1, 30, "es") == {"una y media", "una treinta"}
+    assert _clock_forms(7, 20, "es") == {"siete veinte", "siete y veinte"}
+    assert _clock_forms(7, 5, "es") <= {"siete cero cinco", "siete y cinco"}
+
+
+@pytest.mark.parametrize(
+    ("spoken", "digits"),
+    [
+        ("a las ocho y veinte", "a las 8:20"),
+        ("a las siete y cinco", "a las 7:05"),
+        ("a las doce menos cuarto", "a las 11:45"),
+        ("a las una menos cuarto", "a las 12:45"),
+        ("a la una y media", "a la 1:30"),
+        ("a las doce y cuarto", "a las 12:15"),
+        ("dentro de veinte minutos", "dentro de 20 minutos"),
+        ("a las ocho y veinte minutos", "a las 8 y 20 minutos"),  # a duration after the hour: not a clock
+    ],
+)
+def test_es_words_to_clock_table(spoken: str, digits: str) -> None:
+    assert _flip(spoken, "es") == digits
+
+
+@pytest.mark.parametrize(
+    ("digits", "spoken"),
+    [
+        ("31 de diciembre", "treinta y uno de diciembre"),
+        ("21 de enero", "veintiuno de enero"),
+        ("1 de mayo", "uno de mayo"),
+        ("31 días", "treinta y un días"),
+        ("21 días", "veintiún días"),
+        ("21 horas", "veintiuna horas"),
+        ("21 minutos", "veintiún minutos"),
+        ("1 hora", "una hora"),
+        ("1 mapa", "un mapa"),
+    ],
+)
+def test_es_uno_agreement_table(digits: str, spoken: str) -> None:
+    assert _flip(digits, "es") == spoken

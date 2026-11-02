@@ -117,10 +117,17 @@ def finish_example(
     if extended:
         applied.add("long")
     text, words, tags = tokens_to_example_parts(tokens, span_types)
-    assert words == normalize(text).split(), (text, words)  # token-wise normalization == joined
+    if words != normalize(text).split():  # token-wise normalization must equal normalizing the joined text
+        raise RuntimeError(f"word alignment broke for {text!r}: {words}")
     if not words or sum(t.startswith("B-") for t in tags) != len(span_types):
         return None  # a slot span vanished (no words left)
     return Example(text, words, tags, intent, lang.upper()), frozenset(applied)
+
+
+def all_heldout_texts() -> set[str]:
+    """Normalized held-out texts of every language: a Spanish template equal to an English held-out line
+    ("nope", "help", "cancel") would leak just the same, since the model is joint and bilingual."""
+    return {" ".join(e.words) for lang in LANGS for e in load_heldout(lang)}
 
 
 def generate_detailed(
@@ -134,7 +141,8 @@ def generate_detailed(
 ) -> list[tuple[Example, frozenset[str]]]:
     """Like ``generate`` but pairs each example with the names of the noises that fired on it.
 
-    ``heldout`` is a collection of normalized held-out texts to avoid (default: the real held-out set).
+    ``heldout`` is a collection of normalized held-out texts to avoid (default: the real held-out set of
+    both languages). It is checked on the noise-free fill and again on the final, noisy text.
 
     Repeats are avoided on the noise-free fill (template + values), never on the noisy text: retrying until
     the *noisy* text is new would favour fillers and stutters in the low-variety intents (cardo.yes, ...) and
@@ -149,7 +157,7 @@ def generate_detailed(
     rates = rates or NoiseRates()
     templates = load_templates(lang, data_root)
     values = load_values(lang, data_root)
-    banned = set(heldout) if heldout is not None else {" ".join(e.words) for e in load_heldout(lang)}
+    banned = set(heldout) if heldout is not None else all_heldout_texts()
     rng = random.Random(f"cardo-nlu-generate:{seed}:{lang}")
     out: list[tuple[Example, frozenset[str]]] = []
     for intent in sorted(templates):
@@ -178,9 +186,18 @@ def generate_detailed(
     return out
 
 
-def generate(lang: str, n_per_intent: int, seed: int, **kwargs) -> list[Example]:
+def generate(
+    lang: str,
+    n_per_intent: int,
+    seed: int,
+    *,
+    data_root: Path | None = None,
+    rates: NoiseRates | None = None,
+    heldout: Collection[str] | None = None,
+) -> list[Example]:
     """``n_per_intent`` labelled examples for every intent that has a template bank in ``lang``."""
-    return [ex for ex, _ in generate_detailed(lang, n_per_intent, seed, **kwargs)]
+    detailed = generate_detailed(lang, n_per_intent, seed, data_root=data_root, rates=rates, heldout=heldout)
+    return [ex for ex, _ in detailed]
 
 
 # --------------------------------------------------------------------------- CLI
@@ -189,19 +206,35 @@ def generate(lang: str, n_per_intent: int, seed: int, **kwargs) -> list[Example]
 def split_train_dev(
     examples: list[Example], seed: int, dev_fraction: float = DEV_FRACTION
 ) -> tuple[list[Example], list[Example]]:
-    """Deterministic split stratified by (lang, intent); both outputs are shuffled."""
+    """Deterministic split, stratified by (lang, intent), in which a text is wholly in train or wholly in dev.
+
+    The unit that moves is a unique ``(lang, normalized text)``, so no dev line also occurs in train (the
+    generator repeats texts in the low-variety intents). Per (lang, intent) whole texts go to dev, in random
+    order, while they fit under ``round(len(group) * dev_fraction)`` examples; a text that is shared by two
+    intents lands on one side for both. Both outputs are shuffled.
+    """
     groups: dict[tuple[str, str], list[Example]] = {}
     for ex in examples:
         groups.setdefault((ex.lang, ex.intent), []).append(ex)
     rng = random.Random(f"cardo-nlu-split:{seed}")
-    train: list[Example] = []
-    dev: list[Example] = []
+    side: dict[tuple[str, str], str] = {}  # (lang, text) -> "dev" | "train"
     for key in sorted(groups):
         group = groups[key]
-        rng.shuffle(group)
-        n_dev = round(len(group) * dev_fraction)
-        dev.extend(group[:n_dev])
-        train.extend(group[n_dev:])
+        by_text: dict[tuple[str, str], int] = {}
+        for ex in group:
+            by_text[(ex.lang, " ".join(ex.words))] = by_text.get((ex.lang, " ".join(ex.words)), 0) + 1
+        dev_count = sum(n for text, n in by_text.items() if side.get(text) == "dev")
+        target = round(len(group) * dev_fraction)
+        texts = sorted(t for t in by_text if t not in side)
+        rng.shuffle(texts)
+        for text in texts:
+            if dev_count + by_text[text] <= target:
+                side[text] = "dev"
+                dev_count += by_text[text]
+            else:
+                side[text] = "train"
+    train = [ex for ex in examples if side[(ex.lang, " ".join(ex.words))] == "train"]
+    dev = [ex for ex in examples if side[(ex.lang, " ".join(ex.words))] == "dev"]
     rng.shuffle(train)
     rng.shuffle(dev)
     return train, dev
