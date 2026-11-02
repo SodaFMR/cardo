@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Inicio: el carrusel «Prueba a decir». Cada frase es algo que Cardo v1 hace de verdad, dicho como se dice en
+        España. Se muestran en orden, una cada 3,5 s, entre comillas (home_try_quote). Menos de unos 40 caracteres.
+    -->
+    <string-array name="try_saying">
+        <item>Pon un temporizador de diez minutos</item>
+        <item>Despiértame mañana a las siete</item>
+        <item>Llama a mamá con el altavoz</item>
+        <item>Escribe a Ana que llego tarde</item>
+        <item>¿Qué tengo mañana?</item>
+        <item>Recuérdame a las cinco comprar leche</item>
+        <item>Enciende la linterna</item>
+        <item>Pon a Rosalía en Spotify</item>
+        <item>Apunta que la clave del wifi es 1234</item>
+        <item>¿Cuánto es el 15 % de 80?</item>
+        <item>Lee mis mensajes</item>
+        <item>Pon el móvil en silencio</item>
+        <item>¿Cuándo es mi próxima reunión?</item>
+        <item>Abre la cámara</item>
+        <item>¿Quién me ha llamado?</item>
+        <item>¿Qué hora es en Tokio?</item>
+        <item>Pausa la música</item>
+        <item>¿Cuántos kilómetros son cinco millas?</item>
+        <item>Activa No molestar</item>
+        <item>Hazme un selfie</item>
+        <item>¿A qué hora suena mi próxima alarma?</item>
+        <item>Sube el volumen</item>
+        <item>Añade comida con Sara el viernes a las dos</item>
+        <item>¿Cuánta batería me queda?</item>
+        <item>¿Qué sabes hacer?</item>
+    </string-array>
+</resources>

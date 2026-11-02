@@ -162,4 +162,37 @@
     <string name="onboarding_try_finish">Empezar a usar Cardo</string>
     <string name="onboarding_try_later">Probar más tarde</string>
     <string name="onboarding_try_needed_first">Primero di «Cardo»</string>
+
+    <!-- Home: listening status (the row is a switch) -->
+    <string name="home_listening_title">Escuchando «Cardo»</string>
+    <string name="home_listening_always">Siempre, solo en este móvil</string>
+    <string name="home_listening_screen_on_or_charging">Con la pantalla encendida o mientras se carga</string>
+    <string name="home_listening_charging_only">Solo mientras se carga</string>
+    <string name="home_paused_title">Escucha en pausa</string>
+    <string name="home_off_title">Escucha desactivada</string>
+    <string name="home_off_body">Actívala para llamar a Cardo con la voz</string>
+
+    <!-- Home: shown while Cardo is not the default digital assistant -->
+    <string name="home_assistant_banner_title">Haz de Cardo tu asistente</string>
+    <string name="home_assistant_banner_body">El atajo del asistente de tu móvil todavía abre otro asistente.</string>
+    <string name="home_assistant_banner_action">Configurar</string>
+
+    <!-- Home: “Try saying…” examples (the list itself is in try_saying.xml) -->
+    <string name="home_try_saying">Prueba a decir</string>
+    <string name="home_try_quote">«%1$s»</string>
+    <string name="home_try_next">Ver otro ejemplo</string>
+
+    <!-- Home: shortcuts -->
+    <string name="home_reminders">Recordatorios</string>
+    <plurals name="home_reminders_upcoming">
+        <item quantity="one">%d próximo</item>
+        <item quantity="many">%d próximos</item>
+        <item quantity="other">%d próximos</item>
+    </plurals>
+    <string name="home_reminders_none">Nada pendiente</string>
+    <string name="home_notes">Notas</string>
+    <string name="home_notes_body">Lo que Cardo ha apuntado por ti</string>
+    <string name="home_settings">Ajustes</string>
+    <string name="home_settings_body">Palabra de activación, voz y privacidad</string>
+    <string name="home_privacy_open">Abrir ajustes de privacidad</string>
 </resources>

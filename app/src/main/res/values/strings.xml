@@ -162,4 +162,36 @@
     <string name="onboarding_try_finish">Start using Cardo</string>
     <string name="onboarding_try_later">Try later</string>
     <string name="onboarding_try_needed_first">Say “Cardo” first</string>
+
+    <!-- Home: listening status (the row is a switch) -->
+    <string name="home_listening_title">Listening for “Cardo”</string>
+    <string name="home_listening_always">Any time, only on this phone</string>
+    <string name="home_listening_screen_on_or_charging">While the screen is on or charging</string>
+    <string name="home_listening_charging_only">Only while charging</string>
+    <string name="home_paused_title">Listening paused</string>
+    <string name="home_off_title">Listening is off</string>
+    <string name="home_off_body">Turn it on to wake Cardo with your voice</string>
+
+    <!-- Home: shown while Cardo is not the default digital assistant -->
+    <string name="home_assistant_banner_title">Make Cardo your assistant</string>
+    <string name="home_assistant_banner_body">Your phone’s assistant shortcut still opens another assistant.</string>
+    <string name="home_assistant_banner_action">Set up</string>
+
+    <!-- Home: “Try saying…” examples (the list itself is in try_saying.xml) -->
+    <string name="home_try_saying">Try saying</string>
+    <string name="home_try_quote">“%1$s”</string>
+    <string name="home_try_next">Show another example</string>
+
+    <!-- Home: shortcuts -->
+    <string name="home_reminders">Reminders</string>
+    <plurals name="home_reminders_upcoming">
+        <item quantity="one">%d upcoming</item>
+        <item quantity="other">%d upcoming</item>
+    </plurals>
+    <string name="home_reminders_none">Nothing coming up</string>
+    <string name="home_notes">Notes</string>
+    <string name="home_notes_body">What Cardo noted for you</string>
+    <string name="home_settings">Settings</string>
+    <string name="home_settings_body">Wake word, voice and privacy</string>
+    <string name="home_privacy_open">Open privacy settings</string>
 </resources>

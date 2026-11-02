@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Home: the "Try saying…" carousel. Each line is something Cardo v1 really does, said the way people say it.
+        Shown in order, one every 3.5 s, wrapped in quotes by home_try_quote. Keep each under about 40 characters.
+    -->
+    <string-array name="try_saying">
+        <item>Set a timer for 10 minutes</item>
+        <item>Wake me up at 7 tomorrow</item>
+        <item>Call Mom on speaker</item>
+        <item>Text Ana I’m running late</item>
+        <item>What do I have tomorrow?</item>
+        <item>Remind me at 5 to buy milk</item>
+        <item>Turn on the flashlight</item>
+        <item>Play Rosalía on Spotify</item>
+        <item>Note that the Wi-Fi code is 1234</item>
+        <item>What’s 15% of 80?</item>
+        <item>Read my messages</item>
+        <item>Put my phone on silent</item>
+        <item>When’s my next meeting?</item>
+        <item>Open the camera</item>
+        <item>Who called me?</item>
+        <item>What time is it in Tokyo?</item>
+        <item>Pause the music</item>
+        <item>How many kilometers is 5 miles?</item>
+        <item>Turn on Do Not Disturb</item>
+        <item>Take a selfie</item>
+        <item>When is my next alarm?</item>
+        <item>Turn the volume up</item>
+        <item>Add lunch with Sara on Friday at 2</item>
+        <item>How much battery do I have?</item>
+        <item>What can you do?</item>
+    </string-array>
+</resources>

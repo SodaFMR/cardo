@@ -1066,6 +1066,110 @@ internal object CardoIcons {
             }
         }
     }
+
+    val MicOff: ImageVector by lazy {
+        icon("MicOff", autoMirror = false) {
+            materialPath {
+                moveTo(15f, 10.6f)
+                lineTo(15f, 5f)
+                curveToRelative(0f, -1.66f, -1.34f, -3f, -3f, -3f)
+                curveToRelative(-1.54f, 0f, -2.79f, 1.16f, -2.96f, 2.65f)
+                lineTo(15f, 10.6f)
+                close()
+                moveTo(18.08f, 11f)
+                curveToRelative(-0.41f, 0f, -0.77f, 0.3f, -0.83f, 0.71f)
+                curveToRelative(-0.05f, 0.32f, -0.12f, 0.64f, -0.22f, 0.93f)
+                lineToRelative(1.27f, 1.27f)
+                curveToRelative(0.3f, -0.6f, 0.52f, -1.25f, 0.63f, -1.94f)
+                curveToRelative(0.07f, -0.51f, -0.33f, -0.97f, -0.85f, -0.97f)
+                close()
+                moveTo(3.71f, 3.56f)
+                curveToRelative(-0.39f, 0.39f, -0.39f, 1.02f, 0f, 1.41f)
+                lineTo(9f, 10.27f)
+                verticalLineToRelative(0.43f)
+                curveToRelative(0f, 1.19f, 0.6f, 2.32f, 1.63f, 2.91f)
+                curveToRelative(0.75f, 0.43f, 1.41f, 0.44f, 2.02f, 0.31f)
+                lineToRelative(1.66f, 1.66f)
+                curveToRelative(-0.71f, 0.33f, -1.5f, 0.52f, -2.31f, 0.52f)
+                curveToRelative(-2.54f, 0f, -4.88f, -1.77f, -5.25f, -4.39f)
+                curveToRelative(-0.06f, -0.41f, -0.42f, -0.71f, -0.83f, -0.71f)
+                curveToRelative(-0.52f, 0f, -0.92f, 0.46f, -0.85f, 0.97f)
+                curveToRelative(0.46f, 2.96f, 2.96f, 5.3f, 5.93f, 5.75f)
+                lineTo(11f, 20f)
+                curveToRelative(0f, 0.55f, 0.45f, 1f, 1f, 1f)
+                reflectiveCurveToRelative(1f, -0.45f, 1f, -1f)
+                verticalLineToRelative(-2.28f)
+                curveToRelative(0.91f, -0.13f, 1.77f, -0.45f, 2.55f, -0.9f)
+                lineToRelative(3.49f, 3.49f)
+                curveToRelative(0.39f, 0.39f, 1.02f, 0.39f, 1.41f, 0f)
+                curveToRelative(0.39f, -0.39f, 0.39f, -1.02f, 0f, -1.41f)
+                lineTo(5.12f, 3.56f)
+                curveToRelative(-0.39f, -0.39f, -1.02f, -0.39f, -1.41f, 0f)
+                close()
+            }
+        }
+    }
+
+    val StickyNote: ImageVector by lazy {
+        icon("StickyNote", autoMirror = true) {
+            materialPath {
+                moveTo(19f, 3f)
+                horizontalLineTo(4.99f)
+                curveTo(3.89f, 3f, 3f, 3.9f, 3f, 5f)
+                lineToRelative(0.01f, 14f)
+                curveToRelative(0f, 1.1f, 0.89f, 2f, 1.99f, 2f)
+                horizontalLineToRelative(10f)
+                lineToRelative(6f, -6f)
+                verticalLineTo(5f)
+                curveTo(21f, 3.9f, 20.1f, 3f, 19f, 3f)
+                close()
+                moveTo(8f, 8f)
+                horizontalLineToRelative(8f)
+                curveToRelative(0.55f, 0f, 1f, 0.45f, 1f, 1f)
+                verticalLineToRelative(0f)
+                curveToRelative(0f, 0.55f, -0.45f, 1f, -1f, 1f)
+                horizontalLineTo(8f)
+                curveToRelative(-0.55f, 0f, -1f, -0.45f, -1f, -1f)
+                verticalLineToRelative(0f)
+                curveTo(7f, 8.45f, 7.45f, 8f, 8f, 8f)
+                close()
+                moveTo(11f, 14f)
+                horizontalLineTo(8f)
+                curveToRelative(-0.55f, 0f, -1f, -0.45f, -1f, -1f)
+                verticalLineToRelative(0f)
+                curveToRelative(0f, -0.55f, 0.45f, -1f, 1f, -1f)
+                horizontalLineToRelative(3f)
+                curveToRelative(0.55f, 0f, 1f, 0.45f, 1f, 1f)
+                verticalLineToRelative(0f)
+                curveTo(12f, 13.55f, 11.55f, 14f, 11f, 14f)
+                close()
+                moveTo(14f, 19.5f)
+                verticalLineTo(15f)
+                curveToRelative(0f, -0.55f, 0.45f, -1f, 1f, -1f)
+                horizontalLineToRelative(4.5f)
+                lineTo(14f, 19.5f)
+                close()
+            }
+        }
+    }
+
+    val ChevronForward: ImageVector by lazy {
+        icon("ChevronForward", autoMirror = true) {
+            materialPath {
+                moveTo(9.29f, 15.88f)
+                lineTo(13.17f, 12f)
+                lineTo(9.29f, 8.12f)
+                curveToRelative(-0.39f, -0.39f, -0.39f, -1.02f, 0f, -1.41f)
+                curveToRelative(0.39f, -0.39f, 1.02f, -0.39f, 1.41f, 0f)
+                lineToRelative(4.59f, 4.59f)
+                curveToRelative(0.39f, 0.39f, 0.39f, 1.02f, 0f, 1.41f)
+                lineTo(10.7f, 17.3f)
+                curveToRelative(-0.39f, 0.39f, -1.02f, 0.39f, -1.41f, 0f)
+                curveToRelative(-0.38f, -0.39f, -0.39f, -1.03f, 0f, -1.42f)
+                close()
+            }
+        }
+    }
 }
 
 private inline fun icon(name: String, autoMirror: Boolean, block: ImageVector.Builder.() -> Unit): ImageVector =
