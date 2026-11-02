@@ -4,7 +4,12 @@ version = "0.1.0"
 description = "Offline EN/ES intent + slot NLU model for the Cardo voice assistant"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = [
+    "huggingface-hub>=0.30",
+    "protobuf>=4.25",
+    "sentencepiece>=0.2",
+    "tokenizers>=0.21",
+]
 
 [dependency-groups]
 dev = ["pytest>=8"]
