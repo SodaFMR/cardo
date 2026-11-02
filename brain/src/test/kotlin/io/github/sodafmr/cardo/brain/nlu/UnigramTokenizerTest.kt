@@ -3,6 +3,7 @@ package io.github.sodafmr.cardo.brain.nlu
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertThrows
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 /** Ids of the fixture `nlu/tiny-vocab.tsv` (line index = id). */
@@ -19,6 +20,7 @@ private const val A = 9L
 private const val MA = 10L
 private const val MA_ACUTE = 11L
 private const val XY = 13L
+private const val NZ = 31L // "ñz": a piece whose characters have no single-character piece
 private const val X = 14L
 private const val Y = 15L
 
@@ -75,11 +77,24 @@ class UnigramTokenizerTest {
 
     @Test
     fun `a run of unknown characters becomes a single unk`() {
-        assertEquals(listOf(SP, UNK), tokenizer.encode("ñzq").pieces())
-        assertEquals(listOf(HOLA, SP, UNK, LA), tokenizer.encode("hola ñzñla").pieces())
-        val e = tokenizer.encode("hola ñzñla")
-        // "hola ñzñla": the unk covers chars 5..7
+        assertEquals(listOf(SP, UNK), tokenizer.encode("ñqq").pieces())
+        assertEquals(listOf(HOLA, SP, UNK, LA), tokenizer.encode("hola ñqñla").pieces())
+        val e = tokenizer.encode("hola ñqñla")
+        // "hola ñqñla": the unk covers chars 5..7
         assertEquals(5..7, e.offsets[3])
+    }
+
+    @Test
+    fun `unk is scored per character and merged only in the output`() {
+        // "ñzz": ñ and z have no single-character piece, so each is an unk candidate of minScore - 10 = -18.
+        //   per character: "ñz" (-1) + unk z (-18) = -19 beats unk ñ + unk z + unk z = -54
+        //   whole run:     one unk for "ñzz" = -18 would beat -19, i.e. give [SP, UNK]
+        val e = tokenizer.encode("ñzz")
+        assertEquals(listOf(SP, NZ, UNK), e.pieces())
+        assertEquals(0..1, e.offsets[2])
+        assertEquals(2..2, e.offsets[3])
+        // and consecutive unks on the chosen path still merge: "ñqq" has no piece at all
+        assertEquals(listOf(SP, UNK), tokenizer.encode("ñqq").pieces())
     }
 
     @Test
@@ -164,6 +179,16 @@ class UnigramTokenizerTest {
         }
         assertThrows(IllegalArgumentException::class.java) {
             UnigramTokenizer.fromTsv("<pad>\t0\n<s>\t0\n</s>\t0\n<unk>\t0\n▁a\n")
+        }
+    }
+
+    @Test
+    fun `fromTsv rejects non-finite scores`() {
+        for (bad in listOf("NaN", "Infinity", "-Infinity")) {
+            val e = assertThrows(IllegalArgumentException::class.java) {
+                UnigramTokenizer.fromTsv("<pad>\t0\n<s>\t0\n</s>\t0\n<unk>\t0\n▁a\t$bad\n")
+            }
+            assertTrue(e.message!!.contains("▁a"), e.message)
         }
     }
 }

@@ -44,6 +44,7 @@ class UnigramTokenizer(pieces: List<Pair<String, Float>>) {
         for (i in SPECIALS.size until pieces.size) {
             val (piece, score) = pieces[i]
             require(piece.isNotEmpty()) { "vocabulary id $i is an empty piece" }
+            require(score.isFinite()) { "vocabulary id $i ('$piece') has a non-finite score: $score" }
             if (map.putIfAbsent(piece, i) == null) longest = maxOf(longest, piece.codePointCount(0, piece.length))
             if (score < minScore) minScore = score
         }

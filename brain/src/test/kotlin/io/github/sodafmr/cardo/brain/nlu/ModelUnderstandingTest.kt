@@ -165,6 +165,11 @@ class ModelUnderstandingTest {
             good.copy(slotLogits = Array(NLU_MAX_TOKENS) { FloatArray(3) }),
             good.copy(langLogits = FloatArray(3)),
             good.copy(intentLogits = good.intentLogits.copyOf().also { it[0] = Float.NaN }),
+            good.copy(langLogits = floatArrayOf(Float.NaN, 1f)),
+            good.copy(langLogits = floatArrayOf(Float.NaN, Float.NaN)),
+            good.copy(langLogits = floatArrayOf(Float.POSITIVE_INFINITY, 1f)),
+            good.copy(slotLogits = Array(NLU_MAX_TOKENS) { t -> good.slotLogits[t].copyOf().also { if (t == 3) it[5] = Float.NaN } }),
+            good.copy(slotLogits = Array(NLU_MAX_TOKENS) { t -> good.slotLogits[t].copyOf().also { if (t == 0) it[0] = Float.NaN } }),
         )
         for (o in bad) {
             val r = understanding(model { _, _ -> o }).interpret("llama a mamá", Lang.EN)

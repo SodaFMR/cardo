@@ -19,7 +19,7 @@ import kotlin.math.exp
  *  - [CommandBuilder.build] turns intent and slots into the typed command.
  *
  * Never throws: an empty or blank normalized text, an exception from the model, or logits whose shapes (or
- * values: NaN) do not fit [labels] give `out_of_scope` at confidence 0 with [langHint] as language.
+ * values: NaN or infinite anywhere) do not fit [labels] give `out_of_scope` at confidence 0 with [langHint] as language.
  */
 class ModelUnderstanding(
     private val model: IntentModel,
@@ -61,8 +61,9 @@ class ModelUnderstanding(
         o.intentLogits.size == labels.intents.size &&
             o.intentLogits.all { it.isFinite() } &&
             o.langLogits.size == labels.langs.size &&
+            o.langLogits.all { it.isFinite() } &&
             o.slotLogits.size == NLU_MAX_TOKENS &&
-            o.slotLogits.all { it.size == labels.slots.size }
+            o.slotLogits.all { row -> row.size == labels.slots.size && row.all { it.isFinite() } }
 
     private fun softmax(logits: FloatArray): DoubleArray {
         val max = logits.max()
