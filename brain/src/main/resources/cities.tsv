@@ -1,0 +1,713 @@
+# cities.tsv: place-name to IANA time zone, used by CityTimeZones.
+# Columns (tab-separated): name_en, name_es, country_code (ISO 3166-1 alpha-2), iana_zone.
+# Lines starting with '#' and blank lines are skipped.
+#
+# RULES
+# 1. The FIRST row of each country_code is that country's capital. A bare country name ("Japan",
+#    "Japón") resolves to the zone of that row, so capitals come first (section 1) and every other
+#    city of a country comes later. Do not reorder.
+# 2. Names are matched through Fold.key (case, accents, apostrophes and hyphens ignored), on either
+#    language column. When two rows fold to the same name, the FIRST row wins.
+#    Known deliberate clashes, resolved by that rule (the loser gets a qualified row):
+#      "Guadalajara": Mexico (a top-100 metro) wins; Spain's province capital is "Guadalajara España".
+#      "Cordoba" / "Valencia" / "Cuenca" / "Cartagena" / "Leon": the Spanish row wins where it is a
+#      province capital; the foreign city has a qualified name ("Córdoba Argentina", "Valencia
+#      Venezuela", "Cuenca Ecuador", "Cartagena" is Colombia, "Cartagena España").
+#      "Granada": the Spanish city wins over Spanish-language "Granada" for Grenada (use "Grenada").
+#    Zones of countries with several time zones (US, Canada, Brazil, Russia, Australia, Mexico) are
+#    each city's real zone; the capital row uses the capital's own zone.
+# 3. Coverage: every UN member state capital and the observers (section 1), the 100 largest metros,
+#    all 50 Spanish province capitals (+ Ceuta, Melilla), every Latin American capital, plus other
+#    major cities. Spanish names where they differ from English.
+#
+# SECTION 1: capitals (one per country, plus a few territories)
+Kabul	Kabul	AF	Asia/Kabul
+Tirana	Tirana	AL	Europe/Tirane
+Algiers	Argel	DZ	Africa/Algiers
+Andorra la Vella	Andorra la Vieja	AD	Europe/Andorra
+Luanda	Luanda	AO	Africa/Luanda
+Saint John's	Saint John's	AG	America/Antigua
+Buenos Aires	Buenos Aires	AR	America/Argentina/Buenos_Aires
+Yerevan	Ereván	AM	Asia/Yerevan
+Canberra	Canberra	AU	Australia/Sydney
+Vienna	Viena	AT	Europe/Vienna
+Baku	Bakú	AZ	Asia/Baku
+Nassau	Nasáu	BS	America/Nassau
+Manama	Manama	BH	Asia/Bahrain
+Dhaka	Daca	BD	Asia/Dhaka
+Bridgetown	Bridgetown	BB	America/Barbados
+Minsk	Minsk	BY	Europe/Minsk
+Brussels	Bruselas	BE	Europe/Brussels
+Belmopan	Belmopán	BZ	America/Belize
+Porto-Novo	Porto Novo	BJ	Africa/Porto-Novo
+Thimphu	Timbu	BT	Asia/Thimphu
+La Paz	La Paz	BO	America/La_Paz
+Sarajevo	Sarajevo	BA	Europe/Sarajevo
+Gaborone	Gaborone	BW	Africa/Gaborone
+Brasília	Brasilia	BR	America/Sao_Paulo
+Bandar Seri Begawan	Bandar Seri Begawan	BN	Asia/Brunei
+Sofia	Sofía	BG	Europe/Sofia
+Ouagadougou	Uagadugú	BF	Africa/Ouagadougou
+Gitega	Gitega	BI	Africa/Bujumbura
+Praia	Praia	CV	Atlantic/Cape_Verde
+Phnom Penh	Nom Pen	KH	Asia/Phnom_Penh
+Yaoundé	Yaundé	CM	Africa/Douala
+Ottawa	Ottawa	CA	America/Toronto
+Bangui	Bangui	CF	Africa/Bangui
+N'Djamena	Yamena	TD	Africa/Ndjamena
+Santiago	Santiago de Chile	CL	America/Santiago
+Beijing	Pekín	CN	Asia/Shanghai
+Bogotá	Bogotá	CO	America/Bogota
+Moroni	Moroni	KM	Indian/Comoro
+Brazzaville	Brazzaville	CG	Africa/Brazzaville
+Kinshasa	Kinsasa	CD	Africa/Kinshasa
+San José	San José	CR	America/Costa_Rica
+Yamoussoukro	Yamusukro	CI	Africa/Abidjan
+Zagreb	Zagreb	HR	Europe/Zagreb
+Havana	La Habana	CU	America/Havana
+Nicosia	Nicosia	CY	Asia/Nicosia
+Prague	Praga	CZ	Europe/Prague
+Copenhagen	Copenhague	DK	Europe/Copenhagen
+Djibouti	Yibuti	DJ	Africa/Djibouti
+Roseau	Roseau	DM	America/Dominica
+Santo Domingo	Santo Domingo	DO	America/Santo_Domingo
+Quito	Quito	EC	America/Guayaquil
+Cairo	El Cairo	EG	Africa/Cairo
+San Salvador	San Salvador	SV	America/El_Salvador
+Malabo	Malabo	GQ	Africa/Malabo
+Asmara	Asmara	ER	Africa/Asmara
+Tallinn	Tallin	EE	Europe/Tallinn
+Mbabane	Mbabane	SZ	Africa/Mbabane
+Addis Ababa	Adís Abeba	ET	Africa/Addis_Ababa
+Suva	Suva	FJ	Pacific/Fiji
+Helsinki	Helsinki	FI	Europe/Helsinki
+Paris	París	FR	Europe/Paris
+Libreville	Libreville	GA	Africa/Libreville
+Banjul	Banjul	GM	Africa/Banjul
+Tbilisi	Tiflis	GE	Asia/Tbilisi
+Berlin	Berlín	DE	Europe/Berlin
+Accra	Acra	GH	Africa/Accra
+Athens	Atenas	GR	Europe/Athens
+St. George's	Saint George	GD	America/Grenada
+Guatemala City	Ciudad de Guatemala	GT	America/Guatemala
+Conakry	Conakri	GN	Africa/Conakry
+Bissau	Bisáu	GW	Africa/Bissau
+Georgetown	Georgetown	GY	America/Guyana
+Port-au-Prince	Puerto Príncipe	HT	America/Port-au-Prince
+Tegucigalpa	Tegucigalpa	HN	America/Tegucigalpa
+Budapest	Budapest	HU	Europe/Budapest
+Reykjavik	Reikiavik	IS	Atlantic/Reykjavik
+New Delhi	Nueva Delhi	IN	Asia/Kolkata
+Jakarta	Yakarta	ID	Asia/Jakarta
+Tehran	Teherán	IR	Asia/Tehran
+Baghdad	Bagdad	IQ	Asia/Baghdad
+Dublin	Dublín	IE	Europe/Dublin
+Jerusalem	Jerusalén	IL	Asia/Jerusalem
+Rome	Roma	IT	Europe/Rome
+Kingston	Kingston	JM	America/Jamaica
+Tokyo	Tokio	JP	Asia/Tokyo
+Amman	Amán	JO	Asia/Amman
+Astana	Astaná	KZ	Asia/Almaty
+Nairobi	Nairobi	KE	Africa/Nairobi
+Tarawa	Tarawa	KI	Pacific/Tarawa
+Pristina	Pristina	XK	Europe/Belgrade
+Kuwait City	Ciudad de Kuwait	KW	Asia/Kuwait
+Bishkek	Biskek	KG	Asia/Bishkek
+Vientiane	Vientián	LA	Asia/Vientiane
+Riga	Riga	LV	Europe/Riga
+Beirut	Beirut	LB	Asia/Beirut
+Maseru	Maseru	LS	Africa/Maseru
+Monrovia	Monrovia	LR	Africa/Monrovia
+Tripoli	Trípoli	LY	Africa/Tripoli
+Vaduz	Vaduz	LI	Europe/Vaduz
+Vilnius	Vilna	LT	Europe/Vilnius
+Luxembourg	Luxemburgo	LU	Europe/Luxembourg
+Antananarivo	Antananarivo	MG	Indian/Antananarivo
+Lilongwe	Lilongüe	MW	Africa/Blantyre
+Kuala Lumpur	Kuala Lumpur	MY	Asia/Kuala_Lumpur
+Malé	Malé	MV	Indian/Maldives
+Bamako	Bamako	ML	Africa/Bamako
+Valletta	La Valeta	MT	Europe/Malta
+Majuro	Majuro	MH	Pacific/Majuro
+Nouakchott	Nuakchot	MR	Africa/Nouakchott
+Port Louis	Port Louis	MU	Indian/Mauritius
+Mexico City	Ciudad de México	MX	America/Mexico_City
+Palikir	Palikir	FM	Pacific/Pohnpei
+Chisinau	Chisináu	MD	Europe/Chisinau
+Monaco	Mónaco	MC	Europe/Monaco
+Ulaanbaatar	Ulán Bator	MN	Asia/Ulaanbaatar
+Podgorica	Podgorica	ME	Europe/Podgorica
+Rabat	Rabat	MA	Africa/Casablanca
+Maputo	Maputo	MZ	Africa/Maputo
+Naypyidaw	Naipyidó	MM	Asia/Yangon
+Windhoek	Windhoek	NA	Africa/Windhoek
+Yaren	Yaren	NR	Pacific/Nauru
+Kathmandu	Katmandú	NP	Asia/Kathmandu
+Amsterdam	Ámsterdam	NL	Europe/Amsterdam
+Wellington	Wellington	NZ	Pacific/Auckland
+Managua	Managua	NI	America/Managua
+Niamey	Niamey	NE	Africa/Niamey
+Abuja	Abuya	NG	Africa/Lagos
+Pyongyang	Pionyang	KP	Asia/Pyongyang
+Skopje	Skopie	MK	Europe/Skopje
+Oslo	Oslo	NO	Europe/Oslo
+Muscat	Mascate	OM	Asia/Muscat
+Islamabad	Islamabad	PK	Asia/Karachi
+Ngerulmud	Ngerulmud	PW	Pacific/Palau
+Ramallah	Ramala	PS	Asia/Hebron
+Panama City	Ciudad de Panamá	PA	America/Panama
+Port Moresby	Port Moresby	PG	Pacific/Port_Moresby
+Asunción	Asunción	PY	America/Asuncion
+Lima	Lima	PE	America/Lima
+Manila	Manila	PH	Asia/Manila
+Warsaw	Varsovia	PL	Europe/Warsaw
+Lisbon	Lisboa	PT	Europe/Lisbon
+Doha	Doha	QA	Asia/Qatar
+Bucharest	Bucarest	RO	Europe/Bucharest
+Moscow	Moscú	RU	Europe/Moscow
+Kigali	Kigali	RW	Africa/Kigali
+Basseterre	Basseterre	KN	America/St_Kitts
+Castries	Castries	LC	America/St_Lucia
+Kingstown	Kingstown	VC	America/St_Vincent
+Apia	Apia	WS	Pacific/Apia
+San Marino	San Marino	SM	Europe/San_Marino
+São Tomé	Santo Tomé	ST	Africa/Sao_Tome
+Riyadh	Riad	SA	Asia/Riyadh
+Dakar	Dakar	SN	Africa/Dakar
+Belgrade	Belgrado	RS	Europe/Belgrade
+Victoria	Victoria	SC	Indian/Mahe
+Freetown	Freetown	SL	Africa/Freetown
+Singapore	Singapur	SG	Asia/Singapore
+Bratislava	Bratislava	SK	Europe/Bratislava
+Ljubljana	Liubliana	SI	Europe/Ljubljana
+Honiara	Honiara	SB	Pacific/Guadalcanal
+Mogadishu	Mogadiscio	SO	Africa/Mogadishu
+Pretoria	Pretoria	ZA	Africa/Johannesburg
+Seoul	Seúl	KR	Asia/Seoul
+Juba	Yuba	SS	Africa/Juba
+Madrid	Madrid	ES	Europe/Madrid
+Colombo	Colombo	LK	Asia/Colombo
+Khartoum	Jartum	SD	Africa/Khartoum
+Paramaribo	Paramaribo	SR	America/Paramaribo
+Stockholm	Estocolmo	SE	Europe/Stockholm
+Bern	Berna	CH	Europe/Zurich
+Damascus	Damasco	SY	Asia/Damascus
+Taipei	Taipéi	TW	Asia/Taipei
+Dushanbe	Dusambé	TJ	Asia/Dushanbe
+Dodoma	Dodoma	TZ	Africa/Dar_es_Salaam
+Bangkok	Bangkok	TH	Asia/Bangkok
+Dili	Dili	TL	Asia/Dili
+Lomé	Lomé	TG	Africa/Lome
+Nuku'alofa	Nukualofa	TO	Pacific/Tongatapu
+Port of Spain	Puerto España	TT	America/Port_of_Spain
+Tunis	Túnez	TN	Africa/Tunis
+Ankara	Ankara	TR	Europe/Istanbul
+Ashgabat	Asjabad	TM	Asia/Ashgabat
+Funafuti	Funafuti	TV	Pacific/Funafuti
+Kampala	Kampala	UG	Africa/Kampala
+Kyiv	Kiev	UA	Europe/Kiev
+Abu Dhabi	Abu Dabi	AE	Asia/Dubai
+London	Londres	GB	Europe/London
+Washington DC	Washington D. C.	US	America/New_York
+Montevideo	Montevideo	UY	America/Montevideo
+Tashkent	Taskent	UZ	Asia/Tashkent
+Port Vila	Port Vila	VU	Pacific/Efate
+Vatican City	Ciudad del Vaticano	VA	Europe/Vatican
+Caracas	Caracas	VE	America/Caracas
+Hanoi	Hanói	VN	Asia/Ho_Chi_Minh
+Sanaa	Saná	YE	Asia/Aden
+Lusaka	Lusaka	ZM	Africa/Lusaka
+Harare	Harare	ZW	Africa/Harare
+Hong Kong	Hong Kong	HK	Asia/Hong_Kong
+Macau	Macao	MO	Asia/Macau
+San Juan	San Juan	PR	America/Puerto_Rico
+Nuuk	Nuuk	GL	America/Nuuk
+Papeete	Papeete	PF	Pacific/Tahiti
+Noumea	Numea	NC	Pacific/Noumea
+Hamilton	Hamilton	BM	Atlantic/Bermuda
+Guam	Guam	GU	Pacific/Guam
+#
+# SECTION 2: Americas and Oceania (US, Canada, Mexico, Brazil, Russia, Australia first)
+Washington	Washington	US	America/New_York
+New York	Nueva York	US	America/New_York
+Los Angeles	Los Ángeles	US	America/Los_Angeles
+Chicago	Chicago	US	America/Chicago
+Houston	Houston	US	America/Chicago
+Phoenix	Phoenix	US	America/Phoenix
+Philadelphia	Filadelfia	US	America/New_York
+San Antonio	San Antonio	US	America/Chicago
+San Diego	San Diego	US	America/Los_Angeles
+Dallas	Dallas	US	America/Chicago
+Austin	Austin	US	America/Chicago
+Jacksonville	Jacksonville	US	America/New_York
+Fort Worth	Fort Worth	US	America/Chicago
+Columbus	Columbus	US	America/New_York
+Charlotte	Charlotte	US	America/New_York
+San Francisco	San Francisco	US	America/Los_Angeles
+Indianapolis	Indianápolis	US	America/Indiana/Indianapolis
+Seattle	Seattle	US	America/Los_Angeles
+Denver	Denver	US	America/Denver
+Boston	Boston	US	America/New_York
+El Paso	El Paso	US	America/Denver
+Nashville	Nashville	US	America/Chicago
+Detroit	Detroit	US	America/Detroit
+Oklahoma City	Oklahoma City	US	America/Chicago
+Portland	Portland	US	America/Los_Angeles
+Las Vegas	Las Vegas	US	America/Los_Angeles
+Memphis	Memphis	US	America/Chicago
+Louisville	Louisville	US	America/Kentucky/Louisville
+Baltimore	Baltimore	US	America/New_York
+Milwaukee	Milwaukee	US	America/Chicago
+Albuquerque	Albuquerque	US	America/Denver
+Tucson	Tucson	US	America/Phoenix
+Fresno	Fresno	US	America/Los_Angeles
+Sacramento	Sacramento	US	America/Los_Angeles
+Kansas City	Kansas City	US	America/Chicago
+Atlanta	Atlanta	US	America/New_York
+Miami	Miami	US	America/New_York
+Orlando	Orlando	US	America/New_York
+Tampa	Tampa	US	America/New_York
+New Orleans	Nueva Orleans	US	America/Chicago
+Minneapolis	Mineápolis	US	America/Chicago
+Cleveland	Cleveland	US	America/New_York
+Pittsburgh	Pittsburgh	US	America/New_York
+Cincinnati	Cincinnati	US	America/New_York
+Saint Louis	San Luis de Misuri	US	America/Chicago
+Salt Lake City	Salt Lake City	US	America/Denver
+Honolulu	Honolulu	US	Pacific/Honolulu
+Anchorage	Anchorage	US	America/Anchorage
+Boise	Boise	US	America/Boise
+Omaha	Omaha	US	America/Chicago
+Raleigh	Raleigh	US	America/New_York
+Buffalo	Búfalo	US	America/New_York
+Richmond	Richmond	US	America/New_York
+San Jose California	San José California	US	America/Los_Angeles
+Oakland	Oakland	US	America/Los_Angeles
+Toronto	Toronto	CA	America/Toronto
+Montreal	Montreal	CA	America/Toronto
+Vancouver	Vancouver	CA	America/Vancouver
+Calgary	Calgary	CA	America/Edmonton
+Edmonton	Edmonton	CA	America/Edmonton
+Winnipeg	Winnipeg	CA	America/Winnipeg
+Halifax	Halifax	CA	America/Halifax
+Quebec City	Ciudad de Quebec	CA	America/Toronto
+Regina	Regina	CA	America/Regina
+Saskatoon	Saskatoon	CA	America/Regina
+St. John's	San Juan de Terranova	CA	America/St_Johns
+Hamilton Ontario	Hamilton Ontario	CA	America/Toronto
+Whitehorse	Whitehorse	CA	America/Whitehorse
+Yellowknife	Yellowknife	CA	America/Yellowknife
+Iqaluit	Iqaluit	CA	America/Iqaluit
+Fredericton	Fredericton	CA	America/Moncton
+Charlottetown	Charlottetown	CA	America/Halifax
+Guadalajara	Guadalajara	MX	America/Mexico_City
+Monterrey	Monterrey	MX	America/Monterrey
+Puebla	Puebla	MX	America/Mexico_City
+Tijuana	Tijuana	MX	America/Tijuana
+Mexicali	Mexicali	MX	America/Tijuana
+Chihuahua	Chihuahua	MX	America/Chihuahua
+Mérida	Mérida	MX	America/Merida
+Cancún	Cancún	MX	America/Cancun
+Playa del Carmen	Playa del Carmen	MX	America/Cancun
+Cozumel	Cozumel	MX	America/Cancun
+Acapulco	Acapulco	MX	America/Mexico_City
+Veracruz	Veracruz	MX	America/Mexico_City
+Querétaro	Querétaro	MX	America/Mexico_City
+San Luis Potosí	San Luis Potosí	MX	America/Mexico_City
+Toluca	Toluca	MX	America/Mexico_City
+Aguascalientes	Aguascalientes	MX	America/Mexico_City
+Hermosillo	Hermosillo	MX	America/Hermosillo
+Culiacán	Culiacán	MX	America/Mazatlan
+Mazatlán	Mazatlán	MX	America/Mazatlan
+Oaxaca	Oaxaca	MX	America/Mexico_City
+Morelia	Morelia	MX	America/Mexico_City
+Saltillo	Saltillo	MX	America/Monterrey
+Durango	Durango	MX	America/Monterrey
+Villahermosa	Villahermosa	MX	America/Mexico_City
+Tuxtla Gutiérrez	Tuxtla Gutiérrez	MX	America/Mexico_City
+Puerto Vallarta	Puerto Vallarta	MX	America/Bahia_Banderas
+León de los Aldama	León de los Aldama	MX	America/Mexico_City
+São Paulo	São Paulo	BR	America/Sao_Paulo
+Rio de Janeiro	Río de Janeiro	BR	America/Sao_Paulo
+Salvador	Salvador de Bahía	BR	America/Bahia
+Fortaleza	Fortaleza	BR	America/Fortaleza
+Belo Horizonte	Belo Horizonte	BR	America/Sao_Paulo
+Manaus	Manaos	BR	America/Manaus
+Curitiba	Curitiba	BR	America/Sao_Paulo
+Recife	Recife	BR	America/Recife
+Porto Alegre	Porto Alegre	BR	America/Sao_Paulo
+Belém	Belém	BR	America/Belem
+Goiânia	Goiânia	BR	America/Sao_Paulo
+Campinas	Campinas	BR	America/Sao_Paulo
+São Luís	São Luís	BR	America/Fortaleza
+Maceió	Maceió	BR	America/Maceio
+Natal	Natal	BR	America/Fortaleza
+Campo Grande	Campo Grande	BR	America/Campo_Grande
+Cuiabá	Cuiabá	BR	America/Cuiaba
+Florianópolis	Florianópolis	BR	America/Sao_Paulo
+Porto Velho	Porto Velho	BR	America/Porto_Velho
+Rio Branco	Rio Branco	BR	America/Rio_Branco
+Boa Vista	Boa Vista	BR	America/Boa_Vista
+Santos	Santos	BR	America/Sao_Paulo
+Saint Petersburg	San Petersburgo	RU	Europe/Moscow
+Novosibirsk	Novosibirsk	RU	Asia/Novosibirsk
+Yekaterinburg	Ekaterimburgo	RU	Asia/Yekaterinburg
+Kazan	Kazán	RU	Europe/Moscow
+Nizhny Novgorod	Nizhni Nóvgorod	RU	Europe/Moscow
+Chelyabinsk	Cheliábinsk	RU	Asia/Yekaterinburg
+Samara	Samara	RU	Europe/Samara
+Omsk	Omsk	RU	Asia/Omsk
+Rostov-on-Don	Rostov del Don	RU	Europe/Moscow
+Ufa	Ufá	RU	Asia/Yekaterinburg
+Krasnoyarsk	Krasnoyarsk	RU	Asia/Krasnoyarsk
+Voronezh	Vorónezh	RU	Europe/Moscow
+Volgograd	Volgogrado	RU	Europe/Volgograd
+Vladivostok	Vladivostok	RU	Asia/Vladivostok
+Irkutsk	Irkutsk	RU	Asia/Irkutsk
+Yakutsk	Yakutsk	RU	Asia/Yakutsk
+Magadan	Magadán	RU	Asia/Magadan
+Petropavlovsk-Kamchatsky	Petropávlovsk-Kamchatski	RU	Asia/Kamchatka
+Kaliningrad	Kaliningrado	RU	Europe/Kaliningrad
+Sochi	Sochi	RU	Europe/Moscow
+Murmansk	Múrmansk	RU	Europe/Moscow
+Sydney	Sídney	AU	Australia/Sydney
+Melbourne	Melbourne	AU	Australia/Melbourne
+Brisbane	Brisbane	AU	Australia/Brisbane
+Perth	Perth	AU	Australia/Perth
+Adelaide	Adelaida	AU	Australia/Adelaide
+Gold Coast	Gold Coast	AU	Australia/Brisbane
+Hobart	Hobart	AU	Australia/Hobart
+Darwin	Darwin	AU	Australia/Darwin
+Cairns	Cairns	AU	Australia/Brisbane
+Alice Springs	Alice Springs	AU	Australia/Darwin
+Auckland	Auckland	NZ	Pacific/Auckland
+Christchurch	Christchurch	NZ	Pacific/Auckland
+Queenstown	Queenstown	NZ	Pacific/Auckland
+Sucre	Sucre	BO	America/La_Paz
+Santa Cruz de la Sierra	Santa Cruz de la Sierra	BO	America/La_Paz
+Cochabamba	Cochabamba	BO	America/La_Paz
+Rosario	Rosario	AR	America/Argentina/Buenos_Aires
+Córdoba Argentina	Córdoba Argentina	AR	America/Argentina/Cordoba
+Mendoza	Mendoza	AR	America/Argentina/Mendoza
+La Plata	La Plata	AR	America/Argentina/Buenos_Aires
+Tucumán	Tucumán	AR	America/Argentina/Tucuman
+Salta	Salta	AR	America/Argentina/Salta
+Mar del Plata	Mar del Plata	AR	America/Argentina/Buenos_Aires
+Ushuaia	Ushuaia	AR	America/Argentina/Ushuaia
+Neuquén	Neuquén	AR	America/Argentina/Buenos_Aires
+Valparaíso	Valparaíso	CL	America/Santiago
+Concepción	Concepción	CL	America/Santiago
+Antofagasta	Antofagasta	CL	America/Santiago
+Punta Arenas	Punta Arenas	CL	America/Punta_Arenas
+Easter Island	Isla de Pascua	CL	Pacific/Easter
+Arequipa	Arequipa	PE	America/Lima
+Cusco	Cusco	PE	America/Lima
+Trujillo	Trujillo	PE	America/Lima
+Iquitos	Iquitos	PE	America/Lima
+Medellín	Medellín	CO	America/Bogota
+Cali	Cali	CO	America/Bogota
+Barranquilla	Barranquilla	CO	America/Bogota
+Cartagena	Cartagena de Indias	CO	America/Bogota
+Bucaramanga	Bucaramanga	CO	America/Bogota
+Maracaibo	Maracaibo	VE	America/Caracas
+Valencia Venezuela	Valencia Venezuela	VE	America/Caracas
+Barquisimeto	Barquisimeto	VE	America/Caracas
+Guayaquil	Guayaquil	EC	America/Guayaquil
+Cuenca Ecuador	Cuenca Ecuador	EC	America/Guayaquil
+Galapagos	Galápagos	EC	Pacific/Galapagos
+Ciudad del Este	Ciudad del Este	PY	America/Asuncion
+Punta del Este	Punta del Este	UY	America/Montevideo
+Santiago de Cuba	Santiago de Cuba	CU	America/Havana
+Quetzaltenango	Quetzaltenango	GT	America/Guatemala
+San Pedro Sula	San Pedro Sula	HN	America/Tegucigalpa
+Colón	Colón	PA	America/Panama
+Santiago de los Caballeros	Santiago de los Caballeros	DO	America/Santo_Domingo
+Punta Cana	Punta Cana	DO	America/Santo_Domingo
+Ponce	Ponce	PR	America/Puerto_Rico
+Montego Bay	Montego Bay	JM	America/Jamaica
+#
+# SECTION 3: Spain, Europe, Asia, Africa
+A Coruña	La Coruña	ES	Europe/Madrid
+Vitoria-Gasteiz	Vitoria	ES	Europe/Madrid
+Albacete	Albacete	ES	Europe/Madrid
+Alicante	Alicante	ES	Europe/Madrid
+Almería	Almería	ES	Europe/Madrid
+Oviedo	Oviedo	ES	Europe/Madrid
+Ávila	Ávila	ES	Europe/Madrid
+Badajoz	Badajoz	ES	Europe/Madrid
+Barcelona	Barcelona	ES	Europe/Madrid
+Bilbao	Bilbao	ES	Europe/Madrid
+Burgos	Burgos	ES	Europe/Madrid
+Cáceres	Cáceres	ES	Europe/Madrid
+Cádiz	Cádiz	ES	Europe/Madrid
+Santander	Santander	ES	Europe/Madrid
+Castellón de la Plana	Castellón de la Plana	ES	Europe/Madrid
+Ciudad Real	Ciudad Real	ES	Europe/Madrid
+Córdoba	Córdoba	ES	Europe/Madrid
+Cuenca	Cuenca	ES	Europe/Madrid
+Girona	Gerona	ES	Europe/Madrid
+Granada	Granada	ES	Europe/Madrid
+Guadalajara Spain	Guadalajara España	ES	Europe/Madrid
+San Sebastián	Donostia	ES	Europe/Madrid
+Huelva	Huelva	ES	Europe/Madrid
+Huesca	Huesca	ES	Europe/Madrid
+Jaén	Jaén	ES	Europe/Madrid
+Logroño	Logroño	ES	Europe/Madrid
+León	León	ES	Europe/Madrid
+Lleida	Lérida	ES	Europe/Madrid
+Lugo	Lugo	ES	Europe/Madrid
+Málaga	Málaga	ES	Europe/Madrid
+Murcia	Murcia	ES	Europe/Madrid
+Pamplona	Pamplona	ES	Europe/Madrid
+Ourense	Orense	ES	Europe/Madrid
+Palencia	Palencia	ES	Europe/Madrid
+Palma de Mallorca	Palma	ES	Europe/Madrid
+Pontevedra	Pontevedra	ES	Europe/Madrid
+Salamanca	Salamanca	ES	Europe/Madrid
+Segovia	Segovia	ES	Europe/Madrid
+Seville	Sevilla	ES	Europe/Madrid
+Soria	Soria	ES	Europe/Madrid
+Tarragona	Tarragona	ES	Europe/Madrid
+Teruel	Teruel	ES	Europe/Madrid
+Toledo	Toledo	ES	Europe/Madrid
+Valencia	Valencia	ES	Europe/Madrid
+Valladolid	Valladolid	ES	Europe/Madrid
+Zamora	Zamora	ES	Europe/Madrid
+Zaragoza	Zaragoza	ES	Europe/Madrid
+Las Palmas de Gran Canaria	Las Palmas	ES	Atlantic/Canary
+Santa Cruz de Tenerife	Santa Cruz de Tenerife	ES	Atlantic/Canary
+Ceuta	Ceuta	ES	Africa/Ceuta
+Melilla	Melilla	ES	Africa/Ceuta
+Santiago de Compostela	Santiago de Compostela	ES	Europe/Madrid
+Ibiza	Ibiza	ES	Europe/Madrid
+Cartagena Spain	Cartagena España	ES	Europe/Madrid
+Gijón	Gijón	ES	Europe/Madrid
+Vigo	Vigo	ES	Europe/Madrid
+Marbella	Marbella	ES	Europe/Madrid
+Tenerife	Tenerife	ES	Atlantic/Canary
+Birmingham	Birmingham	GB	Europe/London
+Manchester	Mánchester	GB	Europe/London
+Glasgow	Glasgow	GB	Europe/London
+Edinburgh	Edimburgo	GB	Europe/London
+Liverpool	Liverpool	GB	Europe/London
+Leeds	Leeds	GB	Europe/London
+Bristol	Bristol	GB	Europe/London
+Sheffield	Sheffield	GB	Europe/London
+Cardiff	Cardiff	GB	Europe/London
+Belfast	Belfast	GB	Europe/London
+Newcastle	Newcastle	GB	Europe/London
+Nottingham	Nottingham	GB	Europe/London
+Oxford	Oxford	GB	Europe/London
+Cambridge	Cambridge	GB	Europe/London
+Southampton	Southampton	GB	Europe/London
+Aberdeen	Aberdeen	GB	Europe/London
+Brighton	Brighton	GB	Europe/London
+Cork	Cork	IE	Europe/Dublin
+Galway	Galway	IE	Europe/Dublin
+Marseille	Marsella	FR	Europe/Paris
+Lyon	Lyon	FR	Europe/Paris
+Toulouse	Toulouse	FR	Europe/Paris
+Nice	Niza	FR	Europe/Paris
+Nantes	Nantes	FR	Europe/Paris
+Strasbourg	Estrasburgo	FR	Europe/Paris
+Montpellier	Montpellier	FR	Europe/Paris
+Bordeaux	Burdeos	FR	Europe/Paris
+Lille	Lila	FR	Europe/Paris
+Rennes	Rennes	FR	Europe/Paris
+Cannes	Cannes	FR	Europe/Paris
+Hamburg	Hamburgo	DE	Europe/Berlin
+Munich	Múnich	DE	Europe/Berlin
+Cologne	Colonia	DE	Europe/Berlin
+Frankfurt	Fráncfort	DE	Europe/Berlin
+Stuttgart	Stuttgart	DE	Europe/Berlin
+Düsseldorf	Düsseldorf	DE	Europe/Berlin
+Dortmund	Dortmund	DE	Europe/Berlin
+Essen	Essen	DE	Europe/Berlin
+Leipzig	Leipzig	DE	Europe/Berlin
+Dresden	Dresde	DE	Europe/Berlin
+Hanover	Hannover	DE	Europe/Berlin
+Nuremberg	Núremberg	DE	Europe/Berlin
+Bremen	Bremen	DE	Europe/Berlin
+Milan	Milán	IT	Europe/Rome
+Naples	Nápoles	IT	Europe/Rome
+Turin	Turín	IT	Europe/Rome
+Palermo	Palermo	IT	Europe/Rome
+Genoa	Génova	IT	Europe/Rome
+Bologna	Bolonia	IT	Europe/Rome
+Florence	Florencia	IT	Europe/Rome
+Venice	Venecia	IT	Europe/Rome
+Verona	Verona	IT	Europe/Rome
+Catania	Catania	IT	Europe/Rome
+Bari	Bari	IT	Europe/Rome
+Pisa	Pisa	IT	Europe/Rome
+Rotterdam	Róterdam	NL	Europe/Amsterdam
+The Hague	La Haya	NL	Europe/Amsterdam
+Utrecht	Utrecht	NL	Europe/Amsterdam
+Eindhoven	Eindhoven	NL	Europe/Amsterdam
+Antwerp	Amberes	BE	Europe/Brussels
+Ghent	Gante	BE	Europe/Brussels
+Bruges	Brujas	BE	Europe/Brussels
+Zurich	Zúrich	CH	Europe/Zurich
+Geneva	Ginebra	CH	Europe/Zurich
+Basel	Basilea	CH	Europe/Zurich
+Lausanne	Lausana	CH	Europe/Zurich
+Salzburg	Salzburgo	AT	Europe/Vienna
+Innsbruck	Innsbruck	AT	Europe/Vienna
+Graz	Graz	AT	Europe/Vienna
+Porto	Oporto	PT	Europe/Lisbon
+Faro	Faro	PT	Europe/Lisbon
+Funchal	Funchal	PT	Atlantic/Madeira
+Ponta Delgada	Ponta Delgada	PT	Atlantic/Azores
+Thessaloniki	Salónica	GR	Europe/Athens
+Heraklion	Heraclión	GR	Europe/Athens
+Krakow	Cracovia	PL	Europe/Warsaw
+Gdansk	Gdansk	PL	Europe/Warsaw
+Wroclaw	Breslavia	PL	Europe/Warsaw
+Poznan	Poznan	PL	Europe/Warsaw
+Lodz	Lodz	PL	Europe/Warsaw
+Brno	Brno	CZ	Europe/Prague
+Cluj-Napoca	Cluj-Napoca	RO	Europe/Bucharest
+Kharkiv	Járkov	UA	Europe/Kiev
+Odesa	Odesa	UA	Europe/Kiev
+Lviv	Leópolis	UA	Europe/Kiev
+Dnipro	Dnipró	UA	Europe/Kiev
+Istanbul	Estambul	TR	Europe/Istanbul
+Izmir	Esmirna	TR	Europe/Istanbul
+Antalya	Antalya	TR	Europe/Istanbul
+Gothenburg	Gotemburgo	SE	Europe/Stockholm
+Malmö	Malmö	SE	Europe/Stockholm
+Bergen	Bergen	NO	Europe/Oslo
+Aarhus	Aarhus	DK	Europe/Copenhagen
+Tampere	Tampere	FI	Europe/Helsinki
+Split	Split	HR	Europe/Zagreb
+Dubrovnik	Dubrovnik	HR	Europe/Zagreb
+Barcelona Venezuela	Barcelona Venezuela	VE	America/Caracas
+Shanghai	Shanghái	CN	Asia/Shanghai
+Guangzhou	Cantón	CN	Asia/Shanghai
+Shenzhen	Shenzhen	CN	Asia/Shanghai
+Tianjin	Tianjin	CN	Asia/Shanghai
+Chongqing	Chongqing	CN	Asia/Shanghai
+Chengdu	Chengdú	CN	Asia/Shanghai
+Nanjing	Nankín	CN	Asia/Shanghai
+Wuhan	Wuhan	CN	Asia/Shanghai
+Xi'an	Xi'an	CN	Asia/Shanghai
+Hangzhou	Hangzhou	CN	Asia/Shanghai
+Shenyang	Shenyang	CN	Asia/Shanghai
+Harbin	Harbin	CN	Asia/Shanghai
+Qingdao	Qingdao	CN	Asia/Shanghai
+Dalian	Dalian	CN	Asia/Shanghai
+Jinan	Jinan	CN	Asia/Shanghai
+Zhengzhou	Zhengzhou	CN	Asia/Shanghai
+Changsha	Changsha	CN	Asia/Shanghai
+Kunming	Kunming	CN	Asia/Shanghai
+Foshan	Foshan	CN	Asia/Shanghai
+Dongguan	Dongguan	CN	Asia/Shanghai
+Suzhou	Suzhou	CN	Asia/Shanghai
+Ningbo	Ningbo	CN	Asia/Shanghai
+Hefei	Hefei	CN	Asia/Shanghai
+Fuzhou	Fuzhou	CN	Asia/Shanghai
+Xiamen	Xiamen	CN	Asia/Shanghai
+Nanchang	Nanchang	CN	Asia/Shanghai
+Lhasa	Lhasa	CN	Asia/Shanghai
+Urumqi	Urumqi	CN	Asia/Urumqi
+Kaohsiung	Kaohsiung	TW	Asia/Taipei
+Mumbai	Bombay	IN	Asia/Kolkata
+Delhi	Delhi	IN	Asia/Kolkata
+Kolkata	Calcuta	IN	Asia/Kolkata
+Bangalore	Bangalore	IN	Asia/Kolkata
+Chennai	Madrás	IN	Asia/Kolkata
+Hyderabad	Hyderabad	IN	Asia/Kolkata
+Ahmedabad	Ahmedabad	IN	Asia/Kolkata
+Pune	Pune	IN	Asia/Kolkata
+Surat	Surat	IN	Asia/Kolkata
+Jaipur	Jaipur	IN	Asia/Kolkata
+Lucknow	Lucknow	IN	Asia/Kolkata
+Kanpur	Kanpur	IN	Asia/Kolkata
+Nagpur	Nagpur	IN	Asia/Kolkata
+Indore	Indore	IN	Asia/Kolkata
+Bhopal	Bhopal	IN	Asia/Kolkata
+Patna	Patna	IN	Asia/Kolkata
+Kochi	Cochín	IN	Asia/Kolkata
+Goa	Goa	IN	Asia/Kolkata
+Karachi	Karachi	PK	Asia/Karachi
+Lahore	Lahore	PK	Asia/Karachi
+Faisalabad	Faisalabad	PK	Asia/Karachi
+Rawalpindi	Rawalpindi	PK	Asia/Karachi
+Peshawar	Peshawar	PK	Asia/Karachi
+Chittagong	Chittagong	BD	Asia/Dhaka
+Osaka	Osaka	JP	Asia/Tokyo
+Yokohama	Yokohama	JP	Asia/Tokyo
+Nagoya	Nagoya	JP	Asia/Tokyo
+Sapporo	Sapporo	JP	Asia/Tokyo
+Kobe	Kobe	JP	Asia/Tokyo
+Kyoto	Kioto	JP	Asia/Tokyo
+Fukuoka	Fukuoka	JP	Asia/Tokyo
+Hiroshima	Hiroshima	JP	Asia/Tokyo
+Sendai	Sendai	JP	Asia/Tokyo
+Kawasaki	Kawasaki	JP	Asia/Tokyo
+Naha	Naha	JP	Asia/Tokyo
+Busan	Busan	KR	Asia/Seoul
+Incheon	Incheon	KR	Asia/Seoul
+Daegu	Daegu	KR	Asia/Seoul
+Ho Chi Minh City	Ciudad Ho Chi Minh	VN	Asia/Ho_Chi_Minh
+Da Nang	Da Nang	VN	Asia/Ho_Chi_Minh
+Haiphong	Haiphong	VN	Asia/Ho_Chi_Minh
+Chiang Mai	Chiang Mai	TH	Asia/Bangkok
+Phuket	Phuket	TH	Asia/Bangkok
+Surabaya	Surabaya	ID	Asia/Jakarta
+Bandung	Bandung	ID	Asia/Jakarta
+Medan	Medán	ID	Asia/Jakarta
+Denpasar	Denpasar	ID	Asia/Makassar
+Bali	Bali	ID	Asia/Makassar
+Makassar	Makassar	ID	Asia/Makassar
+Jayapura	Jayapura	ID	Asia/Jayapura
+Cebu	Cebú	PH	Asia/Manila
+Davao	Davao	PH	Asia/Manila
+Quezon City	Quezon City	PH	Asia/Manila
+Penang	Penang	MY	Asia/Kuala_Lumpur
+Johor Bahru	Johor Bahru	MY	Asia/Kuala_Lumpur
+Yangon	Yangón	MM	Asia/Yangon
+Mashhad	Mashhad	IR	Asia/Tehran
+Isfahan	Isfahán	IR	Asia/Tehran
+Shiraz	Shiraz	IR	Asia/Tehran
+Basra	Basora	IQ	Asia/Baghdad
+Mosul	Mosul	IQ	Asia/Baghdad
+Jeddah	Yeda	SA	Asia/Riyadh
+Mecca	La Meca	SA	Asia/Riyadh
+Medina	Medina	SA	Asia/Riyadh
+Dammam	Dammam	SA	Asia/Riyadh
+Dubai	Dubái	AE	Asia/Dubai
+Sharjah	Sarja	AE	Asia/Dubai
+Tel Aviv	Tel Aviv	IL	Asia/Jerusalem
+Haifa	Haifa	IL	Asia/Jerusalem
+Aleppo	Alepo	SY	Asia/Damascus
+Almaty	Almaty	KZ	Asia/Almaty
+Samarkand	Samarcanda	UZ	Asia/Samarkand
+Kandahar	Kandahar	AF	Asia/Kabul
+Alexandria	Alejandría	EG	Africa/Cairo
+Giza	Guiza	EG	Africa/Cairo
+Luxor	Luxor	EG	Africa/Cairo
+Lagos	Lagos	NG	Africa/Lagos
+Kano	Kano	NG	Africa/Lagos
+Ibadan	Ibadán	NG	Africa/Lagos
+Port Harcourt	Port Harcourt	NG	Africa/Lagos
+Johannesburg	Johannesburgo	ZA	Africa/Johannesburg
+Cape Town	Ciudad del Cabo	ZA	Africa/Johannesburg
+Durban	Durban	ZA	Africa/Johannesburg
+Casablanca	Casablanca	MA	Africa/Casablanca
+Marrakesh	Marrakech	MA	Africa/Casablanca
+Fez	Fez	MA	Africa/Casablanca
+Tangier	Tánger	MA	Africa/Casablanca
+Agadir	Agadir	MA	Africa/Casablanca
+Oran	Orán	DZ	Africa/Algiers
+Mombasa	Mombasa	KE	Africa/Nairobi
+Dar es Salaam	Dar es Salaam	TZ	Africa/Dar_es_Salaam
+Zanzibar	Zanzíbar	TZ	Africa/Dar_es_Salaam
+Kumasi	Kumasi	GH	Africa/Accra
+Abidjan	Abiyán	CI	Africa/Abidjan
+Omdurman	Omdurmán	SD	Africa/Khartoum
+Lubumbashi	Lubumbashi	CD	Africa/Lubumbashi
+Douala	Duala	CM	Africa/Douala
+Bulawayo	Bulawayo	ZW	Africa/Harare
+Benghazi	Bengasi	LY	Africa/Tripoli
+Beira	Beira	MZ	Africa/Maputo

@@ -1,0 +1,168 @@
+en	1|kilometers|meters	1000.0
+en	5|km|miles	3.1068559611866697
+en	10|miles|kilometers	16.09344
+en	6|feet|meters	1.8288000000000002
+en	1|inch|centimeters	2.54
+en	12|inches|foot	0.9999999999999998
+en	100|metres|yards	109.36132983377078
+en	3|yards|feet	8.999999999999998
+en	250|millimeters|inches	9.84251968503937
+en	26.2|mi|km	42.1648128
+en	1|nautical mile|kilometres	1.852
+en	5280|ft|mile	1.0
+en	1|kilograms|pounds	2.2046226218487757
+en	150|lbs|kg	68.03885550000001
+en	16|ounces|grams	453.59237
+en	2.5|kilos|g	2500.0
+en	1|tonne|kilograms	1000.0
+en	500|milligrams|grams	0.5
+en	14|pounds|stone	1.0000000000000002
+en	1|oz|pound	0.0625
+en	1|liter|milliliters	1000.0
+en	2|litres|gallons	0.5283441047162969
+en	1|gallon|liters	3.785411784
+en	3|cups|milliliters	709.7647095
+en	1|cup|tablespoons	16.0
+en	1|tablespoon|teaspoons	3.0
+en	2|tbsp|ml	29.5735295625
+en	3|tsp|ml	14.78676478125
+en	8|fl oz|cups	1.0
+en	1|pint|cups	2.0
+en	1|quart|pints	2.0
+en	1|gallons|quarts	4.0
+en	1|gal|fluid ounces	128.0
+en	500|ml|cups	2.1133764188651876
+en	1|l|quarts	1.0566882094325938
+en	250|millilitres|teaspoons	50.721034052764495
+en	60|mph|km/h	96.56063999999999
+en	100|km/h|miles per hour	62.1371192237334
+en	10|knots|kilometers per hour	18.52
+en	30|m/s|km/h	108.0
+en	1|meters per second|mph	2.2369362920544025
+en	20|knots|mph	23.01558896047085
+en	55|miles per hour|m/s	24.5872
+en	100|ft/s|m/s	30.48
+en	50|square meters|square feet	538.195520835486
+en	1|acre|m2	4046.8564224
+en	1|hectare|acres	2.471053814671653
+en	1|square kilometers|square miles	0.38610215854244584
+en	100|sq ft|sq m	9.290304
+en	1|sq mi|km2	2.5899881103360003
+en	10000|cm2|m2	1.0
+en	2|acres|hectares	0.8093712844800001
+en	1|square yards|square feet	9.0
+en	1|square inch|square centimeters	6.451599999999999
+en	90|minutes|hours	1.5
+en	2|hours|min	120.0
+en	1|day|hours	24.0
+en	2|weeks|days	14.0
+en	3600|seconds|hour	1.0
+en	1|week|minutes	10080.0
+en	500|milliseconds|seconds	0.5
+en	48|hrs|days	2.0
+en	1|gigabyte|megabytes	1000.0
+en	1|GiB|MiB	1024.0
+en	1|terabytes|GB	1000.0
+en	500|MB|GB	0.5
+en	1|kibibyte|bytes	1024.0
+en	1|kB|bytes	1000.0
+en	8|bits|byte	1.0
+en	1|mebibyte|KiB	1024.0
+en	2|tebibytes|GiB	2048.0
+en	1|GB|GiB	0.9313225746154785
+en	4|gb|mb	4000.0
+es	1|kilómetros|metros	1000.0
+es	5|km|millas	3.1068559611866697
+es	10|millas|kilometros	16.09344
+es	6|pies|metros	1.8288000000000002
+es	1|pulgada|centímetros	2.54
+es	12|pulgadas|pie	0.9999999999999998
+es	100|metros|yardas	109.36132983377078
+es	25|milímetros|centimetros	2.5
+es	1|kilogramos|libras	2.2046226218487757
+es	150|libras|kilos	68.03885550000001
+es	16|onzas|gramos	453.59237
+es	2.5|kilos|gramos	2500.0
+es	1|tonelada|kilogramos	1000.0
+es	1|litro|mililitros	1000.0
+es	2|litros|galones	0.5283441047162969
+es	1|galón|litros	3.785411784
+es	3|tazas|mililitros	709.7647095
+es	1|taza|cucharadas	16.0
+es	1|cucharada|cucharaditas	3.0
+es	5|cucharaditas|mililitros	24.64460796875
+es	8|onzas líquidas|mililitros	236.5882365
+es	1|pinta|tazas	2.0
+es	500|mililitros|tazas	2.1133764188651876
+es	1|cuarto de galón|litros	0.946352946
+es	60|millas por hora|kilómetros por hora	96.56063999999999
+es	100|km/h|mph	62.1371192237334
+es	10|nudos|km/h	18.52
+es	20|metros por segundo|km/h	72.0
+es	50|metros cuadrados|pies cuadrados	538.195520835486
+es	1|hectárea|metros cuadrados	10000.0
+es	1|acre|hectáreas	0.40468564224000003
+es	1|kilómetros cuadrados|millas cuadradas	0.38610215854244584
+es	100|pies cuadrados|m2	9.290304
+es	10000|centímetros cuadrados|metro cuadrado	1.0
+es	90|minutos|horas	1.5
+es	2|horas|minutos	120.0
+es	1|día|horas	24.0
+es	2|semanas|días	14.0
+es	3600|segundos|hora	1.0
+es	1|semana|horas	168.0
+es	1|gigabyte|megabytes	1000.0
+es	1|GiB|MiB	1024.0
+es	1|terabytes|gigabytes	1000.0
+es	1|kibibyte|bytes	1024.0
+en	100|fahrenheit|celsius	37.77777777777778
+en	0|celsius|fahrenheit	32
+en	100|celsius|fahrenheit	212
+en	32|fahrenheit|celsius	0
+en	212|degrees fahrenheit|degrees celsius	100
+en	37|C|F	98.6
+en	98.6|F|C	37.0
+en	0|C|K	273.15
+en	300|kelvin|celsius	26.85
+en	273.15|K|C	0
+en	0|kelvin|fahrenheit	-459.66999999999996
+en	-40|F|C	-40
+en	-40|celsius|fahrenheit	-40
+en	25|degrees celsius|kelvin	298.15
+en	72|degrees|celsius	22.22222222222222
+en	20|celsius|degrees	68.0
+en	350|F|degrees celsius	176.66666666666666
+es	100|fahrenheit|celsius	37.77777777777778
+es	100|grados fahrenheit|grados celsius	37.77777777777778
+es	0|grados celsius|fahrenheit	32
+es	25|grados|fahrenheit	77.0
+es	100|centígrados|fahrenheit	212
+es	37|grados centígrados|kelvin	310.15
+es	300|kelvin|centigrados	26.85
+es	98.6|grados f|grados c	37.0
+es	-10|celsius|fahrenheit	14
+es	451|fahrenheit|grados	232.77777777777777
+en	1|km|kilograms	null
+en	1|celsius|meters	null
+en	1|liters|kilograms	null
+en	1|mph|mi	null
+en	1|cups|grams	null
+en	1|seconds|bytes	null
+en	1|acre|ft	null
+en	1|MB|min	null
+en	1|fahrenheit|l	null
+en	1|square meters|meters	null
+es	1|litros|kilogramos	null
+es	1|celsius|metros	null
+es	1|millas|kmh	null
+es	1|tazas|gramos	null
+es	1|hectárea|metros	null
+es	1|segundos|bytes	null
+es	1|grados|litros	null
+en	1|banana|meters	null
+en	1|km|blorp	null
+en	1||m	null
+en	1|km|	null
+en	1|meters per|km	null
+es	1|plátano|metros	null
+es	1|km|zzz	null
