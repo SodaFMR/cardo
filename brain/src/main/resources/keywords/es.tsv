@@ -4,7 +4,9 @@
 # Los grupos con nombre son tipos de slot sin "_" (phonenumber, messagebody, datetime2...).
 #
 # ---- macros ----
-@nw	(?:cero|uno|una|un|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieciseis|diecisiete|dieciocho|diecinueve|veinte|veinti[a-z]+|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|[a-z]+cientos|mil)
+# Every quantifier that can end up inside a lookbehind is bounded ({m,n}, never * + {n,}): Android's ICU regex
+# rejects unbounded lookbehinds at compile time. KeywordUnderstandingTest scans the expanded rules for this.
+@nw	(?:cero|uno|una|un|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieciseis|diecisiete|dieciocho|diecinueve|veinte|veinti[a-z]{2,6}|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|[a-z]{2,6}cientos|quinientos|mil)
 @digit	(?:\d|cero|uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)
 @phone	(?:(?:\+|mas )?\d[\d .-]*\d|(?:mas )?{@digit}(?: {@digit}){2,})
 @wd	(?:lunes|martes|miercoles|jueves|viernes|sabados?|domingos?)
@@ -184,7 +186,7 @@ convert.units	(?:cuanto|cuantos|cuantas) (?:es|son|serian|equivale|equivalen) (?
 convert.units	(?:cuantos|cuantas) (?<unitto>.+?) (?:hay|son|tiene|caben|equivalen a) (?:en )?(?<quantity>{@qty}) (?<unitfrom>.+)
 # a bare conversion needs a real number up front, not the article "un/una"
 convert.units	(?<quantity>-?\d+(?:[.,]\d+)*|(?!una?\b){@nw}(?: (?:y )?(?:{@nw}|medio|media|coma|punto|\d+))*) (?<unitfrom>.+?) (?:a|en) (?<unitto>.+)
-@numtok	(?:\d|\b(?:cero|uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieciseis|diecisiete|dieciocho|diecinueve|veinte|veinti[a-z]+|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|[a-z]+cientos|mil|medio|media)\b)
+@numtok	(?:\d|\b(?:cero|uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieciseis|diecisiete|dieciocho|diecinueve|veinte|veinti[a-z]{2,6}|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|[a-z]{2,6}cientos|quinientos|mil|medio|media)\b)
 @op	(?:[+*/%^]|\d ?- ?\d|\b(?:mas|menos|por|x|entre|dividido|multiplicado|elevado|cuadrado|cubo|ciento|raiz|modulo)\b)
 @mathy	(?=.*{@numtok})(?=.*{@op}).+
 calc.evaluate	(?:calcula|calcular|calculame|resuelve|computa|haz la cuenta de|opera)(?: de)? (?<expression>.+)

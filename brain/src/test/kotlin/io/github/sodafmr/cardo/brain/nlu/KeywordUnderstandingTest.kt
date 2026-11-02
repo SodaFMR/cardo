@@ -226,6 +226,110 @@ class KeywordUnderstandingTest {
         }
     }
 
+    // ---- Android (ICU) regex compatibility -------------------------------------------------------
+
+    /**
+     * On Android `java.util.regex` is ICU, which rejects at compile time any lookbehind without a bounded
+     * maximum length (U_REGEX_LOOK_BEHIND_LIMIT). Desktop Java accepts them, so this scans every expanded rule.
+     */
+    @Test
+    fun everyLookbehindIsBoundedForIcu() {
+        val problems = Lang.entries.flatMap { lang ->
+            KeywordRules.load(lang).flatMap { rule -> listOf(rule.whole.pattern(), rule.word.pattern()) }
+                .flatMap { regex -> unboundedLookbehinds(regex).map { "$lang ${it.take(120)}" } }
+        }.distinct()
+        assertTrue(problems.isEmpty(), "unbounded lookbehinds:\n" + problems.joinToString("\n"))
+    }
+
+    @Test
+    fun rulesUseNoJavaOnlyRegexConstructs() {
+        val javaOnly = listOf("\\G", "\\p{java", "\\Q", "(?U", "\\h", "\\X")
+        for (lang in Lang.entries) for (rule in KeywordRules.load(lang)) for (construct in javaOnly) {
+            assertTrue(construct !in rule.whole.pattern(), "$lang ${rule.intent} uses $construct")
+        }
+    }
+
+    @Test
+    fun lookbehindScannerFindsUnboundedBodies() {
+        assertEquals(listOf("a+"), unboundedLookbehinds("(?<=a+)b"))
+        assertEquals(listOf("x(?:y|z*)"), unboundedLookbehinds("(?<!x(?:y|z*))q"))
+        assertEquals(listOf("\\d{2,}"), unboundedLookbehinds("(?<=\\d{2,})"))
+        assertEquals(listOf("(?:a|b)[a-z]+"), unboundedLookbehinds("c(?<=(?:a|b)[a-z]+)"))
+        assertEquals(emptyList<String>(), unboundedLookbehinds("(?<=\\b(?:at|in) \\d{1,4} )x+ [*+](?<![\\p{L}'])a?+b{1,3}"))
+        assertEquals(emptyList<String>(), unboundedLookbehinds("(?<=\\(a\\+\\*)y*"))
+    }
+
+    /** Bodies of the lookbehinds in [regex] that contain `*`, a non-possessive `+`, or `{n,}` (skipping escapes and classes). */
+    private fun unboundedLookbehinds(regex: String): List<String> {
+        val found = mutableListOf<String>()
+        var i = 0
+        while (i < regex.length) {
+            when {
+                regex[i] == '\\' -> i += 2
+                regex[i] == '[' -> i = classEnd(regex, i)
+                regex.startsWith("(?<=", i) || regex.startsWith("(?<!", i) -> {
+                    val end = groupEnd(regex, i)
+                    val body = regex.substring(i + 4, end)
+                    if (isUnbounded(body)) found += body
+                    i += 4 // nested lookbehinds are scanned too
+                }
+                else -> i++
+            }
+        }
+        return found
+    }
+
+    private fun isUnbounded(body: String): Boolean {
+        var i = 0
+        var previous = ' '
+        while (i < body.length) {
+            val c = body[i]
+            when {
+                c == '\\' -> { previous = 'e'; i += 2; continue }
+                c == '[' -> { previous = ']'; i = classEnd(body, i); continue }
+                c == '*' -> return true
+                c == '+' && previous !in "?*+}" -> return true
+                c == '{' && Regex("""\{\d+,}""").matchesAt(body, i) -> return true
+            }
+            previous = c
+            i++
+        }
+        return false
+    }
+
+    /** Index just past the character class that starts at [start]. */
+    private fun classEnd(regex: String, start: Int): Int {
+        var i = start + 1
+        if (i < regex.length && regex[i] == '^') i++
+        if (i < regex.length && regex[i] == ']') i++
+        var depth = 1
+        while (i < regex.length && depth > 0) {
+            when (regex[i]) {
+                '\\' -> i++
+                '[' -> depth++
+                ']' -> depth--
+            }
+            i++
+        }
+        return i
+    }
+
+    /** Index of the `)` closing the group that opens at [start]. */
+    private fun groupEnd(regex: String, start: Int): Int {
+        var depth = 0
+        var i = start
+        while (i < regex.length) {
+            when (regex[i]) {
+                '\\' -> i++
+                '[' -> { i = classEnd(regex, i); continue }
+                '(' -> depth++
+                ')' -> if (--depth == 0) return i
+            }
+            i++
+        }
+        error("unbalanced group at $start in $regex")
+    }
+
     // ---- no catastrophic backtracking ------------------------------------------------------------
 
     /** [head] + [unit] repeated while the whole text stays within the word and character caps, + [tail]. */

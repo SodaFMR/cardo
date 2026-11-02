@@ -4,6 +4,8 @@
 # Named groups are slot types without "_" (phonenumber, messagebody, datetime2...).
 #
 # ---- macros ----
+# Every quantifier that can end up inside a lookbehind is bounded ({m,n}, never * + {n,}): Android's ICU regex
+# rejects unbounded lookbehinds at compile time. KeywordUnderstandingTest scans the expanded rules for this.
 @nw	(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million)
 @digit	(?:\d|zero|oh|one|two|three|four|five|six|seven|eight|nine|double|triple)
 @phone	(?:(?:\+|plus )?\d[\d .-]*\d|(?:plus )?{@digit}(?: {@digit}){2,})

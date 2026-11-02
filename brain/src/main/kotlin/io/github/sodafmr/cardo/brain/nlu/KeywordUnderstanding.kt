@@ -30,7 +30,9 @@ import java.util.regex.Pattern
  * Rule files: `intent<TAB>regex` lines, tried in file order; `#` starts a comment line; `@name<TAB>regex`
  * defines a macro that later lines use as `{@name}`. Rules must never backtrack exponentially: a repeated
  * group must parse each word one way only (see the `@dta`/`@dtw`/`@when` macros, which use atomic groups);
- * `KeywordUnderstandingTest` times adversarial inputs against every rule family. Named groups are slot types
+ * `KeywordUnderstandingTest` times adversarial inputs against every rule family. Rules must also compile on
+ * Android, whose `java.util.regex` is ICU: every lookbehind needs a bounded maximum length (no `*`, `+`, `{n,}`
+ * inside it, macros included), and no Java-only constructs; the test scans the expanded patterns for both. Named groups are slot types
  * without `_`, plus an optional trailing digit for a second span of the same type: `(?<phonenumber>...)`,
  * `(?<datetime2>...)`.
  */
