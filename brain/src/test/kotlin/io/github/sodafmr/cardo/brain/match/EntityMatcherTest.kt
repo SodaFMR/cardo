@@ -166,4 +166,28 @@ class EntityMatcherTest {
         assertEquals(2, m.first().item)
         assertTrue(m.first().score >= 0.85f)
     }
+
+    @Test
+    fun collidingPhoneticCodeWithoutSimilarSpellingDoesNotReachActThreshold() {
+        val c = EntityMatcher(listOf(Candidate("paul", listOf("Paul")), Candidate("dan", listOf("Dan"))))
+        assertTrue(c.match("bill", Lang.EN).none { it.score >= 0.85f })
+        val tokens = EntityMatcher(listOf(Candidate("paul", listOf("Paul Smith"))))
+        assertTrue(tokens.match("bill", Lang.EN).none { it.score >= 0.85f })
+    }
+
+    @Test
+    fun shortCodesStillMatchWhenSpelledAlike() {
+        val c = EntityMatcher(listOf(Candidate("anna", listOf("Anna")), Candidate("john", listOf("John"))))
+        assertEquals(0.85f, c.match("ana", Lang.EN).first().score)
+        assertEquals(0.85f, c.match("jon", Lang.EN).first().score)
+    }
+
+    @Test
+    fun mariaFindsBothMarioAndMaria() {
+        val c = EntityMatcher(listOf(Candidate("mario", listOf("Mario")), Candidate("maria", listOf("María"))))
+        for (lang in Lang.entries) {
+            val m = c.match("maria", lang)
+            assertEquals(listOf("maria", "mario"), m.map { it.item }, "$lang")
+        }
+    }
 }

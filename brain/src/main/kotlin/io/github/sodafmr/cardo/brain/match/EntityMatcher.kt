@@ -22,7 +22,8 @@ data class Scored<T>(val item: T, val score: Float)
  *    but not "Mama Africa Bar").
  *  - 1.0: the query equals a whole name.
  *  - 0.92: every token of the query is a token of the name ("Ana" in "Ana López"; "perez jose" in "José Pérez").
- *  - 0.85: equal [Phonetic.key] (for [lang]) of query and name or one of its tokens, ignoring spaces.
+ *  - 0.85: equal [Phonetic.key] (for [lang]) of query and name or one of its tokens, ignoring spaces, and that same
+ *    pair is at least 0.6 similar by edit distance (so colliding short codes such as "bill"/"Paul" do not count).
  *  - otherwise normalized Levenshtein similarity (1 - distance / longer length) times 0.9.
  *
  * [match] keeps scores of at least 0.6, sorts them best first (ties keep candidate input order) and returns at most
@@ -76,8 +77,13 @@ class EntityMatcher<T>(candidates: List<Candidate<T>>) {
         if (q.key == name.key) return EXACT.toDouble()
         var best = 0.0
         if (name.tokens.containsAll(q.tokens)) best = TOKEN_SUBSET.toDouble()
-        if (q.phonetic.length >= MIN_PHONETIC_LENGTH) {
-            val sameSound = name.phonetic(q.lang) == q.phonetic || name.tokenPhonetic(q.lang).any { it == q.phonetic }
+        if (q.phonetic.isNotEmpty()) {
+            // A matching sound only counts when the same pair is also spelled alike: short codes collide
+            // (Double Metaphone gives "bill" and "Paul" both PL), and 0.85 is high enough for a caller to act on.
+            val sameSound = (name.phonetic(q.lang) == q.phonetic && editSimilarity(q.key, name.key) >= MIN_SPELLING_FOR_PHONETIC) ||
+                name.tokens.indices.any { i ->
+                    name.tokenPhonetic(q.lang)[i] == q.phonetic && editSimilarity(q.key, name.tokens[i]) >= MIN_SPELLING_FOR_PHONETIC
+                }
             if (sameSound) best = maxOf(best, PHONETIC.toDouble())
         }
         if (best >= PHONETIC) return best
@@ -94,7 +100,7 @@ class EntityMatcher<T>(candidates: List<Candidate<T>>) {
         const val MIN_SCORE = 0.6
         const val EPSILON = 1e-9
         const val MAX_RESULTS = 5
-        const val MIN_PHONETIC_LENGTH = 2
+        const val MIN_SPELLING_FOR_PHONETIC = 0.6
     }
 }
 
