@@ -72,16 +72,20 @@ internal fun NoteEditor(
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
     var text by rememberSaveable { mutableStateOf(initial.orEmpty()) }
+    // Set by the first Save, Delete or dismiss: later taps while the sheet slides away do nothing.
+    var closing by remember { mutableStateOf(false) }
     fun keep() {
         val trimmed = text.trim()
         if (trimmed.isNotEmpty() && trimmed != initial?.trim()) onSave(trimmed)
     }
     fun close(save: Boolean) {
+        if (closing) return
+        closing = true
         if (save) keep()
         scope.launch { sheetState.hide() }.invokeOnCompletion { onDismiss() }
     }
     ModalBottomSheet(
-        onDismissRequest = { keep(); onDismiss() },
+        onDismissRequest = { if (!closing) { closing = true; keep() }; onDismiss() },
         sheetState = sheetState,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -90,8 +94,9 @@ internal fun NoteEditor(
             text = text,
             onTextChange = { text = it },
             isNew = initial == null,
+            closing = closing,
             onSave = { close(save = true) },
-            onDelete = onDelete?.let { delete -> { delete(); close(save = false) } },
+            onDelete = onDelete?.let { delete -> { if (!closing) { delete(); close(save = false) } } },
         )
     }
 }
@@ -102,6 +107,7 @@ internal fun NoteEditorContent(
     text: String,
     onTextChange: (String) -> Unit,
     isNew: Boolean,
+    closing: Boolean,
     onSave: () -> Unit,
     onDelete: (() -> Unit)?,
     modifier: Modifier = Modifier,
@@ -110,7 +116,7 @@ internal fun NoteEditorContent(
     val colors = MaterialTheme.colorScheme
     val focus = remember { FocusRequester() }
     LaunchedEffect(autoFocus) { if (autoFocus) runCatching { focus.requestFocus() } }
-    val canSave = text.isNotBlank()
+    val canSave = text.isNotBlank() && !closing
     Column(
         modifier.fillMaxWidth().navigationBarsPadding().imePadding().padding(start = 20.dp, end = 20.dp, bottom = 20.dp),
     ) {
@@ -127,7 +133,7 @@ internal fun NoteEditorContent(
                     Modifier
                         .size(48.dp)
                         .clip(CircleShape)
-                        .clickable(role = Role.Button, onClick = onDelete)
+                        .clickable(enabled = !closing, role = Role.Button, onClick = onDelete)
                         .semantics { contentDescription = label }
                         .testTag(NotesTags.EDITOR_DELETE),
                     contentAlignment = Alignment.Center,

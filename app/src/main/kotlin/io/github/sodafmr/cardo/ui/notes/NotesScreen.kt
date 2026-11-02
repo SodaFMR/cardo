@@ -74,7 +74,9 @@ import kotlinx.coroutines.launch
 import java.time.Clock
 import java.time.Instant
 import java.time.LocalDateTime
+import java.text.Normalizer
 import java.time.ZoneId
+import java.util.Locale
 
 /** One note as the notes list shows it. */
 data class NoteUi(val id: Long, val text: String, val createdAt: Instant)
@@ -116,14 +118,14 @@ fun NotesScreen(
     var editingId by rememberSaveable { mutableStateOf<Long?>(null) }
     val removals = rememberUndoableRemovals(stringResource(R.string.action_undo))
     LaunchedEffect(notes) { removals.retain(notes.map { it.id }) }
-    val formats = rememberPanelFormats(clock)
+    val formats = rememberPanelFormats(clock, ticking = true)
     val deletedMessage = stringResource(R.string.notes_deleted_message)
     val currentDelete = rememberUpdatedState(onDelete)
     val removeNote: (Long) -> Unit = { id -> removals.remove(id, deletedMessage) { currentDelete.value(id) } }
 
     val live = notes.filter { it.id !in removals.hidden }.sortedByDescending { it.createdAt }
     val q = query.trim()
-    val shown = if (q.isEmpty()) live else live.filter { it.text.contains(q, ignoreCase = true) }
+    val shown = if (q.isEmpty()) live else live.filter { searchKey(it.text).contains(searchKey(q)) }
 
     CardoScreen(
         stringResource(R.string.notes_title),
@@ -312,3 +314,7 @@ private fun SearchField(query: String, onChange: (String) -> Unit) {
         }
     }
 }
+
+/** Lower case without accents, so "reunion" finds "Reunión". */
+private fun searchKey(text: String): String =
+    Normalizer.normalize(text, Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "").lowercase(Locale.ROOT)

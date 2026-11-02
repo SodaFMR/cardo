@@ -13,6 +13,8 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onChildren
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -150,15 +152,38 @@ class RemindersTest {
     }
 
     @Test
-    fun talkBackGetsMarkDoneAndDeleteActions() {
+    fun talkBackGetsMarkDoneFromTheRingButtonAndDeleteAsTheOnlyCustomAction() {
         show()
-        rule.onNodeWithTag(RemindersTags.row(1)).assert(
-            SemanticsMatcher("has Mark done and Delete actions") { node ->
-                val labels = node.children.flatMap { child -> child.config.getOrNull(androidx.compose.ui.semantics.SemanticsActions.CustomActions).orEmpty().map { it.label } } +
-                    node.config.getOrNull(androidx.compose.ui.semantics.SemanticsActions.CustomActions).orEmpty().map { it.label }
-                "Mark done" in labels && "Delete" in labels
+        // "Mark done" is the ring button's own click action; the row only adds Delete (no duplicate Mark done).
+        rule.onNodeWithTag(RemindersTags.check(1)).assert(hasClickLabel("Mark done"))
+        val row = rule.onNodeWithTag(RemindersTags.row(1)).onChildren().onFirst()
+        row.assert(
+            SemanticsMatcher("only a Delete custom action") { node ->
+                node.config.getOrNull(androidx.compose.ui.semantics.SemanticsActions.CustomActions).orEmpty().map { it.label } == listOf("Delete")
             },
         )
+    }
+
+    @Test
+    fun todayMovesOnAtMidnightWhileTheScreenIsOpen() {
+        val zone = java.time.ZoneId.of("Europe/Madrid")
+        var instant = java.time.LocalDateTime.of(2026, 11, 3, 23, 59, 30).atZone(zone).toInstant()
+        val clock = object : java.time.Clock() {
+            override fun getZone() = zone
+            override fun withZone(z: java.time.ZoneId) = this
+            override fun instant() = instant
+        }
+        val tomorrow = ScreenSamples.remindersEn[2] // tomorrow 09:00
+        items = listOf(tomorrow)
+        rule.mainClock.autoAdvance = false
+        rule.setContent { CardoTheme(darkTheme = false) { RemindersScreen(items, {}, {}, {}, clock = clock) } }
+        settle(100)
+        rowText(3, "9:00 AM").assertIsDisplayed()
+        rule.onNodeWithText("Tomorrow").assertIsDisplayed()
+        instant = java.time.LocalDateTime.of(2026, 11, 4, 0, 0, 30).atZone(zone).toInstant()
+        settle(61_000)
+        rule.onNodeWithText("Tomorrow").assertDoesNotExist()
+        rule.onNodeWithText("Today").assertIsDisplayed()
     }
 
     // --- grouping and rows ----------------------------------------------------------------------------

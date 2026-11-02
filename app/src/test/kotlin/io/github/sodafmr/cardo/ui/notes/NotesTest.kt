@@ -109,6 +109,62 @@ class NotesTest {
         assertEquals(listOf("create:First note"), calls)
     }
 
+    @Test
+    fun doubleTappingSaveCreatesOneNote() {
+        show()
+        rule.onNodeWithTag(NotesTags.NEW).performClick()
+        settle()
+        rule.onNodeWithTag(NotesTags.EDITOR_FIELD).performTextInput("Only once")
+        rule.onNodeWithTag(NotesTags.EDITOR_SAVE).performClick()
+        // The sheet is still sliding away: Save must already be inert.
+        rule.onNodeWithTag(NotesTags.EDITOR_SAVE).performClick()
+        settle()
+        assertEquals(listOf("create:Only once"), calls)
+    }
+
+    @Test
+    fun doubleTappingDeleteDeletesOnceAndUndoStillWorks() {
+        show()
+        rule.onNodeWithTag(NotesTags.row(2)).performClick()
+        settle()
+        rule.onNodeWithTag(NotesTags.EDITOR_DELETE).performClick()
+        rule.onNodeWithTag(NotesTags.EDITOR_DELETE).performClick()
+        settle()
+        rule.onNodeWithText("Undo").assertIsDisplayed()
+        assertTrue("nothing is reported while Undo is possible, saw $calls", calls.isEmpty())
+        settle(6_000)
+        assertEquals(listOf("delete:2"), calls)
+    }
+
+    @Test
+    fun doubleTappingDeleteThenUndoRestoresTheNote() {
+        show()
+        rule.onNodeWithTag(NotesTags.row(2)).performClick()
+        settle()
+        rule.onNodeWithTag(NotesTags.EDITOR_DELETE).performClick()
+        rule.onNodeWithTag(NotesTags.EDITOR_DELETE).performClick()
+        settle()
+        rule.onNodeWithText("Undo").performClick()
+        settle(6_000)
+        rule.onNodeWithTag(NotesTags.row(2)).assertIsDisplayed()
+        assertTrue("undo must cancel the delete, saw $calls", calls.isEmpty())
+    }
+
+    @Test
+    @Config(qualifiers = HOME_ES)
+    fun searchIgnoresAccentsAndCase() {
+        show(listOf(NoteUi(1, "Reunión con Álvaro", ScreenSamples.notesEs[0].createdAt), NoteUi(2, "Comprar pan", ScreenSamples.notesEs[1].createdAt)))
+        rule.onNodeWithTag(NotesTags.SEARCH).performTextInput("REUNION")
+        settle()
+        rule.onNodeWithTag(NotesTags.row(1)).assertIsDisplayed()
+        rule.onNodeWithTag(NotesTags.row(2)).assertDoesNotExist()
+        rule.onNodeWithContentDescription("Borrar la búsqueda").performClick()
+        settle()
+        rule.onNodeWithTag(NotesTags.SEARCH).performTextInput("alvaro")
+        settle()
+        rule.onNodeWithTag(NotesTags.row(1)).assertIsDisplayed()
+    }
+
     // --- edit -----------------------------------------------------------------------------------------
 
     @Test

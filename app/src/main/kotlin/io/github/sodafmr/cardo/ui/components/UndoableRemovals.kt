@@ -42,12 +42,16 @@ internal class UndoableRemovals<K : Any>(
     var hidden: Set<K> by mutableStateOf(emptySet())
         private set
 
+    /** Removes [key] with an Undo snackbar. A key that is already hidden is ignored, so a repeated tap acts once. */
     fun remove(key: K, message: String, commit: () -> Unit) {
+        if (key in hidden) return
         commitWaiting()
         val entry = Waiting(key, commit)
         waiting = entry
         hidden = hidden + key
         scope.launch {
+            // Another removal may have committed this one before the coroutine started: nothing to show then.
+            if (waiting !== entry) return@launch
             val result = snackbarHost.showSnackbar(message, undoLabel, duration = SnackbarDuration.Short)
             if (waiting !== entry) return@launch
             waiting = null

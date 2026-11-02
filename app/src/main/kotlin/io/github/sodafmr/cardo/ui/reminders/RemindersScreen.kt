@@ -108,7 +108,7 @@ fun RemindersScreen(
 ) {
     val removals = rememberUndoableRemovals(stringResource(R.string.action_undo))
     LaunchedEffect(items) { removals.retain(items.map { it.id }) }
-    val formats = rememberPanelFormats(clock)
+    val formats = rememberPanelFormats(clock, ticking = true)
     val doneMessage = stringResource(R.string.reminders_done_message)
     val deletedMessage = stringResource(R.string.reminders_deleted_message)
     val currentComplete = rememberUpdatedState(onComplete)
@@ -219,7 +219,6 @@ private fun LazyItemScope.ReminderRow(
                 .cardoTile(shape)
                 .semantics(mergeDescendants = true) {
                     customActions = listOf(
-                        CustomAccessibilityAction(markDone) { scope.launch { state.dismiss(SwipeToDismissBoxValue.StartToEnd) }; true },
                         CustomAccessibilityAction(delete) { scope.launch { state.dismiss(SwipeToDismissBoxValue.EndToStart) }; true },
                     )
                 }

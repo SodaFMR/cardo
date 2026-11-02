@@ -22,6 +22,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.Stable
@@ -52,6 +56,7 @@ import io.github.sodafmr.cardo.brain.schema.MessagingApp
 import io.github.sodafmr.cardo.brain.schema.NumberLabel
 import io.github.sodafmr.cardo.ui.theme.CardoColors
 import io.github.sodafmr.cardo.ui.theme.Figtree
+import kotlinx.coroutines.delay
 import java.time.Clock
 import java.time.Duration
 import java.time.LocalDate
@@ -377,11 +382,22 @@ internal class PanelFormats(private val res: Resources, val locale: Locale, val 
 
 /** [PanelFormats] for the current language, the user's 12/24-hour setting and [clock]'s now ([LocalPanelClock] by default). */
 @Composable
-internal fun rememberPanelFormats(clock: Clock = LocalPanelClock.current): PanelFormats {
+internal fun rememberPanelFormats(clock: Clock = LocalPanelClock.current, ticking: Boolean = false): PanelFormats {
     val context = LocalContext.current
     val resources = LocalResources.current
     val locale = LocalConfiguration.current.locales[0]
     val is24 = DateFormat.is24HourFormat(context)
-    val now = remember(clock) { LocalDateTime.now(clock) }
+    // Screens that stay open (reminders, notes) pass ticking = true so "Today" moves on at midnight.
+    var tick by remember(clock) { mutableIntStateOf(0) }
+    if (ticking) {
+        LaunchedEffect(clock) {
+            while (true) {
+                val n = LocalDateTime.now(clock)
+                delay(Duration.between(n, n.truncatedTo(ChronoUnit.MINUTES).plusMinutes(1)).toMillis().coerceAtLeast(1))
+                tick++
+            }
+        }
+    }
+    val now = remember(clock, tick) { LocalDateTime.now(clock) }
     return remember(resources, locale, is24, now) { PanelFormats(resources, locale, is24, now) }
 }
