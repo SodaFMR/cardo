@@ -1,0 +1,408 @@
+Call mom
+Call mom on speaker
+Call my dad on his mobile
+Call Sarah at work
+Phone my sister
+Give John a call
+Call Dr. Patel
+Call the dentist
+Call my wife on her home number
+Ring my brother
+Call back
+Call him back
+Redial the last number
+Call the last number again
+Who called me?
+Who called me last?
+Did I miss any calls?
+Show me my missed calls
+Call 555 0132
+Call the number 6 5 5 5 0 1 4 8
+Dial 911
+Put it on speaker
+Turn on speakerphone
+Call Mike on speaker
+Call Grandma on her mobile
+Make a call to Emily
+I want to call Alex
+Can you call Lucy for me?
+Call Pedro at home
+Call the pharmacy
+Hang up
+Text Ana I'm running late
+Send a message to Dad saying I'll be home at eight
+Tell Sarah I'm on my way
+Text mom happy birthday
+Message John that the meeting is moved to three
+Send Emily a text saying thanks for dinner
+Text my wife I love you
+Text Mike are you coming tonight
+Send a text to Laura saying I'm outside
+Write to Pedro that I can't make it
+Read my messages
+Read my new messages
+Do I have any new messages?
+Read my texts
+What did Sarah text me?
+Read the last message from Dad
+Reply yes
+Reply I'll call you later
+Reply to Mark saying sounds good
+Answer her with okay
+Send it
+Yes, send it
+Don't send it
+Change the message
+Read it back to me
+Read that again
+Send a WhatsApp message to Lucy saying I'm here
+WhatsApp mom that I'll be late
+Message Carlos on WhatsApp saying see you at seven
+Send a Telegram message to Anna saying thanks
+Tell Peter on Signal that I'm leaving now
+Do I have any WhatsApp messages?
+Read my WhatsApp messages
+Reply on WhatsApp saying I'm on my way
+Write an email to my boss
+Compose an email to Sarah about the budget
+Send an email to Mark saying the report is ready
+New email to HR
+Email Dad the photos
+Wake me up at 7 tomorrow
+Wake me up at six thirty
+Set an alarm for 6 a.m.
+Set an alarm for 7:15 tomorrow
+Set an alarm for half past five
+Set an alarm for 8 on weekdays
+Set an alarm every Monday at 9
+Set a recurring alarm for 6:45 every weekday
+Set an alarm called gym for 5 p.m.
+Set an alarm labeled work for 7:30
+Alarm for 10 p.m. tonight
+Create an alarm for noon
+Wake me up in 8 hours
+Show my alarms
+What alarms do I have?
+When is my next alarm?
+When does my alarm go off?
+Turn off my 7 a.m. alarm
+Delete all my alarms
+Cancel the alarm for tomorrow
+Disable the gym alarm
+Set a timer for 10 minutes
+Set a timer for five minutes
+Timer for 20 minutes
+Start a timer for an hour and a half
+Set a timer for 45 seconds
+Set a 3 minute timer
+Set a timer for 2 hours
+Set a timer called pasta for 12 minutes
+Start a 15 minute timer for the laundry
+How much time is left on the timer?
+Show my timers
+Cancel the timer
+Stop the timer
+Pause the timer
+Resume the timer
+Start the stopwatch
+Stop the stopwatch
+Reset the stopwatch
+Remind me at 5 to buy milk
+Remind me tomorrow to call Pedro
+Remind me to take out the trash tonight
+Remind me in 20 minutes to check the oven
+Remind me at 9 a.m. to send the invoice
+Remind me on Friday to pay the rent
+Remind me to water the plants every Sunday
+Remind me in an hour to call the bank
+Remind me tomorrow morning to bring my umbrella
+Remind me to pick up the kids at 3:30
+Remind me next Monday about the dentist
+Remind me this evening to call Grandma
+Set a reminder to buy flowers at 4
+Create a reminder to renew my passport
+Add a reminder to feed the cat at 6
+Show my reminders
+What are my reminders?
+List my reminders for today
+What reminders do I have tomorrow?
+Delete my reminder about milk
+Cancel the reminder to call Pedro
+Mark the reminder as done
+Snooze the reminder for 10 minutes
+Snooze it for an hour
+Make a note
+Note that the wifi code is 1234
+Take a note: buy eggs and bread
+Create a note called shopping list
+Write down that the parking spot is B12
+Jot down my locker combination is 4 7 2
+Add a note saying call the plumber on Monday
+Save a note: the meeting is at ten
+Note to self, bring the charger
+New note about the trip to Lisbon
+Make a note that Anna's birthday is on the 14th
+Open my notes
+Show my notes
+Open the shopping list note
+Read my last note
+What did I write in my last note?
+Create an event for dinner with Maria on Friday at 8
+Add a meeting with Tom tomorrow at 10
+Schedule a dentist appointment on Tuesday at 4 p.m.
+Put lunch with Dad on my calendar for Sunday at 1
+Create a calendar event called team sync at 2 p.m.
+Add a birthday party for Lucy on Saturday at 6
+New event: doctor, Thursday at 9:30
+Schedule a call with the client next Wednesday at 11
+Add a reminder to my calendar for the school play on the 20th
+What do I have tomorrow?
+What do I have today?
+What's on my calendar today?
+What's on my schedule tomorrow?
+What's on my agenda for Friday?
+When is my next meeting?
+What's my next appointment?
+Do I have anything this afternoon?
+Am I free on Saturday?
+What do I have on Monday morning?
+What events do I have this week?
+Show my calendar for tomorrow
+Open Spotify
+Open the camera
+Launch YouTube
+Open Maps
+Open WhatsApp
+Open Gmail
+Open Chrome
+Start Instagram
+Open the calculator
+Open my settings
+Open the app store
+Open Netflix
+Open Telegram
+Go to my photos
+Open the clock app
+Open Google Photos
+Open the weather app
+Open Uber
+Launch Signal
+Open Duolingo
+Open Waze
+Open the files app
+Take a photo
+Take a selfie
+Take a picture
+Record a video
+Start recording a video
+Make a selfie
+Open the front camera
+Turn on the flashlight
+Turn off the flashlight
+Flashlight on
+Switch off the torch
+Turn the torch on
+Turn up the volume
+Turn the volume down
+Volume up
+Volume down
+Set the volume to 50 percent
+Set the volume to maximum
+Max volume
+Mute the volume
+Mute my phone
+Unmute the phone
+Set the ringer volume to 30 percent
+Turn the media volume up
+Lower the alarm volume
+Set the alarm volume to half
+Put the phone on silent
+Put my phone on vibrate
+Set the phone to normal mode
+Switch to silent mode
+Turn on vibrate mode
+Turn on Do Not Disturb
+Turn off Do Not Disturb
+Enable Do Not Disturb
+Disable Do Not Disturb
+Do not disturb on
+Turn on do not disturb until 8 a.m.
+Turn the brightness up
+Make the screen brighter
+Dim the screen
+Set brightness to 20 percent
+Set the brightness to maximum
+Lower the brightness
+What's my battery level?
+How much battery do I have left?
+What's my battery percentage?
+How's my battery?
+Is my phone charging?
+Turn off Wi-Fi
+Turn on Wi-Fi
+Turn on Bluetooth
+Turn off Bluetooth
+Enable Wi-Fi
+Disable Bluetooth
+Turn on mobile data
+Turn off mobile data
+Turn on airplane mode
+Turn off airplane mode
+Enable flight mode
+Turn on dark mode
+Switch to dark mode
+Turn off dark mode
+Turn on battery saver
+Enable power saving mode
+Turn off battery saver
+Turn on location
+Turn off location services
+Turn on NFC
+Disable NFC
+Open the Wi-Fi settings
+Open Bluetooth settings
+Connect to a Wi-Fi network
+Pause the music
+Play the music
+Resume the music
+Next song
+Skip this song
+Skip
+Previous song
+Play the previous track
+Stop the music
+Stop playing
+Play something by Coldplay
+Play Taylor Swift on Spotify
+Play my workout playlist
+Put on some jazz
+Play Bohemian Rhapsody
+Play the album Rumours
+Play lo-fi beats on Spotify
+Play some relaxing music
+Play my Discover Weekly on Spotify
+Play the new album by Adele
+Play podcasts
+Pause
+Resume
+What's playing?
+Shuffle my playlist
+What time is it?
+What's the time?
+What time is it in Tokyo?
+What time is it in New York?
+What's the time in London right now?
+What time is it in Sydney?
+What's today's date?
+What day is it today?
+What day of the week is it?
+What's the date tomorrow?
+What day is Christmas this year?
+What day of the week is the 25th?
+What's 15% of 80?
+What's 20 percent of 150?
+How much is 12 times 13?
+What's 144 divided by 12?
+What's the square root of 169?
+What's 2 to the power of 10?
+What is 7 squared?
+What's 18 plus 27?
+What's 100 minus 37?
+Calculate 15 percent tip on 64 dollars
+Split 90 dollars between 4 people
+What's 3 cubed?
+How many centimeters are in 5 inches?
+Convert 10 miles to kilometers
+Convert 100 degrees Fahrenheit to Celsius
+How many ounces are in a pound?
+Convert 5 kilograms to pounds
+How many liters are in a gallon?
+How many feet are in a mile?
+Convert 30 degrees Celsius to Fahrenheit
+How many tablespoons are in a cup?
+How many minutes are in 3 hours?
+Convert 50 euros to dollars
+How many meters is 100 yards?
+What's the weather in Madrid?
+What's the weather like today?
+Will it rain tomorrow?
+What's the forecast for this weekend?
+How cold is it outside?
+Do I need an umbrella today?
+What's the weather in Paris tomorrow?
+Search the web for best pizza near me
+Search for a recipe for pancakes
+Google how to tie a tie
+Look up the capital of Australia
+Who won the Lakers game last night?
+What's the score of the Real Madrid game?
+When is the next Formula 1 race?
+Who is the president of France?
+How tall is Mount Everest?
+How old is Tom Hanks?
+What's the exchange rate from dollars to euros?
+How much is a euro in pounds?
+What's the dollar worth in yen?
+What's the price of Bitcoin?
+Find a pharmacy near me
+Find coffee shops nearby
+Show me Italian restaurants nearby
+Where is the nearest gas station?
+Search maps for the Eiffel Tower
+Find a supermarket near here
+Navigate home
+Give me directions to the airport
+Directions to 221 Baker Street
+How do I get to the train station?
+How long does it take to walk to the park?
+Take me to work by public transit
+Drive to Grandma's house
+Walking directions to the museum
+How far is it to Barcelona?
+What's the traffic like on the way home?
+Show me the route to the hospital
+Show me bus routes to downtown
+Cancel
+Never mind
+Forget it
+Stop
+Cancel that
+No, cancel
+Yes
+No
+Yes, please
+Say that again
+Repeat that
+What did you say?
+What can you do?
+What can I ask you?
+Help
+Who are you?
+What's your name?
+Thank you
+Thanks
+Hello
+Hi there
+Good morning
+Good night
+How are you?
+Tell me a joke
+Are you listening?
+What's up?
+You're awesome
+Never mind, I changed my mind
+Not that one
+The second one
+The first one
+Mobile
+Work
+Home
+Do it again
+Undo that
+Try again
+Make it louder
+Turn it off
+Turn it on
+Open it
+Call him
+Tell her I'll be late
