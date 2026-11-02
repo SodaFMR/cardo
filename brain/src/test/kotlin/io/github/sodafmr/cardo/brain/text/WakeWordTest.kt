@@ -82,11 +82,47 @@ class WakeWordTest {
     }
 
     @Test
-    fun preferredPartialsAreWholeWordsOnly() {
+    fun wholeWordMatchingOnly() {
         assertNull(WakeWord.leading("hey cardos"))
         assertNull(WakeWord.leading("hey"))
         assertNull(WakeWord.leading(""))
         assertNull(WakeWord.leading("car dos"))
         assertNull(WakeWord.leading("okcardo"))
+    }
+
+    @Test
+    fun accentsAreIgnoredOnEveryToken() {
+        for ((input, variant) in listOf(
+            "oye cardó pon una alarma" to "oye cardó",
+            "hey cardó" to "hey cardó",
+            "cárdo hola" to "cárdo",
+            "hey cardò hola" to "hey cardò",
+            "ok cardó llama a ana" to "ok cardó",
+            "óye cardo hola" to "óye cardo",
+            "car dó hola" to "car dó",
+            "kárdo" to "kárdo",
+        )) {
+            val m = WakeWord.leading(input)
+            assertNotNull(m, input)
+            assertEquals(variant, m!!.variant, input)
+            assertEquals(variant.length, m.endIndex, input)
+        }
+        assertEquals("pon una alarma", WakeWord.strip("oye cardó pon una alarma"))
+        assertEquals("hola", WakeWord.strip("hey cardò hola"))
+    }
+
+    @Test
+    fun accentFoldingDoesNotLoosenWholeWordRule() {
+        for (s in listOf("ricardo", "ricardó hola", "cardó's", "cardo's", "cardós", "cardos", "hey cardós", "cardó-x", "oye cardo-x")) {
+            assertNull(WakeWord.leading(s), s)
+            assertEquals(s, WakeWord.strip(s))
+        }
+    }
+
+    @Test
+    fun prefixAloneOrDoubledDoesNotMatch() {
+        assertNull(WakeWord.leading("oye"))
+        assertNull(WakeWord.leading("oye hola cardo"))
+        assertNull(WakeWord.leading("hey hey cardo"))
     }
 }

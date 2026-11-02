@@ -15,6 +15,11 @@ class FoldTest {
     }
 
     @Test
+    fun foldsUncomposedMarksFromLowercasedDottedI() {
+        assertEquals("istanbul", Fold.key("İstanbul"))
+    }
+
+    @Test
     fun removesApostrophesAndHyphens() {
         assertEquals("obrien", Fold.key("O'Brien"))
         assertEquals("obrien", Fold.key("O’Brien"))
