@@ -1,0 +1,39 @@
+package io.github.sodafmr.cardo.ui.panel.cards
+
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
+import io.github.sodafmr.cardo.R
+import io.github.sodafmr.cardo.brain.schema.Card
+import io.github.sodafmr.cardo.ui.panel.PanelIcons
+
+/** A calculation, calculator-style: the expression small and the result large, both right-aligned. */
+@Composable
+fun CalcCard(card: Card.Calc, modifier: Modifier = Modifier) {
+    PanelCard(modifier) {
+        CardHeader(PanelIcons.Calculate, stringResource(R.string.card_calculator))
+        Text(
+            card.expression,
+            style = PanelType.Title.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, textAlign = TextAlign.End),
+            color = PanelPalette.Secondary,
+            maxLines = 3,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        // Long results shrink to fit one line instead of wrapping mid-number.
+        BasicText(
+            "= " + card.result,
+            style = PanelType.Big.copy(color = PanelPalette.Text, textAlign = TextAlign.End),
+            maxLines = 1,
+            autoSize = TextAutoSize.StepBased(minFontSize = 20.sp, maxFontSize = PanelType.Big.fontSize),
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}

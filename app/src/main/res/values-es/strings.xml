@@ -1,4 +1,87 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Cardo</string>
+
+    <!-- Assistant panel: controls -->
+    <string name="panel_type_to_cardo">Escribir a Cardo</string>
+    <string name="panel_close">Cerrar</string>
+    <string name="panel_dismiss">Cerrar Cardo</string>
+    <string name="panel_type_hint">Pregunta a Cardo…</string>
+    <string name="panel_send_typed">Enviar a Cardo</string>
+
+    <!-- Assistant panel: status lines shown when there is nothing else to read -->
+    <string name="panel_listening">Te escucho…</string>
+    <string name="panel_thinking">Pensando…</string>
+    <string name="panel_error">Algo ha fallado. ¿Lo intentamos otra vez?</string>
+
+    <!-- Assistant panel: action buttons -->
+    <string name="action_yes">Sí</string>
+    <string name="action_send">Enviar</string>
+    <string name="action_call">Llamar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_allow_in_settings">Permitir en Ajustes</string>
+    <string name="action_unlock">Desbloquear</string>
+    <string name="action_type">Escribir</string>
+
+    <!-- Cards: titles -->
+    <string name="card_timer">Temporizador</string>
+    <string name="card_alarm">Alarma</string>
+    <string name="card_messages">Mensajes</string>
+    <string name="card_reminders">Recordatorios</string>
+    <string name="card_reminder">Recordatorio</string>
+    <string name="card_calls">Llamadas recientes</string>
+    <string name="card_note">Nota</string>
+    <string name="card_note_saved">Guardada</string>
+    <string name="card_calculator">Calculadora</string>
+    <string name="card_choose">Elige una opción</string>
+
+    <!-- Cards: content -->
+    <string name="card_more">+%1$d más</string>
+    <string name="card_timer_of">de %1$s</string>
+    <string name="card_timer_ends">Termina %1$s</string>
+    <string name="card_timer_description">Temporizador, quedan %1$s</string>
+    <string name="card_timer_done">Se acabó el tiempo</string>
+    <string name="card_every_day">Todos los días</string>
+    <string name="card_weekdays">Entre semana</string>
+    <string name="card_weekends">Fines de semana</string>
+    <string name="card_no_number">Sin número guardado</string>
+    <string name="card_message_to">Para %1$s</string>
+    <string name="card_show_more">Ver más</string>
+    <string name="card_show_less">Ver menos</string>
+    <string name="card_show_more_description">Ver el mensaje completo</string>
+    <string name="card_show_less_description">Contraer el mensaje</string>
+    <string name="card_no_messages">No hay mensajes nuevos</string>
+    <string name="card_no_events">No tienes nada en el calendario</string>
+    <string name="card_no_reminders">No hay recordatorios</string>
+    <string name="card_no_calls">No hay llamadas recientes</string>
+    <string name="card_all_day">Todo el día</string>
+    <string name="card_missed">Perdida</string>
+    <string name="card_repeats">Se repite</string>
+    <string name="card_opening">Abriendo %1$s…</string>
+    <string name="card_option_description">Opción %1$d: %2$s</string>
+
+    <!-- Messaging apps without a brand name of their own -->
+    <string name="app_sms">SMS</string>
+    <string name="app_any">Mensajes</string>
+
+    <!-- Phone number labels -->
+    <string name="number_mobile">Móvil</string>
+    <string name="number_home">Casa</string>
+    <string name="number_work">Trabajo</string>
+    <string name="number_other">Otro</string>
+
+    <!-- Dates and durations -->
+    <string name="day_today">Hoy</string>
+    <string name="day_tomorrow">Mañana</string>
+    <string name="day_yesterday">Ayer</string>
+    <string name="day_time">%1$s, %2$s</string>
+    <string name="time_range">%1$s – %2$s</string>
+    <string name="relative_in">en %1$s</string>
+    <string name="relative_ago">hace %1$s</string>
+    <string name="relative_now">ahora</string>
+    <string name="duration_s">%1$d s</string>
+    <string name="duration_min">%1$d min</string>
+    <string name="duration_h">%1$d h</string>
+    <string name="duration_h_min">%1$d h %2$d min</string>
+    <string name="list_separator">" · "</string>
 </resources>

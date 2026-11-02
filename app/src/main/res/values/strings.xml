@@ -1,4 +1,87 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Cardo</string>
+
+    <!-- Assistant panel: controls -->
+    <string name="panel_type_to_cardo">Type to Cardo</string>
+    <string name="panel_close">Close</string>
+    <string name="panel_dismiss">Dismiss Cardo</string>
+    <string name="panel_type_hint">Ask Cardo…</string>
+    <string name="panel_send_typed">Send to Cardo</string>
+
+    <!-- Assistant panel: status lines shown when there is nothing else to read -->
+    <string name="panel_listening">Listening…</string>
+    <string name="panel_thinking">Thinking…</string>
+    <string name="panel_error">Something went wrong. Try again?</string>
+
+    <!-- Assistant panel: action buttons -->
+    <string name="action_yes">Yes</string>
+    <string name="action_send">Send</string>
+    <string name="action_call">Call</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_allow_in_settings">Allow in Settings</string>
+    <string name="action_unlock">Unlock</string>
+    <string name="action_type">Type</string>
+
+    <!-- Cards: titles -->
+    <string name="card_timer">Timer</string>
+    <string name="card_alarm">Alarm</string>
+    <string name="card_messages">Messages</string>
+    <string name="card_reminders">Reminders</string>
+    <string name="card_reminder">Reminder</string>
+    <string name="card_calls">Recent calls</string>
+    <string name="card_note">Note</string>
+    <string name="card_note_saved">Saved</string>
+    <string name="card_calculator">Calculator</string>
+    <string name="card_choose">Choose one</string>
+
+    <!-- Cards: content -->
+    <string name="card_more">+%1$d more</string>
+    <string name="card_timer_of">of %1$s</string>
+    <string name="card_timer_ends">Ends %1$s</string>
+    <string name="card_timer_description">Timer, %1$s left</string>
+    <string name="card_timer_done">Time\'s up</string>
+    <string name="card_every_day">Every day</string>
+    <string name="card_weekdays">Weekdays</string>
+    <string name="card_weekends">Weekends</string>
+    <string name="card_no_number">No number saved</string>
+    <string name="card_message_to">To %1$s</string>
+    <string name="card_show_more">Show more</string>
+    <string name="card_show_less">Show less</string>
+    <string name="card_show_more_description">Show the whole message</string>
+    <string name="card_show_less_description">Collapse the message</string>
+    <string name="card_no_messages">No new messages</string>
+    <string name="card_no_events">Nothing on your calendar</string>
+    <string name="card_no_reminders">No reminders</string>
+    <string name="card_no_calls">No recent calls</string>
+    <string name="card_all_day">All day</string>
+    <string name="card_missed">Missed</string>
+    <string name="card_repeats">Repeats</string>
+    <string name="card_opening">Opening %1$s…</string>
+    <string name="card_option_description">Option %1$d: %2$s</string>
+
+    <!-- Messaging apps without a brand name of their own -->
+    <string name="app_sms">SMS</string>
+    <string name="app_any">Messages</string>
+
+    <!-- Phone number labels -->
+    <string name="number_mobile">Mobile</string>
+    <string name="number_home">Home</string>
+    <string name="number_work">Work</string>
+    <string name="number_other">Other</string>
+
+    <!-- Dates and durations -->
+    <string name="day_today">Today</string>
+    <string name="day_tomorrow">Tomorrow</string>
+    <string name="day_yesterday">Yesterday</string>
+    <string name="day_time">%1$s, %2$s</string>
+    <string name="time_range">%1$s – %2$s</string>
+    <string name="relative_in">in %1$s</string>
+    <string name="relative_ago">%1$s ago</string>
+    <string name="relative_now">now</string>
+    <string name="duration_s">%1$d s</string>
+    <string name="duration_min">%1$d min</string>
+    <string name="duration_h">%1$d h</string>
+    <string name="duration_h_min">%1$d h %2$d min</string>
+    <string name="list_separator">" · "</string>
 </resources>

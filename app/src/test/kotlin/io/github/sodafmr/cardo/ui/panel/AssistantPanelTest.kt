@@ -1,0 +1,350 @@
+package io.github.sodafmr.cardo.ui.panel
+
+import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.height
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.sodafmr.cardo.brain.Lang
+import io.github.sodafmr.cardo.ui.panel.cards.LocalPanelClock
+import io.github.sodafmr.cardo.brain.schema.Card
+import io.github.sodafmr.cardo.brain.schema.DateRange
+import io.github.sodafmr.cardo.brain.schema.Response
+import io.github.sodafmr.cardo.brain.schema.UiAction
+import io.github.sodafmr.cardo.ui.flower.FlowerState
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import java.time.Clock
+import java.time.Duration
+import java.time.Instant
+import java.time.ZoneId
+
+@RunWith(AndroidJUnit4::class)
+@Config(qualifiers = "w411dp-h891dp-xhdpi")
+class AssistantPanelTest {
+    @get:Rule
+    val rule = createAndroidComposeRule<ComponentActivity>()
+
+    private val actions = mutableListOf<UiAction>()
+    private val typed = mutableListOf<String>()
+    private var dismissed = 0
+
+    private fun setPanel(state: PanelUiState, clock: Clock = PanelSamples.clock) {
+        rule.setContent {
+            CompositionLocalProvider(LocalPanelClock provides clock) {
+                Box(Modifier.fillMaxSize()) {
+                    AssistantPanelContent(
+                        state = state,
+                        level = { 0f },
+                        onUiAction = { actions += it },
+                        onTyped = { typed += it },
+                        onDismiss = { dismissed++ },
+                        flowerFrame = ::frameFor,
+                    )
+                }
+            }
+        }
+    }
+
+    private fun result(name: String, lang: Lang = Lang.EN): PanelUiState {
+        val sample = PanelSamples.samples(lang).getValue(name)
+        return PanelUiState(PanelPhase.Result, sample.transcript, PanelSamples.response(lang, sample))
+    }
+
+    // --- actions -----------------------------------------------------------------------------------
+
+    @Test
+    fun confirmOnMessageIsSendAndEmitsConfirm() {
+        setPanel(result("Message"))
+        rule.onNodeWithText("Send").performClick()
+        assertEquals(listOf<UiAction>(UiAction.Confirm), actions)
+    }
+
+    @Test
+    fun confirmOnContactIsCall() {
+        setPanel(result("Contact"))
+        rule.onNodeWithText("Call").performClick()
+        assertEquals(listOf<UiAction>(UiAction.Confirm), actions)
+    }
+
+    @Test
+    fun confirmWithoutContextIsYes() {
+        setPanel(PanelUiState(PanelPhase.Result, "Delete all my reminders", Response("Delete all 3 reminders?", "", Lang.EN, buttons = listOf(UiAction.CancelAction, UiAction.Confirm))))
+        rule.onNodeWithText("Yes").performClick()
+        rule.onNodeWithText("Cancel").performClick()
+        assertEquals(listOf(UiAction.Confirm, UiAction.CancelAction), actions)
+    }
+
+    @Test
+    @Config(qualifiers = "es-rES-w411dp-h891dp-xhdpi")
+    fun spanishConfirmLabels() {
+        setPanel(result("Message", Lang.ES))
+        rule.onNodeWithText("Enviar").assertIsDisplayed()
+        rule.onNodeWithText("Cancelar").assertIsDisplayed()
+    }
+
+    /** The response is shown in its own language even when the phone is set to another one. */
+    @Test
+    fun responseFollowsItsLanguage() {
+        setPanel(result("Contact", Lang.ES))
+        rule.onNodeWithText("Llamar").assertIsDisplayed()
+    }
+
+    @Test
+    fun tappingAChoiceEmitsPick() {
+        val state = result("Choices")
+        setPanel(state)
+        val choice = (state.response!!.card as Card.Choices).options[1]
+        rule.onNodeWithContentDescription("Option 2: Ana García, Work, +34 915 550 123").performClick()
+        assertEquals(listOf<UiAction>(UiAction.Pick(choice)), actions)
+    }
+
+    // --- type bar ----------------------------------------------------------------------------------
+
+    @Test
+    fun keyboardButtonOpensTypeBarAndSubmitsText() {
+        setPanel(PanelUiState(PanelPhase.Listening))
+        rule.onNodeWithTag(PanelTags.TYPE_BAR).assertDoesNotExist()
+        rule.onNodeWithContentDescription("Type to Cardo").performClick()
+        rule.onNodeWithTag(PanelTags.TYPE_BAR).assertIsDisplayed()
+        assertEquals(listOf<UiAction>(UiAction.Type), actions)
+        rule.onNodeWithTag(PanelTags.TYPE_FIELD).performTextInput("hola")
+        rule.onNodeWithContentDescription("Send to Cardo").performClick()
+        assertEquals(listOf("hola"), typed)
+        rule.onNodeWithTag(PanelTags.TYPE_BAR).assertDoesNotExist()
+    }
+
+    @Test
+    fun imeSendSubmitsTrimmedText() {
+        setPanel(PanelUiState(PanelPhase.Listening, typing = true))
+        rule.onNodeWithTag(PanelTags.TYPE_FIELD).performTextInput("  hola  ")
+        rule.onNodeWithTag(PanelTags.TYPE_FIELD).performImeAction()
+        assertEquals(listOf("hola"), typed)
+    }
+
+    @Test
+    fun blankTextIsNotSubmitted() {
+        setPanel(PanelUiState(PanelPhase.Listening, typing = true))
+        rule.onNodeWithTag(PanelTags.TYPE_FIELD).performTextInput("   ")
+        rule.onNodeWithContentDescription("Send to Cardo").performClick()
+        assertTrue(typed.isEmpty())
+    }
+
+    // --- dismissal ---------------------------------------------------------------------------------
+
+    @Test
+    fun tappingTheScrimDismisses() {
+        setPanel(result("Timer"))
+        rule.onNodeWithTag(PanelTags.SCRIM).performTouchInput { click(Offset(centerX, 120f)) }
+        assertEquals(1, dismissed)
+    }
+
+    @Test
+    fun tappingTheCardDoesNotDismiss() {
+        setPanel(result("Note"))
+        rule.onNodeWithText("Saved to your notes.").performClick()
+        assertEquals(0, dismissed)
+    }
+
+    @Test
+    fun closeButtonDismisses() {
+        setPanel(result("Timer"))
+        rule.onNodeWithContentDescription("Close").performClick()
+        assertEquals(1, dismissed)
+    }
+
+    @Test
+    fun backPressDismisses() {
+        setPanel(result("Timer"))
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        rule.waitForIdle()
+        assertEquals(1, dismissed)
+    }
+
+    @Test
+    fun backPressWhileTypingClosesTheTypeBarFirst() {
+        setPanel(PanelUiState(PanelPhase.Listening))
+        rule.onNodeWithContentDescription("Type to Cardo").performClick()
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        rule.waitForIdle()
+        rule.onNodeWithTag(PanelTags.TYPE_BAR).assertDoesNotExist()
+        assertEquals(0, dismissed)
+    }
+
+    // --- cards -------------------------------------------------------------------------------------
+
+    @Test
+    fun eventsShowFiveAndCountTheRest() {
+        setPanel(
+            PanelUiState(
+                PanelPhase.Result, "What do I have this week?",
+                Response("Twelve events.", "", Lang.EN, Card.Events(DateRange(PanelSamples.today, PanelSamples.today.plusDays(2)), PanelSamples.events(12, es = false))),
+            ),
+        )
+        rule.onNodeWithText("+7 more").assertExists()
+    }
+
+    @Test
+    fun timerCountsDownFromWhenTheCardAppears() {
+        val clock = MutableClock(PanelSamples.clock.instant(), PanelSamples.zone)
+        setPanel(PanelUiState(PanelPhase.Result, "Set a timer", Response("Ten minutes.", "", Lang.EN, Card.Timer(Duration.ofMinutes(10), null))), clock)
+        rule.onNodeWithText("10:00").assertExists()
+        clock.now = clock.now.plusSeconds(65)
+        rule.mainClock.advanceTimeBy(1_100)
+        rule.onNodeWithText("08:55").assertExists()
+        clock.now = clock.now.plusSeconds(600)
+        rule.mainClock.advanceTimeBy(1_100)
+        rule.onNodeWithText("00:00").assertExists()
+    }
+
+    @Test
+    fun longMessageClampsAndExpands() {
+        setPanel(PanelUiState(PanelPhase.Result, "Text Ana", Response("Ready?", "", Lang.EN, Card.Message("Ana", LONG_BODY, io.github.sodafmr.cardo.brain.schema.MessagingApp.SMS))))
+        rule.onNodeWithText("Show more").assertExists()
+        rule.onNodeWithContentDescription("Show the whole message").performClick()
+        rule.onNodeWithText("Show less").assertExists()
+    }
+
+    // --- layout safety (Review Focus 1 and 2) ------------------------------------------------------
+
+    @Test
+    @Config(qualifiers = "w411dp-h891dp-xhdpi", fontScale = 2f)
+    fun hugeContentAtDoubleFontKeepsControlsOnScreen() {
+        setPanel(
+            PanelUiState(
+                PanelPhase.Result,
+                transcript = "Remind me tomorrow morning before I leave for work to pick up the dry cleaning, buy oat milk and bread, call the plumber about the kitchen tap that keeps dripping",
+                response = Response(
+                    "You have twelve events over the next three days.", "", Lang.EN,
+                    Card.Events(DateRange(PanelSamples.today, PanelSamples.today.plusDays(2)), PanelSamples.events(12, es = false)),
+                    listOf(UiAction.CancelAction, UiAction.Confirm),
+                ),
+            ),
+        )
+        val screen = rule.onRoot().getUnclippedBoundsInRoot().height
+        listOf(
+            rule.onNodeWithContentDescription("Close"),
+            rule.onNodeWithContentDescription("Type to Cardo"),
+            rule.onNodeWithText("Yes"),
+            rule.onNodeWithTag(PanelTags.FLOWER),
+        ).forEach { node ->
+            node.assertIsDisplayed()
+            val bounds = node.getUnclippedBoundsInRoot()
+            assertTrue("$bounds must be inside the screen", bounds.top >= androidx.compose.ui.unit.Dp(0f) && bounds.bottom <= screen)
+        }
+        val content = rule.onNodeWithTag(PanelTags.CONTENT).getUnclippedBoundsInRoot()
+        // One pixel of rounding either way (75% of 891 dp is 1336.5 px at xhdpi).
+        assertTrue("content ${content.height} must not exceed 75% of $screen", content.height <= screen * 0.75f + 1.dp)
+    }
+
+    // --- flower --------------------------------------------------------------------------------------
+
+    @Test
+    fun phasesMapToFlowerStates() {
+        assertEquals(FlowerState.Dismiss, PanelPhase.Hidden.toFlower())
+        assertEquals(FlowerState.Listening, PanelPhase.Listening.toFlower())
+        assertEquals(FlowerState.Thinking, PanelPhase.Thinking.toFlower())
+        assertEquals(FlowerState.Speaking, PanelPhase.Speaking.toFlower())
+        assertEquals(FlowerState.Appear, PanelPhase.Result.toFlower())
+        assertEquals(FlowerState.Error, PanelPhase.Error.toFlower())
+    }
+
+    /** Each successPulse increment plays Success once, then the flower settles back to the phase's own state. */
+    @Test
+    fun successPulsePlaysSuccessThenSettles() {
+        var pulse by mutableIntStateOf(0)
+        var phase by mutableStateOf(PanelPhase.Thinking)
+        val seen = mutableListOf<FlowerState>()
+        rule.setContent {
+            val flower = rememberPanelFlowerState(phase, pulse, typing = false)
+            SideEffect { if (seen.lastOrNull() != flower) seen += flower }
+        }
+        rule.runOnIdle {
+            phase = PanelPhase.Result
+            pulse = 1
+        }
+        rule.waitForIdle()
+        assertEquals(FlowerState.Success, seen.last())
+        rule.mainClock.advanceTimeBy(SUCCESS_HOLD_MS + 100)
+        assertEquals(FlowerState.Appear, seen.last())
+        // A second pulse plays it again.
+        rule.runOnIdle { pulse = 2 }
+        rule.waitForIdle()
+        assertEquals(FlowerState.Success, seen.last())
+        rule.mainClock.advanceTimeBy(SUCCESS_HOLD_MS + 100)
+        assertEquals(listOf(FlowerState.Thinking, FlowerState.Success, FlowerState.Appear, FlowerState.Success, FlowerState.Appear), seen)
+    }
+
+    /** A pulse while Success is still playing restarts it: one frame of the base state, then Success again. */
+    @Test
+    fun aPulseDuringSuccessReplaysIt() {
+        var pulse by mutableIntStateOf(0)
+        val seen = mutableListOf<FlowerState>()
+        rule.setContent {
+            val flower = rememberPanelFlowerState(PanelPhase.Result, pulse, typing = false)
+            SideEffect { if (seen.lastOrNull() != flower) seen += flower }
+        }
+        rule.runOnIdle { pulse = 1 }
+        rule.waitForIdle()
+        rule.mainClock.advanceTimeBy(300)
+        rule.runOnIdle { pulse = 2 }
+        rule.waitForIdle()
+        rule.mainClock.advanceTimeBy(100)
+        assertEquals(listOf(FlowerState.Appear, FlowerState.Success, FlowerState.Appear, FlowerState.Success), seen)
+        rule.mainClock.advanceTimeBy(SUCCESS_HOLD_MS)
+        assertEquals(FlowerState.Appear, seen.last())
+    }
+
+    @Test
+    fun aPulseAlreadyCountedWhenThePanelOpensDoesNotReplay() {
+        val seen = mutableListOf<FlowerState>()
+        rule.setContent {
+            val flower = rememberPanelFlowerState(PanelPhase.Result, successPulse = 4, typing = false)
+            SideEffect { if (seen.lastOrNull() != flower) seen += flower }
+        }
+        rule.waitForIdle()
+        assertEquals(listOf(FlowerState.Appear), seen)
+    }
+
+    @Test
+    fun typingLowersTheFlower() {
+        val seen = mutableListOf<FlowerState>()
+        rule.setContent {
+            val flower = rememberPanelFlowerState(PanelPhase.Listening, successPulse = 0, typing = true)
+            SideEffect { seen += flower }
+        }
+        rule.waitForIdle()
+        assertEquals(FlowerState.Dismiss, seen.last())
+    }
+}
+
+private class MutableClock(var now: Instant, private val zone: ZoneId) : Clock() {
+    override fun getZone(): ZoneId = zone
+    override fun withZone(zone: ZoneId): Clock = MutableClock(now, zone)
+    override fun instant(): Instant = now
+}
