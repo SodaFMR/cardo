@@ -67,6 +67,7 @@
 {"text": "eh llama a Yolanda porfa", "intent": "call.contact", "slots": [{"type": "contact", "text": "Yolanda"}]}
 {"text": "call a mi madre", "intent": "call.contact", "slots": [{"type": "contact", "text": "madre"}]}
 {"text": "llama a mi compadre al celular", "intent": "call.contact", "slots": [{"type": "contact", "text": "compadre"}, {"type": "number_label", "text": "celular"}]}
+{"text": "llama a mom", "intent": "call.contact", "slots": [{"type": "contact", "text": "mom"}]}
 {"text": "Llama al 612 345 678", "intent": "call.number", "slots": [{"type": "phone_number", "text": "612 345 678"}]}
 {"text": "llama al 612345678", "intent": "call.number", "slots": [{"type": "phone_number", "text": "612345678"}]}
 {"text": "Marca el 112", "intent": "call.number", "slots": [{"type": "phone_number", "text": "112"}]}
@@ -324,7 +325,7 @@
 {"text": "envía un mensaje al 644 332 211: estoy esperando en la entrada", "intent": "message.send", "slots": [{"type": "phone_number", "text": "644 332 211"}, {"type": "message_body", "text": "estoy esperando en la entrada"}]}
 {"text": "escríbele a abuela que la voy a visitar el sábado", "intent": "message.send", "slots": [{"type": "contact", "text": "abuela"}, {"type": "message_body", "text": "la voy a visitar el sábado"}]}
 {"text": "dile a Beto que ya estoy en la oficina", "intent": "message.send", "slots": [{"type": "contact", "text": "Beto"}, {"type": "message_body", "text": "ya estoy en la oficina"}]}
-{"text": "mensaje a Mireia diciendo compra leche porfa", "intent": "message.send", "slots": [{"type": "contact", "text": "Mireia"}, {"type": "message_body", "text": "compra leche porfa"}]}
+{"text": "mensaje a Mireia diciendo compra leche porfa", "intent": "message.send", "slots": [{"type": "contact", "text": "Mireia"}, {"type": "message_body", "text": "compra leche"}]}
 {"text": "dile a andrés vale", "intent": "message.send", "slots": [{"type": "contact", "text": "andrés"}, {"type": "message_body", "text": "vale"}]}
 {"text": "manda un mensaje a Alba diciendo que ya estoy en el tren y llego sobre las ocho", "intent": "message.send", "slots": [{"type": "contact", "text": "Alba"}, {"type": "message_body", "text": "ya estoy en el tren y llego sobre las ocho"}]}
 {"text": "dile a Toni que se traiga el balón", "intent": "message.send", "slots": [{"type": "contact", "text": "Toni"}, {"type": "message_body", "text": "se traiga el balón"}]}
@@ -337,6 +338,14 @@
 {"text": "escríbele a Cristina que gracias por la cena de ayer, estuvo todo buenísimo", "intent": "message.send", "slots": [{"type": "contact", "text": "Cristina"}, {"type": "message_body", "text": "gracias por la cena de ayer, estuvo todo buenísimo"}]}
 {"text": "dile a Tomás que mañana hay reunión a las diez y que no se olvide del informe", "intent": "message.send", "slots": [{"type": "contact", "text": "Tomás"}, {"type": "message_body", "text": "mañana hay reunión a las diez y que no se olvide del informe"}]}
 {"text": "dile al portero que subo ahora", "intent": "message.send", "slots": [{"type": "contact", "text": "portero"}, {"type": "message_body", "text": "subo ahora"}]}
+{"text": "mándale un wasap a mi hermano dani diciendo que llego como media hora tarde porque el tren se ha quedado parado a las afueras y que le diga a mamá que no me espere para cenar que me guarde un plato y me lo caliento cuando llegue", "intent": "message.send", "slots": [{"type": "messaging_app", "text": "wasap"}, {"type": "contact", "text": "hermano dani"}, {"type": "message_body", "text": "llego como media hora tarde porque el tren se ha quedado parado a las afueras y que le diga a mamá que no me espere para cenar que me guarde un plato y me lo caliento cuando llegue"}]}
+{"text": "escríbele a marisol por telegram y dile que la reunión con el cliente se ha movido al jueves a las diez en la sala grande y que por favor traiga el contrato firmado y el presupuesto actualizado porque quieren repasar las cifras con calma", "intent": "message.send", "slots": [{"type": "contact", "text": "marisol"}, {"type": "messaging_app", "text": "telegram"}, {"type": "message_body", "text": "la reunión con el cliente se ha movido al jueves a las diez en la sala grande y que por favor traiga el contrato firmado y el presupuesto actualizado porque quieren repasar las cifras con calma"}]}
+{"text": "dile a la abuela rosa que he llamado a la farmacia y su receta ya está lista pero cierran a las seis los sábados así que alguien tiene que pasarse esta tarde o tendrá que esperar hasta el lunes y yo no puedo ir", "intent": "message.send", "slots": [{"type": "contact", "text": "abuela rosa"}, {"type": "message_body", "text": "he llamado a la farmacia y su receta ya está lista pero cierran a las seis los sábados así que alguien tiene que pasarse esta tarde o tendrá que esperar hasta el lunes y yo no puedo ir"}]}
+{"text": "manda un mensaje a miguel que dice oye tío estuve viendo el piso ayer y la verdad es que está muy bien pero el dueño pide dos meses de fianza más el primero así que avísame si todavía quieres venir a verlo conmigo el viernes", "intent": "message.send", "slots": [{"type": "contact", "text": "miguel"}, {"type": "message_body", "text": "oye tío estuve viendo el piso ayer y la verdad es que está muy bien pero el dueño pide dos meses de fianza más el primero así que avísame si todavía quieres venir a verlo conmigo el viernes"}]}
+{"text": "pregúntale a tomás si puede recoger a los niños del colegio hoy porque mi reunión se está alargando y no voy a salir antes de las siete y media y si no puede que llame a su hermana a ver si ella está libre", "intent": "message.send", "slots": [{"type": "contact", "text": "tomás"}, {"type": "message_body", "text": "si puede recoger a los niños del colegio hoy porque mi reunión se está alargando y no voy a salir antes de las siete y media y si no puede que llame a su hermana a ver si ella está libre"}]}
+{"text": "eh dile a mi hermana lucía que la cena es a las ocho esta noche y que traiga el vino y el postre pero que esta vez no traiga al perro por favor", "intent": "message.send", "slots": [{"type": "contact", "text": "hermana lucía"}, {"type": "message_body", "text": "la cena es a las ocho esta noche y que traiga el vino y el postre pero que esta vez no traiga al perro"}]}
+{"text": "manda un whatsapp to John que llego tarde", "intent": "message.send", "slots": [{"type": "messaging_app", "text": "whatsapp"}, {"type": "contact", "text": "john"}, {"type": "message_body", "text": "llego tarde"}]}
+{"text": "dile a Laura que ya estoy outside", "intent": "message.send", "slots": [{"type": "contact", "text": "laura"}, {"type": "message_body", "text": "ya estoy outside"}]}
 {"text": "Léeme los mensajes", "intent": "message.read", "slots": []}
 {"text": "¿Tengo mensajes nuevos?", "intent": "message.read", "slots": []}
 {"text": "léeme los wasaps de Pedro", "intent": "message.read", "slots": [{"type": "messaging_app", "text": "wasaps"}, {"type": "contact", "text": "Pedro"}]}
@@ -401,6 +410,7 @@
 {"text": "léeme lo último que me ha dicho mi marido", "intent": "message.read", "slots": [{"type": "contact", "text": "marido"}]}
 {"text": "lee los mensajes que me han llegado", "intent": "message.read", "slots": []}
 {"text": "mensajes de Pedro", "intent": "message.read", "slots": [{"type": "contact", "text": "Pedro"}]}
+{"text": "léeme los messages nuevos", "intent": "message.read", "slots": []}
 {"text": "Contéstale que voy para allá", "intent": "message.reply", "slots": [{"type": "message_body", "text": "voy para allá"}]}
 {"text": "responde que sí", "intent": "message.reply", "slots": [{"type": "message_body", "text": "sí"}]}
 {"text": "Contesta diciendo que ahora no puedo", "intent": "message.reply", "slots": [{"type": "message_body", "text": "ahora no puedo"}]}
@@ -408,17 +418,17 @@
 {"text": "Responde okey nos vemos luego", "intent": "message.reply", "slots": [{"type": "message_body", "text": "okey nos vemos luego"}]}
 {"text": "contéstale estoy conduciendo, te llamo luego", "intent": "message.reply", "slots": [{"type": "message_body", "text": "estoy conduciendo, te llamo luego"}]}
 {"text": "Contesta que llego en diez minutos", "intent": "message.reply", "slots": [{"type": "message_body", "text": "llego en diez minutos"}]}
-{"text": "responde diciendo perfecto, gracias", "intent": "message.reply", "slots": [{"type": "message_body", "text": "perfecto, gracias"}]}
+{"text": "responde diciendo perfecto, gracias", "intent": "message.reply", "slots": [{"type": "message_body", "text": "perfecto"}]}
 {"text": "oye contéstale que sí, mañana a las cinco me va bien", "intent": "message.reply", "slots": [{"type": "message_body", "text": "sí, mañana a las cinco me va bien"}]}
 {"text": "respóndele que no puedo ir esta noche pero me encantaría quedar la semana que viene, dime qué día te va mejor", "intent": "message.reply", "slots": [{"type": "message_body", "text": "no puedo ir esta noche pero me encantaría quedar la semana que viene, dime qué día te va mejor"}]}
 {"text": "contesta dale", "intent": "message.reply", "slots": [{"type": "message_body", "text": "dale"}]}
 {"text": "Contéstale jajaja qué bueno", "intent": "message.reply", "slots": [{"type": "message_body", "text": "jajaja qué bueno"}]}
-{"text": "responde que ya lo tengo, gracias", "intent": "message.reply", "slots": [{"type": "message_body", "text": "ya lo tengo, gracias"}]}
+{"text": "responde que ya lo tengo, gracias", "intent": "message.reply", "slots": [{"type": "message_body", "text": "ya lo tengo"}]}
 {"text": "responde con el mensaje llámame luego", "intent": "message.reply", "slots": [{"type": "message_body", "text": "llámame luego"}]}
 {"text": "contéstale diciendo que estoy en una reunión", "intent": "message.reply", "slots": [{"type": "message_body", "text": "estoy en una reunión"}]}
 {"text": "respóndele a qué hora", "intent": "message.reply", "slots": [{"type": "message_body", "text": "a qué hora"}]}
 {"text": "este contéstale que sí", "intent": "message.reply", "slots": [{"type": "message_body", "text": "sí"}]}
-{"text": "responde no, gracias", "intent": "message.reply", "slots": [{"type": "message_body", "text": "no, gracias"}]}
+{"text": "responde no, gracias", "intent": "message.reply", "slots": [{"type": "message_body", "text": "no"}]}
 {"text": "contesta que el jueves me viene mejor", "intent": "message.reply", "slots": [{"type": "message_body", "text": "el jueves me viene mejor"}]}
 {"text": "respóndele diciendo yo también te quiero", "intent": "message.reply", "slots": [{"type": "message_body", "text": "yo también te quiero"}]}
 {"text": "contéstale que estoy en el gimnasio y luego voy a casa a ducharme", "intent": "message.reply", "slots": [{"type": "message_body", "text": "estoy en el gimnasio y luego voy a casa a ducharme"}]}
@@ -431,7 +441,7 @@
 {"text": "contesta felicidades a ti también", "intent": "message.reply", "slots": [{"type": "message_body", "text": "felicidades a ti también"}]}
 {"text": "responde diciendo que todavía no sé", "intent": "message.reply", "slots": [{"type": "message_body", "text": "todavía no sé"}]}
 {"text": "contéstale vale perfecto", "intent": "message.reply", "slots": [{"type": "message_body", "text": "vale perfecto"}]}
-{"text": "responde que sí por favor", "intent": "message.reply", "slots": [{"type": "message_body", "text": "sí por favor"}]}
+{"text": "responde que sí por favor", "intent": "message.reply", "slots": [{"type": "message_body", "text": "sí"}]}
 {"text": "contesta diciendo que ahora no puedo hablar", "intent": "message.reply", "slots": [{"type": "message_body", "text": "ahora no puedo hablar"}]}
 {"text": "respóndele vale perfecto", "intent": "message.reply", "slots": [{"type": "message_body", "text": "vale perfecto"}]}
 {"text": "responde ok nos vemos luego", "intent": "message.reply", "slots": [{"type": "message_body", "text": "ok nos vemos luego"}]}
@@ -467,6 +477,9 @@
 {"text": "contéstale que sí, I'll be there mañana", "intent": "message.reply", "slots": [{"type": "message_body", "text": "sí, I'll be there mañana"}]}
 {"text": "contesta me lo dices luego", "intent": "message.reply", "slots": [{"type": "message_body", "text": "me lo dices luego"}]}
 {"text": "responde diciendo que no puedo, tengo médico", "intent": "message.reply", "slots": [{"type": "message_body", "text": "no puedo, tengo médico"}]}
+{"text": "responde diciendo que lo siento muchísimo por no haber cogido tu llamada antes estaba en plena presentación con todo el equipo pero ya estoy libre así que llámame cuando veas esto o te intento yo en diez minutos", "intent": "message.reply", "slots": [{"type": "message_body", "text": "lo siento muchísimo por no haber cogido tu llamada antes estaba en plena presentación con todo el equipo pero ya estoy libre así que llámame cuando veas esto o te intento yo en diez minutos"}]}
+{"text": "contéstale que me parece genial pero si podemos cambiarlo a las siete porque primero tengo que dejar el coche en el taller y el mecánico me ha dicho que no lo tendrá listo hasta las seis y media como pronto", "intent": "message.reply", "slots": [{"type": "message_body", "text": "me parece genial pero si podemos cambiarlo a las siete porque primero tengo que dejar el coche en el taller y el mecánico me ha dicho que no lo tendrá listo hasta las seis y media como pronto"}]}
+{"text": "responde que sí claro que quiero ir a tu cumpleaños el doce pero igual llego un poco tarde por el turno en el restaurante y llevaré una tarta de esa pastelería que te gusta de camino", "intent": "message.reply", "slots": [{"type": "message_body", "text": "sí claro que quiero ir a tu cumpleaños el doce pero igual llego un poco tarde por el turno en el restaurante y llevaré una tarta de esa pastelería que te gusta de camino"}]}
 {"text": "Escribe un correo a Luis con asunto factura de octubre", "intent": "email.compose", "slots": [{"type": "contact", "text": "Luis"}, {"type": "email_subject", "text": "factura de octubre"}]}
 {"text": "manda un email a mi jefa", "intent": "email.compose", "slots": [{"type": "contact", "text": "jefa"}]}
 {"text": "redacta un correo", "intent": "email.compose", "slots": []}
@@ -508,7 +521,7 @@
 {"text": "envía un email a la doctora ruiz", "intent": "email.compose", "slots": [{"type": "contact", "text": "doctora ruiz"}]}
 {"text": "manda un correo a sofía sobre la cena", "intent": "email.compose", "slots": [{"type": "contact", "text": "sofía"}, {"type": "email_subject", "text": "cena"}]}
 {"text": "oye escribe un correo a jorge", "intent": "email.compose", "slots": [{"type": "contact", "text": "jorge"}]}
-{"text": "redacta un email para mi profesor sobre el examen", "intent": "email.compose", "slots": [{"type": "contact", "text": "profesor"}, {"type": "email_subject", "text": "el examen"}]}
+{"text": "redacta un email para mi profesor sobre el examen", "intent": "email.compose", "slots": [{"type": "contact", "text": "profesor"}, {"type": "email_subject", "text": "examen"}]}
 {"text": "escribe un correo a recursos humanos", "intent": "email.compose", "slots": [{"type": "contact", "text": "recursos humanos"}]}
 {"text": "manda un email al casero diciendo que se ha roto el grifo de la cocina", "intent": "email.compose", "slots": [{"type": "contact", "text": "casero"}, {"type": "message_body", "text": "se ha roto el grifo de la cocina"}]}
 {"text": "abre un correo nuevo para priya", "intent": "email.compose", "slots": [{"type": "contact", "text": "priya"}]}
@@ -527,10 +540,13 @@
 {"text": "escribe un email a álex", "intent": "email.compose", "slots": [{"type": "contact", "text": "álex"}]}
 {"text": "bueno manda un correo a valentina sobre la boda", "intent": "email.compose", "slots": [{"type": "contact", "text": "valentina"}, {"type": "email_subject", "text": "boda"}]}
 {"text": "manda un correo a Elena con asunto presupuesto", "intent": "email.compose", "slots": [{"type": "contact", "text": "Elena"}, {"type": "email_subject", "text": "presupuesto"}]}
-{"text": "escribe un email a la directora sobre mi baja", "intent": "email.compose", "slots": [{"type": "contact", "text": "directora"}, {"type": "email_subject", "text": "mi baja"}]}
+{"text": "escribe un email a la directora sobre mi baja", "intent": "email.compose", "slots": [{"type": "contact", "text": "directora"}, {"type": "email_subject", "text": "baja"}]}
 {"text": "redacta un correo a Paco diciendo que no podré ir a la reunión", "intent": "email.compose", "slots": [{"type": "contact", "text": "Paco"}, {"type": "message_body", "text": "no podré ir a la reunión"}]}
 {"text": "eh escribe un correo a Sergio", "intent": "email.compose", "slots": [{"type": "contact", "text": "Sergio"}]}
 {"text": "manda un email a Carla sobre la boda", "intent": "email.compose", "slots": [{"type": "contact", "text": "Carla"}, {"type": "email_subject", "text": "boda"}]}
+{"text": "redacta un correo para la profesora núñez con asunto prórroga del trabajo de fin de grado y en el cuerpo diciendo que llevo dos semanas con un problema familiar y te agradecería mucho unos días más para entregarlo", "intent": "email.compose", "slots": [{"type": "contact", "text": "profesora núñez"}, {"type": "email_subject", "text": "prórroga del trabajo de fin de grado"}, {"type": "message_body", "text": "llevo dos semanas con un problema familiar y te agradecería mucho unos días más para entregarlo"}]}
+{"text": "manda un email al casero con asunto calefacción rota en el piso cuatro y diciendo que la calefacción lleva apagada desde el domingo por la noche y que hace un frío horrible así que mande a alguien cuanto antes o tendré que llamar al ayuntamiento", "intent": "email.compose", "slots": [{"type": "contact", "text": "casero"}, {"type": "email_subject", "text": "calefacción rota en el piso cuatro"}, {"type": "message_body", "text": "la calefacción lleva apagada desde el domingo por la noche y que hace un frío horrible así que mande a alguien cuanto antes o tendré que llamar al ayuntamiento"}]}
+{"text": "mándale un email a Sandra about el presupuesto", "intent": "email.compose", "slots": [{"type": "contact", "text": "sandra"}, {"type": "email_subject", "text": "presupuesto"}]}
 {"text": "Pon una alarma a las 7.", "intent": "alarm.set", "slots": [{"type": "datetime", "text": "a las 7"}]}
 {"text": "pon una alarma para las siete y media", "intent": "alarm.set", "slots": [{"type": "datetime", "text": "las siete y media"}]}
 {"text": "eh despiértame a las 6:30", "intent": "alarm.set", "slots": [{"type": "datetime", "text": "a las 6:30"}]}
@@ -598,6 +614,7 @@
 {"text": "eh pon una alarma a las ocho y veinte", "intent": "alarm.set", "slots": [{"type": "datetime", "text": "a las ocho y veinte"}]}
 {"text": "pues ponme una alarma a las 6 de la tarde", "intent": "alarm.set", "slots": [{"type": "datetime", "text": "a las 6 de la tarde"}]}
 {"text": "Pon una alarma cada miércoles a las 7:15.", "intent": "alarm.set", "slots": [{"type": "recurrence", "text": "cada miércoles"}, {"type": "datetime", "text": "a las 7:15"}]}
+{"text": "despiértame tomorrow a las siete", "intent": "alarm.set", "slots": [{"type": "datetime", "text": "tomorrow a las siete"}]}
 {"text": "Muéstrame las alarmas.", "intent": "alarm.show", "slots": []}
 {"text": "qué alarmas tengo", "intent": "alarm.show", "slots": []}
 {"text": "eh lista mis alarmas", "intent": "alarm.show", "slots": []}
@@ -789,6 +806,7 @@
 {"text": "pon una cuenta atrás de 2 minutos", "intent": "timer.set", "slots": [{"type": "duration", "text": "2 minutos"}]}
 {"text": "diez minutos", "intent": "timer.set", "slots": [{"type": "duration", "text": "diez minutos"}]}
 {"text": "Temporizador de 13 minutos.", "intent": "timer.set", "slots": [{"type": "duration", "text": "13 minutos"}]}
+{"text": "pon un timer de diez minutos", "intent": "timer.set", "slots": [{"type": "duration", "text": "diez minutos"}]}
 {"text": "¿Cuánto queda para el temporizador de la pasta?", "intent": "timer.show", "slots": []}
 {"text": "qué temporizadores tengo", "intent": "timer.show", "slots": []}
 {"text": "eh cuánto tiempo queda en el temporizador", "intent": "timer.show", "slots": []}
@@ -981,6 +999,7 @@
 {"text": "Pausa cronómetro.", "intent": "stopwatch.stop", "slots": []}
 {"text": "fin del cronómetro", "intent": "stopwatch.stop", "slots": []}
 {"text": "para el cronómetro cuando diga", "intent": "stopwatch.stop", "slots": []}
+{"text": "stop el cronómetro", "intent": "stopwatch.stop", "slots": []}
 {"text": "Recuérdame llamar a mamá mañana a las 5", "intent": "reminder.create", "slots": [{"type": "task", "text": "llamar a mamá"}, {"type": "datetime", "text": "mañana a las 5"}]}
 {"text": "eh recuérdame a las 9 sacar la basura", "intent": "reminder.create", "slots": [{"type": "datetime", "text": "a las 9"}, {"type": "task", "text": "sacar la basura"}]}
 {"text": "Recuérdame dentro de 20 minutos que saque la ropa de la lavadora", "intent": "reminder.create", "slots": [{"type": "datetime", "text": "dentro de 20 minutos"}, {"type": "task", "text": "saque la ropa de la lavadora"}]}
@@ -1045,6 +1064,12 @@
 {"text": "bueno recuérdame más tarde que recoja la ropa de la tintorería", "intent": "reminder.create", "slots": [{"type": "datetime", "text": "más tarde"}, {"type": "task", "text": "recoja la ropa de la tintorería"}]}
 {"text": "Ponme un recordatorio para llamar a Luis mañana a las 12", "intent": "reminder.create", "slots": [{"type": "task", "text": "llamar a Luis"}, {"type": "datetime", "text": "mañana a las 12"}]}
 {"text": "dale recuérdame mañana a las ocho que pase por el súper", "intent": "reminder.create", "slots": [{"type": "datetime", "text": "mañana a las ocho"}, {"type": "task", "text": "pase por el súper"}]}
+{"text": "recuérdame mañana a las ocho de la mañana que llame a la aseguradora por el parte del coche y que les pregunte si el coche de alquiler está cubierto y que les mande las fotos de los daños al perito", "intent": "reminder.create", "slots": [{"type": "datetime", "text": "mañana a las ocho de la mañana"}, {"type": "task", "text": "llame a la aseguradora por el parte del coche y que les pregunte si el coche de alquiler está cubierto y que les mande las fotos de los daños al perito"}]}
+{"text": "recuérdame todos los domingos a las siete de la tarde que saque los contenedores y compruebe que el reciclaje está separado y la basura del jardín en el contenedor verde porque la recogida es temprano el lunes", "intent": "reminder.create", "slots": [{"type": "recurrence", "text": "todos los domingos"}, {"type": "datetime", "text": "a las siete de la tarde"}, {"type": "task", "text": "saque los contenedores y compruebe que el reciclaje está separado y la basura del jardín en el contenedor verde porque la recogida es temprano el lunes"}]}
+{"text": "o sea recuérdame el viernes a las cuatro y media que recoja la ropa de la tintorería y luego me pase por la farmacia a por las pastillas de la alergia y compre tomates y albahaca para la cena de esta noche con los vecinos", "intent": "reminder.create", "slots": [{"type": "datetime", "text": "el viernes a las cuatro y media"}, {"type": "task", "text": "recoja la ropa de la tintorería y luego me pase por la farmacia a por las pastillas de la alergia y compre tomates y albahaca para la cena de esta noche con los vecinos"}]}
+{"text": "recuérdame el lunes por la mañana que escriba al casero por el grifo que gotea en el baño y le pregunte cuándo puede venir alguien a arreglarlo", "intent": "reminder.create", "slots": [{"type": "datetime", "text": "el lunes por la mañana"}, {"type": "task", "text": "escriba al casero por el grifo que gotea en el baño y le pregunte cuándo puede venir alguien a arreglarlo"}]}
+{"text": "recuérdame comprar milk mañana por la mañana", "intent": "reminder.create", "slots": [{"type": "task", "text": "comprar milk"}, {"type": "datetime", "text": "mañana por la mañana"}]}
+{"text": "ponme un recordatorio to pay the rent el día uno", "intent": "reminder.create", "slots": [{"type": "task", "text": "pay the rent"}, {"type": "datetime", "text": "el día uno"}]}
 {"text": "¿Qué recordatorios tengo?", "intent": "reminder.list", "slots": []}
 {"text": "Eh, muéstrame mis recordatorios", "intent": "reminder.list", "slots": []}
 {"text": "lista mis recordatorios", "intent": "reminder.list", "slots": []}
@@ -1235,6 +1260,10 @@
 {"text": "Anota que Tomás quiere el rojo", "intent": "note.create", "slots": [{"type": "note_text", "text": "Tomás quiere el rojo"}]}
 {"text": "Este, ponme una nota que diga call back a Marta mañana", "intent": "note.create", "slots": [{"type": "note_text", "text": "call back a Marta mañana"}]}
 {"text": "apunta que el cumple de laura es el 12 y que quiere un libro de cocina", "intent": "note.create", "slots": [{"type": "note_text", "text": "el cumple de laura es el 12 y que quiere un libro de cocina"}]}
+{"text": "anota que la nueva contraseña del wifi de la oficina es el nombre de la calle seguido del año en que nos mudamos y que la red de invitados es aparte y no necesita contraseña pero solo funciona en la planta baja", "intent": "note.create", "slots": [{"type": "note_text", "text": "la nueva contraseña del wifi de la oficina es el nombre de la calle seguido del año en que nos mudamos y que la red de invitados es aparte y no necesita contraseña pero solo funciona en la planta baja"}]}
+{"text": "toma nota ideas para la escapada del fin de semana podríamos ir al lago el sábado por la mañana luego comer en el pueblo y si el tiempo acompaña subir hasta el castillo viejo y volver el domingo temprano para evitar el tráfico", "intent": "note.create", "slots": [{"type": "note_text", "text": "ideas para la escapada del fin de semana podríamos ir al lago el sábado por la mañana luego comer en el pueblo y si el tiempo acompaña subir hasta el castillo viejo y volver el domingo temprano para evitar el tráfico"}]}
+{"text": "apunta la receta de la sopa de la abuela dos zanahorias una cebolla una rama de apio una taza de lentejas un poco de tomillo y una hoja de laurel hervir durante cuarenta minutos y añadir unas gotas de limón al final", "intent": "note.create", "slots": [{"type": "note_text", "text": "la receta de la sopa de la abuela dos zanahorias una cebolla una rama de apio una taza de lentejas un poco de tomillo y una hoja de laurel hervir durante cuarenta minutos y añadir unas gotas de limón al final"}]}
+{"text": "guarda una nota que el fontanero viene el martes entre las nueve y las doce y dice que el problema seguramente es la llave de paso debajo del fregadero así que tengo que vaciar el armario y poner un cubo por si acaso", "intent": "note.create", "slots": [{"type": "note_text", "text": "el fontanero viene el martes entre las nueve y las doce y dice que el problema seguramente es la llave de paso debajo del fregadero así que tengo que vaciar el armario y poner un cubo por si acaso"}]}
 {"text": "Muéstrame mis notas", "intent": "note.show", "slots": []}
 {"text": "abre mis notas", "intent": "note.show", "slots": []}
 {"text": "Léeme mis notas", "intent": "note.show", "slots": []}
@@ -1368,6 +1397,9 @@
 {"text": "Calendario: partido de fútbol de Ethan el sábado a las 10 en campo de Riverside", "intent": "calendar.create", "slots": [{"type": "event_title", "text": "partido de fútbol de Ethan"}, {"type": "datetime", "text": "el sábado a las 10"}, {"type": "location", "text": "campo de Riverside"}]}
 {"text": "Añade llamada con el agente de seguros mañana a la 1", "intent": "calendar.create", "slots": [{"type": "event_title", "text": "llamada con el agente de seguros"}, {"type": "datetime", "text": "mañana a la 1"}]}
 {"text": "agenda call con el equipo mañana a las 10", "intent": "calendar.create", "slots": [{"type": "event_title", "text": "call con el equipo"}, {"type": "datetime", "text": "mañana a las 10"}]}
+{"text": "agéndame una reunión con el equipo de diseño y los dos contratistas el próximo miércoles a las diez durante dos horas en la sala de conferencias grande de la tercera planta para repasar los planos nuevos y cerrar el presupuesto", "intent": "calendar.create", "slots": [{"type": "event_title", "text": "reunión con el equipo de diseño y los dos contratistas"}, {"type": "datetime", "text": "el próximo miércoles a las diez"}, {"type": "duration", "text": "dos horas"}, {"type": "location", "text": "sala de conferencias grande de la tercera planta"}]}
+{"text": "añade a mi calendario una cena con mis padres y la familia de mi hermana el sábado veintiuno a las siete y media en la trattoria del puerto durante tres horas y luego seguramente paseamos hasta la playa", "intent": "calendar.create", "slots": [{"type": "event_title", "text": "cena con mis padres y la familia de mi hermana"}, {"type": "datetime", "text": "el sábado veintiuno a las siete y media"}, {"type": "location", "text": "trattoria del puerto"}, {"type": "duration", "text": "tres horas"}]}
+{"text": "añade a mi calendario lunch con Marta mañana a las dos", "intent": "calendar.create", "slots": [{"type": "event_title", "text": "lunch con marta"}, {"type": "datetime", "text": "mañana a las dos"}]}
 {"text": "¿Qué tengo en el calendario hoy?", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "hoy"}]}
 {"text": "qué tengo mañana", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "mañana"}]}
 {"text": "¿Cuándo es mi próxima reunión?", "intent": "calendar.query", "slots": []}
@@ -1504,6 +1536,7 @@
 {"text": "quiero abrir la app de Spotify", "intent": "app.open", "slots": [{"type": "app_name", "text": "spotify"}]}
 {"text": "necesito abrir el navegador", "intent": "app.open", "slots": [{"type": "app_name", "text": "navegador"}]}
 {"text": "abre Disney Plus", "intent": "app.open", "slots": [{"type": "app_name", "text": "disney plus"}]}
+{"text": "abre el settings", "intent": "app.open", "slots": [{"type": "app_name", "text": "settings"}]}
 {"text": "Abre la cámara.", "intent": "camera.open", "slots": []}
 {"text": "cámara", "intent": "camera.open", "slots": []}
 {"text": "hazme una foto", "intent": "camera.open", "slots": [{"type": "camera_mode", "text": "foto"}]}
@@ -1567,6 +1600,7 @@
 {"text": "Abre la cámara trasera.", "intent": "camera.open", "slots": []}
 {"text": "captura una foto", "intent": "camera.open", "slots": [{"type": "camera_mode", "text": "foto"}]}
 {"text": "abre la cámara y graba un video", "intent": "camera.open", "slots": [{"type": "camera_mode", "text": "video"}]}
+{"text": "take una foto", "intent": "camera.open", "slots": [{"type": "camera_mode", "text": "foto"}]}
 {"text": "enciende la linterna", "intent": "device.flashlight", "slots": [{"type": "on_off", "text": "enciende"}]}
 {"text": "apaga la linterna", "intent": "device.flashlight", "slots": [{"type": "on_off", "text": "apaga"}]}
 {"text": "Linterna.", "intent": "device.flashlight", "slots": []}
@@ -1694,6 +1728,7 @@
 {"text": "silencia el audio", "intent": "device.volume", "slots": []}
 {"text": "baja el volumen de la música al treinta por ciento", "intent": "device.volume", "slots": [{"type": "volume_stream", "text": "música"}, {"type": "level", "text": "treinta por ciento"}]}
 {"text": "pon el volumen en 5 de 10", "intent": "device.volume", "slots": [{"type": "level", "text": "5 de 10"}]}
+{"text": "pon el volume al máximo", "intent": "device.volume", "slots": []}
 {"text": "pon el móvil en silencio", "intent": "device.ringer", "slots": [{"type": "ringer_mode", "text": "silencio"}]}
 {"text": "Pon el celular en vibración.", "intent": "device.ringer", "slots": [{"type": "ringer_mode", "text": "vibración"}]}
 {"text": "modo silencio", "intent": "device.ringer", "slots": [{"type": "ringer_mode", "text": "silencio"}]}
@@ -1764,6 +1799,7 @@
 {"text": "modo sonido", "intent": "device.ringer", "slots": [{"type": "ringer_mode", "text": "sonido"}]}
 {"text": "pon el timbre en vibración", "intent": "device.ringer", "slots": [{"type": "ringer_mode", "text": "vibración"}]}
 {"text": "Silencia el móvil que estoy en clase.", "intent": "device.ringer", "slots": [{"type": "ringer_mode", "text": "silencia"}]}
+{"text": "silencia el phone", "intent": "device.ringer", "slots": [{"type": "ringer_mode", "text": "silencia"}]}
 {"text": "Activa no molestar.", "intent": "device.dnd", "slots": [{"type": "on_off", "text": "activa"}]}
 {"text": "desactiva no molestar", "intent": "device.dnd", "slots": [{"type": "on_off", "text": "desactiva"}]}
 {"text": "no molestar", "intent": "device.dnd", "slots": []}
@@ -1898,6 +1934,7 @@
 {"text": "brillo más bajo", "intent": "device.brightness", "slots": []}
 {"text": "hazme la pantalla más clara", "intent": "device.brightness", "slots": []}
 {"text": "pues sube el brillo al 50%", "intent": "device.brightness", "slots": [{"type": "level", "text": "50%"}]}
+{"text": "pon el brightness al cincuenta por ciento", "intent": "device.brightness", "slots": [{"type": "level", "text": "cincuenta por ciento"}]}
 {"text": "activa el wifi", "intent": "device.panel", "slots": [{"type": "on_off", "text": "activa"}, {"type": "setting", "text": "wifi"}]}
 {"text": "desactiva el wifi", "intent": "device.panel", "slots": [{"type": "on_off", "text": "desactiva"}, {"type": "setting", "text": "wifi"}]}
 {"text": "Enciende el wifi.", "intent": "device.panel", "slots": [{"type": "on_off", "text": "enciende"}, {"type": "setting", "text": "wifi"}]}
@@ -1963,6 +2000,7 @@
 {"text": "Activa el airplane mode por favor.", "intent": "device.panel", "slots": [{"type": "on_off", "text": "activa"}, {"type": "setting", "text": "airplane mode"}]}
 {"text": "Activa el Bluetooth, por favor.", "intent": "device.panel", "slots": [{"type": "on_off", "text": "activa"}, {"type": "setting", "text": "bluetooth"}]}
 {"text": "¿Puedes desactivar el wifi?", "intent": "device.panel", "slots": [{"type": "on_off", "text": "desactivar"}, {"type": "setting", "text": "wifi"}]}
+{"text": "turn on el modo avión", "intent": "device.panel", "slots": [{"type": "on_off", "text": "on"}, {"type": "setting", "text": "modo avión"}]}
 {"text": "batería", "intent": "device.battery", "slots": []}
 {"text": "Nivel de batería.", "intent": "device.battery", "slots": []}
 {"text": "cuánta batería me queda", "intent": "device.battery", "slots": []}
@@ -2092,6 +2130,7 @@
 {"text": "detén la reproducción", "intent": "media.control", "slots": [{"type": "media_action", "text": "detén"}]}
 {"text": "reanuda la reproducción", "intent": "media.control", "slots": [{"type": "media_action", "text": "reanuda"}]}
 {"text": "anterior canción", "intent": "media.control", "slots": [{"type": "media_action", "text": "anterior"}]}
+{"text": "pon la siguiente song", "intent": "media.control", "slots": [{"type": "media_action", "text": "siguiente"}]}
 {"text": "Pon música.", "intent": "media.play", "slots": []}
 {"text": "pon algo de música", "intent": "media.play", "slots": []}
 {"text": "ponme música", "intent": "media.play", "slots": []}
@@ -2153,8 +2192,11 @@
 {"text": "pon música de Bad Bunny", "intent": "media.play", "slots": [{"type": "media_query", "text": "música de bad bunny"}]}
 {"text": "pon mi lista de favoritos", "intent": "media.play", "slots": [{"type": "media_query", "text": "lista de favoritos"}]}
 {"text": "reproduce el disco Abbey Road", "intent": "media.play", "slots": [{"type": "media_query", "text": "disco abbey road"}]}
-{"text": "reproduce lo nuevo de Aitana", "intent": "media.play", "slots": [{"type": "media_query", "text": "lo nuevo de aitana"}]}
+{"text": "reproduce lo nuevo de Aitana", "intent": "media.play", "slots": [{"type": "media_query", "text": "nuevo de aitana"}]}
 {"text": "ponme música para estudiar", "intent": "media.play", "slots": [{"type": "media_query", "text": "música para estudiar"}]}
+{"text": "pon música de Bad Bunny on spotify", "intent": "media.play", "slots": [{"type": "media_query", "text": "música de bad bunny"}, {"type": "app_name", "text": "spotify"}]}
+{"text": "reproduce lo último de Quevedo on spotify", "intent": "media.play", "slots": [{"type": "media_query", "text": "último de quevedo"}, {"type": "app_name", "text": "spotify"}]}
+{"text": "ponme el podcast de Joe Rogan on youtube", "intent": "media.play", "slots": [{"type": "media_query", "text": "podcast de joe rogan"}, {"type": "app_name", "text": "youtube"}]}
 {"text": "¿Qué hora es?", "intent": "info.time", "slots": []}
 {"text": "La hora.", "intent": "info.time", "slots": []}
 {"text": "dime la hora", "intent": "info.time", "slots": []}
@@ -2219,6 +2261,7 @@
 {"text": "qué hora es en ámsterdam", "intent": "info.time", "slots": [{"type": "place", "text": "ámsterdam"}]}
 {"text": "dime la hora en méxico df", "intent": "info.time", "slots": [{"type": "place", "text": "méxico df"}]}
 {"text": "¿Cuál es la hora en bruselas?", "intent": "info.time", "slots": [{"type": "place", "text": "bruselas"}]}
+{"text": "qué hora es en New York", "intent": "info.time", "slots": [{"type": "place", "text": "new york"}]}
 {"text": "¿Qué fecha es hoy?", "intent": "info.date", "slots": [{"type": "datetime", "text": "hoy"}]}
 {"text": "a qué día estamos", "intent": "info.date", "slots": []}
 {"text": "Qué día de la semana es.", "intent": "info.date", "slots": []}
@@ -2349,6 +2392,7 @@
 {"text": "Cuanto es 12 por 12", "intent": "calc.evaluate", "slots": [{"type": "expression", "text": "12 por 12"}]}
 {"text": "¿Cuánto es el 10% de 200?", "intent": "calc.evaluate", "slots": [{"type": "expression", "text": "el 10% de 200"}]}
 {"text": "cuánto es 500 menos 125", "intent": "calc.evaluate", "slots": [{"type": "expression", "text": "500 menos 125"}]}
+{"text": "cuánto es 12 times 4", "intent": "calc.evaluate", "slots": [{"type": "expression", "text": "12 times 4"}]}
 {"text": "convierte 5 km a millas", "intent": "convert.units", "slots": [{"type": "quantity", "text": "5"}, {"type": "unit_from", "text": "km"}, {"type": "unit_to", "text": "millas"}]}
 {"text": "¿Cuántos gramos son 3 libras?", "intent": "convert.units", "slots": [{"type": "unit_to", "text": "gramos"}, {"type": "quantity", "text": "3"}, {"type": "unit_from", "text": "libras"}]}
 {"text": "pasa 10 millas a kilómetros", "intent": "convert.units", "slots": [{"type": "quantity", "text": "10"}, {"type": "unit_from", "text": "millas"}, {"type": "unit_to", "text": "kilómetros"}]}
@@ -2413,6 +2457,7 @@
 {"text": "Cuántas onzas hay en una libra", "intent": "convert.units", "slots": [{"type": "unit_to", "text": "onzas"}, {"type": "quantity", "text": "una"}, {"type": "unit_from", "text": "libra"}]}
 {"text": "Bueno pasa 26 grados celsius a fahrenheit.", "intent": "convert.units", "slots": [{"type": "quantity", "text": "26"}, {"type": "unit_from", "text": "grados celsius"}, {"type": "unit_to", "text": "fahrenheit"}]}
 {"text": "cuántos metros son 5 yardas", "intent": "convert.units", "slots": [{"type": "unit_to", "text": "metros"}, {"type": "quantity", "text": "5"}, {"type": "unit_from", "text": "yardas"}]}
+{"text": "cuántos kilos son 5 pounds", "intent": "convert.units", "slots": [{"type": "quantity", "text": "5"}, {"type": "unit_from", "text": "pounds"}, {"type": "unit_to", "text": "kilos"}]}
 {"text": "Busca recetas de lentejas", "intent": "web.search", "slots": [{"type": "search_query", "text": "recetas de lentejas"}]}
 {"text": "busca en google cómo hacer paella", "intent": "web.search", "slots": [{"type": "search_query", "text": "cómo hacer paella"}]}
 {"text": "Googlea cómo quitar una mancha de vino.", "intent": "web.search", "slots": [{"type": "search_query", "text": "cómo quitar una mancha de vino"}]}
@@ -2475,6 +2520,11 @@
 {"text": "Busca en google la letra de shape of you.", "intent": "web.search", "slots": [{"type": "search_query", "text": "letra de shape of you"}]}
 {"text": "Googlea tipos de café", "intent": "web.search", "slots": [{"type": "search_query", "text": "tipos de café"}]}
 {"text": "busca por favor ideas de postres sin horno", "intent": "web.search", "slots": [{"type": "search_query", "text": "ideas de postres sin horno"}]}
+{"text": "search for recetas de paella", "intent": "web.search", "slots": [{"type": "search_query", "text": "recetas de paella"}]}
+{"text": "vale pues llevo un rato intentando averiguar por qué mi portátil se apaga solo aunque la batería esté llena y no esté caliente así que busca en internet por qué se apaga mi portátil solo con la batería cargada al cien por cien", "intent": "web.search", "slots": [{"type": "search_query", "text": "por qué se apaga mi portátil solo con la batería cargada al cien por cien"}]}
+{"text": "estamos pensando en irnos a portugal en primavera con los niños y no sé por dónde empezar así que busca planes para hacer con niños en lisboa y oporto en abril", "intent": "web.search", "slots": [{"type": "search_query", "text": "planes para hacer con niños en lisboa y oporto en abril"}]}
+{"text": "busca recipes de tortilla de patatas", "intent": "web.search", "slots": [{"type": "search_query", "text": "recipes de tortilla de patatas"}]}
+{"text": "busca recetas de paella en internet please", "intent": "web.search", "slots": [{"type": "search_query", "text": "recetas de paella"}]}
 {"text": "¿Qué tiempo hace mañana en Sevilla?", "intent": "weather.query", "slots": [{"type": "datetime", "text": "mañana"}, {"type": "place", "text": "sevilla"}]}
 {"text": "¿Va a llover hoy?", "intent": "weather.query", "slots": [{"type": "datetime", "text": "hoy"}]}
 {"text": "va a llover esta tarde", "intent": "weather.query", "slots": [{"type": "datetime", "text": "esta tarde"}]}
@@ -2543,6 +2593,7 @@
 {"text": "¿Va a hacer sol el sábado en cádiz?", "intent": "weather.query", "slots": [{"type": "datetime", "text": "el sábado"}, {"type": "place", "text": "cádiz"}]}
 {"text": "cómo va a estar el clima en monterrey mañana", "intent": "weather.query", "slots": [{"type": "place", "text": "monterrey"}, {"type": "datetime", "text": "mañana"}]}
 {"text": "va a llover en sevilla este fin de semana", "intent": "weather.query", "slots": [{"type": "place", "text": "sevilla"}, {"type": "datetime", "text": "este fin de semana"}]}
+{"text": "qué tiempo hace in Barcelona", "intent": "weather.query", "slots": [{"type": "place", "text": "barcelona"}]}
 {"text": "Busca una farmacia cerca", "intent": "maps.search", "slots": [{"type": "search_query", "text": "farmacia"}]}
 {"text": "dónde hay un cajero cerca de aquí", "intent": "maps.search", "slots": [{"type": "search_query", "text": "cajero"}]}
 {"text": "gasolinera más cercana", "intent": "maps.search", "slots": [{"type": "search_query", "text": "gasolinera"}]}
@@ -2674,6 +2725,7 @@
 {"text": "cómo llego a la clínica", "intent": "maps.directions", "slots": [{"type": "destination", "text": "clínica"}]}
 {"text": "ruta a la plaza de armas en taxi", "intent": "maps.directions", "slots": [{"type": "destination", "text": "plaza de armas"}, {"type": "travel_mode", "text": "taxi"}]}
 {"text": "Llévame al airport.", "intent": "maps.directions", "slots": [{"type": "destination", "text": "airport"}]}
+{"text": "cómo llego al airport en metro", "intent": "maps.directions", "slots": [{"type": "destination", "text": "airport"}, {"type": "travel_mode", "text": "metro"}]}
 {"text": "Ayuda", "intent": "cardo.help", "slots": []}
 {"text": "ayúdame", "intent": "cardo.help", "slots": []}
 {"text": "Ayúdame, por favor.", "intent": "cardo.help", "slots": []}
@@ -3152,6 +3204,7 @@
 {"text": "te lo agradezco cardo", "intent": "chitchat.thanks", "slots": []}
 {"text": "gracias guapa", "intent": "chitchat.thanks", "slots": []}
 {"text": "Gracias hermano.", "intent": "chitchat.thanks", "slots": []}
+{"text": "muchas gracias cardo thanks", "intent": "chitchat.thanks", "slots": []}
 {"text": "¿Quién eres?", "intent": "chitchat.identity", "slots": []}
 {"text": "quien eres", "intent": "chitchat.identity", "slots": []}
 {"text": "quién eres tú", "intent": "chitchat.identity", "slots": []}
@@ -3460,3 +3513,8 @@
 {"text": "oye publica esto en twitter", "intent": "out_of_scope", "slots": []}
 {"text": "Ay cuéntame algo interesante.", "intent": "out_of_scope", "slots": []}
 {"text": "bueno cuál es la historia de las alarmas", "intent": "out_of_scope", "slots": []}
+{"text": "mi hija tiene un trabajo del cole sobre el imperio romano y quiere saber por qué cayó y quién fue el último emperador y si de verdad se hundió de golpe o poco a poco a lo largo de siglos así que explícamelo", "intent": "out_of_scope", "slots": []}
+{"text": "estaba leyendo un artículo ayer sobre cómo negociar un sueldo mejor cuando cambias de trabajo y uno de los consejos era no decir nunca el primer número así que tú qué opinas de cómo plantear esa conversación", "intent": "out_of_scope", "slots": []}
+{"text": "cuéntame un cuento largo de un dragón que le tiene miedo al fuego y se va de aventura con un caballero pequeño a buscar el reino perdido de las nubes porque mi hijo no se puede dormir y me lo ha pedido", "intent": "out_of_scope", "slots": []}
+{"text": "traduce al francés la frase entera quisiera una mesa para cuatro personas a las ocho el viernes cerca de la ventana si es posible y por favor que sea una zona tranquila lejos de la cocina", "intent": "out_of_scope", "slots": []}
+{"text": "pídeme una pizza grande de champiñones y aceitunas en la pizzería de la esquina y que me la traigan a casa sobre las siete y media y pago con la tarjeta que tengo guardada y déjales propina al repartidor", "intent": "out_of_scope", "slots": []}

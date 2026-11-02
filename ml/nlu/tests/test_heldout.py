@@ -6,16 +6,19 @@ import pytest
 
 from cardo_nlu.catalog import find_repo_root, load_catalog
 from cardo_nlu.example import Example
-from cardo_nlu.heldout import HELDOUT_DIR, load_heldout
+from cardo_nlu.heldout import HELDOUT_DIR, find_span, load_heldout
 from cardo_nlu.normalize import normalize
 
 LANGS = ("en", "es")
 CATALOG = load_catalog(find_repo_root())
 
 # Fillers and politeness words (LABELING.md G3). Single words only: matched on normalized words.
+# Disfluencies and discourse fillers only. Politeness (please, thanks, por favor, gracias) is not a
+# filler, and "este" is left out because it is also the demonstrative ("este número").
+# Entries are word sequences, matched on whole words of the normalized text.
 FILLERS = {
-    "en": {"um", "umm", "uh", "uhh", "er", "erm", "hmm", "like", "so", "well", "please", "thanks"},
-    "es": {"eh", "ehh", "este", "pues", "bueno", "mm", "mmm", "porfa", "favor", "gracias"},
+    "en": ["um", "umm", "uh", "uhh", "er", "erm", "hmm", "like", "so", "well"],
+    "es": ["eh", "ehh", "mm", "mmm", "pues", "bueno", "o sea", "a ver"],
 }
 
 
@@ -24,8 +27,9 @@ def rows(lang: str) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
-def contains_words(words: list[str], span: list[str]) -> bool:
-    return any(words[i : i + len(span)] == span for i in range(len(words) - len(span) + 1))
+def has_filler(lang: str, text: str) -> bool:
+    padded = f" {normalize(text)} "
+    return any(f" {f} " in padded for f in FILLERS[lang])
 
 
 @pytest.mark.parametrize("lang", LANGS)
@@ -50,7 +54,7 @@ def test_slot_text_is_whole_word_substring_of_normalized_text(lang: str) -> None
         assert words, r
         for s in r["slots"]:
             span = normalize(s["text"]).split()
-            assert span and contains_words(words, span), r
+            assert span and find_span(words, span) >= 0, r
 
 
 @pytest.mark.parametrize("lang", LANGS)
@@ -71,8 +75,15 @@ def test_asr_style_share(lang: str) -> None:
 @pytest.mark.parametrize("lang", LANGS)
 def test_filler_share(lang: str) -> None:
     data = rows(lang)
-    with_filler = sum(1 for r in data if FILLERS[lang] & set(normalize(r["text"]).split()))
+    with_filler = sum(1 for r in data if has_filler(lang, r["text"]))
     assert with_filler / len(data) >= 0.05, with_filler / len(data)
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_long_utterances(lang: str) -> None:
+    lengths = [len(normalize(r["text"]).split()) for r in rows(lang)]
+    assert sum(1 for n in lengths if n >= 30) >= 15, sorted(lengths)[-20:]
+    assert sum(1 for n in lengths if n >= 20) >= 30
 
 
 @pytest.mark.parametrize("lang", LANGS)

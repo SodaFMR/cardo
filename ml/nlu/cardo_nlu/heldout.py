@@ -22,7 +22,7 @@ HELDOUT_DIR = Path(__file__).resolve().parent.parent / "data" / "heldout"
 LANGS = ("en", "es")
 
 
-def _find_span(words: list[str], span: list[str]) -> int:
+def find_span(words: list[str], span: list[str]) -> int:
     for i in range(len(words) - len(span) + 1):
         if words[i : i + len(span)] == span:
             return i
@@ -36,7 +36,7 @@ def tag_words(words: list[str], slots: list[dict]) -> list[str]:
         span = normalize(slot["text"]).split()
         if not span:
             raise ValueError(f"empty slot text for type {slot['type']!r}")
-        start = _find_span(words, span)
+        start = find_span(words, span)
         if start < 0:
             raise ValueError(f"slot {slot['text']!r} ({slot['type']}) not found in {' '.join(words)!r}")
         if any(t != "O" for t in tags[start : start + len(span)]):
