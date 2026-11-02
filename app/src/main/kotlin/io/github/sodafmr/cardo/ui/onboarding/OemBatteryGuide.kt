@@ -42,6 +42,19 @@ fun batteryOemFor(manufacturer: String): BatteryOem = when (manufacturer.trim().
     else -> BatteryOem.OTHER
 }
 
+/** The brand as its maker writes it ("POCO", "Redmi", "Samsung"), whatever casing `Build.MANUFACTURER` uses; null for other phones. */
+@StringRes
+private fun brandFor(oem: BatteryOem, manufacturer: String): Int? = when (oem) {
+    BatteryOem.XIAOMI -> when (manufacturer.trim().lowercase(Locale.ROOT)) {
+        "redmi" -> R.string.brand_redmi
+        "poco" -> R.string.brand_poco
+        else -> R.string.brand_xiaomi
+    }
+    BatteryOem.SAMSUNG -> R.string.brand_samsung
+    BatteryOem.PIXEL -> R.string.onboarding_battery_pixel
+    BatteryOem.OTHER -> null
+}
+
 /** One numbered instruction: what to do, and where it lives in Settings. */
 private class GuideStep(@param:StringRes val title: Int, @param:StringRes val path: Int)
 
@@ -71,11 +84,11 @@ private fun stepsFor(oem: BatteryOem): List<GuideStep> = when (oem) {
 @Composable
 fun OemBatteryGuide(manufacturer: String, modifier: Modifier = Modifier) {
     val oem = batteryOemFor(manufacturer)
-    val heading = when (oem) {
-        BatteryOem.XIAOMI, BatteryOem.SAMSUNG ->
-            stringResource(R.string.onboarding_battery_guide, manufacturer.trim().replaceFirstChar { it.titlecase(Locale.ROOT) })
-        BatteryOem.PIXEL -> stringResource(R.string.onboarding_battery_guide, stringResource(R.string.onboarding_battery_pixel))
-        BatteryOem.OTHER -> stringResource(R.string.onboarding_battery_guide_other)
+    val brand = brandFor(oem, manufacturer)
+    val heading = if (brand != null) {
+        stringResource(R.string.onboarding_battery_guide, stringResource(brand))
+    } else {
+        stringResource(R.string.onboarding_battery_guide_other)
     }
     OnboardingCard(modifier) {
         Text(

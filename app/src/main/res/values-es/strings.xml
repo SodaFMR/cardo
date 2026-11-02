@@ -93,7 +93,6 @@
     <string name="onboarding_back">Atrás</string>
     <string name="onboarding_continue">Continuar</string>
     <string name="onboarding_get_started">Empezar</string>
-    <string name="onboarding_skip">Omitir por ahora</string>
     <string name="onboarding_set_up_later">Configurar más tarde</string>
 
     <!-- Bienvenida 1 -->
@@ -115,6 +114,7 @@
     <string name="onboarding_mic_needed">Necesario para oír «Cardo»</string>
     <string name="onboarding_mic_allowed">Permitido</string>
     <string name="onboarding_mic_allow">Permitir el micrófono</string>
+    <string name="onboarding_mic_needed_first">Primero permite el micrófono</string>
 
     <!-- Bienvenida 4: asistente digital -->
     <string name="onboarding_assistant_title">Haz de Cardo tu asistente</string>
@@ -134,6 +134,10 @@
     <string name="onboarding_battery_guide">En tu %1$s</string>
     <string name="onboarding_battery_guide_other">En la mayoría de los móviles</string>
     <string name="onboarding_battery_pixel">Pixel</string>
+    <string name="brand_xiaomi">Xiaomi</string>
+    <string name="brand_redmi">Redmi</string>
+    <string name="brand_poco">POCO</string>
+    <string name="brand_samsung">Samsung</string>
     <string name="onboarding_battery_step">Paso %1$d</string>
     <string name="onboarding_battery_xiaomi_autostart">Activa el Inicio automático</string>
     <string name="onboarding_battery_xiaomi_autostart_path">Ajustes › Aplicaciones › Administrar aplicaciones › Cardo › Inicio automático</string>
@@ -157,4 +161,5 @@
     <string name="onboarding_try_heard_body">Ya está todo listo. Di «Cardo» cuando quieras y pide lo que necesites.</string>
     <string name="onboarding_try_finish">Empezar a usar Cardo</string>
     <string name="onboarding_try_later">Probar más tarde</string>
+    <string name="onboarding_try_needed_first">Primero di «Cardo»</string>
 </resources>

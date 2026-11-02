@@ -119,6 +119,18 @@ class OnboardingTest {
     }
 
     @Test
+    fun disabledContinueTellsTalkBackWhy() {
+        show(stateAt(OnboardingStep.MICROPHONE))
+        rule.onNodeWithTag(OnboardingTags.PRIMARY)
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Allow the microphone first"))
+        state = state.copy(micGranted = true)
+        rule.onNodeWithTag(OnboardingTags.PRIMARY).assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.StateDescription))
+        state = stateAt(OnboardingStep.TRY_IT)
+        rule.onNodeWithTag(OnboardingTags.PRIMARY)
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Say “Cardo” first"))
+    }
+
+    @Test
     fun microphoneAllowRequestsItAndSkipMovesOn() {
         show(stateAt(OnboardingStep.MICROPHONE))
         rule.onNodeWithText("Allow microphone").performScrollTo().performClick()
@@ -141,10 +153,12 @@ class OnboardingTest {
         assertEquals(listOf("openAssistantSettings"), calls)
     }
 
+    /** R14: the assistant step never blocks; Continue works before Cardo is the assistant. */
     @Test
-    fun assistantIsSkippable() {
+    fun assistantContinueIsEnabledBeforeSetup() {
         show(stateAt(OnboardingStep.ASSISTANT))
-        rule.onNodeWithTag(OnboardingTags.SECONDARY).assertTextEquals("Skip for now").performClick()
+        rule.onNodeWithTag(OnboardingTags.PRIMARY).assertTextEquals("Continue").assertIsEnabled().performClick()
+        rule.onNodeWithTag(OnboardingTags.SECONDARY).assertDoesNotExist()
         assertEquals(listOf("next"), calls)
     }
 
@@ -158,11 +172,23 @@ class OnboardingTest {
     }
 
     @Test
-    fun batteryButtonOpensBatterySettingsAndIsSkippable() {
+    fun batteryButtonOpensBatterySettings() {
         show(stateAt(OnboardingStep.BATTERY))
         rule.onNodeWithText("Open battery settings").performScrollTo().performClick()
-        rule.onNodeWithTag(OnboardingTags.SECONDARY).assertTextEquals("Skip for now").performClick()
-        assertEquals(listOf("openBatterySettings", "next"), calls)
+        assertEquals(listOf("openBatterySettings"), calls)
+    }
+
+    /** R14: the battery step never blocks (OEM Autostart / never-sleeping state is invisible to the app). */
+    @Test
+    fun batteryContinueIsEnabledBeforeSetup() {
+        show(stateAt(OnboardingStep.BATTERY))
+        for (maker in listOf("Xiaomi", "samsung", "Google", "OnePlus")) {
+            calls.clear()
+            state = state.copy(manufacturer = maker)
+            rule.onNodeWithTag(OnboardingTags.PRIMARY).assertTextEquals("Continue").assertIsEnabled().performClick()
+            rule.onNodeWithTag(OnboardingTags.SECONDARY).assertDoesNotExist()
+            assertEquals(maker, listOf("next"), calls)
+        }
     }
 
     @Test
@@ -285,6 +311,7 @@ class OnboardingTest {
                 "badge" to (scheme.onTertiaryContainer to scheme.tertiaryContainer),
                 "button on gradient start" to (PanelPalette.OnPrimary to CardoColors.ThistleViolet),
                 "button on gradient end" to (PanelPalette.OnPrimary to Color(0xFF9A3FA6)),
+                "tonal continue" to if (name == "light") scheme.onPrimaryContainer to scheme.primaryContainer else PanelPalette.Text to PanelPalette.Tonal,
             ).forEach { (pair, colors) ->
                 val ratio = contrast(colors.first, colors.second)
                 assertTrue("$name $pair: %.2f:1 is below 4.5:1".format(ratio), ratio >= 4.5)
@@ -297,6 +324,16 @@ class OnboardingTest {
         fun lum(c: Color) = 0.2126 * lin(c.red) + 0.7152 * lin(c.green) + 0.0722 * lin(c.blue)
         val (hi, lo) = listOf(lum(a), lum(b)).sortedDescending()
         return (hi + 0.05) / (lo + 0.05)
+    }
+
+    @Test
+    fun guideHeadingUsesTheBrandsOwnCasing() {
+        show(stateAt(OnboardingStep.BATTERY).copy(manufacturer = "poco"))
+        mapOf("poco" to "On your POCO", "REDMI" to "On your Redmi", "xiaomi" to "On your Xiaomi", "SAMSUNG" to "On your Samsung", "google" to "On your Pixel")
+            .forEach { (maker, heading) ->
+                state = state.copy(manufacturer = maker)
+                rule.onNodeWithText(heading).performScrollTo().assertIsDisplayed()
+            }
     }
 
     // --- OEM matching ----------------------------------------------------------------------------------

@@ -78,6 +78,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
@@ -109,8 +110,9 @@ import io.github.sodafmr.cardo.ui.theme.Motion
  *
  * - Steps change with a horizontal shared-axis spring (forward slides in from the end, back from the start), or a
  *   crossfade under reduced motion.
- * - Continue unlocks once a setup step is done (microphone, digital assistant, battery); until then the step offers
- *   to skip ("Set up later", "Skip for now"). Try it finishes once "Cardo" is heard, or later.
+ * - Only the microphone gates: Continue unlocks once it is allowed, with "Set up later" to skip. The digital
+ *   assistant and battery steps never block (Continue is enabled, quieter until the step is done). Try it finishes
+ *   once "Cardo" is heard, or later.
  * - While the try-it step is on screen it calls [OnboardingCallbacks.startTryIt], and [OnboardingCallbacks.stopTryIt]
  *   when it leaves (or the screen goes away).
  * - Back (button or system gesture) calls [OnboardingCallbacks.back] on every step but the first.
@@ -253,39 +255,56 @@ private fun ProgressDots(step: OnboardingStep, modifier: Modifier = Modifier) {
     }
 }
 
-/** What the action bar shows for a step: the primary button, and an optional text button under it. */
+/** How the primary button looks: the violet gradient, a quieter tonal pill (enabled), or disabled grey. */
+private enum class PrimaryLook { Filled, Tonal, Disabled }
+
+/**
+ * What the action bar shows for a step: the primary button and an optional text button under it.
+ * [disabledReason] is what TalkBack hears while the primary button is disabled ("Allow the microphone first").
+ */
 private class StepActions(
     val primary: String,
-    val primaryEnabled: Boolean,
+    val look: PrimaryLook,
     val onPrimary: () -> Unit,
-    val secondary: String?,
-    val onSecondary: () -> Unit,
+    val secondary: String? = null,
+    val onSecondary: () -> Unit = {},
+    val disabledReason: String? = null,
 )
 
+/**
+ * - MICROPHONE gates: Continue stays disabled until the microphone is allowed, with "Set up later" to skip.
+ * - ASSISTANT and BATTERY never gate (Android cannot always tell us they are done, e.g. Xiaomi Autostart): until
+ *   the step is detected as done the card's own button is the call to action and Continue is a tonal pill, still
+ *   enabled; once done Continue turns violet.
+ * - TRY_IT finishes once "Cardo" is heard, or later via "Try later".
+ */
 @Composable
 private fun actionsFor(state: OnboardingUiState, callbacks: OnboardingCallbacks): StepActions {
     val next = { callbacks.next() }
     val continueLabel = stringResource(R.string.onboarding_continue)
+    fun lookFor(done: Boolean, gates: Boolean) = when {
+        done -> PrimaryLook.Filled
+        gates -> PrimaryLook.Disabled
+        else -> PrimaryLook.Tonal
+    }
     return when (state.step) {
-        OnboardingStep.WELCOME -> StepActions(stringResource(R.string.onboarding_get_started), true, next, null, next)
-        OnboardingStep.PRIVACY -> StepActions(continueLabel, true, next, null, next)
+        OnboardingStep.WELCOME -> StepActions(stringResource(R.string.onboarding_get_started), PrimaryLook.Filled, next)
+        OnboardingStep.PRIVACY -> StepActions(continueLabel, PrimaryLook.Filled, next)
         OnboardingStep.MICROPHONE -> StepActions(
-            continueLabel, state.micGranted, next,
-            stringResource(R.string.onboarding_set_up_later).takeUnless { state.micGranted }, next,
+            continueLabel, lookFor(state.micGranted, gates = true), next,
+            secondary = stringResource(R.string.onboarding_set_up_later).takeUnless { state.micGranted },
+            onSecondary = next,
+            disabledReason = stringResource(R.string.onboarding_mic_needed_first),
         )
-        OnboardingStep.ASSISTANT -> StepActions(
-            continueLabel, state.isDefaultAssistant, next,
-            stringResource(R.string.onboarding_skip).takeUnless { state.isDefaultAssistant }, next,
-        )
-        OnboardingStep.BATTERY -> StepActions(
-            continueLabel, state.batteryUnrestricted, next,
-            stringResource(R.string.onboarding_skip).takeUnless { state.batteryUnrestricted }, next,
-        )
+        OnboardingStep.ASSISTANT -> StepActions(continueLabel, lookFor(state.isDefaultAssistant, gates = false), next)
+        OnboardingStep.BATTERY -> StepActions(continueLabel, lookFor(state.batteryUnrestricted, gates = false), next)
         OnboardingStep.TRY_IT -> {
             val finish = { callbacks.finish() }
             StepActions(
-                stringResource(R.string.onboarding_try_finish), state.heardWake, finish,
-                stringResource(R.string.onboarding_try_later).takeUnless { state.heardWake }, finish,
+                stringResource(R.string.onboarding_try_finish), lookFor(state.heardWake, gates = true), finish,
+                secondary = stringResource(R.string.onboarding_try_later).takeUnless { state.heardWake },
+                onSecondary = finish,
+                disabledReason = stringResource(R.string.onboarding_try_needed_first),
             )
         }
     }
@@ -298,7 +317,10 @@ private fun actionsFor(state: OnboardingUiState, callbacks: OnboardingCallbacks)
 @Composable
 private fun ActionBar(actions: StepActions) {
     Column(Modifier.fillMaxWidth().padding(start = Margin, end = Margin, top = 12.dp, bottom = 8.dp)) {
-        PrimaryButton(actions.primary, actions.primaryEnabled, actions.onPrimary, Modifier.testTag(OnboardingTags.PRIMARY))
+        PrimaryButton(
+            actions.primary, actions.look, actions.onPrimary, actions.disabledReason,
+            Modifier.testTag(OnboardingTags.PRIMARY),
+        )
         Spacer(Modifier.height(4.dp))
         Box(Modifier.fillMaxWidth().heightIn(min = 48.dp), contentAlignment = Alignment.Center) {
             Crossfade(actions.secondary, animationSpec = FadeSpring, label = "secondary") { label ->
@@ -308,16 +330,41 @@ private fun ActionBar(actions: StepActions) {
     }
 }
 
-/** The violet pill: the panel's primary gradient with white text; quiet grey while disabled. */
+/**
+ * The bottom pill. [PrimaryLook.Filled] is the panel's violet gradient with white text, [PrimaryLook.Tonal] a lilac
+ * container (enabled, but quieter than the card's own button above it), [PrimaryLook.Disabled] a quiet grey that
+ * tells TalkBack why ([disabledReason]). Looks change with springs.
+ */
 @Composable
-private fun PrimaryButton(label: String, enabled: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun PrimaryButton(label: String, look: PrimaryLook, onClick: () -> Unit, disabledReason: String?, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
     val reduced = LocalReducedMotion.current
-    val enabledness by animateFloatAsState(if (enabled) 1f else 0f, if (reduced) tween(CROSSFADE_MS) else FadeSpring, label = "enabled")
-    val disabledFill = colors.onSurface.copy(alpha = 0.10f)
+    val enabled = look != PrimaryLook.Disabled
+    val gradient by animateFloatAsState(
+        if (look == PrimaryLook.Filled) 1f else 0f,
+        if (reduced) tween(CROSSFADE_MS) else FadeSpring,
+        label = "gradient",
+    )
+    val colorSpec: FiniteAnimationSpec<Color> = if (reduced) tween(CROSSFADE_MS) else spring(stiffness = Spring.StiffnessMediumLow)
+    // Tonal: lilac container on light; on dark the panel's tonal night violet (Cancel's colour), since the dark
+    // primaryContainer is a saturated violet that would compete with the card's gradient button.
+    val light = isLightTheme
+    val fill by animateColorAsState(
+        when {
+            look == PrimaryLook.Disabled -> colors.onSurface.copy(alpha = 0.10f)
+            light -> colors.primaryContainer
+            else -> PanelPalette.Tonal
+        },
+        colorSpec,
+        label = "primaryFill",
+    )
     val textColor by animateColorAsState(
-        if (enabled) PanelPalette.OnPrimary else colors.onSurface.copy(alpha = 0.38f),
-        if (reduced) tween(CROSSFADE_MS) else spring(stiffness = Spring.StiffnessMediumLow),
+        when (look) {
+            PrimaryLook.Filled -> PanelPalette.OnPrimary
+            PrimaryLook.Tonal -> if (light) colors.onPrimaryContainer else PanelPalette.Text
+            PrimaryLook.Disabled -> colors.onSurface.copy(alpha = 0.38f)
+        },
+        colorSpec,
         label = "primaryText",
     )
     Box(
@@ -325,11 +372,14 @@ private fun PrimaryButton(label: String, enabled: Boolean, onClick: () -> Unit, 
             .fillMaxWidth()
             .heightIn(min = 56.dp)
             .clip(CircleShape)
-            .background(disabledFill)
             .drawWithCache {
-                onDrawBehind { drawRect(PanelPalette.PrimaryGradient, alpha = enabledness) }
+                onDrawBehind {
+                    drawRect(fill)
+                    drawRect(PanelPalette.PrimaryGradient, alpha = gradient)
+                }
             }
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .semantics { if (!enabled && disabledReason != null) stateDescription = disabledReason }
             .padding(horizontal = 24.dp, vertical = 14.dp),
         contentAlignment = Alignment.Center,
     ) {
