@@ -1,0 +1,138 @@
+package io.github.sodafmr.cardo.brain.nlu
+
+import io.github.sodafmr.cardo.brain.Lang
+import io.github.sodafmr.cardo.brain.text.TextNormalizer
+import kotlin.math.exp
+
+/**
+ * The production [Understanding]: the on-device NLU model behind [IntentModel].
+ *
+ * Pipeline: [TextNormalizer.normalize]; [UnigramTokenizer.encode]; [IntentModel.run]; then
+ *  - intent: softmax of `intent_logits`; `confidence` is the probability of the argmax (first index on a
+ *    tie) and `alternatives` the top 3 `(intent, probability)` in descending order;
+ *  - slots: argmax tag per real piece (`<s>`, `</s>` and pads are skipped). `B-x` always starts a span;
+ *    `I-x` continues the open span only if it has type x, else starts a new span of type x (lenient BIO);
+ *    `O` closes the open span. A piece that is only `▁` (no offset) neither breaks nor extends a span.
+ *    A span covers its pieces' offsets, `start` = lowest offset, `end` = highest offset + 1 (exclusive), and
+ *    its text is that part of the normalized text, trimmed, with `start`/`end` following the trim;
+ *  - language: argmax of `lang_logits`; [langHint] only decides when the hint is among equal maxima;
+ *  - [CommandBuilder.build] turns intent and slots into the typed command.
+ *
+ * Never throws: an empty or blank normalized text, an exception from the model, or logits whose shapes (or
+ * values: NaN) do not fit [labels] give `out_of_scope` at confidence 0 with [langHint] as language.
+ */
+class ModelUnderstanding(
+    private val model: IntentModel,
+    private val tokenizer: UnigramTokenizer,
+    private val labels: NluLabels,
+    private val builder: CommandBuilder,
+) : Understanding {
+    /** `slots[k]` split into (isBegin, type); null for `O`. */
+    private val tags: List<Tag?> = labels.slots.map { tag ->
+        if (tag == "O") null else Tag(begin = tag.startsWith("B-"), type = tag.substring(2))
+    }
+
+    private class Tag(val begin: Boolean, val type: String)
+
+    override fun interpret(text: String, langHint: Lang): Interpretation {
+        val normalized = TextNormalizer.normalize(text)
+        if (normalized.isBlank()) return outOfScope(normalized, langHint)
+
+        val encoding = tokenizer.encode(normalized)
+        val output = try {
+            model.run(encoding.ids, encoding.mask)
+        } catch (_: Exception) {
+            return outOfScope(normalized, langHint)
+        }
+        if (!fits(output)) return outOfScope(normalized, langHint)
+
+        val probabilities = softmax(output.intentLogits)
+        val ranked = probabilities.indices.sortedByDescending { probabilities[it] } // stable: lower index first
+        val intent = labels.intents[ranked[0]]
+        val confidence = probabilities[ranked[0]].toFloat()
+        val alternatives = ranked.take(ALTERNATIVES).map { labels.intents[it] to probabilities[it].toFloat() }
+
+        val slots = decodeSlots(encoding, output.slotLogits, normalized)
+        val lang = language(output.langLogits, langHint)
+        return Interpretation(intent, confidence, alternatives, slots, builder.build(intent, slots, lang, normalized), lang)
+    }
+
+    private fun fits(o: ModelOutput): Boolean =
+        o.intentLogits.size == labels.intents.size &&
+            o.intentLogits.all { it.isFinite() } &&
+            o.langLogits.size == labels.langs.size &&
+            o.slotLogits.size == NLU_MAX_TOKENS &&
+            o.slotLogits.all { it.size == labels.slots.size }
+
+    private fun softmax(logits: FloatArray): DoubleArray {
+        val max = logits.max()
+        val exps = DoubleArray(logits.size) { exp((logits[it] - max).toDouble()) }
+        val sum = exps.sum()
+        return DoubleArray(exps.size) { exps[it] / sum }
+    }
+
+    private fun language(logits: FloatArray, hint: Lang): Lang {
+        val max = logits.max()
+        val top = labels.langs.filterIndexed { i, _ -> logits[i] == max }
+        return if (hint in top) hint else top.first()
+    }
+
+    private fun decodeSlots(encoding: UnigramTokenizer.Encoding, logits: Array<FloatArray>, normalized: String): List<SlotSpan> {
+        val spans = ArrayList<SlotSpan>()
+        var type: String? = null
+        var start = 0
+        var end = 0
+
+        fun close() {
+            val open = type ?: return
+            type = null
+            val raw = normalized.substring(start, end)
+            val text = raw.trim()
+            if (text.isEmpty()) return
+            val from = start + (raw.length - raw.trimStart().length)
+            spans += SlotSpan(open, text, from, from + text.length)
+        }
+
+        for (t in encoding.ids.indices) {
+            val id = encoding.ids[t]
+            if (encoding.mask[t] != 1L || id == BOS || id == EOS) continue // specials and pads
+            val range = encoding.offsets[t] ?: continue // a lone "▁": neither breaks nor extends
+            val row = logits[t]
+            var argmax = 0
+            for (k in 1 until row.size) if (row[k] > row[argmax]) argmax = k
+            val tag = tags[argmax]
+            when {
+                tag == null -> close()
+                tag.begin || type != tag.type -> {
+                    close()
+                    type = tag.type
+                    start = range.first
+                    end = range.last + 1
+                }
+                else -> {
+                    start = minOf(start, range.first)
+                    end = maxOf(end, range.last + 1)
+                }
+            }
+        }
+        close()
+        return spans
+    }
+
+    private fun outOfScope(normalized: String, lang: Lang): Interpretation = Interpretation(
+        intent = OUT_OF_SCOPE,
+        confidence = 0f,
+        alternatives = listOf(OUT_OF_SCOPE to 0f, WEB_SEARCH to 0f),
+        slots = emptyList(),
+        command = builder.build(OUT_OF_SCOPE, emptyList(), lang, normalized),
+        lang = lang,
+    )
+
+    private companion object {
+        const val ALTERNATIVES = 3
+        const val BOS = 1L
+        const val EOS = 2L
+        const val OUT_OF_SCOPE = "out_of_scope"
+        const val WEB_SEARCH = "web.search"
+    }
+}

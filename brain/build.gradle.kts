@@ -8,6 +8,7 @@ kotlin {
 
 dependencies {
     implementation(libs.commons.codec)
+    implementation(libs.kotlinx.serialization.json)
     compileOnly(libs.onnxruntime)
     testImplementation(libs.onnxruntime)
 
@@ -19,4 +20,7 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+    // GoldenParityTest reads the P3 artifacts from here (it skips itself when they are absent).
+    systemProperty("cardo.models.nlu.dir", rootProject.file("models/nlu").absolutePath)
+    inputs.files(fileTree(rootProject.file("models/nlu"))).withPropertyName("nluModels").optional()
 }
