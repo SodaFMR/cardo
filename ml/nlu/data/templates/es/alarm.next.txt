@@ -51,3 +51,31 @@ tengo una alarm puesta
 a qué hora suena la alarm
 what time suena mi alarma
 hay alguna alarma set
+# it1: preguntas de alarma que mencionan una hora (sin slots)
+¿está puesta la alarma de las 7?
+¿tengo alarma a las seis y media?
+¿tengo una alarma a las 8 mañana?
+¿tengo puesta la alarma de mañana?
+¿la alarma de mañana está puesta?
+¿la alarma de las seis está activada?
+¿está activa la alarma de las siete y cuarto?
+¿me va a sonar la alarma a las 6?
+¿me sonará la alarma mañana temprano?
+¿me vas a despertar mañana?
+¿me despiertas mañana a las 7?
+¿a qué hora me vas a despertar?
+¿a qué hora me despiertas?
+¿cuándo me despiertas?
+¿me despertará la alarma a las cinco?
+¿puse la alarma para mañana?
+¿me acordé de poner la alarma?
+¿tengo alarmas el sábado?
+¿hay alguna alarma el lunes?
+¿hay alarmas para mañana?
+¿alguna alarma para esta noche?
+¿tengo alarma para el fin de semana?
+¿está puesta mi alarma de la mañana?
+¿tengo el despertador puesto?
+¿está puesto el despertador para mañana?
+¿a qué hora está el despertador?
+¿sonará la alarma de las 5:30?

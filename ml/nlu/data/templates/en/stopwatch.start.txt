@@ -59,3 +59,55 @@ start the stopwatch ahora
 begin the cronómetro please
 oye start the stopwatch
 start un stopwatch
+# it1: start/resume stopwatch in many frames
+start the stopwatch for me
+start a stopwatch for me
+start up the stopwatch
+start up a stopwatch
+open the stopwatch and start it
+stopwatch on
+stopwatch please
+stopwatch now
+resume the stopwatch
+continue the stopwatch
+unpause the stopwatch
+resume my stopwatch
+keep the stopwatch going
+restart my stopwatch
+start the stopwatch from zero
+start the stopwatch from the beginning
+start the stopwatch, I'm running
+I want to time something with the stopwatch
+use the stopwatch to time me
+let's time this with the stopwatch
+I'd like to start the stopwatch
+would you start the stopwatch
+will you start the stopwatch
+go ahead and start the stopwatch
+just start the stopwatch
+start the stopwatch right now
+start the stopwatch immediately
+quick, start the stopwatch
+stopwatch, start now
+stopwatch begin
+begin stopwatch
+activate the stopwatch
+enable the stopwatch
+hit start on the stopwatch
+press start on the stopwatch
+start a fresh stopwatch
+start another stopwatch
+a stopwatch please
+the stopwatch please
+get a stopwatch going
+get me a stopwatch
+give me a stopwatch
+set up a stopwatch
+set the stopwatch running
+start timing please
+start timing from now
+begin timing now
+start timing right now
+# it1: code-switch (Spanish verb, English majority)
+arranca the stopwatch now
+inicia the stopwatch please

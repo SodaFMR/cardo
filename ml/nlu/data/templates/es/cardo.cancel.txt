@@ -137,3 +137,41 @@ cancela, please
 cancela eso please
 # date ranges, self-corrections, regional (fix round 1)
 olvidate
+# it1: parar/callar/cancelar coloquial (párale, calla, frena)
+párale
+pará
+pará ya
+detente ahí
+frena
+frena, frena
+quieto
+quieta
+alto ahí
+para, para
+para de hablar
+deja de hablar
+calla
+calla ya
+calla, por favor
+cállese
+cállate un rato
+ya, ya
+ya vale
+vale ya
+vale, para
+venga, para
+no sigas
+corta
+corta ya
+corta el rollo
+basta, por favor
+ya está bien
+ya es suficiente
+suficiente, gracias
+olvida todo
+cancela todo eso
+no, para
+# it1: code-switch (cortesía/palabra inglesa, mayoría española)
+cancela todo, please
+olvídalo, no pasa nada, ok
+déjalo ya, sorry

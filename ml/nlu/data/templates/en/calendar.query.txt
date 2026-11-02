@@ -105,3 +105,28 @@ any meetings {datetime.range}
 am I free {datetime.range}
 what events do I have {datetime.range}
 what's my schedule {datetime.range}
+# it1: show/see/check the calendar, how does my day look
+show my calendar
+show me my calendar
+show me the calendar
+let me see my calendar
+check my calendar
+check the calendar
+look at my calendar
+view my calendar
+view calendar
+see my calendar
+my calendar please
+calendar please
+what does my calendar say
+what does my calendar look like
+how does my calendar look
+how's my calendar looking
+how does my day look
+how does my week look
+what does my day look like
+how busy am I
+am I busy
+how busy is my day
+how does {datetime.day} look for me
+what's my schedule like {datetime.day}

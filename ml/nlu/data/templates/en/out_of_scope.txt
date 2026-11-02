@@ -1389,7 +1389,6 @@ test
 test test
 mic check
 check one two
-hello hello
 blah blah blah
 blah
 bla bla
@@ -1491,3 +1490,25 @@ who painted las Meninas
 how old is Shakira
 what does carpe diem mean en español
 how many days until Navidad
+# it1: keyword traps: screenshots/screen recording, posting photos, should-I advice
+take a screenshot
+screenshot this
+grab a screenshot
+capture the screen
+record my screen
+start screen recording
+post this picture on Instagram
+upload my photos to the cloud
+share this photo on Twitter
+edit this photo
+delete my last photo
+make a photo collage
+back up my photos
+put a filter on this picture
+should I call my boss back
+should I text him
+do you think I should call her
+is it too late to call my mom
+should I reply to that message
+should I send that email
+is it rude to text at midnight

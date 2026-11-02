@@ -154,8 +154,11 @@ Only the non-obvious cases are listed here. §5 resolves conflicts between inten
   `in 20 minutes`.
 - **alarm.show / timer.show**: v1 has no cancel intent for these. "Cancel / delete / turn off my alarm",
   "stop the timer" and "how long is left on the timer" go to the show intents, with no slots.
+- **alarm.next / alarm.show with a time**: a time that only identifies an existing alarm ("is my 7 am alarm
+  on?", "turn off the 6 am alarm", "¿está puesta la alarma de las 7?") is not a slot; these intents carry none.
 - **stopwatch.***: needs the word stopwatch or cronómetro (or "start timing" / "empieza a cronometrar"). In
   Spanish, *cronómetro* is the stopwatch; *temporizador* is the timer.
+  Resuming the stopwatch (resume, continue, unpause, reanuda, continúa el cronómetro) is `stopwatch.start`.
 - **reminder.create**: condition-based reminders ("when I get home") are still `reminder.create`. Label the
   task; the condition stays `O`.
 - **reminder.cancel**: "cancel the reminder to call mom" gives task `call mom`. "Borra el recordatorio de
@@ -163,10 +166,13 @@ Only the non-obvious cases are listed here. §5 resolves conflicts between inten
 - **note.show**: "open / show / read my notes" refers to Cardo's notes. A named notes app ("open Keep") is
   `app.open`.
 - **calendar.query**: "when's my next meeting" has no slot ("next" is a keyword, not a datetime).
+  "Show / see / check my calendar" and "ver / mira / consulta el calendario o la agenda" are `calendar.query`;
+  "open the calendar" with an open verb stays `app.open` (§5.12).
 - **app.open**: "open settings / ajustes" gives app_name `settings`. A settings screen that is not one of
   the panels ("open sound settings") is also `app.open`, with app_name `sound settings`. "Open the camera"
   is `camera.open`, and "open Wi-Fi settings" is `device.panel`.
 - **device.flashlight**: flashlight, torch, linterna, "the light", "lights" (on its own), luz.
+  A bare feminine clitic command with no object ("apágala", "enciéndela") is `device.flashlight`, on_off = the verb.
 - **device.volume**: louder, quieter, más alto, bájale, mute or unmute the sound or music, volume to N.
 - **device.ringer**: silent, vibrate or normal mode, and "mute / silence the phone or ringer".
 - **device.brightness**: auto-brightness and screen rotation are `out_of_scope` (no panel exists for them).
@@ -538,6 +544,8 @@ Apply these in order. The first one that matches decides the intent.
     do I get to, cómo llego, llévame, how far is) → `maps.directions`. Finding a physical place or business
     (find, where is, nearest, busca una farmacia) → `maps.search`. An explicit search request about anything
     else → `web.search`.
+    A getting-there verb wins over "nearest": "take me to / directions to / llévame a la … más cercana" →
+    `maps.directions`, with the proximity words outside `destination`.
 11. **web.search vs out_of_scope (ruling R1b).** `web.search` needs an explicit request to search: search,
     look up, google, search the web/internet for, busca, búscame, googlea, mira en internet. A bare factual
     or knowledge question ("who invented the telephone", "¿cuántos años tiene Shakira?") is `out_of_scope`;

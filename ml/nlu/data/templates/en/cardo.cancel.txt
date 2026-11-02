@@ -107,3 +107,41 @@ cancel eso
 never mind déjalo
 forget it olvídalo
 nada never mind
+# it1: more cancel/abort/stop-talking variants
+abort mission
+abort abort
+abort the request
+cancel cancel
+stop stop
+halt
+hold it
+hold on, stop
+quit
+quit it
+exit
+end this
+terminate
+kill it
+shut it
+zip it
+pipe down
+enough already
+stop right there
+stop right now
+cut it out
+give it a rest
+stop it please
+nah, forget it
+no, stop
+I don't need it anymore
+don't need it anymore
+not needed anymore
+it's fine, never mind
+we're done
+that'll do
+that will do
+okay, that's enough
+forget I said anything
+forget what I said
+cancel the whole thing
+cancel all of it

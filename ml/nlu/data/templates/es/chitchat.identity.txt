@@ -121,3 +121,44 @@ what's tu nombre
 ¿quién eres, who are you?
 ¿eres un robot, really?
 ¿qué eres exactly?
+# it1: preguntas de identidad en más marcos
+¿y tú quién eres?
+¿quién eres, Cardo?
+¿cuál es tu nombre, por cierto?
+¿cómo te llamas, por cierto?
+¿cómo dices que te llamas?
+¿cómo te dicen?
+¿tu nombre?
+¿qué nombre tienes?
+¿cómo era tu nombre?
+¿de dónde eres?
+¿de dónde vienes?
+¿dónde te hicieron?
+¿qué empresa te hizo?
+¿qué compañía te creó?
+¿quién te ha programado?
+¿quién te ha hecho?
+¿quién te ha diseñado?
+¿quién manda en ti?
+¿quién es tu jefe?
+¿eres una persona o una máquina?
+¿eres humano o máquina?
+¿estás vivo?
+¿estás viva?
+¿eres una app?
+¿eres solo una aplicación?
+¿eres un programa?
+¿eres un programa de ordenador?
+¿eres software?
+¿eres artificial?
+¿esto es una IA?
+¿esto es un bot?
+¿hablo con Cardo?
+¿eres Cardo?
+¿tú eres Cardo?
+¿con quién tengo el gusto?
+¿tú qué cosa eres?
+¿quién rayos eres?
+¿quién demonios eres?
+háblame un poco de ti
+cuéntame un poco sobre ti

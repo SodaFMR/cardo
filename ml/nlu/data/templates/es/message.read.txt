@@ -91,3 +91,15 @@ léeme los messages de {contact}
 ¿tengo new messages?
 lee el último message de {contact}
 léeme mis mensajes unread
+# it1: qué ha dicho/escrito X (en el grupo/chat)
+¿qué ha escrito {contact} en el grupo?
+¿qué ha dicho {contact} en el chat?
+¿qué me dice {contact}?
+¿qué cuenta {contact} en el grupo de la familia?
+lee lo que ha puesto {contact} en el grupo
+¿qué han dicho en el grupo?
+¿qué hay nuevo en el grupo?
+léeme los mensajes del grupo
+¿qué pone {contact} en {messaging_app}?
+¿qué ha mandado {contact} al grupo?
+¿qué escribió {contact} en el chat del trabajo?

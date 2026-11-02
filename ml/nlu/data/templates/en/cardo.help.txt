@@ -96,3 +96,58 @@ necesito help
 help me por favor
 ayuda me
 what can you do por mí
+# it1: help/capability requests in more frames
+help me out
+help me out please
+help needed
+I could use some help
+I could use a hand
+give me a hand
+can you give me a hand
+what are you able to help with
+what do you help with
+what kinds of commands are there
+what should I say
+what should I ask you
+what am I supposed to say
+how does this thing work
+how does this app work
+how do I use this app
+how do I use this assistant
+how do you use this
+how am I supposed to use you
+how do I ask you for things
+what voice commands can I use
+what voice commands are there
+which commands can I use
+list the commands
+show me the commands
+show commands
+commands
+command list
+what are the options
+what are my options
+what options do I have
+tutorial
+show me a tutorial
+start the tutorial
+walk me through it
+walk me through how to use you
+guide me
+teach me how to use you
+teach me what to say
+what can I tell you to do
+what can you do exactly
+what else can you do
+what other things can you do
+anything else you can do
+can you do anything else
+what features do you have
+do you have a manual
+user guide
+help me with this app
+I need help using you
+I'm stuck
+I'm stuck, help
+help, I'm stuck
+please, I need help

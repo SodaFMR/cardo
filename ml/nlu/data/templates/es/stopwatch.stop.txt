@@ -48,3 +48,10 @@ para el stopwatch
 stop el cronómetro por favor
 resetea el stopwatch
 pausa el stopwatch ya
+# it1: unas formas más de parar/pausar el cronómetro
+ya terminé, para el cronómetro
+dale a parar en el cronómetro
+cronómetro, para
+pausa el cronometraje
+deja el cronómetro en pausa
+pon en pausa el cronómetro

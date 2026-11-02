@@ -84,3 +84,40 @@ okay so I've got a really busy week and I keep forgetting things so can you show
 so I was just talking to a friend of mine and she said I should ask you to cancel all my alarms
 ok so I was thinking about it and honestly I just need you to cancel mi alarm
 hey so um I know this is probably a silly thing to ask but could you please show me my alarms
+# it1: manage an existing alarm named by its time (no slots)
+turn off my 7 am alarm
+turn off the 5:45 alarm
+switch off the 7:30 alarm
+switch off my six o'clock alarm
+cancel my 8 am alarm
+cancel the 6:15 alarm
+cancel tomorrow's alarm
+cancel the alarm for tomorrow
+cancel the alarm for 7
+cancel my alarm at 9:30
+delete the 7 o'clock alarm
+delete my alarm for six forty five
+delete tomorrow morning's alarm
+remove the 10 pm alarm
+remove my alarm for 5
+disable the 6 am alarm
+disable my weekday alarm
+disable tomorrow's alarm
+turn off the alarm for tomorrow morning
+turn off my alarm for saturday
+kill the 7 am alarm
+change my 7 am alarm
+edit the 8 o'clock alarm
+move my 6 am alarm
+show me the 7 am alarm
+open my alarm for tomorrow
+show tomorrow's alarms
+show my alarms for the weekend
+turn my 6 am alarm back on
+re-enable the 7:15 alarm
+stop the 8:20 alarm
+silence the 5 am alarm
+# it1: code-switch (Spanish verb, English majority)
+enséñame the alarms I have
+borra my alarm for tomorrow
+quita the alarm for the morning

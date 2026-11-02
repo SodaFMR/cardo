@@ -96,3 +96,11 @@ read los mensajes from {contact}
 any nuevos messages
 check my mensajes
 read my messages de {contact}
+# it1: what did X write in the group
+what did {contact} write in the group
+what's {contact} saying in the group chat
+read me the group chat
+what's new in the group chat
+what did {contact} post in the family group
+read what {contact} wrote in the chat
+what are they saying in the group

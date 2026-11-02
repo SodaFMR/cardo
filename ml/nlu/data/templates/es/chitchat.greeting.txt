@@ -136,3 +136,72 @@ buenas, hey
 buenos días, good morning
 qué tal, how are you
 hey, buenas tardes
+# it1: saludos coloquiales y regionales (ey, epa, wenas, qué onda)
+eyy
+epa, qué tal
+épale
+quiubole
+qué pex
+qué onda, güey
+qué pasa, tío
+qué pasa, tronco
+qué hay, tío
+buenas buenas
+holita
+holaaa
+holis
+wenas
+güenas
+muy buenas, qué tal
+buen día, qué tal
+buenos días, qué tal estás
+buenas noches, cómo estás
+buenas tardes, qué tal
+hola, qué hay
+hola, qué pasa
+hola, qué onda
+hola, buenas, qué tal
+hola, buen día
+ey, qué pasa
+ey, qué hay
+ey, buenos días
+ey, qué tal todo
+oye, buenas
+oye, qué tal
+eh, qué tal
+eh, buenas
+qué tal, tío
+qué tal, colega
+qué tal, crack
+hola, crack
+hola, máquina
+hola, tío
+hola, colega
+hola, cariño
+qué rollo
+qué más pues
+quihubo
+qué lo que
+cómo vamos
+cómo va
+cómo va eso
+cómo lo llevas
+cómo te trata la vida
+qué es de tu vida
+qué tal te va
+qué tal la mañana
+qué tal la tarde
+qué tal la noche
+cómo ha ido el día
+cómo amaneces
+cómo sigues
+todo bien por aquí
+todo tranqui
+qué tal todo por ahí
+saludos, Cardo
+buenas, Cardo, qué tal
+hola, buenas tardes, Cardo
+# it1: code-switch (saludo con palabra inglesa, mayoría española)
+hey, qué tal estás
+hello, cómo estás hoy
+hi, buenas tardes, qué tal

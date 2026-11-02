@@ -81,3 +81,30 @@ oye pues tengo una semana muy liada y siempre se me olvidan las cosas así que c
 pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que cancela mi alarma
 oye mira estaba pensando una cosa y la verdad es que necesito que cancela la alarma de las siete y media
 bueno perdona que te moleste, ya sé que es una tontería pero muéstrame mis alarmas
+# it1: gestionar una alarma existente nombrada por su hora (sin slots)
+apaga la alarma de las 7
+apaga la alarma de las seis y cuarto
+apaga mi alarma de mañana
+desactiva la alarma de las ocho
+desactiva la alarma de mañana
+quita la alarma de las 7:45
+quita la alarma de mañana por la mañana
+cancela la alarma de las nueve
+cancela mi alarma de las 6
+cancela la alarma del sábado
+borra la alarma de las cinco y media
+elimina la alarma de las 10
+elimina mi alarma de las siete
+cambia la alarma de las 8
+modifica la alarma de las siete
+muéstrame la alarma de mañana
+enséñame las alarmas del fin de semana
+vuelve a activar la alarma de las 7
+activa otra vez mi alarma de las 6
+para la alarma de las 8:20
+silencia la alarma de las 5
+# it1: code-switch (verbo inglés, mayoría española)
+cancel la alarma de mañana
+delete la alarma de las siete
+turn off la alarma del sábado
+show me mis alarmas de la semana

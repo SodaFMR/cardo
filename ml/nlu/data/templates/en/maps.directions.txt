@@ -173,3 +173,29 @@ sorry to bother you but it's been one of those days and I really need you to tak
 okay so I've got a really busy week and I keep forgetting things so can you directions to {destination} please
 so I was just talking to a friend of mine and she said I should ask you to directions to the airport no wait to {destination}
 ok so I was thinking about it and honestly I just need you to navigate {destination.home}
+# it1: directions/navigation to the nearest/closest X (proximity words outside the span)
+take me to the nearest {destination.near}
+take me to the closest {destination.near}
+directions to the closest {destination.near}
+get me directions to the nearest {destination.near}
+give me directions to the closest {destination.near}
+give me directions to the nearest {destination.near}
+navigate to the closest {destination.near}
+navigate me to the nearest {destination.near}
+drive me to the nearest {destination.near}
+route to the nearest {destination.near}
+show me the way to the nearest {destination.near}
+how do I get to the nearest {destination.near}
+how do I get to the closest {destination.near}
+how can I get to the nearest {destination.near}
+what's the fastest way to the nearest {destination.near}
+start navigation to the nearest {destination.near}
+{travel_mode.verb} me to the nearest {destination.near}
+take me to the nearest {destination.near} by {travel_mode.by}
+how far is the nearest {destination.near}
+how far is the closest {destination.near}
+get me to the nearest {destination.near}
+guide me to the nearest {destination.near}
+lead me to the closest {destination.near}
+take me to some {destination.near} near me
+navigate to any {destination.near} nearby

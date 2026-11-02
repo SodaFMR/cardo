@@ -87,3 +87,73 @@ what? cómo
 repeat eso
 come again repite
 can you repeat that otra vez
+# it1: repeat requests in many frames (pardon/beg pardon, didn't catch, cut out)
+I beg your pardon
+beg your pardon
+sorry, pardon
+pardon, what was that
+pardon, could you repeat
+pardon, say again
+pardon, I didn't catch that
+what's that again
+what'd you say
+whatcha say
+what did ya say
+wait what
+wait, what did you say
+sorry, what was that again
+sorry I didn't hear
+didn't catch that
+didn't catch it
+didn't hear you
+can't hear you
+sorry, I can't hear you
+repeat yourself
+can you repeat yourself
+please repeat yourself
+repeat the last thing
+repeat what you said
+repeat what you just said
+repeat the answer
+repeat your answer
+say that one more time
+say it one more time
+tell me one more time
+could you say it again
+could you say that once more
+can you say it once more
+come again please
+sorry, come again
+you what
+what's that you said
+huh what
+huh, what did you say
+I missed what you said
+I missed the last part
+missed the last part
+I didn't catch the last part
+didn't get the last bit
+what was the last part
+go back and say it again
+read me that again
+read it one more time
+what did you just tell me
+what did you tell me
+you were saying
+sorry, you cut out
+you cut out
+you broke up
+you're breaking up
+I lost you there
+sorry, I lost you
+eh, what was that
+say what now
+excuse me, what
+excuse me, can you repeat that
+excuse me, say that again
+sorry, excuse me
+once again please
+try that again
+say it one more
+how's that again
+what was that you just said

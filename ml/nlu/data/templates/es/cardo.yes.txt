@@ -122,3 +122,123 @@ sí, yes
 dale, sure
 vale, ok
 claro que yes
+# it1: afirmaciones cortas, coloquiales y regionales
+sí, sí
+sí, sí, claro
+sí, sí, hazlo
+sí, venga
+sí, vale
+sí, dale
+sí, hombre
+sí, mujer
+sí, mujer, claro
+pues sí
+pues claro
+pues vale
+pues venga
+claro, claro
+claro, venga
+claro que sí, hombre
+por supuesto, hazlo
+obvio, dale
+vale, sí
+vale, venga
+vale, de una
+de una
+de una, dale
+dale, de una
+dale, va
+va, dale
+va que va
+venga va
+ok, dale
+ok, vale
+ok, hazlo
+okey, dale
+okey, sí
+sip, dale
+sip, hazlo
+sipi
+sisi
+ajá, dale
+ajá, vale
+mhm, sí
+eso, sí
+eso, hazlo
+eso, eso
+eso mismo, sí
+justo eso
+exacto, ese
+exactamente
+exactamente eso
+correcto, hazlo
+sí, es correcto
+sí, correcto
+sí, así es
+sí, eso es
+sí, ese es
+es ese
+es esa
+sí, quiero
+sí, lo quiero
+sí, me interesa
+me vale
+me sirve
+me sirve, sí
+sí, me sirve
+me parece genial
+me parece estupendo
+me parece buena idea
+buena idea
+buena idea, hazlo
+genial, hazlo
+genial, sí
+estupendo, adelante
+perfecto, hazlo
+fenomenal
+sí, mándalo ya
+mándalo
+envíalo
+guárdalo
+sí, por supuesto
+sí, desde luego
+claro que sí, por favor
+simón, carnal
+órale pues
+ándale
+ándale pues
+sale y vale
+chévere
+listo
+listo, dale
+de acuerdo, hazlo
+conforme
+estoy de acuerdo
+de acuerdo, sí
+sí, señor
+sí, señora
+venga, por qué no
+sí, por qué no
+supongo que sí
+creo que sí
+eso creo
+sí, creo que sí
+seguro, sí
+segurísimo
+sí, totalmente
+totalmente
+sin problema
+hecho, dale
+vamos, dale
+adelante, hazlo
+adelante, sí
+sí, adelante
+eh, sí
+pues sí, hazlo
+bueno, venga
+bueno, hazlo
+sí, esa hora está bien
+esa hora me va bien
+me va bien
+sí, me va bien
+sí, ese es el bueno

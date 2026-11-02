@@ -89,3 +89,87 @@ mejor no, thanks
 mejor no, nope
 no gracias, I'm good
 no quiero, thanks
+# it1: negaciones cortas, coloquiales y correcciones
+que no
+te he dicho que no
+he dicho que no
+dije que no
+que no, hombre
+no, hombre, no
+no, mujer
+pues no, mejor no
+no, ahora no
+ahora mismo no
+de momento no
+por el momento no
+aún no
+no, todavía no
+todavía no, gracias
+mejor otro día
+otro día
+otro día mejor
+en otro momento
+nones
+ni loco
+ni loca
+ni en sueños
+ni de coña
+ni hablar del peluquín
+ni pensarlo
+ni lo sueñes
+para nada, gracias
+no, gracias, estoy bien
+no me interesa
+no, no me interesa
+no lo quiero
+no lo necesito
+no, eso no es
+no es correcto
+incorrecto
+eso es incorrecto
+no, ese no es
+no es él
+no es ella
+no, a ese no
+no, el otro número
+no, la otra persona
+no, otra persona
+no, otra hora
+no, esa hora no
+no, no lo mandes
+no lo mandes
+no lo envíes
+no, no lo envíes
+no llames
+no, no llames
+no lo abras
+no lo guardes
+no, no lo guardes
+negativo, gracias
+que va, que va
+qué va, hombre
+va a ser que no
+va a ser que no, gracias
+me temo que no
+lo siento, pero no
+no, lo siento
+no, nunca
+jamás de los jamases
+no, no, gracias
+no gracias, de verdad
+no, prefiero que no
+prefiero no hacerlo
+no estoy de acuerdo
+no, no quiero eso
+no quiero eso
+eh, no
+pues no, la verdad
+la verdad es que no
+no, la verdad
+uy, no
+ay, no
+no, eso no lo hagas
+no, así no es
+no, no era eso
+no era eso
+no, no es esa

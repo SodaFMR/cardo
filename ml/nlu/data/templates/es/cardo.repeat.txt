@@ -117,3 +117,52 @@ repite please
 ¿cómo? what
 dilo otra vez please
 ¿qué dijiste? say again
+# it1: peticiones de repetir en más marcos (no te oigo, se cortó)
+¿perdón, qué?
+¿cómo dice?
+¿cómo dice usted?
+¿qué me dijiste?
+¿qué me has dicho?
+¿eh, cómo?
+¿qué, qué?
+¿mande usted?
+no te oigo bien
+no se te oye
+no te escucho
+otra vecita
+una vez más, porfa
+repítemelo, porfa
+repite porfa
+repite lo último
+repite la última parte
+repite lo que dijiste
+repíteme lo que dijiste
+¿qué dijiste al final?
+no oí lo último
+no he oído lo último
+no escuché lo último
+me perdí lo último
+se cortó
+se te cortó
+te has cortado
+no te pillé
+no te he pillado
+no lo pillé
+¿me lo vuelves a decir?
+¿puedes volver a decirlo?
+vuelve a decírmelo
+vuélvelo a decir
+dímelo de nuevo
+dímelo una vez más
+otra vez, que no te oí
+perdona, otra vez
+disculpa, ¿qué?
+disculpa, ¿cómo?
+perdón, ¿cómo dices?
+lo siento, no te oí
+lo siento, ¿qué?
+¿qué has dicho, perdona?
+¿cómo era?
+¿cómo era eso?
+¿qué era?
+¿qué era eso?

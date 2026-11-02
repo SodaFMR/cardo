@@ -113,3 +113,38 @@ muéstrame mi calendario {datetime.range}
 ¿qué reuniones tengo {datetime.range}?
 ¿estoy libre {datetime.range}?
 ¿qué hay en mi agenda {datetime.range}?
+# it1: ver/consultar el calendario o la agenda, cómo tengo el día
+ver mi calendario
+ver el calendario
+ver la agenda
+ver mi agenda
+consultar el calendario
+consulta mi calendario
+consulta la agenda
+revisa mi calendario
+revisa la agenda
+mira el calendario
+mira la agenda
+mira mi agenda
+muéstrame el calendario
+muéstrame mi agenda
+enséñame el calendario
+déjame ver el calendario
+quiero ver mi calendario
+mi agenda
+mi calendario, por favor
+el calendario, por favor
+¿qué dice mi calendario?
+¿qué pone en mi agenda?
+¿cómo tengo la agenda?
+¿cómo tengo el día?
+¿cómo pinta mi día?
+¿cómo viene el día?
+¿cómo se presenta mi día?
+¿qué tal pinta la semana?
+¿cómo tengo la semana?
+¿estoy muy ocupado?
+¿estoy libre?
+¿cómo tengo el día {datetime.day}?
+¿cómo pinta la agenda {datetime.day}?
+¿qué tal tengo la agenda {datetime.day}?

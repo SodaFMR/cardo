@@ -81,3 +81,64 @@ mis missed calls
 enséñame el call log
 ¿tengo llamadas perdidas, right?
 dime quién me called
+# it1: me llamó/ha llamado X — el nombre no es slot (call.history no lleva)
+¿me llamó la abuela?
+¿me llamó Elena?
+¿me llamó Isabel?
+¿me ha llamado Andrés hoy?
+¿me ha llamado Isabel hoy?
+¿me ha llamado Diego hoy?
+¿llamó mi madre?
+¿llamó Carmen?
+¿llamó Pedro?
+¿ha llamado Diego?
+¿ha llamado la abuela?
+¿ha llamado Elena?
+¿Sergio me llamó?
+¿Álvaro me llamó?
+¿mi hermano me llamó?
+¿el doctor Ruiz me ha llamado?
+¿Toni me ha llamado?
+¿Nuria me ha llamado?
+¿Carlos llamó?
+¿Paula llamó?
+¿Pedro llamó?
+¿me intentó llamar Isabel?
+¿me intentó llamar Nuria?
+¿me intentó llamar mi madre?
+¿perdí una llamada de mi hermano?
+¿perdí una llamada de Diego?
+¿perdí una llamada de mi padre?
+¿tengo llamadas de Sofía?
+¿tengo llamadas de Inés?
+¿tengo llamadas de mi jefe?
+¿tengo alguna llamada perdida de Lucía?
+¿tengo alguna llamada perdida de Rafa?
+¿tengo alguna llamada perdida de Raquel?
+¿hubo alguna llamada de mi jefe?
+¿hubo alguna llamada de Marta?
+¿hubo alguna llamada de Andrés?
+¿cuándo me llamó Isabel?
+¿cuándo me llamó Raquel?
+¿cuándo me llamó Sofía?
+¿cuántas veces me llamó Isabel?
+¿cuántas veces me llamó Carmen?
+¿cuántas veces me llamó Álvaro?
+llamadas de Raquel
+llamadas de Marta
+llamadas de Pedro
+muéstrame las llamadas de Jorge
+muéstrame las llamadas de Lucía
+muéstrame las llamadas de Raquel
+¿me ha llamado Jorge esta mañana?
+¿me ha llamado Isabel esta mañana?
+¿me ha llamado Andrés esta mañana?
+¿Carlos ha intentado llamarme?
+¿Marta ha intentado llamarme?
+¿mi hermana ha intentado llamarme?
+¿me ha dado un toque mi hermano?
+¿me ha dado un toque Javier?
+¿me ha dado un toque Isabel?
+dime si me ha llamado mi hermana
+dime si me ha llamado mi madre
+dime si me ha llamado Paula

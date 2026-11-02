@@ -107,3 +107,53 @@ who made you, quién te hizo
 # code-switched (fix round 1)
 what's your nombre
 what are you exactly qué eres
+# it1: identity questions in more frames
+who are you anyway
+who are you again
+and who are you
+so who are you
+who might you be
+who is speaking
+who's speaking
+who's talking
+what are you called
+what are you called again
+what's your name anyway
+your name
+name please
+what name do you go by
+do you have a name or what
+what's ur name
+who r u
+what r u
+tell me something about yourself
+say something about yourself
+what's your story
+where do you come from
+where are you from
+where were you made
+what company made you
+which company made you
+who's your boss
+who do you answer to
+who invented you
+who came up with you
+are you a person or a machine
+are you a robot or a human
+are you alive
+are you a living thing
+are you an app
+are you just an app
+are you software
+are you a program
+are you a computer program
+are you a real assistant
+are you an assistant
+are you artificial
+is this an AI
+is this a bot
+is this an app
+am I talking to Cardo
+is this Cardo
+are you Cardo
+you're Cardo, right

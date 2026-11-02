@@ -183,6 +183,7 @@ def test_default_noise_rates_match_the_brief() -> None:
         0.5, 0.5, 0.1, 0.1, 0.03, 0.1,
     )  # fmt: skip
     assert rates.long == noise.P_LONG_EXTENSION == 0.05
+    assert rates.accents == noise.P_STRIP_ACCENTS == 0.05
 
 
 def test_noise_shares_are_in_the_expected_range() -> None:
@@ -406,6 +407,32 @@ def test_filler_and_politeness_vocabularies() -> None:
     seen = {" ".join(w.surface for w in noise.add_politeness(_tokens("call ana"), "en", rng)[0]) for _ in range(40)}
     assert seen == {"please call ana", "call ana thanks"}
     assert noise.add_politeness(_tokens("please call ana"), "en", rng)[1] is False
+
+
+def test_politeness_sometimes_switches_language_on_longer_utterances() -> None:
+    rng = random.Random(1)
+    seen = {" ".join(w.surface for w in noise.add_politeness(_tokens("cancela la alarma"), "es", rng)[0]) for _ in range(300)}
+    assert {"por favor cancela la alarma", "cancela la alarma gracias"} <= seen
+    assert {"please cancela la alarma", "cancela la alarma thanks"} & seen
+    assert seen <= {
+        "por favor cancela la alarma", "cancela la alarma gracias", "please cancela la alarma", "cancela la alarma thanks"
+    }  # fmt: skip
+
+
+def test_strip_accents_keeps_enye_and_slot_membership() -> None:
+    toks = [Tok("Cállate"), Tok("mañana", 0), Tok("miércoles,", 0), Tok("pingüino")]
+    out = noise.strip_accents(toks)
+    assert [t.surface for t in out] == ["Callate", "mañana", "miercoles,", "pinguino"]
+    assert [t.span for t in out] == [None, 0, 0, None]
+
+
+def test_accent_noise_is_spanish_only() -> None:
+    rates = NoiseRates(0, 0, 0, 0, 0, 0, 0, 1)
+    en = generate_detailed("en", 5, 3, rates=rates)
+    es = generate_detailed("es", 5, 3, rates=rates)
+    assert not any("accents" in applied for _, applied in en)
+    assert any("accents" in applied for _, applied in es)
+    assert not any(c in ex.text for ex, _ in es for c in "áéíóúü")
 
 
 def test_lower_and_strip_drops_punctuation_but_keeps_numbers() -> None:

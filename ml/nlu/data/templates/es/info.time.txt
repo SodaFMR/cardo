@@ -68,3 +68,10 @@ y en {place} qué hora es
 dime la hora en {place} please
 ¿qué time es?
 hora en {place} please
+# it1: verbo de búsqueda + hora (§5.11)
+busca la hora en {place}
+busca qué hora es en {place}
+googlea la hora de {place}
+mira en internet la hora en {place}
+búscame la hora actual en {place}
+busca la hora local de {place}

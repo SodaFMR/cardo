@@ -68,3 +68,10 @@ what time is it ahora
 time in {place} por favor
 # date ranges, self-corrections, regional (fix round 1)
 what time is it in rome no wait in {place}
+# it1: search verb + time question (§5.11: info.time wins)
+google the time in {place}
+look up the local time in {place}
+search for the time in {place}
+search the current time in {place}
+look up the current time in {place}
+check online what time it is in {place}

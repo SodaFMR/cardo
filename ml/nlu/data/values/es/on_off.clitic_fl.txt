@@ -1,0 +1,12 @@
+# clítico femenino solo, con y sin tilde (la linterna implícita)
+enciéndela
+apágala
+préndela
+actívala
+desactívala
+apágamela
+enciéndemela
+préndemela
+prendela
+apagala
+encendela

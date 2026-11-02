@@ -203,3 +203,30 @@ how's the batería
 how much carga queda
 # date ranges, self-corrections, regional (fix round 1)
 how much battery have I got left
+# it1: battery sufficiency/charging questions
+do I have enough battery for today
+do I have enough charge for the trip
+is my battery enough to last the day
+will my battery last
+will my battery last until tonight
+will the battery last the day
+is my battery dying
+is my phone dying
+is my phone about to die
+am I running low on battery
+am I low on battery
+am I running out of battery
+is the phone fully charged
+does my phone need charging
+should I plug in my phone
+how long until my battery dies
+how many hours of battery do I have left
+is the battery full
+is my phone charged yet
+what percent am I at
+what percentage is my phone at
+what percent is my phone
+is my battery going to make it
+will my phone make it through the day
+# it1: code-switch
+dime my battery level please

@@ -104,3 +104,94 @@ hello, ¿qué tal?
 hello buenas
 good morning buenos días
 how are you cómo estás
+# it1: casual/slang greetings and how-are-you frames
+hey hey
+hi hi
+heyo
+heyy
+heyyy
+hii
+hiii
+hellooo
+helloo
+yo what's up
+yo Cardo
+ey up
+'ello
+hallo
+hey ho
+howdy partner
+howdy there
+g'day
+g'day mate
+good morning to ya
+morning all
+mornin'
+evening all
+afternoon all
+hey good morning
+hey good evening
+hi good afternoon
+hey what's up
+hi what's up
+hey how's it going
+hi how's it going
+hey how are things
+how are things
+how's things
+how's life
+how's life treating you
+how are you holding up
+how are you keeping
+how's tricks
+what's the word
+whaddup
+what up
+wazzup
+hello how are you today
+hi how have you been
+hey there how's it going
+hello there friend
+hello you
+hi you
+hey stranger
+hi stranger
+hey friend
+morning sunshine
+hello good evening
+hello good afternoon
+good evening how are you
+good morning how are you
+how are you this morning
+how are you this evening
+how's your morning
+how's your morning going
+how's your evening
+how was your day
+how was your weekend
+how's your week going
+are you doing well
+are you well
+you good
+you okay
+everything good
+everything okay with you
+alright mate
+alright there
+well hello
+well hello there
+oh hi
+oh hello
+oh hey
+hey, good to see you
+hi, nice to see you
+hello, nice to meet you
+good morning everyone
+hi everybody
+hello everybody
+hey everyone
+# it1: code-switch (Spanish greeting word, English majority)
+hola, how's it going
+hola, good morning
+buenas, how are you doing
+hola there, what's up

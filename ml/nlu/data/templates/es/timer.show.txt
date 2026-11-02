@@ -62,3 +62,8 @@ pausa mi timer
 para el temporizador please
 muéstrame mis timers
 cuánto falta en el timer
+# it1: code-switch (verbo inglés, mayoría española)
+pause mi temporizador
+stop la cuenta atrás
+delete todos los temporizadores
+cancel la cuenta atrás de la cocina

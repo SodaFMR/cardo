@@ -1370,3 +1370,22 @@ explícame la relatividad in simple words
 videollamada con mi mamá please
 ¿cuál es la contraseña del wifi, por favor?
 ¿qué opinas de the new iPhone?
+# it1: trampas de palabra clave: capturas, publicar fotos, consejos de debería
+haz un pantallazo
+captura la pantalla
+graba la pantalla
+haz una grabación de pantalla
+pantallazo
+sube las fotos a la nube
+edita esta foto
+borra la última foto
+comparte esta foto en Instagram
+sube un vídeo a TikTok
+haz un collage con mis fotos
+ponle un filtro a esta foto
+debería llamar a mi jefe
+crees que debería llamarla
+es buena idea escribirle a Pedro
+es muy tarde para llamar a mi madre
+debería contestar ese mensaje
+debería mandar ese correo

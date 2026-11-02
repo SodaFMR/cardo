@@ -51,3 +51,33 @@ empieza el stopwatch
 inicia el stopwatch ya
 arranca el stopwatch
 pon a correr el stopwatch
+# it1: iniciar/reanudar el cronómetro en más marcos
+reanuda el cronómetro
+continúa el cronómetro
+sigue con el cronómetro
+quita la pausa del cronómetro
+vuelve a empezar el cronómetro
+empieza el cronómetro de nuevo
+arranca el cronómetro otra vez
+pon en marcha un cronómetro
+echa a andar el cronómetro
+dale al cronómetro
+dale a iniciar en el cronómetro
+inicia el cronómetro desde cero
+cronómetro, empieza
+cronómetro, ya
+abre el cronómetro y empieza
+quiero cronometrarme
+cronométrame
+cronometra esto
+cronometra mi carrera
+cronometra la vuelta
+empieza a cronometrarme
+ponme el cronómetro
+ponme un cronómetro
+activa un cronómetro
+inicia un crono
+arranca el crono
+dale al crono
+# it1: code-switch
+start el cronómetro ya

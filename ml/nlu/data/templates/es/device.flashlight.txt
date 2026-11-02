@@ -82,3 +82,18 @@ está muy oscuro {on_off.verb} la linterna
 ¿puedes {on_off.inf} la flashlight?
 la flashlight {on_off.part_f}
 {on_off.verb} la linterna please
+# it1: clítico femenino solo (la linterna implícita)
+{on_off.clitic_fl}
+{on_off.clitic_fl} ya
+{on_off.clitic_fl}, porfa
+{on_off.clitic_fl}, por favor
+venga, {on_off.clitic_fl}
+oye, {on_off.clitic_fl}
+{on_off.clitic_fl} otra vez
+{on_off.clitic_fl} un momento
+{on_off.clitic_fl}, que no veo
+{on_off.clitic_fl}, que no veo nada
+anda, {on_off.clitic_fl}
+{on_off.clitic_fl} rápido
+{on_off.clitic_fl} ahora
+{on_off.clitic_fl} ahora mismo

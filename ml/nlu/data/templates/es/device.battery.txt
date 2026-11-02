@@ -227,3 +227,26 @@ nivel de batería please
 ¿cómo está la battery?
 ¿qué porcentaje de battery tengo?
 dime el battery level
+# it1: preguntas de batería suficiente/carga
+¿tengo bastante batería?
+¿me llega la batería para todo el día?
+¿me dura la batería hasta la noche?
+¿aguantará la batería?
+¿cuánto aguanta la batería?
+¿se me está acabando la batería?
+¿se va a apagar el móvil?
+¿se me va a morir el móvil?
+¿estoy bajo de batería?
+¿necesito cargar el teléfono?
+¿hay que cargar el celular?
+¿a cuánto está la batería?
+¿cuántas horas de batería me quedan?
+¿me da la batería para todo el viaje?
+¿aguanta la batería hasta la noche?
+¿llego a la noche con esta batería?
+¿con la batería que tengo llego al final del día?
+# it1: code-switch (palabra inglesa, mayoría española)
+check la batería del móvil
+¿cuánto battery me queda?
+show me cuánta batería me queda
+muéstrame el battery del móvil

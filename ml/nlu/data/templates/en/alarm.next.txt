@@ -57,3 +57,42 @@ cuándo is my next alarm
 do I have an alarma set
 what time is my próxima alarm
 is there an alarm para mañana
+# it1: alarm questions that mention a time (no slots)
+is my alarm set for 6 am
+is my alarm set for seven tomorrow
+is there an alarm at 7:15
+do I have an alarm at 6:45 tomorrow
+do I have an alarm for 5 in the morning
+is the 8 am alarm on
+is my 6 o'clock alarm on
+is my seven thirty alarm still set
+is my alarm for tomorrow set
+is tomorrow's alarm set
+is tomorrow's alarm on
+have I got an alarm for tomorrow morning
+have I got an alarm set for the morning
+is the alarm set for tomorrow morning
+am I set to wake up at 6
+am I going to be woken up at seven
+will I be woken up tomorrow
+will you wake me up tomorrow
+are you waking me up tomorrow
+are you going to wake me at 7
+will the alarm wake me at six fifteen
+what time are you waking me up
+what time will you wake me
+when will you wake me up
+did I set an alarm for 9
+did I remember to set an alarm
+did I remember to set my alarm
+is an alarm set for the weekend
+do I have an alarm on saturday
+do I have alarms on weekdays
+is there an alarm on monday
+any alarms tomorrow
+any alarms set for tonight
+is my early alarm on
+is my wake up alarm set
+is my morning alarm set
+will my 5:30 alarm go off
+is the alarm on for 4 am

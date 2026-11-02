@@ -89,3 +89,70 @@ any llamadas perdidas
 did anyone call me hoy
 show me mis recent calls
 list my llamadas
+# it1: did/has X called — the name is not a slot (call.history carries none)
+did Hannah call
+did the dentist call
+did Dr. Patel call
+did the dentist call me today
+did Ella call me today
+did my wife call me today
+did Hannah call earlier
+did my brother call earlier
+did the dentist call earlier
+has Noah called
+has my boss called
+has my dad called
+has my husband called me
+has my brother called me
+has my sister called me
+has Ryan called today
+has Ava called today
+has my husband called today
+did my dad try to call me
+did Olivia try to call me
+did Hannah try to call me
+did Mike ring me
+did my mom ring me
+did James ring me
+did I miss a call from Dr. Patel
+did I miss a call from my husband
+did I miss a call from Liam
+did I get a call from Chris
+did I get a call from Ryan
+did I get a call from Emma
+any calls from Ava
+any calls from Lily
+any calls from Hannah
+any missed calls from Ryan
+any missed calls from Zoe
+any missed calls from Ava
+were there any calls from Ryan
+were there any calls from my dad
+were there any calls from Ava
+have I had a call from Tom
+have I had a call from grandma
+have I had a call from my brother
+when did James call
+when did Emma call
+when did my boss call
+when did Liam last call me
+when did Jake last call me
+when did Ava last call me
+how many times did Tom call
+how many times did my wife call
+how many times did Hannah call
+show calls from Chloe
+show calls from Hannah
+show calls from Noah
+show me the calls from grandma
+show me the calls from my boss
+show me the calls from my brother
+missed calls from Jake
+missed calls from Ryan
+missed calls from Mike
+did my sister phone
+did Tom phone
+did Megan phone
+has James tried to reach me by phone
+has Hannah tried to reach me by phone
+has Ryan tried to reach me by phone
