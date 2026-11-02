@@ -17,6 +17,7 @@ import java.time.Duration
 import java.time.LocalDateTime
 import java.time.ZoneId
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTimeoutPreemptively
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
@@ -216,11 +217,72 @@ class KeywordUnderstandingTest {
     fun neverThrowsOnOddInput() {
         val odd = listOf(
             "", " ", "?!", "\u0000", "a".repeat(500), "call " + "x ".repeat(200), "remind me " + "tomorrow ".repeat(60),
-            "recuérdame " + "a las ".repeat(80), "remind me " + "at the ".repeat(3000), "llama a " + "x".repeat(20000), "😀", "+", "%", "set a timer for", "llama a", "İstanbul",
+            "recuérdame " + "a las ".repeat(80), "remind me " + "at the ".repeat(3000), "llama a " + "x".repeat(20000),
+            "remind me " + "two tomorrow at ".repeat(24) + "x", "😀", "+", "%", "set a timer for", "llama a", "İstanbul",
         )
         for (text in odd) for (lang in Lang.entries) {
             val result = understanding.interpret(text, lang)
             assertTrue(result.alternatives.size >= 2)
+        }
+    }
+
+    // ---- no catastrophic backtracking ------------------------------------------------------------
+
+    /** [head] + [unit] repeated while the whole text stays within the word and character caps, + [tail]. */
+    private fun underCaps(head: String, unit: String, tail: String): String {
+        var text = head
+        while (true) {
+            val next = text + unit
+            val candidate = TextNormalizer.normalize(next + tail)
+            if (candidate.split(' ').size > 48 || candidate.length > 400) break
+            text = next
+        }
+        return TextNormalizer.normalize(text + tail)
+    }
+
+    /**
+     * Inputs that pack number, date and connector words (and long free slots) into every macro-heavy rule
+     * family, all within the 48-word / 400-character caps so the rules really run. Exponential backtracking
+     * here once took minutes ("two tomorrow at" x 24); each input must now finish within 200 ms.
+     */
+    @Test
+    fun adversarialInputsUnderTheCapsAreFast() {
+        val en = listOf(
+            underCaps("remind me ", "two tomorrow at ", "x"), underCaps("remind me ", "at the ", "x"),
+            underCaps("remind me to x ", "at two ", "y"), underCaps("remind me ", "in two minutes and ", "x"),
+            underCaps("remind me tomorrow to ", "x ", "at five"), underCaps("remind me ", "the day after ", "x"),
+            underCaps("schedule x ", "tomorrow at 5 ", "for x"), underCaps("add x to my calendar ", "on friday at ", "y"),
+            underCaps("create an event called x ", "next monday at ", "for an hour at y"),
+            underCaps("what's the weather in x ", "tomorrow at ", "y"), underCaps("weather ", "next week in ", "y"),
+            underCaps("show my reminders ", "this next ", "x"), underCaps("what's on my calendar ", "the 5th of ", "x"),
+            underCaps("what's the date ", "next friday at ", "x"), underCaps("convert ", "twenty and ", "x to y"),
+            underCaps("how many x are in ", "one hundred ", "x"), underCaps("what's ", "5 plus ", "x"),
+            underCaps("", "1 plus ", "x"), underCaps("call ", "1 2 ", "x"), underCaps("text ", "a ", "b"),
+            underCaps("set an alarm ", "for 7 ", "called"), underCaps("set a timer for ", "five minutes ", "for"),
+            underCaps("", "x ", "near me x"), underCaps("directions to ", "x ", "by y"), underCaps("play ", "x ", "on y"),
+            underCaps("", "what is ", "x"), underCaps("email ", "x about ", "y saying"), underCaps("", "on ", "x"),
+        )
+        val es = listOf(
+            underCaps("recuérdame ", "dos mañana a las ", "x"), underCaps("recuérdame ", "a las ", "x"),
+            underCaps("recuérdame x ", "a las dos ", "y"), underCaps("recuérdame ", "en dos minutos y ", "x"),
+            underCaps("recuérdame mañana ", "x ", "a las cinco"), underCaps("recuérdame ", "el día de ", "x"),
+            underCaps("pon una reunión ", "mañana a las 5 ", "durante x"),
+            underCaps("añade x a mi calendario ", "el viernes a las ", "y"),
+            underCaps("qué tiempo hace en x ", "el lunes a las ", "y"), underCaps("el tiempo ", "la semana que viene en ", "y"),
+            underCaps("mis recordatorios ", "de la ", "x"), underCaps("qué tengo ", "el 5 de ", "x"),
+            underCaps("qué día es ", "el próximo lunes de ", "x"), underCaps("convierte ", "veinte y ", "x a y"),
+            underCaps("cuántas x hay en ", "cien mil ", "x"), underCaps("cuánto es ", "5 más ", "x"),
+            underCaps("", "1 por ", "x"), underCaps("llama al ", "1 2 ", "x"), underCaps("manda un mensaje a ", "x que ", "y"),
+            underCaps("pon una alarma ", "a las 7 ", "llamada"), underCaps("pon un temporizador de ", "cinco minutos ", "para"),
+            underCaps("", "x ", "cerca de aquí x"), underCaps("llévame a ", "x ", "en y"), underCaps("pon ", "x ", "en y"),
+            underCaps("", "qué es ", "x"), underCaps("", "en ", "x"),
+        )
+        understanding.interpret("warm up", Lang.EN) // load and JIT the rules outside the timed calls
+        for (text in en + es) {
+            assertTrue(text.split(' ').size in 40..48 && text.length <= 400, "not a near-cap input: '$text'")
+            for (lang in Lang.entries) {
+                assertTimeoutPreemptively(Duration.ofMillis(200), { understanding.interpret(text, lang) }) { "'$text' ($lang)" }
+            }
         }
     }
 }

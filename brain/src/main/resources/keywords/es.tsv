@@ -9,10 +9,15 @@
 @phone	(?:(?:\+|mas )?\d[\d .-]*\d|(?:mas )?{@digit}(?: {@digit}){2,})
 @wd	(?:lunes|martes|miercoles|jueves|viernes|sabados?|domingos?)
 @month	(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)
-@dta	(?:hoy|manana|pasado manana|esta noche|noche|tarde|mediodia|medianoche|madrugada|diario|diariamente|a diario|(?:cada|todos los) dias?|entre semana|fin(?:es)? de semana|finde|semana|{@wd}|{@month}|\d+(?:[:.]\d+)?(?:h|am|pm)?|en punto|todo el dia|(?:a|hacia|sobre|antes de|despues de|hasta) (?:las|la) (?:{@nw}|\d+)|(?:en|dentro de) (?:un|una|media|medio|unos|unas|un par de|\d+|{@nw}(?: y {@nw})?) (?:minutos?|horas?|dias?|semanas?|segundos?|mins?)(?: y (?:media|medio|cuarto))?|(?:en|dentro de) (?:media hora|hora y media))
-@dtx	(?:{@dta}|{@nw}|media|medio|cuarto|dia|dias|que viene|proximo|proxima|siguiente)
-@dtw	(?:{@dtx}|a|al|las|la|el|los|de|del|en|y|por|para|este|esta|todos|todas|cada|menos)
-@when	(?:(?:para|de|desde|por|a partir de) )?(?:{@dtw} )*{@dta}(?:(?: {@dtw})* {@dtx})?
+# Fragmentos de fecha/hora. Cada palabra encaja de una sola forma: una palabra por grupo atómico (?>...) que
+# termina en espacio o al final, así que no hay retroceso exponencial. Los anclajes de varias palabras
+# ("a las cinco", "en 20 minutos", "todos los días") son anclajes de una palabra tras un lookbehind acotado.
+@dta	(?:(?:hoy|manana|noche|tarde|mediodia|medianoche|madrugada|diario|diariamente|semana|finde|{@wd}|{@month}|\d+(?:[:.]\d+)?(?:h|am|pm)?)|(?<=\b(?:a|hacia|sobre|hasta|de|desde) (?:las|la) ){@nw}|(?<=\b(?:en|de) (?:un|una|media|medio|unos|unas|\d{1,4}|{@nw}|{@nw} y {@nw}) )(?:minutos?|horas?|dias?|semanas?|segundos?|mins?)|(?<=\bpar de )(?:minutos?|horas?|dias?|semanas?)|(?<=\b(?:cada|los|el) )dias?)(?![^ ])
+@dtx	(?:{@dta}|(?:{@nw}|media|medio|cuarto|viene|proximo|proxima|siguiente|punto)(?![^ ]))
+@dtw	(?:{@dtx}|(?:a|al|las|la|el|los|de|del|en|y|e|por|para|este|esta|todos|todas|todo|cada|menos|dentro|que|unos|unas|par|pasado|fin|fines|entre|desde|partir|dia|dias)(?![^ ]))
+# Un fragmento de fecha: palabras de fecha, al menos un anclaje, y termina en una palabra que no es conector.
+# Atómico: toma el fragmento más largo y no se vuelve a partir, así las reglas con dos fechas siguen siendo cuadráticas.
+@when	(?>(?=(?:(?>{@dtw}) )*(?>{@dta}))(?:(?>{@dtw}) )*(?>{@dtx}))
 @dur	(?:(?:\S+ ){0,3}?(?:hora y media|hora y cuarto|horas?|minutos?|mins?)(?: y (?:media|medio|cuarto))?)
 @speaker	(?: (?:con|en|por) (?:el )?(?:altavoz|manos libres))
 #

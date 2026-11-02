@@ -9,10 +9,15 @@
 @phone	(?:(?:\+|plus )?\d[\d .-]*\d|(?:plus )?{@digit}(?: {@digit}){2,})
 @wd	(?:mon|tues|wednes|thurs|fri|satur|sun)days?
 @month	(?:january|february|march|april|may|june|july|august|september|october|november|december)
-@dta	(?:today|tomorrow|tonight|noon|midday|midnight|morning|afternoon|evening|night|daily|everyday|weekdays?|weekends?|week|workdays|{@wd}|{@month}|\d+(?:[:.]\d+)?(?:am|pm|st|nd|rd|th|h)?|am|pm|o'clock|oclock|day after tomorrow|all day|(?:every|each) day|(?:at|around|about|before|after|until) (?:{@nw}|half|quarter|noon|midnight)|in (?:a|an|half an?|a couple of|a few|\d+|{@nw}(?: {@nw})?) (?:minutes?|hours?|days?|weeks?|seconds?|mins?|hrs?)(?: and (?:a half|a quarter))?)
-@dtx	(?:{@dta}|{@nw}|half|quarter|day|days|first|second|third)
-@dtw	(?:{@dtx}|at|on|the|this|next|every|each|in|of|and|to|past|a|an|from)
-@when	(?:(?:for|on|at|from) )?(?:{@dtw} )*{@dta}(?:(?: {@dtw})* {@dtx})?
+# Datetime spans. Every token matches exactly one way: one word per atomic group (?>...) that must end at a
+# space or the end, so a run of n date words has n+1 parses at most (no exponential backtracking).
+# Multi-word anchors ("at five", "in 20 minutes", "every day") are single-word anchors behind a bounded lookbehind.
+@dta	(?:(?:today|tomorrow|tonight|noon|midday|midnight|morning|afternoon|evening|night|daily|everyday|weekdays?|weekends?|weeks?|workdays|{@wd}|{@month}|\d+(?:[:.]\d+)?(?:am|pm|st|nd|rd|th|h)?|am|pm|o'clock|oclock)|(?<=\b(?:at|around|about|before|after|until) )(?:{@nw}|half|quarter)|(?<=\b(?:in|within) (?:a|an|half an|half a|a few|a couple of|\d{1,4}|{@nw}|{@nw} {@nw}) )(?:minutes?|hours?|days?|weeks?|seconds?|mins?|hrs?)|(?<=\b(?:every|each|all) )days?)(?![^ ])
+@dtx	(?:{@dta}|(?:{@nw}|half|quarter|first|second|third)(?![^ ]))
+@dtw	(?:{@dtx}|(?:at|on|the|this|next|every|each|in|within|of|and|to|past|a|an|from|around|about|before|after|until|all|day|few|couple)(?![^ ]))
+# A datetime span: date words, at least one anchor, ending on a non-connector word. Atomic: it takes the
+# longest such span and is never re-split, so rules with a span on each side of a free slot stay quadratic.
+@when	(?:for )?(?>(?=(?:(?>{@dtw}) )*(?>{@dta}))(?:(?>{@dtw}) )*(?>{@dtx}))
 @dur	(?:(?:\S+ ){0,3}?(?:hours?|minutes?|mins?|hrs?)(?: and (?:a )?(?:half|quarter))?)
 @speaker	(?: (?:on|with|using) (?:the )?(?:speaker|speakerphone|loudspeaker|speaker phone))
 #

@@ -21,15 +21,18 @@ import java.util.regex.Pattern
  *     only finds a whole-word match inside it (keyword-only; the first such rule wins), else
  *     `out_of_scope` at **0.3**.
  *  5. The language with the higher confidence wins; a tie goes to `langHint`. Text longer than 400
- *     characters (after the fillers) is `out_of_scope` without trying the rules.
+ *     characters or [NLU_MAX_TOKENS] (48) words, after the fillers, is `out_of_scope` without trying the rules.
  *  6. `alternatives` (at least two, descending): the chosen intent, then every other intent whose rules
  *     hit in that language (0.6 after a full match, 0.5 after a keyword-only one), then `out_of_scope`
  *     at 0.3. When `out_of_scope` itself is chosen, `web.search` at 0.1 follows, since the out-of-scope
  *     reply offers a web search.
  *
  * Rule files: `intent<TAB>regex` lines, tried in file order; `#` starts a comment line; `@name<TAB>regex`
- * defines a macro that later lines use as `{@name}`. Named groups are slot types without `_`, plus an
- * optional trailing digit for a second span of the same type: `(?<phonenumber>...)`, `(?<datetime2>...)`.
+ * defines a macro that later lines use as `{@name}`. Rules must never backtrack exponentially: a repeated
+ * group must parse each word one way only (see the `@dta`/`@dtw`/`@when` macros, which use atomic groups);
+ * `KeywordUnderstandingTest` times adversarial inputs against every rule family. Named groups are slot types
+ * without `_`, plus an optional trailing digit for a second span of the same type: `(?<phonenumber>...)`,
+ * `(?<datetime2>...)`.
  */
 class KeywordUnderstanding(private val builder: CommandBuilder) : Understanding {
     private val rules: Map<Lang, List<KeywordRule>> = Lang.entries.associateWith { KeywordRules.load(it) }
@@ -38,8 +41,9 @@ class KeywordUnderstanding(private val builder: CommandBuilder) : Understanding 
         val normalized = TextNormalizer.normalize(text)
         val folded = foldAccents(normalized)
         val (from, to) = withoutFillers(folded)
-        // A spoken command is never this long; past it, deep regex backtracking could overflow the stack.
-        val tooLong = to - from > MAX_CHARS
+        // A spoken command is never this long. The bound keeps the polynomial cost of the rules small and
+        // the regex recursion shallow; the rules themselves are written so no input backtracks exponentially.
+        val tooLong = to - from > MAX_CHARS || wordCount(folded, from, to) > MAX_WORDS
         val scans = Lang.entries.associateWith { if (tooLong) NO_HIT else scan(rules.getValue(it), folded, from, to) }
         val best = scans.getValue(langHint).confidence
         val lang = Lang.entries.firstOrNull { scans.getValue(it).confidence > best } ?: langHint
@@ -120,6 +124,7 @@ class KeywordUnderstanding(private val builder: CommandBuilder) : Understanding 
         const val OTHER_AFTER_KEYWORD = 0.5f
         const val WEB_SEARCH_SCORE = 0.1f
         const val MAX_CHARS = 400
+        const val MAX_WORDS = NLU_MAX_TOKENS
         val NO_HIT = Scan(null, false, emptyList())
 
         val LEADING_FILLERS: Pattern =
@@ -133,6 +138,13 @@ class KeywordUnderstanding(private val builder: CommandBuilder) : Understanding 
             LEADING_FILLERS.matcher(folded).let { if (it.lookingAt()) from = it.end() }
             TRAILING_FILLERS.matcher(folded).region(from, to).let { if (it.find()) to = it.start() }
             return from to to
+        }
+
+        fun wordCount(s: String, from: Int, to: Int): Int {
+            if (from >= to) return 0
+            var n = 1
+            for (i in from until to) if (s[i] == ' ') n++
+            return n
         }
 
         /** Same-length accent fold: each precomposed letter becomes its base letter. */
