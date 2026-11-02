@@ -1,0 +1,6 @@
+# unit_to.area_a (EN): unit_to.area values on side A of the area split; the from/to sides of a template never share a unit. Assembler fix M2.
+square meters
+hectares
+square kilometers
+square centimeters
+square metres

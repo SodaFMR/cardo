@@ -21,7 +21,6 @@ anota {note_text}
 anota esto {note_text}
 anótame {note_text}
 anota en mis notas {note_text}
-toma nota de {note_text}
 toma nota: {note_text}
 toma una nota {note_text}
 guarda una nota {note_text}
@@ -35,7 +34,6 @@ nueva nota {note_text}
 nota: {note_text}
 nota rápida {note_text}
 haz una nota {note_text}
-haz una nota de {note_text}
 haz una nota rápida {note_text}
 añade una nota {note_text}
 añade a mis notas {note_text}
@@ -57,11 +55,11 @@ deja una nota {note_text}
 ¿puedes guardar una nota {note_text}?
 ¿me apuntas {note_text}?
 ¿me anotas que {note_text.fact}?
-¿podrías tomar nota de {note_text}?
+¿podrías tomar nota de que {note_text.fact}?
 ¿podrías apuntar que {note_text.fact}?
 por favor apunta {note_text}
 por favor anota que {note_text.fact}
-por favor toma nota de {note_text}
+por favor toma nota de que {note_text.fact}
 {note_text}, apúntalo
 {note_text}, anótalo
 {note_text}, guárdalo como nota
@@ -72,3 +70,15 @@ pues anota {note_text}
 a ver apunta {note_text}
 oye toma una nota {note_text}
 apunta en mis notes que {note_text.fact}
+# code-switched (fix round 1)
+guarda una note {note_text}
+apunta en mis notes {note_text}
+haz una note {note_text}
+apunta que {note_text.fact}, thanks
+toma nota {note_text} please
+anota en mis notes {note_text}
+# long preambles (fix round 1)
+pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que toma nota: {note_text}
+oye mira estaba pensando una cosa y la verdad es que necesito que guarda una note {note_text}
+bueno perdona que te moleste, ya sé que es una tontería pero anota esto {note_text}
+vale pues estoy a punto de salir de casa y no quiero olvidarme así que toma nota que {note_text.fact}

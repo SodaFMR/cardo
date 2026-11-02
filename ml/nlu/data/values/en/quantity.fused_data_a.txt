@@ -1,0 +1,4 @@
+# quantity.fused_data_a (EN): quantity.fused_data values on side A of the data split; the from/to sides of a template never share a unit. Assembler fix M2.
+500mb
+1tb
+512mb

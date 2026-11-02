@@ -1,0 +1,5 @@
+# unit_from.time_b (ES): unit_from.time values on side B of the time split; the from/to sides of a template never share a unit. Assembler fix M2.
+minutos
+días
+meses
+milisegundos

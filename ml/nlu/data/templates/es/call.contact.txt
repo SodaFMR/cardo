@@ -76,3 +76,22 @@ call a mi {contact.relation}
 llama a {contact} please
 please llama a {contact}
 llama a {contact} now
+# code-switched (fix round 1)
+llama a {contact} al {number_label.al} please
+llámale a {contact} now
+llama a mi {contact.relation} on speaker
+hazle un call a {contact}
+llama a {contact} right now
+llama a {contact} a su {number_label} please
+# date ranges, self-corrections, regional (fix round 1)
+llama a ana no espera {contact}
+llama a mamá perdón {contact}
+llama a pedro no digo {contact}
+llamá a {contact}
+llamale a {contact}
+llamá a mi {contact.relation}
+# long preambles (fix round 1)
+oye mira estaba pensando una cosa y la verdad es que necesito que llámale al {number_label.al} de {contact}
+bueno perdona que te moleste, ya sé que es una tontería pero llama a {contact} al número de {number_label.num}
+vale pues estoy a punto de salir de casa y no quiero olvidarme así que llama a {contact} please
+mira a ver, hoy ha sido uno de esos días y de verdad necesito que llama a {contact} en altavoz

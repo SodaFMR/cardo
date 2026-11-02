@@ -1,0 +1,2 @@
+# unit_from.sm_vol_b (ES): unit_from.sm_vol values on side B of the volume split; the from/to sides of a template never share a unit. Assembler fix M2.
+galón

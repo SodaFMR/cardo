@@ -1,0 +1,59 @@
+# task.noun_nel (ES): task.noun values that do not start with "el"; used after "de". Assembler fix M7.
+la cita con el dentista
+la cita del dentista
+la cita con el médico
+la cita del médico
+la cita en el ambulatorio
+la cita con el fisio
+la reunión con Sara
+la reunión de equipo
+la reunión del consejo
+la tutoría del colegio
+la función del colegio
+mi vuelo
+la factura de la luz
+la factura de internet
+la revisión del coche
+la itv
+la fiesta de cumpleaños de Emma
+nuestro aniversario
+la boda
+la barbacoa
+la comida con los compañeros
+la clase de yoga
+la clase de piano
+la cita con el veterinario
+la basura
+la recogida de basura
+la colada
+la compra
+la entrega
+la receta
+la medicina
+las vitaminas
+la renovación del pasaporte
+la declaración de la renta
+la entrevista de trabajo
+la entrevista
+la presentación
+la fecha límite del proyecto
+la factura
+la llamada de trabajo
+la videollamada
+la llamada con el cliente
+la señora de la limpieza
+la canguro
+las plantas
+los aspersores
+la carrera solidaria
+la salida del colegio
+las comidas de los niños
+los libros de la biblioteca
+la tintorería
+las llaves
+las pastillas
+la película
+la excursión del colegio
+la cuota del gimnasio
+la reserva del restaurante
+la reserva del hotel

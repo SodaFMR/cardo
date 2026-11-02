@@ -74,3 +74,18 @@ quiero un temporizador
 ¿puedes poner un temporizador?
 pon una cuenta atrás
 inicia un temporizador
+# code-switched (fix round 1)
+pon un timer de {duration} por favor
+set un temporizador de {duration}
+pon un timer de {duration} para el {label.m}
+ponme un timer de {duration} please
+empieza un timer de {duration}
+timer de {duration.short} now
+# date ranges, self-corrections, regional (fix round 1)
+pon un temporizador de cinco minutos no digo de {duration}
+poné un timer de {duration}
+# long preambles (fix round 1)
+mira a ver, hoy ha sido uno de esos días y de verdad necesito que programa un temporizador
+oye pues tengo una semana muy liada y siempre se me olvidan las cosas así que pon temporizador de {duration}
+pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que pon una cuenta regresiva de {duration}
+oye mira estaba pensando una cosa y la verdad es que necesito que pon un temporizador de {duration.short} ya

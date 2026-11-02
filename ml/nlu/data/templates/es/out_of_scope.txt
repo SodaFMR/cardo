@@ -1333,3 +1333,40 @@ reserva un flight a Roma
 por qué el sky es azul
 what does hasta luego significa
 can you cantar algo
+# code-switched (fix round 1)
+¿cuánto mide la Eiffel tower?
+¿cómo quedó el partido last night?
+traduce this al francés
+llámame un Uber please
+¿por qué mi alarm se repite sola?
+¿cómo se dice thank you en francés?
+cuéntame un joke
+cántame una song
+¿cuánto son 20 euros in dollars?
+¿quién es el presidente of Mexico?
+¿cómo se hace una paella?
+pídeme una pizza please
+reserva una mesa for two
+¿cuántas calorías tiene una manzana?
+léeme las news
+sube esto a Instagram please
+apaga las luces del living room
+¿qué hora cierra la tienda?
+¿quién canta this song?
+¿va a llover en Mars?
+¿cómo pongo una alarm en un iPhone?
+enséñame fotos of cats
+¿cuál es mi horóscopo today?
+¿cómo saco un visa para España?
+¿cuál es el mejor teléfono to buy?
+¿cómo reseteo mi password?
+¿cuál es la clave del wifi del hotel?
+explícame la relatividad in simple words
+¿quién pintó Las Meninas?
+¿cuántos años tiene Shakira, do you know?
+¿cuántos días faltan para Christmas?
+¿cuántas personas viven en Tokyo?
+¿cuál es el plato típico de Spain?
+videollamada con mi mamá please
+¿cuál es la contraseña del wifi, por favor?
+¿qué opinas de the new iPhone?

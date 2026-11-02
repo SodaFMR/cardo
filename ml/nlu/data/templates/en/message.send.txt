@@ -91,3 +91,20 @@ okay send a message to {contact} saying {message_body}
 so text {contact} that {message_body}
 text {contact} {message_body} por favor
 send a text to {contact} diciendo {message_body}
+# code-switched (fix round 1)
+tell {contact} que {message_body}
+text my {contact.relation} que {message_body}
+send a mensaje to {contact} saying {message_body}
+send un {messaging_app} to {contact}
+text {contact} on {messaging_app} diciendo {message_body}
+message {contact} en {messaging_app}
+send a message to {contact} por favor saying {message_body}
+text {contact} {message_body.short} por favor
+# date ranges, self-corrections, regional (fix round 1)
+text ana no wait {contact} that {message_body}
+tell john I mean {contact} that {message_body}
+# long preambles (fix round 1)
+ok so I was thinking about it and honestly I just need you to text my {contact.relation} que {message_body}
+hey so um I know this is probably a silly thing to ask but could you please text my {contact.relation} {message_body.short}
+right so I'm about to head out the door and I just remembered, so please send a text to {contact} saying {message_body}
+sorry to bother you but it's been one of those days and I really need you to tell my {contact.relation} that {message_body}

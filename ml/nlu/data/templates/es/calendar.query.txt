@@ -98,3 +98,18 @@ este qué tengo en el calendario {datetime}
 a ver qué tengo {datetime}
 ¿cómo tengo la agenda {datetime}?
 ¿qué tengo en mi calendar {datetime}?
+# code-switched (fix round 1)
+¿qué tengo en mi calendar?
+¿qué tengo en el calendar {datetime}?
+¿tengo algún meeting {datetime}?
+¿qué events tengo {datetime}?
+dime qué hay en mi calendar para {datetime.bare}
+cuándo es mi próximo meeting
+# date ranges, self-corrections, regional (fix round 1)
+¿qué tengo en mi calendario {datetime.range}?
+¿qué tengo {datetime.range}?
+¿tengo algo {datetime.range}?
+muéstrame mi calendario {datetime.range}
+¿qué reuniones tengo {datetime.range}?
+¿estoy libre {datetime.range}?
+¿qué hay en mi agenda {datetime.range}?

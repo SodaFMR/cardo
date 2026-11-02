@@ -130,3 +130,7 @@ i want to go {media_action.dir}
 i want to go {media_action.dir} a song
 i want to go {media_action.dir} one song
 go {media_action.dir} to the song before
+# code-switched (fix round 1)
+{media_action.hold} the música
+{media_action.skip} esta song
+{media_action.bare} ahora

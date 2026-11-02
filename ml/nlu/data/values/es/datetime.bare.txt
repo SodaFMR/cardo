@@ -435,3 +435,10 @@ nochebuena
 nochevieja
 año nuevo
 el día de reyes
+las 5:15
+las 4
+las 17:00
+las siete y media de la mañana
+las ocho de la tarde
+las dos y cinco
+las cuatro de la tarde

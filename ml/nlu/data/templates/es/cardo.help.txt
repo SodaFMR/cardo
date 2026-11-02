@@ -105,3 +105,7 @@ what can you do
 ayuda, help me
 ¿qué can you do?
 no sé qué decir, help
+# code-switched (fix round 1)
+¿qué puedes hacer? like what
+ayúdame please
+cómo te uso, help

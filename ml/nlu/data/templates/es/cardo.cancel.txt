@@ -133,3 +133,7 @@ forget it
 olvídalo, never mind
 déjalo, forget it
 cancela, please
+# code-switched (fix round 1)
+cancela eso please
+# date ranges, self-corrections, regional (fix round 1)
+olvidate

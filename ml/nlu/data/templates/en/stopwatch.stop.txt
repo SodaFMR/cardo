@@ -48,3 +48,9 @@ that's enough stop the stopwatch
 stop the chronometer
 pause the chronometer
 reset the chronometer
+# code-switched (fix round 1)
+stop the cronómetro
+pause the stopwatch ahora
+reset the cronómetro
+stop el stopwatch please
+pause the cronómetro ya

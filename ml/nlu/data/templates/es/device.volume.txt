@@ -321,3 +321,20 @@ oye baja el volumen del {volume_stream.m}
 quiero el volumen de la {volume_stream.f} más alto
 quiero el volumen del {volume_stream.m} más bajo
 necesito subir el volumen de la {volume_stream.f}
+# code-switched (fix round 1)
+sube el volume
+baja el volume un poco
+pon el volume al {level}
+mute el sonido
+sube el volumen de la {volume_stream.f} please
+silencia el sonido please
+# date ranges, self-corrections, regional (fix round 1)
+sube el volumen al 30 no digo al {level}
+subí el volumen
+bajá el volumen
+poné el volumen al {level}
+# long preambles (fix round 1)
+bueno perdona que te moleste, ya sé que es una tontería pero pon el volumen al {level} por favor
+vale pues estoy a punto de salir de casa y no quiero olvidarme así que baja un poco la {volume_stream.media}
+mira a ver, hoy ha sido uno de esos días y de verdad necesito que sube el volumen del {volume_stream.m} a {level}
+oye pues tengo una semana muy liada y siempre se me olvidan las cosas así que pon el volumen al {level}

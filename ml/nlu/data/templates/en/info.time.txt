@@ -60,3 +60,11 @@ what time is it down in {place}
 what time is it up in {place}
 what time is it out in {place}
 what time is it there in {place}
+# code-switched (fix round 1)
+what time es it
+qué time is it in {place}
+what's the hora in {place}
+what time is it ahora
+time in {place} por favor
+# date ranges, self-corrections, regional (fix round 1)
+what time is it in rome no wait in {place}

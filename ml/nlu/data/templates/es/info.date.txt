@@ -63,3 +63,9 @@ what day es {datetime.infodate}
 ¿es laborable {datetime.infodate}?
 ¿qué día de la semana tenemos hoy?
 ¿qué día tenemos hoy?
+# code-switched (fix round 1)
+¿qué fecha es today?
+¿qué día es today?
+¿qué día es {datetime.infodate} this year?
+dime la date
+¿qué fecha es {datetime} please?

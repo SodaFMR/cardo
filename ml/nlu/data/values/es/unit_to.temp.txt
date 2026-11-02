@@ -1,7 +1,0 @@
-celsius
-fahrenheit
-kelvin
-grados celsius
-grados fahrenheit
-grados centígrados
-centígrados

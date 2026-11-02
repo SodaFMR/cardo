@@ -53,3 +53,9 @@ start the chronometer
 start a chronometer
 start counting up on the stopwatch
 time me with the stopwatch
+# code-switched (fix round 1)
+start the cronómetro
+start the stopwatch ahora
+begin the cronómetro please
+oye start the stopwatch
+start un stopwatch

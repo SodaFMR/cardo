@@ -5,8 +5,8 @@ agenda {event_title} {datetime}
 agéndame una {event_title.f} {datetime}
 agéndame un {event_title.m} {datetime}
 agéndame {event_title} {datetime}
-agenda una {event_title.f} {datetime} durante {duration}
-agenda {event_title} {datetime} durante {duration}
+agenda una {event_title.f} {datetime} durante {duration.event}
+agenda {event_title} {datetime} durante {duration.event}
 agenda un {event_title.m} {datetime} en {location}
 agenda una {event_title.f} {datetime} en la {location.la}
 agenda un {event_title.m} {datetime} en el {location.el}
@@ -14,7 +14,7 @@ agenda {event_title} {datetime} en {location}
 agenda {event_title} para {datetime.bare}
 programa una {event_title.f} {datetime}
 programa un {event_title.m} {datetime}
-programa {event_title} {datetime} que dure {duration}
+programa {event_title} {datetime} que dure {duration.event}
 programa {event_title} {datetime} en la {location.la}
 programa un {event_title.m} para {datetime.bare}
 añade {event_title} a mi calendario {datetime}
@@ -23,7 +23,7 @@ añade un {event_title.m} a mi calendario {datetime}
 añade {event_title} al calendario {datetime}
 añade {event_title} a mi calendario para {datetime.bare}
 añade {event_title} a mi calendario {datetime} en {location}
-añade {event_title} a mi calendario {datetime} durante {duration}
+añade {event_title} a mi calendario {datetime} durante {duration.event}
 añade {event_title} a mi agenda {datetime}
 añade a mi calendario {event_title} {datetime}
 agrega {event_title} a mi calendario {datetime}
@@ -44,7 +44,7 @@ crea un evento que se llame {event_title} {datetime}
 crea un evento {datetime} llamado {event_title}
 crea un evento en el calendario llamado {event_title} {datetime}
 crea un evento de {event_title} {datetime}
-crea un nuevo evento llamado {event_title} {datetime} durante {duration}
+crea un nuevo evento llamado {event_title} {datetime} durante {duration.event}
 crea un evento llamado {event_title} {datetime} en {location}
 crea una {event_title.f} en mi calendario {datetime}
 crea un {event_title.m} en mi calendario {datetime}
@@ -72,7 +72,7 @@ hay una {event_title.f} {datetime}, ponla en mi agenda
 ¿puedes agendar una {event_title.f} {datetime}?
 ¿puedes agendar un {event_title.m} {datetime}?
 ¿puedes añadir {event_title} a mi calendario {datetime}?
-¿puedes programar {event_title} {datetime} durante {duration}?
+¿puedes programar {event_title} {datetime} durante {duration.event}?
 ¿me agendas {event_title} {datetime}?
 ¿podrías crear un evento llamado {event_title} {datetime}?
 por favor agenda una {event_title.f} {datetime}
@@ -86,3 +86,19 @@ quiero añadir {event_title} a mi calendario {datetime}
 quisiera agendar {event_title} {datetime}
 añade {event_title} a mi calendar {datetime}
 agenda un {event_title.m} en mi calendar {datetime}
+# code-switched (fix round 1)
+agenda {event_title} {datetime} at {location}
+pon {event_title} en mi calendar para {datetime.bare}
+crea un event {datetime} llamado {event_title}
+agenda un {event_title.m} {datetime} en el {location.el} please
+agenda una {event_title.f} {datetime} en la {location.la} please
+# date ranges, self-corrections, regional (fix round 1)
+agenda {event_title} {datetime.range}
+añade {event_title} a mi calendario {datetime.range}
+crea un evento llamado {event_title} {datetime.range}
+programa {event_title} {datetime.range}
+# long preambles (fix round 1)
+mira a ver, hoy ha sido uno de esos días y de verdad necesito que añade {event_title} a mi calendar {datetime}
+oye pues tengo una semana muy liada y siempre se me olvidan las cosas así que añade {event_title} a mi agenda {datetime}
+pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que agenda {event_title} {datetime} en {location}
+oye mira estaba pensando una cosa y la verdad es que necesito que agenda un {event_title.m} en mi calendar {datetime}

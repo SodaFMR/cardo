@@ -127,3 +127,7 @@ gracias, thank you
 muchas gracias, thanks a lot
 thank you, muchas gracias
 gracias, thanks
+# code-switched (fix round 1)
+gracias, cheers
+thanks, gracias por todo
+mil gracias, thanks a lot

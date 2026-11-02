@@ -85,3 +85,8 @@ déjame ver mis notas
 déjame oír mis notas
 quisiera ver mis notas
 abre mis notes
+# code-switched (fix round 1)
+muéstrame mis notes
+léeme mis notes
+enséñame las notas please
+ver mis notes

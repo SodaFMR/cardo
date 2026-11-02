@@ -81,3 +81,9 @@ say it otra vez
 repite that please
 ¿cómo? what was that
 otra vez please
+# code-switched (fix round 1)
+say that again por favor
+what? cómo
+repeat eso
+come again repite
+can you repeat that otra vez

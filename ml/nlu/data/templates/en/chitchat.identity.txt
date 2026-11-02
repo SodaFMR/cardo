@@ -104,3 +104,6 @@ what's tu nombre
 quién eres you
 are you un robot
 who made you, quién te hizo
+# code-switched (fix round 1)
+what's your nombre
+what are you exactly qué eres

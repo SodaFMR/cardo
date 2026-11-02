@@ -84,3 +84,15 @@ hey email {contact}
 um send an email to {contact} about {email_subject}
 okay write an email to {contact}
 send an email to {contact} por favor
+# code-switched (fix round 1)
+email {contact} sobre {email_subject}
+send an email a {contact}
+write un email to {contact} about {email_subject}
+email my {contact.relation} con asunto {email_subject}
+draft a correo for {contact}
+send an email to {contact} diciendo {message_body}
+# long preambles (fix round 1)
+hey so um I know this is probably a silly thing to ask but could you please send an email about {email_subject}
+right so I'm about to head out the door and I just remembered, so please send {contact} an email
+sorry to bother you but it's been one of those days and I really need you to send an email with the subject {email_subject}
+okay so I've got a really busy week and I keep forgetting things so can you email {contact.email} about {email_subject}

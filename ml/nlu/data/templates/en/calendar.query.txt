@@ -89,3 +89,19 @@ upcoming events
 upcoming meetings
 upcoming appointments
 whats on my calendar {datetime}
+# code-switched (fix round 1)
+what's on my calendario
+what's on my calendario {datetime}
+do I have algo {datetime}
+any eventos {datetime}
+what do I have para {datetime.bare}
+when is mi next meeting
+# date ranges, self-corrections, regional (fix round 1)
+what's on my calendar {datetime.range}
+what do I have {datetime.range}
+do I have anything {datetime.range}
+show my calendar {datetime.range}
+any meetings {datetime.range}
+am I free {datetime.range}
+what events do I have {datetime.range}
+what's my schedule {datetime.range}

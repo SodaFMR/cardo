@@ -117,3 +117,8 @@ vale, yes please
 okay, vale
 sure, claro
 sí, please
+# code-switched (fix round 1)
+sí, yes
+dale, sure
+vale, ok
+claro que yes

@@ -1,0 +1,4 @@
+# unit_from.o_mass_a (EN): unit_from.o_mass values on side A of the mass split; the from/to sides of a template never share a unit. Assembler fix M2.
+kilogram
+gram
+kilo

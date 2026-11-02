@@ -70,3 +70,14 @@ view my reminders
 display my reminders
 show me mis recordatorios
 what reminders tengo {datetime}
+# code-switched (fix round 1)
+what are my recordatorios {datetime}
+list mis reminders
+show my recordatorios
+what are my reminders para {datetime.bare}
+# date ranges, self-corrections, regional (fix round 1)
+what are my reminders {datetime.range}
+show my reminders {datetime.range}
+list my reminders {datetime.range}
+any reminders {datetime.range}
+what reminders do I have {datetime.range}

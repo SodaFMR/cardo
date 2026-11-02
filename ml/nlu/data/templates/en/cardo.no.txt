@@ -68,3 +68,5 @@ no, thanks, mejor no
 nope, mejor no
 no, no quiero
 nah, déjalo
+# code-switched (fix round 1)
+better not mejor no

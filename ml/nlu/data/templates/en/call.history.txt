@@ -82,3 +82,10 @@ show incoming calls
 show outgoing calls
 show my last calls
 who did I call last
+# code-switched (fix round 1)
+who called me hoy
+show my llamadas perdidas
+any llamadas perdidas
+did anyone call me hoy
+show me mis recent calls
+list my llamadas

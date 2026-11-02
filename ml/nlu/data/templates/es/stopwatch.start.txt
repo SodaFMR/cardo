@@ -45,3 +45,9 @@ poné el cronómetro
 iniciá el cronómetro
 start el cronómetro
 inicia el stopwatch
+# code-switched (fix round 1)
+start el cronómetro por favor
+empieza el stopwatch
+inicia el stopwatch ya
+arranca el stopwatch
+pon a correr el stopwatch

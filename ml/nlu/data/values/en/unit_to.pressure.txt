@@ -1,7 +1,0 @@
-psi
-bar
-pascals
-atmospheres
-kilopascals
-millibars
-mmhg

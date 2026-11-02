@@ -30,3 +30,5 @@ Buenos Aires
 Madrid
 Barcelona
 Sevilla
+el Retiro
+el Prat

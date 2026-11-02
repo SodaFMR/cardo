@@ -221,3 +221,17 @@ quiero escuchar {app_name.music}
 play {media_query}
 play {media_query} en {app_name.music}
 play {app_name.music}
+# code-switched (fix round 1)
+pon {media_query} on {app_name.music}
+pon algo de {media_query.genre} on {app_name.music}
+pon mi {media_query.playlist} on {app_name.music}
+pon algo de {media_query.genre} please
+pon {media_query} please
+# date ranges, self-corrections, regional (fix round 1)
+poné {media_query}
+poné algo de {media_query.artist}
+# long preambles (fix round 1)
+oye pues tengo una semana muy liada y siempre se me olvidan las cosas así que pon {media_query} en {app_name.music}
+pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que reproduce música en {app_name.music}
+oye mira estaba pensando una cosa y la verdad es que necesito que pon {media_query} por favor
+bueno perdona que te moleste, ya sé que es una tontería pero reproduce {app_name.music}

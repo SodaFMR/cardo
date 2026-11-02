@@ -18,7 +18,7 @@ Notation: `text` → intent · slot `span`. Spans are written as they appear aft
 
 1. **Normalize first.** All comparisons use `normalize()` (`cardo_nlu/normalize.py`, which mirrors the Kotlin
    `TextNormalizer`): NFKC, lowercase, curly apostrophes → `'`, `: . ,` kept only between two digits,
-   letters/digits/spaces and `% + * / ' -` kept, everything else → space, whitespace collapsed. A *word* is a
+   letters/digits/spaces and `% + * / ' -` kept, everything else → space, whitespace collapsed (so `#` is dropped: `ring #2` → `ring 2`). A *word* is a
    space-separated token of the normalized text.
 2. **Whole words, contiguous, exact.** A slot span is one or more consecutive whole words of the normalized
    sentence. It is never part of a word. `7:30pm`, `50%`, `wi-fi`, `ana's` and `5km` are each one word.
@@ -46,7 +46,7 @@ These apply to every slot type unless its section in §4 says otherwise.
   nuestro, algo de, un poco de) are outside the span for `contact`, `app_name`, `messaging_app`,
   `email_subject`, `event_title`, `label`, `location`, `place`, `destination`, `search_query` and
   `media_query`. Keep the article when it is part of a proper name as normally written (The Beatles,
-  The Office, La Paz, Los Ángeles, El Corte Inglés, La Casa de Papel). Dictated slots (`message_body`,
+  The Office, La Paz, Los Ángeles, El Corte Inglés, La Casa de Papel). This holds for `location`, `destination` and `place` too: a Spanish place name conventionally written with a capital article keeps it (`el retiro`, `la habana`, `la alhambra`), while a common-noun article stays outside (`el gimnasio` → `gimnasio`). A contraction (al, del) puts the article outside as well (`voy al retiro` → `retiro`). Dictated slots (`message_body`,
   `note_text`, `task`) are verbatim and never lose words after their introducer.
 - **G3 Edges are clean, the inside is untouched.** Fillers (um, uh, like, so, eh, este, pues, o sea, bueno,
   a ver), politeness (please, por favor, porfa, thanks, gracias), and a vocative "Cardo" are outside when they
@@ -208,7 +208,8 @@ Numbers may be digits or words in every slot type ("7:30", "seven thirty", "siet
 - **One span for one contiguous time reference**: date, time and day-part together, including the words that
   join them (at, a las, de la, por la, y, for, para). A range is one span that includes its opener: "from 3
   to 5", "de 3 a 5", "between monday and wednesday", "entre el lunes y el miércoles". If other words separate
-  two parts, label two spans.
+  two parts, label two spans. A joiner inside a span stays in it and a leading one is out: `alarm tomorrow
+  for 7` → `tomorrow for 7`, while `alarm for 7` → `7`.
 - Words like now, today, tonight, later, christmas, ahora, hoy, esta noche and luego are datetimes where the
   intent allows one. "today's" is a single word (G4).
 - Recurrence words are not datetime (see `recurrence`).
@@ -509,7 +510,8 @@ Apply these in order. The first one that matches decides the intent.
    cita, reunión) is an event.
 3. **message.send vs message.reply vs email.compose.** Email, mail or correo → `email.compose`. A named
    recipient or a number → `message.send`, even after "reply to". Reply, respond or contesta with no
-   recipient → `message.reply`.
+   recipient → `message.reply`. A pronoun is not a recipient: "reply to her saying …" is `message.reply`, and
+   "tell her I'm late" / "dile que llego tarde" is `message.send` with no `contact` span (the dialog asks who).
 4. **call.last vs call.history.** Placing a call (redial, call back, devuelve la llamada) → `call.last`.
    Seeing or hearing who called → `call.history`.
 5. **media.control vs media.play vs device.volume.** Loudness (louder, quieter, volume, mute or unmute the
@@ -573,13 +575,16 @@ this section.
 
 The spans above reach the P2 rule parsers unchanged. These are the conventions they must accept:
 
-- `datetime` and `recurrence` spans may start with an introducer: at, on, in, around, the, a, a las, al, el,
-  en, dentro de, por la, sobre, hacia, a eso de, como a. A range span ("from 3 to 5", "de 3 a 5", "between
+- `datetime` and `recurrence` spans may start with an introducer: at, on, in, around, about, this, next, the, a,
+  a las, a la, al, el, la, en, dentro de, por la, sobre, hacia, a eso de, como a. A range span ("from 3 to 5", "de 3 a 5", "between
   monday and wednesday") gives the start, and the end can give a duration. In `device.dnd`, a datetime is an
   end time ("until 8" was labelled `8`). Several datetime spans in one utterance belong together and should
   be merged.
 - `contact` may be a relation word plus a name ("sister lucía", "tía carmen"). Try the name alone as well. A
-  trailing `'s` (G4) should be stripped before matching.
+  trailing `'s` (G4) should be stripped before matching. For `email.compose`, `contact` may be a spoken
+  address ("ana at gmail dot com", "ana arroba gmail punto com"): reassemble it (at / arroba → `@`, dot /
+  punto → `.`) or match the part before "at" / "arroba" against the contacts. A pronoun recipient ("tell her …")
+  leaves `contact` empty.
 - `quantity` may be "a / an / un / una" (= 1) or a fused number+unit word ("5km"); split the unit off if so.
 - `expression` may start with el, la or the. `level` may carry "por ciento", "percent" or "out of ten".
 - `on_off` in Spanish is a verb (activa, apaga, quita, pon…). `ringer_mode` may be negated by surrounding

@@ -77,3 +77,24 @@ can you call {contact} on {number_label.mobile} please
 could you ring {contact} on the {number_label} number
 can you call {contact} ahora mismo
 call {contact} ahora
+# code-switched (fix round 1)
+call my {contact.relation} por favor
+call {contact} al {number_label.mobile}
+call {contact} on su {number_label}
+hey call {contact} ahora
+give {contact} una llamada
+call mi {contact.relation} please
+call {contact} ya
+ring my {contact.relation} ahorita
+# date ranges, self-corrections, regional (fix round 1)
+call ana no wait {contact}
+call mom I mean {contact}
+uh call pedro no actually {contact}
+call john sorry {contact}
+give {contact} a bell
+ring my {contact.relation} on {number_label.mobile}
+# long preambles (fix round 1)
+ok so I was thinking about it and honestly I just need you to call my {contact.relpos} {number_label} number
+hey so um I know this is probably a silly thing to ask but could you please call {contact} right now
+right so I'm about to head out the door and I just remembered, so please call {contact} please
+sorry to bother you but it's been one of those days and I really need you to ring {contact}

@@ -162,3 +162,6 @@ vale dale a {media_action.pause}
 oye dale al {media_action.play}
 ¿puedes darle al {media_action.play}?
 dale a {media_action.pause} un momento
+# code-switched (fix round 1)
+{media_action.hold} la music
+dale al {media_action.play} please

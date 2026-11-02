@@ -73,3 +73,19 @@ schedule a reminder to {task} {datetime}
 remind me {datetime} que {task}
 remind me to {task} {datetime} por favor
 set a reminder para {datetime.bare} to {task}
+# code-switched (fix round 1)
+ok remind me {datetime} to {task} pues
+remind me about {task.noun} {datetime} por favor
+oye remind me to {task} {datetime}
+remind me de {task.noun} {datetime}
+remind me {recurrence} to {task} por favor
+remind me to {task} {datetime}, ¿vale?
+hey remind me to {task} {datetime} ¿sí?
+# date ranges, self-corrections, regional (fix round 1)
+remind me to call dad no wait to {task} {datetime}
+pop a reminder in for {datetime.bare} to {task}
+# long preambles (fix round 1)
+sorry to bother you but it's been one of those days and I really need you to remind me to {task} {recurrence} {datetime.bb_clock}
+okay so I've got a really busy week and I keep forgetting things so can you remind me to {task} {datetime}, ¿vale?
+so I was just talking to a friend of mine and she said I should ask you to remind me to {task} {datetime} por favor
+ok so I was thinking about it and honestly I just need you to remind me about {task.noun} {datetime}

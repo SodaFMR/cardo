@@ -1124,3 +1124,29 @@ vuelva a intentarlo con el formulario
 vuelva a llamar al banco
 vuelva a llamar al fontanero
 vuelva al médico
+# long dictation (25-40 words, fix round 1)
+tengo que dejar el paquete en correos y luego hay que ir al banco antes de que cierre para ingresar el cheque y luego tengo que lavar el coche si me da tiempo
+hay que revisar el contrato antes de la reunión y tengo que repasar las cifras una vez más porque la última vez hubo un error y no me puedo olvidar de hacer copia de todos los archivos antes de irme
+tengo que recoger la ropa de la tintorería de camino a casa y después tengo que devolver los libros de la biblioteca que ya están caducados y asegurarme de que me den el ticket de todo
+tengo que mandar el informe al cliente y también tengo que poner en copia a mi jefe y adjuntar la hoja de cálculo actualizada y tengo que poner la reunión de seguimiento en el calendario de todos
+tengo que llamar al fontanero por la fuga de la cocina y tengo que acordarme de preguntarles el horario del sábado y luego tengo que lavar el coche si me da tiempo
+tengo que terminar las diapositivas de la presentación y después hay que reservar una sala para la comida del equipo y tengo que decirle a Miguel que necesito su parte antes del mediodía
+tengo que recoger la ropa de la tintorería de camino a casa y también tengo que comprar la tarjeta de cumpleaños para mi hermana y unos sellos y asegurarme de que me den el ticket de todo
+tengo que mandar el informe al cliente y después hay que reservar una sala para la comida del equipo y no me puedo olvidar de hacer copia de todos los archivos antes de irme
+tengo que llamar al fontanero por la fuga de la cocina y también tengo que comprar la tarjeta de cumpleaños para mi hermana y unos sellos y luego tengo que lavar el coche si me da tiempo
+hay que preparar el presupuesto del próximo trimestre y también tengo que poner en copia a mi jefe y adjuntar la hoja de cálculo actualizada y tengo que decirle a Miguel que necesito su parte antes del mediodía
+tengo que llamar al fontanero por la fuga de la cocina y después tengo que devolver los libros de la biblioteca que ya están caducados y asegurarme de que me den el ticket de todo
+hay que preparar el presupuesto del próximo trimestre y tengo que repasar las cifras una vez más porque la última vez hubo un error y tengo que decirle a Miguel que necesito su parte antes del mediodía
+hay que pasar por la farmacia después del trabajo y también tengo que comprar la tarjeta de cumpleaños para mi hermana y unos sellos y asegurarme de que me den el ticket de todo
+hay que preparar el presupuesto del próximo trimestre y luego hay que llamar al equipo legal para comprobar las cláusulas nuevas y tengo que decirle a Miguel que necesito su parte antes del mediodía
+hay que pasar por la farmacia después del trabajo y también tengo que comprar la tarjeta de cumpleaños para mi hermana y unos sellos y tengo que avisar a Sara de que llego tarde si tardo demasiado
+hay que preparar el presupuesto del próximo trimestre y después hay que reservar una sala para la comida del equipo y tengo que decirle a Miguel que necesito su parte antes del mediodía
+tengo que llamar al fontanero por la fuga de la cocina y tengo que acordarme de preguntarles el horario del sábado y tengo que avisar a Sara de que llego tarde si tardo demasiado
+tengo que terminar las diapositivas de la presentación y también tengo que poner en copia a mi jefe y adjuntar la hoja de cálculo actualizada y tengo que poner la reunión de seguimiento en el calendario de todos
+tengo que llamar al fontanero por la fuga de la cocina y también tengo que comprar la tarjeta de cumpleaños para mi hermana y unos sellos y asegurarme de que me den el ticket de todo
+hay que revisar el contrato antes de la reunión y luego hay que llamar al equipo legal para comprobar las cláusulas nuevas y tengo que decirle a Miguel que necesito su parte antes del mediodía
+hay que pasar por la farmacia después del trabajo y tengo que acordarme de preguntarles el horario del sábado y luego tengo que lavar el coche si me da tiempo
+tengo que terminar las diapositivas de la presentación y tengo que repasar las cifras una vez más porque la última vez hubo un error y tengo que poner la reunión de seguimiento en el calendario de todos
+tengo que recoger la ropa de la tintorería de camino a casa y luego hay que ir al banco antes de que cierre para ingresar el cheque y tengo que avisar a Sara de que llego tarde si tardo demasiado
+hay que revisar el contrato antes de la reunión y después hay que reservar una sala para la comida del equipo y tengo que poner la reunión de seguimiento en el calendario de todos
+tengo que llamar al fontanero por la fuga de la cocina y luego hay que ir al banco antes de que cierre para ingresar el cheque y luego tengo que lavar el coche si me da tiempo

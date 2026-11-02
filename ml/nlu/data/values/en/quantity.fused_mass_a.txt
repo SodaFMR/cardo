@@ -1,0 +1,9 @@
+# quantity.fused_mass_a (EN): quantity.fused_mass values on side A of the mass split; the from/to sides of a template never share a unit. Assembler fix M2.
+5kg
+70kg
+200g
+500g
+2kg
+100kg
+25kg
+75kg

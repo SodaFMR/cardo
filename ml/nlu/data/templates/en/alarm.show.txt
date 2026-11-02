@@ -70,3 +70,17 @@ delete the alarm for tomorrow
 turn off the 6:30 alarm
 remove my alarm for monday
 cancel the alarm I just set
+# code-switched (fix round 1)
+show me mis alarmas
+cancel mi alarm
+what alarms tengo set
+delete the alarma
+list my alarmas please
+turn off la alarm
+oye delete my alarm
+change mi alarma
+# long preambles (fix round 1)
+okay so I've got a really busy week and I keep forgetting things so can you show alarms
+so I was just talking to a friend of mine and she said I should ask you to cancel all my alarms
+ok so I was thinking about it and honestly I just need you to cancel mi alarm
+hey so um I know this is probably a silly thing to ask but could you please show me my alarms

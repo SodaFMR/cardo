@@ -1,0 +1,7 @@
+# unit_to.mass_a (EN): unit_to.mass values on side A of the mass split; the from/to sides of a template never share a unit. Assembler fix M2.
+kilograms
+kilos
+kg
+grams
+milligrams
+metric tons

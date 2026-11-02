@@ -1,0 +1,5 @@
+# unit_from.speed_b (EN): unit_from.speed values on side B of the speed split; the from/to sides of a template never share a unit. Assembler fix M2.
+mph
+miles per hour
+knots
+feet per second

@@ -81,3 +81,9 @@ I'd like to see my notes
 I'd like to hear my last note
 I need to see my notes
 I want to read my notes
+# code-switched (fix round 1)
+open mis notes
+show me mis notas
+read my notas
+show the notes que guardé
+open my notas please

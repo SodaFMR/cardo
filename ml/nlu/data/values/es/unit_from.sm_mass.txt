@@ -1,4 +1,0 @@
-kilo
-kilogramo
-gramo
-miligramo

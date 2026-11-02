@@ -63,3 +63,8 @@ um reply that {message_body}
 uh respond saying {message_body}
 okay reply {message_body.short}
 reply diciendo {message_body}
+# code-switched (fix round 1)
+reply que {message_body}
+respond {message_body.short} por favor
+answer con {message_body.short}
+reply to that mensaje saying {message_body}

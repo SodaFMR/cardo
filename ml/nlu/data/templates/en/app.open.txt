@@ -67,3 +67,13 @@ i have to open {app_name}
 open {app_name} and let me in
 open {app_name} por favor
 launch {app_name} please
+# code-switched (fix round 1)
+open {app_name} ahora
+could you open {app_name} por favor
+launch {app_name} ahorita
+ok open {app_name} pues
+# long preambles (fix round 1)
+right so I'm about to head out the door and I just remembered, so please open {app_name} for me please
+sorry to bother you but it's been one of those days and I really need you to launch {app_name} ahorita
+okay so I've got a really busy week and I keep forgetting things so can you open my {app_name} app
+so I was just talking to a friend of mine and she said I should ask you to open {app_name} real quick

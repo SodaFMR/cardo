@@ -98,3 +98,18 @@ google busca {search_query}
 search {search_query} en google
 busca {search_query} on google
 look up {search_query} en internet
+# code-switched (fix round 1)
+busca {search_query} en google please
+googlea {search_query} please
+búscame {search_query} online
+busca {search_query} please
+# date ranges, self-corrections, regional (fix round 1)
+busca gatos no perdón {search_query}
+buscá {search_query}
+buscame {search_query}
+googleá {search_query}
+# long preambles (fix round 1)
+oye pues tengo una semana muy liada y siempre se me olvidan las cosas así que búscame {search_query} online
+pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que busca en google sobre {search_query}
+oye mira estaba pensando una cosa y la verdad es que necesito que busca en la red {search_query}
+bueno perdona que te moleste, ya sé que es una tontería pero busca {search_query}

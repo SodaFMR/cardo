@@ -870,3 +870,29 @@ volver a intentarlo con el formulario
 volver a llamar al banco
 volver a llamar al fontanero
 volver al médico
+# long dictation (25-40 words, fix round 1)
+dejar el paquete en correos y luego ir al banco antes de que cierre e ingresar el cheque y avisar a Sara de que llego tarde si tardo demasiado
+mandar el informe al cliente y también poner en copia a mi jefe y adjuntar la hoja de cálculo actualizada y decirle a Miguel que necesito su parte antes del mediodía
+sacar la basura y el reciclaje y comprobar que todas las ventanas están cerradas antes de la tormenta y llamar a mi madre porque la última vez se me olvidó
+llamar al fontanero por la fuga de la cocina y luego ir al banco antes de que cierre e ingresar el cheque y asegurarme de que me den el ticket de todo
+revisar el contrato antes de la reunión y también poner en copia a mi jefe y adjuntar la hoja de cálculo actualizada y poner la reunión de seguimiento en el calendario de todos
+sacar la basura y el reciclaje y luego pasar la aspiradora por las escaleras y limpiar las encimeras de la cocina y escribir la lista de la compra del fin de semana
+llamar al fontanero por la fuga de la cocina y después devolver los libros de la biblioteca que ya están caducados y avisar a Sara de que llego tarde si tardo demasiado
+preparar el presupuesto del próximo trimestre y reservar una sala para la comida del equipo después y acordarme de hacer copia de todos los archivos antes de irme
+limpiar la nevera y tirar lo viejo y también dar de comer al gato y rellenar su cuenco de agua y limpiar el arenero y si hay tiempo empezar a preparar la cena
+recoger la ropa de la tintorería de camino a casa y también comprar la tarjeta de cumpleaños para mi hermana y unos sellos y avisar a Sara de que llego tarde si tardo demasiado
+preparar el presupuesto del próximo trimestre y repasar las cifras una vez más porque la última vez hubo un error y poner la reunión de seguimiento en el calendario de todos
+regar las plantas del salón y comprobar que todas las ventanas están cerradas antes de la tormenta y escribir la lista de la compra del fin de semana
+recoger la ropa de la tintorería de camino a casa y después devolver los libros de la biblioteca que ya están caducados y avisar a Sara de que llego tarde si tardo demasiado
+terminar las diapositivas de la presentación y también poner en copia a mi jefe y adjuntar la hoja de cálculo actualizada y acordarme de hacer copia de todos los archivos antes de irme
+sacar la basura y el reciclaje y luego pasar la aspiradora por las escaleras y limpiar las encimeras de la cocina y si hay tiempo empezar a preparar la cena
+pasar por la farmacia después del trabajo y después devolver los libros de la biblioteca que ya están caducados y avisar a Sara de que llego tarde si tardo demasiado
+revisar el contrato antes de la reunión y luego llamar al equipo legal para comprobar las cláusulas nuevas y poner la reunión de seguimiento en el calendario de todos
+sacar la basura y el reciclaje y meter la colada en la secadora antes de que se arrugue y escribir la lista de la compra del fin de semana
+pasar por la farmacia después del trabajo y acordarme de preguntarles el horario del sábado y avisar a Sara de que llego tarde si tardo demasiado
+terminar las diapositivas de la presentación y repasar las cifras una vez más porque la última vez hubo un error y acordarme de hacer copia de todos los archivos antes de irme
+regar las plantas del salón y luego pasar la aspiradora por las escaleras y limpiar las encimeras de la cocina y escribir la lista de la compra del fin de semana
+llamar al fontanero por la fuga de la cocina y después devolver los libros de la biblioteca que ya están caducados y luego lavar el coche si me da tiempo
+preparar el presupuesto del próximo trimestre y también poner en copia a mi jefe y adjuntar la hoja de cálculo actualizada y acordarme de hacer copia de todos los archivos antes de irme
+limpiar la nevera y tirar lo viejo y también dar de comer al gato y rellenar su cuenco de agua y limpiar el arenero y escribir la lista de la compra del fin de semana
+recoger la ropa de la tintorería de camino a casa y luego ir al banco antes de que cierre e ingresar el cheque y avisar a Sara de que llego tarde si tardo demasiado

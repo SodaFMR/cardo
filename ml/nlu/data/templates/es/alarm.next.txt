@@ -45,3 +45,9 @@ hay alguna alarma programada
 hay alguna alarma activa
 hay una alarma para mañana
 ¿sonará mañana la alarma?
+# code-switched (fix round 1)
+cuándo es mi next alarm
+tengo una alarm puesta
+a qué hora suena la alarm
+what time suena mi alarma
+hay alguna alarma set

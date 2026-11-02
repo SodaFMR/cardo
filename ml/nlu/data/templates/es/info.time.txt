@@ -30,12 +30,12 @@ hora actual en {place}
 ¿qué hora es ahorita en {place}?
 ¿qué hora es en {place} ahora mismo?
 ¿me dices qué hora es en {place}?
-¿me puedes decir la hora de {place}?
+¿me puedes decir la hora en {place}?
 ¿puedes decirme la hora en {place} por favor?
 ¿sabes qué hora es en {place}?
 ¿cuál es la hora en {place}?
 ¿cuál es la hora local en {place}?
-hora local de {place}
+hora local en {place}
 quiero saber qué hora es en {place}
 necesito saber la hora en {place}
 ¿qué hora es en {place} en este momento?
@@ -48,12 +48,12 @@ pues qué hora es en {place}
 oye qué hora es en {place}
 ¿es tarde en {place}?
 ¿qué hora es en {place} ahora?
-la hora de {place} por favor
+la hora en {place} por favor
 ¿qué hora será en {place}?
 ¿qué hora es right now en {place}?
 what time es en {place}
 ¿qué hora es in {place}?
-dime la hora de {place} porfa
+dime la hora en {place} porfa
 ¿qué hora es actualmente en {place}?
 hora ahora en {place}
 ¿qué hora es allá en {place} ahorita?
@@ -62,3 +62,9 @@ dime la hora exacta en {place}
 ¿qué hora es allá por {place}?
 ¿y qué hora es en {place}?
 y en {place} qué hora es
+# code-switched (fix round 1)
+¿qué hora is it?
+¿qué hora es en {place} right now?
+dime la hora en {place} please
+¿qué time es?
+hora en {place} please

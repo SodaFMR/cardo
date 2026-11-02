@@ -1,9 +1,0 @@
-km/h
-mph
-millas por hora
-kilómetros por hora
-metros por segundo
-m/s
-nudos
-kph
-pies por segundo

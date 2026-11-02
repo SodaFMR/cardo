@@ -52,3 +52,17 @@ llama al restaurante al {phone_number}
 llama a la clínica al {phone_number}
 llama al {phone_number} please
 vuelve a llamar al {phone_number}
+# code-switched (fix round 1)
+llama a este number {phone_number}
+llama al {phone_number} right now
+hazme una call al {phone_number}
+oye llama al {phone_number} asap
+llama al number {phone_number}
+# date ranges, self-corrections, regional (fix round 1)
+llama al 612 345 678 no perdón al {phone_number}
+llamá al {phone_number}
+# long preambles (fix round 1)
+pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que llama al {phone_number} en altavoz
+oye mira estaba pensando una cosa y la verdad es que necesito que llama al number {phone_number}
+bueno perdona que te moleste, ya sé que es una tontería pero marca el {phone_number}
+vale pues estoy a punto de salir de casa y no quiero olvidarme así que llama al número de teléfono {phone_number}

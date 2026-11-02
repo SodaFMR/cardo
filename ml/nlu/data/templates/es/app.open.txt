@@ -86,3 +86,17 @@ abre {app_name} en el móvil
 abre {app_name} en el celular
 abre {app_name} en el teléfono
 abre la app de {app_name} en mi móvil
+# code-switched (fix round 1)
+abre {app_name} now
+open la app {app_name}
+lanza {app_name} right now
+abre {app_name} please
+oye abre {app_name} asap
+# date ranges, self-corrections, regional (fix round 1)
+abrí {app_name}
+abrime {app_name}
+# long preambles (fix round 1)
+vale pues estoy a punto de salir de casa y no quiero olvidarme así que abre la aplicación de {app_name}
+mira a ver, hoy ha sido uno de esos días y de verdad necesito que abre mi {app_name}
+oye pues tengo una semana muy liada y siempre se me olvidan las cosas así que abre la app de {app_name}
+pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que abre la aplicación {app_name}

@@ -102,3 +102,20 @@ uh wake me up {datetime}
 set the alarma para {datetime.bare}
 wake me up {datetime} por favor
 set a alarma for {datetime.bare}
+# code-switched (fix round 1)
+set an alarma for {datetime.bare}
+set an alarm para {datetime.bare}
+set an alarm {datetime} para el {label.m}
+oye set an alarm for {datetime.bare}
+okay pon an alarm {datetime}
+set an alarma {recurrence} {datetime.clock}
+set a wake-up alarm {datetime}, gracias
+# date ranges, self-corrections, regional (fix round 1)
+set an alarm for 6 no wait {datetime.bare}
+wake me up at 7 no I mean {datetime}
+alarm for 8 sorry {datetime.bare}
+# long preambles (fix round 1)
+sorry to bother you but it's been one of those days and I really need you to set the alarma para {datetime.bare}
+okay so I've got a really busy week and I keep forgetting things so can you wake me up {recurrence} {datetime.clock}
+so I was just talking to a friend of mine and she said I should ask you to set an alarm called {label} {datetime}
+ok so I was thinking about it and honestly I just need you to set an alarm called {label} for {datetime.bare}

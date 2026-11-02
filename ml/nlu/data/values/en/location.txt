@@ -22,7 +22,7 @@ union station
 king's cross
 luigi's
 joe's pizza
-la trattoria
+trattoria
 mcdonald's
 pizza hut
 chipotle

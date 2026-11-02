@@ -100,3 +100,7 @@ hi, qué tal
 hey, buenos días
 buenas, good morning
 hello, ¿qué tal?
+# code-switched (fix round 1)
+hello buenas
+good morning buenos días
+how are you cómo estás

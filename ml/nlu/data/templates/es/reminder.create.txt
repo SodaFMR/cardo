@@ -24,7 +24,8 @@ crea un recordatorio para {task.inf} {datetime}
 crea un recordatorio {datetime} para {task.inf}
 crea un recordatorio para {datetime.bare} para {task.inf}
 crea un recordatorio de {task.inf} {datetime}
-crea un recordatorio de {task.noun} {datetime}
+crea un recordatorio de {task.noun_nel} {datetime}
+crea un recordatorio del {task.noun_del} {datetime}
 añade un recordatorio para {task.inf} {datetime}
 agrega un recordatorio para {task.inf} {datetime}
 haz un recordatorio para {task.inf} {datetime}
@@ -34,8 +35,10 @@ nuevo recordatorio: {task.inf} {datetime}
 recordatorio {datetime} para {task.inf}
 recordatorio para {datetime.bare}: {task.inf}
 recordatorio: {task.inf} {datetime}
-recuérdame lo de {task.noun} {datetime}
-recuérdame {datetime} lo de {task.noun}
+recuérdame lo de {task.noun_nel} {datetime}
+recuérdame lo del {task.noun_del} {datetime}
+recuérdame {datetime} lo de {task.noun_nel}
+recuérdame {datetime} lo del {task.noun_del}
 recuérdame {task.noun} {datetime}
 recuérdame sobre {task.noun} {datetime}
 pon un recordatorio sobre {task.noun} {datetime}
@@ -81,3 +84,21 @@ este recuérdame {datetime} que {task.subj}
 pues recuérdame {task.inf} {datetime}
 pon un reminder para {task.inf} {datetime}
 ponme un reminder {datetime} para {task.inf}
+# code-switched (fix round 1)
+recuérdame {task.inf} {datetime} please
+recuérdame {datetime} que {task.subj} please
+recuérdame {task.inf} for {datetime.bare}
+recuérdame {task.inf} {datetime}, ok?
+pon un reminder para {datetime.bare} de {task.inf}
+créame un reminder de {task.noun} {datetime}
+recuérdame lo de {task.noun} {datetime} please
+recuérdame {recurrence} que {task.subj} please
+# date ranges, self-corrections, regional (fix round 1)
+recuérdame llamar a mamá no perdón {task.inf} {datetime}
+recordame {task.inf} {datetime}
+recordame {datetime} que {task.subj}
+# long preambles (fix round 1)
+mira a ver, hoy ha sido uno de esos días y de verdad necesito que recuérdame que {task.subj} {datetime}
+oye pues tengo una semana muy liada y siempre se me olvidan las cosas así que recuérdame {task.inf} {datetime} por favor
+pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que recuérdame {task.inf} {recurrence}
+oye mira estaba pensando una cosa y la verdad es que necesito que recuérdame {task.inf} cuando salga del trabajo

@@ -298,3 +298,44 @@ def test_bank_templates_keep_slot_words_whole(lang: str) -> None:
                     bad.append((intent, t))
                     break
     assert not bad, f"placeholders glued to neighbouring characters: {bad[:20]}"
+
+
+def _line_key(template: str) -> str:
+    """Normalized template with the full placeholder keys (variants kept)."""
+    parts = split_template(template)
+    pieces = ["{" + p + "}" if i % 2 else normalize(p) for i, p in enumerate(parts)]
+    return " ".join(" ".join(p for p in pieces if p).split())
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_bank_no_duplicate_lines_within_an_intent(lang: str) -> None:
+    """Lines that differ only in case or punctuation add weight, not variety."""
+    templates, _ = _bank(lang)
+    dups = []
+    for intent, lines in templates.items():
+        seen: dict[str, str] = {}
+        for t in lines:
+            key = _line_key(t)
+            if key in seen:
+                dups.append((intent, seen[key], t))
+            seen.setdefault(key, t)
+    assert not dups, f"duplicate lines after normalization: {dups[:20]}"
+
+
+MIN_LONG_VALUES = 40
+LONG_WORDS = 25
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_bank_free_text_slots_have_long_dictation(lang: str) -> None:
+    """Span models fail on long bodies, so each dictated slot type needs at least 40 values of 25+ words."""
+    _, values = _bank(lang)
+    for stype in ("message_body", "note_text", "task"):
+        long_values = {
+            v
+            for key, vals in values.items()
+            if slot_type(key) == stype
+            for v in vals
+            if len(normalize(v).split()) >= LONG_WORDS
+        }
+        assert len(long_values) >= MIN_LONG_VALUES, f"{lang} {stype}: {len(long_values)} values of {LONG_WORDS}+ words"

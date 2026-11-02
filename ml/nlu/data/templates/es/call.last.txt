@@ -58,3 +58,9 @@ necesito devolver una llamada
 oye devuelve la llamada
 perdí una llamada devuélvela
 tengo que devolver una llamada
+# code-switched (fix round 1)
+vuelve a llamar al último number
+devuelve la call
+vuelve a llamar al último número please
+devuélvele la call
+return la llamada

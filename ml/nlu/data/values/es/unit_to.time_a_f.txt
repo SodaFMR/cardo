@@ -1,0 +1,3 @@
+# unit_to.time_a_f (ES): fasculine/feminine unit_to values of the time split, side A; for "cuántos/cuántas". Assembler fix M2.
+horas
+semanas

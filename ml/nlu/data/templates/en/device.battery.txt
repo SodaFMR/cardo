@@ -195,3 +195,11 @@ battery percentage please
 battery status please
 the battery level please
 check the battery level please
+# code-switched (fix round 1)
+how much batería do I have
+what's my battery level ahora
+battery level por favor
+how's the batería
+how much carga queda
+# date ranges, self-corrections, regional (fix round 1)
+how much battery have I got left

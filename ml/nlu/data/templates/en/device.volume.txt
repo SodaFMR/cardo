@@ -243,3 +243,19 @@ turn up the {volume_stream}
 turn down the {volume_stream}
 the {volume_stream} is too loud
 the {volume_stream} is too quiet
+# code-switched (fix round 1)
+volume up un poco
+set the volume al {level}
+turn up el volume
+mute the sonido
+set the volume to {level} por favor
+volume down un poco
+set the {volume_stream} volume al {level}
+# date ranges, self-corrections, regional (fix round 1)
+set the volume to 30 no wait {level}
+whack the volume up a bit
+# long preambles (fix round 1)
+hey so um I know this is probably a silly thing to ask but could you please turn up the volume a bit
+right so I'm about to head out the door and I just remembered, so please turn down the volume a bit
+sorry to bother you but it's been one of those days and I really need you to turn up the {volume_stream} volume
+okay so I've got a really busy week and I keep forgetting things so can you turn down the volume for {volume_stream}

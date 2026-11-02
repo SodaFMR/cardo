@@ -56,3 +56,9 @@ cancela el timer
 para el timer
 ¿puedes cancelar el temporizador?
 por favor para el temporizador
+# code-switched (fix round 1)
+cuánto time queda en el timer
+pausa mi timer
+para el temporizador please
+muéstrame mis timers
+cuánto falta en el timer

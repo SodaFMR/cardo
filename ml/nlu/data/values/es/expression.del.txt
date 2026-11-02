@@ -1,0 +1,27 @@
+# expression.del (ES): expression values that start with "el", article stripped; used after "del" (the contracted article is outside the span, G1). Assembler fix M7.
+15 por ciento de 80
+15% de 80
+20% de 150
+veinte por ciento de doscientos
+10 por ciento de 45
+35% de 240
+veinticinco por ciento de 80
+5% de 1200
+7,5% de 300
+18 por ciento de 62,50
+doble de 45
+triple de 12
+promedio de 4 6 y 8
+total de 12 y 18
+producto de 6 y 7
+18 por ciento de 85
+20% de 120
+30% de descuento de 80
+25% de descuento en 120
+cincuenta por ciento de 36
+8% de 200
+8,25% de 150
+cuadrado de 13
+cuadrado de 9
+cubo de 4
+uno por ciento de mil

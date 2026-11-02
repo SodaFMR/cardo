@@ -220,3 +220,10 @@ cuánto de batería me queda
 porcentaje de batería por favor
 nivel de batería por favor
 estado de la batería por favor
+# code-switched (fix round 1)
+¿cuánta battery me queda?
+¿cuánta battery tengo?
+nivel de batería please
+¿cómo está la battery?
+¿qué porcentaje de battery tengo?
+dime el battery level

@@ -1,0 +1,4 @@
+# unit_to.temp_a (EN): unit_to.temp values on side A of the temp split; the from/to sides of a template never share a unit. Assembler fix M2.
+celsius
+degrees celsius
+degrees centigrade

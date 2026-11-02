@@ -99,3 +99,9 @@ busca en maps {search_query.mapspl} cerca
 marca en el mapa {search_query.mapsname}
 find un {search_query.maps_m} cerca de aquí
 busca {search_query.mapspl} near me
+# code-switched (fix round 1)
+busca un {search_query.maps_m} near me
+busca una {search_query.maps_f} nearby
+busca {search_query.mapspl} cerca de mí please
+busca {search_query.mapsname} near here
+encuentra {search_query.mapspl} near me

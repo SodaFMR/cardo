@@ -1,0 +1,29 @@
+# task.noun_del (ES): task.noun values that start with "el", article stripped; used after "del" (the contracted article is outside the span, G1). Assembler fix M7.
+partido de fútbol
+partido de los niños
+vuelo a Chicago
+tren
+autobús
+alquiler
+seguro del coche
+cambio de aceite
+cumpleaños de mamá
+cumpleaños de papá
+club de lectura
+corte de pelo
+día del reciclaje
+paquete
+examen
+examen de conducir
+informe
+gimnasio
+entrenamiento
+fontanero
+electricista
+casero
+jardín
+césped
+paraguas
+concierto
+pago de la comunidad
+cumpleaños de Lucía

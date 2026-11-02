@@ -74,3 +74,10 @@ quiero ver mis llamadas recientes
 quiero ver las llamadas perdidas
 muestra las llamadas entrantes
 muestra las llamadas salientes
+# code-switched (fix round 1)
+¿quién me llamó today?
+muéstrame mis llamadas missed
+mis missed calls
+enséñame el call log
+¿tengo llamadas perdidas, right?
+dime quién me called

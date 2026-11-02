@@ -67,3 +67,15 @@ please delete the reminder for {datetime.bare}
 please cancel my reminder
 um cancel the reminder to {task}
 hey delete the reminder about {task.noun}
+# code-switched (fix round 1)
+cancel el reminder to {task}
+cancel the recordatorio for {datetime.bare}
+delete my reminder de {task.noun}
+cancel that recordatorio
+borra the reminder to {task}
+cancel the reminder para {datetime.bare}
+# long preambles (fix round 1)
+sorry to bother you but it's been one of those days and I really need you to delete the reminder
+okay so I've got a really busy week and I keep forgetting things so can you cancel the reminder about {task.noun}
+so I was just talking to a friend of mine and she said I should ask you to cancel reminder
+ok so I was thinking about it and honestly I just need you to delete my last reminder

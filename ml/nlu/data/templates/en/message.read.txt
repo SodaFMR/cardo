@@ -88,3 +88,11 @@ check if {contact} messaged me
 what's the last message from {contact}
 what was the last message from {contact}
 read my messages por favor
+# code-switched (fix round 1)
+read my mensajes
+read my {messaging_app} mensajes
+what did {contact} dijo
+read los mensajes from {contact}
+any nuevos messages
+check my mensajes
+read my messages de {contact}

@@ -43,3 +43,8 @@ parame el cronómetro
 stop al cronómetro
 stop el cronómetro
 detén el stopwatch
+# code-switched (fix round 1)
+para el stopwatch
+stop el cronómetro por favor
+resetea el stopwatch
+pausa el stopwatch ya

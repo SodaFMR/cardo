@@ -65,3 +65,10 @@ open my timers
 can you cancel the timer
 could you stop the timer please
 please cancel my timer
+# code-switched (fix round 1)
+how much time queda on the timer
+show my timers por favor
+cancel el timer
+stop the temporizador
+pause mi timer
+cuánto time is left on the timer

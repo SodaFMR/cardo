@@ -66,3 +66,18 @@ borra la alarma de mañana
 cancela la alarma de las siete y media
 elimina la alarma del lunes
 cancela la alarma que acabo de poner
+# code-switched (fix round 1)
+muéstrame mis alarms
+cancela mi alarm
+borra la alarm
+apaga the alarma
+lista mis alarmas por favor
+desactiva mis alarms
+# date ranges, self-corrections, regional (fix round 1)
+mostrame mis alarmas
+cancelá mi alarma
+# long preambles (fix round 1)
+oye pues tengo una semana muy liada y siempre se me olvidan las cosas así que cancela mi alarm
+pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que cancela mi alarma
+oye mira estaba pensando una cosa y la verdad es que necesito que cancela la alarma de las siete y media
+bueno perdona que te moleste, ya sé que es una tontería pero muéstrame mis alarmas

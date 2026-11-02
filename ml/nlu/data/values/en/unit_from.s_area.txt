@@ -1,6 +1,0 @@
-square meter
-square foot
-square mile
-square kilometer
-square yard
-hectare

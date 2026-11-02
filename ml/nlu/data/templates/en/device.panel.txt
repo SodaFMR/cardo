@@ -116,3 +116,9 @@ can you {on_off.verb} {setting} for me
 could you {on_off.verb} my {setting}
 I need you to turn {on_off.particle} {setting}
 could you please turn {on_off.particle} the {setting}
+# code-switched (fix round 1)
+turn {on_off.particle} el {setting}
+turn {on_off.particle} the {setting} por favor
+{on_off.verb} el {setting}
+{setting} {on_off.particle} por favor
+check el {setting}

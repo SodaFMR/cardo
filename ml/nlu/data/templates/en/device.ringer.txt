@@ -113,3 +113,9 @@ turn my ringer back on
 put the ringer back on
 ring mode
 back to ring mode
+# code-switched (fix round 1)
+put the phone en {ringer_mode.state}
+set the ringer a {ringer_mode.state}
+{ringer_mode.verb} the teléfono
+{ringer_mode.noun} mode por favor
+phone en {ringer_mode.state} ahora

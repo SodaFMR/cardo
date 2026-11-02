@@ -102,3 +102,8 @@ cancela that
 forget it, déjalo
 cancel, por favor
 déjalo, never mind
+# code-switched (fix round 1)
+cancel eso
+never mind déjalo
+forget it olvídalo
+nada never mind

@@ -2,8 +2,8 @@
 schedule a {event_title.a} {datetime}
 schedule an {event_title.an} {datetime}
 schedule {event_title} {datetime}
-schedule a {event_title.a} {datetime} for {duration}
-schedule {event_title} {datetime} for {duration}
+schedule a {event_title.a} {datetime} for {duration.event}
+schedule {event_title} {datetime} for {duration.event}
 schedule a {event_title.a} {datetime} at the {location.the}
 schedule {event_title} {datetime} at {location}
 schedule a {event_title.a} {datetime} at {location}
@@ -16,7 +16,7 @@ add {event_title} to my calendar {datetime}
 add {event_title} to my calendar for {datetime.bare}
 add {event_title} to the calendar {datetime}
 add {event_title} to my calendar {datetime} at {location}
-add {event_title} to my calendar {datetime} for {duration}
+add {event_title} to my calendar {datetime} for {duration.event}
 add a {event_title.a} {datetime} to my calendar
 add an {event_title.an} {datetime} to my calendar
 add {event_title} {datetime} to my calendar
@@ -33,7 +33,7 @@ create an event named {event_title} {datetime}
 create an event {datetime} called {event_title}
 create a calendar event called {event_title} {datetime}
 create a calendar event for {event_title} {datetime}
-create a new event called {event_title} {datetime} for {duration}
+create a new event called {event_title} {datetime} for {duration.event}
 create an event {event_title} {datetime} at {location}
 create a {event_title.a} event {datetime}
 create a calendar entry for {event_title} {datetime}
@@ -44,7 +44,7 @@ make a calendar event for {event_title} {datetime}
 make an appointment {datetime}: {event_title}
 set up a {event_title.a} {datetime}
 set up an {event_title.an} {datetime}
-set up {event_title} {datetime} for {duration}
+set up {event_title} {datetime} for {duration.event}
 set up a {event_title.a} {datetime} at {location}
 book a {event_title.a} {datetime} in my calendar
 block out {datetime} for {event_title}
@@ -64,7 +64,7 @@ there's a {event_title.a} {datetime}, add it to my schedule
 {event_title} {datetime} at {location}, put that on my calendar
 can you schedule a {event_title.a} {datetime}
 can you add {event_title} to my calendar {datetime}
-could you put {event_title} on my calendar {datetime} for {duration}
+could you put {event_title} on my calendar {datetime} for {duration.event}
 could you schedule {event_title} {datetime} at {location}
 could you create an event called {event_title} {datetime}
 please schedule a {event_title.a} {datetime}
@@ -76,3 +76,21 @@ I need to schedule a {event_title.a} {datetime}
 I want to add {event_title} to my calendar {datetime}
 I'd like to book an {event_title.an} {datetime}
 schedule {event_title} {datetime} por favor
+# code-switched (fix round 1)
+schedule a {event_title.a} {datetime} en {location}
+add {event_title} to my calendario {datetime}
+schedule {event_title} para {datetime.bare}
+schedule {event_title} {datetime} por {duration.event}
+oye schedule a {event_title.a} {datetime}
+put {event_title} in my calendar para {datetime.bare}
+schedule an {event_title.an} {datetime} en la {location.the}
+# date ranges, self-corrections, regional (fix round 1)
+schedule {event_title} {datetime.range}
+add {event_title} to my calendar {datetime.range}
+put {event_title} on my calendar {datetime.range}
+create an event called {event_title} {datetime.range}
+# long preambles (fix round 1)
+sorry to bother you but it's been one of those days and I really need you to schedule an {event_title.an} {datetime}
+okay so I've got a really busy week and I keep forgetting things so can you add a {event_title.a} to my calendar {datetime}
+so I was just talking to a friend of mine and she said I should ask you to schedule {event_title} {datetime} for {duration.event}
+ok so I was thinking about it and honestly I just need you to add {event_title} {datetime} to my calendar

@@ -105,7 +105,6 @@ firefox
 brave
 duckduckgo
 opera
-el tiempo
 tiempo
 google wallet
 cartera

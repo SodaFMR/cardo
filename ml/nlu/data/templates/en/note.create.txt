@@ -71,3 +71,15 @@ hey jot down {note_text}
 okay note that {note_text.fact}
 so make a note that {note_text.fact}
 take a note: {note_text} por favor
+# code-switched (fix round 1)
+take una note {note_text}
+save a nota {note_text}
+note that {note_text.fact} por favor
+write this down por favor {note_text}
+write down una nota {note_text}
+add a note a mis notas {note_text}
+# long preambles (fix round 1)
+so I was just talking to a friend of mine and she said I should ask you to save a note saying {note_text}
+ok so I was thinking about it and honestly I just need you to take a note that {note_text.fact}
+hey so um I know this is probably a silly thing to ask but could you please write this down por favor {note_text}
+right so I'm about to head out the door and I just remembered, so please write down {note_text}

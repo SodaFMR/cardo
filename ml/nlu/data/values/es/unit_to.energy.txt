@@ -1,8 +1,0 @@
-calorías
-kilocalorías
-julios
-kilojulios
-kcal
-kilovatios hora
-vatios hora
-btus

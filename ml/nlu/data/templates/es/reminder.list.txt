@@ -76,3 +76,14 @@ a ver mis recordatorios
 ¿qué hay en mi lista de recordatorios {datetime}?
 dime qué reminders tengo {datetime}
 muéstrame mis reminders
+# code-switched (fix round 1)
+cuáles son mis reminders {datetime}
+qué reminders tengo {datetime}
+lista mis recordatorios for {datetime.bare}
+dime mis reminders para {datetime.bare}
+# date ranges, self-corrections, regional (fix round 1)
+¿cuáles son mis recordatorios {datetime.range}?
+muéstrame mis recordatorios {datetime.range}
+lista mis recordatorios {datetime.range}
+¿qué recordatorios tengo {datetime.range}?
+dime mis recordatorios {datetime.range}

@@ -114,3 +114,18 @@ for {duration} do not disturb
 until {datetime.bare} do not disturb
 do not disturb {on_off.particle} please
 oye turn {on_off.particle} no molestar
+# code-switched (fix round 1)
+turn {on_off.particle} no molestar
+do not disturb por {duration}
+turn {on_off.particle} do not disturb hasta {datetime.bare}
+{on_off.verb} do not disturb por favor
+turn {on_off.particle} do not disturb por {duration}
+# date ranges, self-corrections, regional (fix round 1)
+do not disturb {datetime.range}
+{on_off.verb} do not disturb {datetime.range}
+turn {on_off.particle} do not disturb {datetime.range}
+# long preambles (fix round 1)
+okay so I've got a really busy week and I keep forgetting things so can you turn {on_off.particle} do not disturb {datetime.range}
+so I was just talking to a friend of mine and she said I should ask you to turn {on_off.particle} do not disturb por {duration}
+ok so I was thinking about it and honestly I just need you to turn {on_off.particle} do not disturb mode
+hey so um I know this is probably a silly thing to ask but could you please turn {on_off.particle} don't disturb until {datetime.bare}

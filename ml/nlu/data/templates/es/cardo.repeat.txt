@@ -112,3 +112,8 @@ repeat please
 otra vez, please
 say that again
 ¿qué? what was that
+# code-switched (fix round 1)
+repite please
+¿cómo? what
+dilo otra vez please
+¿qué dijiste? say again

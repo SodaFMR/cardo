@@ -80,3 +80,22 @@ pues mándale un mensaje a {contact} diciendo que {message_body}
 a ver dile a {contact} que {message_body}
 mándale un text a {contact} diciendo que {message_body}
 dile a {contact} que {message_body} please
+# code-switched (fix round 1)
+manda un whatsapp to {contact} que {message_body}
+mándale un {messaging_app} a {contact} saying {message_body}
+dile a {contact} that {message_body}
+text a {contact} diciendo que {message_body}
+envía un message a mi {contact.relation} que {message_body}
+mándale un text a {contact} que {message_body}
+dile a {contact} que {message_body.short} please
+escríbele a {contact} on {messaging_app} que {message_body}
+# date ranges, self-corrections, regional (fix round 1)
+dile a pedro no a {contact} que {message_body}
+decile a {contact} que {message_body}
+mandale un mensaje a {contact} diciendo que {message_body}
+escribile a {contact} que {message_body}
+# long preambles (fix round 1)
+oye mira estaba pensando una cosa y la verdad es que necesito que mándale un mensaje a {contact} diciendo {message_body}
+bueno perdona que te moleste, ya sé que es una tontería pero dile a {contact} que {message_body} please
+vale pues estoy a punto de salir de casa y no quiero olvidarme así que dile a mi {contact.relation} que {message_body}
+mira a ver, hoy ha sido uno de esos días y de verdad necesito que mándale un {messaging_app} a {contact} saying {message_body}

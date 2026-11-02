@@ -1,0 +1,5 @@
+# unit_to.time_a (EN): unit_to.time values on side A of the time split; the from/to sides of a template never share a unit. Assembler fix M2.
+seconds
+hours
+weeks
+years

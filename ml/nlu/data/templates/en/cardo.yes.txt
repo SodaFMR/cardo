@@ -83,3 +83,8 @@ yes, dale
 vale, yes
 okay, sí
 yes por favor
+# code-switched (fix round 1)
+yes sí
+yeah dale
+sure vale
+ok sí claro

@@ -63,3 +63,9 @@ what day's today
 what's the date for {datetime.infodate}
 which day will {datetime.infodate} be on
 what day do we have today
+# code-switched (fix round 1)
+what's the date hoy
+what day is it hoy
+what's the fecha
+what day is {datetime.infodate} este año
+what's the date {datetime} por favor

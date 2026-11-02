@@ -84,3 +84,10 @@ dime qué me escribió mi {contact.relation}
 revisa los mensajes de {contact}
 ¿qué dice el mensaje de {contact}?
 ¿puedes leerme los mensajes de {contact}?
+# code-switched (fix round 1)
+lee mis messages
+léeme los messages de {contact}
+¿qué dijo {contact} on {messaging_app}?
+¿tengo new messages?
+lee el último message de {contact}
+léeme mis mensajes unread

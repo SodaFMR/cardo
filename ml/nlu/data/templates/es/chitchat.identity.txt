@@ -117,3 +117,7 @@ who are you, ¿quién eres?
 are you un robot
 ¿eres un robot, are you AI?
 what's tu nombre
+# code-switched (fix round 1)
+¿quién eres, who are you?
+¿eres un robot, really?
+¿qué eres exactly?

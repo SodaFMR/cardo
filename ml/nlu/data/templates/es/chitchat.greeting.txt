@@ -130,3 +130,9 @@ buenas, how are you
 hey, ¿qué tal?
 hello, buenos días
 hi, hola
+# code-switched (fix round 1)
+hola, hello
+buenas, hey
+buenos días, good morning
+qué tal, how are you
+hey, buenas tardes

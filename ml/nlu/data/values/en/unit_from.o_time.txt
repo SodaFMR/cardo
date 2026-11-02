@@ -1,7 +1,0 @@
-day
-week
-minute
-second
-year
-month
-hour

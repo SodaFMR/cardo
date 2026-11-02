@@ -92,3 +92,7 @@ help me, ayúdame
 what can you hacer
 qué can you do
 necesito help
+# code-switched (fix round 1)
+help me por favor
+ayuda me
+what can you do por mí

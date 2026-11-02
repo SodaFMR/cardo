@@ -1,0 +1,5 @@
+# unit_from.energy_a (EN): unit_from.energy values on side A of the energy split; the from/to sides of a template never share a unit. Assembler fix M2.
+calories
+joules
+watt hours
+btus

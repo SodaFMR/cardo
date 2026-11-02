@@ -85,3 +85,7 @@ no, thanks
 no gracias, thanks
 no, I'm good
 mejor no, thanks
+# code-switched (fix round 1)
+mejor no, nope
+no gracias, I'm good
+no quiero, thanks
