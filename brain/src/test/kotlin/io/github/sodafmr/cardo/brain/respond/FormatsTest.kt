@@ -145,6 +145,16 @@ class FormatsTest {
     }
 
     @Test
+    fun `emoji variation selectors, joiners and orphan marks leave no trace in speech`() {
+        assertEquals("love you.", Formats.speakable("love you ❤️.", Lang.EN))
+        assertEquals("family ok", Formats.speakable("family 👨\u200D👩\u200D👧 ok", Lang.EN))
+        assertEquals("press 1 now", Formats.speakable("press 1\uFE0F\u20E3 now", Lang.EN))
+        assertEquals("stray mark", Formats.speakable("stray \u0301 mark", Lang.EN))
+        assertEquals("café", Formats.speakable("cafe\u0301", Lang.ES))
+        assertEquals("zerowidth", Formats.speakable("zero\u200Bwidth", Lang.EN))
+    }
+
+    @Test
     fun `expressions are spoken`() {
         assertEquals("15 percent of 80", Formats.speakExpression("15% of 80", Lang.EN))
         assertEquals("10 divided by 4", Formats.speakExpression("10/4", Lang.EN))

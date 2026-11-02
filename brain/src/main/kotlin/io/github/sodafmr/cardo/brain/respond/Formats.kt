@@ -178,12 +178,21 @@ object Formats {
                 .replace("+", " " + t("speak.plus", lang) + " ")
                 .replace("=", " " + t("speak.equals", lang) + " ")
         val sb = StringBuilder()
+        var afterLetterOrMark = false
         var i = 0
         while (i < words.length) {
             val cp = words.codePointAt(i)
             i += Character.charCount(cp)
-            val keep = Character.isLetterOrDigit(cp) || (cp < 0x10000 && cp.toChar() in allowedPunctuation) || Character.getType(cp) == Character.NON_SPACING_MARK.toInt()
-            if (keep) sb.appendCodePoint(cp) else sb.append(' ')
+            val type = Character.getType(cp)
+            when {
+                // invisible joiners and emoji variation selectors vanish without leaving a gap
+                type == Character.FORMAT.toInt() || cp in 0xFE00..0xFE0F || cp in 0xE0100..0xE01EF -> Unit
+                Character.isLetterOrDigit(cp) -> { sb.appendCodePoint(cp); afterLetterOrMark = true }
+                // an accent stays only on the letter it modifies
+                type == Character.NON_SPACING_MARK.toInt() && afterLetterOrMark -> sb.appendCodePoint(cp)
+                cp < 0x10000 && cp.toChar() in allowedPunctuation -> { sb.appendCodePoint(cp); afterLetterOrMark = false }
+                else -> { sb.append(' '); afterLetterOrMark = false }
+            }
         }
         return sb.toString().replace(Regex("\\s+"), " ").replace(Regex("\\s+([.,;:!?])"), "$1").trim()
     }

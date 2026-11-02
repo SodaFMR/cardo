@@ -122,6 +122,16 @@ class ResponseWriterTest {
             Outcome.Screen,
         )
 
+    /** User-supplied text with emoji, variation selectors, ZWJ sequences, keycaps and stray combining marks. */
+    private val userTexts =
+        listOf(
+            "love you ❤️.",
+            "family 👨‍👩‍👧‍👦 ok",
+            "press 1️⃣ now",
+            "stray \u0301 mark and cafe\u0301",
+            "flag 🇪🇸 and \u200Bzero\u200Dwidth",
+        )
+
     private fun allResponses(lang: Lang): List<Response> {
         val out = mutableListOf<Response>()
         everyOutcome.forEach { out += writer.done(it, lang) }
@@ -145,6 +155,12 @@ class ResponseWriterTest {
             IntentCatalog.slotTypes.forEach { out += writer.ask(it, c, lang) }
         }
         IntentCatalog.ids.forEach { out += writer.askIntent(it, "out_of_scope", lang); out += writer.askIntent(it, "alarm.set", lang) }
+        for (text in userTexts) {
+            out += writer.done(Outcome.MessagesRead(listOf(msg.copy(sender = text, text = text))), lang)
+            out += writer.done(Outcome.TimerSet(Duration.ofMinutes(1), text), lang)
+            out += writer.confirm(SendMessage(Recipient.Contact(text), text, MessagingApp.SMS), null, lang)
+            out += writer.failed(FailReason.NOT_FOUND_CONTACT, text, lang, text)
+        }
         out += writer.ask("some_new_slot", Help, lang)
         out += writer.askChoice("phone_number", listOf(ana, anaWork, anaHome), lang)
         out += writer.askChoice("contact", listOf(ana, luis), lang)
@@ -191,6 +207,16 @@ class ResponseWriterTest {
             val bad = r.speech.filter { it in forbidden || Character.getType(it) == Character.SURROGATE.toInt() || Character.getType(it) == Character.OTHER_SYMBOL.toInt() }
             assertEquals("", bad, "forbidden characters in $lang speech: ${r.speech}")
             assertTrue(r.speech.isNotBlank())
+            var prev = ' '
+            for (c in r.speech) {
+                val type = Character.getType(c)
+                assertNotEquals(Character.FORMAT.toInt(), type, "format char U+%04X in $lang speech: ${r.speech}".format(c.code))
+                assertFalse(c.code in 0xFE00..0xFE0F, "variation selector in $lang speech: ${r.speech}")
+                if (type == Character.NON_SPACING_MARK.toInt() || type == Character.ENCLOSING_MARK.toInt() || type == Character.COMBINING_SPACING_MARK.toInt()) {
+                    assertTrue(prev.isLetterOrDigit() || Character.getType(prev) == Character.NON_SPACING_MARK.toInt(), "orphan mark U+%04X in $lang speech: ${r.speech}".format(c.code))
+                }
+                prev = c
+            }
             assertEquals(r.speech.trim().replace(Regex("\\s+"), " "), r.speech, "speech whitespace: ${r.speech}")
         }
     }
@@ -206,7 +232,7 @@ class ResponseWriterTest {
         val es = allResponses(Lang.ES)
         assertEquals(en.size, es.size)
         // a proper name or a bare digit string can be identical; sentences must not be
-        val same = en.indices.filter { en[it].display == es[it].display && en[it].display.length > 12 }
+        val same = en.indices.filter { en[it].display == es[it].display && en[it].display.length > 12 && userTexts.none { u -> u in en[it].display } }
         assertTrue(same.isEmpty(), "untranslated: ${same.map { en[it].display }}")
     }
 
