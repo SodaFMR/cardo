@@ -1,0 +1,20 @@
+[project]
+name = "cardo-nlu"
+version = "0.1.0"
+description = "Offline EN/ES intent + slot NLU model for the Cardo voice assistant"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["cardo_nlu"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
