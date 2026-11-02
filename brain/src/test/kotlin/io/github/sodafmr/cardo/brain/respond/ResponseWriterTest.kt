@@ -432,6 +432,14 @@ class ResponseWriterTest {
         assertEquals("What should I search for?", writer.ask("search_query", Help, Lang.EN).display)
         assertEquals("What some new slot?", writer.ask("some_new_slot", Help, Lang.EN).display)
         assertEquals("¿Qué some new slot?", writer.ask("some_new_slot", Help, Lang.ES).display)
+        assertEquals(writer.ask("contact", CallContact(null, null, false), Lang.ES), writer.ask("contact", "call.contact", Lang.ES))
+        assertEquals("Which app?", writer.ask("app_name", "app.open", Lang.EN).display)
+    }
+
+    @Test
+    fun `listening prompt after a bare wake word`() {
+        assertEquals(Response("Yes?", "Yes?", Lang.EN), writer.listening(Lang.EN))
+        assertEquals(Response("¿Sí?", "Sí?", Lang.ES), writer.listening(Lang.ES)) // speech drops the opening ¿ like every reply
     }
 
     @Test

@@ -287,6 +287,7 @@ object Phrasebook {
         p("notheard.2", "I still can't make that out. You can type it instead.", "Sigo sin entenderte. Si quieres, escríbelo.")
         p("help", "I can set timers and alarms, call and message people, check your calendar and answer quick questions, all offline. Try “call Ana”, “set a timer for 10 minutes”, “what's on my calendar tomorrow” or “what's 15% of 80”.", "Puedo poner temporizadores y alarmas, llamar y escribir a tus contactos, mirar tu agenda y resolver dudas rápidas, todo sin conexión. Prueba con «llama a Ana», «pon un temporizador de 10 minutos», «qué tengo mañana en la agenda» o «cuánto es el 15% de 80».")
         p("cancelled", "Okay.", "Vale.")
+        p("listening", "Yes?", "¿Sí?")
         p("canned.greeting.1", "Hi! What can I do for you?", "¡Hola! ¿En qué puedo ayudarte?")
         p("canned.greeting.2", "Hello! I'm listening.", "¡Hola! Te escucho.")
         p("canned.greeting.3", "Hey there! How can I help?", "¡Buenas! ¿Qué necesitas?")

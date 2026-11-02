@@ -1,0 +1,517 @@
+package io.github.sodafmr.cardo.brain.dialog
+
+import io.github.sodafmr.cardo.brain.Lang
+import io.github.sodafmr.cardo.brain.match.Candidate
+import io.github.sodafmr.cardo.brain.match.EntityMatcher
+import io.github.sodafmr.cardo.brain.nlu.CommandBuilder
+import io.github.sodafmr.cardo.brain.nlu.Interpretation
+import io.github.sodafmr.cardo.brain.nlu.SlotSpan
+import io.github.sodafmr.cardo.brain.nlu.Understanding
+import io.github.sodafmr.cardo.brain.respond.Phrasebook
+import io.github.sodafmr.cardo.brain.respond.ResponseWriter
+import io.github.sodafmr.cardo.brain.rules.DateTimeParser
+import io.github.sodafmr.cardo.brain.rules.DurationParser
+import io.github.sodafmr.cardo.brain.rules.NumberParser
+import io.github.sodafmr.cardo.brain.rules.PhoneNumberParser
+import io.github.sodafmr.cardo.brain.rules.TimeContext
+import io.github.sodafmr.cardo.brain.schema.ActionResult
+import io.github.sodafmr.cardo.brain.schema.Calculate
+import io.github.sodafmr.cardo.brain.schema.CallContact
+import io.github.sodafmr.cardo.brain.schema.CallNumber
+import io.github.sodafmr.cardo.brain.schema.Choice
+import io.github.sodafmr.cardo.brain.schema.Command
+import io.github.sodafmr.cardo.brain.schema.ConvertUnits
+import io.github.sodafmr.cardo.brain.schema.CreateEvent
+import io.github.sodafmr.cardo.brain.schema.CreateNote
+import io.github.sodafmr.cardo.brain.schema.CreateReminder
+import io.github.sodafmr.cardo.brain.schema.Directions
+import io.github.sodafmr.cardo.brain.schema.FailReason
+import io.github.sodafmr.cardo.brain.schema.Help
+import io.github.sodafmr.cardo.brain.schema.IntentCatalog
+import io.github.sodafmr.cardo.brain.schema.MapsSearch
+import io.github.sodafmr.cardo.brain.schema.NumberLabel
+import io.github.sodafmr.cardo.brain.schema.OpenApp
+import io.github.sodafmr.cardo.brain.schema.Outcome
+import io.github.sodafmr.cardo.brain.schema.ReadMessages
+import io.github.sodafmr.cardo.brain.schema.Recipient
+import io.github.sodafmr.cardo.brain.schema.ReplyMessage
+import io.github.sodafmr.cardo.brain.schema.Response
+import io.github.sodafmr.cardo.brain.schema.SendMessage
+import io.github.sodafmr.cardo.brain.schema.SetAlarm
+import io.github.sodafmr.cardo.brain.schema.SetTimer
+import io.github.sodafmr.cardo.brain.schema.UiAction
+import io.github.sodafmr.cardo.brain.schema.WebSearch
+import io.github.sodafmr.cardo.brain.text.Fold
+import io.github.sodafmr.cardo.brain.text.TextNormalizer
+import io.github.sodafmr.cardo.brain.text.WakeWord
+import java.time.Clock
+
+/**
+ * The conversation state machine the app drives: [start], then [onUtterance] / [onUiAction] / [onResult]. It never
+ * throws; an unexpected call (a result with nothing running, a pick with no choice pending) is [Turn.Close].
+ *
+ * - **Wake word.** Leading wake words are stripped, repeatedly ("cardo cardo"). A wake word alone answers "Yes?" and
+ *   listens. In a voice-woken session the first utterance must start with one, otherwise it was a false wake and the
+ *   session closes silently; gesture sessions and follow-ups need none.
+ * - **Confidence.** At 0.85 or more Cardo acts; from 0.50 it asks between the top two intents (a yes/no question
+ *   when the second is out of scope); below that it says so and offers a web search for the user's words.
+ * - **Questions.** A missing required value (and an unstated time for a reminder or event) is asked before running.
+ *   The answer is appended to the original text as one more slot and the command rebuilt; typed slots (duration,
+ *   time, phone number, quantity) must parse whole, other slots take the answer as said. An unusable answer is asked
+ *   once more, then "not heard".
+ * - **Pending turns.** While a question, choice, confirmation or offer is pending, cancel/no cancels, repeat replays,
+ *   and a different full command (Review Focus 4) replaces it. A slot answer the slot parser accepts whole ("5
+ *   minutes") stays an answer.
+ * - **Results.** Choices and confirmations keep the turn open; done, permission, unlock and failures end it, except
+ *   a failure with a suggestion, which asks "Did you mean ...?". A reply after reading messages targets the last
+ *   replyable message read.
+ * - **Language.** Replies use the language of the latest interpretation (or of an "oye"/"hey" wake prefix), and the
+ *   session's hint before any.
+ */
+class CardoDialog(
+    private val understanding: Understanding,
+    private val writer: ResponseWriter,
+    clock: Clock,
+) : DialogManager {
+    private val builder = CommandBuilder(clock)
+    private val dates = DateTimeParser(clock)
+
+    private var state: DialogState = DialogState.Idle
+    private var lang = Lang.EN
+    private var needsWake = false
+    private var misses = 0
+    private var lastReply: Turn.Reply? = null
+    private var lastMessageKey: String? = null
+
+    override fun start(session: SessionInfo) {
+        state = DialogState.Idle
+        lang = session.langHint
+        needsWake = session.wokenByVoice
+        misses = 0
+        lastReply = null
+        lastMessageKey = null
+    }
+
+    override fun onUtterance(text: String): Turn = guarded { utterance(text) }
+
+    override fun onUiAction(action: UiAction): Turn = guarded { uiAction(action) }
+
+    override fun onResult(result: ActionResult): Turn = guarded { result(result) }
+
+    /** The parsers and the writer do not throw; this only keeps the "never throws" promise if something else does. */
+    private inline fun guarded(block: () -> Turn): Turn =
+        try {
+            block()
+        } catch (_: RuntimeException) {
+            state = DialogState.Idle
+            Turn.Close
+        }
+
+    // ---- utterances ------------------------------------------------------------------------------------------------
+
+    /** One utterance: [text] is normalized and after the wake word, [original] is what to search the web for. */
+    private class Utterance(val text: String, val original: String, val meaning: Interpretation) {
+        fun says(vararg intents: String) = meaning.intent in intents && meaning.confidence >= ASK
+
+        /** A full match for a real command: it replaces whatever was pending. */
+        val isNewCommand: Boolean
+            get() = meaning.confidence >= ACT && meaning.intent in IntentCatalog.ids && meaning.intent !in DIALOG_WORDS && meaning.intent != OUT_OF_SCOPE
+    }
+
+    private fun utterance(text: String): Turn {
+        if (state == DialogState.Ended) return Turn.Close
+        var rest = TextNormalizer.normalize(text)
+        var woke = false
+        while (true) {
+            val wake = WakeWord.leading(rest) ?: break
+            if (!woke) wakeLanguage(wake.variant)?.let { lang = it }
+            woke = true
+            rest = WakeWord.strip(rest)
+        }
+        val firstOfVoiceSession = needsWake
+        needsWake = false
+        if (firstOfVoiceSession && !woke) return end() // a false wake folds away silently
+        if (rest.isEmpty()) return if (woke) say(writer.listening(lang), listen = true) else notHeard()
+
+        val meaning = understanding.interpret(rest, lang)
+        lang = meaning.lang
+        val u = Utterance(rest, if (woke) rest else text.trim(), meaning)
+        return when (val s = state) {
+            is DialogState.AwaitingSlot -> answerSlot(s, u)
+            is DialogState.AwaitingChoice -> answerChoice(s, u)
+            is DialogState.AwaitingConfirmation -> answerConfirmation(s, u)
+            is DialogState.AwaitingIntent -> answerIntent(s, u)
+            is DialogState.OfferingWebSearch -> answerOffer(u) { run(WebSearch(s.query)) }
+            is DialogState.OfferingSuggestion -> answerOffer(u) { acceptSuggestion(s) }
+            else -> fresh(u)
+        }
+    }
+
+    private fun wakeLanguage(variant: String): Lang? =
+        when (Fold.key(variant).substringBefore(' ')) {
+            "hey", "hei" -> Lang.EN
+            "oye", "oie" -> Lang.ES
+            else -> null
+        }
+
+    /** A new request, with nothing pending (or replacing what was). */
+    private fun fresh(u: Utterance): Turn {
+        val m = u.meaning
+        return when {
+            m.intent == OUT_OF_SCOPE || m.intent !in IntentCatalog.ids || m.confidence < ASK -> {
+                state = DialogState.OfferingWebSearch(u.original)
+                say(writer.outOfScope(u.original, lang), listen = true)
+            }
+            m.confidence < ACT -> {
+                val second = m.alternatives.map { it.first }.firstOrNull { it != m.intent && it in IntentCatalog.ids } ?: OUT_OF_SCOPE
+                state = DialogState.AwaitingIntent(m, u.text, m.intent, second)
+                say(writer.askIntent(m.intent, second, lang), listen = true)
+            }
+            else -> act(m, u.text)
+        }
+    }
+
+    /** Carries out an interpretation that is sure enough. */
+    private fun act(m: Interpretation, normalized: String): Turn =
+        when (m.intent) {
+            CANCEL -> cancel()
+            REPEAT -> repeatLast()
+            YES, NO -> idle(say(writer.cancelled(lang), listen = false))
+            HELP -> idle(say(writer.help(lang), listen = false))
+            GREETING, THANKS, IDENTITY -> {
+                val chitchat = m.command ?: builder.build(m.intent, m.slots, lang, normalized) ?: Help
+                idle(say(writer.canned(chitchat, lang), listen = false))
+            }
+            else -> proceed(m.intent, m.slots, normalized, m.command, m.lang, previous = null)
+        }
+
+    /** Asks for the first missing value of [command], or runs it; a null [command] with nothing missing is not heard. */
+    private fun proceed(intent: String, slots: List<SlotSpan>, normalized: String, command: Command?, buildLang: Lang, previous: DialogState.AwaitingSlot?): Turn {
+        val missing = if (command == null) missingRequired(intent, slots) else missingSlot(command)
+        return when {
+            missing != null -> askSlot(DialogState.AwaitingSlot(intent, missing, slots, normalized, buildLang, retries = 0), previous)
+            command == null -> idle(notHeard())
+            else -> run(command)
+        }
+    }
+
+    private fun askSlot(next: DialogState.AwaitingSlot, previous: DialogState.AwaitingSlot?): Turn {
+        val retries = if (previous != null && previous.slot == next.slot && previous.intent == next.intent) previous.retries + 1 else 0
+        if (retries > MAX_RETRIES) return idle(notHeard())
+        state = next.copy(retries = retries)
+        return say(writer.ask(next.slot, next.intent, lang), listen = true)
+    }
+
+    private fun answerSlot(s: DialogState.AwaitingSlot, u: Utterance): Turn {
+        interruption(u)?.let { return it }
+        val answer = u.text
+        if (s.slot in TYPED_SLOTS) {
+            // Prefer the slot reading when the parser takes the whole answer ("5 minutes" is an answer, not a command).
+            val parsedIn = listOf(s.lang, other(s.lang)).firstOrNull { parses(s.slot, s.intent, answer, it) }
+            if (parsedIn != null) return fillSlot(s, s.intent, s.slot, answer, parsedIn)
+            if (u.isNewCommand) return fresh(u)
+            return askSlot(s, previous = s)
+        }
+        if (u.isNewCommand) return fresh(u)
+        // A number where a contact was asked: "a phone_number slot satisfies contact".
+        if (s.slot == "contact" && PhoneNumberParser.parse(answer, s.lang) != null) {
+            when (s.intent) {
+                "message.send" -> return fillSlot(s, s.intent, "phone_number", answer, s.lang)
+                "call.contact" -> return fillSlot(s, "call.number", "phone_number", answer, s.lang)
+            }
+        }
+        return fillSlot(s, s.intent, s.slot, answer, s.lang)
+    }
+
+    /** Appends [answer] to the pending text as a [type] span and rebuilds the command. */
+    private fun fillSlot(s: DialogState.AwaitingSlot, intent: String, type: String, answer: String, buildLang: Lang): Turn {
+        val text = if (s.normalizedText.isEmpty()) answer else s.normalizedText + " " + answer
+        val slots = s.slots + SlotSpan(type, answer, text.length - answer.length, text.length)
+        return proceed(intent, slots, text, builder.build(intent, slots, buildLang, text), buildLang, previous = s)
+    }
+
+    private fun parses(slot: String, intent: String, answer: String, lang: Lang): Boolean =
+        when (slot) {
+            "duration" -> DurationParser.parse(answer, lang) != null
+            "datetime" -> dates.parse(answer, lang, timeContext(intent)) != null
+            "phone_number" -> PhoneNumberParser.parse(answer, lang) != null
+            "quantity" -> NumberParser.parse(answer, lang) != null
+            else -> false
+        }
+
+    private fun answerChoice(s: DialogState.AwaitingChoice, u: Utterance): Turn {
+        interruption(u)?.let { return it }
+        if (u.isNewCommand) return fresh(u)
+        val picked = pickOne(u.text, s.options, { listOfNotNull(it.label, it.detail) }, { it.numberLabel })
+        if (picked != null) return run(s.command, chosen = picked)
+        if (s.retries >= MAX_RETRIES) return idle(notHeard())
+        state = s.copy(retries = s.retries + 1)
+        return say(writer.askChoice(s.slot, s.options, lang), listen = true)
+    }
+
+    private fun answerConfirmation(s: DialogState.AwaitingConfirmation, u: Utterance): Turn {
+        interruption(u)?.let { return it }
+        if (u.isNewCommand) return fresh(u)
+        if (u.says(YES)) return run(s.command, s.chosen, confirmed = true)
+        if (s.retries >= MAX_RETRIES) return idle(notHeard())
+        state = s.copy(retries = s.retries + 1)
+        return say(writer.confirm(s.command, s.preview, lang), listen = true)
+    }
+
+    private fun answerIntent(s: DialogState.AwaitingIntent, u: Utterance): Turn {
+        interruption(u)?.let { return it }
+        if (s.second == OUT_OF_SCOPE) return if (u.says(YES)) pickIntent(s, s.first) else fresh(u)
+        if (u.isNewCommand) return fresh(u)
+        val picked = pickOne(u.text, listOf(s.first, s.second), { id -> Lang.entries.mapNotNull { Phrasebook.find("intent.$id", it) } })
+        return if (picked != null) pickIntent(s, picked) else fresh(u)
+    }
+
+    /** The picked intent's command: the interpretation's own for the top intent, else built from the same slots. */
+    private fun pickIntent(s: DialogState.AwaitingIntent, intent: String): Turn {
+        val m = s.interpretation
+        val command = if (intent == m.intent) m.command else builder.build(intent, m.slots, m.lang, s.normalizedText)
+        return act(m.copy(intent = intent, confidence = 1f, command = command), s.normalizedText)
+    }
+
+    /** A yes/no offer: yes accepts, no or cancel cancels, anything else is a new request. */
+    private inline fun answerOffer(u: Utterance, accept: () -> Turn): Turn {
+        interruption(u)?.let { return it }
+        return if (u.says(YES)) accept() else fresh(u)
+    }
+
+    private fun acceptSuggestion(s: DialogState.OfferingSuggestion): Turn {
+        val renamed = renamed(s.command, s.reason, s.suggestion) ?: return cancel()
+        return run(renamed)
+    }
+
+    /** Cancel, no and repeat mean the same whatever is pending. */
+    private fun interruption(u: Utterance): Turn? =
+        when {
+            u.says(CANCEL, NO) -> cancel()
+            u.says(REPEAT) -> repeatLast()
+            else -> null
+        }
+
+    // ---- buttons and results ---------------------------------------------------------------------------------------
+
+    private fun uiAction(action: UiAction): Turn {
+        val s = state
+        if (s == DialogState.Ended) return Turn.Close
+        return when (action) {
+            UiAction.Confirm ->
+                when (s) {
+                    is DialogState.AwaitingConfirmation -> run(s.command, s.chosen, confirmed = true)
+                    is DialogState.OfferingWebSearch -> run(WebSearch(s.query))
+                    is DialogState.OfferingSuggestion -> acceptSuggestion(s)
+                    is DialogState.AwaitingIntent -> if (s.second == OUT_OF_SCOPE) pickIntent(s, s.first) else Turn.Close
+                    else -> Turn.Close
+                }
+            UiAction.CancelAction -> if (s == DialogState.Idle || s is DialogState.Running) Turn.Close else cancel()
+            is UiAction.Pick ->
+                when (s) {
+                    is DialogState.AwaitingChoice -> s.options.firstOrNull { it.id == action.choice.id }?.let { run(s.command, chosen = it) } ?: Turn.Close
+                    is DialogState.AwaitingIntent -> action.choice.id.takeIf { it == s.first || it == s.second }?.let { pickIntent(s, it) } ?: Turn.Close
+                    else -> Turn.Close
+                }
+            is UiAction.Grant -> {
+                state = DialogState.Idle // the app opens the settings screen; the user asks again afterwards
+                Turn.Close
+            }
+            UiAction.Unlock -> if (s is DialogState.AwaitingUnlock) run(s.command, s.chosen, s.confirmed) else Turn.Close
+            UiAction.Type -> {
+                needsWake = false // the app shows the keyboard; the typed text comes as the next utterance
+                Turn.Reply(writer.listening(lang), listen = false)
+            }
+        }
+    }
+
+    private fun result(result: ActionResult): Turn {
+        val running = state as? DialogState.Running ?: return Turn.Close
+        state = DialogState.Idle
+        return when (result) {
+            is ActionResult.Done -> {
+                val outcome = result.outcome
+                if (outcome is Outcome.MessagesRead) lastMessageKey = outcome.messages.lastOrNull { it.canReply }?.key
+                say(writer.done(outcome, lang), listen = false)
+            }
+            is ActionResult.NeedsChoice -> {
+                if (result.options.isEmpty()) return say(writer.failed(FailReason.ERROR, null, lang), listen = false)
+                state = DialogState.AwaitingChoice(running.command, result.slot, result.options, retries = 0)
+                say(writer.askChoice(result.slot, result.options, lang), listen = true)
+            }
+            is ActionResult.NeedsConfirmation -> {
+                state = DialogState.AwaitingConfirmation(result.command, running.chosen, result.preview, retries = 0)
+                say(writer.confirm(result.command, result.preview, lang), listen = true)
+            }
+            is ActionResult.NeedsPermission -> say(writer.permission(result.permission, lang), listen = false)
+            is ActionResult.NeedsUnlock -> {
+                state = DialogState.AwaitingUnlock(result.command, running.chosen, running.confirmed)
+                say(writer.unlock(lang), listen = false)
+            }
+            is ActionResult.Failed -> {
+                val suggestion = result.suggestion?.takeIf { it.isNotBlank() }
+                if (suggestion != null) state = DialogState.OfferingSuggestion(running.command, result.reason, suggestion)
+                say(writer.failed(result.reason, result.detail, lang, suggestion), listen = suggestion != null)
+            }
+        }
+    }
+
+    // ---- turns -----------------------------------------------------------------------------------------------------
+
+    private fun run(command: Command, chosen: Choice? = null, confirmed: Boolean = false): Turn.Run {
+        val target = lastMessageKey
+        val toRun = if (command is ReplyMessage && command.target == null && target != null) command.copy(target = target) else command
+        misses = 0
+        state = DialogState.Running(toRun, chosen, confirmed)
+        return Turn.Run(toRun, chosen, confirmed)
+    }
+
+    private fun say(response: Response, listen: Boolean): Turn.Reply {
+        misses = 0
+        return Turn.Reply(response, listen).also { lastReply = it }
+    }
+
+    /** Consecutive misses: the first apologizes, from the second on the reply offers typing. */
+    private fun notHeard(): Turn.Reply {
+        misses++
+        return Turn.Reply(writer.notHeard(minOf(misses, 2), lang), listen = true).also { lastReply = it }
+    }
+
+    private fun repeatLast(): Turn {
+        val last = lastReply ?: return notHeard()
+        misses = 0
+        return last
+    }
+
+    /** "Okay." and the session is over until the next [start]. */
+    private fun cancel(): Turn = say(writer.cancelled(lang), listen = false).also { state = DialogState.Ended }
+
+    private fun end(): Turn {
+        state = DialogState.Ended
+        return Turn.Close
+    }
+
+    private fun idle(turn: Turn): Turn {
+        state = DialogState.Idle
+        return turn
+    }
+
+    // ---- matching answers ------------------------------------------------------------------------------------------
+
+    /**
+     * The option the user named: an ordinal ("the second one", "la última", "2"), a number label ("mobile", "casa")
+     * held by exactly one option, or a name matched by [EntityMatcher] at 0.85 or more with no tie. Null when unsure.
+     */
+    private fun <T> pickOne(answer: String, options: List<T>, names: (T) -> List<String>, numberLabel: (T) -> NumberLabel? = { null }): T? {
+        ordinal(answer, options.size)?.let { return options[it] }
+        spokenLabel(answer)?.let { wanted -> options.singleOrNull { numberLabel(it) == wanted }?.let { return it } }
+        val scored = EntityMatcher(options.map { Candidate(it, names(it)) }).match(answer, lang).filter { it.score >= SURE_MATCH }
+        val best = scored.firstOrNull() ?: return null
+        return best.item.takeIf { scored.count { it.score == best.score } == 1 }
+    }
+
+    /** The 0-based index an ordinal or number names, within [size]; null otherwise. */
+    private fun ordinal(answer: String, size: Int): Int? {
+        val words = Fold.key(answer).split(' ').filter { it.isNotEmpty() && it !in ORDINAL_FILLERS }.toMutableList()
+        if (words.size > 1 && words.last() in ONE_WORDS) words.removeAt(words.lastIndex)
+        if (words.isEmpty()) return null
+        val phrase = words.joinToString(" ")
+        if (phrase in LAST_WORDS) return size - 1
+        val n = listOf(lang, other(lang)).firstNotNullOfOrNull { NumberParser.parseInt(phrase, it) } ?: return null
+        return (n - 1).takeIf { it in 0 until size }
+    }
+
+    private fun spokenLabel(answer: String): NumberLabel? {
+        val padded = " " + Fold.key(answer) + " "
+        return LABEL_WORDS.entries.firstOrNull { padded.contains(" ${it.key} ") }?.value
+    }
+
+    private companion object {
+        const val ACT = 0.85f
+        const val ASK = 0.50f
+        const val SURE_MATCH = 0.85f
+        const val MAX_RETRIES = 1
+
+        const val OUT_OF_SCOPE = "out_of_scope"
+        const val CANCEL = "cardo.cancel"
+        const val REPEAT = "cardo.repeat"
+        const val YES = "cardo.yes"
+        const val NO = "cardo.no"
+        const val HELP = "cardo.help"
+        const val GREETING = "chitchat.greeting"
+        const val THANKS = "chitchat.thanks"
+        const val IDENTITY = "chitchat.identity"
+        val DIALOG_WORDS = setOf(YES, NO, CANCEL, REPEAT)
+
+        /** Slots whose answer must parse as a whole value; every other slot takes the answer as said. */
+        val TYPED_SLOTS = setOf("duration", "datetime", "phone_number", "quantity")
+
+        val ORDINAL_FILLERS = setOf("the", "el", "la", "lo", "number", "numero", "option", "opcion", "choice")
+        val ONE_WORDS = setOf("one", "uno", "una")
+        val LAST_WORDS = setOf("last", "ultimo", "ultima")
+        val LABEL_WORDS: Map<String, NumberLabel> =
+            mapOf(
+                "mobile" to NumberLabel.MOBILE, "cell" to NumberLabel.MOBILE, "cellphone" to NumberLabel.MOBILE,
+                "movil" to NumberLabel.MOBILE, "celular" to NumberLabel.MOBILE,
+                "home" to NumberLabel.HOME, "landline" to NumberLabel.HOME, "casa" to NumberLabel.HOME, "fijo" to NumberLabel.HOME,
+                "work" to NumberLabel.WORK, "office" to NumberLabel.WORK, "trabajo" to NumberLabel.WORK, "oficina" to NumberLabel.WORK,
+            )
+
+        fun other(lang: Lang) = if (lang == Lang.EN) Lang.ES else Lang.EN
+
+        fun timeContext(intent: String) =
+            when (intent) {
+                "alarm.set" -> TimeContext.ALARM
+                "reminder.create" -> TimeContext.REMINDER
+                "calendar.create" -> TimeContext.EVENT
+                else -> TimeContext.QUERY
+            }
+
+        /** The first required slot with no span; a phone number satisfies "contact". */
+        fun missingRequired(intent: String, slots: List<SlotSpan>): String? =
+            IntentCatalog.requiredSlots(intent).firstOrNull { slot ->
+                slots.none { it.type == slot || (slot == "contact" && it.type == "phone_number") }
+            }
+
+        /** The first value [command] cannot run without, in the catalog's slot order; a reminder or event needs a time. */
+        fun missingSlot(command: Command): String? =
+            when (command) {
+                is CallContact -> "contact".takeIf { command.contact.isNullOrBlank() }
+                is CallNumber -> "phone_number".takeIf { command.digits.isNullOrBlank() }
+                is SendMessage -> if (command.recipient == null) "contact" else "message_body".takeIf { command.body.isNullOrBlank() }
+                is ReplyMessage -> "message_body".takeIf { command.body.isNullOrBlank() }
+                is SetAlarm -> "datetime".takeIf { command.time == null }
+                is SetTimer -> "duration".takeIf { command.duration == null }
+                is CreateReminder -> if (command.task.isNullOrBlank()) "task" else "datetime".takeIf { command.at == null }
+                is CreateNote -> "note_text".takeIf { command.text.isNullOrBlank() }
+                is CreateEvent -> if (command.title.isNullOrBlank()) "event_title" else "datetime".takeIf { command.start == null }
+                is OpenApp -> "app_name".takeIf { command.name.isNullOrBlank() }
+                is Calculate -> "expression".takeIf { command.expression.isNullOrBlank() }
+                is ConvertUnits ->
+                    when {
+                        command.value == null -> "quantity"
+                        command.from.isNullOrBlank() -> "unit_from"
+                        command.to.isNullOrBlank() -> "unit_to"
+                        else -> null
+                    }
+                is WebSearch -> "search_query".takeIf { command.query.isNullOrBlank() }
+                is MapsSearch -> "search_query".takeIf { command.query.isNullOrBlank() }
+                is Directions -> "destination".takeIf { command.destination.isNullOrBlank() }
+                else -> null
+            }
+
+        /** [command] with the not-found name replaced by [name]; null when it has no such name. */
+        fun renamed(command: Command, reason: FailReason, name: String): Command? =
+            when (reason) {
+                FailReason.NOT_FOUND_CONTACT ->
+                    when (command) {
+                        is CallContact -> command.copy(contact = name)
+                        is SendMessage -> if (command.recipient is Recipient.Contact) command.copy(recipient = Recipient.Contact(name)) else null
+                        is ReadMessages -> command.copy(contact = name)
+                        else -> null
+                    }
+                FailReason.NOT_FOUND_APP -> (command as? OpenApp)?.copy(name = name)
+                else -> null
+            }
+    }
+}

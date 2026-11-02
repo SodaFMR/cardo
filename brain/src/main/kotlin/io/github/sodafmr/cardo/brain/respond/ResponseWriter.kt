@@ -279,9 +279,12 @@ class ResponseWriter(private val clock: Clock, private val random: Random) {
     // ---- questions -----------------------------------------------------------------------------------------------
 
     /** One short question for a missing [slot] of [command]; wording can depend on the intent ("Who should I call?"). */
-    fun ask(slot: String, command: Command, lang: Lang): Response {
+    fun ask(slot: String, command: Command, lang: Lang): Response = ask(slot, command.intent, lang)
+
+    /** [ask] by intent id, for when no command could be built yet. */
+    fun ask(slot: String, intent: String, lang: Lang): Response {
         val text =
-            Phrasebook.find("ask.$slot.${command.intent}", lang)
+            Phrasebook.find("ask.$slot.$intent", lang)
                 ?: Phrasebook.find("ask.$slot", lang)
                 ?: t("ask.fallback", lang, slot.replace('_', ' '))
         return response(lang, text)
@@ -399,6 +402,9 @@ class ResponseWriter(private val clock: Clock, private val random: Random) {
         if (attempt <= 1) response(lang, t("notheard.1", lang)) else response(lang, t("notheard.2", lang), buttons = listOf(UiAction.Type))
 
     fun help(lang: Lang): Response = response(lang, t("help", lang))
+
+    /** "Yes?" after a bare wake word; also the prompt when the user switches to typing. */
+    fun listening(lang: Lang): Response = response(lang, t("listening", lang))
 
     fun cancelled(lang: Lang): Response = response(lang, t("cancelled", lang))
 
