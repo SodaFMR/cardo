@@ -6,13 +6,27 @@ readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "huggingface-hub>=0.30",
+    "numpy>=1.26",
+    "onnx>=1.17",
+    "onnxruntime==1.31.1",
     "protobuf>=4.25",
     "sentencepiece>=0.2",
     "tokenizers>=0.21",
+    "torch>=2.5",
+    "transformers>=4.46",
 ]
 
 [dependency-groups]
 dev = ["pytest>=8"]
+
+# CPU-only torch wheels (no CUDA libraries are downloaded or loaded).
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
 
 [build-system]
 requires = ["hatchling"]

@@ -25,6 +25,10 @@ uv run pytest
   template banks and slot values (format in `templates.py`).
 - `cardo_nlu/tokenizer.py` - trimmed bilingual SentencePiece tokenizer and golden parity file
   (its module docstring is the exact tokenization contract the Kotlin `UnigramTokenizer` mirrors).
+- `cardo_nlu/model.py` - joint intent / slot / language model over a trimmed, bottom-k BERT encoder.
+- `cardo_nlu/train.py` - CPU fine-tuning, early stopping on dev, resumable run dirs.
+- `cardo_nlu/export.py` - int8 ONNX export + `vocab.tsv` / `labels.json` / `model-golden.jsonl`.
+- `cardo_nlu/evaluate.py` - held-out report, decoded exactly like the Kotlin runtime.
 - `out/` - generated artifacts (git-ignored).
 
 ## Tokenizer
@@ -51,3 +55,45 @@ Word lists: `hermitdave/FrequencyWords`, OpenSubtitles 2018 `en_50k.txt` / `es_5
 `525f9b5` (sha256-checked). Content licence CC-BY-SA-4.0 (code MIT). The lists are downloaded to
 `out/wordlists/raw/`, normalized and deduplicated into `out/wordlists/{en,es}.txt` (~50k words each);
 they only decide which subword pieces are kept and are never committed or shipped.
+
+## Model: train, export, evaluate
+
+CPU only: torch comes from the PyTorch CPU wheel index (`[tool.uv.sources]`). Export
+`CUDA_VISIBLE_DEVICES=""` for every command that imports torch.
+
+```
+export CUDA_VISIBLE_DEVICES=""
+# train one candidate (run dir: run.json, labels.json, tok/, best.pt, last.pt, metrics.jsonl, train.log)
+uv run python -m cardo_nlu.train --base intfloat/multilingual-e5-small --data out/data --out out/run-e5 \
+    [--layers 3] [--epochs 6] [--threads 12] [--resume]
+uv run python -m cardo_nlu.train --base sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 \
+    --data out/data --out out/run-minilm
+# smoke run: --limit-train 12800 --limit-dev 500 --max-steps 120 --epochs 1
+
+# export (int8 model.onnx, vocab.tsv, labels.json, model-golden.jsonl, model-info.json; float model stays in the run)
+uv run python -m cardo_nlu.export --run out/run-e5 [--out ../../models/nlu] [--data out/data]
+
+# held-out report (prints it; --report writes markdown)
+uv run python -m cardo_nlu.evaluate --model ../../models/nlu [--report ../../docs/benchmarks/nlu.md]
+
+# latency probe: an untrained base at depth k through the same export path, then 1-thread latency
+uv run python -m cardo_nlu.export --untrained intfloat/multilingual-e5-small --layers 3 --out out/probe/e5-L3
+uv run python -m cardo_nlu.evaluate --model out/probe/e5-L3 --latency-only
+```
+
+- Model: encoder embeddings sliced with `out/tok/id_map.json` `new_to_old` (pad becomes id 0; both bases are
+  `BertModel`s with absolute positions `0..T-1`), bottom `--layers` encoder layers kept. Heads: intent = masked
+  mean pool -> dropout 0.1 -> linear 50; lang = pool -> linear 2; slot = per token -> linear 63 (word-level BIO
+  on the first piece of a word, `I-<type>`/`O` on continuation pieces). Loss = CE(intent) + CE(slot) + 0.2 CE(lang).
+- Training: AdamW lr 5e-5 (heads 1e-3), batch 64, length-bucketed batches with dynamic padding, <= 6 epochs,
+  early stop (patience 2) on dev intent accuracy (ties: dev slot exact-match). A progress line (examples/s, ETA)
+  is printed and appended to `train.log` every `--log-every` steps; `--resume` continues from `last.pt`.
+  The held-out set is never read by training or export.
+- Depth: the full 12-layer encoder runs at p95 ~23-29 ms (int8, 1 thread, this host), far over the 8 ms budget,
+  so `--layers` defaults to 3 (the largest k with p95 <= 7.2 ms measured under the usual shared-host load).
+- Export: `torch.onnx.export` (TorchScript exporter, opset 17, static `[1,48]`) -> `quantize_dynamic` QInt8
+  (MatMul weights and the embedding Gather; int8 embeddings save ~25 MB). onnxruntime is pinned to 1.31.1, the
+  version the app uses.
+- Tests: `tests/test_export.py` checks the contract on a tiny random-init export; with a real export at
+  `CARDO_NLU_EXPORT` (default `models/nlu`) whose `model-info.json` points at a run dir holding
+  `model-float.onnx`, it also checks the size (<= 40 MB) and quantized-vs-float intent agreement on dev (>= 99%).
