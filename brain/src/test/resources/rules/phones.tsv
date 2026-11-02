@@ -1,0 +1,105 @@
+es	612345678	612345678
+es	612 345 678	612345678
+es	612-345-678	612345678
+es	612.345.678	612345678
+es	6 1 2 3 4 5 6 7 8	612345678
+es	6 12 34 56 78	612345678
+es	+34 612 345 678	+34612345678
+es	+34612345678	+34612345678
+es	(+34) 612 345 678	+34612345678
+es	+34 912 345 678	+34912345678
+es	0034 612 345 678	0034612345678
+es	0034 91 123 45 67	0034911234567
+es	91 123 45 67	911234567
+es	912 345 678	912345678
+es	93 456 78 90	934567890
+es	900 123 456	900123456
+es	902 12 34 56	902123456
+es	112	112
+es	091	091
+es	061	061
+es	016	016
+es	612	612
+es	612 345	612345
+es	más treinta y cuatro seis uno dos tres cuatro cinco seis siete ocho	+34612345678
+es	más 34 612 345 678	+34612345678
+es	mas 34 612345678	+34612345678
+es	plus 34 612 345 678	+34612345678
+es	más treinta y cuatro 612 345 678	+34612345678
+es	seis uno dos tres cuatro cinco seis siete ocho	612345678
+es	seis uno dos, treinta y cuatro, cincuenta y seis, setenta y ocho	612345678
+es	seis uno dos treinta y cuatro cincuenta y seis setenta y ocho	612345678
+es	nueve uno uno dos tres cuatro cinco seis siete	911234567
+es	nueve uno dos tres cuatro cinco seis siete ocho	912345678
+es	seis doce treinta y cuatro cincuenta y seis setenta y ocho	612345678
+es	seis seis seis cuatro cuatro cuatro	666444
+es	uno uno dos	112
+es	cero nueve uno	091
+es	cero uno seis	016
+es	ciento doce	112
+es	ciento cinco	105
+es	cien	100
+es	novecientos	900
+es	nueve cero cero	900
+es	nueve cero cero uno dos tres cuatro cinco seis	900123456
+es	veintitrés cuarenta y cinco sesenta y siete	234567
+es	seis uno dos treinta y cuatro	61234
+es	Seis, uno, dos...	612
+es	llama	null
+es	hola	null
+es	treinta y cuatro	null
+es	setenta y ocho	null
+es	uno dos	null
+es	12	null
+es	+34	null
+es	más	null
+es	+	null
+es		null
+es	612 345 678 hola	null
+es	612 345 678 ext 5	null
+es	612:345	null
+es	treinta y	null
+es	treinta y hola	null
+es	mil	null
+es	1234567890123456	null
+es	6 1 2 y 3	null
+en	555-1234	5551234
+en	(415) 555-2671	4155552671
+en	+1 (415) 555-2671	+14155552671
+en	+1 415 555 2671	+14155552671
+en	1-800-555-0199	18005550199
+en	+44 7911 123456	+447911123456
+en	911	911
+en	999	999
+en	nine one one	911
+en	nine eleven	911
+en	four one five five five five two six seven one	4155552671
+en	four one five, five five five, two six seven one	4155552671
+en	plus one four one five five five five two six seven one	+14155552671
+en	plus four four seven nine one one one two three four five six	+447911123456
+en	five five five one two one two	5551212
+en	five double five one two	55512
+en	triple five one two three four	5551234
+en	five five five double one two	555112
+en	triple nine	999
+en	double oh seven	007
+en	double 5 1 2 3	55123
+en	oh one seven	017
+en	zero zero seven	007
+en	twenty five thirty four	2534
+en	twenty-five thirty-four	2534
+en	a hundred	100
+en	one hundred	100
+en	two hundred	200
+en	eight hundred five five five oh one nine nine	8005550199
+en	one eight hundred five five five oh one nine nine	18005550199
+en	hundred	null
+en	double	null
+en	double five	null
+en	double twenty	null
+en	plus	null
+en	plus one	null
+en	call me	null
+en	five five five and one two three	null
+en	55	null
+en	1 800 FLOWERS	null
