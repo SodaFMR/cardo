@@ -7,6 +7,7 @@ kotlin {
 }
 
 dependencies {
+    implementation(libs.commons.codec)
     compileOnly(libs.onnxruntime)
     testImplementation(libs.onnxruntime)
 

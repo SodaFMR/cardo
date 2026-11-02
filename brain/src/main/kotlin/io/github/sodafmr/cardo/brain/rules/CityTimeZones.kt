@@ -1,5 +1,9 @@
 package io.github.sodafmr.cardo.brain.rules
 
+import io.github.sodafmr.cardo.brain.Lang
+import io.github.sodafmr.cardo.brain.match.Candidate
+import io.github.sodafmr.cardo.brain.match.EntityMatcher
+import io.github.sodafmr.cardo.brain.match.editSimilarity
 import io.github.sodafmr.cardo.brain.text.Fold
 import java.time.DateTimeException
 import java.time.ZoneId
@@ -15,17 +19,48 @@ import java.util.Locale
  * FIRST row of that country_code in the file. Country names come from
  * `Locale("", cc).getDisplayCountry` in English and Spanish plus the [aliases] below.
  *
- * A leading "in"/"en" is tolerated ("in Tokyo", "en Londres"). Nothing here throws: an unknown
- * place, blank text or a missing/corrupt resource gives null.
+ * A leading "in"/"en" is tolerated ("in Tokyo", "en Londres"). When the exact lookup misses, a fuzzy
+ * fallback ([EntityMatcher] over every city and country name, matched with both the EN and the ES
+ * phonetic key) rescues misheard or misspelled places ("tokyio", "nuebayork"). It accepts a score of at
+ * least 0.85 only, and gives up when two different zones tie for the best score, so the fragment "new"
+ * is not guessed as New York. Nothing here throws: an unknown place, blank text or a missing/corrupt
+ * resource gives null.
  */
 object CityTimeZones {
     fun resolve(place: String): ZoneId? {
         val key = Fold.key(place)
         if (key.isEmpty()) return null
         val index = index
-        return lookup(index, key) ?: LEADING_PREPOSITIONS.firstNotNullOfOrNull { p ->
-            if (key.startsWith("$p ")) lookup(index, key.substring(p.length + 1)) else null
-        }
+        val bare = LEADING_PREPOSITIONS.firstOrNull { key.startsWith("$it ") }?.let { key.substring(it.length + 1) }
+        return lookup(index, key) ?: bare?.let { lookup(index, it) } ?: fuzzy(bare ?: key)
+    }
+
+    private const val FUZZY_ACCEPT = 0.85f
+    private const val FUZZY_MIN_SIMILARITY = 0.6
+
+    private class Place(val key: String, val zone: ZoneId)
+
+    private val fuzzyMatcher: EntityMatcher<Place> by lazy {
+        val index = index
+        val places = index.cities.map { (name, zone) -> Candidate(Place(name, zone), listOf(name)) } +
+            index.countryNames.mapNotNull { (name, cc) -> index.capitals[cc]?.let { Candidate(Place(name, it), listOf(name)) } }
+        EntityMatcher(places)
+    }
+
+    /**
+     * Double Metaphone keys are short and collide ("Tokyo" and "Dhaka" are both TK), so among the matches at 0.85 or
+     * better the place spelled most like the query wins, and it must be at least 0.6 similar and not tied with a
+     * place in another zone. A fragment such as "new" or "york" is therefore not guessed.
+     */
+    private fun fuzzy(key: String): ZoneId? {
+        val ranked = Lang.entries
+            .flatMap { fuzzyMatcher.match(key, it, limit = Int.MAX_VALUE) }
+            .filter { it.score >= FUZZY_ACCEPT }
+            .map { it.item to editSimilarity(key, it.item.key) }
+            .sortedByDescending { it.second }
+        val (top, similarity) = ranked.firstOrNull() ?: return null
+        if (similarity < FUZZY_MIN_SIMILARITY) return null
+        return if (ranked.any { it.second == similarity && it.first.zone != top.zone }) null else top.zone
     }
 
     private val LEADING_PREPOSITIONS = listOf("in", "en")

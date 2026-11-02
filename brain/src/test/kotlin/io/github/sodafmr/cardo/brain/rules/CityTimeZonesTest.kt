@@ -219,4 +219,20 @@ class CityTimeZonesTest {
         assertNull(CityTimeZones.resolve("!!!"))
         assertNull(CityTimeZones.resolve("the moon"))
     }
+
+    @Test
+    fun misspelledPlacesResolveThroughTheFuzzyFallback() {
+        assertEquals("Asia/Tokyo", zone("tokyio"))
+        assertEquals("America/New_York", zone("nuebayork"))
+        assertEquals("America/New_York", zone("in nuebayork"))
+        assertEquals("Europe/Madrid", zone("madrit"))
+        assertEquals("Europe/London", zone("londn"))
+    }
+
+    @Test
+    fun fuzzyFallbackRejectsNonsenseAndAmbiguousFragments() {
+        assertNull(CityTimeZones.resolve("xyz"))
+        assertNull(CityTimeZones.resolve("qwertyuiop"))
+        assertNull(CityTimeZones.resolve("new")) // New York or New Delhi: ambiguous, not a guess
+    }
 }
