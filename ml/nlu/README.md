@@ -18,4 +18,9 @@ uv run pytest
 
 - `cardo_nlu/normalize.py` - text normalization, mirrors Kotlin `TextNormalizer`.
 - `cardo_nlu/catalog.py` - intent / slot catalog loader (`find_repo_root`, `load_catalog`).
+- `cardo_nlu/templates.py` - template / value loader (`load_templates`, `load_values`) and the
+  per-intent slot policy read from the labeling guide (`slot_policy`).
+- `data/LABELING.md` - labeling guide: intents, slot span conventions, boundary rules.
+- `data/templates/<lang>/<intent>.txt`, `data/values/<lang>/<slot_type>[.<variant>].txt` -
+  template banks and slot values (format in `templates.py`).
 - `out/` - generated artifacts (git-ignored).
