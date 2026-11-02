@@ -283,6 +283,7 @@ internal class FlowerPainter(private val g: FlowerGeometry) {
         val hueShift = p.hueShift
         val brighten = p.brighten
         val idle = if (p.reducedMotion) 0f else 1f
+        val speakTint = if (p.reducedMotion) speak * 0.7f else 0f
         for (i in 0 until g.filamentCount) {
             val b = g.bloomAt(i, bloom)
             if (b <= 0.002f) continue
@@ -298,11 +299,12 @@ internal class FlowerPainter(private val g: FlowerGeometry) {
             val breathe = idle * 0.018f * sin(TAU * 0.4f * t + phase)
             val len = g.filamentLength[i] * b * (1f + 0.35f * amp * shape + breathe) * (1f - 0.1f * droop)
             val angle = angle0 * (0.3f + 0.7f * b.coerceAtMost(1f)) +
-                sway * (0.4f + 0.4f * depth) +
+                // The flower pivots by 0.4 of the sway; filaments add up to 0.6 more, so no tip exceeds ±3°.
+                sway * (0.3f + 0.3f * depth) +
                 idle * amp * 3f * (noise - 0.5f) +
-                side * droop * (3f + 15f * outward)
-            // Wilting: every filament arches outward, the outer ones most, so the crown sags without parting.
-            val bend = (g.filamentBend[i] + side * droop * 0.16f * (0.35f + outward)) * len
+                side * droop * 18f * outward * outward
+            // Wilting: the outer filaments arch out and down; the centre stays upright, so the crown sags without parting.
+            val bend = (g.filamentBend[i] + side * droop * 0.2f * outward) * len
 
             val hw = filamentHalfWidth[i]
             val tipHw = hw * 0.24f
@@ -335,6 +337,10 @@ internal class FlowerPainter(private val g: FlowerGeometry) {
                 drawPath(filamentPath, crownBrushes[g.filamentVariant[i]], alpha = shade)
                 if (waveHit > 0.01f) {
                     drawPath(filamentPath, WaveColor, alpha = waveHit * 0.85f, blendMode = BlendMode.Hue)
+                }
+                // Reduced motion cannot pulse while speaking, so the crown warms to rose instead.
+                if (speakTint > 0.01f) {
+                    drawPath(filamentPath, SpeakColor, alpha = speakTint, blendMode = BlendMode.Hue)
                 }
                 if (brighten > 0.01f) {
                     drawPath(filamentPath, CardoColors.PetalWhite, alpha = brighten * 0.28f, blendMode = BlendMode.Screen)
@@ -426,6 +432,7 @@ internal class FlowerPainter(private val g: FlowerGeometry) {
         const val COLLAR_RADIUS = 0.16f
 
         val WaveColor = Color(0xFF6F7DFF)
+        val SpeakColor = Color(0xFFFF5CB8)
         val MidribColor = Color(0xFFCADBD0)
         val RimColor = Color(0xFFEFF6F1)
         val ShadeColor = Color(0xFF16201B)

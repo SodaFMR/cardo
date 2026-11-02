@@ -13,6 +13,7 @@ import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import io.github.sodafmr.cardo.ui.theme.Motion
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -25,13 +26,28 @@ import kotlin.math.abs
 @OptIn(ExperimentalCoroutinesApi::class)
 class FlowerAnimatorTest {
 
+    /**
+     * Bracts unfold over 250 ms, then the filaments bloom over 450 ms: no filament moves before 250 ms, and the bud is
+     * fully open at the first frame at or after 700 ms. Animation time starts at the clock's first frame (16 ms in).
+     */
     @Test
-    fun appearRisesAndFullyBloomsWithin700ms() = flowerTest { animator ->
+    fun appearUnfoldsBractsThenBloomsAndIsOpenBy700ms() = flowerTest { animator ->
         launch { animator.animateTo(FlowerState.Appear) }
-        advanceTimeBy(700)
-        runCurrent()
+        var bloomedBy300 = false
+        while (true) {
+            advanceTimeBy(FRAME_MS)
+            runCurrent()
+            val animMs = currentTime - FRAME_MS
+            if (animMs < Motion.BRACTS_MS) {
+                assertTrue("bloom started at $animMs ms", animator.bloom.all { it == 0f })
+            } else {
+                assertEquals("bracts open at $animMs ms", 1f, animator.bractOpen, 0f)
+            }
+            if (animMs <= 300) bloomedBy300 = animator.bloom.any { it > 0f }
+            if (animMs >= 700) break
+        }
+        assertTrue("filaments bloom right after the bracts", bloomedBy300)
         assertEquals(1f, animator.rise, 0f)
-        assertEquals(1f, animator.bractOpen, 0f)
         assertTrue(animator.bloom.joinToString(), animator.bloom.all { it == 1f })
     }
 
@@ -179,6 +195,13 @@ class FlowerAnimatorTest {
 
         launch { animator.animateTo(FlowerState.Listening) }
         animator.setLevel(1f)
+        advanceTimeBy(400)
+        val listeningGlow = animator.glow
+        launch { animator.animateTo(FlowerState.Speaking) }
+        advanceTimeBy(400)
+        assertEquals("static speaking tint", 1f, animator.speak, 0.01f)
+        assertTrue("speaking glows clearly brighter", animator.glow >= listeningGlow + 0.4f)
+        launch { animator.animateTo(FlowerState.Listening) }
         repeat(120) {
             advanceTimeBy(FRAME_MS)
             assertEquals(0f, animator.sway, 0f)
@@ -202,6 +225,7 @@ class FlowerAnimatorTest {
         advanceTimeBy(600)
         assertEquals(0.3f, animator.desaturate, 0.001f)
         assertEquals("no droop motion", 0f, animator.droop, 0f)
+        assertTrue("error glow nearly dark", animator.glow <= listeningGlow - 0.4f)
 
         launch { animator.animateTo(FlowerState.Dismiss) }
         advanceTimeBy(1000)

@@ -56,10 +56,15 @@ class FlowerScreenshotTest {
     @Test fun error() = states(FlowerState.Error)
     @Test fun dismiss() = states(FlowerState.Dismiss)
 
-    /** Reduced motion: each state still reads through a static tint (thinking cooler, error greyer, success brighter). */
+    /**
+     * Reduced motion: each state still reads through a static tint. Listening is the natural crown, Thinking cool
+     * periwinkle, Speaking warm rose with the strongest glow, Success brighter, Error greyed with its glow nearly out.
+     */
     @Test
     fun reducedMotionTints() {
-        val states = listOf(FlowerState.Listening, FlowerState.Thinking, FlowerState.Success, FlowerState.Error)
+        val states = listOf(
+            FlowerState.Listening, FlowerState.Thinking, FlowerState.Speaking, FlowerState.Success, FlowerState.Error,
+        )
         var current by mutableStateOf(FlowerState.Listening)
         rule.setContent {
             CompositionLocalProvider(LocalReducedMotion provides true) { FlowerBox(FlowerFrame(current, 0.5f, 0.6f)) }

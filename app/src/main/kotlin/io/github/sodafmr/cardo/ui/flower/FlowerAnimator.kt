@@ -142,7 +142,10 @@ class FlowerAnimator(
     override val sway get() = if (reducedMotion) 0f else swayAnim.value * FlowerMotion.sway(time)
     override val glow get() = FlowerMotion.glow(glowAnim.value, wave, time, amplitude, speak, brighten)
 
-    /** Raw level (mic while listening, speech output while speaking), 0..1. [runFrames] smooths it into [amplitude]. */
+    /**
+     * Raw level (mic while listening, speech output while speaking), 0..1. The 60 ms attack / 150 ms release smoothing
+     * into [amplitude] is applied by [runFrames] on every frame, so the frame loop must be running for the level to show.
+     */
     fun setLevel(level: Float) {
         levelTarget = level.coerceIn(0f, 1f)
     }
@@ -187,7 +190,9 @@ class FlowerAnimator(
         val tau = if (target > amplitudeState) ATTACK_TAU_S else RELEASE_TAU_S
         amplitudeState += (target - amplitudeState) * (1f - exp(-dt / tau))
 
-        if (state != FlowerState.Hidden || riseAnim.value != 0f) {
+        // Idle time only runs while the flower can be seen, so a hidden or dismissed flower stops redrawing.
+        val gone = (state == FlowerState.Hidden || state == FlowerState.Dismiss) && riseAnim.value <= 0f
+        if (!gone) {
             clock = (clock + dt) % TIME_WRAP_S
             timeState = clock.toFloat()
         }
@@ -218,10 +223,10 @@ class FlowerAnimator(
         launch { riseAnim.animateTo(1f, Motion.bloomSpring, riseVelocity) }
         val bractsLeft = 1f - bractAnim.value.coerceIn(0f, 1f)
         tweenTo(bractAnim, 1f, (Motion.BRACTS_MS * bractsLeft).roundToInt(), easing = EaseOutCubic)
-        // The filaments start blooming just as the bracts finish unfolding.
+        // Bracts unfold over 250 ms, then the filaments bloom (staggered) over 450 ms: open by 700 ms.
         tweenTo(
             bloomAnim, 1f, (Motion.BLOOM_MS * (1f - bloomAnim.value.coerceIn(0f, 1f))).roundToInt(),
-            delayMs = ((Motion.BRACTS_MS - BLOOM_OVERLAP_MS) * bractsLeft).roundToInt(), easing = Linear,
+            delayMs = (Motion.BRACTS_MS * bractsLeft).roundToInt(), easing = Linear,
         ) { refreshBloom() }
 
         launch { glowAnim.animateTo(restingGlow(target), Soft) }
@@ -292,7 +297,7 @@ class FlowerAnimator(
             }
             alphaAnim.animateTo(1f, Crossfade)
         }
-        launch { glowAnim.animateTo(restingGlow(target), Crossfade) }
+        launch { glowAnim.animateTo(reducedGlow(target), Crossfade) }
         launch { waveAnim.animateTo(if (target == FlowerState.Thinking) 1f else 0f, Crossfade) }
         launch { speakAnim.animateTo(if (target == FlowerState.Speaking) 1f else 0f, Crossfade) }
         launch { desaturateAnim.animateTo(if (target == FlowerState.Error) FlowerMotion.ERROR_DESATURATION else 0f, Crossfade) }
@@ -352,7 +357,6 @@ class FlowerAnimator(
 
         const val MAX_FRAME_S = 0.1f
         const val TIME_WRAP_S = 3600.0
-        const val BLOOM_OVERLAP_MS = 50
         const val SINK_HOLD_MS = 140
         const val SEEDS_DELAY_S = 0.12f
         const val BRIGHTEN_UP_MS = 200
@@ -373,6 +377,19 @@ private fun restingGlow(state: FlowerState): Float = when (state) {
     FlowerState.Thinking, FlowerState.Speaking -> 0.85f
     FlowerState.Success -> 0.9f
     FlowerState.Error -> 0.45f
+    else -> FlowerMotion.REST_GLOW
+}
+
+/**
+ * Reduced motion has no movement to tell states apart, so the glow carries more of it: Speaking glows brightest (with a
+ * warm rose tint on the crown), Success bright, Thinking cool, Error nearly dark on top of its 30% colour drop.
+ */
+private fun reducedGlow(state: FlowerState): Float = when (state) {
+    FlowerState.Hidden, FlowerState.Dismiss -> 0f
+    FlowerState.Speaking -> 1.3f
+    FlowerState.Success -> 1f
+    FlowerState.Thinking -> 0.9f
+    FlowerState.Error -> 0.15f
     else -> FlowerMotion.REST_GLOW
 }
 
@@ -434,10 +451,10 @@ internal class StaticFlowerPose(frame: FlowerFrame, override val reducedMotion: 
                 FlowerState.Hidden -> alpha = 0f
                 FlowerState.Appear -> alpha = FastOutSlowInEasing.transform(p)
                 FlowerState.Dismiss -> alpha = 1f - FastOutSlowInEasing.transform(p)
-                FlowerState.Thinking -> { wave = 1f; base = restingGlow(FlowerState.Thinking) }
-                FlowerState.Speaking -> { speak = 1f; base = restingGlow(FlowerState.Speaking) }
-                FlowerState.Success -> { brighten = 1f; base = restingGlow(FlowerState.Success) }
-                FlowerState.Error -> { desaturate = FlowerMotion.ERROR_DESATURATION; base = restingGlow(FlowerState.Error) }
+                FlowerState.Thinking -> { wave = 1f; base = reducedGlow(FlowerState.Thinking) }
+                FlowerState.Speaking -> { speak = 1f; base = reducedGlow(FlowerState.Speaking) }
+                FlowerState.Success -> { brighten = 1f; base = reducedGlow(FlowerState.Success) }
+                FlowerState.Error -> { desaturate = FlowerMotion.ERROR_DESATURATION; base = reducedGlow(FlowerState.Error) }
                 FlowerState.Listening -> Unit
             }
         } else {
@@ -447,7 +464,7 @@ internal class StaticFlowerPose(frame: FlowerFrame, override val reducedMotion: 
                     val t = p * 0.7f
                     rise = FlowerMotion.springStep(t)
                     bractOpen = EaseOutCubic.transform((t / 0.25f).coerceIn(0f, 1f))
-                    bloomProgress = ((t - 0.2f) / 0.45f).coerceIn(0f, 1f)
+                    bloomProgress = ((t - 0.25f) / 0.45f).coerceIn(0f, 1f)
                     base = FlowerMotion.REST_GLOW * (1f - exp(-t * 6f))
                     amplitude = level * bloomProgress
                     time = t
