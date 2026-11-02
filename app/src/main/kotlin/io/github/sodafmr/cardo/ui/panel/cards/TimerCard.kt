@@ -42,6 +42,7 @@ import io.github.sodafmr.cardo.ui.theme.LocalReducedMotion
 import kotlinx.coroutines.delay
 import java.time.Duration
 import java.time.LocalDateTime
+import java.util.Locale
 
 /**
  * A live countdown: big tabular mm:ss beside a ring of the time left, the total and the end time below.
@@ -113,7 +114,7 @@ internal fun clockText(seconds: Long): String {
     val h = seconds / 3600
     val m = (seconds % 3600) / 60
     val s = seconds % 60
-    return if (h > 0) "%d:%02d:%02d".format(h, m, s) else "%02d:%02d".format(m, s)
+    return if (h > 0) "%d:%02d:%02d".format(Locale.ROOT, h, m, s) else "%02d:%02d".format(Locale.ROOT, m, s)
 }
 
 private val RingBrush = Brush.sweepGradient(

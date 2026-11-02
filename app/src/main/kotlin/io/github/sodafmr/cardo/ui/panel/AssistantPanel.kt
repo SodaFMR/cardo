@@ -217,11 +217,14 @@ private fun PanelContent(
     val response = state.response
     val reduced = LocalReducedMotion.current
     val density = LocalDensity.current
+    val hasReply = !response?.display.isNullOrBlank()
     val status = when {
-        response != null || typing -> null
+        hasReply || typing -> null
+        // An error always says so, even when the response carries no text (reduced motion relies on it).
+        state.phase == PanelPhase.Error -> stringResource(R.string.panel_error)
+        response != null -> null
         state.phase == PanelPhase.Listening && state.transcript.isBlank() -> stringResource(R.string.panel_listening)
         state.phase == PanelPhase.Thinking -> stringResource(R.string.panel_thinking)
-        state.phase == PanelPhase.Error -> stringResource(R.string.panel_error)
         else -> null
     }
     // Picks without a Choices card become one, so every way of choosing looks the same.
@@ -251,7 +254,7 @@ private fun PanelContent(
                 if (state.transcript.isNotBlank()) TranscriptText(state.transcript, Modifier.fillMaxWidth().padding(top = 8.dp))
                 val reply = response?.display?.takeIf { it.isNotBlank() } ?: status
                 if (reply != null) {
-                    ResponseText(reply, Modifier.fillMaxWidth().padding(top = if (state.transcript.isNotBlank()) 12.dp else 8.dp), status = response == null)
+                    ResponseText(reply, Modifier.fillMaxWidth().padding(top = if (state.transcript.isNotBlank()) 12.dp else 8.dp), status = !hasReply)
                 }
                 CardSlot(cards, reduced, onAction)
                 Spacer(Modifier.height(12.dp))
@@ -358,10 +361,9 @@ private fun Scrim(
         if (contentTop.isNaN()) return@LaunchedEffect
         if (top.value.isNaN() || reduced) top.snapTo(contentTop) else top.animateTo(contentTop, Motion.panelSpring)
     }
-    // Lighter with a real blur behind, but still dark enough that the reply keeps 4.5:1 over a white app.
-    val peak = if (blurBehind) 0.72f else 0.92f
-    val edge = if (blurBehind) 0.8f else 0.92f
-    val base = if (blurBehind) 0.2f else 0f
+    val peak = if (blurBehind) ScrimTint.BLUR_PEAK else ScrimTint.PEAK
+    val edge = if (blurBehind) ScrimTint.BLUR_EDGE else ScrimTint.EDGE
+    val base = if (blurBehind) ScrimTint.BLUR_BASE else 0f
     val density = LocalDensity.current
     val solidGap = with(density) { 8.dp.toPx() }
     val ramp = with(density) { 180.dp.toPx() }
@@ -399,6 +401,20 @@ private fun Scrim(
                 }
             },
     )
+}
+
+/**
+ * Night opacities of the scrim. [PEAK] / [BLUR_PEAK] is what every line of panel text sits on (the scrim reaches it
+ * just above the content); `PanelContrastTest` checks all panel text colours against it composited over white.
+ */
+internal object ScrimTint {
+    const val PEAK = 0.92f
+    const val EDGE = 0.92f
+
+    /** With a real blur behind: lighter, yet the Lilac status line keeps 4.5:1 even if the blur were missing. */
+    const val BLUR_PEAK = 0.8f
+    const val BLUR_EDGE = 0.85f
+    const val BLUR_BASE = 0.2f
 }
 
 /** Where the scrim starts when the content is short. */

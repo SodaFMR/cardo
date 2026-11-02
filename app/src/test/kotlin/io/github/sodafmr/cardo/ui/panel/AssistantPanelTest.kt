@@ -124,6 +124,13 @@ class AssistantPanelTest {
         assertEquals(listOf<UiAction>(UiAction.Pick(choice)), actions)
     }
 
+    /** An error always says so, even when the response has no text: reduced motion has no droop to show it. */
+    @Test
+    fun errorWithBlankReplyStillSaysSo() {
+        setPanel(PanelUiState(PanelPhase.Error, "Call Pedro", Response("", "", Lang.EN)))
+        rule.onNodeWithText("Something went wrong. Try again?").assertIsDisplayed()
+    }
+
     // --- type bar ----------------------------------------------------------------------------------
 
     @Test
