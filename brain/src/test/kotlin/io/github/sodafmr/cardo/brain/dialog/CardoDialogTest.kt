@@ -211,6 +211,37 @@ class CardoDialogTest {
         assertEquals(reply(expect.notHeard(1, Lang.ES), true), dialog(lang = Lang.ES).onUtterance(""))
     }
 
+    @Test
+    fun `a short answer keeps the language of the flow`() {
+        // Simulates an understanding that reads "5" and "2" as English (a tie broken the other way).
+        fun english(text: String, others: Understanding) =
+            FixedUnderstanding(text, Interpretation("out_of_scope", 0.3f, listOf("out_of_scope" to 0.3f, "web.search" to 0.1f), emptyList(), null, Lang.EN), others)
+        val understanding = english("5", english("2", keywords))
+
+        val timer = dialog(lang = Lang.ES, understanding = understanding)
+        val asked = timer.onUtterance("pon un temporizador")
+        assertEquals(reply(expect.ask("duration", SetTimer(null, null), Lang.ES), true), asked)
+        assertEquals(asked, timer.onUtterance("5"))
+
+        val choice = dialog(lang = Lang.ES, understanding = understanding)
+        val call = CallContact("ana", null, false)
+        assertEquals(run(call), choice.onUtterance("llama a Ana"))
+        choice.onResult(ActionResult.NeedsChoice("contact", listOf(anaLopez, anaGarcia)))
+        assertEquals(run(call, chosen = anaGarcia), choice.onUtterance("2"))
+        val outcome = Outcome.CallStarted("Ana García", "612345678", null)
+        assertEquals(reply(expect.done(outcome, Lang.ES), false), choice.onResult(ActionResult.Done(outcome)))
+    }
+
+    @Test
+    fun `a new command in another language switches the language`() {
+        val d = dialog(lang = Lang.ES)
+        d.onUtterance("pon un temporizador")
+        val alarm = SetAlarm(java.time.LocalTime.of(19, 0), java.time.LocalDate.of(2026, 11, 4), oneOff, null)
+        assertEquals(run(alarm), d.onUtterance("set an alarm for 7 pm"))
+        val outcome = Outcome.AlarmSet(alarm.time!!, alarm.date, oneOff, null)
+        assertEquals(reply(expect.done(outcome, Lang.EN), false), d.onResult(ActionResult.Done(outcome)))
+    }
+
     // ---- slots (R5, R9, slot filling) ------------------------------------------------------------------------------
 
     @Test
@@ -271,13 +302,35 @@ class CardoDialogTest {
     }
 
     @Test
-    fun `an answer that does not parse is asked once more, then not heard`() {
+    fun `an answer that does not parse is asked once more, then offers typing and stays pending`() {
         val d = dialog()
         val asked = d.onUtterance("set a timer")
         assertEquals(asked, d.onUtterance("banana"))
-        assertEquals(reply(expect.notHeard(1, Lang.EN), true), d.onUtterance("banana"))
-        // The question was dropped: a duration alone is no longer an answer.
-        assertFalse(d.onUtterance("5 minutes") is Turn.Run)
+        val typing = d.onUtterance("banana")
+        assertEquals(reply(expect.notHeard(2, Lang.EN), true), typing)
+        assertTrue(UiAction.Type in (typing as Turn.Reply).response.buttons)
+        // The question is still pending: a duration is still the answer.
+        assertEquals(run(SetTimer(minutes(5), null)), d.onUtterance("5 minutes"))
+    }
+
+    @Test
+    fun `a third unusable answer gives up and ends the session`() {
+        val d = dialog()
+        d.onUtterance("set a timer")
+        d.onUtterance("banana")
+        d.onUtterance("banana")
+        assertEquals(reply(expect.cancelled(Lang.EN), false), d.onUtterance("banana"))
+        assertEquals(Turn.Close, d.onUtterance("5 minutes"))
+    }
+
+    @Test
+    fun `typing after the not-heard offer still answers the pending question`() {
+        val d = dialog()
+        d.onUtterance("set a timer")
+        d.onUtterance("banana")
+        d.onUtterance("banana")
+        assertEquals(reply(expect.listening(Lang.EN), false), d.onUiAction(UiAction.Type))
+        assertEquals(run(SetTimer(minutes(5), null)), d.onUtterance("5 minutes"))
     }
 
     @Test
@@ -316,13 +369,30 @@ class CardoDialogTest {
     }
 
     @Test
-    fun `an unmatched choice is asked once more`() {
+    fun `an unmatched choice is asked once more, then offers typing and stays pending`() {
         val d = dialog()
         d.onUtterance("call Ana")
         val options = listOf(anaLopez, anaGarcia)
         val asked = d.onResult(ActionResult.NeedsChoice("contact", options))
         assertEquals(asked, d.onUtterance("the purple one"))
-        assertEquals(reply(expect.notHeard(1, Lang.EN), true), d.onUtterance("the purple one"))
+        assertEquals(reply(expect.notHeard(2, Lang.EN), true), d.onUtterance("the purple one"))
+        assertEquals(run(CallContact("ana", null, false), chosen = anaGarcia), d.onUtterance("the second one"))
+        val gaveUp = dialog()
+        gaveUp.onUtterance("call Ana")
+        gaveUp.onResult(ActionResult.NeedsChoice("contact", options))
+        repeat(2) { gaveUp.onUtterance("the purple one") }
+        assertEquals(reply(expect.cancelled(Lang.EN), false), gaveUp.onUtterance("the purple one"))
+    }
+
+    @Test
+    fun `an unclear answer to a confirmation is read back once more, then offers typing and stays pending`() {
+        val d = dialog()
+        d.onUtterance("text mum I'm late")
+        val asked = d.onResult(ActionResult.NeedsConfirmation(textMum, null))
+        assertEquals(asked, d.onUtterance("banana"))
+        assertEquals(reply(expect.notHeard(2, Lang.EN), true), d.onUtterance("banana"))
+        // A late yes still confirms the message instead of a bare "Okay." that reads as if it was sent.
+        assertEquals(run(textMum, confirmed = true), d.onUtterance("yes"))
     }
 
     @Test
@@ -367,9 +437,50 @@ class CardoDialogTest {
     }
 
     @Test
-    fun `a new command replaces a pending free-text question`() {
+    fun `a free-text answer is always the slot value, even when it sounds like a command`() {
         val d = dialog()
         d.onUtterance("text ana")
+        val body = SendMessage(Recipient.Contact("ana"), "call me later", MessagingApp.SMS)
+        assertEquals(run(body), d.onUtterance("call me later"))
+        d.onResult(ActionResult.NeedsConfirmation(body, null))
+        assertEquals(run(body, confirmed = true), d.onUtterance("yes"))
+
+        val timer = dialog()
+        timer.onUtterance("text ana")
+        assertEquals(run(SendMessage(Recipient.Contact("ana"), "set a timer for 5 minutes", MessagingApp.SMS)), timer.onUtterance("set a timer for 5 minutes"))
+
+        val note = dialog()
+        note.onUtterance("remind me")
+        assertEquals(reply(expect.ask("datetime", CreateReminder("call ana", null, oneOff), Lang.EN), true), note.onUtterance("call Ana"))
+    }
+
+    @Test
+    fun `a free-text answer like no worries stays the body`() {
+        val d = dialog(understanding = fixed("no worries", 0.6f, "cardo.no", "out_of_scope", null))
+        d.onUtterance("text ana")
+        assertEquals(run(SendMessage(Recipient.Contact("ana"), "no worries", MessagingApp.SMS)), d.onUtterance("no worries"))
+        val keywordsOnly = dialog()
+        keywordsOnly.onUtterance("text ana")
+        assertEquals(run(SendMessage(Recipient.Contact("ana"), "no worries", MessagingApp.SMS)), keywordsOnly.onUtterance("no worries"))
+    }
+
+    @Test
+    fun `a free-text question still honours a full cancel, no or repeat`() {
+        val cancel = dialog()
+        cancel.onUtterance("text ana")
+        assertEquals(reply(expect.cancelled(Lang.EN), false), cancel.onUtterance("cancel"))
+        val no = dialog()
+        no.onUtterance("text ana")
+        assertEquals(reply(expect.cancelled(Lang.EN), false), no.onUtterance("no"))
+        val again = dialog()
+        val asked = again.onUtterance("text ana")
+        assertSame(asked, again.onUtterance("repeat"))
+    }
+
+    @Test
+    fun `a new command replaces a pending structured question`() {
+        val d = dialog()
+        assertEquals(reply(expect.ask("contact", SendMessage(null, null, MessagingApp.SMS), Lang.EN), true), d.onUtterance("write a message"))
         assertEquals(run(SetTimer(minutes(5), null)), d.onUtterance("set a timer for 5 minutes"))
     }
 
@@ -542,8 +653,9 @@ class CardoDialogTest {
             ActionResult.Failed(FailReason.NOT_FOUND_CONTACT, "x", "y"),
         )
         val random = Random(42)
+        val faults = mutableListOf<RuntimeException>()
         repeat(300) { round ->
-            val d = CardoDialog(keywords, ResponseWriter(clock, Random(round)), clock)
+            val d = CardoDialog(keywords, ResponseWriter(clock, Random(round)), clock, onFault = { faults += it })
             if (random.nextBoolean()) d.start(SessionInfo(random.nextBoolean(), random.nextBoolean(), Lang.entries.random(random)))
             repeat(12) {
                 when (random.nextInt(3)) {
@@ -553,6 +665,21 @@ class CardoDialogTest {
                 }
             }
         }
+        assertEquals(emptyList<RuntimeException>(), faults, "the guard caught faults")
+    }
+
+    @Test
+    fun `a fault is reported to the hook and closes instead of throwing`() {
+        val faults = mutableListOf<RuntimeException>()
+        val broken = object : Understanding {
+            override fun interpret(text: String, langHint: Lang): Interpretation = throw IllegalStateException("model exploded")
+        }
+        val d = CardoDialog(broken, ResponseWriter(clock, Random(1)), clock, onFault = { faults += it })
+        d.start(SessionInfo(wokenByVoice = false, locked = false, langHint = Lang.EN))
+        assertEquals(Turn.Close, d.onUtterance("set a timer for 5 minutes"))
+        assertEquals(listOf("model exploded"), faults.map { it.message })
+        // The default hook ignores faults.
+        assertEquals(Turn.Close, CardoDialog(broken, ResponseWriter(clock, Random(1)), clock).onUtterance("hello"))
     }
 
     /** An [Understanding] that answers [text] with a fixed interpretation and delegates everything else to the keywords. */

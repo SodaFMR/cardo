@@ -9,8 +9,8 @@ import io.github.sodafmr.cardo.brain.schema.FailReason
 import io.github.sodafmr.cardo.brain.schema.Outcome
 
 /**
- * What [CardoDialog] is waiting for between two calls. `retries` counts how many times the same question was asked
- * again after an answer it could not use; a second miss gives up with "not heard".
+ * What [CardoDialog] is waiting for between two calls. `retries` counts the unusable answers to the same question:
+ * one is asked again, the second gets "not heard" with the Type button (still pending), a third gives up.
  */
 internal sealed interface DialogState {
     /** Nothing pending: the next utterance is a fresh request. */

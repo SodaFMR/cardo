@@ -57,21 +57,25 @@ import java.time.Clock
  *   when the second is out of scope); below that it says so and offers a web search for the user's words.
  * - **Questions.** A missing required value (and an unstated time for a reminder or event) is asked before running.
  *   The answer is appended to the original text as one more slot and the command rebuilt; typed slots (duration,
- *   time, phone number, quantity) must parse whole, other slots take the answer as said. An unusable answer is asked
- *   once more, then "not heard".
+ *   time, phone number, quantity) must parse whole, other slots take the answer as said. An unusable answer (to a
+ *   question, choice or confirmation) is asked once more, then "not heard" with the Type button while it stays
+ *   pending; a third miss gives up.
  * - **Pending turns.** While a question, choice, confirmation or offer is pending, cancel/no cancels, repeat replays,
  *   and a different full command (Review Focus 4) replaces it. A slot answer the slot parser accepts whole ("5
- *   minutes") stays an answer.
+ *   minutes") stays an answer. A free-text answer (message body, note, task, title...) is always the value; only a
+ *   full cancel, no or repeat interrupts it.
  * - **Results.** Choices and confirmations keep the turn open; done, permission, unlock and failures end it, except
  *   a failure with a suggestion, which asks "Did you mean ...?". A reply after reading messages targets the last
  *   replyable message read.
- * - **Language.** Replies use the language of the latest interpretation (or of an "oye"/"hey" wake prefix), and the
- *   session's hint before any.
+ * - **Language.** Replies use the language of the latest fresh request (or of an "oye"/"hey" wake prefix), and the
+ *   session's hint before any; answers to a pending question keep the flow's language.
+ * - **Faults.** Anything thrown inside is reported to [onFault] and the turn is [Turn.Close].
  */
 class CardoDialog(
     private val understanding: Understanding,
     private val writer: ResponseWriter,
     clock: Clock,
+    private val onFault: (RuntimeException) -> Unit = {},
 ) : DialogManager {
     private val builder = CommandBuilder(clock)
     private val dates = DateTimeParser(clock)
@@ -98,11 +102,19 @@ class CardoDialog(
 
     override fun onResult(result: ActionResult): Turn = guarded { result(result) }
 
-    /** The parsers and the writer do not throw; this only keeps the "never throws" promise if something else does. */
+    /**
+     * The parsers and the writer do not throw; this only keeps the "never throws" promise if something else does (an
+     * [Understanding] implementation, say). The fault goes to [onFault] (the app logs it; tests count it).
+     */
     private inline fun guarded(block: () -> Turn): Turn =
         try {
             block()
-        } catch (_: RuntimeException) {
+        } catch (e: RuntimeException) {
+            try {
+                onFault(e)
+            } catch (_: RuntimeException) {
+                // a broken hook must not break the promise either
+            }
             state = DialogState.Idle
             Turn.Close
         }
@@ -133,8 +145,8 @@ class CardoDialog(
         if (firstOfVoiceSession && !woke) return end() // a false wake folds away silently
         if (rest.isEmpty()) return if (woke) say(writer.listening(lang), listen = true) else notHeard()
 
+        // The language changes only with a fresh request (see [fresh]): a short answer such as "5" must not flip it.
         val meaning = understanding.interpret(rest, lang)
-        lang = meaning.lang
         val u = Utterance(rest, if (woke) rest else text.trim(), meaning)
         return when (val s = state) {
             is DialogState.AwaitingSlot -> answerSlot(s, u)
@@ -157,6 +169,7 @@ class CardoDialog(
     /** A new request, with nothing pending (or replacing what was). */
     private fun fresh(u: Utterance): Turn {
         val m = u.meaning
+        lang = m.lang
         return when {
             m.intent == OUT_OF_SCOPE || m.intent !in IntentCatalog.ids || m.confidence < ASK -> {
                 state = DialogState.OfferingWebSearch(u.original)
@@ -195,16 +208,38 @@ class CardoDialog(
         }
     }
 
+    /** Asks [next]'s question; asking the same slot again after [previous] counts as a miss. */
     private fun askSlot(next: DialogState.AwaitingSlot, previous: DialogState.AwaitingSlot?): Turn {
-        val retries = if (previous != null && previous.slot == next.slot && previous.intent == next.intent) previous.retries + 1 else 0
-        if (retries > MAX_RETRIES) return idle(notHeard())
-        state = next.copy(retries = retries)
-        return say(writer.ask(next.slot, next.intent, lang), listen = true)
+        val count = if (previous != null && previous.slot == next.slot && previous.intent == next.intent) previous.retries + 1 else 0
+        return missed(count, next.copy(retries = count)) { writer.ask(next.slot, next.intent, lang) }
     }
 
+    /**
+     * The question for [pending] after [count] unusable answers: asked as usual at first and once more after a miss;
+     * after the second miss "not heard" with the Type button, still pending; after a third the dialog gives up.
+     */
+    private inline fun missed(count: Int, pending: DialogState, question: () -> Response): Turn =
+        when {
+            count <= MAX_RETRIES -> {
+                state = pending
+                say(question(), listen = true)
+            }
+            count == MAX_RETRIES + 1 -> {
+                state = pending
+                notHeard(atLeast = 2)
+            }
+            else -> cancel()
+        }
+
     private fun answerSlot(s: DialogState.AwaitingSlot, u: Utterance): Turn {
-        interruption(u)?.let { return it }
         val answer = u.text
+        if (s.slot in FREE_TEXT_SLOTS) {
+            // Whatever it sounds like ("call me later", "no worries"), the answer is the value; only a full cancel, no or
+            // repeat interrupts it.
+            if (u.meaning.confidence >= ACT) interruption(u)?.let { return it }
+            return fillSlot(s, s.intent, s.slot, answer, s.lang)
+        }
+        interruption(u)?.let { return it }
         if (s.slot in TYPED_SLOTS) {
             // Prefer the slot reading when the parser takes the whole answer ("5 minutes" is an answer, not a command).
             val parsedIn = listOf(s.lang, other(s.lang)).firstOrNull { parses(s.slot, s.intent, answer, it) }
@@ -244,18 +279,14 @@ class CardoDialog(
         if (u.isNewCommand) return fresh(u)
         val picked = pickOne(u.text, s.options, { listOfNotNull(it.label, it.detail) }, { it.numberLabel })
         if (picked != null) return run(s.command, chosen = picked)
-        if (s.retries >= MAX_RETRIES) return idle(notHeard())
-        state = s.copy(retries = s.retries + 1)
-        return say(writer.askChoice(s.slot, s.options, lang), listen = true)
+        return missed(s.retries + 1, s.copy(retries = s.retries + 1)) { writer.askChoice(s.slot, s.options, lang) }
     }
 
     private fun answerConfirmation(s: DialogState.AwaitingConfirmation, u: Utterance): Turn {
         interruption(u)?.let { return it }
         if (u.isNewCommand) return fresh(u)
         if (u.says(YES)) return run(s.command, s.chosen, confirmed = true)
-        if (s.retries >= MAX_RETRIES) return idle(notHeard())
-        state = s.copy(retries = s.retries + 1)
-        return say(writer.confirm(s.command, s.preview, lang), listen = true)
+        return missed(s.retries + 1, s.copy(retries = s.retries + 1)) { writer.confirm(s.command, s.preview, lang) }
     }
 
     private fun answerIntent(s: DialogState.AwaitingIntent, u: Utterance): Turn {
@@ -372,8 +403,8 @@ class CardoDialog(
     }
 
     /** Consecutive misses: the first apologizes, from the second on the reply offers typing. */
-    private fun notHeard(): Turn.Reply {
-        misses++
+    private fun notHeard(atLeast: Int = 1): Turn.Reply {
+        misses = maxOf(misses + 1, atLeast)
         return Turn.Reply(writer.notHeard(minOf(misses, 2), lang), listen = true).also { lastReply = it }
     }
 
@@ -445,6 +476,9 @@ class CardoDialog(
 
         /** Slots whose answer must parse as a whole value; every other slot takes the answer as said. */
         val TYPED_SLOTS = setOf("duration", "datetime", "phone_number", "quantity")
+
+        /** Slots whose answer is always the value: a new command does not replace them, only a full cancel/no/repeat. */
+        val FREE_TEXT_SLOTS = setOf("message_body", "note_text", "task", "event_title", "search_query", "email_subject", "label")
 
         val ORDINAL_FILLERS = setOf("the", "el", "la", "lo", "number", "numero", "option", "opcion", "choice")
         val ONE_WORDS = setOf("one", "uno", "una")
