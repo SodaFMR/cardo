@@ -98,7 +98,7 @@ private fun DayChips(repeat: Recurrence, formats: PanelFormats) {
 
 /** "Every day", "Weekdays", "Weekends", or the short day names in week order ("Mon, Wed, Fri"). */
 @Composable
-private fun repeatSummary(repeat: Recurrence, locale: java.util.Locale): String {
+internal fun repeatSummary(repeat: Recurrence, locale: java.util.Locale): String {
     val days = repeat.days
     val weekend = setOf(DayOfWeek.SATURDAY, DayOfWeek.SUNDAY)
     return when {

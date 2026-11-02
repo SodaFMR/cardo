@@ -79,3 +79,7 @@ internal val isLightTheme: Boolean
 /** App-screen card fill: white on Petal White (light), a lifted night violet (dark). */
 internal fun cardoCardColor(scheme: ColorScheme): Color =
     if (scheme.background.luminance() > 0.5f) scheme.surfaceContainerLowest else scheme.surfaceContainer
+
+/** Dialog fill: white on Petal White (light, so violet buttons keep their contrast), a raised night violet (dark). */
+internal fun cardoDialogColor(scheme: ColorScheme): Color =
+    if (scheme.background.luminance() > 0.5f) scheme.surfaceContainerLowest else scheme.surfaceContainerHigh

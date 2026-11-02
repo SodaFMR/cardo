@@ -195,4 +195,184 @@
     <string name="home_settings">Ajustes</string>
     <string name="home_settings_body">Palabra de activación, voz y privacidad</string>
     <string name="home_privacy_open">Abrir ajustes de privacidad</string>
+
+    <!-- App screens: shared -->
+    <string name="nav_back">Atrás</string>
+    <string name="action_undo">Deshacer</string>
+
+    <!-- Settings: sections -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_wake_title">Palabra de activación</string>
+    <string name="settings_language_title">Idioma</string>
+    <string name="settings_voice_title">Voz</string>
+    <string name="settings_lock_title">Pantalla de bloqueo</string>
+    <string name="settings_messages_title">Mensajes</string>
+    <string name="settings_calendar_title">Calendario</string>
+    <string name="settings_sounds_title">Sonidos y vibración</string>
+    <string name="settings_privacy_title">Privacidad</string>
+    <string name="settings_about_title">Acerca de</string>
+
+    <!-- Settings: wake word -->
+    <string name="settings_listening_mode">Escuchar «Cardo»</string>
+    <string name="settings_mode_always">Siempre</string>
+    <string name="settings_mode_screen_on_or_charging">Pantalla encendida o cargando</string>
+    <string name="settings_mode_charging_only">Solo cargando</string>
+    <string name="settings_mode_off">Desactivado</string>
+    <string name="settings_mode_off_body">Abre Cardo desde la app o con el atajo del asistente</string>
+    <string name="settings_sensitivity">Sensibilidad</string>
+    <string name="settings_sensitivity_body">Más alta te oye desde más lejos, pero puede activarse por error.</string>
+    <string name="settings_sensitivity_low">Baja</string>
+    <string name="settings_sensitivity_normal">Normal</string>
+    <string name="settings_sensitivity_high">Alta</string>
+    <string name="settings_test_wake">Probar la palabra de activación</string>
+    <string name="settings_test_wake_body">Di «Cardo» y comprueba si te oye</string>
+
+    <!-- Settings: language (the language names are written in their own language in every locale) -->
+    <string name="settings_language_auto">Detectar el idioma</string>
+    <string name="settings_language_auto_body">Cardo entiende español e inglés y responde en el que hablaste.</string>
+    <string name="settings_language_primary">Idioma principal</string>
+    <string name="settings_language_primary_auto_body">Se usa cuando Cardo no lo distingue, y al escribir.</string>
+    <string name="settings_language_primary_fixed_body">Cardo solo escucha este idioma.</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_language_es">Español</string>
+
+    <!-- Settings: voice -->
+    <string name="settings_voice_en">Voz en inglés</string>
+    <string name="settings_voice_es">Voz en español</string>
+    <string name="settings_voice_default">Predeterminada</string>
+    <string name="settings_speech_rate">Velocidad al hablar</string>
+    <string name="settings_speech_rate_value">%1$s×</string>
+    <string name="settings_speech_slower">Más lenta</string>
+    <string name="settings_speech_faster">Más rápida</string>
+    <string name="settings_feedback">Respuestas habladas</string>
+    <string name="settings_feedback_body">Automático responde en voz alta cuando preguntaste con la voz.</string>
+    <string name="settings_feedback_automatic">Automático</string>
+    <string name="settings_feedback_always">Siempre</string>
+    <string name="settings_feedback_never">Nunca</string>
+
+    <!-- Settings: lock screen -->
+    <string name="settings_lock_body">Lo que Cardo puede hacer con el móvil bloqueado. Permitir lo hace. Confirmar pregunta antes. Desbloquear espera a tu huella o PIN.</string>
+    <string name="settings_lock_calls">Llamadas</string>
+    <string name="settings_lock_messages">Mensajes</string>
+    <string name="settings_lock_calendar">Calendario</string>
+    <string name="settings_lock_reminders_notes">Recordatorios y notas</string>
+    <string name="settings_lock_apps">Aplicaciones</string>
+    <string name="settings_lock_allow">Permitir</string>
+    <string name="settings_lock_confirm">Confirmar</string>
+    <string name="settings_lock_unlock">Desbloquear</string>
+
+    <!-- Settings: messages and calendar -->
+    <string name="settings_notification_access">Acceso a notificaciones</string>
+    <string name="settings_notification_access_body">Permite que Cardo te lea los mensajes nuevos y responda. Solo se guardan en memoria.</string>
+    <string name="settings_access_allowed">Permitido</string>
+    <string name="settings_access_not_allowed">No permitido</string>
+    <string name="settings_access_allow">Permitir</string>
+    <string name="settings_read_messages">Leer mensajes en voz alta</string>
+    <string name="settings_read_messages_body">Cardo lee los mensajes nuevos cuando se lo pides.</string>
+    <string name="settings_read_messages_needs_access">Permite primero el acceso a notificaciones</string>
+    <string name="settings_calendar_access">Acceso al calendario</string>
+    <string name="settings_calendar_access_body">Necesario para añadir y leer tus eventos</string>
+    <string name="settings_calendar_target">Añadir eventos a</string>
+    <string name="settings_calendar_choose">Elige un calendario</string>
+    <string name="settings_calendar_none">No hay calendarios en este móvil</string>
+
+    <!-- Settings: sounds and haptics -->
+    <string name="settings_earcons">Sonidos</string>
+    <string name="settings_earcons_body">Un tono suave cuando Cardo se activa y cuando termina</string>
+    <string name="settings_haptics">Vibración</string>
+    <string name="settings_haptics_body">Un toque suave cuando Cardo se activa o confirma</string>
+
+    <!-- Settings: privacy -->
+    <string name="settings_privacy_promise">Todo se queda en este móvil</string>
+    <string name="settings_privacy_details">Ver a qué puede acceder Cardo</string>
+    <string name="settings_history">Guardar un historial</string>
+    <string name="settings_history_body">Recuerda lo que preguntas, solo en este móvil. Desactivado por defecto.</string>
+    <string name="settings_low_battery">Pausar con menos del 10 % de batería</string>
+    <string name="settings_low_battery_body">Ahorra batería. Cardo vuelve en cuanto cargas.</string>
+    <string name="settings_clear_data">Borrar los datos de Cardo</string>
+    <string name="settings_clear_data_body">Elimina el historial, los recordatorios y las notas de este móvil</string>
+    <string name="settings_clear_dialog_title">¿Borrar todos los datos?</string>
+    <string name="settings_clear_dialog_body">Se eliminan el historial, los recordatorios y las notas de este móvil. No se puede deshacer.</string>
+    <string name="settings_clear_dialog_confirm">Borrar datos</string>
+
+    <!-- Settings: about -->
+    <string name="settings_about_cardo">Acerca de Cardo</string>
+    <string name="settings_about_cardo_body">Versión, código abierto y créditos</string>
+    <string name="settings_licenses">Licencias de código abierto</string>
+    <string name="settings_licenses_body">Con qué está hecho Cardo</string>
+
+    <!-- Reminders -->
+    <string name="reminders_title">Recordatorios</string>
+    <string name="reminders_later">Más adelante</string>
+    <string name="reminders_mark_done">Marcar como hecho</string>
+    <string name="reminders_delete">Eliminar</string>
+    <string name="reminders_done_message">Recordatorio hecho</string>
+    <string name="reminders_deleted_message">Recordatorio eliminado</string>
+    <string name="reminders_empty_title">Aún no hay recordatorios</string>
+    <string name="reminders_empty_body">Pídeselo a Cardo y te avisará a la hora justa.</string>
+    <string name="reminders_empty_example">«Cardo, recuérdame llamar a Álex a las 6»</string>
+
+    <!-- Notes -->
+    <string name="notes_title">Notas</string>
+    <string name="notes_search">Buscar notas</string>
+    <string name="notes_search_clear">Borrar la búsqueda</string>
+    <string name="notes_new">Nueva nota</string>
+    <string name="notes_edit">Editar nota</string>
+    <string name="notes_hint">Escribe una nota…</string>
+    <string name="notes_save">Guardar</string>
+    <string name="notes_delete">Eliminar nota</string>
+    <string name="notes_deleted_message">Nota eliminada</string>
+    <string name="notes_empty_title">Aún no hay notas</string>
+    <string name="notes_empty_body">Di lo que quieres recordar y Cardo lo guarda aquí.</string>
+    <string name="notes_empty_example">«Cardo, apunta: comprar leche de avena»</string>
+    <string name="notes_no_match">Ninguna nota coincide con «%1$s»</string>
+
+    <!-- Privacy screen -->
+    <string name="privacy_title">Privacidad</string>
+    <string name="privacy_promise_title">Tu voz se queda aquí</string>
+    <string name="privacy_promise_internet">Cardo no tiene permiso de internet. Android mismo le impediría enviar nada fuera de este móvil.</string>
+    <string name="privacy_promise_local">Escuchar, entender y responder ocurre todo en este móvil.</string>
+    <string name="privacy_promise_history">El audio nunca se guarda y el historial está desactivado salvo que tú lo actives.</string>
+    <string name="privacy_permissions_title">A qué puede acceder Cardo</string>
+    <string name="privacy_permissions_body">Cardo pide cada permiso solo cuando una función lo necesita. Toca uno sin conceder para permitirlo.</string>
+    <string name="privacy_granted">Concedido</string>
+    <string name="privacy_not_granted">Sin conceder</string>
+    <string name="privacy_grant_action">Permitir</string>
+    <string name="permission_microphone">Micrófono</string>
+    <string name="permission_microphone_why">Para oír «Cardo» y lo que dices. El audio nunca se guarda.</string>
+    <string name="permission_contacts">Contactos</string>
+    <string name="permission_contacts_why">Para encontrar a quién llamar o escribir por su nombre.</string>
+    <string name="permission_call_phone">Llamadas</string>
+    <string name="permission_call_phone_why">Para llamar cuando se lo pides.</string>
+    <string name="permission_call_log">Registro de llamadas</string>
+    <string name="permission_call_log_why">Para contarte las llamadas perdidas y recientes.</string>
+    <string name="permission_sms">Mensajes de texto</string>
+    <string name="permission_sms_why">Para enviar un SMS que dictaste, después de que confirmes.</string>
+    <string name="permission_calendar">Calendario</string>
+    <string name="permission_calendar_why">Para leer tus eventos y añadir otros nuevos.</string>
+    <string name="permission_notifications">Notificaciones</string>
+    <string name="permission_notifications_why">Para avisarte de los recordatorios y mostrar que Cardo escucha.</string>
+    <string name="permission_notification_access">Acceso a notificaciones</string>
+    <string name="permission_notification_access_why">Para leerte los mensajes nuevos y responder. Solo en memoria.</string>
+    <string name="permission_dnd">No molestar</string>
+    <string name="permission_dnd_why">Para activar o desactivar No molestar cuando se lo pides.</string>
+    <string name="permission_write_settings">Ajustes del sistema</string>
+    <string name="permission_write_settings_why">Para cambiar el brillo de la pantalla cuando se lo pides.</string>
+    <string name="permission_exact_alarms">Alarmas exactas</string>
+    <string name="permission_exact_alarms_why">Para avisarte justo a la hora, sin retraso.</string>
+
+    <!-- About and licenses -->
+    <string name="about_title">Acerca de</string>
+    <string name="about_version">Versión %1$s</string>
+    <string name="about_tagline">Un asistente de voz privado que vive en tu móvil.</string>
+    <string name="about_open_title">Libre y de código abierto</string>
+    <string name="about_open_body">Cardo tiene licencia Apache-2.0. Lee el código, compílalo tú mismo y comprueba cada promesa que hace.</string>
+    <string name="about_license_badge">Apache-2.0</string>
+    <string name="about_source_code">Código fuente</string>
+    <string name="about_source_url">github.com/SodaFMR/cardo</string>
+    <string name="licenses_title">Licencias de código abierto</string>
+    <string name="licenses_intro">Cardo se apoya en el trabajo de otros. Toca uno para leer su licencia.</string>
+    <string name="licenses_error">No se pudieron leer las licencias.</string>
+    <string name="licenses_show_text">Mostrar el texto de la licencia</string>
+    <string name="licenses_hide_text">Ocultar el texto de la licencia</string>
 </resources>

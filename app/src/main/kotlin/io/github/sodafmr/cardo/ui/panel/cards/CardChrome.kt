@@ -375,13 +375,12 @@ internal class PanelFormats(private val res: Resources, val locale: Locale, val 
     }
 }
 
-/** [PanelFormats] for the current language, the user's 12/24-hour setting and [LocalPanelClock]'s now. */
+/** [PanelFormats] for the current language, the user's 12/24-hour setting and [clock]'s now ([LocalPanelClock] by default). */
 @Composable
-internal fun rememberPanelFormats(): PanelFormats {
+internal fun rememberPanelFormats(clock: Clock = LocalPanelClock.current): PanelFormats {
     val context = LocalContext.current
     val resources = LocalResources.current
     val locale = LocalConfiguration.current.locales[0]
-    val clock = LocalPanelClock.current
     val is24 = DateFormat.is24HourFormat(context)
     val now = remember(clock) { LocalDateTime.now(clock) }
     return remember(resources, locale, is24, now) { PanelFormats(resources, locale, is24, now) }
