@@ -114,46 +114,18 @@
       "license": "CC-BY-4.0"
     },
     {
-      "name": "speech-es-bundle",
-      "url": "https://huggingface.co/rxdtech/pocket-tts-onnx/resolve/b473c0a1cefab01ec8239121f650a24a1f0a2d74/onnx/spanish/bundle.json",
-      "sha256": "c9f18b5fc326c2a99f645588b79ef27ef3c9c6c3066f8df73bccb7f7c1f855b3",
-      "dest": "voice/src/main/assets/voice/es/speech/bundle.json",
-      "license": "CC-BY-4.0"
+      "name": "speech-es",
+      "url": "https://huggingface.co/rhasspy/piper-voices/resolve/97f2183611472245675bc257b5849a85ad0e853e/es/es_ES/carlfm/medium/es_ES-carlfm-medium.onnx",
+      "sha256": "3daa45b7a637b68b2e36b4b195febd35ae5abc44388331a0af9bc4c377bb9c66",
+      "dest": "voice/src/main/assets/voice/es/speech/voice.onnx",
+      "license": "MIT"
     },
     {
-      "name": "speech-es-tokenizer",
-      "url": "https://huggingface.co/rxdtech/pocket-tts-onnx/resolve/b473c0a1cefab01ec8239121f650a24a1f0a2d74/onnx/spanish/tokenizer.model",
-      "sha256": "aac2b96478e3e3068712bd5c45dc196f84b7341ea72587c33a2094957f0c1b0c",
-      "dest": "voice/src/main/assets/voice/es/speech/tokenizer.model",
-      "license": "CC-BY-4.0"
-    },
-    {
-      "name": "speech-es-text-conditioner",
-      "url": "https://huggingface.co/rxdtech/pocket-tts-onnx/resolve/b473c0a1cefab01ec8239121f650a24a1f0a2d74/onnx/spanish/text_conditioner_int8.onnx",
-      "sha256": "d6b0f7600ded387b6289d2034d937765fb2a9ca63745d83ec98144efc4eea3bd",
-      "dest": "voice/src/main/assets/voice/es/speech/text_conditioner_int8.onnx",
-      "license": "CC-BY-4.0"
-    },
-    {
-      "name": "speech-es-flow-lm-main",
-      "url": "https://huggingface.co/rxdtech/pocket-tts-onnx/resolve/b473c0a1cefab01ec8239121f650a24a1f0a2d74/onnx/spanish/flow_lm_main_int8.onnx",
-      "sha256": "9b020318976e0437bcc78ad0f4a49bf1de6e6e2193c6b0380398038601f9a270",
-      "dest": "voice/src/main/assets/voice/es/speech/flow_lm_main_int8.onnx",
-      "license": "CC-BY-4.0"
-    },
-    {
-      "name": "speech-es-flow-lm-flow",
-      "url": "https://huggingface.co/rxdtech/pocket-tts-onnx/resolve/b473c0a1cefab01ec8239121f650a24a1f0a2d74/onnx/spanish/flow_lm_flow_int8.onnx",
-      "sha256": "4cc630a8fc1d28e3b432349e492f5f81696aab88b1067b5282b15427fde19efe",
-      "dest": "voice/src/main/assets/voice/es/speech/flow_lm_flow_int8.onnx",
-      "license": "CC-BY-4.0"
-    },
-    {
-      "name": "speech-es-mimi-decoder",
-      "url": "https://huggingface.co/rxdtech/pocket-tts-onnx/resolve/b473c0a1cefab01ec8239121f650a24a1f0a2d74/onnx/spanish/mimi_decoder_int8.onnx",
-      "sha256": "309efd11b65c58cd176e554d09241f3e2c9aaabd8cbf74b8f01bdd3ec8f7d8e5",
-      "dest": "voice/src/main/assets/voice/es/speech/mimi_decoder_int8.onnx",
-      "license": "CC-BY-4.0"
+      "name": "speech-es-config",
+      "url": "https://huggingface.co/rhasspy/piper-voices/resolve/97f2183611472245675bc257b5849a85ad0e853e/es/es_ES/carlfm/medium/es_ES-carlfm-medium.onnx.json",
+      "sha256": "34db96ea78ea8e9fa087e399bb5900a716bfaa43c7ec084fe6bf85368ea7bcbc",
+      "dest": "voice/src/main/assets/voice/es/speech/voice.onnx.json",
+      "license": "MIT"
     }
   ]
 }

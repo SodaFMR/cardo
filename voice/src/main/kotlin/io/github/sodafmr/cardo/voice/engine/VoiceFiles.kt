@@ -1,0 +1,39 @@
+package io.github.sodafmr.cardo.voice.engine
+
+import ai.onnxruntime.OrtSession
+import android.content.res.AssetManager
+import java.io.FileInputStream
+import java.nio.ByteBuffer
+import java.nio.channels.FileChannel
+
+/** A file that is not compressed in the APK, outside the memory of the virtual machine. */
+internal fun readInPlace(assets: AssetManager, path: String): ByteBuffer = assets.openFd(path).use { fd ->
+    FileInputStream(fd.fileDescriptor).use { file ->
+        val mapped = file.channel.map(FileChannel.MapMode.READ_ONLY, fd.startOffset, fd.length)
+        ByteBuffer.allocateDirect(mapped.capacity()).put(mapped).apply { flip() }
+    }
+}
+
+internal fun voiceOptions(threads: Int) = OrtSession.SessionOptions().apply {
+    setIntraOpNumThreads(threads)
+    setInterOpNumThreads(1)
+    // Threads that wait in a loop would use the battery between pieces.
+    addConfigEntry("session.intra_op.allow_spinning", "0")
+}
+
+/** Cuts [text] into sentences, and those that do not [fit] at commas or, at worst, between words. */
+internal fun sentences(text: String, fit: (String) -> Boolean): List<String> = text.split(SENTENCE_END).filter { it.isNotBlank() }
+    .flatMap { cut(it.trim(), fit) }
+    .map { line -> FIRST_LETTER.replace(line) { it.value.uppercase() }.let { if (it.last().isLetterOrDigit()) "$it." else it } }
+
+private fun cut(text: String, fit: (String) -> Boolean): List<String> {
+    if (fit(text)) return listOf(text)
+    val middle = text.length / 2
+    val at = Regex("[,;:] ").findAll(text).map { it.range.last }.minByOrNull { kotlin.math.abs(it - middle) }
+        ?: text.indices.filter { text[it] == ' ' }.minByOrNull { kotlin.math.abs(it - middle) }
+        ?: return listOf(text)
+    return cut(text.take(at).trim(), fit) + cut(text.substring(at).trim(), fit)
+}
+
+private val FIRST_LETTER = Regex("^[¿¡]?\\p{Ll}")
+private val SENTENCE_END = Regex("(?<=[.!?…])\\s+|\n+")

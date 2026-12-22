@@ -257,10 +257,19 @@ uv run python -m cardo_voice.asr_sets                            # commands, noi
 uv run python -m cardo_voice.bench_asr run --model fastconformer-es --lang es
 uv run python -m cardo_voice.bench_speaker clips --lang es
 uv run python -m cardo_voice.bench_speaker run --lang es --model campplus-en
-uv run python -m cardo_voice.bench_tts render --lang es --system pocket-davefx
-uv run python -m cardo_voice.pocket_voice es <recording> voice.bin   # the voice file that ships
+uv run python -m cardo_voice.bench_tts render --lang es --system piper2-carlfm
+uv run python -m cardo_voice.bench_questions                         # does the voice raise its tone in a question?
+uv run python -m cardo_voice.piper out/models/hf-piper-es_ES-carlfm-medium   # time to the first audio, and the seams
+uv run python -m cardo_voice.spanish_phonemes                        # our pronunciation rules against espeak-ng
+uv run python -m cardo_voice.pocket_voice en <voice> voice.bin       # the English voice file that ships
 ```
 
 `bench_asr`, `bench_speaker` and `bench_tts` have a `table` command. Pocket TTS is not an archive, so it is not in
 `candidates.json`: `artifacts.lock.json` has the address of each file, plus `mimi_encoder.onnx` and `bos_before_voice.npy` from the same
 folder, which are only needed to make a voice. They go in `out/models/pocket-spanish/` and `out/models/pocket-english_2026-10/`.
+
+The Spanish voice is a [Piper voice](https://huggingface.co/rhasspy/piper-voices) from 2026. The `.onnx` and `.onnx.json` files of
+each one go in `out/models/hf-piper-<voice>/`. They start from bases with CC0 or CC BY data; the older copies in the sherpa-onnx
+archives start from a voice with a research licence. `piper.py` cuts the model before its decoder, so that the audio comes in pieces, and
+`spanish_phonemes.py` writes the pronunciation without espeak-ng, which is GPL. Both have a Kotlin twin in `:voice`, and
+`voice/src/test/resources/phonemes_es.tsv` keeps the rules in step (`python -m cardo_voice.spanish_phonemes golden` writes it).

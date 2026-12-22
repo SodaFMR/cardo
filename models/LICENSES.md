@@ -9,9 +9,9 @@ show these credits, because most of the licences ask for it.
 | `speaker.onnx` | Tells the enrolled voice from others: CAM++ trained on VoxCeleb | [3D-Speaker](https://github.com/modelscope/3D-Speaker) | Apache-2.0 |
 | `en/words/` | English recognition: Parakeet TDT-CTC 110M, converted to int8 by sherpa-onnx | [NVIDIA](https://huggingface.co/nvidia/parakeet-tdt_ctc-110m) | CC BY 4.0 |
 | `es/words/` | Spanish recognition: FastConformer Hybrid Large, converted to int8 by sherpa-onnx | [NVIDIA](https://huggingface.co/nvidia/stt_es_fastconformer_hybrid_large_pc) | CC BY 4.0 |
-| `en/speech/`, `es/speech/` | Speech synthesis: Pocket TTS, [converted to ONNX](https://huggingface.co/rxdtech/pocket-tts-onnx) | [Kyutai](https://huggingface.co/kyutai/pocket-tts-without-voice-cloning) | CC BY 4.0 |
+| `en/speech/` | English speech synthesis: Pocket TTS, [converted to ONNX](https://huggingface.co/rxdtech/pocket-tts-onnx) | [Kyutai](https://huggingface.co/kyutai/pocket-tts-without-voice-cloning) | CC BY 4.0 |
 | `en/voice.bin` | The English voice | See below | See below |
-| `es/voice.bin` | The Spanish voice | See below | See below |
+| `es/speech/` | Spanish speech synthesis: Piper voice [`es_ES-carlfm-medium`](https://huggingface.co/rhasspy/piper-voices/tree/97f2183611472245675bc257b5849a85ad0e853e/es/es_ES/carlfm/medium), trained on LibriVox readings of Galdós and started from a voice with CC0 data | [Piper voices](https://huggingface.co/rhasspy/piper-voices), [recordings](https://github.com/carlfm01/my-speech-datasets) | MIT (the model), public domain (the recordings) |
 | `en/wake.onnx`, `es/wake.onnx` and their `.state` files | Wake phrase: a small network trained in `ml/voice`, on top of [speech_embedding](https://www.kaggle.com/models/google/speech-embedding) | Google (the embedding), this project (the rest) | Apache-2.0 |
 
 ## Data used to train the wake phrase models
@@ -26,3 +26,8 @@ No recording is in the app. The training audio was made or taken from these sour
 | [Multilingual LibriSpeech](https://www.openslr.org/94/), Spanish | Spanish speech without the phrase | CC BY 4.0 |
 | [DEMAND](https://zenodo.org/records/1227121) | Background noise | CC BY 4.0 |
 | [RIRs and noises](https://www.openslr.org/28/) | Rooms and noises | Apache-2.0 |
+
+The Piper voices in this table are the ones published before November 2026. Their training started from the voice `en_US-lessac`, whose
+recordings have [a research licence](https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/license.html). The app has no
+part of those voices, only a network that learned from audio made with them. `en_GB-vctk` and `es_ES-davefx` have since been published
+again without that origin; `en_US-libritts_r` has not.

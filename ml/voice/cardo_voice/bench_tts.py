@@ -55,6 +55,10 @@ SYSTEMS: dict[str, dict[str, tuple[str, object]]] = {
         "piper-davefx": ("sherpa", ("piper/es_ES-davefx-medium", 0)),
         "piper-sharvard-m": ("sherpa", ("piper/es_ES-sharvard-medium", 0)),
         "piper-sharvard-f": ("sherpa", ("piper/es_ES-sharvard-medium", 1)),
+        "piper2-davefx": ("piper", ("hf-piper-es_ES-davefx-medium", 0)),
+        "piper2-carlfm": ("piper", ("hf-piper-es_ES-carlfm-medium", 0)),
+        "piper2-sharvard-m": ("piper", ("hf-piper-es_ES-sharvard-medium", 0)),
+        "piper2-sharvard-f": ("piper", ("hf-piper-es_ES-sharvard-medium", 1)),
         "kokoro-ef_dora": ("sherpa", ("kokoro/ef_dora", 28)),
         "supertonic-3": ("sherpa", ("supertonic/v3", 5)),
     },
@@ -78,6 +82,12 @@ def engine(kind: str, arg, lang: str) -> tuple[int, Callable[[str], Iterator[np.
         published = arg.endswith(".safetensors")
         voice = tts.stored_voice(REFS / arg) if published else tts.voice(reference(REFS / arg))
         return tts.sample_rate, lambda text: tts.stream(text, voice)
+    if kind == "piper":
+        from .piper import Piper
+        from .spanish_phonemes import phonemes
+
+        voice = Piper(M / arg[0], arg[1])
+        return voice.rate, lambda text: voice.pieces(voice.plan(phonemes(text)))
     import sherpa_onnx as so
 
     if kind == "sherpa":

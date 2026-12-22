@@ -8,12 +8,10 @@ import android.util.Half
 import io.github.sodafmr.cardo.voice.VoiceLanguage
 import org.json.JSONArray
 import org.json.JSONObject
-import java.io.FileInputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.FloatBuffer
 import java.nio.LongBuffer
-import java.nio.channels.FileChannel
 import java.util.Random
 import kotlin.math.sqrt
 
@@ -43,13 +41,9 @@ class PocketVoice(assets: AssetManager, language: VoiceLanguage, folder: String,
 
     init {
         try {
-            OrtSession.SessionOptions().use { options ->
-                options.setIntraOpNumThreads(threads)
-                options.setInterOpNumThreads(1)
-                // Threads that wait in a loop would use the battery between frames.
-                options.addConfigEntry("session.intra_op.allow_spinning", "0")
+            voiceOptions(threads).use { options ->
                 fun load(name: String, change: (ByteBuffer) -> ByteBuffer = { it }) =
-                    env.createSession(change(read(assets, "$folder/$name")), options).also { opened += it }
+                    env.createSession(change(readInPlace(assets, "$folder/$name")), options).also { opened += it }
                 conditioner = load("text_conditioner_int8.onnx")
                 flow = load("flow_lm_flow_int8.onnx")
                 speaker = Memory(load("flow_lm_main_int8.onnx", ::shorten), about.getJSONArray("flow_lm_state_manifest"), MEMORY).also { opened += it }
@@ -234,13 +228,6 @@ class PocketVoice(assets: AssetManager, language: VoiceLanguage, folder: String,
         /** Frames in each piece of audio. The first are short, so that Cardo starts to speak soon. */
         private val CHUNKS = intArrayOf(2, 3, 4, 6, 8)
 
-        private fun read(assets: AssetManager, path: String): ByteBuffer = assets.openFd(path).use { fd ->
-            FileInputStream(fd.fileDescriptor).use { file ->
-                val mapped = file.channel.map(FileChannel.MapMode.READ_ONLY, fd.startOffset, fd.length)
-                ByteBuffer.allocateDirect(mapped.capacity()).put(mapped).apply { flip() }
-            }
-        }
-
         /**
          * The transformer accepts a shorter memory, but its description fixes the size, and the runtime refuses any other. Writes
          * [MEMORY] over [PUBLISHED_MEMORY] in the sizes of the inputs and outputs, which are at the end of the file.
@@ -258,22 +245,5 @@ class PocketVoice(assets: AssetManager, language: VoiceLanguage, folder: String,
         }
 
         private const val DESCRIPTION = 1 shl 18
-
-        /** Cuts [text] into sentences, and those that do not [fit] at commas or, at worst, between words. */
-        fun sentences(text: String, fit: (String) -> Boolean): List<String> = text.split(SENTENCE_END).filter { it.isNotBlank() }
-            .flatMap { cut(it.trim(), fit) }
-            .map { line -> FIRST_LETTER.replace(line) { it.value.uppercase() }.let { if (it.last().isLetterOrDigit()) "$it." else it } }
-
-        private fun cut(text: String, fit: (String) -> Boolean): List<String> {
-            if (fit(text)) return listOf(text)
-            val middle = text.length / 2
-            val at = Regex("[,;:] ").findAll(text).map { it.range.last }.minByOrNull { kotlin.math.abs(it - middle) }
-                ?: text.indices.filter { text[it] == ' ' }.minByOrNull { kotlin.math.abs(it - middle) }
-                ?: return listOf(text)
-            return cut(text.take(at).trim(), fit) + cut(text.substring(at).trim(), fit)
-        }
-
-        private val FIRST_LETTER = Regex("^[¿¡]?\\p{Ll}")
-        private val SENTENCE_END = Regex("(?<=[.!?…])\\s+|\n+")
     }
 }

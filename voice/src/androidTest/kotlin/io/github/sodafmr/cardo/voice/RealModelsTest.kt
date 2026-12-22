@@ -7,7 +7,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.sodafmr.cardo.voice.audio.AudioSource
 import io.github.sodafmr.cardo.voice.audio.SAMPLE_RATE
-import io.github.sodafmr.cardo.voice.engine.PocketVoice
 import io.github.sodafmr.cardo.voice.speaker.SpeakerProfile
 import io.github.sodafmr.cardo.voice.speaker.SpeakerProfileStore
 import io.github.sodafmr.cardo.voice.speaker.StoredProfile
@@ -39,8 +38,7 @@ class RealModelsTest {
 
     /** Speech at 16 kHz with a second of quiet before and two after it. */
     private fun say(language: VoiceLanguage, vararg texts: String): List<FloatArray> {
-        val folder = "voice/${language.tag}"
-        return PocketVoice(context.assets, language, "$folder/speech", "$folder/voice.bin").use { voice ->
+        return VoiceModels.voiceModel(context.assets, language).use { voice ->
             texts.map { text ->
                 val pieces = ArrayList<FloatArray>()
                 val start = SystemClock.elapsedRealtime()
@@ -54,9 +52,11 @@ class RealModelsTest {
                 val took = (SystemClock.elapsedRealtime() - start) / 1000f
                 Log.i(TAG, "${language.tag} voice: first audio $first ms, $seconds s of speech in $took s")
                 assertTrue("$seconds s for '$text'", seconds > 0.5f && seconds < 0.15f * text.length + 2)
-                val out = FloatArray(3 * SAMPLE_RATE + audio.size * 2 / 3 - 1)
-                for (i in 0 until audio.size * 2 / 3 - 1) {
-                    val at = i * 1.5f
+                val step = voice.sampleRate / SAMPLE_RATE.toFloat()
+                val length = (audio.size / step).toInt() - 1
+                val out = FloatArray(3 * SAMPLE_RATE + length)
+                for (i in 0 until length) {
+                    val at = i * step
                     out[SAMPLE_RATE + i] = audio[at.toInt()] + (at - at.toInt()) * (audio[at.toInt() + 1] - audio[at.toInt()])
                 }
                 out

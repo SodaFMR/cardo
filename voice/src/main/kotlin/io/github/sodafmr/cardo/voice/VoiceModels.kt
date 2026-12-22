@@ -5,14 +5,18 @@ import android.content.res.AssetManager
 import com.k2fsa.sherpa.onnx.OfflineModelConfig
 import com.k2fsa.sherpa.onnx.OfflineTransducerModelConfig
 import io.github.sodafmr.cardo.voice.engine.OnnxWakeWordDetector
+import io.github.sodafmr.cardo.voice.engine.PiperVoice
 import io.github.sodafmr.cardo.voice.engine.PocketVoice
 import io.github.sodafmr.cardo.voice.engine.RereadingRecognizer
 import io.github.sodafmr.cardo.voice.engine.Sensitivity
 import io.github.sodafmr.cardo.voice.engine.SherpaSpeakerEmbedder
 import io.github.sodafmr.cardo.voice.engine.SileroEndpointDetector
+import io.github.sodafmr.cardo.voice.engine.SpanishPhonemes
 import io.github.sodafmr.cardo.voice.engine.SpeakerEmbedder
 import io.github.sodafmr.cardo.voice.engine.SpeakingVoice
 import io.github.sodafmr.cardo.voice.engine.SpeechRecognizer
+import io.github.sodafmr.cardo.voice.engine.SpokenText
+import io.github.sodafmr.cardo.voice.engine.VoiceModel
 import io.github.sodafmr.cardo.voice.engine.WakeThresholds
 import io.github.sodafmr.cardo.voice.engine.WakeWordDetector
 import kotlinx.coroutines.CoroutineDispatcher
@@ -87,11 +91,21 @@ class VoiceModels(context: Context, val language: VoiceLanguage) : ListeningEngi
             mapOf(Sensitivity.LOW to low, Sensitivity.NORMAL to normal, Sensitivity.HIGH to high)
                 .mapValues { (_, pair) -> WakeThresholds(pair.first, pair.second) }
 
+        /** The Spanish voice was recorded lower than the English one. */
+        private const val SPANISH_GAIN = 1.6f
+
         /** Cardo's voice in [language]. The model loads on the first use and runs on [dispatcher]. */
         fun speakingVoice(context: Context, language: VoiceLanguage, dispatcher: CoroutineDispatcher): SpeakingVoice {
             val assets = context.applicationContext.assets
+            return SpeakingVoice(dispatcher) { voiceModel(assets, language) }
+        }
+
+        internal fun voiceModel(assets: AssetManager, language: VoiceLanguage): VoiceModel {
             val folder = "$ROOT/${language.tag}"
-            return SpeakingVoice(dispatcher) { PocketVoice(assets, language, "$folder/speech", "$folder/voice.bin") }
+            return when (language) {
+                VoiceLanguage.EN -> PocketVoice(assets, language, "$folder/speech", "$folder/voice.bin")
+                VoiceLanguage.ES -> PiperVoice(assets, "$folder/speech/voice.onnx", SpokenText(language)::of, SpanishPhonemes::of, SPANISH_GAIN)
+            }
         }
     }
 }
