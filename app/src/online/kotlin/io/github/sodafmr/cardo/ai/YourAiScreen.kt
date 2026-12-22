@@ -5,7 +5,6 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
-import android.net.Uri
 import android.view.WindowManager
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -65,6 +64,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import io.github.sodafmr.cardo.CardoApp
 import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.net.NetMode
@@ -225,7 +225,7 @@ internal fun YourAiScreen(app: CardoApp, ai: CardoAi, onBack: () -> Unit) {
 
             override fun openPage(url: String) {
                 try {
-                    activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                    activity.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
                 } catch (_: ActivityNotFoundException) {
                     // A phone without a browser cannot show the page.
                 }
@@ -371,6 +371,7 @@ private fun troubleOf(failed: Connecting.Failed): String {
             AiFailure.LIMIT_REACHED -> stringResource(R.string.ai_trouble_limit, who)
             else -> stringResource(R.string.ai_failed_other, who)
         }
+        null -> stringResource(R.string.ai_failed_no_browser)
         is SignIn.Done, SignIn.Cancelled -> ""
     }
 }
@@ -656,7 +657,7 @@ private fun TextTile(title: String?, body: String, shape: Shape) {
 private fun LinkTile(title: String, page: String, shape: Shape, calls: YourAiCalls, modifier: Modifier = Modifier) =
     ActionTile(CardoIcons.Link, title, hostOf(page), shape, { calls.openPage(page) }, modifier, trailing = CardoIcons.OpenInNew)
 
-private fun hostOf(page: String): String = Uri.parse(page).host.orEmpty()
+private fun hostOf(page: String): String = page.toUri().host.orEmpty()
 
 @Composable
 private fun whole(number: Long): String = NumberFormat.getIntegerInstance(numbers()).format(number)

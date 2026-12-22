@@ -313,7 +313,7 @@ class AiAccountTest {
     @Test
     fun `endless noise without an answer is closed too`() {
         val account = plan()
-        for (noise in listOf("x".repeat(8_000), ": comment\n", "data: {\"type\":\"response.in_progress\"}\n\n")) {
+        for (noise in listOf("x".repeat(8_000), ": comment\n", "data: {\"type\":\"response.in_progress\"}\n\n", "data: {\"a\":" + "[".repeat(200_000) + "\n\n")) {
             server.forget("/v1/responses")
             server.on("/v1/responses", Stream(generateSequence { noise }))
             assertEquals(noise.take(12), listOf(AiEvent.Failed(AiFailure.BAD_ANSWER)), ask(account))

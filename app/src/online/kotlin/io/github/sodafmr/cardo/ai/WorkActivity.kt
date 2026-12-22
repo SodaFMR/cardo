@@ -1,5 +1,6 @@
 package io.github.sodafmr.cardo.ai
 
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -35,8 +36,19 @@ class WorkActivity : ComponentActivity() {
                 finish()
             }
             // After the app was closed by Android there is nothing left to save.
-            else -> ai?.document?.let { place.launch(fileName(it.title)) } ?: finish()
+            else -> ai?.document?.let { choosePlace(it.title) } ?: finish()
         }
+    }
+
+    private fun choosePlace(title: String) = try {
+        place.launch(fileName(title))
+    } catch (_: ActivityNotFoundException) {
+        tell(saved = false)
+    }
+
+    private fun tell(saved: Boolean) {
+        Toast.makeText(app, AppLanguage.words(app, app.prefs.value?.lang ?: Lang.EN).getString(if (saved) R.string.ai_saved else R.string.ai_not_saved), Toast.LENGTH_SHORT).show()
+        finish()
     }
 
     private fun write(uri: Uri) {
@@ -52,10 +64,7 @@ class WorkActivity : ComponentActivity() {
                 }
             }
             if (done) ai?.document = null
-            withContext(Dispatchers.Main) {
-                Toast.makeText(app, AppLanguage.words(app, app.prefs.value?.lang ?: Lang.EN).getString(if (done) R.string.ai_saved else R.string.ai_not_saved), Toast.LENGTH_SHORT).show()
-                finish()
-            }
+            withContext(Dispatchers.Main) { tell(done) }
         }
     }
 

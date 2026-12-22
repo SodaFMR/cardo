@@ -24,8 +24,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import org.json.JSONException
-import org.json.JSONObject
 
 internal sealed interface WorkState {
     /** The AI has written [characters] until now; 0 while it thinks. */
@@ -168,11 +166,7 @@ internal class Workshop(
         return WorkState.Failed(null)
     }
 
-    private fun html(event: AiEvent.Proposed): String? = try {
-        (JSONObject(event.arguments).opt("html") as? String)?.takeIf { it.isNotBlank() }
-    } catch (_: JSONException) {
-        null
-    }
+    private fun html(event: AiEvent.Proposed): String? = (arguments(event.arguments)?.opt("html") as? String)?.takeIf { it.isNotBlank() }
 
     companion object {
         /** How often the AI may correct what Cardo refused. */

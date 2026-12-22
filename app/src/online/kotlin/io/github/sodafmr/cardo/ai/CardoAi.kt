@@ -1,13 +1,15 @@
 package io.github.sodafmr.cardo.ai
 
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
-import android.net.Uri
 import android.os.Bundle
 import android.os.SystemClock
 import androidx.compose.runtime.Composable
+import androidx.core.content.edit
 import androidx.core.graphics.scale
+import androidx.core.net.toUri
 import io.github.sodafmr.cardo.CardoApp
 import io.github.sodafmr.cardo.MainActivity
 import io.github.sodafmr.cardo.R
@@ -53,7 +55,8 @@ internal sealed interface Connecting {
     /** The provider is asked whether a key works. */
     data class Checking(override val provider: Provider) : Connecting
 
-    data class Failed(override val provider: Provider, val result: SignIn) : Connecting
+    /** Without a [result] the phone has no browser to sign in with. */
+    data class Failed(override val provider: Provider, val result: SignIn?) : Connecting
 }
 
 /** The user's own AI in the app that can go online: the account, the conversation and the work it does. */
@@ -113,12 +116,20 @@ internal class CardoAi(private val app: CardoApp) : YourAi, TalkPhone {
     /** Opens the browser with [browse] and waits for the user to come back. */
     fun connect(provider: Provider, browse: (String) -> Unit) = connect(Connecting.InBrowser(provider)) {
         val words = AppLanguage.words(app, lang)
-        account.signIn(provider, browse) { done -> page(words.getString(if (done) R.string.ai_page_done else R.string.ai_page_failed)) }.also { comeBack() }
+        var answered = false
+        try {
+            account.signIn(provider, browse) { done ->
+                answered = true
+                page(words.getString(if (done) R.string.ai_page_done else R.string.ai_page_failed))
+            }.also { if (answered) comeBack() }
+        } catch (_: ActivityNotFoundException) {
+            null
+        }
     }
 
     fun connect(provider: Provider, key: Secret) = connect(Connecting.Checking(provider)) { account.useKey(provider, key) }
 
-    private fun connect(first: Connecting, run: suspend () -> SignIn) {
+    private fun connect(first: Connecting, run: suspend () -> SignIn?) {
         val before = job
         job = app.scope.launch {
             // The one before clears up after itself, and that must not touch this one.
@@ -166,7 +177,7 @@ internal class CardoAi(private val app: CardoApp) : YourAi, TalkPhone {
      * tabs opens it as any other page.
      */
     fun browser(address: String): Intent =
-        Intent(Intent.ACTION_VIEW, Uri.parse(address)).putExtras(Bundle().apply { putBinder("android.support.customtabs.extra.SESSION", null) })
+        Intent(Intent.ACTION_VIEW, address.toUri()).putExtras(Bundle().apply { putBinder("android.support.customtabs.extra.SESSION", null) })
 
     /** From the browser back to Cardo, which is under it. */
     private fun comeBack() = app.startActivity(
@@ -182,14 +193,14 @@ internal class CardoAi(private val app: CardoApp) : YourAi, TalkPhone {
 
     override var dotAddress: String?
         get() = saved.getString(DOT, null)
-        set(value) = saved.edit().putString(DOT, value).apply()
+        set(value) = saved.edit { putString(DOT, value) }
 
     override val dotApp: String get() = app.appLabel(DOT_APP)
 
     /** The user has read that their plan pays. */
     var knowsWhoPays: Boolean
         get() = saved.getBoolean(KNOWS, false)
-        set(value) = saved.edit().putBoolean(KNOWS, value).apply()
+        set(value) = saved.edit { putBoolean(KNOWS, value) }
 
     override fun ask(request: AiRequest): Flow<AiEvent> {
         var from = 0L
@@ -221,7 +232,7 @@ internal class CardoAi(private val app: CardoApp) : YourAi, TalkPhone {
 
     override fun openAccount(stage: Stage) = stage.leaveFor(screen(app))
 
-    override fun openLink(stage: Stage, url: String) = stage.leaveFor(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+    override fun openLink(stage: Stage, url: String) = stage.leaveFor(Intent(Intent.ACTION_VIEW, url.toUri()))
 
     override fun save(stage: Stage, title: String, text: String) {
         document = Document(title, text)

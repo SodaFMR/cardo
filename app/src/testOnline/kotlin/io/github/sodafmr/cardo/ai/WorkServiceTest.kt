@@ -1,6 +1,7 @@
 package io.github.sodafmr.cardo.ai
 
 import android.app.Notification
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Looper
@@ -47,7 +48,10 @@ class WorkServiceTest {
     }
 
     @After
-    fun stop() = ai.cancelConnecting()
+    fun stop() {
+        ai.cancelConnecting()
+        ai.forgetFailure()
+    }
 
     @Test
     fun signingInIsShownAndItsButtonEndsIt() {
@@ -70,6 +74,12 @@ class WorkServiceTest {
     fun withNothingToDoItEndsAtOnce() {
         controller.create().startCommand(0, 1)
         until("the service ends") { shadowOf(controller.get()).isStoppedBySelf }
+    }
+
+    @Test
+    fun aPhoneWithoutABrowserIsToldSo() {
+        ai.connect(Provider.CHATGPT) { throw ActivityNotFoundException() }
+        until("it fails") { ai.connecting.value == Connecting.Failed(Provider.CHATGPT, null) }
     }
 
     @Test

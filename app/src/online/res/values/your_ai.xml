@@ -129,6 +129,7 @@
     <string name="ai_failed_refused">%1$s doesn’t accept this key.</string>
     <string name="ai_failed_no_permission">You signed in but didn’t let Cardo use your plan, so nothing is connected.</string>
     <string name="ai_failed_not_trusted">The answer didn’t come from %1$s as it should, so Cardo dropped it. Try again.</string>
+    <string name="ai_failed_no_browser">This phone has no browser to sign in with.</string>
     <string name="ai_failed_other">%1$s didn’t complete the connection. Try again in a while.</string>
     <string name="ai_ended">The connection has ended</string>
     <string name="ai_ended_body">%1$s no longer accepts it. Connect again to go on.</string>

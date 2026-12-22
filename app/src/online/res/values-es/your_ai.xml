@@ -129,6 +129,7 @@
     <string name="ai_failed_refused">%1$s no acepta esta clave.</string>
     <string name="ai_failed_no_permission">Has entrado, pero no has dejado que Cardo use tu plan, así que no hay nada conectado.</string>
     <string name="ai_failed_not_trusted">La respuesta no ha llegado de %1$s como debería y Cardo la ha descartado. Prueba otra vez.</string>
+    <string name="ai_failed_no_browser">Este teléfono no tiene un navegador para iniciar sesión.</string>
     <string name="ai_failed_other">%1$s no ha completado la conexión. Prueba otra vez dentro de un rato.</string>
     <string name="ai_ended">La conexión ha terminado</string>
     <string name="ai_ended_body">%1$s ya no la acepta. Conéctala de nuevo para seguir.</string>

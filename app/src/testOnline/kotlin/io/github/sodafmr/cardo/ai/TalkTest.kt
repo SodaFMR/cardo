@@ -304,6 +304,7 @@ class TalkTest {
         val stage = stage()
         phone.answers(
             text("Done."), proposed("send_money", """{"to":"x"}"""), proposed("run_command", "{}"), note, note, proposed("create_note", "{broken"), proposed("create_note", """{"text":"x","also":"y"}"""),
+            proposed("create_note", """{"text":""" + "[".repeat(200_000)),
             proposed("set_timer", """{"seconds":-5}"""), proposed("set_timer", """{"seconds":"60"}"""), proposed("set_alarm", """{"time":"25:00"}"""),
             proposed("create_reminder", """{"task":"Old","at":"2020-01-01T10:00"}"""), proposed("create_event", """{"title":"Far","start":"2099-01-01T10:00"}"""), DONE,
         )

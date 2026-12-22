@@ -71,6 +71,9 @@ internal fun jsonOrNull(text: String): JSONObject? =
         JSONObject(text)
     } catch (_: JSONException) {
         null
+    } catch (_: StackOverflowError) {
+        // Thousands of brackets inside each other. No provider writes that.
+        null
     }
 
 /**

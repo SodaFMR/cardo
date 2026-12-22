@@ -150,7 +150,7 @@ internal enum class Tool(val definition: AiTool, val read: Arguments.() -> Propo
         fun read(name: String, json: String, offered: Collection<Tool>, now: LocalDateTime): Proposal? {
             val tool = offered.firstOrNull { it.definition.name == name } ?: return null
             return try {
-                Arguments(JSONObject(json), now).run { tool.read(this).also { nothingElse() } }
+                Arguments(arguments(json) ?: return null, now).run { tool.read(this).also { nothingElse() } }
             } catch (_: JSONException) {
                 null
             } catch (_: Unfit) {
@@ -158,6 +158,15 @@ internal enum class Tool(val definition: AiTool, val read: Arguments.() -> Propo
             }
         }
     }
+}
+
+/** What the AI wrote for a tool; null when it is not JSON, or so deep inside itself that it cannot be read. */
+internal fun arguments(json: String): JSONObject? = try {
+    JSONObject(json)
+} catch (_: JSONException) {
+    null
+} catch (_: StackOverflowError) {
+    null
 }
 
 private const val DAYS = """{"type":"array","items":{"type":"string","enum":["mon","tue","wed","thu","fri","sat","sun"]},"description":"The days it repeats."}"""
