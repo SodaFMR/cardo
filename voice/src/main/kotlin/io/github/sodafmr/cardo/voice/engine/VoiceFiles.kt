@@ -1,10 +1,17 @@
 package io.github.sodafmr.cardo.voice.engine
 
+import ai.onnxruntime.OrtEnvironment
 import ai.onnxruntime.OrtSession
 import android.content.res.AssetManager
 import java.io.FileInputStream
 import java.nio.ByteBuffer
 import java.nio.channels.FileChannel
+
+/**
+ * ONNX Runtime with its usage reports turned off. The app also removes the component that would send them, so nothing leaves the phone
+ * even if one of the two fails.
+ */
+internal fun onnxRuntime(): OrtEnvironment = OrtEnvironment.getEnvironment().apply { setTelemetry(false) }
 
 /** A file that is not compressed in the APK, outside the memory of the virtual machine. */
 internal fun readInPlace(assets: AssetManager, path: String): ByteBuffer = assets.openFd(path).use { fd ->

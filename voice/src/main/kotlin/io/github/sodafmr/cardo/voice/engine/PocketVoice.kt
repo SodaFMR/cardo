@@ -1,7 +1,6 @@
 package io.github.sodafmr.cardo.voice.engine
 
 import ai.onnxruntime.OnnxTensor
-import ai.onnxruntime.OrtEnvironment
 import ai.onnxruntime.OrtSession
 import android.content.res.AssetManager
 import android.util.Half
@@ -23,7 +22,7 @@ import kotlin.math.sqrt
  * [folder] holds the published files of one language. They are read in place, so they must not be compressed in the APK.
  */
 class PocketVoice(assets: AssetManager, language: VoiceLanguage, folder: String, voice: String, threads: Int = 2) : VoiceModel {
-    private val env = OrtEnvironment.getEnvironment()
+    private val env = onnxRuntime()
     private val opened = ArrayList<AutoCloseable>()
     private val about = JSONObject(assets.open("$folder/bundle.json").use { it.readBytes() }.decodeToString())
     private val tokenizer = PieceTokenizer(assets.open("$folder/tokenizer.model").use { it.readBytes() })

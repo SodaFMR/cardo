@@ -1,7 +1,6 @@
 package io.github.sodafmr.cardo.voice.engine
 
 import ai.onnxruntime.OnnxTensor
-import ai.onnxruntime.OrtEnvironment
 import ai.onnxruntime.OrtSession
 import io.github.sodafmr.cardo.voice.audio.SAMPLE_RATE
 import java.nio.ByteBuffer
@@ -24,7 +23,7 @@ class OnnxWakeWordDetector(
     override var sensitivity = Sensitivity.NORMAL
     override var bareName = false
 
-    private val env = OrtEnvironment.getEnvironment()
+    private val env = onnxRuntime()
     private val session = OrtSession.SessionOptions().use { options ->
         options.setIntraOpNumThreads(1)
         options.setInterOpNumThreads(1)

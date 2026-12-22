@@ -1,7 +1,6 @@
 package io.github.sodafmr.cardo.voice.engine
 
 import ai.onnxruntime.OnnxTensor
-import ai.onnxruntime.OrtEnvironment
 import ai.onnxruntime.OrtSession
 import android.content.res.AssetManager
 import org.json.JSONObject
@@ -24,7 +23,7 @@ class PiperVoice(
     private val gain: Float = 1f,
     threads: Int = 2,
 ) : VoiceModel {
-    private val env = OrtEnvironment.getEnvironment()
+    private val env = onnxRuntime()
     private val symbols: PiperSymbols
     private val scales: FloatArray
     private val planner: OrtSession
