@@ -588,7 +588,7 @@
     <string name="licenses_show_text">Show the license text</string>
     <string name="licenses_hide_text">Hide the license text</string>
     <string name="licenses_data_title">Data</string>
-    <string name="licenses_software_title">Software</string>
+    <string name="licenses_software_title">Software and models</string>
     <string name="licenses_software_note">Tap one to read its license.</string>
     <string name="source_ecb">European Central Bank</string>
     <string name="credit_geonames_use">The names and coordinates of the cities Cardo knows. They come with the app.</string>

@@ -113,7 +113,7 @@ fi
 # 3-4. Build, unsigned. Gradle and its plugins never see the key.
 echo "Building Cardo $version (versionCode $version_code)"
 # assembleRelease runs the privacy checks of both apps, before and after packaging.
-./gradlew clean :app:assembleRelease \
+./gradlew --no-daemon clean :app:assembleRelease \
     -PcardoVersionName="$version" -PcardoVersionCode="$version_code"
 
 mkdir -p dist
