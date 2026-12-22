@@ -291,6 +291,6 @@ class CardoVoicePipelineTest {
         const val TIMER = 0.2f
         const val OTHER = 0.3f
         const val NOISE = 0.4f
-        val WORDS = mapOf(PHRASE to "Hey Cardo,", TIMER to "set a timer", OTHER to "hey Ricardo")
+        val WORDS = mapOf(PHRASE to "Hey Cardo,", TIMER to "set a timer", OTHER to "hey Robert")
     }
 }

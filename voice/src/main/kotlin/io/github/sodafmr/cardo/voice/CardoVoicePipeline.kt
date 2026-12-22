@@ -285,9 +285,9 @@ class CardoVoicePipeline(
         }
     }
 
-    /** What [text] asks for, or null while the expected wake phrase is missing. */
+    /** What [text] asks for, or null while the expected wake phrase is missing. A doubtful hit needs clearer words. */
     private fun command(c: Capture, text: String): String? =
-        if (c.expectsPhrase) engines.wakeText.command(text, engines.wake.bareName) else text.trim()
+        if (c.expectsPhrase) engines.wakeText.command(text, engines.wake.bareName, sure = c.shown) else text.trim()
 
     /** The user stopped talking. With words this is the command; with only the wake phrase, keep listening for one. */
     private fun end(c: Capture, cut: Boolean) {
