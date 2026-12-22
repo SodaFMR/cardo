@@ -1,5 +1,6 @@
 package io.github.sodafmr.cardo.creations.box
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.net.Uri
 import android.webkit.WebResourceResponse
@@ -31,6 +32,8 @@ internal class BoxPage(
 
     private val policy = if (Wall.POLICY in walls) POLICY.replace("SELF/", address) else null
 
+    // The font is read as the file it is.
+    @SuppressLint("ResourceType")
     fun answer(method: String, url: Uri): WebResourceResponse {
         if (method != "GET") return refused()
         return when (url.toString()) {

@@ -26,6 +26,13 @@ class BoxScreenshotTest {
     @Test fun barEnLight() = shot("bar_en_light", "Cleaning rota", null)
     @Config(qualifiers = Devices.PHONE_ES) @Test fun barEsDark() = shot("bar_es_dark", "Medicinas de la abuela y sus horarios", null, dark = true)
     @Config(qualifiers = Devices.PHONE_ES, fontScale = 2f) @Test fun barFont200() = shot("bar_font200_es_light", "Turnos de limpieza", null)
+    @Config(qualifiers = Devices.PHONE_ES) @Test fun openingEsLight() {
+        rule.mainClock.autoAdvance = false
+        rule.themed { BoxScreen("Dados", false, null, null, {}, {}, {}) { Box(it) } }
+        rule.mainClock.advanceTimeBy(1_500)
+        rule.record("creations", "CreationWindow", "opening_es_light")
+    }
+
     @Test fun stuckEnLight() = shot("stuck_en_light", "Cleaning rota", Trouble.STUCK, before = 3)
     @Config(qualifiers = Devices.PHONE_ES) @Test fun stuckEsDark() = shot("stuck_es_dark", "Turnos de limpieza", Trouble.STUCK, before = 3, dark = true)
     @Config(qualifiers = Devices.PHONE_ES, fontScale = 2f) @Test fun stuckFont200() = shot("stuck_font200_es_light", "Medicinas de la abuela", Trouble.STUCK, before = 3)

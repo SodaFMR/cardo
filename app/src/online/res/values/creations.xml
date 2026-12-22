@@ -2,6 +2,7 @@
 <resources>
     <!-- The window of a creation -->
     <string name="creation_kind">A creation in Cardo</string>
+    <string name="creation_opening">Opening…</string>
     <string name="creation_more">More options</string>
     <string name="creation_before">Go back to version %1$d</string>
     <string name="creation_before_body">What it has saved stays as it is</string>
@@ -20,7 +21,6 @@
 
     <!-- The list -->
     <string name="creations_title">Creations</string>
-    <string name="creations_yours">Yours</string>
     <string name="creations_samples">Samples</string>
     <string name="creations_none">You have none of your own yet. Change a sample, add one from a file, or ask your AI for one if you have connected it.</string>
     <string name="creations_open_file">Add from a file</string>

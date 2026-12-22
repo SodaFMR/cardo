@@ -11,6 +11,7 @@ import android.os.Handler
 import android.os.HandlerThread
 import android.os.Looper
 import android.os.Message
+import android.os.SystemClock
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
@@ -60,8 +61,9 @@ internal enum class Wall {
  * One creation running: the view that shows it and the one way out of it, [Bridge]. Everything else a browser can do is
  * off.
  *
- * @param onReady the page has been read to its end.
- * @param onGone the engine's process ended, by itself or because the phone needed the memory. The box is of no more use.
+ * @param onReady the page has been read to its end and can be drawn. It may be said twice.
+ * @param onGone the engine's process ended and the box is of no more use. True when Cardo ended it because of another
+ * creation, since all that are open share that process, and false when it failed or the phone needed the memory.
  */
 @SuppressLint("ViewConstructor")
 internal class Box(
@@ -69,9 +71,9 @@ internal class Box(
     private val page: BoxPage,
     door: Door,
     private val onReady: () -> Unit,
-    private val onGone: () -> Unit,
+    private val onGone: (forAnother: Boolean) -> Unit,
     private val walls: Set<Wall> = Wall.All,
-    now: () -> Long = android.os.SystemClock::uptimeMillis,
+    now: () -> Long = SystemClock::uptimeMillis,
 ) {
     private val taps = Taps(now)
     private val bridge = Bridge(door, taps, now)
@@ -101,13 +103,16 @@ internal class Box(
     /** Closes the sheet the page has open, if it has one, and says whether it did. A page can lie about it. */
     fun closeDialog(answer: (Boolean) -> Unit) = view.evaluateJavascript(CLOSE_DIALOG) { if (!closed) answer(it == "true") }
 
-    fun close() {
+    /** With [stuck] it also ends the engine's process, where a page in an endless loop would go on after its view is gone. */
+    fun close(stuck: Boolean = false) {
         if (closed) return
         closed = true
         port?.close()
         reader.quitSafely()
-        // A page in an endless loop would go on in the background after its view is gone.
-        view.webViewRenderProcess?.terminate()
+        if (stuck) {
+            endedAt = SystemClock.uptimeMillis()
+            view.webViewRenderProcess?.terminate()
+        }
         view.destroy()
     }
 
@@ -165,11 +170,20 @@ internal class Box(
         override fun onPageFinished(view: WebView, url: String) {
             if (url != page.address) return
             connect()
+            // It is there when it can be drawn, a little after it has been read. An engine that never says so is not waited for.
+            val drawn = object : WebView.VisualStateCallback() {
+                override fun onComplete(requestId: Long) = shown()
+            }
+            view.postVisualStateCallback(0, drawn)
+            view.postDelayed(::shown, DRAWN_BY_MS)
+        }
+
+        private fun shown() {
             if (!closed) onReady()
         }
 
         override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
-            if (!closed) onGone()
+            if (!closed) onGone(SystemClock.uptimeMillis() - endedAt < OF_THE_SAME_END_MS)
             return true
         }
     }
@@ -262,6 +276,11 @@ internal class Box(
 
     companion object {
         private var prepared = false
+
+        /** When Cardo last ended the process of the engine. */
+        private var endedAt = -OF_THE_SAME_END_MS
+        private const val OF_THE_SAME_END_MS = 2_000L
+        private const val DRAWN_BY_MS = 1_000L
 
         /** Once in the process of the box, before the first page: a folder of its own for the engine, and nobody may look inside from a computer. */
         fun prepare() {

@@ -10,6 +10,8 @@ import android.os.Process
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.util.AndroidRuntimeException
+import android.view.View
+import android.view.ViewTreeObserver
 import android.view.WindowInsets
 import android.webkit.WebView
 import androidx.activity.ComponentActivity
@@ -35,6 +37,7 @@ import io.github.sodafmr.cardo.settings.SettingsRepository
 import io.github.sodafmr.cardo.ui.panel.cards.InLanguage
 import io.github.sodafmr.cardo.ui.theme.CardoTheme
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -61,6 +64,7 @@ class CreationActivity : ComponentActivity() {
     /** Questions to the page it has not answered. */
     private var unanswered = 0
     private var backAt = 0L
+    private var resting: Job? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // First of all, on the thread the engine will start its own from: they inherit the closed network.
@@ -80,6 +84,7 @@ class CreationActivity : ComponentActivity() {
                 }
             }
         }
+        drawWhenThereIsSomething()
         onBackPressedDispatcher.addCallback(this) { back() }
         lifecycleScope.launch {
             val read = withContext(Dispatchers.IO) { SettingsRepository(applicationContext).prefs.first() }
@@ -89,6 +94,31 @@ class CreationActivity : ComponentActivity() {
             launch { Creations.changes(applicationContext).collect { look() } }
             launch { watch() }
         }
+    }
+
+    /**
+     * The picture that Android shows while an app starts stays until the engine is there. The engine starts on this very
+     * thread, so a window drawn before would be empty and would not answer.
+     */
+    private fun drawWhenThereIsSomething() {
+        val content = findViewById<View>(android.R.id.content)
+        content.viewTreeObserver.addOnPreDrawListener(
+            object : ViewTreeObserver.OnPreDrawListener {
+                override fun onPreDraw(): Boolean {
+                    val something = prefs != null && (box != null || trouble != null)
+                    if (something) content.viewTreeObserver.removeOnPreDrawListener(this)
+                    return something
+                }
+            },
+        )
+    }
+
+    /** Another creation is to be opened in this window. */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (Creations.idOf(intent) in listOf(null, id)) return
+        setIntent(intent)
+        recreate()
     }
 
     @Composable
@@ -106,20 +136,22 @@ class CreationActivity : ComponentActivity() {
         before = found.third
         title = name
         setTaskDescription(if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) ActivityManager.TaskDescription.Builder().setLabel(name).build() else ActivityManager.TaskDescription(name))
-        if (trouble == Trouble.PHONE || trouble == Trouble.ENGINE || found.first.version == version) return
+        // One that was deleted may be back, and then it opens although it is the same version.
+        if (trouble == Trouble.PHONE || trouble == Trouble.ENGINE || found.first.version == version && trouble != Trouble.GONE) return
         version = found.first.version
-        open(html)
+        trouble = null
+        if (seen()) open(html) else close()
     }
 
     private fun open(html: String) {
         val prefs = prefs ?: return
-        box?.close()
+        box?.close(stuck = unanswered > 1)
         ready = false
         trouble = null
         unanswered = 0
         val page = BoxPage(applicationContext, id, html, { store.data(id) }, AppLanguage.tag(prefs.lang), resources.configuration.fontScale)
         box = try {
-            Box(this, page, Hands(), onReady = { ready = true; unanswered = 0 }, onGone = { fail(Trouble.STOPPED) }).also { box ->
+            Box(this, page, Hands(), onReady = { ready = true; unanswered = 0 }, onGone = ::gone).also { box ->
                 // The screen already leaves room for the bars and the keyboard, and the engine would leave it once more.
                 box.view.setOnApplyWindowInsetsListener { _, _ -> WindowInsets.CONSUMED }
                 box.open()
@@ -128,13 +160,28 @@ class CreationActivity : ComponentActivity() {
             trouble = Trouble.ENGINE
             null
         }
+        work()
     }
 
-    private fun fail(why: Trouble) {
-        box?.close()
+    private fun close(stuck: Boolean = false) {
+        box?.close(stuck)
         box = null
-        trouble = why
     }
+
+    /** Out of sight it says nothing: it opens again when it is looked at, and if it fails then too, it is said then. */
+    private fun fail(why: Trouble) {
+        close(stuck = why == Trouble.STUCK)
+        if (seen() || why == Trouble.GONE) trouble = why
+    }
+
+    /** When it is because of another creation, it is nothing this one did, so it opens again. */
+    private fun gone(forAnother: Boolean) {
+        if (!forAnother || !seen()) return fail(Trouble.STOPPED)
+        close()
+        again()
+    }
+
+    private fun seen() = lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
 
     private fun again() {
         version = 0
@@ -185,16 +232,44 @@ class CreationActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        box?.view?.onResume()
+        inSight++
+        unanswered = 0
+        work()
+        if (version != 0 && box == null && trouble == null) again()
     }
 
     override fun onStop() {
-        box?.view?.onPause()
+        inSight--
+        rest()
         super.onStop()
     }
 
+    private fun work() {
+        resting?.cancel()
+        box?.view?.run {
+            onResume()
+            resumeTimers()
+        }
+    }
+
+    /**
+     * Out of sight it does nothing. The engine tells the page, which has a moment to save and to be quiet, and then its
+     * clock stops. That clock is one for all of the process, so it only stops when none of its windows is in sight. A page
+     * that goes on in some other way is closed a minute later, and opens again when it is looked at.
+     */
+    private fun rest() {
+        val box = box ?: return
+        box.view.onPause()
+        resting = lifecycleScope.launch {
+            delay(GOODBYE_MS)
+            if (inSight == 0) box.view.pauseTimers()
+            delay(OUT_OF_SIGHT_MS)
+            close()
+        }
+    }
+
     override fun onDestroy() {
-        box?.close()
+        box?.close(stuck = unanswered > 1)
         super.onDestroy()
         // The next creation starts with a new engine, and the memory of this one is free at once.
         windows--
@@ -215,7 +290,7 @@ class CreationActivity : ComponentActivity() {
         }
 
         override fun vibrate(milliseconds: Long) {
-            if (prefs?.haptics == true) getSystemService(Vibrator::class.java)?.vibrate(VibrationEffect.createOneShot(milliseconds, VibrationEffect.DEFAULT_AMPLITUDE))
+            if (prefs?.haptics == true && seen()) getSystemService(Vibrator::class.java)?.vibrate(VibrationEffect.createOneShot(milliseconds, VibrationEffect.DEFAULT_AMPLITUDE))
         }
 
         override fun share(text: String) = runOnUiThread {
@@ -231,14 +306,17 @@ class CreationActivity : ComponentActivity() {
     }
 
     private companion object {
-        /** How many of these windows there are in the process. Only the main thread counts. */
+        /** How many of these windows there are in the process, and how many are on the screen. Only the main thread counts. */
         var windows = 0
+        var inSight = 0
 
         const val BEAT_MS = 2_000L
         const val SLOW_BEAT_MS = 15_000L
         const val BEATS = 3
         const val BEATS_TO_OPEN = 7
         const val ANSWER_MS = 400L
+        const val GOODBYE_MS = 1_000L
+        const val OUT_OF_SIGHT_MS = 60_000L
         const val SECOND_PRESS_NS = 2_000_000_000L
 
         /** The first engine that draws the stylesheet as it is meant (`:has()` and `color-mix()`), of March 2023. */

@@ -13,6 +13,7 @@ import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.creations.box.CreationActivity
 import java.io.File
 import java.io.IOException
+import java.io.InputStream
 import java.time.Instant
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
@@ -93,7 +94,7 @@ internal class Creations(private val app: CardoApp) : CreationLibrary {
     suspend fun read(file: Uri): Incoming = io {
         try {
             val most = CreationCheck.MAX_HTML_BYTES + EXTRA_OF_FILE
-            val bytes = app.contentResolver.openInputStream(file)?.use { it.readNBytes(most + 1) } ?: return@io Incoming.Refused(Reason.UNREADABLE)
+            val bytes = app.contentResolver.openInputStream(file)?.use { start(it, most + 1) } ?: return@io Incoming.Refused(Reason.UNREADABLE)
             if (bytes.size > most) return@io Incoming.Refused(Reason.BIG)
             val page = CreationFile.read(bytes.decodeToString())
             when {
@@ -107,6 +108,18 @@ internal class Creations(private val app: CardoApp) : CreationLibrary {
         } catch (_: SecurityException) {
             Incoming.Refused(Reason.UNREADABLE)
         }
+    }
+
+    /** The first [size] bytes, or all of them if there are fewer. A file that never ends is not read to its end. */
+    private fun start(file: InputStream, size: Int): ByteArray {
+        val bytes = ByteArray(size)
+        var at = 0
+        while (at < size) {
+            val read = file.read(bytes, at, size - at)
+            if (read < 0) break
+            at += read
+        }
+        return bytes.copyOf(at)
     }
 
     private fun fileName(file: Uri): String? = app.contentResolver.query(file, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)

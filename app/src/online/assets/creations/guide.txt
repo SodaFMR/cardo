@@ -11,7 +11,7 @@ WHAT IT CAN USE
 - Sound: Web Audio, started in a tap. Pictures: inline SVG, <canvas> or data: addresses. No emoji as icons.
 
 WHAT DOES NOT EXIST
-There is no internet and no other page. The page is refused if it has outside addresses, frames, workers, imports, libraries, fetch, WebSocket, localStorage, cookies, eval, alert, confirm, prompt, links that leave the page or forms with an action. There is no camera, microphone, location, clipboard, notification or alarm, and the page stops when the user closes it. Never offer something that needs one of these. If the user asks for it, say so in your answer and make what can be made.
+There is no internet and no other page. The page is refused if it has outside addresses, frames, workers, imports, libraries, fetch, WebSocket, localStorage, cookies, eval, alert, confirm, prompt, links that leave the page or forms with an action. There is no camera, microphone, location, clipboard, notification or alarm. Out of sight the page and its sound stop, and a minute later it is closed. The next time it starts from what it saved. Never offer something that needs one of these. If the user asks for it, say so in your answer and make what can be made.
 
 THE LOOK
 Plain elements are already finished in light and dark, for any text size: headings, p, button, input, select, textarea, progress, <input type="checkbox"> (a switch), <input type="range">, <dialog> (a sheet at the foot of the screen, open it with showModal()). Give them no colours, shadows, borders or fonts of your own.

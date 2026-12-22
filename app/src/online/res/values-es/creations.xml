@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="creation_kind">Una creación en Cardo</string>
+    <string name="creation_opening">Abriendo…</string>
     <string name="creation_more">Más opciones</string>
     <string name="creation_before">Volver a la versión %1$d</string>
     <string name="creation_before_body">Lo que ha guardado se queda como está</string>
@@ -18,7 +19,6 @@
     <string name="creation_engine_body">Es la parte de Android que muestra las creaciones. En este móvil falta, está desactivada o es demasiado antigua. Puedes actualizarla en la tienda de aplicaciones.</string>
 
     <string name="creations_title">Creaciones</string>
-    <string name="creations_yours">Tuyas</string>
     <string name="creations_samples">Ejemplos</string>
     <string name="creations_none">Todavía no tienes ninguna tuya. Cambia un ejemplo, añade una desde un archivo o pídesela a tu IA si la has conectado.</string>
     <string name="creations_open_file">Añadir desde un archivo</string>

@@ -4,6 +4,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -25,8 +26,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -41,6 +44,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
 import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.creations.CreationIcons
 import io.github.sodafmr.cardo.ui.components.CROSSFADE_MS
@@ -53,6 +57,7 @@ import io.github.sodafmr.cardo.ui.components.cardoTile
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
 import io.github.sodafmr.cardo.ui.theme.CardoType
 import io.github.sodafmr.cardo.ui.theme.Space
+import kotlinx.coroutines.delay
 
 /** Why a creation is not running. */
 internal enum class Trouble {
@@ -103,6 +108,8 @@ internal fun BoxScreen(
         Row(
             Modifier
                 .testTag(BoxTags.BAR)
+                // Its shadow falls on the page, which is drawn after it.
+                .zIndex(1f)
                 .fillMaxWidth()
                 .cardoTile(RectangleShape)
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
@@ -121,14 +128,16 @@ internal fun BoxScreen(
         if (trouble == null) {
             // The page comes in when it is drawn, so the white of an engine that is starting is never seen.
             val shown by animateFloatAsState(if (ready) 1f else 0f, tween(CROSSFADE_MS), label = "page")
-            page(
-                Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-                    .windowInsetsPadding(sides)
-                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))
-                    .graphicsLayer { alpha = shown },
-            )
+            Box(Modifier.weight(1f).fillMaxWidth(), Alignment.Center) {
+                page(
+                    Modifier
+                        .fillMaxSize()
+                        .windowInsetsPadding(sides)
+                        .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))
+                        .graphicsLayer { alpha = shown },
+                )
+                if (!ready) Opening()
+            }
         } else {
             Broken(name, trouble, before, onBefore, onAgain, Modifier.weight(1f).windowInsetsPadding(sides))
         }
@@ -144,6 +153,19 @@ internal fun BoxScreen(
         }
     }
 }
+
+/** Said only when the engine takes its time to start, so that most of the time nobody sees it. */
+@Composable
+private fun Opening() {
+    var late by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay(OPENING_AFTER_MS)
+        late = true
+    }
+    if (late) Text(stringResource(R.string.creation_opening), style = CardoType.Body, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+private const val OPENING_AFTER_MS = 1_000L
 
 /** What there is instead of the page: what happened, and the way on. */
 @Composable

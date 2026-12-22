@@ -54,6 +54,24 @@
     }),
   });
 
+  // Nobody hears a creation that is out of sight.
+  const sounds = [];
+  let hushed = [];
+  if (window.AudioContext) {
+    window.AudioContext = window.webkitAudioContext = class AudioContext extends window.AudioContext {
+      constructor(...options) {
+        super(...options);
+        sounds.push(this);
+      }
+    };
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      hushed = sounds.filter((one) => one.state === 'running');
+      hushed.forEach((one) => one.suspend());
+    } else hushed.splice(0).forEach((one) => one.resume());
+  });
+
   // Asking for a random name is common and this page is not where browsers offer it.
   if (!crypto.randomUUID) {
     crypto.randomUUID = () => '10000000-1000-4000-8000-100000000000'.replace(/[018]/g,
