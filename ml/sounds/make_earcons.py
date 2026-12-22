@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
-"""Synthesize Cardo's two earcons (soft, warm chimes) as Ogg Vorbis.
+"""Synthesize every sound of Cardo as Ogg Vorbis: two earcons and the sounds of an alarm and a timer.
 
     python3 -m venv ~/.cache/cardo-earcons-venv && ~/.cache/cardo-earcons-venv/bin/pip install numpy soundfile
-    ~/.cache/cardo-earcons-venv/bin/python ml/sounds/make_earcons.py [out_dir]
+    ~/.cache/cardo-earcons-venv/bin/python ml/sounds/make_earcons.py 
 
-Default output: app/src/main/res/raw/cardo_wake.ogg and cardo_done.ogg.
+Output: cardo_wake.ogg and cardo_done.ogg in app/src/main/res/raw, alarm.ogg and timer.ogg in actions/src/main/res/raw.
 
 Each note is a sine with a few quiet harmonics (warmth) and one short, faintly inharmonic partial (a hint of
 bell), a 10 ms raised-cosine attack and an exponential decay. Peak is normalized to -3 dBFS.
 """
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -55,11 +54,23 @@ def done() -> np.ndarray:
     return normalize(mix(0.20, [(0.0, note(c6, 0.20, 0.05, 0.9)), (0.055, note(g6, 0.145, 0.045, 0.7))]))
 
 
+def alarm() -> np.ndarray:
+    """2.6 s that repeat while it rings: E major climbing to E6, once softly and once more firmly, then a breath."""
+    e5, gs5, b5, e6 = 659.26, 830.61, 987.77, 1318.51
+    climb = [(0.00, e5), (0.16, gs5), (0.32, b5), (0.48, e6)]
+    return normalize(mix(2.6, [(at + s, note(f, 1.0, 0.24, g)) for at, g in ((0.0, 0.65), (0.95, 1.0)) for s, f in climb]))
+
+
+def timer() -> np.ndarray:
+    """1.4 s that repeat while it rings: three quick taps on B5 and one on E6."""
+    b5, e6 = 987.77, 1318.51
+    return normalize(mix(1.4, [(0.00, note(b5, 0.3, 0.07)), (0.14, note(b5, 0.3, 0.07)), (0.28, note(b5, 0.3, 0.07)), (0.42, note(e6, 0.7, 0.17))]))
+
+
 def main() -> None:
-    out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / "app/src/main/res/raw"
-    out.mkdir(parents=True, exist_ok=True)
-    for name, y in (("cardo_wake", wake()), ("cardo_done", done())):
-        path = out / f"{name}.ogg"
+    root = Path(__file__).resolve().parents[2]
+    for module, name, y in (("app", "cardo_wake", wake()), ("app", "cardo_done", done()), ("actions", "alarm", alarm()), ("actions", "timer", timer())):
+        path = root / module / "src/main/res/raw" / f"{name}.ogg"
         sf.write(path, y.astype(np.float32), SR, format="OGG", subtype="VORBIS")
         rms = 20 * np.log10(np.sqrt(np.mean(y**2)))
         print(f"{path}: {len(y) / SR * 1000:.0f} ms, peak {20 * np.log10(np.max(np.abs(y))):.1f} dBFS, rms {rms:.1f} dBFS")
