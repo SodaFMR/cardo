@@ -1,13 +1,13 @@
-// Pollen: ragged clumps of fine grains crusting the top of the styles. Each clump is a camera-facing quad laid along
-// its style; the fragment shader fills it with grains.
+// Pollen: small clumps of grains crusting the top of the styles. Each clump is a camera-facing quad laid along its
+// style; the fragment shader draws the grains in it.
 
 layout(location = 0) in vec2 aCorner;  // -1..1
 
-uniform vec4 uGrain;  // clump half-width in style widths, clumps per style, grains across a clump
+uniform vec4 uGrain;  // clump half-width in style widths, clumps per style
 
-out vec2 vLocal;   // position in the clump, -1..1
-out vec2 vCell;    // position in grains
-out vec4 vShade;   // occlusion, random, level, swirl
+out vec2 vLocal;       // position in the clump, in clump half-widths, so grains stay round
+out vec4 vShade;       // occlusion, random, level, swirl
+flat out float vSeed;  // which clump
 
 void main() {
     int per = int(uGrain.y);
@@ -28,8 +28,8 @@ void main() {
     float seen = length(vt.xy);
     vec2 along = vt.xy / max(seen, 1e-3);
     vec2 across = vec2(-along.y, along.x);
-    // A closed bud shows no pollen yet.
-    // Clumps of every size, most of them small, clinging to one side of the style or the other.
+    // Clumps of every size, most of them small, clinging to one side of the style or the other. A closed bud and a
+    // style that has shed its pollen show none.
     float halfWidth = fl.width * uGrain.x * (0.40 + 1.25 * h2 * h2) * (1.0 - 0.25 * fl.f) * smoothstep(0.15, 0.8, fl.open)
         * step(0.001, fl.pollen);
     float halfLength = clamp(fl.pollen * fl.len / float(per) * 0.85 * seen, halfWidth, halfWidth * 1.7) * (0.8 + 0.5 * h3);
@@ -37,8 +37,8 @@ void main() {
     v.xy += along * aCorner.x * halfLength + across * aCorner.y * halfWidth;
     v.z += fl.width * 1.2;
 
-    vLocal = aCorner;
-    vCell = aCorner * vec2(halfLength, halfWidth) / (2.0 * halfWidth) * uGrain.z + vec2(h1, h2) * 64.0 + 8.0;
+    vLocal = aCorner * vec2(halfLength / max(halfWidth, 1e-5), 1.0);
     vShade = vec4(occlusionAt(c, s), h3, fl.level, fl.swirl);
+    vSeed = float(seed);
     gl_Position = toClip(v);
 }

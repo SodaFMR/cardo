@@ -1,56 +1,59 @@
+// Pollen grains: a handful of tiny lit spheres in each clump, soft at their edges, each with its own size and tone.
+
 in vec2 vLocal;
-in vec2 vCell;
 in vec4 vShade;
+flat in float vSeed;
 
 uniform vec4 uLook;   // glow, desaturate, brighten, alpha
 uniform vec4 uTint;   // cool (thinking), warm (speaking), current strength, level -> glow
 
 out vec4 fragColor;
 
-vec3 cell(vec2 p) {
-    ivec2 i = ivec2(floor(p));
-    uint h = uint(i.x) * 73856093U ^ uint(i.y) * 19349663U;
-    h ^= h >> 16;
-    h *= 0x7feb352dU;
-    h ^= h >> 15;
-    h *= 0x846ca68bU;
-    h ^= h >> 16;
-    return vec3(float(h & 1023U), float((h >> 10) & 1023U), float((h >> 20) & 1023U)) / 1023.0;
-}
+const int GRAINS = 7;
 
-// One layer of grains: xyz = normal of the grain under the pixel, w = its coverage.
-vec4 grains(vec2 p, float density) {
-    vec3 h = cell(p);
-    vec2 centre = 0.5 + (h.xy - 0.5) * 0.45;
-    float radius = 0.30 + 0.20 * h.z;
-    vec2 d = (fract(p) - centre) / radius;
-    float r2 = dot(d, d);
-    float there = step(1.0 - density, fract(h.z * 7.13 + h.x));
-    return vec4(d, sqrt(max(1.0 - r2, 0.0)), there * smoothstep(1.0, 0.55, r2));
+vec3 hash3(uint n) {
+    n ^= n >> 16;
+    n *= 0x7feb352dU;
+    n ^= n >> 15;
+    n *= 0x846ca68bU;
+    n ^= n >> 16;
+    return vec3(float(n & 1023U), float((n >> 10) & 1023U), float((n >> 20) & 1023U)) / 1023.0;
 }
 
 void main() {
-    // A soft crust in the middle of the clump, breaking up into stray grains towards its edge.
-    float r2 = dot(vLocal, vLocal);
-    float density = clamp(1.35 - r2 * 1.35, 0.0, 1.0);
-    vec4 a = grains(vCell, density);
-    vec4 b = grains(vCell * 1.37 + 19.7, density * 0.85);
-    vec4 g = a.w >= b.w ? a : b;
-    float crust = smoothstep(0.42, 0.0, r2);
-    g = vec4(mix(vec3(0.0, 0.0, 1.0), g.xyz, 0.75), max(g.w, crust * 0.72));
-    if (g.w < 0.02) discard;
+    float cover = 0.0;
+    vec3 normal = vec3(0.0, 0.0, 1.0);
+    float tone = 0.5;
+    uint seed = uint(vSeed) * 16U;
+    // A grain smaller than a pixel melts into a soft speck instead of flickering.
+    float pixel = fwidth(vLocal.y);
+    for (int i = 0; i < GRAINS; i++) {
+        vec3 h = hash3(seed + uint(i));
+        // Packed towards the middle of the clump, a few strays further out.
+        vec2 centre = (h.xy - 0.5) * vec2(1.7, 1.25) * (0.30 + 0.70 * h.z);
+        float radius = 0.20 + 0.24 * fract(h.z * 7.31);
+        vec2 d = (vLocal - centre) / radius;
+        float r = length(d);
+        float a = smoothstep(1.0, 1.0 - clamp(pixel / radius, 0.45, 1.0), r);
+        if (a > cover) {
+            cover = a;
+            normal = vec3(d, sqrt(max(1.0 - r * r, 0.0)));
+            tone = fract(h.x * 5.17 + h.y);
+        }
+    }
+    if (cover < 0.01) discard;
 
     vec3 key = normalize(vec3(-0.38, 0.52, 0.76));
-    float diffuse = clamp(dot(normalize(g.xyz), key) * 0.5 + 0.5, 0.0, 1.0);
+    float diffuse = clamp(dot(normalize(normal + vec3(0.0, 0.0, 0.25)), key) * 0.5 + 0.5, 0.0, 1.0);
     float occlusion = vShade.x;
-    vec3 white = mix(vec3(0.90, 0.82, 0.93), vec3(1.0, 0.985, 1.0), vShade.y);
-    vec3 color = white * (0.66 + 0.46 * diffuse) * mix(0.62, 1.0, occlusion);
+    vec3 white = mix(vec3(0.84, 0.74, 0.91), vec3(1.0, 0.985, 1.0), 0.30 * vShade.y + 0.70 * tone);
+    vec3 color = white * (0.60 + 0.52 * diffuse) * mix(0.62, 1.0, occlusion);
     color += vec3(0.30, 0.10, 0.34) * (1.0 - occlusion) * 0.30;
     color += vec3(0.20, 0.14, 0.22) * (vShade.z * uTint.w + vShade.w * 0.5);
     color = mix(color, color * vec3(0.80, 0.92, 1.0), uTint.x);
     color += (vec3(1.0) - color) * uLook.z * 0.3;
     float luma = dot(color, vec3(0.299, 0.587, 0.114));
     color = mix(color, vec3(luma), uLook.y);
-    float alpha = g.w * uLook.w;
+    float alpha = cover * uLook.w;
     fragColor = vec4(clamp(color, 0.0, 1.0) * alpha, alpha);
 }

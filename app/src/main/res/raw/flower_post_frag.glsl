@@ -17,5 +17,8 @@ void main() {
     // Whatever reaches the edge of the surface (a stray, a seed, the rising bud) fades out instead of being cut.
     vec2 e = abs(vUv - 0.5) * 2.0;
     float fade = smoothstep(1.0, 0.86, max(max(e.x, e.y), length(e) * 0.8));
-    fragColor = vec4(min(color, vec3(1.0)), alpha) * fade;
+    vec4 result = vec4(min(color, vec3(1.0)), alpha) * fade;
+    // Half a step of noise hides the bands an 8-bit surface would show in the halo; empty pixels stay empty.
+    float noise = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5;
+    fragColor = max(result + noise / 255.0 * step(0.5 / 255.0, result.a), 0.0);
 }
