@@ -85,15 +85,15 @@ class VoiceModels(context: Context, val language: VoiceLanguage) : ListeningEngi
             Sensitivity.HIGH to WakeThresholds(possible = 0.2f, certain = 0.9f),
         )
 
-        /** Cardo's voice in [language]. The model loads on the first use and runs on [dispatcher]. */
-        fun speakingVoice(context: Context, language: VoiceLanguage, dispatcher: CoroutineDispatcher): SpeakingVoice {
+        /** Cardo's voice in [language], of the [speaker] of each moment. The model loads on the first use and runs on [dispatcher]. */
+        fun speakingVoice(context: Context, language: VoiceLanguage, dispatcher: CoroutineDispatcher, speaker: () -> Speaker = { Speaker.WOMAN }): SpeakingVoice {
             val assets = context.applicationContext.assets
-            return SpeakingVoice(dispatcher) { voiceModel(assets, language) }
+            return SpeakingVoice(dispatcher, speaker) { voiceModel(assets, language, it) }
         }
 
-        internal fun voiceModel(assets: AssetManager, language: VoiceLanguage): VoiceModel {
+        internal fun voiceModel(assets: AssetManager, language: VoiceLanguage, speaker: Speaker = Speaker.WOMAN): VoiceModel {
             val folder = "$ROOT/${language.tag}"
-            return PocketVoice(assets, language, "$folder/speech", "$folder/voice.bin")
+            return PocketVoice(assets, language, "$folder/speech", "$folder/${speaker.name.lowercase()}.bin")
         }
     }
 }

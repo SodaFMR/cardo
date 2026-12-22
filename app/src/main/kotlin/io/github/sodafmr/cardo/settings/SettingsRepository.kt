@@ -6,6 +6,7 @@ import io.github.sodafmr.cardo.actions.SearchEngine
 import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.brain.schema.TemperatureUnit
 import io.github.sodafmr.cardo.system.CardoLog
+import io.github.sodafmr.cardo.voice.Speaker
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,8 +28,7 @@ private object Keys {
     const val SENSITIVITY = "sensitivity"
     const val BARE_WAKE_WORD = "bare_wake_word"
     const val ONLY_MY_VOICE = "only_my_voice"
-    const val VOICE_EN = "voice_en"
-    const val VOICE_ES = "voice_es"
+    const val SPEAKER = "speaker"
     const val SPEECH_RATE = "speech_rate"
     const val VOICE_FEEDBACK = "voice_feedback"
     const val EARCONS = "earcons"
@@ -63,8 +63,7 @@ private fun Map<String, *>.toCardoPrefs(): CardoPrefs {
         sensitivity = enumOrNull<SensitivityPref>(Keys.SENSITIVITY) ?: d.sensitivity,
         bareWakeWord = this[Keys.BARE_WAKE_WORD] as? Boolean ?: d.bareWakeWord,
         onlyMyVoice = this[Keys.ONLY_MY_VOICE] as? Boolean ?: d.onlyMyVoice,
-        voiceEn = this[Keys.VOICE_EN] as? String,
-        voiceEs = this[Keys.VOICE_ES] as? String,
+        speaker = enumOrNull<Speaker>(Keys.SPEAKER) ?: d.speaker,
         speechRate = this[Keys.SPEECH_RATE] as? Float ?: d.speechRate,
         voiceFeedback = enumOrNull<VoiceFeedback>(Keys.VOICE_FEEDBACK) ?: d.voiceFeedback,
         lockRules = LockGroup.entries.associateWith { group ->
@@ -95,8 +94,7 @@ private fun SharedPreferences.Editor.write(p: CardoPrefs) {
     putString(Keys.SENSITIVITY, p.sensitivity.name)
     putBoolean(Keys.BARE_WAKE_WORD, p.bareWakeWord)
     putBoolean(Keys.ONLY_MY_VOICE, p.onlyMyVoice)
-    putString(Keys.VOICE_EN, p.voiceEn)
-    putString(Keys.VOICE_ES, p.voiceEs)
+    putString(Keys.SPEAKER, p.speaker.name)
     putFloat(Keys.SPEECH_RATE, p.speechRate)
     putString(Keys.VOICE_FEEDBACK, p.voiceFeedback.name)
     for (group in LockGroup.entries) {

@@ -83,6 +83,7 @@ import io.github.sodafmr.cardo.ui.theme.CardoTheme
 import io.github.sodafmr.cardo.ui.theme.LocalReducedMotion
 import io.github.sodafmr.cardo.ui.theme.Motion
 import io.github.sodafmr.cardo.ui.voice.VoiceStepScreen
+import io.github.sodafmr.cardo.voice.Speaker
 import java.time.DayOfWeek
 import java.time.Duration
 import java.time.Instant
@@ -373,6 +374,11 @@ private fun Settings(app: CardoApp, prefs: CardoPrefs, phone: PhoneState, doors:
         override fun chooseMode(mode: NetMode) = if (mode == NetMode.YOUR_AI && !app.hasAccount) nav.go(SettingsRoutes.YOUR_AI) else decide(mode)
 
         override fun grant(permission: CardoPermission) = doors.asker.ask(permission)
+
+        override fun chooseSpeaker(speaker: Speaker, sample: String) {
+            app.update { it.copy(speaker = speaker) }
+            app.scope.launch { app.engine.voice.value?.speech?.speak(sample) }
+        }
 
         override fun chooseCarButton() = doors.chooseCarButton()
 

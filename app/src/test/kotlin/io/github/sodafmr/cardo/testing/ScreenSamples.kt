@@ -11,12 +11,11 @@ import io.github.sodafmr.cardo.brain.schema.TimerItem
 import io.github.sodafmr.cardo.ui.notes.NoteUi
 import io.github.sodafmr.cardo.ui.panel.PanelSamples
 import io.github.sodafmr.cardo.ui.settings.CalendarOption
-import io.github.sodafmr.cardo.ui.settings.VoiceOption
 import java.time.DayOfWeek
 import java.time.Duration
 import java.time.LocalTime
 
-/** Content for the app-screen tests and goldens: reminders, notes, voices and calendars around Tuesday 3 November 2026. */
+/** Content for the app-screen tests and goldens: reminders, notes and calendars around Tuesday 3 November 2026. */
 internal object ScreenSamples {
     val clock = PanelSamples.clock
 
@@ -78,11 +77,6 @@ internal object ScreenSamples {
         6,
         "Meeting notes: the first quarter goals are to ship the new onboarding, cut the start-up time in half, move the reminders to the new storage layer, write the migration guide for the beta testers, and set up the weekly review so nothing slips again. Remember to send the summary to everyone before Friday afternoon.",
         ago(1),
-    )
-
-    val voices = mapOf(
-        "en" to listOf(VoiceOption("en-us-1", "English (US), voice 1"), VoiceOption("en-us-2", "English (US), voice 2"), VoiceOption("en-gb-1", "English (UK), voice 1")),
-        "es" to listOf(VoiceOption("es-es-1", "Español (España), voz 1"), VoiceOption("es-es-2", "Español (España), voz 2"), VoiceOption("es-mx-1", "Español (México), voz 1")),
     )
 
     val calendars = listOf(CalendarOption(1, "Personal"), CalendarOption(2, "Work"), CalendarOption(3, "Family"))

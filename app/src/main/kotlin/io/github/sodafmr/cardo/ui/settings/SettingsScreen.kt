@@ -60,10 +60,8 @@ import io.github.sodafmr.cardo.ui.onboarding.languageName
 import io.github.sodafmr.cardo.ui.panel.cards.InLanguage
 import io.github.sodafmr.cardo.ui.theme.CardoType
 import io.github.sodafmr.cardo.ui.theme.Space
+import io.github.sodafmr.cardo.voice.Speaker
 import java.util.Locale
-
-/** A voice the phone's speech engine offers: [id] is what is stored in [CardoPrefs], [label] what the user reads. */
-data class VoiceOption(val id: String, val label: String)
 
 /** A writable calendar on the phone: [id] is the calendar's database id, [label] its display name. */
 data class CalendarOption(val id: Long, val label: String)
@@ -105,7 +103,6 @@ object SettingsRoutes {
  * @param mode what the user chose to let out of the phone, null while undecided.
  * @param voiceAvailable there is a voice engine to learn the owner's voice; without it the page is not offered.
  * @param voiceEnrolled a voiceprint is stored.
- * @param voices the speech voices of the chosen language.
  * @param calendars writable calendars to add events to.
  * @param musicApps installed apps that play music.
  * @param permissions live grant state; this screen reads `NOTIFICATION_ACCESS` and `CALENDAR`.
@@ -117,7 +114,6 @@ data class SettingsUiState(
     val mode: NetMode? = null,
     val voiceAvailable: Boolean = false,
     val voiceEnrolled: Boolean = false,
-    val voices: List<VoiceOption> = emptyList(),
     val calendars: List<CalendarOption> = emptyList(),
     val musicApps: List<AppOption> = emptyList(),
     val messageApps: List<AppOption> = emptyList(),
@@ -132,6 +128,9 @@ interface SettingsCallbacks {
     fun update(transform: (CardoPrefs) -> CardoPrefs)
 
     fun chooseMode(mode: NetMode)
+
+    /** Who speaks from now on. The host lets the user hear it, saying [sample]. */
+    fun chooseSpeaker(speaker: Speaker, sample: String)
 
     /** Request a permission or open its system screen. */
     fun grant(permission: CardoPermission)
@@ -269,7 +268,7 @@ private fun PageList(state: SettingsUiState, callbacks: SettingsCallbacks, selec
         SettingsPage.LANGUAGE -> stringResource(if (prefs.lang == Lang.ES) R.string.language_es else R.string.language_en)
         SettingsPage.WAKE -> stringResource(R.string.quoted, wakePhrase)
         SettingsPage.MY_VOICE -> stringResource(if (state.voiceEnrolled) R.string.settings_voice_known else R.string.settings_not_set)
-        SettingsPage.SPEECH -> state.voices.firstOrNull { it.id == prefs.voice }?.label ?: stringResource(R.string.settings_voice_default)
+        SettingsPage.SPEECH -> stringResource(prefs.speaker.labelRes)
         SettingsPage.MODE -> stringResource(
             when {
                 state.modes.size <= 1 -> R.string.badge_no_internet
@@ -547,17 +546,14 @@ private fun MyVoicePage(state: SettingsUiState, callbacks: SettingsCallbacks) {
 @Composable
 private fun SpeechPage(state: SettingsUiState, callbacks: SettingsCallbacks) {
     val prefs = state.prefs
-    var choosing by rememberSaveable { mutableStateOf(false) }
     val locale = LocalConfiguration.current.locales[0]
     TileGroup {
-        if (state.voices.isNotEmpty()) {
-            tile { shape ->
-                ValueTile(
-                    stringResource(R.string.settings_voice),
-                    state.voices.firstOrNull { it.id == prefs.voice }?.label ?: stringResource(R.string.settings_voice_default),
-                    shape, { choosing = true }, Modifier.testTag(SettingsTags.VOICE),
-                )
-            }
+        tile { shape ->
+            val sample = stringResource(R.string.settings_voice_sample)
+            SegmentedTile(
+                stringResource(R.string.settings_voice), stringResource(R.string.settings_voice_body),
+                Speaker.entries.map { it to stringResource(it.labelRes) }, prefs.speaker, { callbacks.chooseSpeaker(it, sample) }, shape, Modifier.testTag(SettingsTags.VOICE),
+            )
         }
         tile { shape ->
             SliderTile(
@@ -592,18 +588,6 @@ private fun SpeechPage(state: SettingsUiState, callbacks: SettingsCallbacks) {
                 { on -> callbacks.update { it.copy(haptics = on) } }, shape, Modifier.testTag(SettingsTags.HAPTICS),
             )
         }
-    }
-    if (choosing) {
-        OptionDialog(
-            stringResource(R.string.settings_voice),
-            listOf(DialogOption<String?>(null, stringResource(R.string.settings_voice_default))) + state.voices.map { DialogOption<String?>(it.id, it.label) },
-            prefs.voice,
-            { value ->
-                callbacks.update { if (it.lang == Lang.ES) it.copy(voiceEs = value) else it.copy(voiceEn = value) }
-                choosing = false
-            },
-            { choosing = false },
-        )
     }
 }
 
@@ -864,6 +848,9 @@ private val SensitivityPref.labelRes: Int
         SensitivityPref.NORMAL -> R.string.settings_sensitivity_normal
         SensitivityPref.HIGH -> R.string.settings_sensitivity_high
     }
+
+private val Speaker.labelRes: Int
+    get() = if (this == Speaker.WOMAN) R.string.settings_voice_woman else R.string.settings_voice_man
 
 private val VoiceFeedback.labelRes: Int
     get() = when (this) {

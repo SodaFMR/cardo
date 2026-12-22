@@ -91,7 +91,7 @@ class CardoApp : Application() {
     /** The way from a spoken or typed command to [actions], which applies the rules of a locked phone. */
     val executor: ActionExecutor by lazy { LockPolicyExecutor(actions, keyguard::isKeyguardLocked, { current.lockRules }, actions::callee) }
 
-    val engine by lazy { VoiceEngine(this, scope) }
+    val engine by lazy { VoiceEngine(this, scope) { current.speaker } }
     val understanding by lazy { loadUnderstanding(this) }
     val conversation by lazy { Conversation(this, engine) }
 

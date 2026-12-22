@@ -7,6 +7,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.sodafmr.cardo.actions.SearchEngine
 import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.brain.schema.TemperatureUnit
+import io.github.sodafmr.cardo.voice.Speaker
 import java.util.concurrent.CopyOnWriteArrayList
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -39,8 +40,7 @@ class SettingsRepositoryTest {
         assertNull(p.onboardingStep)
         assertEquals(false, p.bareWakeWord)
         assertEquals(true, p.onlyMyVoice)
-        assertNull(p.voiceEn)
-        assertNull(p.voiceEs)
+        assertEquals(Speaker.WOMAN, p.speaker)
         assertEquals(1.0f, p.speechRate, 0f)
         assertEquals(VoiceFeedback.AUTOMATIC, p.voiceFeedback)
         assertEquals(true, p.earcons)
@@ -67,13 +67,6 @@ class SettingsRepositoryTest {
     }
 
     @Test
-    fun theVoiceIsTheOneOfTheChosenLanguage() {
-        val p = CardoPrefs(voiceEn = "en-1", voiceEs = "es-1")
-        assertEquals("en-1", p.voice)
-        assertEquals("es-1", p.copy(lang = Lang.ES).voice)
-    }
-
-    @Test
     fun aPlaceIsKeptAsOneCleanLine() {
         assertEquals("A Coruña", cleanPlace("  A   Coruña \n"))
         assertEquals("Calle Mayor 2, Madrid", cleanPlace("Calle Mayor 2,\tMadrid"))
@@ -92,8 +85,7 @@ class SettingsRepositoryTest {
             onboardingStep = "WAKE",
             bareWakeWord = true,
             onlyMyVoice = false,
-            voiceEn = "en-us-x-tpd-local",
-            voiceEs = "es-es-x-eed-local",
+            speaker = Speaker.MAN,
             speechRate = 1.25f,
             voiceFeedback = VoiceFeedback.NEVER,
             lockRules = mapOf(
@@ -153,7 +145,7 @@ class SettingsRepositoryTest {
 
     @Test
     fun nullableFieldsRoundTripNullAfterBeingSet() {
-        runBlocking { repo.update { it.copy(voiceEn = "a", voiceEs = "b", calendarId = 7L, onboardingStep = "MODE", homeCity = "Vigo", homeAddress = "x", workAddress = "y", musicApp = "z") } }
+        runBlocking { repo.update { it.copy(calendarId = 7L, onboardingStep = "MODE", homeCity = "Vigo", homeAddress = "x", workAddress = "y", musicApp = "z") } }
         runBlocking { repo.update { CardoPrefs() } }
         val p = read()
         assertNull(p.onboardingStep)
@@ -161,8 +153,6 @@ class SettingsRepositoryTest {
         assertNull(p.homeAddress)
         assertNull(p.workAddress)
         assertNull(p.musicApp)
-        assertNull(p.voiceEn)
-        assertNull(p.voiceEs)
         assertNull(p.calendarId)
     }
 

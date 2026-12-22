@@ -400,7 +400,10 @@
     <!-- Settings: language (the language names are written in their own language in every locale) -->
 
     <!-- Settings: voice -->
-    <string name="settings_voice_default">Predeterminada</string>
+    <string name="settings_voice_body">Elige una para oírla.</string>
+    <string name="settings_voice_woman">Mujer</string>
+    <string name="settings_voice_man">Hombre</string>
+    <string name="settings_voice_sample">Hola, soy Cardo. Así sueno.</string>
     <string name="settings_speech_rate">Velocidad al hablar</string>
     <string name="settings_speech_rate_value">%1$s×</string>
     <string name="settings_speech_slower">Más lenta</string>
