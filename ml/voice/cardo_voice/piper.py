@@ -1,4 +1,4 @@
-"""Piper voices that start to speak before the whole sentence is ready. Host twin of `PiperVoice.kt`.
+"""Piper voices that start to speak before the whole sentence is ready.
 
     uv run python -m cardo_voice.piper out/models/hf-piper-es_ES-sharvard-medium 1      # speed, and the seams against the whole model
 

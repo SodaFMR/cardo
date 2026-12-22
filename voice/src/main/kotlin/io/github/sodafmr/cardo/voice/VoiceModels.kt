@@ -6,17 +6,14 @@ import com.k2fsa.sherpa.onnx.OfflineModelConfig
 import com.k2fsa.sherpa.onnx.OfflineTransducerModelConfig
 import io.github.sodafmr.cardo.voice.audio.SAMPLE_RATE
 import io.github.sodafmr.cardo.voice.engine.OnnxWakeWordDetector
-import io.github.sodafmr.cardo.voice.engine.PiperVoice
 import io.github.sodafmr.cardo.voice.engine.PocketVoice
 import io.github.sodafmr.cardo.voice.engine.RereadingRecognizer
 import io.github.sodafmr.cardo.voice.engine.Sensitivity
 import io.github.sodafmr.cardo.voice.engine.SherpaSpeakerEmbedder
 import io.github.sodafmr.cardo.voice.engine.SileroEndpointDetector
-import io.github.sodafmr.cardo.voice.engine.SpanishPhonemes
 import io.github.sodafmr.cardo.voice.engine.SpeakerEmbedder
 import io.github.sodafmr.cardo.voice.engine.SpeakingVoice
 import io.github.sodafmr.cardo.voice.engine.SpeechRecognizer
-import io.github.sodafmr.cardo.voice.engine.SpokenText
 import io.github.sodafmr.cardo.voice.engine.VoiceModel
 import io.github.sodafmr.cardo.voice.engine.WakeThresholds
 import io.github.sodafmr.cardo.voice.engine.WakeWordDetector
@@ -94,21 +91,15 @@ class VoiceModels(context: Context, val language: VoiceLanguage) : ListeningEngi
             Sensitivity.HIGH to WakeThresholds(possible = 0.2f, certain = 0.9f),
         )
 
-        /** The Spanish voice was recorded lower than the English one. */
-        private const val SPANISH_GAIN = 1.6f
-
-        /** Cardo's voice in [language]. The model loads on the first use and runs on [dispatcher]. */
-        fun speakingVoice(context: Context, language: VoiceLanguage, dispatcher: CoroutineDispatcher): SpeakingVoice {
+        /** Cardo's voice in [language], of the [speaker] of each moment. The model loads on the first use and runs on [dispatcher]. */
+        fun speakingVoice(context: Context, language: VoiceLanguage, dispatcher: CoroutineDispatcher, speaker: () -> Speaker = { Speaker.WOMAN }): SpeakingVoice {
             val assets = context.applicationContext.assets
-            return SpeakingVoice(dispatcher) { voiceModel(assets, language) }
+            return SpeakingVoice(dispatcher, speaker) { voiceModel(assets, language, it) }
         }
 
-        internal fun voiceModel(assets: AssetManager, language: VoiceLanguage): VoiceModel {
+        internal fun voiceModel(assets: AssetManager, language: VoiceLanguage, speaker: Speaker = Speaker.WOMAN): VoiceModel {
             val folder = "$ROOT/${language.tag}"
-            return when (language) {
-                VoiceLanguage.EN -> PocketVoice(assets, language, "$folder/speech", "$folder/voice.bin")
-                VoiceLanguage.ES -> PiperVoice(assets, "$folder/speech/voice.onnx", SpokenText(language)::of, SpanishPhonemes::of, SPANISH_GAIN)
-            }
+            return PocketVoice(assets, language, "$folder/speech", "$folder/${speaker.name.lowercase()}.bin")
         }
     }
 }

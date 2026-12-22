@@ -9,6 +9,7 @@ import io.github.sodafmr.cardo.ui.onboarding.OnboardingCallbacks
 import io.github.sodafmr.cardo.ui.settings.SettingsCallbacks
 import io.github.sodafmr.cardo.ui.voice.OwnerVoice
 import io.github.sodafmr.cardo.ui.voice.PhraseResult
+import io.github.sodafmr.cardo.voice.Speaker
 import kotlinx.coroutines.flow.MutableStateFlow
 
 /** Hosts that write down what each screen asked for, in order. */
@@ -33,6 +34,7 @@ internal class RecordingHome : HomeCallbacks {
     override fun openClock() { calls += "clock" }
     override fun openReminders() { calls += "reminders" }
     override fun openNotes() { calls += "notes" }
+    override fun openCreations() { calls += "creations" }
     override fun openSettings() { calls += "settings" }
     override fun openPrivacy() { calls += "privacy" }
     override fun fixAssistant() { calls += "assistant" }
@@ -43,6 +45,7 @@ internal class RecordingSettings(var prefs: CardoPrefs = CardoPrefs()) : Setting
     val calls = mutableListOf<String>()
     override fun update(transform: (CardoPrefs) -> CardoPrefs) { prefs = transform(prefs) }
     override fun chooseMode(mode: NetMode) { calls += "mode $mode" }
+    override fun chooseSpeaker(speaker: Speaker, sample: String) { calls += "speaker $speaker: $sample" }
     override fun grant(permission: CardoPermission) { calls += "grant $permission" }
     override fun chooseCarButton() { calls += "car button" }
     override fun deleteVoice() { calls += "delete voice" }

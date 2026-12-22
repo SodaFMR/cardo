@@ -198,6 +198,15 @@ class SettingsTest {
     }
 
     @Test
+    fun aVoiceIsHeardWhenItIsChosen() {
+        show(SettingsPage.SPEECH)
+        rule.onNodeWithText(text(R.string.settings_voice_woman)).assertIsSelected()
+        rule.onNodeWithText(text(R.string.settings_voice_man)).performClick()
+        settle()
+        assertEquals(listOf("speaker MAN: ${text(R.string.settings_voice_sample)}"), host.calls)
+    }
+
+    @Test
     fun theWeatherIsToldInTheUnitOfTheCountryUntilTheUserPicks() {
         show(SettingsPage.PLACES)
         rule.onNodeWithText("Fahrenheit").assertIsSelected() // the phone of the tests is from the United States

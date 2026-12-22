@@ -6,10 +6,14 @@
         <trust-anchors />
     </base-config>
     <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="false">api.anthropic.com</domain>
         <domain includeSubdomains="false">api.open-meteo.com</domain>
+        <domain includeSubdomains="false">api.openai.com</domain>
+        <domain includeSubdomains="false">auth.openai.com</domain>
         <domain includeSubdomains="false">en.wikipedia.org</domain>
         <domain includeSubdomains="false">es.wikipedia.org</domain>
         <domain includeSubdomains="false">geocoding-api.open-meteo.com</domain>
+        <domain includeSubdomains="false">openrouter.ai</domain>
         <domain includeSubdomains="false">www.ecb.europa.eu</domain>
         <domain includeSubdomains="false">www.wikidata.org</domain>
         <trust-anchors>

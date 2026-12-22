@@ -114,18 +114,46 @@
       "license": "CC-BY-4.0"
     },
     {
-      "name": "speech-es",
-      "url": "https://huggingface.co/rhasspy/piper-voices/resolve/97f2183611472245675bc257b5849a85ad0e853e/es/es_ES/carlfm/medium/es_ES-carlfm-medium.onnx",
-      "sha256": "3daa45b7a637b68b2e36b4b195febd35ae5abc44388331a0af9bc4c377bb9c66",
-      "dest": "voice/src/main/assets/voice/es/speech/voice.onnx",
-      "license": "MIT"
+      "name": "speech-es-bundle",
+      "url": "https://github.com/SodaFMR/cardo/releases/download/voices-1/es-bundle.json",
+      "sha256": "eb9d08ce7e84f7320c982a6d82457d34fce4e003157a96009d15cd1d1a1934cd",
+      "dest": "voice/src/main/assets/voice/es/speech/bundle.json",
+      "license": "CC-BY-4.0"
     },
     {
-      "name": "speech-es-config",
-      "url": "https://huggingface.co/rhasspy/piper-voices/resolve/97f2183611472245675bc257b5849a85ad0e853e/es/es_ES/carlfm/medium/es_ES-carlfm-medium.onnx.json",
-      "sha256": "34db96ea78ea8e9fa087e399bb5900a716bfaa43c7ec084fe6bf85368ea7bcbc",
-      "dest": "voice/src/main/assets/voice/es/speech/voice.onnx.json",
-      "license": "MIT"
+      "name": "speech-es-tokenizer",
+      "url": "https://huggingface.co/CaiThuocLa25/pocket-tts-onnx-web/resolve/ecb325ac778a8c0936b87f046627c601a6786a17/spanish/tokenizer.model",
+      "sha256": "9714c8ce180d8147ab4c1406cd759619828f95d7000c87c41dc9ccec527a3e89",
+      "dest": "voice/src/main/assets/voice/es/speech/tokenizer.model",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "speech-es-text-conditioner",
+      "url": "https://github.com/SodaFMR/cardo/releases/download/voices-1/es-text_conditioner_int8.onnx",
+      "sha256": "8a88d0bce6efc14be57cf950a2b8d2beea1372738d83c13153cbe3fdb8e74b85",
+      "dest": "voice/src/main/assets/voice/es/speech/text_conditioner_int8.onnx",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "speech-es-flow-lm-main",
+      "url": "https://github.com/SodaFMR/cardo/releases/download/voices-1/es-flow_lm_main_int8.onnx",
+      "sha256": "b5a4578169e098ed35c3c4f16b83f1afadb2a68f7aef30f5cdbeb13a24001ca0",
+      "dest": "voice/src/main/assets/voice/es/speech/flow_lm_main_int8.onnx",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "speech-es-flow-lm-flow",
+      "url": "https://github.com/SodaFMR/cardo/releases/download/voices-1/es-flow_lm_flow_int8.onnx",
+      "sha256": "689af2047f85672d3d0e019087ad5ba0c27be930d94e90b69bf9d854808cf57a",
+      "dest": "voice/src/main/assets/voice/es/speech/flow_lm_flow_int8.onnx",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "speech-es-mimi-decoder",
+      "url": "https://huggingface.co/CaiThuocLa25/pocket-tts-onnx-web/resolve/ecb325ac778a8c0936b87f046627c601a6786a17/spanish/mimi_decoder_int8.onnx",
+      "sha256": "544774576002ee13bcfad6e48ffbd764e464da4f7e6ccf20c2b9381b9a0836ac",
+      "dest": "voice/src/main/assets/voice/es/speech/mimi_decoder_int8.onnx",
+      "license": "CC-BY-4.0"
     }
   ]
 }

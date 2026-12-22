@@ -32,6 +32,7 @@ class E2eReceiver : BroadcastReceiver() {
                         .put("shown", state.response?.display)
                         .put("card", state.response?.card?.javaClass?.simpleName)
                         .put("buttons", state.response?.buttons.orEmpty().joinToString { it.javaClass.simpleName })
+                        .put("yourAi", state.extra != null)
                         .put("typing", state.typing)
                         .put("undo", state.canUndo)
                         .put("pulse", state.successPulse)
@@ -51,7 +52,7 @@ class E2eReceiver : BroadcastReceiver() {
                 onlyMyVoice = intent.getBooleanExtra("onlyMyVoice", it.onlyMyVoice),
             )
         }
-        intent.getStringExtra("net")?.let { app.choices.decide(NetMode.valueOf(it), app.online.hosts) }
+        intent.getStringExtra("net")?.let { app.decide(NetMode.valueOf(it)) }
         intent.getStringExtra("type")?.let(app.conversation::type)
         if (intent.getBooleanExtra("quietRoom", false)) {
             app.engine.microphone = { SpokenSource(said) { Log.i(TAG, "{\"said\":true}") } }

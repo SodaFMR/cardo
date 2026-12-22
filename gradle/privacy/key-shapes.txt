@@ -1,0 +1,25 @@
+# Examples for proveKeyShapes. {24} stands for 24 letters and digits and {0} for none, so nothing in this file looks like a key by itself.
+key sk-proj-{48}
+key sk-svcacct-{40}
+key sk-{48}
+key sk-ant-api03-{60}
+key sk-or-v1-{64}
+key AIza{35}
+key GOCSPX-{28}
+key ghp_{36}
+key github_pat_{40}
+key AKIA{16}
+key xoxb-{24}
+key eyJ{20}.eyJ{40}.{43}
+key -----BEGIN RSA PRIVATE KEY{0}-----
+key -----BEGIN PRIVATE KEY{0}-----
+key "client_secret": "{24}"
+key Bearer {40}
+# These must pass.
+not made-up-key-for-tests-0001
+not sk-...
+not task-force-{12}
+not "client_secret" to secret
+not Authorization: Bearer access-1
+not sk-ant-
+not https://platform.openai.com/api-keys

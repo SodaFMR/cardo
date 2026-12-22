@@ -393,7 +393,7 @@ internal fun frameFor(state: FlowerState): FlowerFrame = when (state) {
  * feed in a dark app.
  */
 @Composable
-private fun AppBehind(dark: Boolean) {
+internal fun AppBehind(dark: Boolean) {
     val ink = if (dark) Color(0xFFE7E9EE) else Color(0xFF2B2F38)
     val soft = if (dark) Color(0xFF3A3F4B) else Color(0xFFB8BECB)
     Column(

@@ -3,6 +3,7 @@ package io.github.sodafmr.cardo.settings
 import io.github.sodafmr.cardo.actions.SearchEngine
 import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.brain.schema.TemperatureUnit
+import io.github.sodafmr.cardo.voice.Speaker
 
 enum class ListeningMode { ALWAYS, SCREEN_ON_OR_CHARGING, CHARGING_ONLY, OFF }
 
@@ -26,6 +27,7 @@ val DefaultLockRules: Map<LockGroup, LockRule> = mapOf(
  * @param onboardingStep the name of the setup step to come back to, while setup is not finished.
  * @param bareWakeWord also wake on "Cardo" alone, without "Hey" or "Oye".
  * @param onlyMyVoice answer the wake phrase only when the enrolled voice says it.
+ * @param speaker whose voice Cardo speaks with, in both languages.
  * @param messageApps the packages, besides the messengers Cardo knows, whose messages it may read.
  * @param sendWithoutConfirming send a dictated message without reading it back first.
  * @param temperatureUnit what the weather is told in; null is the one of the country of the phone.
@@ -39,8 +41,7 @@ data class CardoPrefs(
     val sensitivity: SensitivityPref = SensitivityPref.NORMAL,
     val bareWakeWord: Boolean = false,
     val onlyMyVoice: Boolean = true,
-    val voiceEn: String? = null,
-    val voiceEs: String? = null,
+    val speaker: Speaker = Speaker.WOMAN,
     val speechRate: Float = 1.0f,
     val voiceFeedback: VoiceFeedback = VoiceFeedback.AUTOMATIC,
     val lockRules: Map<LockGroup, LockRule> = DefaultLockRules,
@@ -57,10 +58,7 @@ data class CardoPrefs(
     val musicApp: String? = null,
     val historyEnabled: Boolean = false,
     val lowBatteryPause: Boolean = true,
-) {
-    /** The voice chosen for [lang]; null is the default one. */
-    val voice: String? get() = if (lang == Lang.ES) voiceEs else voiceEn
-}
+)
 
 /** The longest place name or address Cardo keeps. */
 const val MAX_PLACE_LENGTH = 120

@@ -120,31 +120,40 @@ error of two recognisers that read the audio back. Times are processor time with
 
 | Voice | UTMOS mean (lowest) | WER % | First audio, ms | RTF | Result |
 |---|---|---|---|---|---|
-| **Piper `carlfm`, 2026** | 3.50 (3.19) | 1.0 | 194 | 0.19 | **Chosen** |
+| **Pocket TTS trained again, man** | 3.75 (3.29) | 0.5 | 131 | 0.50 | **Chosen** |
+| **Pocket TTS trained again, woman** | 3.65 (3.13) | 1.0 | 132 | 0.51 | **Chosen** |
+| Piper `carlfm`, 2026 | 3.50 (3.19) | 1.0 | 194 | 0.19 | The voice of the first versions |
 | Piper `sharvard` F, 2026 | 3.62 (3.08) | 0.0 | 170 | 0.18 | Says questions like statements |
 | Piper `sharvard` M, 2026 | 2.91 (2.37) | 0.0 | 166 | 0.18 | |
 | Piper `davefx`, 2026 | 2.65 (2.40) | 4.2 | 179 | 0.20 | |
 | Kokoro `ef_dora` | 3.27 (2.62) | 1.6 | 3663 | 1.11 | Slower than real time |
 | Supertonic 3 | 3.28 (2.69) | 1.0 | 1620 | 0.49 | OpenRAIL licence, late first audio |
-| Pocket TTS, best of five speakers | 3.19 (2.74) | 14.6 | 181 | 0.71 | Unreliable, see below |
+| Pocket TTS of April, best of five speakers | 3.19 (2.74) | 14.6 | 181 | 0.71 | Unreliable, see below |
 
-**Pocket TTS in Spanish.** A second test spoke 36 clips per setting. With the `davefx` recording, 10 of 36 clips had more than 30 % of
-their words wrong (WER 19.5 %), and 12 of 36 with a lower temperature (22.9 %). With a donated recording WER was 10.2 %. Some clips stopped after
-three words and others ran on for ten seconds. The same test in English gave WER 0.6 % over 32 clips, with none cut.
+**Pocket TTS in Spanish.** The model of April was unreliable. With the `davefx` recording, 10 of 36 clips had more than 30 % of their words
+wrong (WER 19.5 %). Kyutai published a new Spanish model in October that reads well (WER 0 to 3 % with eight voices), but its "z" is an "s" in 16 to 21 of the 26
+cases, as in Latin America. So Cardo trains it again on 6 hours of speech with the accent of Spain. The steps are in `ml/voice/README.md`.
 
-**Questions.** `bench_questions` says six phrases as a question and as a statement, six times each. A question ends 2.3 ± 0.4
+60 sentences that the training never saw, read by the int8 model as in the app:
+
+| Voice | "z" as in Spain | "z" heard as "s" | WER % | UTMOS mean |
+|---|---|---|---|---|
+| Woman | 74 % | 5 % | 1.1 | 3.71 |
+| Man | 76 % | 11 % | 1.1 | 3.79 |
+| The big model that made the training speech, woman and man | 92 %, 91 % | 1 %, 3 % | 2.3, 2.6 | 3.97, 4.01 |
+
+The values of the big model are for its 2,676 training clips. The rest of the "z" were heard as another sound. More training did not help. The error on the validation clips was lowest after 600 of 1,800
+steps, and that version is the one in the app.
+
+**Questions.** Measured with the Piper voices only. `bench_questions` says six phrases as a question and as a statement, six times each. A question ends 2.3 ± 0.4
 semitones higher in `carlfm`, 2.9 ± 0.4 in `davefx` and −0.1 ± 0.3 in `sharvard` F, whose training text has no questions.
 
 **Accent.** A phoneme recogniser (wav2vec2, 26 cases) hears the "z" and the soft "c" as in Spain in 69 % of the cases for `carlfm`, 73 % for
 `sharvard` F and 69 % for the older `davefx`, whose speaker is from Spain. It hears an "s" instead in 77 % for Kokoro and 54 % for
 Supertonic. The recogniser makes mistakes of its own, so only the difference between voices counts.
 
-**First audio.** The Piper model is cut before its decoder and the audio comes in pieces that match the whole sentence exactly. With two
-threads, as in the app, the first piece of `carlfm` is ready in 136 ms (median; 161 ms for the 90th percentile) with other work running
-on the machine. Without the cut, a Piper voice needs the whole sentence, about 0.4 s.
-
-**Pronunciation.** The app writes the phonemes with its own rules. On the 1,638 words of the bench texts, 1,615 are the same as with
-espeak-ng 1.52. Most of the others are foreign names, some of them changed on purpose (WhatsApp, YouTube, Bluetooth).
+**First audio.** Cardo joins whole sentences until the limit of the model, 50 tokens, and plays the audio as it comes. With one thread the
+first piece is ready in 130 ms.
 
 ### English
 

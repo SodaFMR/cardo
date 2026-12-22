@@ -61,6 +61,7 @@ android {
         // scripts/release.sh passes these on the command line; plain builds get the dev defaults.
         versionCode = (providers.gradleProperty("cardoVersionCode").orNull ?: "1").toInt()
         versionName = providers.gradleProperty("cardoVersionName").orNull ?: "0.1.0-dev"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     // Two apps from one codebase. "Cardo Offline" has no internet permission and no network code. Separate IDs
@@ -159,4 +160,8 @@ dependencies {
     testImplementation(libs.roborazzi)
     testImplementation(libs.roborazzi.compose)
     testImplementation(libs.roborazzi.junit.rule)
+
+    // On a phone: scripts/box-check.sh.
+    androidTestImplementation(libs.androidx.test.junit)
+    androidTestImplementation(libs.androidx.test.runner)
 }

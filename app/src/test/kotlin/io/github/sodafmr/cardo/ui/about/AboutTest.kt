@@ -96,7 +96,7 @@ class AboutTest {
         val byName = entries.associateBy { it.name }
         listOf("Plus Jakarta Sans", "sherpa-onnx", "ONNX Runtime", "AndroidX and Jetpack Compose", "Kotlin standard library and coroutines", "Material Icons",
             "multilingual-e5-small", "Parakeet TDT-CTC 110M", "FastConformer Hybrid Large (es)", "Silero VAD", "speech_embedding", "3D-Speaker CAM++",
-            "Pocket TTS", "VCTK Corpus", "Piper voice es_ES-carlfm")
+            "Pocket TTS", "VCTK Corpus")
             .forEach { assertTrue("$it is missing from licenses/index.json", it in byName) }
         assertEquals("OFL-1.1", byName.getValue("Plus Jakarta Sans").license)
         assertEquals("Apache-2.0", byName.getValue("sherpa-onnx").license)

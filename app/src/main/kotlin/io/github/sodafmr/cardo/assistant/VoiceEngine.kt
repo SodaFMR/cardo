@@ -7,6 +7,7 @@ import android.os.SystemClock
 import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.system.CardoLog
 import io.github.sodafmr.cardo.voice.CardoVoicePipeline
+import io.github.sodafmr.cardo.voice.Speaker
 import io.github.sodafmr.cardo.voice.VoiceLanguage
 import io.github.sodafmr.cardo.voice.VoiceModels
 import io.github.sodafmr.cardo.voice.audio.AudioSource
@@ -36,7 +37,7 @@ class LoadedVoice internal constructor(val lang: Lang, val models: VoiceModels, 
  * The voice models of the language in use, the only ones in memory. They load the first time they are needed, away from
  * the main thread, and are swapped when the language changes.
  */
-class VoiceEngine(private val context: Context, private val scope: CoroutineScope) {
+class VoiceEngine(private val context: Context, private val scope: CoroutineScope, private val speaker: () -> Speaker) {
     /** The one thread that reads the microphone and uses the listening models. */
     val audio: CoroutineDispatcher = thread("cardo-audio", Process.THREAD_PRIORITY_URGENT_AUDIO)
     private val speaking = thread("cardo-speech", Process.THREAD_PRIORITY_DISPLAY)
@@ -71,7 +72,7 @@ class VoiceEngine(private val context: Context, private val scope: CoroutineScop
                 val models = withContext(audio) { VoiceModels(context, language) }
                 val running = Job(scope.coroutineContext.job)
                 val pipeline = CardoVoicePipeline(models, scope + running, audio)
-                val loaded = LoadedVoice(lang, models, pipeline, VoiceModels.speakingVoice(context, language, speaking), running)
+                val loaded = LoadedVoice(lang, models, pipeline, VoiceModels.speakingVoice(context, language, speaking, speaker), running)
                 current.value = loaded
                 CardoLog.event(CardoLog.Event.VOICE_LOADED, SystemClock.elapsedRealtime() - from)
                 // The first answer should not wait for its voice.

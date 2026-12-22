@@ -24,10 +24,18 @@ class PocketVoiceTest {
     @Test
     fun `long text is cut at sentences, then at commas, then between words`() {
         val fit = { s: String -> s.length <= 20 }
-        assertEquals(listOf("Hecho.", "¿Algo más?"), sentences("hecho. ¿algo más?", fit))
+        assertEquals(listOf("Hecho. ¿Algo más?"), sentences("hecho. ¿algo más?", fit))
+        assertEquals(listOf("Hecho. ¿Algo más?", "Hasta luego."), sentences("hecho. ¿algo más? hasta luego.", fit))
         assertEquals(listOf("Pan, leche, huevos,", "Queso y tomates."), sentences("Pan, leche, huevos, queso y tomates", fit))
         assertEquals(listOf("Uno dos tres.", "Cuatro cinco seis."), sentences("uno dos tres cuatro cinco seis", fit))
         assertEquals(emptyList<String>(), sentences("  \n ", fit))
+    }
+
+    @Test
+    fun `signs that the model never read are changed`() {
+        val signs = mapOf('¿' to "", '¡' to "", '’' to "'")
+        assertEquals("Algo más? O'Donnell, hecho!", PocketVoice.known("¿Algo más? O’Donnell, ¡hecho!", signs))
+        assertEquals("¿Algo más?", PocketVoice.known("¿Algo más?", emptyMap()))
     }
 
     @Test

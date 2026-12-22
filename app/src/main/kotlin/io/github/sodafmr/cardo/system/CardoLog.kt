@@ -20,6 +20,9 @@ object CardoLog {
         /** Milliseconds from the last word of the user to the text, to the answer, and to the first sound of the answer. */
         HEARD, ANSWERED, SPOKE,
 
+        /** The user's own AI: which provider, how it ended, and milliseconds to the first words and to the end. */
+        YOUR_AI,
+
         /** Something went wrong in a conversation, and it closed. */
         CONVERSATION_FAILED, SPEECH_FAILED, DIALOG_FAILED, MICROPHONE_FAILED,
 

@@ -10,6 +10,8 @@ class CardoVoiceInteractionService : VoiceInteractionService() {
     /** Can come again after [onShutdown], and more than once. */
     override fun onReady() {
         super.onReady()
+        // The gesture that opens the panel says nothing about the screen. Only a question about it does.
+        disabledShowContext = CardoSession.SCREEN
         app.assistant = this
         app.warmUp()
         app.car.prepare()

@@ -5,6 +5,7 @@ import android.media.AudioDeviceInfo
 import android.media.AudioFormat
 import android.media.AudioTrack
 import android.media.PlaybackParams
+import io.github.sodafmr.cardo.voice.Speaker
 import io.github.sodafmr.cardo.voice.audio.levelOf
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -28,9 +29,9 @@ interface VoiceModel : AutoCloseable {
 
 /**
  * Plays a [VoiceModel] while it is still generating. The model loads on the first [speak], or before with [prepare], and runs on
- * [dispatcher].
+ * [dispatcher]. When [speaker] is another one, it loads again.
  */
-class SpeakingVoice(private val dispatcher: CoroutineDispatcher, private val load: () -> VoiceModel) : SpeechSynthesizer {
+class SpeakingVoice(private val dispatcher: CoroutineDispatcher, private val speaker: () -> Speaker, private val load: (Speaker) -> VoiceModel) : SpeechSynthesizer {
     private val _level = MutableStateFlow(0f)
     private val _speaking = MutableStateFlow(false)
     override val level = _level.asStateFlow()
@@ -49,6 +50,7 @@ class SpeakingVoice(private val dispatcher: CoroutineDispatcher, private val loa
     private var playing: AudioTrack? = null
     private val busy = Mutex()
     private var model: VoiceModel? = null
+    private var loaded: Speaker? = null
 
     @Volatile
     private var unloading = false
@@ -64,7 +66,18 @@ class SpeakingVoice(private val dispatcher: CoroutineDispatcher, private val loa
             if (unloading) unload()
         }
 
-    private fun ready() = model ?: load().also { model = it }
+    private fun ready(): VoiceModel {
+        val who = speaker()
+        model?.let {
+            if (who == loaded) return it
+            it.close()
+            model = null
+        }
+        return load(who).also {
+            model = it
+            loaded = who
+        }
+    }
 
     override suspend fun speak(text: String) {
         if (text.isBlank()) return

@@ -91,7 +91,7 @@ import io.github.sodafmr.cardo.ui.theme.Space
  * tall, with a 48 dp minimum touch target, and merge into one TalkBack stop.
  *
  * Choosing among options: up to three short options sit in a segmented control inside the tile; longer lists (and
- * lists that grow, like voices and calendars) open a dialog of radio rows. That rule holds on the whole screen.
+ * lists that grow, like apps and calendars) open a dialog of radio rows. That rule holds on the whole screen.
  */
 
 private val TileInsets = Modifier.padding(horizontal = Space.XL, vertical = Space.L)

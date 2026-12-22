@@ -36,6 +36,10 @@ class PocketVoice(assets: AssetManager, language: VoiceLanguage, folder: String,
     private val random = Random()
     private val spoken = SpokenText(language)
 
+    /** Signs that the texts it learned from did not have, like the ones that open a question in Spanish, and what they had instead. */
+    private val unknown = about.optJSONObject("replace_characters")
+        ?.let { signs -> signs.keys().asSequence().associate { it.single() to signs.getString(it) } }.orEmpty()
+
     override val sampleRate = about.getInt("sample_rate")
 
     init {
@@ -62,7 +66,7 @@ class PocketVoice(assets: AssetManager, language: VoiceLanguage, folder: String,
     }
 
     private fun say(text: String, onAudio: (FloatArray) -> Boolean): Boolean {
-        val ids = tokenizer.encode(text)
+        val ids = tokenizer.encode(known(text, unknown))
         val words = text.split(' ').size
         val extra = if (words <= 4) 5 else 3
         val longest = minOf(((ids.size / 3 + 2) * framesPerSecond).toInt(), MEMORY - voiceFrames - ids.size)
@@ -244,5 +248,7 @@ class PocketVoice(assets: AssetManager, language: VoiceLanguage, folder: String,
         }
 
         private const val DESCRIPTION = 1 shl 18
+
+        fun known(text: String, unknown: Map<Char, String>) = buildString { for (c in text) append(unknown[c] ?: c) }
     }
 }

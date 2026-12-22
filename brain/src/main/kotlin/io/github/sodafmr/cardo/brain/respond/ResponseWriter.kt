@@ -261,6 +261,9 @@ class ResponseWriter(
     /** Cardo cannot do this; offers a web search (the dialog maps the `Confirm` to a WebSearch hand-off). */
     fun outOfScope(lang: Lang): Response = response(lang, vary("outofscope", lang), buttons = confirmButtons)
 
+    /** Cardo does not know and the user's own AI might; the `Confirm` sends it the words. */
+    fun offerToAsk(lang: Lang): Response = response(lang, vary("offertoask", lang), buttons = confirmButtons)
+
     /** Attempt 1: a plain apology; from attempt 2 on, a different line and the `Type` button. */
     fun notHeard(attempt: Int, lang: Lang): Response =
         if (attempt <= 1) response(lang, vary("notheard.first", lang)) else response(lang, t("notheard.again", lang), buttons = listOf(UiAction.Type))

@@ -32,6 +32,15 @@ class BlurBehind(private val window: Window, private val onChange: (Boolean) -> 
         move()
     }
 
+    /**
+     * As good as no blur until the next [open], at once. It is not taken away, because Android often does not draw a blur
+     * that was gone and comes back a moment later.
+     */
+    fun pause() {
+        moving?.cancel()
+        if (window.attributes.blurBehindRadius > UNSEEN) set(UNSEEN)
+    }
+
     private fun move() {
         val from = window.attributes.blurBehindRadius
         val to = blurRadius(open, manager.isCrossWindowBlurEnabled, full)
@@ -54,6 +63,9 @@ class BlurBehind(private val window: Window, private val onChange: (Boolean) -> 
 
     private companion object {
         const val RADIUS_DP = 40
+
+        /** In pixels. */
+        const val UNSEEN = 1
         const val IN_MILLIS = 220L
         const val OUT_MILLIS = 160L
     }

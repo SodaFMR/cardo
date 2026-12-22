@@ -61,6 +61,12 @@ internal sealed interface DialogState {
     /** Offered to search the web for [query]. */
     data class OfferingWebSearch(val query: String) : DialogState
 
+    /** Offered to ask the user's own AI about [query]. */
+    data class OfferingToAsk(val query: String) : DialogState
+
+    /** The user's own AI got the last words, and the next ones are for it too unless they are surely a command. */
+    data object Talking : DialogState
+
     /** [command] failed for [reason]; offered "Did you mean [suggestion]?". */
     data class OfferingSuggestion(val command: Command, val reason: FailReason, val suggestion: String) : DialogState
 
