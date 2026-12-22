@@ -276,6 +276,15 @@ class AssistantPanelTest {
         assertTrue("content ${content.height} must not exceed 75% of $screen", content.height <= screen * 0.75f + 1.dp)
     }
 
+    /** A phone on its side gets a smaller bloom, a tablet or an unfolded foldable a larger one. */
+    @Test
+    fun theBloomFitsTheWindow() {
+        assertEquals(220.dp, dockSize(411.dp, 891.dp))
+        assertEquals(150.dp, dockSize(891.dp, 411.dp))
+        assertEquals(260.dp, dockSize(673.dp, 841.dp))
+        assertEquals(260.dp, dockSize(1280.dp, 800.dp))
+    }
+
     // --- flower --------------------------------------------------------------------------------------
 
     @Test

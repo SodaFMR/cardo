@@ -39,9 +39,9 @@ data class FlowerFrame(val state: FlowerState, val progress: Float, val level: F
  * light drifts through it. It is rendered in 3D with OpenGL ES 3.0 (see [FlowerRenderer]) on a transparent surface,
  * so it sits over whatever is behind it.
  *
- * **Placement.** The bloom is centred in its bounds. At rest its body is about 0.62 of the shorter side across
- * (loud florets, strays, glow and the rising seeds use the rest), so give it a box about one and a half times the
- * bloom you want to see. While `rise` is below 1 the bloom is lower, and at 0 it is entirely below the bottom edge of
+ * **Placement.** The bloom is centred in its bounds. At rest its body is about 0.56 of the shorter side across
+ * (loud florets, strays, glow and the rising seeds use the rest), so give it a box about one and three quarters times
+ * the bloom you want to see. While `rise` is below 1 the bloom is lower, and at 0 it is entirely below the bottom edge of
  * the bounds: it comes up from there as a closed bud and opens. Nothing is drawn outside the bounds.
  * - Assistant panel: a square box at the bottom centre of the screen; the bud rises out of the bottom edge.
  * - Home hero / onboarding: a square box; the resting bloom sits in its middle.

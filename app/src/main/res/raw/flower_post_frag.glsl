@@ -14,5 +14,8 @@ void main() {
     // A touch of the blurred image softens the bloom the way a lens does; the rest is added light.
     vec3 color = mix(scene.rgb, glow.rgb, uGlow.y * scene.a) + glow.rgb * uGlow.x;
     float alpha = clamp(scene.a + glow.a * uGlow.x * 0.55, 0.0, 1.0);
-    fragColor = vec4(min(color, vec3(1.0)), alpha);
+    // Whatever reaches the edge of the surface (a stray, a seed, the rising bud) fades out instead of being cut.
+    vec2 e = abs(vUv - 0.5) * 2.0;
+    float fade = smoothstep(1.0, 0.86, max(e.x, e.y));
+    fragColor = vec4(min(color, vec3(1.0)), alpha) * fade;
 }

@@ -290,14 +290,14 @@ class FlowerAnimatorTest {
         }
         // Each clip: the states played before recording starts, then the recorded ones, with how long each lasts.
         val clips = listOf(
-            Clip("appear", emptyList(), listOf(FlowerState.Appear to 1600L)),
+            Clip("appear", emptyList(), listOf(FlowerState.Appear to 1300L)),
             Clip("listening", listOf(FlowerState.Appear to 1500L), listOf(FlowerState.Listening to 3200L)),
             Clip("listening_quiet", listOf(FlowerState.Appear to 1500L), listOf(FlowerState.Listening to 3200L), loudness = 0.15f),
             Clip("thinking", listOf(FlowerState.Appear to 1200L, FlowerState.Listening to 1200L), listOf(FlowerState.Thinking to 3000L)),
             Clip("speaking", listOf(FlowerState.Appear to 1200L, FlowerState.Thinking to 1200L), listOf(FlowerState.Speaking to 3200L)),
             Clip("success", listOf(FlowerState.Appear to 1500L), listOf(FlowerState.Success to 1600L)),
             Clip("error", listOf(FlowerState.Appear to 1200L, FlowerState.Listening to 800L), listOf(FlowerState.Error to 1600L)),
-            Clip("dismiss", listOf(FlowerState.Appear to 1500L), listOf(FlowerState.Dismiss to 1000L)),
+            Clip("dismiss", listOf(FlowerState.Appear to 1500L), listOf(FlowerState.Dismiss to 700L)),
             Clip(
                 "session",
                 emptyList(),

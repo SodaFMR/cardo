@@ -27,8 +27,8 @@ class MotionTest {
 
     @Test
     fun unfurlSpringIsExact() {
-        assertEquals(0.62f, Motion.unfurlSpring.dampingRatio, 0f)
-        assertEquals(70f, Motion.unfurlSpring.stiffness, 0f)
+        assertEquals(0.7f, Motion.unfurlSpring.dampingRatio, 0f)
+        assertEquals(45f, Motion.unfurlSpring.stiffness, 0f)
     }
 
     @Test

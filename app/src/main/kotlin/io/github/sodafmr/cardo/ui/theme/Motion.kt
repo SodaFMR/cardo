@@ -18,8 +18,8 @@ object Motion {
     /** Panel sheet and keyboard/close controls: damping 0.9, stiffness [Spring.StiffnessMediumLow] (calm, no visible overshoot). */
     val panelSpring: SpringSpec<Float> = spring(dampingRatio = 0.9f, stiffness = Spring.StiffnessMediumLow)
 
-    /** The bud opening into the bloom: damping 0.62, stiffness 70 (unhurried, the florets overshoot once and settle). */
-    val unfurlSpring: SpringSpec<Float> = spring(dampingRatio = 0.62f, stiffness = 70f)
+    /** The bud opening into the bloom: damping 0.7, stiffness 45 (unhurried, the florets overshoot once and settle). */
+    val unfurlSpring: SpringSpec<Float> = spring(dampingRatio = 0.7f, stiffness = 45f)
 
     /** How long the closed bud rises before it starts to open. */
     const val BUD_MS = 90

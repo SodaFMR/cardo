@@ -71,6 +71,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.min
 import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.brain.schema.Card
 import io.github.sodafmr.cardo.brain.schema.UiAction
@@ -118,11 +119,19 @@ fun AssistantPanel(
     AssistantPanelContent(state, level, onUiAction, onTyped, onDismiss, modifier, flowerFrame = null)
 }
 
-/** Side of the bloom's square box. The bloom itself is about 0.62 of it across; the rest is room for its glow. */
-internal val DockHeight = 200.dp
+/**
+ * Side of the bloom's square box in a window of [width] x [height]. The bloom itself is about 0.56 of it across; the
+ * rest is room for its glow. It steps down where the window is short (a phone on its side), so the sheet keeps its
+ * room, and up on tablets and unfolded foldables.
+ */
+internal fun dockSize(width: Dp, height: Dp): Dp = when {
+    height < 480.dp -> 150.dp
+    min(width, height) >= 600.dp -> 260.dp
+    else -> 220.dp
+}
 
 /** How far the sheet reaches down into the bloom's box, where there is only glow. */
-private val SheetOverlap = 20.dp
+private val SheetOverlap = 28.dp
 
 /** [AssistantPanel] with the flower pinned to fixed frames ([flowerFrame] maps the live state to a frame) for tests. */
 @Composable
@@ -157,6 +166,7 @@ internal fun AssistantPanelContent(
 
     BoxWithConstraints(modifier.fillMaxSize()) {
         val screenHeight = maxHeight
+        val dock = dockSize(maxWidth, maxHeight)
         Box(
             Modifier
                 .matchParentSize()
@@ -173,7 +183,7 @@ internal fun AssistantPanelContent(
             Modifier
                 .align(Alignment.BottomCenter)
                 .navigationBarsPadding()
-                .size(DockHeight)
+                .size(dock)
                 .bloomShade { shade }
                 // A tap on the bloom is not a tap "outside" either.
                 .pointerInput(Unit) { detectTapGestures { } },
@@ -213,6 +223,7 @@ internal fun AssistantPanelContent(
                 typing = typing,
                 shown = { shown },
                 enabled = visible,
+                dock = dock,
                 onType = openTypeBar,
                 onSubmit = {
                     typeBarRequested = false
@@ -330,6 +341,7 @@ private fun BottomControls(
     typing: Boolean,
     shown: () -> Float,
     enabled: Boolean,
+    dock: Dp,
     onType: () -> Unit,
     onSubmit: (String) -> Unit,
     onDismiss: () -> Unit,
@@ -353,7 +365,7 @@ private fun BottomControls(
             )
         } else {
             // The space the bloom floats in; the sheet above ends a little inside it, over the glow.
-            Box(Modifier.fillMaxWidth().navigationBarsPadding().height(DockHeight - SheetOverlap)) {
+            Box(Modifier.fillMaxWidth().navigationBarsPadding().height(dock - SheetOverlap)) {
                 Row(
                     Modifier
                         .align(Alignment.BottomCenter)

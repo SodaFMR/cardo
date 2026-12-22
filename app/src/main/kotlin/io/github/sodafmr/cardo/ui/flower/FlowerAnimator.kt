@@ -336,7 +336,7 @@ class FlowerAnimator(override val reducedMotion: Boolean) : FlowerPose {
 
         const val MAX_FRAME_S = 0.1f
         const val TIME_WRAP_S = 3600.0
-        const val SINK_HOLD_MS = 120
+        const val SINK_HOLD_MS = 150
 
         /** Above this rise the bud is already clear of the edge, so a late bloom need not wait. */
         const val BUD_CLEAR_RISE = 0.5f
@@ -353,7 +353,7 @@ class FlowerAnimator(override val reducedMotion: Boolean) : FlowerPose {
         val Flash: AnimationSpec<Float> = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 600f)
 
         /** Dismiss: the bloom closes to a bud in about 250 ms. */
-        val Close: AnimationSpec<Float> = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 300f)
+        val Close: AnimationSpec<Float> = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 210f)
         val Crossfade: AnimationSpec<Float> = tween(CROSSFADE_MS, easing = FastOutSlowInEasing)
     }
 }
@@ -510,8 +510,8 @@ internal class StaticFlowerPose(frame: FlowerFrame, override val reducedMotion: 
                 }
                 FlowerState.Dismiss -> {
                     val t = p * DISMISS_S
-                    bloom = 1f - FlowerMotion.springStep(t, 1f, 300f)
-                    rise = 1f - FlowerMotion.springStep(t - 0.12f)
+                    bloom = 1f - FlowerMotion.springStep(t, 1f, 210f)
+                    rise = 1f - FlowerMotion.springStep(t - 0.15f)
                     if (p >= 1f) rise = 0f
                     base = FlowerMotion.REST_GLOW * (1f - FastOutSlowInEasing.transform((t / 0.4f).coerceIn(0f, 1f)))
                     time = 2f + t
@@ -526,6 +526,6 @@ internal class StaticFlowerPose(frame: FlowerFrame, override val reducedMotion: 
     private companion object {
         const val APPEAR_S = 1.3f
         const val SUCCESS_S = 1.02f
-        const val DISMISS_S = 0.6f
+        const val DISMISS_S = 0.7f
     }
 }

@@ -49,7 +49,8 @@ import java.time.LocalTime
  * - every [PanelPhase], with the flower pinned to a representative frame of its state;
  * - every card type, in English and Spanish, with Cardo's reply and its action buttons;
  * - Review Focus 1: a 40-word transcript, a 300-character message, 12 events, a long Spanish choice list;
- * - Review Focus 2: font scale 2.0.
+ * - Review Focus 2: font scale 2.0;
+ * - a phone on its side, an unfolded foldable and a tablet.
  */
 @RunWith(AndroidJUnit4::class)
 @Config(qualifiers = PHONE)
@@ -240,6 +241,21 @@ class AssistantPanelScreenshotTest {
     @Config(qualifiers = PHONE, fontScale = 2f)
     @Test
     fun listeningFont200() = phase(PanelUiState(PanelPhase.Listening, transcript = "Set a timer for ten minutes and call Ana"), "listening_font200")
+
+    // --- window sizes ------------------------------------------------------------------------------
+
+    /** A phone on its side: the bloom steps down so the sheet keeps its room. */
+    @Config(qualifiers = "w891dp-h411dp-land-xhdpi")
+    @Test
+    fun landscape() = card("Timer", Lang.EN, "landscape")
+
+    @Config(qualifiers = "w673dp-h841dp-xhdpi")
+    @Test
+    fun foldable() = card("Message", Lang.EN, "foldable")
+
+    @Config(qualifiers = "w1280dp-h800dp-land-mdpi")
+    @Test
+    fun tablet() = card("Events", Lang.EN, "tablet")
 
     // --- typing ------------------------------------------------------------------------------------
 

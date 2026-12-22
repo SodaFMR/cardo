@@ -85,7 +85,7 @@ internal object FlowerUniforms {
     const val SEEDS = 9
 
     /** Share of the shorter half-side that one bloom radius takes: room is left for loud florets, strays and glow. */
-    const val FIT = 0.62f
+    const val FIT = 0.56f
 
     /** Camera distance in bloom radii: close enough for the nearer florets to loom and slide over the farther ones. */
     private const val CAMERA_DISTANCE = 4.6f
@@ -129,7 +129,7 @@ internal object FlowerUniforms {
 
         // Listening: clear waves that lengthen and open the florets as they run out. Speaking: softer, quicker pulses.
         val speak = pose.speak
-        out[WAVE] = 0.20f + (0.07f - 0.20f) * speak
+        out[WAVE] = 0.17f + (0.07f - 0.17f) * speak
         out[WAVE + 1] = 0.16f + (0.10f - 0.16f) * speak
         out[WAVE + 2] = 20f + (12f - 20f) * speak
         out[WAVE + 3] = 0f

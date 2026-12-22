@@ -83,7 +83,7 @@ Floret floret(int id) {
     float breath = uMotion.w * sin(uTime * 0.62 - f * 1.4);
     float theta = 1.78 * pow(f, 1.05) * (0.84 + 0.32 * r.y) + (r.z - 0.5) * 0.30;
     theta *= mix(0.07, 1.0, open) * (1.0 + 0.035 * breath);
-    theta += uWave.y * level * (0.25 + 0.75 * f) - uGrow.y * 0.30 * f;
+    theta += uWave.y * level * (0.25 + 0.75 * f) - uGrow.y * 0.52 * f;
 
     float st = sin(theta);
     float ct = cos(theta);
@@ -97,11 +97,10 @@ Floret floret(int id) {
     fl.base = vec3(radial * 0.30 * sqrt(f) * spread, -0.12 * f);
 
     // Lengths vary a good deal, and a few strays reach well past the rest.
-    float len = mix(0.44, 0.80, smoothstep(0.0, 0.70, f)) * (0.60 + 0.66 * r.z);
-    len *= 1.0 + 0.28 * step(0.92, r.w) * f;
+    float len = mix(0.44, 0.80, smoothstep(0.0, 0.70, f)) * mix(0.60 + 0.66 * r.z, 1.32, step(0.92, r.w) * f);
     len *= mix(1.0 - 0.05 * f, 1.10 + 0.08 * f, style);
     len *= mix(0.42, 1.0, open) * uGrow.z;
-    len *= 1.0 + uWave.x * level + 0.02 * breath - 0.10 * uGrow.y;
+    len *= 1.0 + uWave.x * level + 0.02 * breath - 0.14 * uGrow.y;
     fl.len = len;
 
     fl.width = uGrow.w * mix(1.12, 0.92, f) * (0.86 + 0.28 * r.x) * mix(1.0, 0.52, style);
