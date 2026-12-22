@@ -136,8 +136,9 @@ internal class FlowerGlView(context: Context) : TextureView(context), TextureVie
                 check(egl.swap()) { "eglSwapBuffers: ${EGL14.eglGetError()}" }
             }
         } catch (_: RuntimeException) {
-            CardoLog.event(CardoLog.Event.BLOOM_FAILED)
-            failed = true
+            // A slow frame can outlive its surface, and that is not a phone that cannot draw.
+            failed = lock.withLock { running }
+            if (failed) CardoLog.event(CardoLog.Event.BLOOM_FAILED, EGL14.eglGetError().toLong())
         } finally {
             runCatching { renderer?.release() }
             egl.release()

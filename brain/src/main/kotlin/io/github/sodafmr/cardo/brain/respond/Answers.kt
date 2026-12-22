@@ -147,7 +147,7 @@ internal class Answers(private val w: ResponseWriter, private val clock: Clock, 
                 val result = Formats.number(outcome.result, lang)
                 w.response(
                     lang,
-                    display = t("done.computed", lang, outcome.expression, result),
+                    display = t("done.computed", lang, outcome.expression.replaceFirstChar { it.titlecase() }, result),
                     speech = t("done.computed", lang, Formats.speakExpression(outcome.expression, lang), result),
                     card = Card.Calc(outcome.expression, result),
                 )

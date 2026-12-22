@@ -86,6 +86,8 @@ en	alarm	half past nine	date=2026-11-04;time=21:30
 en	alarm	half past twelve	date=2026-11-04;time=12:30
 en	alarm	half past seven pm	date=2026-11-04;time=19:30
 en	alarm	half past seven am	date=2026-11-05;time=07:30
+en	alarm	seven hundred thirty	date=2026-11-04;time=19:30
+en	alarm	tomorrow at 730 am	date=2026-11-05;time=07:30
 en	alarm	quarter past seven	date=2026-11-04;time=19:15
 en	alarm	quarter past ten	date=2026-11-04;time=22:15
 en	alarm	a quarter past eleven	date=2026-11-04;time=11:15

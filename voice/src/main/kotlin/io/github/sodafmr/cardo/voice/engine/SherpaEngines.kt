@@ -95,7 +95,7 @@ class RereadingRecognizer(assets: AssetManager, model: OfflineModelConfig) : Spe
                 try {
                     stream.acceptWaveform(heard, SAMPLE_RATE)
                     recognizer.decode(stream)
-                    text = recognizer.getResult(stream).text.trim()
+                    text = joined(recognizer.getResult(stream).text.trim())
                 } finally {
                     stream.release()
                     heard.fill(0f)
@@ -130,6 +130,11 @@ class RereadingRecognizer(assets: AssetManager, model: OfflineModelConfig) : Spe
         const val QUIET_END = SAMPLE_RATE * 2 / 10
     }
 }
+
+private val APART = Regex("""\b(to) (morrow|night)\b""", RegexOption.IGNORE_CASE)
+
+/** The English model sometimes writes these words in two, and "to morrow" would no longer be a day. */
+internal fun joined(text: String) = APART.replace(text, "$1$2")
 
 class SherpaSpeakerEmbedder(assets: AssetManager, model: String, override val modelId: String) : SpeakerEmbedder {
     private val extractor = SpeakerEmbeddingExtractor(
