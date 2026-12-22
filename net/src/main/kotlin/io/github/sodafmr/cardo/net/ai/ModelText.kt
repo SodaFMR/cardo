@@ -4,7 +4,7 @@ package io.github.sodafmr.cardo.net.ai
  * What the user's AI wrote, made plain: words to show and to say, never a command. Markup, links, pictures and
  * characters that cannot be seen are gone, and it ends at [MAX_LENGTH]. As text it hides its content.
  */
-class ModelText private constructor(val shown: String) {
+class ModelText private constructor(val shown: String, /** The rest did not fit. */ val full: Boolean = false) {
     override fun equals(other: Any?) = other is ModelText && other.shown == shown
 
     override fun hashCode() = shown.hashCode()
@@ -38,7 +38,7 @@ class ModelText private constructor(val shown: String) {
             val clean = text.replace(FENCE, "").replace(PICTURE, "").replace(NAMED_LINK, "$1").replace(TAG, "").replace(LINK, "").replace(RULE, "")
                 .replace(HEADING, "").replace(BULLET, "– ").replace(EMPHASIS, "").replace(INVISIBLE, "")
                 .replace(SPACES, " ").replace(EDGES, "\n").replace(LINES, "\n\n").trim()
-            return ModelText(if (clean.length <= MAX_LENGTH) clean else clean.take(MAX_LENGTH - 1).substringBeforeLast(' ') + "…")
+            return if (clean.length <= MAX_LENGTH) ModelText(clean) else ModelText(clean.take(MAX_LENGTH - 1).substringBeforeLast(' ') + "…", full = true)
         }
 
         /** Where the part of [raw] ends that no longer changes with what comes next: after a whole word, and before a link or a tag that has not closed. */

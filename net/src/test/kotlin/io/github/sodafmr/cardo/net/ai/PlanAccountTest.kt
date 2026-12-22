@@ -194,6 +194,25 @@ class PlanAccountTest {
     }
 
     @Test
+    fun `disconnecting during a renewal leaves nothing behind`() = runBlocking {
+        signIn()
+        bench.now = bench.now.plusSeconds(3_550)
+        openAi.refresh = {
+            Thread.sleep(300)
+            null
+        }
+        val work = launch(Dispatchers.IO) { plan.access() }
+        kotlinx.coroutines.delay(100)
+        assertTrue(plan.disconnect())
+        work.join()
+        assertNull(plan.session())
+        assertNull(bench.vault.read(Provider.CHATGPT))
+        // The one that is revoked is the newest.
+        val sent = bench.server.bodies[bench.server.requests.indexOfFirst { "/oauth/revoke" in it }]
+        assertEquals("refresh-2", FakeOpenAi.form(sent)["token"])
+    }
+
+    @Test
     fun `disconnecting without a connection still forgets everything, and says that OpenAI did not confirm it`() {
         signIn()
         bench.choices.mode = NetMode.OFFLINE

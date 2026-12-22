@@ -134,13 +134,16 @@ internal class PlanAccount(private val calls: Calls, private val vault: Vault, p
     /** True when the session ended and only a new sign-in brings it back. */
     fun ended(): Boolean = session()?.refresh == ENDED
 
-    /** Tells OpenAI to end the session, and forgets everything about it here, whatever OpenAI says. True when it confirmed. */
-    suspend fun disconnect(): Boolean {
+    /**
+     * Tells OpenAI to end the session, and forgets everything about it here, whatever OpenAI says. True when it confirmed.
+     * It waits for a renewal that is under way, which would otherwise bring the session back when it ends.
+     */
+    suspend fun disconnect(): Boolean = refreshing.withLock {
         val now = session()
         val confirmed = now == null || now.refresh == ENDED || revoke(now)
         session = null
         vault.delete(Provider.CHATGPT)
-        return confirmed
+        confirmed
     }
 
     private suspend fun revoke(now: PlanSession): Boolean {
