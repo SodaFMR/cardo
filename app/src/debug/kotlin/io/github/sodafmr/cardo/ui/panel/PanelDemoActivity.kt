@@ -77,6 +77,7 @@ class PanelDemoActivity : ComponentActivity() {
                 onUiAction = {},
                 onTyped = { state = PanelUiState(PanelPhase.Thinking, it) },
                 onUndo = { state = state.copy(canUndo = false) },
+                onBloomTap = {},
                 onDismiss = {
                     state = PanelUiState(PanelPhase.Hidden)
                     window.decorView.postDelayed(::finish, 700)

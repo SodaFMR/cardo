@@ -7,14 +7,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleOwner
-import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.findViewTreeLifecycleOwner
 import androidx.lifecycle.setViewTreeLifecycleOwner
-import androidx.savedstate.SavedStateRegistry
-import androidx.savedstate.SavedStateRegistryController
-import androidx.savedstate.SavedStateRegistryOwner
-import androidx.savedstate.setViewTreeSavedStateRegistryOwner
+import io.github.sodafmr.cardo.ui.WindowOwner
 import io.github.sodafmr.cardo.ui.flower.CardoFlower
 import io.github.sodafmr.cardo.ui.flower.FlowerFrame
 import io.github.sodafmr.cardo.ui.flower.FlowerState
@@ -27,17 +22,11 @@ import kotlin.math.sin
  * the bloom needs to run with it and lives exactly as long as it is attached. Where OpenGL cannot start, the bloom
  * shows its still. A [frame] holds it still at that frame, for screenshots.
  */
-internal class RingingBloom(context: Context, frame: FlowerFrame? = null) : FrameLayout(context), LifecycleOwner, SavedStateRegistryOwner {
-    private val registry = LifecycleRegistry(this)
-    private val saved = SavedStateRegistryController.create(this)
-
-    override val lifecycle: Lifecycle get() = registry
-    override val savedStateRegistry: SavedStateRegistry get() = saved.savedStateRegistry
+internal class RingingBloom(context: Context, frame: FlowerFrame? = null) : FrameLayout(context) {
+    private val owner = WindowOwner {}
 
     init {
-        saved.performRestore(null)
-        setViewTreeLifecycleOwner(this)
-        setViewTreeSavedStateRegistryOwner(this)
+        owner.attach(this)
         addView(
             ComposeView(context).apply {
                 setContent {
@@ -51,14 +40,14 @@ internal class RingingBloom(context: Context, frame: FlowerFrame? = null) : Fram
 
     override fun onAttachedToWindow() {
         // Compose looks for the lifecycle from the top of the window, and a plain activity has none there.
-        if (rootView.findViewTreeLifecycleOwner() == null) rootView.setViewTreeLifecycleOwner(this)
-        registry.currentState = Lifecycle.State.RESUMED
+        if (rootView.findViewTreeLifecycleOwner() == null) rootView.setViewTreeLifecycleOwner(owner)
+        owner.moveTo(Lifecycle.State.RESUMED)
         super.onAttachedToWindow()
     }
 
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()
-        registry.currentState = Lifecycle.State.DESTROYED
+        owner.moveTo(Lifecycle.State.DESTROYED)
     }
 
     private companion object {

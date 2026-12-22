@@ -17,6 +17,9 @@ import io.github.sodafmr.cardo.actions.clock.ClockCore
 import io.github.sodafmr.cardo.actions.clock.PhoneClock
 import io.github.sodafmr.cardo.actions.clock.RingingLook
 import io.github.sodafmr.cardo.actions.online.OnlineChoices
+import io.github.sodafmr.cardo.assistant.Conversation
+import io.github.sodafmr.cardo.assistant.VoiceEngine
+import io.github.sodafmr.cardo.assistant.loadUnderstanding
 import io.github.sodafmr.cardo.net.OnlineServices
 import io.github.sodafmr.cardo.settings.CardoPrefs
 import io.github.sodafmr.cardo.settings.SettingsRepository
@@ -30,6 +33,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -59,6 +63,10 @@ class CardoApp : Application() {
             choices,
         )
     }
+
+    val engine by lazy { VoiceEngine(this, scope) }
+    val understanding by lazy { loadUnderstanding(this) }
+    val conversation by lazy { Conversation(this, engine) }
 
     /** The engine that learns the owner's voice; null while this build has none, and the screens then leave the voice step out. */
     @Volatile var ownerVoice: OwnerVoice? = null
@@ -90,6 +98,12 @@ class CardoApp : Application() {
 
     private fun read() {
         scope.launch { settings.prefs.collect { loaded.value = it } }
+    }
+
+    /** Loads the models in the background, so that they are ready when Cardo is called. */
+    fun warmUp() {
+        scope.launch { understanding }
+        scope.launch { engine.load(prefs.filterNotNull().first().lang) }
     }
 
     /** Changes the settings. What reads them next already sees the change, before it is on disk. */

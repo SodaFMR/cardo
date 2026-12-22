@@ -8,5 +8,11 @@
             android:name=".ui.panel.PanelDemoActivity"
             android:exported="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <!-- The end-to-end tests read the panel and set the settings through this. Only the shell holds DUMP. -->
+        <receiver
+            android:name=".e2e.E2eReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP" />
     </application>
 </manifest>

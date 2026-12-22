@@ -1,0 +1,364 @@
+package io.github.sodafmr.cardo.assistant
+
+import android.app.KeyguardManager
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
+import android.os.SystemClock
+import android.view.accessibility.AccessibilityManager
+import io.github.sodafmr.cardo.CardoApp
+import io.github.sodafmr.cardo.actions.clock.ClockCore
+import io.github.sodafmr.cardo.actions.clock.PhoneClock
+import io.github.sodafmr.cardo.brain.dialog.CardoDialog
+import io.github.sodafmr.cardo.brain.dialog.FOLLOW_UP_WINDOW
+import io.github.sodafmr.cardo.brain.dialog.SessionInfo
+import io.github.sodafmr.cardo.brain.dialog.Turn
+import io.github.sodafmr.cardo.brain.respond.ResponseWriter
+import io.github.sodafmr.cardo.brain.schema.ActionResult
+import io.github.sodafmr.cardo.brain.schema.CardoPermission
+import io.github.sodafmr.cardo.brain.schema.ControlCall
+import io.github.sodafmr.cardo.brain.schema.ControlMedia
+import io.github.sodafmr.cardo.brain.schema.FailReason
+import io.github.sodafmr.cardo.brain.schema.Outcome
+import io.github.sodafmr.cardo.brain.schema.PlayMedia
+import io.github.sodafmr.cardo.brain.schema.Response
+import io.github.sodafmr.cardo.brain.schema.Ringing
+import io.github.sodafmr.cardo.brain.schema.UiAction
+import io.github.sodafmr.cardo.net.NetMode
+import io.github.sodafmr.cardo.settings.CardoPrefs
+import io.github.sodafmr.cardo.settings.VoiceFeedback
+import io.github.sodafmr.cardo.system.CardoLog
+import io.github.sodafmr.cardo.ui.panel.PanelPhase
+import io.github.sodafmr.cardo.ui.panel.PanelUiState
+import io.github.sodafmr.cardo.voice.VoiceEvent
+import io.github.sodafmr.cardo.voice.VoiceState
+import java.time.Duration
+import kotlin.random.Random
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.plus
+import kotlinx.coroutines.withTimeoutOrNull
+
+/**
+ * One request at a time, from the moment Cardo is called until its panel folds away: it listens, asks the dialog what
+ * to do, does it, answers, and listens again when there is something to wait for. The panel shows [panel].
+ *
+ * Everything runs in order on one lane. Whatever the user does next (a tap, a typed line, closing the panel) ends
+ * what was going on, be it listening, working or talking, and goes on from there.
+ */
+class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
+    private val lane: CoroutineScope = app.scope + Dispatchers.Default.limitedParallelism(1)
+    private val steps = Channel<suspend () -> Unit>(Channel.UNLIMITED)
+    private val heard = Channel<VoiceEvent>(Channel.UNLIMITED)
+    private val state = MutableStateFlow(PanelUiState(PanelPhase.Hidden))
+
+    /** What the panel shows; hidden while there is no conversation. */
+    val panel: StateFlow<PanelUiState> = state.asStateFlow()
+
+    private val keyguard = app.getSystemService(KeyguardManager::class.java)
+    private val audio = app.getSystemService(AudioManager::class.java)
+    private val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
+        .setAudioAttributes(
+            AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANT).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build(),
+        )
+        .build()
+
+    private val writer = ResponseWriter(PhoneClock, Random.Default)
+    private val dialog by lazy { CardoDialog(app.understanding, writer, PhoneClock) { CardoLog.event(CardoLog.Event.DIALOG_FAILED) } }
+
+    /** The last request was typed, so the answer is not spoken unless the user always wants it. */
+    private var typed = false
+
+    /** When the user stopped talking, for the times in the log; 0 when the request was not spoken. */
+    private var spokenAt = 0L
+
+    init {
+        lane.launch {
+            steps.receiveAsFlow().collectLatest { step ->
+                try {
+                    step()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    CardoLog.event(CardoLog.Event.CONVERSATION_FAILED)
+                    fold()
+                }
+            }
+        }
+        lane.launch {
+            engine.voice.collectLatest { voice -> voice?.pipeline?.events?.collect(heard::send) }
+        }
+    }
+
+    /** The level for the bloom: the microphone while it listens, Cardo's voice while it speaks. */
+    fun level(): Float {
+        val voice = engine.voice.value ?: return 0f
+        return if (state.value.phase == PanelPhase.Listening) voice.pipeline.level.value else voice.speech.level.value
+    }
+
+    // ---- what the user does ----------------------------------------------------------------------------------------
+
+    /** The assistant was called with a gesture or a button. */
+    fun open() = step {
+        begin()
+        // The bloom opens at once, and says that it listens when it does.
+        state.update { it.copy(phase = PanelPhase.Result) }
+        talk(null)
+    }
+
+    /** A request typed in the panel. */
+    fun type(text: String) = step {
+        typed = true
+        spokenAt = 0
+        state.update { it.copy(phase = PanelPhase.Thinking, transcript = text, response = null, typing = false, canUndo = false) }
+        talk(dialog.onUtterance(text))
+    }
+
+    /** A button of the answer. */
+    fun press(action: UiAction) = step {
+        spokenAt = 0
+        when (action) {
+            // The panel opens its keyboard by itself, and a pending question stays pending.
+            UiAction.Type -> {
+                dialog.onUiAction(action)
+                state.update { it.copy(phase = PanelPhase.Result, typing = true) }
+            }
+            else -> talk(dialog.onUiAction(action))
+        }
+    }
+
+    fun undo() = step {
+        spokenAt = 0
+        talk(dialog.onUndo())
+    }
+
+    /** A tap on the bloom: Cardo stops talking and listens. */
+    fun interrupt() {
+        if (state.value.phase in setOf(PanelPhase.Speaking, PanelPhase.Result, PanelPhase.Error)) {
+            step { talk(null) }
+        }
+    }
+
+    /** The user is done with Cardo, or the system took the panel away. */
+    fun close() = step { fold() }
+
+    private fun step(work: suspend () -> Unit) {
+        steps.trySend {
+            engine.voice.value?.let { voice ->
+                voice.speech.stop()
+                if (voice.pipeline.state.value == VoiceState.CAPTURING) voice.pipeline.pause()
+            }
+            work()
+        }
+    }
+
+    // ---- the conversation ------------------------------------------------------------------------------------------
+
+    private suspend fun prefs(): CardoPrefs = app.prefs.filterNotNull().first()
+
+    private suspend fun begin() {
+        val prefs = prefs()
+        typed = false
+        state.value = PanelUiState(PanelPhase.Hidden, successPulse = state.value.successPulse, haptics = prefs.haptics)
+        dialog.start(SessionInfo(wokenByVoice = false, locked = keyguard.isKeyguardLocked, lang = prefs.lang, ringing = ringing(), bareWakeWord = prefs.bareWakeWord))
+        audio.requestAudioFocus(focus)
+    }
+
+    private fun ringing(): Ringing? = when {
+        ClockCore.get(app).ringing.value.isNotEmpty() -> Ringing.ALARM
+        audio.mode == AudioManager.MODE_RINGTONE -> Ringing.CALL
+        else -> null
+    }
+
+    /** Follows the dialog from [first], or from listening when it is null, until the panel folds away or waits for a tap. */
+    private suspend fun talk(first: Turn?) {
+        var turn = first ?: listen(COMMAND_WINDOW) ?: return
+        while (true) {
+            turn = when (turn) {
+                is Turn.Run -> run(turn)
+                is Turn.Reply -> answer(turn) ?: return
+                Turn.Close -> return fold()
+            }
+        }
+    }
+
+    private suspend fun run(turn: Turn.Run): Turn {
+        turn.consent?.let { yes ->
+            val online = app.choices.mode?.takeIf { it != NetMode.OFFLINE } ?: NetMode.ONLINE_ANSWERS
+            app.choices.decide(if (yes) online else NetMode.OFFLINE, app.online.hosts)
+        }
+        // The music or the call takes the sound over, so Cardo lets go of it first.
+        if (turn.command is ControlMedia || turn.command is PlayMedia || turn.command is ControlCall) audio.abandonAudioFocusRequest(focus)
+        val result = app.actions.execute(turn.command, turn.chosen, turn.confirmed || turn.consent == false)
+        val reply = dialog.onResult(result)
+        if (reply is Turn.Reply) {
+            val outcome = (result as? ActionResult.Done)?.outcome
+            val failed = result is ActionResult.Failed && result.reason in FAULTS
+            state.update { it.copy(phase = if (failed) PanelPhase.Error else PanelPhase.Speaking, successPulse = it.successPulse + if (outcome.changedSomething) 1 else 0) }
+            leaving = outcome.showsSomethingElse
+        }
+        return reply
+    }
+
+    /** The answer opened another app, a call or music, and Cardo gets out of the way. */
+    private var leaving = false
+
+    /** Shows and says [turn], then listens or waits. Null when the conversation is over or goes on with a tap. */
+    private suspend fun answer(turn: Turn.Reply): Turn? {
+        val response = turn.response
+        val away = leaving.also { leaving = false }
+        state.update { it.copy(phase = if (it.phase == PanelPhase.Error) it.phase else PanelPhase.Speaking, response = response, canUndo = turn.canUndo) }
+        time(CardoLog.Event.ANSWERED)
+        val aloud = when (prefs().voiceFeedback) {
+            VoiceFeedback.ALWAYS -> true
+            VoiceFeedback.AUTOMATIC -> !typed
+            VoiceFeedback.NEVER -> false
+        }
+        if (aloud) say(response)
+        spokenAt = 0
+        if (turn.listen && !typed) {
+            return listen(if (turn.followUp) FOLLOW_UP_WINDOW else ANSWER_WINDOW)
+        }
+        state.update { it.copy(phase = if (it.phase == PanelPhase.Error) it.phase else PanelPhase.Result, typing = turn.listen && !turn.followUp) }
+        // A question to somebody who types waits as long as it takes.
+        if (turn.listen && !turn.followUp) return null
+        delay(if (away) AWAY_MILLIS else readingTime(response, aloud))
+        return Turn.Close
+    }
+
+    /** Long enough to read [response], and longer for whoever asked the phone for more time. */
+    private fun readingTime(response: Response, aloud: Boolean): Long {
+        val base = if (response.buttons.isNotEmpty()) BUTTONS_MILLIS else READING_MILLIS + if (aloud) 0 else response.display.length * READING_MILLIS_PER_LETTER
+        val shown = AccessibilityManager.FLAG_CONTENT_TEXT or if (response.buttons.isNotEmpty()) AccessibilityManager.FLAG_CONTENT_CONTROLS else 0
+        return app.getSystemService(AccessibilityManager::class.java).getRecommendedTimeoutMillis(base.toInt(), shown).toLong()
+    }
+
+    private suspend fun say(response: Response) = coroutineScope {
+        val speech = engine.load(response.lang).speech
+        val first = launch {
+            speech.speaking.first { it }
+            time(CardoLog.Event.SPOKE)
+        }
+        try {
+            speech.speak(response.speech)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            // The answer is on the screen.
+            CardoLog.event(CardoLog.Event.SPEECH_FAILED)
+        }
+        first.cancel()
+    }
+
+    /** Listens for up to [window] and gives the words to the dialog. Null when there is no microphone and the panel says so. */
+    private suspend fun listen(window: Duration): Turn? {
+        val lang = prefs().lang
+        if (!app.permissions.has(CardoPermission.MICROPHONE)) return cannotListen(writer.permission(CardoPermission.MICROPHONE, lang))
+        val pipeline = engine.load(lang).pipeline
+        while (heard.tryReceive().isSuccess) Unit
+        if (pipeline.state.value == VoiceState.IDLE) pipeline.start(engine.microphone(null))
+        pipeline.captureNow(window)
+        withTimeoutOrNull(OPENING_MILLIS) { pipeline.state.first { it == VoiceState.CAPTURING } }
+        state.update { it.copy(phase = PanelPhase.Listening) }
+        return hear()
+    }
+
+    /** The dialog's answer to what is being heard. */
+    private suspend fun hear(): Turn? {
+        val end = withTimeoutOrNull(LONGEST_MILLIS) {
+            var event = heard.receive()
+            while (event is VoiceEvent.Partial || event is VoiceEvent.WakeDetected) {
+                if (event is VoiceEvent.Partial) show(event.text)
+                event = heard.receive()
+            }
+            event
+        }
+        return when (end) {
+            is VoiceEvent.Transcribed -> {
+                typed = false
+                spokenAt = SystemClock.elapsedRealtime() - SILENCE_MILLIS
+                time(CardoLog.Event.HEARD)
+                show(end.text)
+                state.update { it.copy(phase = PanelPhase.Thinking) }
+                dialog.onUtterance(end.text)
+            }
+            is VoiceEvent.Failed -> {
+                CardoLog.event(CardoLog.Event.MICROPHONE_FAILED)
+                cannotListen(writer.failed(FailReason.ERROR, null, prefs().lang))
+            }
+            is VoiceEvent.Dismissed -> Turn.Close
+            else -> silence()
+        }
+    }
+
+    /** Nobody said anything. A question is asked once more; without one the panel folds away. */
+    private fun silence(): Turn = if (state.value.response == null) Turn.Close else dialog.onUtterance("")
+
+    private fun show(words: String) = state.update { it.copy(transcript = words, response = null, canUndo = false) }
+
+    private suspend fun cannotListen(why: Response): Turn? {
+        state.update { it.copy(phase = PanelPhase.Error, response = why) }
+        delay(readingTime(why, aloud = false))
+        return Turn.Close
+    }
+
+    private fun fold() {
+        audio.abandonAudioFocusRequest(focus)
+        engine.voice.value?.pipeline?.stop()
+        state.update { it.copy(phase = PanelPhase.Hidden, typing = false) }
+    }
+
+    private fun time(event: CardoLog.Event) {
+        if (spokenAt != 0L) CardoLog.event(event, SystemClock.elapsedRealtime() - spokenAt)
+    }
+
+    private companion object {
+        val COMMAND_WINDOW: Duration = Duration.ofSeconds(5)
+        val ANSWER_WINDOW: Duration = Duration.ofSeconds(7)
+
+        /** The pipeline needs this much silence to know that the user stopped. */
+        const val SILENCE_MILLIS = 600L
+
+        /** The microphone opens well within this; if it does not, the pipeline reports why. */
+        const val OPENING_MILLIS = 1_000L
+
+        /** More than the longest command and any window. */
+        const val LONGEST_MILLIS = 30_000L
+        const val READING_MILLIS = 4_000L
+        const val READING_MILLIS_PER_LETTER = 50L
+        const val BUTTONS_MILLIS = 20_000L
+        const val AWAY_MILLIS = 700L
+
+        /** Failures that are not simply an answer. */
+        val FAULTS = setOf(FailReason.ERROR, FailReason.INVALID_VALUE)
+    }
+}
+
+/** Something on the phone is different now, and the bloom celebrates it. */
+private val Outcome?.changedSomething: Boolean
+    get() = when (this) {
+        is Outcome.MessageSent, is Outcome.AlarmSet, is Outcome.AlarmChanged, is Outcome.TimerSet, is Outcome.TimerChanged, is Outcome.StopwatchStarted,
+        is Outcome.ReminderCreated, is Outcome.ReminderCancelled, is Outcome.NoteCreated, Outcome.NoteDeleted, is Outcome.EventCreated, is Outcome.EventChanged, is Outcome.DeviceChanged,
+        -> true
+        else -> false
+    }
+
+/** Another app, a call or music comes to the front, and the panel would be in its way. */
+private val Outcome?.showsSomethingElse: Boolean
+    get() = when (this) {
+        is Outcome.CallStarted, is Outcome.CallControlled, is Outcome.HandedOff, is Outcome.AppOpened, is Outcome.PanelOpened, is Outcome.MediaDone, Outcome.Screen -> true
+        else -> false
+    }

@@ -117,9 +117,13 @@ android {
         }
     }
 
+    // The understanding model, as assets/nlu.
+    sourceSets.getByName("main").assets.srcDir(rootProject.file("models"))
+
     androidResources {
         // :voice reads its models in place, which only works when they are not compressed.
         noCompress += "onnx"
+        ignoreAssetsPatterns += listOf("!*.md", "!*golden*")
     }
 
     buildFeatures {

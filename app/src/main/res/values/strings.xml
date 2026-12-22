@@ -6,6 +6,7 @@
     <string name="panel_type_to_cardo">Type to Cardo</string>
     <string name="panel_close">Close</string>
     <string name="panel_dismiss">Dismiss Cardo</string>
+    <string name="panel_talk">Talk to Cardo</string>
     <string name="panel_type_hint">Ask Cardo…</string>
     <string name="panel_send_typed">Send to Cardo</string>
 

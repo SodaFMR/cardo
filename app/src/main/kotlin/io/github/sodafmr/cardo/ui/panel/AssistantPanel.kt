@@ -122,6 +122,7 @@ import io.github.sodafmr.cardo.ui.theme.Space
  *
  * @param level live audio level 0..1 (the microphone while listening, Cardo's voice while speaking), read every frame.
  * @param onUndo the button shown while [PanelUiState.canUndo] was tapped.
+ * @param onBloomTap the bloom was tapped while Cardo was not listening: it stops talking and listens.
  */
 @Composable
 fun AssistantPanel(
@@ -130,10 +131,11 @@ fun AssistantPanel(
     onUiAction: (UiAction) -> Unit,
     onTyped: (String) -> Unit,
     onUndo: () -> Unit,
+    onBloomTap: () -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    AssistantPanelContent(state, level, onUiAction, onTyped, onDismiss, modifier, onUndo, flowerFrame = null)
+    AssistantPanelContent(state, level, onUiAction, onTyped, onDismiss, modifier, onUndo, onBloomTap, flowerFrame = null)
 }
 
 /**
@@ -163,6 +165,7 @@ internal fun AssistantPanelContent(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
     onUndo: () -> Unit = {},
+    onBloomTap: () -> Unit = {},
     flowerFrame: ((FlowerState) -> FlowerFrame)? = null,
 ) = PanelTheme {
     val visible = state.phase != PanelPhase.Hidden
@@ -209,8 +212,15 @@ internal fun AssistantPanelContent(
                 .navigationBarsPadding()
                 .size(dock)
                 .bloomShade { shade }
-                // A tap where the bloom floats is not a tap "outside" either.
-                .pointerInput(Unit) { detectTapGestures { } },
+                // A tap where the bloom floats is never a tap "outside". While Cardo listens or works it does nothing.
+                .pointerInput(Unit) { detectTapGestures { } }
+                .clickable(
+                    enabled = state.phase in setOf(PanelPhase.Speaking, PanelPhase.Result, PanelPhase.Error) && !typing,
+                    interactionSource = null,
+                    indication = null,
+                    onClickLabel = stringResource(R.string.panel_talk),
+                    onClick = onBloomTap,
+                ),
         )
         Column(
             Modifier

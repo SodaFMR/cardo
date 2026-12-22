@@ -5,6 +5,7 @@ import android.os.Looper
 import android.widget.FrameLayout
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.findViewTreeLifecycleOwner
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.sodafmr.cardo.actions.clock.RingingLook
 import java.time.Duration
@@ -28,11 +29,11 @@ class RingingBloomTest {
         val bloom = RingingBloom(activity)
         activity.setContentView(FrameLayout(activity).apply { addView(bloom) })
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(32))
-        assertEquals(Lifecycle.State.RESUMED, bloom.lifecycle.currentState)
+        assertEquals(Lifecycle.State.RESUMED, checkNotNull(bloom.findViewTreeLifecycleOwner()).lifecycle.currentState)
         assertTrue((bloom.getChildAt(0) as ComposeView).hasComposition)
         activity.setContentView(android.view.View(activity))
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(32))
-        assertEquals(Lifecycle.State.DESTROYED, bloom.lifecycle.currentState)
+        assertEquals(Lifecycle.State.DESTROYED, checkNotNull(bloom.findViewTreeLifecycleOwner()).lifecycle.currentState)
     }
 
     @Test
