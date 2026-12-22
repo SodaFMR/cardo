@@ -46,10 +46,12 @@ people and a phone. The false accepts are measured with real speech.
 - Two Spanish test voices of low quality, `carlfm-x_low` and `daniela` (Argentina), are 12 % of these clips and 61 % of the misses.
 - "Ricardo, ven aquí" opened Cardo in 34 of 40 clips until the training had sentences with that name and others like it. Now it is 2
   of 40. "Hey Pardo" still does it in 25 of 40.
-- Calling somebody else, 24 voices for each sentence. "Oye Carlos" passed in 8, "Oye Carla" in 5 and "Oye Carmen" in 4, so the check of the
-  words now refuses Carlos, Carla, Carmen, Carol, Carolina and Karen, which the recogniser writes well. The panel can still open for a
-  moment. "Hey Carter" passes in 8 and "Hey Carl" in 6, because the recogniser writes those two names for "Hey Cardo" too. "Hoy cargo yo
-  con todo" also passes in 8. The other 14 English sentences and 12 Spanish ones never do, the wake phrases of other assistants among them.
+- Calling somebody else, 24 voices for each of 32 sentences (`wake_people.py`). The first run accepted "Oye Carlos" from 8 voices, "Oye Carla" from
+  5 and "Oye Carmen" from 4, so the check of the words now refuses Carlos, Carla, Carmen, Carol, Carolina and Karen, which the recogniser
+  writes well. With that rule none of them passes, but the panel still opens for a moment with "Oye Carolina" (12 voices), "Oye Carlos" (6),
+  "Oye Carla" (3) and "Oye Carmen" (2). "Hey Carter" passes from 11 voices and "Hey Carl" from 9, because the recogniser writes those two names for "Hey Cardo"
+  too. "Hoy cargo yo con todo" passes from 3 and "Hey Harvey" from 1. The rest never do, the wake phrases of other assistants among them. The
+  voices are not the same in every run: the first one had 8, 6, 8 and 0 for those four.
 - Most English voices cannot say "Oye Cardo". The recogniser understood none of 90 such clips, so the Spanish training speech comes from
   voices of Spanish, Basque, Italian, Portuguese and Romanian and from donated voices that were cloned, and every training phrase was checked.
 

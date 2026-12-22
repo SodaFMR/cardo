@@ -247,6 +247,7 @@ uv run python -m cardo_voice.wake_train eval --lang es           # the network a
 uv run python -m cardo_voice.wake_confirm read --lang es         # what the recogniser writes after each hit
 uv run python -m cardo_voice.wake_confirm clean --lang es        # which test phrases it understands without noise
 uv run python -m cardo_voice.wake_confirm table --lang es        # network and recogniser together, as in the app
+uv run python -m cardo_voice.wake_people es                      # "Oye Carlos" and other sentences said to somebody else
 uv run python -m cardo_voice.wake_export en es                   # out/wake/export/, copied to the assets of :voice
 ```
 
