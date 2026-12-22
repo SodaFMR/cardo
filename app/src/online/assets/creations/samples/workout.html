@@ -1,0 +1,294 @@
+<title>Workout</title>
+<meta name="icon" content="dumbbell">
+<style>
+  .now { padding: 20px 20px 24px; text-align: center }
+  .now h2 { padding: 0 44px }
+  .now .huge { margin-top: 12px }
+  .now .change { position: absolute; top: 10px; right: 10px }
+  .now { position: relative }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 8px; margin: 16px 0 20px }
+  .step { display: flex; align-items: center; justify-content: space-between; border-radius: 99px; padding: 4px; min-height: 58px }
+  .step button { width: 44px; height: 48px; min-width: 44px }
+  .step output { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums }
+  .sets { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none }
+  .sets li { width: 12px; height: 12px; border-radius: 50%; background: var(--field); box-shadow: inset 0 1px 2px var(--field-shade), inset 0 0 0 1px var(--field-edge) }
+  .sets li.done { width: 24px; border-radius: 6px; background: var(--main); box-shadow: inset 0 -1px 0 var(--main-lip) }
+  .now progress { margin: 16px 0 20px }
+  .plan small { text-align: right }
+  .plan svg.check { margin-right: 16px; width: 24px; height: 24px; fill: var(--accent); flex: none }
+  .chart { display: flex; align-items: flex-end; gap: 6px; height: 132px; margin-top: 16px; border-bottom: 1px solid var(--line) }
+  .chart button { flex: 1; max-width: 48px; min-width: 0; min-height: 0; height: 100%; padding: 0; border-radius: 0; background: none; box-shadow: none; align-items: flex-end; margin-inline: auto }
+  .chart button:active { padding: 0; background: none; box-shadow: none }
+  .chart i { display: block; width: 100%; max-width: 24px; border-radius: 6px 6px 0 0; background: color-mix(in srgb, var(--accent) 38%, var(--sheet)) }
+  .chart [aria-pressed=true] i { background: var(--accent) }
+  .past summary { display: flex; align-items: center; gap: 12px; min-height: 44px; list-style: none; cursor: pointer; font-weight: 700 }
+  .past summary small { margin-left: auto; font-weight: 400; color: var(--soft) }
+  .past details { flex: 1; min-width: 0; padding-right: 8px }
+  .past details p { padding: 4px 0 12px }
+</style>
+<div class="choices" id="tabs" role="radiogroup"><label><input type="radio" name="tab" value="today" checked><span id="tabToday"></span></label><label><input type="radio" name="tab" value="past"><span id="tabPast"></span></label></div>
+<div class="columns" id="today">
+  <main>
+    <div class="card now" id="now">
+      <button class="quiet round change" id="change"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg></button>
+      <h2 id="name"></h2>
+      <ul class="sets" id="sets" aria-hidden="true"></ul>
+      <p class="huge" id="big"></p>
+      <p class="soft" id="under" aria-live="polite"></p>
+      <div id="lifting">
+        <div class="steps">
+          <div class="step hollow"><button class="round" id="lighter">−</button><output id="weight"></output><button class="round" id="heavier">+</button></div>
+          <div class="step hollow"><button class="round" id="fewer">−</button><output id="reps"></output><button class="round" id="more">+</button></div>
+        </div>
+        <button class="main wide" id="done"></button>
+      </div>
+      <div id="resting" hidden>
+        <progress id="left" max="1"></progress>
+        <div class="row"><button class="grow" id="longer"></button><button class="main grow" id="skip"></button></div>
+      </div>
+    </div>
+  </main>
+  <section>
+    <ul class="list plan" id="plan"></ul>
+    <div class="row"><button class="grow" id="add"></button><button class="grow" id="finish"></button></div>
+  </section>
+</div>
+<div class="columns" id="past" hidden>
+  <div class="card" id="chartCard"><p class="small soft" id="chartWhen"></p><p class="big" id="chartValue"></p><div class="chart" id="chart"></div></div>
+  <ul class="list past" id="list"></ul>
+  <div class="empty" id="none"><h2 id="noneTitle" style="color: var(--ink)"></h2><p id="noneText"></p></div>
+</div>
+<dialog id="editor" autofocus tabindex="-1">
+  <form method="dialog" style="display: contents">
+    <label><span id="nameLabel"></span><input id="editName" maxlength="40" autocomplete="off"></label>
+    <div class="grid" style="--least: 8rem; margin-top: 16px">
+      <label><span id="setsLabel"></span><input id="editSets" type="number" inputmode="numeric" min="1" max="12"></label>
+      <label><span id="restLabel"></span><input id="editRest" type="number" inputmode="numeric" min="10" max="600" step="5"></label>
+    </div>
+    <div class="row" style="margin-top: 24px"><button class="grow" value="remove" id="remove"></button><button class="main grow" value="keep" id="keep"></button></div>
+  </form>
+</dialog>
+<script>
+  const es = cardo.lang === 'es';
+  const words = es ? {
+    plan: [['Sentadilla', 60, 8, 3], ['Press de banca', 40, 8, 3], ['Remo con barra', 40, 10, 3], ['Plancha', 0, 1, 3]],
+    tabToday: 'Hoy', tabPast: 'Historial', done: (n) => `Serie ${n} hecha`, set: (n, all) => `Serie ${n} de ${all}`, all: 'Has terminado este ejercicio', extra: 'Una serie más',
+    rest: 'Descansa', after: (n) => `Después, la serie ${n}`, next: (name) => `Después, ${name}`, longer: '+15 s', skip: 'Saltar', add: 'Añadir ejercicio', finish: 'Terminar', reps: 'rep.',
+    name: 'Ejercicio', sets: 'Series', restLabel: 'Descanso (s)', remove: 'Quitar', keep: 'Guardar', change: 'Cambiar', noneTitle: 'Todavía no hay entrenamientos', noneText: 'Cuando termines uno, queda guardado aquí.',
+    lifted: (n, unit) => `${n} ${unit}`, setsDone: (n) => n === 1 ? '1 serie' : `${n} series`, lighter: 'Menos peso', heavier: 'Más peso', fewer: 'Menos repeticiones', more: 'Más repeticiones', body: 'sin peso', minutes: (n) => `${n} min`, total: 'peso total',
+  } : {
+    plan: [['Squat', 60, 8, 3], ['Bench press', 40, 8, 3], ['Barbell row', 40, 10, 3], ['Plank', 0, 1, 3]],
+    tabToday: 'Today', tabPast: 'History', done: (n) => `Set ${n} done`, set: (n, all) => `Set ${n} of ${all}`, all: 'This exercise is finished', extra: 'One more set',
+    rest: 'Rest', after: (n) => `Then set ${n}`, next: (name) => `Then ${name}`, longer: '+15 s', skip: 'Skip', add: 'Add exercise', finish: 'Finish', reps: 'reps',
+    name: 'Exercise', sets: 'Sets', restLabel: 'Rest (s)', remove: 'Remove', keep: 'Save', change: 'Change', noneTitle: 'No workouts yet', noneText: 'When you finish one, it is kept here.',
+    lifted: (n, unit) => `${n} ${unit}`, setsDone: (n) => n === 1 ? '1 set' : `${n} sets`, lighter: 'Less weight', heavier: 'More weight', fewer: 'Fewer repetitions', more: 'More repetitions', body: 'no weight', minutes: (n) => `${n} min`, total: 'total weight',
+  };
+  const place = new Intl.Locale(navigator.language).maximize().region;
+  const locale = navigator.language.startsWith(cardo.lang) ? navigator.language : cardo.lang;
+  const unit = place === 'US' ? 'lb' : 'kg';
+  const step = unit === 'lb' ? 5 : 2.5;
+  const $ = (id) => document.getElementById(id);
+  const number = (n) => n.toLocaleString(locale, { maximumFractionDigits: 1 });
+
+  const fresh = () => ({ started: 0, done: {} });
+  const state = cardo.load() || {
+    plan: words.plan.map(([name, weight, reps, sets], i) => ({ id: i + 1, name, weight: unit === 'lb' ? Math.round(weight * 2.2 / 5) * 5 : weight, reps, sets, rest: 90 })),
+    chosen: 1, today: fresh(), restUntil: 0, restLength: 90, past: [],
+  };
+  const current = () => state.plan.find((one) => one.id === state.chosen) || state.plan[0];
+  const doneOf = (one) => state.today.done[one.id] || [];
+  const load = (one) => (one.weight ? `${number(one.weight)}\u00a0${unit}` : words.body);
+
+  // A soft double beep, made here, since there is no sound file.
+  let sound = null;
+  function beep() {
+    if (!sound) return;
+    for (const at of [0, 0.22]) {
+      const tone = sound.createOscillator(), volume = sound.createGain(), start = sound.currentTime + at;
+      tone.frequency.value = 880;
+      volume.gain.setValueAtTime(0.0001, start);
+      volume.gain.exponentialRampToValueAtTime(0.3, start + 0.02);
+      volume.gain.exponentialRampToValueAtTime(0.0001, start + 0.18);
+      tone.connect(volume).connect(sound.destination);
+      tone.start(start);
+      tone.stop(start + 0.2);
+    }
+  }
+
+  function show() {
+    const one = current();
+    const done = doneOf(one);
+    const resting = state.restUntil > Date.now();
+    $('name').textContent = one.name;
+    $('sets').replaceChildren(...Array.from({ length: Math.max(one.sets, done.length) }, (_, i) => {
+      const dot = document.createElement('li');
+      if (i < done.length) dot.className = 'done';
+      return dot;
+    }));
+    $('lifting').hidden = resting;
+    $('resting').hidden = !resting;
+    if (resting) tick();
+    else {
+      $('big').textContent = one.weight ? `${number(one.weight)} ${unit}` : `${one.reps} ${words.reps}`;
+      $('under').textContent = done.length < one.sets ? words.set(done.length + 1, one.sets) : words.all;
+    }
+    $('weight').textContent = load(one);
+    $('reps').textContent = `${one.reps} ${words.reps}`;
+    $('lighter').disabled = one.weight === 0;
+    $('fewer').disabled = one.reps === 1;
+    $('done').textContent = done.length < one.sets ? words.done(done.length + 1) : words.extra;
+    $('plan').replaceChildren(...state.plan.filter((other) => other !== one).map((other) => {
+      const row = document.createElement('li');
+      row.innerHTML = '<button class="line"><span></span><small></small></button>';
+      row.querySelector('span').textContent = other.name;
+      const count = doneOf(other).length;
+      row.querySelector('small').textContent = count ? `${count}/${other.sets}` : `${other.sets}\u00a0×\u00a0${other.reps}, ${load(other)}`;
+      if (count >= other.sets) row.insertAdjacentHTML('beforeend', '<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM9.29 16.29 5.7 12.7a1 1 0 1 1 1.41-1.41L10 14.17l6.88-6.88a1 1 0 1 1 1.41 1.41l-7.59 7.59a1 1 0 0 1-1.41 0z"/></svg>');
+      row.firstChild.onclick = () => { state.chosen = other.id; show(); scrollTo({ top: 0, behavior: 'smooth' }); };
+      return row;
+    }));
+    $('finish').disabled = !Object.keys(state.today.done).length;
+    past();
+    cardo.save(state);
+  }
+
+  let timer = 0;
+  function tick() {
+    clearTimeout(timer);
+    const left = Math.ceil((state.restUntil - Date.now()) / 1000);
+    if (left <= 0) {
+      if (state.restUntil && state.restUntil > Date.now() - 3000) { beep(); cardo.vibrate(400); }
+      state.restUntil = 0;
+      show();
+      return;
+    }
+    const one = current(), done = doneOf(one).length;
+    const next = state.plan.find((other) => doneOf(other).length < other.sets);
+    $('big').textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+    $('under').textContent = done < one.sets ? words.after(done + 1) : next ? words.next(next.name) : words.rest;
+    $('left').value = left / state.restLength;
+    $('left').setAttribute('aria-label', words.rest);
+    timer = setTimeout(tick, 250);
+  }
+
+  $('done').onclick = () => {
+    const one = current();
+    sound ||= window.AudioContext ? new AudioContext() : null;
+    if (!state.today.started) state.today.started = Date.now();
+    state.today.done[one.id] = [...doneOf(one), [one.weight, one.reps]];
+    state.restLength = one.rest;
+    state.restUntil = Date.now() + one.rest * 1000;
+    cardo.vibrate(30);
+    show();
+  };
+  $('longer').onclick = () => { state.restUntil += 15000; state.restLength = Math.max(state.restLength, (state.restUntil - Date.now()) / 1000); show(); };
+  $('skip').onclick = () => { state.restUntil = 0; advance(); show(); };
+  function advance() {
+    if (doneOf(current()).length >= current().sets) state.chosen = (state.plan.find((other) => doneOf(other).length < other.sets) || current()).id;
+  }
+  const nudge = (id, change) => { $(id).onclick = () => { change(current()); cardo.vibrate(12); show(); }; };
+  nudge('lighter', (one) => { one.weight = Math.max(0, one.weight - step); });
+  nudge('heavier', (one) => { one.weight = Math.min(999, one.weight + step); });
+  nudge('fewer', (one) => { one.reps--; });
+  nudge('more', (one) => { one.reps = Math.min(200, one.reps + 1); });
+
+  $('finish').onclick = () => {
+    const sets = state.plan.map((one) => [one.name, doneOf(one)]).filter(([, done]) => done.length);
+    state.past.push({ at: Date.now(), minutes: Math.max(1, Math.round((Date.now() - state.today.started) / 60000)), sets });
+    state.past = state.past.slice(-200);
+    state.today = fresh();
+    state.restUntil = 0;
+    state.chosen = state.plan[0].id;
+    picked = null;
+    turn('past');
+    show();
+  };
+
+  const volume = (workout) => workout.sets.reduce((sum, [, done]) => sum + done.reduce((part, [weight, reps]) => part + weight * reps, 0), 0);
+  let picked = null;
+  function past() {
+    const all = state.past;
+    $('none').hidden = all.length > 0;
+    $('chartCard').hidden = $('list').hidden = !all.length;
+    if (!all.length) return;
+    const recent = all.slice(-8);
+    const shown = recent.includes(picked) ? picked : recent.at(-1);
+    const most = Math.max(...recent.map(volume), 1);
+    const day = (at, options) => new Date(at).toLocaleDateString(locale, options);
+    $('chartWhen').textContent = `${day(shown.at, { weekday: 'long', day: 'numeric', month: 'long' })}, ${words.total}`;
+    $('chartValue').textContent = words.lifted(number(volume(shown)), unit);
+    $('chart').replaceChildren(...recent.map((workout) => {
+      const bar = document.createElement('button');
+      bar.innerHTML = '<i></i>';
+      bar.firstChild.style.height = `${Math.max(3, volume(workout) / most * 100)}%`;
+      bar.setAttribute('aria-pressed', workout === shown);
+      bar.setAttribute('aria-label', `${day(workout.at, { day: 'numeric', month: 'long' })}, ${number(volume(workout))} ${unit}`);
+      bar.onclick = () => { picked = workout; past(); };
+      return bar;
+    }));
+    $('list').replaceChildren(...all.slice(-60).reverse().map((workout) => {
+      const row = document.createElement('li');
+      row.innerHTML = '<details><summary><span></span><small></small></summary></details>';
+      row.querySelector('span').textContent = day(workout.at, { weekday: 'short', day: 'numeric', month: 'short' });
+      const count = workout.sets.reduce((sum, [, done]) => sum + done.length, 0);
+      row.querySelector('small').textContent = `${words.setsDone(count)}, ${words.minutes(workout.minutes)}`;
+      for (const [name, done] of workout.sets) {
+        const line = document.createElement('p');
+        line.className = 'small';
+        const title = document.createElement('strong');
+        title.textContent = name + ' ';
+        line.append(title, done.map(([weight, reps]) => (weight ? `${number(weight)} ${unit} × ${reps}` : `${reps}`)).join(', '));
+        row.firstChild.append(line);
+      }
+      return row;
+    }));
+  }
+
+  function turn(tab) {
+    document.querySelector(`[name=tab][value=${tab}]`).checked = true;
+    $('today').hidden = tab !== 'today';
+    $('past').hidden = tab !== 'past';
+    scrollTo(0, 0);
+  }
+  $('tabs').onchange = (event) => turn(event.target.value);
+
+  let editing = null;
+  function edit(one) {
+    editing = one;
+    $('editName').value = one ? one.name : '';
+    $('editSets').value = one ? one.sets : 3;
+    $('editRest').value = one ? one.rest : 90;
+    $('remove').hidden = !one || state.plan.length === 1;
+    $('editor').returnValue = '';
+    $('editor').showModal();
+  }
+  $('editor').onclose = () => {
+    const how = $('editor').returnValue;
+    const name = $('editName').value.trim();
+    const within = (id, low, high, or) => Math.min(high, Math.max(low, Math.round(+$(id).value) || or));
+    if (how === 'remove') {
+      state.plan = state.plan.filter((one) => one !== editing);
+      delete state.today.done[editing.id];
+    }
+    if (how === 'keep' && name) {
+      if (!editing) {
+        editing = { id: Math.max(...state.plan.map((one) => one.id)) + 1, weight: 0, reps: 10 };
+        state.plan.push(editing);
+        state.chosen = editing.id;
+      }
+      Object.assign(editing, { name, sets: within('editSets', 1, 12, 3), rest: within('editRest', 10, 600, 90) });
+    }
+    show();
+  };
+  $('editor').onclick = (event) => { if (event.target === $('editor')) $('editor').close(); };
+  $('change').onclick = () => edit(current());
+  $('add').onclick = () => edit(null);
+  for (const id of ['tabToday', 'tabPast', 'longer', 'skip', 'add', 'finish', 'remove', 'keep', 'noneTitle', 'noneText']) $(id).textContent = words[id];
+  for (const id of ['change', 'lighter', 'heavier', 'fewer', 'more']) $(id).setAttribute('aria-label', words[id]);
+  $('nameLabel').textContent = words.name;
+  $('setsLabel').textContent = words.sets;
+  $('restLabel').textContent = words.restLabel;
+  // The clock keeps the time while Cardo is not in front.
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) show(); });
+  show();
+</script>

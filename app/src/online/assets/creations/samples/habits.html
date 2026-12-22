@@ -1,0 +1,186 @@
+<title>Habit month</title>
+<meta name="icon" content="calendar">
+<style>
+  .tabs { display: flex; gap: 8px; overflow-x: auto; margin: -8px -20px 0; padding: 8px 20px 18px; scrollbar-width: none }
+  .tabs button { flex: none; padding-inline: 18px }
+  @media (min-width: 45rem) { .tabs { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0 0 12px } }
+  .month { display: flex; align-items: center; gap: 4px; margin-top: 0 }
+  .month h2 { flex: 1; text-align: center }
+  .month h2::first-letter { text-transform: uppercase }
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 8px }
+  .days span { text-align: center; font-size: .75rem; font-weight: 500; color: var(--soft); padding: 4px 0 8px }
+  .day { min-width: 0; min-height: 0; width: 100%; aspect-ratio: 1; max-height: 64px; padding: 0; border-radius: 0; background: none; box-shadow: none; position: relative; z-index: 0; font-size: calc(8px + .5rem); font-weight: 600; font-variant-numeric: tabular-nums; transition: color .2s }
+  .day:active { padding: 0; background: none; box-shadow: none; color: var(--accent) }
+  .day::before { content: ""; position: absolute; z-index: -1; inset: 4px 3px; border-radius: 99px; transition: background-color .25s }
+  .day:not(:disabled)::before { background: var(--field); box-shadow: inset 0 1px 3px var(--field-shade), inset 0 0 0 1px var(--field-edge) }
+  .day[aria-pressed=true] { color: #fff }
+  .day[aria-pressed=true]::before { background: var(--main); box-shadow: inset 0 -2px 0 var(--main-lip), inset 0 1px 0 #ffffff33 }
+  .day.before[aria-pressed=true]::before { left: -.5px; border-top-left-radius: 0; border-bottom-left-radius: 0 }
+  .day.after[aria-pressed=true]::before { right: -.5px; border-top-right-radius: 0; border-bottom-right-radius: 0 }
+  .day.today::after { content: ""; position: absolute; bottom: 7px; left: calc(50% - 2.5px); width: 5px; height: 5px; border-radius: 50%; background: currentColor }
+  .day:disabled { color: color-mix(in srgb, var(--soft) 60%, transparent); background: none; padding: 0 }
+  .numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: 12px; text-align: center }
+  .numbers > * { margin: 0 }
+  .numbers .big { font-size: calc(16px + 1rem) }
+  .arrow svg { width: 1.5rem; height: 1.5rem }
+  .last { margin-top: 24px }
+</style>
+<div class="columns">
+  <main>
+    <div class="tabs" id="habits"></div>
+    <div class="month">
+      <button class="quiet round arrow" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.7a1 1 0 0 0-1.4 0l-4.6 4.6a1 1 0 0 0 0 1.4l4.6 4.6a1 1 0 0 0 1.4-1.4L10.8 12l3.9-3.9a1 1 0 0 0 0-1.4z"/></svg></button>
+      <h2 id="month" aria-live="polite"></h2>
+      <button class="quiet round arrow" id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.3 6.7a1 1 0 0 0 0 1.4l3.9 3.9-3.9 3.9a1 1 0 0 0 1.4 1.4l4.6-4.6a1 1 0 0 0 0-1.4l-4.6-4.6a1 1 0 0 0-1.4 0z"/></svg></button>
+    </div>
+    <div class="days" id="days"></div>
+  </main>
+  <section>
+    <div class="card numbers" id="numbers"></div>
+    <button class="main wide" id="today"></button>
+    <button class="quiet wide" id="change"></button>
+  </section>
+</div>
+<dialog id="editor" autofocus tabindex="-1">
+  <form method="dialog" style="display: contents">
+    <label><span id="nameLabel"></span><input id="name" maxlength="30" autocomplete="off"></label>
+    <div class="row" style="margin-top: 24px"><button class="grow" value="remove" id="remove"></button><button class="main grow" value="keep" id="keep"></button></div>
+  </form>
+</dialog>
+<script>
+  const es = cardo.lang === 'es';
+  const words = es ? {
+    first: ['Leer 20 minutos', 'Caminar', 'Dormir 8 horas'], add: 'Nuevo', now: 'Racha', best: 'Mejor racha', month: (passed) => `De ${passed} días`,
+    mark: 'Hecho hoy', unmark: 'Hoy ya está hecho', change: 'Cambiar este hábito', name: '¿Qué quieres hacer cada día?', remove: 'Borrar', keep: 'Guardar', back: 'Mes anterior', next: 'Mes siguiente', newHabit: 'Nuevo hábito',
+  } : {
+    first: ['Read 20 minutes', 'Walk', 'Sleep 8 hours'], add: 'New', now: 'Streak', best: 'Best streak', month: (passed) => `Of ${passed} days`,
+    mark: 'Done today', unmark: 'Today is done', change: 'Change this habit', name: 'What do you want to do every day?', remove: 'Delete', keep: 'Save', back: 'Month before', next: 'Month after', newHabit: 'New habit',
+  };
+  const $ = (id) => document.getElementById(id);
+  const locale = navigator.language.startsWith(cardo.lang) ? navigator.language : cardo.lang;
+  const start = new Intl.Locale(locale).getWeekInfo?.().firstDay ?? 1;
+  const key = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  const plus = (date, days) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+  const today = () => { const now = new Date(); return new Date(now.getFullYear(), now.getMonth(), now.getDate()); };
+
+  const state = cardo.load() || { habits: words.first.map((name, i) => ({ id: i + 1, name, days: {} })), chosen: 1 };
+  let shown = new Date(today().getFullYear(), today().getMonth(), 1);
+  const habit = () => state.habits.find((one) => one.id === state.chosen) || state.habits[0];
+
+  function streaks(days) {
+    let now = 0, best = 0, run = 0, before = null;
+    for (let day = days[key(today())] ? today() : plus(today(), -1); days[key(day)]; day = plus(day, -1)) now++;
+    for (const day of Object.keys(days).sort()) {
+      const [y, m, d] = day.split('-').map(Number);
+      run = before && key(plus(before, 1)) === day ? run + 1 : 1;
+      before = new Date(y, m - 1, d);
+      best = Math.max(best, run);
+    }
+    return { now, best };
+  }
+
+  function toggle(day) {
+    const days = habit().days;
+    if (days[day]) delete days[day]; else days[day] = 1;
+    cardo.vibrate(20);
+    show();
+  }
+
+  function tabs() {
+    const buttons = state.habits.map((one) => {
+      const button = document.createElement('button');
+      button.textContent = one.name;
+      button.setAttribute('aria-pressed', one === habit());
+      button.onclick = () => { state.chosen = one.id; show(); };
+      return button;
+    });
+    const add = document.createElement('button');
+    add.textContent = '+ ' + words.add;
+    add.setAttribute('aria-label', words.newHabit);
+    add.onclick = () => edit(null);
+    $('habits').replaceChildren(...buttons, add);
+  }
+
+  function show() {
+    tabs();
+    const days = habit().days;
+    const first = new Date(shown);
+    const length = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+    const now = today();
+    $('month').textContent = first.toLocaleDateString(locale, { month: 'long', year: 'numeric' });
+    const cells = [];
+    for (let i = 0; i < 7; i++) {
+      const name = document.createElement('span');
+      name.textContent = new Date(2024, 0, start + i).toLocaleDateString(locale, { weekday: 'narrow' });
+      name.setAttribute('aria-hidden', true);
+      cells.push(name);
+    }
+    const offset = (first.getDay() - start + 7) % 7;
+    for (let n = 1; n <= length; n++) {
+      const date = new Date(first.getFullYear(), first.getMonth(), n);
+      const button = document.createElement('button');
+      const column = (offset + n - 1) % 7;
+      const done = !!days[key(date)];
+      button.className = 'day' + (date.getTime() === now.getTime() ? ' today' : '')
+        + (done && column > 0 && n > 1 && days[key(plus(date, -1))] ? ' before' : '') + (done && column < 6 && n < length && days[key(plus(date, 1))] ? ' after' : '');
+      button.textContent = n;
+      button.disabled = date > now;
+      button.setAttribute('aria-pressed', done);
+      button.setAttribute('aria-label', date.toLocaleDateString(locale, { day: 'numeric', month: 'long' }));
+      if (n === 1) button.style.gridColumnStart = offset + 1;
+      button.onclick = () => toggle(key(date));
+      cells.push(button);
+    }
+    $('days').replaceChildren(...cells);
+    $('next').disabled = shown.getFullYear() === now.getFullYear() && shown.getMonth() === now.getMonth();
+
+    const { now: running, best } = streaks(days);
+    const month = Object.keys(days).filter((day) => day.startsWith(key(first).slice(0, 7))).length;
+    const passed = $('next').disabled ? now.getDate() : length;
+    $('numbers').replaceChildren(...[[words.now, running], [words.best, best], [words.month(passed), month]].map(([name, value]) => {
+      const box = document.createElement('div');
+      box.innerHTML = '<p class="big"></p><p class="small soft"></p>';
+      box.firstChild.textContent = value;
+      box.lastChild.textContent = name;
+      return box;
+    }));
+    const done = !!days[key(now)];
+    $('today').textContent = done ? words.unmark : words.mark;
+    $('today').className = done ? 'wide' : 'main wide';
+    cardo.save(state);
+  }
+
+  let editing = null;
+  function edit(one) {
+    editing = one;
+    $('name').value = one ? one.name : '';
+    $('remove').hidden = !one || state.habits.length === 1;
+    $('editor').returnValue = '';
+    $('editor').showModal();
+  }
+  $('editor').onclose = () => {
+    const how = $('editor').returnValue;
+    const name = $('name').value.trim();
+    if (how === 'remove') state.habits = state.habits.filter((one) => one !== editing);
+    if (how === 'keep' && name) {
+      if (editing) editing.name = name;
+      else {
+        state.chosen = Math.max(...state.habits.map((one) => one.id)) + 1;
+        state.habits.push({ id: state.chosen, name, days: {} });
+      }
+    }
+    show();
+  };
+  $('editor').onclick = (event) => { if (event.target === $('editor')) $('editor').close(); };
+  $('back').onclick = () => { shown = new Date(shown.getFullYear(), shown.getMonth() - 1, 1); show(); };
+  $('next').onclick = () => { shown = new Date(shown.getFullYear(), shown.getMonth() + 1, 1); show(); };
+  $('today').onclick = () => { shown = new Date(today().getFullYear(), today().getMonth(), 1); toggle(key(today())); };
+  $('change').onclick = () => edit(habit());
+  $('back').setAttribute('aria-label', words.back);
+  $('next').setAttribute('aria-label', words.next);
+  $('nameLabel').textContent = words.name;
+  for (const id of ['change', 'remove', 'keep']) $(id).textContent = words[id];
+  // The page can stay open past midnight.
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) show(); });
+  show();
+</script>

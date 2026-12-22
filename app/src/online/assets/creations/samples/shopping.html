@@ -1,0 +1,186 @@
+<title>Shopping list</title>
+<meta name="icon" content="cart">
+<style>
+  #add { display: flex; gap: 8px; position: sticky; top: 0; z-index: 1; margin: -12px -20px 0; padding: 12px 20px 10px; background: var(--page) }
+  #add input { flex: 1; min-width: 0 }
+  #plus { width: 56px; height: 56px; font-size: 1.75rem }
+  section { margin-top: 12px; break-inside: avoid }
+  section > h3 { display: flex; justify-content: space-between }
+  section > h3 span { font-weight: 400; color: var(--soft) }
+  .list > li { padding: 0 6px 0 16px; min-height: 58px; gap: 0; transition: opacity .3s }
+  .list label { flex: 1; min-width: 0; align-self: stretch; gap: 14px; font-weight: 600 }
+  .list label small { font-weight: 400; color: var(--soft); margin-left: auto; flex: none; max-width: 45% }
+  .done label { font-weight: 400; color: var(--soft); text-decoration: line-through }
+  .again { display: flex; gap: 8px; overflow-x: auto; margin: 4px -20px 0; padding: 4px 20px 16px; scrollbar-width: none }
+  .again button { flex: none; min-height: 44px; padding: 8px 16px 10px; font-size: .875rem }
+  .edit { box-shadow: none; background: none; min-width: 48px; padding: 0; color: var(--soft) }
+  .foot { margin-top: 24px }
+  @media (min-width: 45rem) { body { max-width: 64rem } #aisles { columns: 2; column-gap: 32px } #aisles > :first-child { margin-top: 0 } }
+</style>
+<form id="add"><input id="what" autocomplete="off" enterkeyhint="done" maxlength="60"><button class="main round" id="plus">+</button></form>
+<div class="again" id="again" hidden></div>
+<div id="aisles"></div>
+<div class="empty" id="empty"><h2 id="emptyTitle" style="color: var(--ink)"></h2><p id="emptyText"></p></div>
+<div class="row foot" id="foot"><button class="grow" id="send"></button><button class="main grow" id="clear"></button></div>
+<dialog id="editor" autofocus tabindex="-1">
+  <form method="dialog" style="display: contents">
+    <label><span id="nameLabel"></span><input id="name" maxlength="60" autocomplete="off"></label>
+    <label style="margin-top: 16px"><span id="amountLabel"></span><input id="amount" maxlength="20" autocomplete="off"></label>
+    <label style="margin-top: 16px"><span id="aisleLabel"></span><select id="aisle"></select></label>
+    <div class="row" style="margin-top: 24px"><button class="grow" value="remove" id="remove"></button><button class="main grow" value="keep" id="keep"></button></div>
+  </form>
+</dialog>
+<script>
+  const es = cardo.lang === 'es';
+  const words = es ? {
+    what: 'Añadir leche, 6 huevos…', plus: 'Añadir', emptyTitle: 'No falta nada', emptyText: 'Escribe lo que necesitas y se coloca solo en su pasillo.',
+    send: 'Compartir', clear: 'Vaciar el carro', name: 'Producto', amount: 'Cantidad', aisle: 'Pasillo', remove: 'Quitar', keep: 'Guardar', done: 'En el carro', edit: 'Cambiar',
+    title: 'Lista de la compra',
+  } : {
+    what: 'Add milk, 6 eggs…', plus: 'Add', emptyTitle: 'Nothing to buy', emptyText: 'Write what you need and it goes to its own aisle.',
+    send: 'Share', clear: 'Empty the trolley', name: 'Item', amount: 'Amount', aisle: 'Aisle', remove: 'Remove', keep: 'Save', done: 'In the trolley', edit: 'Change',
+    title: 'Shopping list',
+  };
+  // In the order of most supermarkets. The words are the start of what people write, without accents.
+  const aisles = [
+    { en: 'Fruit and vegetables', es: 'Fruta y verdura', has: 'apple banana orange lemon lime grape pear peach strawberr berr melon avocado tomato potato onion garlic carrot lettuce salad pepper cucumber courgette broccoli spinach mushroom fruit veg herb parsley manzana platano naranja limon uva pera melocoton fresa melon sandia aguacate tomate patata cebolla ajo zanahoria lechuga ensalada pimiento pepino calabacin brocoli espinaca champinon seta fruta verdura perejil' },
+    { en: 'Bakery', es: 'Panadería', has: 'bread roll bagel croissant toast tortilla cake pan barra bollo bizcocho magdalena tostada' },
+    { en: 'Meat and fish', es: 'Carne y pescado', has: 'chicken beef pork ham bacon sausage turkey steak mince fish salmon tuna prawn cod pollo ternera cerdo jamon bacon salchicha pavo filete carne pescado salmon atun gamba merluza chorizo lomo' },
+    { en: 'Milk, eggs and cheese', es: 'Leche, huevos y queso', has: 'milk egg cheese butter yog cream leche huevo queso mantequilla yogur nata kefir' },
+    { en: 'Store cupboard', es: 'Despensa', has: 'rice pasta spaghetti flour sugar salt oil vinegar bean lentil chickpea soup sauce cereal oat honey jam tin spice nut chocolate biscuit crisp arroz espagueti macarron harina azucar sal aceite vinagre alubia judia lenteja garbanzo sopa salsa cereal avena miel mermelada lata conserva especia nuez almendra galleta fritas snack' },
+    { en: 'Frozen', es: 'Congelados', has: 'frozen ice pizza congelad helado hielo' },
+    { en: 'Drinks', es: 'Bebidas', has: 'water juice coffee tea beer wine cola soda agua zumo cafe te cerveza vino refresco' },
+    { en: 'Home and cleaning', es: 'Casa y limpieza', has: 'toilet paper kitchen roll detergent soap shampoo toothpaste bin bag sponge bleach battery bulb papel detergente jabon champu dientes basura bolsa estropajo lejia pila bombilla suavizante servilleta' },
+    { en: 'Everything else', es: 'Lo demás', has: '' },
+  ];
+  const other = aisles.length - 1;
+  const $ = (id) => document.getElementById(id);
+  const plain = (text) => text.toLowerCase().normalize('NFD').replace(/\p{Mn}/gu, '');
+  const state = { items: [], known: {}, ...cardo.load() };
+
+  /** The aisle where the user put it before, or the one whose words fit best. */
+  function aisleOf(name) {
+    const text = plain(name);
+    if (state.known[text]) return state.known[text].aisle;
+    let best = other, length = 1;
+    aisles.forEach((aisle, i) => aisle.has.split(' ').forEach((word) => {
+      const fits = (part) => word.length > 3 ? part.startsWith(word) : part.replace(/s$/, '') === word;
+      if (word.length > length && text.split(/\s+/).some(fits)) { best = i; length = word.length; }
+    }));
+    return best;
+  }
+
+  /** “6 eggs” and “2 kg potatoes” are an amount and a name. */
+  function read(text) {
+    const match = text.trim().match(/^(\d+(?:[.,]\d+)?\s*(?:kg|g|l|ml|cl|x|packs?|paquetes?|latas?|tins?|botellas?|bottles?|docenas?)?)\s+(?:de |of )?(.+)$/i);
+    const [amount, name] = match ? [match[1], match[2]] : ['', text.trim()];
+    return { name: name.charAt(0).toUpperCase() + name.slice(1), amount };
+  }
+
+  function add(text) {
+    const { name, amount } = read(text);
+    if (!name) return;
+    const same = state.items.find((item) => plain(item.name) === plain(name));
+    if (same) Object.assign(same, { done: false, amount: amount || same.amount });
+    else state.items.push({ id: Date.now() + Math.random(), name, amount, aisle: aisleOf(name), done: false });
+    const key = plain(name);
+    state.known[key] = { name, aisle: aisleOf(name), times: (state.known[key]?.times || 0) + 1 };
+    show();
+  }
+
+  function row(item) {
+    const li = document.createElement('li');
+    if (item.done) li.className = 'done';
+    li.innerHTML = '<label><input type="checkbox" class="tick"><span></span><small></small></label><button class="edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg></button>';
+    li.querySelector('span').textContent = item.name;
+    li.querySelector('small').textContent = item.amount;
+    const tick = li.querySelector('input');
+    tick.checked = item.done;
+    tick.onchange = () => { item.done = tick.checked; cardo.vibrate(15); setTimeout(show, 260); };
+    const edit = li.querySelector('button');
+    edit.setAttribute('aria-label', `${words.edit} ${item.name}`);
+    edit.onclick = () => open(item);
+    return li;
+  }
+
+  function group(title, items) {
+    const section = document.createElement('section');
+    const head = document.createElement('h3');
+    head.textContent = title;
+    const count = document.createElement('span');
+    count.textContent = items.length;
+    head.append(count);
+    const list = document.createElement('ul');
+    list.className = 'list';
+    list.append(...items.map(row));
+    section.append(head, list);
+    return section;
+  }
+
+  function show() {
+    const wanted = state.items.filter((item) => !item.done);
+    const done = state.items.filter((item) => item.done);
+    const groups = aisles.map((aisle, i) => [aisle[cardo.lang], wanted.filter((item) => item.aisle === i)]).filter(([, items]) => items.length);
+    if (done.length) groups.push([words.done, done]);
+    $('aisles').replaceChildren(...groups.map(([title, items]) => group(title, items)));
+    $('empty').hidden = state.items.length > 0;
+    $('foot').hidden = !state.items.length;
+    $('clear').hidden = !done.length;
+    $('send').hidden = !wanted.length;
+    // What is bought often and is not on the list now.
+    const often = Object.values(state.known).filter((known) => known.times > 1 && !state.items.some((item) => plain(item.name) === plain(known.name)));
+    $('again').replaceChildren(...often.sort((a, b) => b.times - a.times).slice(0, 8).map((known) => {
+      const button = document.createElement('button');
+      button.textContent = known.name;
+      button.onclick = () => add(known.name);
+      return button;
+    }));
+    $('again').hidden = !often.length;
+    cardo.save(state);
+  }
+
+  let editing = null;
+  function open(item) {
+    editing = item;
+    $('name').value = item.name;
+    $('amount').value = item.amount;
+    $('aisle').value = item.aisle;
+    $('editor').returnValue = '';
+    $('editor').showModal();
+  }
+  $('editor').onclose = () => {
+    const how = $('editor').returnValue;
+    if (how === 'remove') state.items = state.items.filter((item) => item !== editing);
+    if (how === 'keep' && $('name').value.trim()) {
+      Object.assign(editing, { name: $('name').value.trim(), amount: $('amount').value.trim(), aisle: +$('aisle').value });
+      const key = plain(editing.name);
+      state.known[key] = { times: 1, ...state.known[key], name: editing.name, aisle: editing.aisle };
+    }
+    show();
+  };
+  $('editor').onclick = (event) => { if (event.target === $('editor')) $('editor').close(); };
+
+  $('add').onsubmit = (event) => {
+    event.preventDefault();
+    $('what').value.split(/,(?!\d)|\n/).forEach(add);
+    $('what').value = '';
+    scrollTo({ top: 0 });
+  };
+  $('clear').onclick = () => { state.items = state.items.filter((item) => !item.done); show(); };
+  $('send').onclick = () => {
+    const lines = aisles.flatMap((aisle, i) => {
+      const items = state.items.filter((item) => !item.done && item.aisle === i);
+      return items.length ? ['', aisle[cardo.lang], ...items.map((item) => `- ${item.name}${item.amount ? ` (${item.amount})` : ''}`)] : [];
+    });
+    cardo.share([words.title, ...lines].join('\n'));
+  };
+  $('what').placeholder = words.what;
+  $('what').setAttribute('aria-label', words.what);
+  $('plus').setAttribute('aria-label', words.plus);
+  for (const id of ['emptyTitle', 'emptyText', 'send', 'clear', 'remove', 'keep']) $(id).textContent = words[id];
+  $('nameLabel').textContent = words.name;
+  $('amountLabel').textContent = words.amount;
+  $('aisleLabel').textContent = words.aisle;
+  aisles.forEach((aisle, i) => $('aisle').add(new Option(aisle[cardo.lang], i)));
+  show();
+</script>
