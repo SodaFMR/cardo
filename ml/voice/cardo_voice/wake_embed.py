@@ -3,9 +3,9 @@
     uv run python -m cardo_voice.wake_embed --part 0/8          # one of eight independent parts, resumable
 
 Speech from `wake_data.py` that the recogniser understood (`wake_audit.py`) is placed after 1.2 to 2 s of context, reverberated
-(OpenSLR 28 room responses), filtered, mixed with noise at 0 to 30 dB and scaled; read speech (LibriSpeech train-clean-100, MLS
-Spanish train) gets the same treatment in half of its copies. The DEMAND environments and the speakers of the test fixtures are never
-used here.
+(OpenSLR 28 room responses), filtered, mixed with noise at 0 to 30 dB or with other people talking at 5 to 30 dB, and scaled; read
+speech (LibriSpeech train-clean-100, MLS Spanish train) gets the same treatment in half of its copies. The DEMAND environments and the
+speakers of the test fixtures are never used here.
 
 Each output `out/wake/emb/<name>.npz` holds `emb` (float16, one row per 80 ms) and `rows`, one line per sequence:
 (first row, last row, kind, language, first row of the phrase end, last row of the phrase end). Row `n` of a sequence has seen the
@@ -36,6 +36,8 @@ from .wake_data import SPEECH
 EMB = OUT_DIR / "wake" / "emb"
 NOISE_CACHE = OUT_DIR / "wake" / "noise.npy"
 RIR_CACHE = OUT_DIR / "wake" / "rirs.npz"
+TALK_CACHE = OUT_DIR / "wake" / "talkers.npy"
+READ_SPEECH = {"en": "librispeech_train-*.parquet", "es": "mls_spanish_train-*.parquet"}
 TRAIN_NOISE = ("PRESTO", "DWASHING", "OOFFICE", "OMEETING", "DKITCHEN", "TMETRO", "PSTATION", "OHALLWAY", "NRIVER", "NPARK",
                "NFIELD", "TBUS")
 KINDS = ("phrase", "phrase_cmd", "bare", "bare_cmd", "near", "speech", "noise")
@@ -56,7 +58,20 @@ def _pcm(x: np.ndarray) -> np.ndarray:
 
 
 def build_caches() -> None:
-    """One int16 array with all training noise, and 3000 room responses cut to 0.5 s and aligned to the direct sound."""
+    """One int16 array with all training noise, one with an hour of people reading in each language, and 3000 room responses cut to
+    0.5 s and aligned to the direct sound."""
+    if not TALK_CACHE.exists():
+        parts = []
+        for pattern in READ_SPEECH.values():
+            files, size = sorted(DL.glob(pattern)), 0
+            for f in files:
+                heard = 0
+                for x in speech_sequences(f, 0, 1):
+                    parts.append(_pcm(x))
+                    heard += len(x)
+                    if heard > 3600 * SR // len(files):
+                        break
+        np.save(TALK_CACHE, np.concatenate(parts))
     rng = np.random.default_rng(3)
     with zipfile.ZipFile(DL / "rirs_noises.zip") as z:
         names = z.namelist()
@@ -91,6 +106,11 @@ def noise_bank() -> np.ndarray:
 
 
 @cache
+def talk_bank() -> np.ndarray:
+    return np.load(TALK_CACHE, mmap_mode="r")
+
+
+@cache
 def rir_bank() -> np.ndarray:
     return np.load(RIR_CACHE)["rirs"]
 
@@ -110,18 +130,28 @@ def tilt(x: np.ndarray, rng: np.random.Generator) -> np.ndarray:
     return np.fft.irfft(spec * 10 ** (gain / 20), len(x)).astype(np.float32)
 
 
+def piece(bank: np.ndarray, n: int, rng: np.random.Generator) -> np.ndarray:
+    at = int(rng.integers(0, len(bank) - n))
+    return bank[at:at + n].astype(np.float32) / 32768
+
+
+def talkers(n: int, rng: np.random.Generator) -> np.ndarray:
+    """Other people: a television or a neighbour, or up to eight voices at once, over a softer noise."""
+    x = piece(noise_bank(), n, rng) * rng.uniform(0, 0.5)
+    for _ in range(rng.choice([1, 1, 2, 4, 8])):
+        x += piece(talk_bank(), n, rng) * rng.uniform(0.5, 1)
+    return convolve(x, rir_bank()[rng.integers(0, len(rir_bank()))])
+
+
 def background(n: int, rng: np.random.Generator) -> np.ndarray:
     kind = rng.random()
     if kind < 0.1:
         return pink_noise(n, rng)
     if kind < 0.15:
         return brown_noise(n, rng)
-    bank = noise_bank()
-    at = int(rng.integers(0, len(bank) - n))
-    x = bank[at:at + n].astype(np.float32) / 32768
+    x = piece(noise_bank(), n, rng)
     if rng.random() < 0.25:
-        at = int(rng.integers(0, len(bank) - n))
-        x = x + bank[at:at + n].astype(np.float32) / 32768
+        x += piece(noise_bank(), n, rng)
     return x
 
 
@@ -137,8 +167,9 @@ def dress(x: np.ndarray, rng: np.random.Generator, always: bool = True) -> np.nd
             x = convolve(x, rir_bank()[rng.integers(0, len(rir_bank()))])
         x = tilt(x, rng)
         if p > 0 and rng.random() < 0.9:
-            noise = background(len(x), rng)
-            snr = rng.uniform(0, 30)
+            voices = rng.random() < 0.3
+            noise = (talkers if voices else background)(len(x), rng)
+            snr = rng.uniform(5 if voices else 0, 30)
             x = x + noise * np.sqrt(max(active_power(x), 1e-12) / (float((noise ** 2).mean()) + 1e-12) / 10 ** (snr / 10))
     peak = np.abs(x).max() + 1e-9
     return x / peak * 10 ** (rng.uniform(-30, -0.5) / 20)
@@ -255,7 +286,7 @@ def run(part: int, parts: int, what: list[str], langs: list[str]) -> None:
             sink.save(name)
             print(name, flush=True)
     if "speech" in what:
-        for lang, pattern in (("en", "librispeech_train-*.parquet"), ("es", "mls_spanish_train-*.parquet")):
+        for lang, pattern in READ_SPEECH.items():
             if lang not in langs:
                 continue
             for f in sorted(DL.glob(pattern)):
@@ -272,7 +303,7 @@ def run(part: int, parts: int, what: list[str], langs: list[str]) -> None:
         if not (EMB / f"{name}.npz").exists():
             rng = np.random.default_rng(seed_for("wake-embed", name))
             for _ in range(2400 // parts):
-                sink.add(dress(background(10 * SR, rng), rng), "noise", "en")
+                sink.add(dress((talkers if rng.random() < 0.3 else background)(10 * SR, rng), rng), "noise", "en")
             sink.save(name)
 
 
