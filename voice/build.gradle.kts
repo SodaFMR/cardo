@@ -8,10 +8,16 @@ android {
 
     defaultConfig {
         minSdk = libs.versions.minSdk.get().toInt()
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     testOptions {
         unitTests.isIncludeAndroidResources = true
+    }
+
+    packaging {
+        // Same reason as in :app: only arm64-v8a and x86_64 are used, and two libraries collide on the others.
+        jniLibs.excludes += setOf("lib/x86/**", "lib/armeabi-v7a/**")
     }
 }
 
@@ -21,7 +27,13 @@ kotlin {
 
 dependencies {
     implementation(project(":third-party:sherpa-onnx"))
+    implementation(libs.onnxruntime.android)
+    api(libs.kotlinx.coroutines.android)
 
     testImplementation(libs.junit4)
+    testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.robolectric)
+
+    androidTestImplementation(libs.androidx.test.junit)
+    androidTestImplementation(libs.androidx.test.runner)
 }

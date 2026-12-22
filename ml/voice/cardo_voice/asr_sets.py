@@ -117,7 +117,7 @@ def read(lang: str, rng: np.random.Generator) -> dict:
 def main(langs: list[str]) -> None:
     for lang in langs:
         for build in (commands, phone, read, names):
-            if not (OUT / f"{lang}-{build.__name__}.npz").exists():
+            if not (SETS / f"{lang}-{build.__name__}.npz").exists():
                 for name, (clips, said) in build(lang, np.random.default_rng(7)).items():
                     save(f"{lang}-{name}", clips, said)
 

@@ -100,8 +100,9 @@ def reference(path: Path) -> np.ndarray:
     return resample_poly(audio, 24000 // g, rate // g).astype(np.float32)[: 24000 * 10]
 
 
-def run(part: int, parts: int) -> None:
-    todo = [j for i, j in enumerate(jobs()) if i % parts == part and not (SPEECH / f"{j[0]}.npz").exists()]
+def run(part: int, parts: int, engines: list[str]) -> None:
+    todo = [j for i, j in enumerate(jobs())
+            if i % parts == part and j[1] in engines and not (SPEECH / f"{j[0]}.npz").exists()]
     todo.sort(key=lambda j: (j[1], j[2]))          # one model at a time
     voices = synth.build_voices()
     classic, pocket, pocket_lang = synth.Synth(voices, threads=THREADS), None, None
@@ -130,5 +131,6 @@ def run(part: int, parts: int) -> None:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--part", default="0/1")
-    a, b = map(int, ap.parse_args().part.split("/"))
-    run(a, b)
+    ap.add_argument("--engines", nargs="+", default=list(COUNTS))
+    args = ap.parse_args()
+    run(*map(int, args.part.split("/")), args.engines)

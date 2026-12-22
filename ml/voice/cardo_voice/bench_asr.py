@@ -61,6 +61,7 @@ class Recogniser:
 
         folder, self.engine, _ = MODELS[name]
         d, self.lang, self.prompted = M / folder, lang, name.startswith("nemotron-3.5")
+        self.lead = np.random.default_rng(0).normal(0, 3e-4, SR // 2).astype(np.float32)
         tokens = str(d / "tokens.txt")
         if self.engine in ("online", "offline"):
             files = [str(d / f) if (d / f).exists() else str(d / f.replace(".int8", "")) for f in TRANSDUCER]
@@ -87,7 +88,11 @@ class Recogniser:
         return self.engine == "online"
 
     def text(self, audio: np.ndarray, piece: int = SR // 10) -> tuple[str, float, float, list[tuple[float, str]]]:
-        """(text, compute after the last sample arrived, all compute, partial texts with their audio time), in seconds."""
+        """(text, compute after the last sample arrived, all compute, partial texts with their audio time), in seconds.
+
+        Half a second of faint room noise comes first, as in the app, where the microphone is open before the user speaks.
+        """
+        audio = np.concatenate([self.lead, audio])
         t0 = time.perf_counter()
         s = self.rec.create_stream()
         if not self.streaming:
@@ -104,7 +109,7 @@ class Recogniser:
                 self.rec.decode_stream(s)
             now = self.rec.get_result(s)
             if now and (not partials or partials[-1][1] != now):
-                partials.append(((i + piece) / SR, now))
+                partials.append(((i + piece - len(self.lead)) / SR, now))
         t1 = time.perf_counter()
         s.accept_waveform(SR, np.zeros(int(0.7 * SR), np.float32))
         s.input_finished()

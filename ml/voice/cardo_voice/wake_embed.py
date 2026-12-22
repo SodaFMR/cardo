@@ -47,6 +47,11 @@ def _wav(blob: bytes) -> np.ndarray:
     return x[:, 0]
 
 
+def _pcm(x: np.ndarray) -> np.ndarray:
+    """int16 at a common level."""
+    return np.clip(x / (np.sqrt((x ** 2).mean()) + 1e-9) * 0.05 * 32767, -32768, 32767).astype(np.int16)
+
+
 def build_caches() -> None:
     """One int16 array with all training noise, and 3000 room responses cut to 0.5 s and aligned to the direct sound."""
     rng = np.random.default_rng(3)
@@ -58,13 +63,13 @@ def build_caches() -> None:
                 with zipfile.ZipFile(DL / f"{env}_16k.zip") as d:
                     for ch in ("ch01", "ch11"):
                         x = _wav(d.read(next(n for n in d.namelist() if n.endswith(f"{ch}.wav"))))
-                        parts.append(x / (np.sqrt((x ** 2).mean()) + 1e-9) * 0.05)
+                        parts.append(_pcm(x))
             for n in names:
                 if "pointsource_noises/" in n and n.endswith(".wav"):
                     x = _wav(z.read(n))
                     if len(x) > SR // 2:
-                        parts.append(np.resize(x, max(len(x), 4 * SR)) / (np.sqrt((x ** 2).mean()) + 1e-9) * 0.05)
-            np.save(NOISE_CACHE, np.clip(np.concatenate(parts) * 32767, -32768, 32767).astype(np.int16))
+                        parts.append(_pcm(np.resize(x, max(len(x), 4 * SR))))
+            np.save(NOISE_CACHE, np.concatenate(parts))
         if not RIR_CACHE.exists():
             pool = [n for n in names if re.search(r"simulated_rirs/(small|medium)room/.*\.wav$", n)]
             real = [n for n in names if "real_rirs_isotropic_noises/" in n and "_rir" in n.lower() and n.endswith(".wav")]
