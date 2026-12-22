@@ -62,6 +62,9 @@ class CardoVoicePipelineTest {
         val seeds = mutableListOf<Int>()
         var openUtterances = 0
 
+        /** The recogniser may write the beginning in another way when it has heard everything. */
+        var rewrite: (String) -> String = { it }
+
         override val wake = object : WakeWordDetector {
             override var sensitivity = Sensitivity.NORMAL
             override var bareName = false
@@ -93,7 +96,7 @@ class CardoVoicePipelineTest {
                     return said.joinToString(" ")
                 }
 
-                override fun finish(silence: Int) = said.joinToString(" ")
+                override fun finish(silence: Int) = rewrite(said.joinToString(" "))
 
                 override fun close() {
                     openUtterances--
@@ -159,6 +162,19 @@ class CardoVoicePipelineTest {
         run.pipeline.start(run.script)
         runCurrent()
         assertEquals(listOf(VoiceEvent.WakeDetected, VoiceEvent.Dismissed(Reason.NO_WAKE_PHRASE)), run.results)
+    }
+
+    @Test
+    fun `a phrase that was read once may change but not into another name`() = runTest {
+        fun ending(phrase: String) = Run(this, Script(0f to 2.0, PHRASE to 0.8, MAYBE to 0.02, TIMER to 1.0, 0f to 1.0)).apply {
+            engines.rewrite = { it.replace("Hey Cardo,", phrase) }
+            pipeline.start(script)
+        }
+        val garbled = ending("Tay carve,")
+        val another = ending("Hey Carlos,")
+        runCurrent()
+        assertEquals("set a timer", (garbled.results.last() as VoiceEvent.Transcribed).text)
+        assertEquals(VoiceEvent.Dismissed(Reason.NO_WAKE_PHRASE), another.results.last())
     }
 
     @Test

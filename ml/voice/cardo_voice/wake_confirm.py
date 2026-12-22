@@ -27,7 +27,8 @@ from .wake_text import closest
 from .wake_train import OUT, events, scores, test_items, when
 
 LOWEST = 0.2
-SURE, UNSURE = 2.5, 2.0         # how far the words may be from the phrase after a certain and after a possible hit
+# How far the words may be from the phrase after a certain hit, after a possible one, and once a shorter text had the phrase.
+SURE, UNSURE, CONFIRMED = 2.5, 2.0, 3.5
 
 
 @lru_cache(maxsize=2)
@@ -81,10 +82,9 @@ def table(lang: str, output: int, pairs: list[tuple[float, float]]) -> None:
     text = PHRASE[lang] if output == 0 else "Cardo"
 
     def close(path: str, row: int, sure: bool) -> tuple[bool, bool]:
-        """Whether the panel opens, and whether the last text, with more words, still has the phrase."""
+        """Whether the panel opens, and whether the command is accepted: the last text, with more words, may be less clear."""
         far = [closest(t, lang)[0] for t in said[f"{path}@{row}"]]
-        opens = sure or min(far) <= UNSURE
-        return opens, opens and far[-1] <= SURE
+        return sure or min(far) <= UNSURE, min(far) <= (SURE if sure else UNSURE) and far[-1] <= CONFIRMED
 
     print(f"\n{lang} {text}\n| possible | certain | clean | 20 dB | 10 dB | 5 dB | one breath clean | 20 dB | 10 dB | 5 dB | near miss % | name alone % | "
           "panel /10 h | accepted /10 h | hours |\n|" + "---|" * 15)
