@@ -15,11 +15,10 @@ import kotlin.math.exp
  *    `O` closes the open span. A piece that is only `▁` (no offset) neither breaks nor extends a span.
  *    A span covers its pieces' offsets, `start` = lowest offset, `end` = highest offset + 1 (exclusive), and
  *    its text is that part of the normalized text, trimmed, with `start`/`end` following the trim;
- *  - language: argmax of `lang_logits`; [langHint] only decides when the hint is among equal maxima;
  *  - [CommandBuilder.build] turns intent and slots into the typed command.
  *
  * Never throws: an empty or blank normalized text, an exception from the model, or logits whose shapes (or
- * values: NaN or infinite anywhere) do not fit [labels] give `out_of_scope` at confidence 0 with [langHint] as language.
+ * values: NaN or infinite anywhere) do not fit [labels] give `out_of_scope` at confidence 0.
  * An exception from the model is passed to [onError] first, so the app can log it.
  */
 class ModelUnderstanding(
@@ -36,18 +35,18 @@ class ModelUnderstanding(
 
     private class Tag(val begin: Boolean, val type: String)
 
-    override fun interpret(text: String, langHint: Lang): Interpretation {
+    override fun interpret(text: String, lang: Lang): Interpretation {
         val normalized = TextNormalizer.normalize(text)
-        if (normalized.isBlank()) return outOfScope(normalized, langHint)
+        if (normalized.isBlank()) return outOfScope(normalized, lang)
 
         val encoding = tokenizer.encode(normalized)
         val output = try {
             model.run(encoding.ids, encoding.mask)
         } catch (e: Exception) {
             report(e)
-            return outOfScope(normalized, langHint)
+            return outOfScope(normalized, lang)
         }
-        if (!fits(output)) return outOfScope(normalized, langHint)
+        if (!fits(output)) return outOfScope(normalized, lang)
 
         val probabilities = softmax(output.intentLogits)
         val ranked = probabilities.indices.sortedByDescending { probabilities[it] } // stable: lower index first
@@ -56,8 +55,7 @@ class ModelUnderstanding(
         val alternatives = ranked.take(ALTERNATIVES).map { labels.intents[it] to probabilities[it].toFloat() }
 
         val slots = decodeSlots(encoding, output.slotLogits, normalized)
-        val lang = language(output.langLogits, langHint)
-        return Interpretation(intent, confidence, alternatives, slots, builder.build(intent, slots, lang, normalized), lang)
+        return Interpretation(intent, confidence, alternatives, slots, builder.build(intent, slots, lang, normalized))
     }
 
     /** Hands a swallowed model exception to [onError] (the app logs it); a hook that throws is ignored. */
@@ -72,8 +70,6 @@ class ModelUnderstanding(
     private fun fits(o: ModelOutput): Boolean =
         o.intentLogits.size == labels.intents.size &&
             o.intentLogits.all { it.isFinite() } &&
-            o.langLogits.size == labels.langs.size &&
-            o.langLogits.all { it.isFinite() } &&
             o.slotLogits.size == NLU_MAX_TOKENS &&
             o.slotLogits.all { row -> row.size == labels.slots.size && row.all { it.isFinite() } }
 
@@ -82,12 +78,6 @@ class ModelUnderstanding(
         val exps = DoubleArray(logits.size) { exp((logits[it] - max).toDouble()) }
         val sum = exps.sum()
         return DoubleArray(exps.size) { exps[it] / sum }
-    }
-
-    private fun language(logits: FloatArray, hint: Lang): Lang {
-        val max = logits.max()
-        val top = labels.langs.filterIndexed { i, _ -> logits[i] == max }
-        return if (hint in top) hint else top.first()
     }
 
     private fun decodeSlots(encoding: UnigramTokenizer.Encoding, logits: Array<FloatArray>, normalized: String): List<SlotSpan> {
@@ -138,7 +128,6 @@ class ModelUnderstanding(
         alternatives = listOf(OUT_OF_SCOPE to 0f, WEB_SEARCH to 0f),
         slots = emptyList(),
         command = builder.build(OUT_OF_SCOPE, emptyList(), lang, normalized),
-        lang = lang,
     )
 
     private companion object {

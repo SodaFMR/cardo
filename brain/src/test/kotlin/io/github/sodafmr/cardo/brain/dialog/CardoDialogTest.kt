@@ -1,33 +1,14 @@
 package io.github.sodafmr.cardo.brain.dialog
 
 import io.github.sodafmr.cardo.brain.Lang
+import io.github.sodafmr.cardo.brain.alarmSet
 import io.github.sodafmr.cardo.brain.nlu.CommandBuilder
 import io.github.sodafmr.cardo.brain.nlu.Interpretation
 import io.github.sodafmr.cardo.brain.nlu.KeywordUnderstanding
 import io.github.sodafmr.cardo.brain.nlu.Understanding
 import io.github.sodafmr.cardo.brain.respond.ResponseWriter
-import io.github.sodafmr.cardo.brain.schema.ActionResult
-import io.github.sodafmr.cardo.brain.schema.CallContact
-import io.github.sodafmr.cardo.brain.schema.CardoPermission
-import io.github.sodafmr.cardo.brain.schema.Choice
-import io.github.sodafmr.cardo.brain.schema.Command
-import io.github.sodafmr.cardo.brain.schema.CreateEvent
-import io.github.sodafmr.cardo.brain.schema.CreateReminder
-import io.github.sodafmr.cardo.brain.schema.FailReason
-import io.github.sodafmr.cardo.brain.schema.IncomingMessage
-import io.github.sodafmr.cardo.brain.schema.MessagingApp
-import io.github.sodafmr.cardo.brain.schema.NumberLabel
-import io.github.sodafmr.cardo.brain.schema.OpenApp
-import io.github.sodafmr.cardo.brain.schema.Outcome
-import io.github.sodafmr.cardo.brain.schema.ReadMessages
-import io.github.sodafmr.cardo.brain.schema.Recipient
-import io.github.sodafmr.cardo.brain.schema.Recurrence
-import io.github.sodafmr.cardo.brain.schema.ReplyMessage
-import io.github.sodafmr.cardo.brain.schema.SendMessage
-import io.github.sodafmr.cardo.brain.schema.SetAlarm
-import io.github.sodafmr.cardo.brain.schema.SetTimer
-import io.github.sodafmr.cardo.brain.schema.UiAction
-import io.github.sodafmr.cardo.brain.schema.WebSearch
+import io.github.sodafmr.cardo.brain.schema.*
+import io.github.sodafmr.cardo.brain.timerSet
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertSame
@@ -57,7 +38,7 @@ class CardoDialogTest {
         voice: Boolean = false,
         lang: Lang = Lang.EN,
         understanding: Understanding = keywords,
-    ): CardoDialog = CardoDialog(understanding, ResponseWriter(clock, Random(1)), clock).also { it.start(SessionInfo(wokenByVoice = voice, locked = false, langHint = lang)) }
+    ): CardoDialog = CardoDialog(understanding, ResponseWriter(clock, Random(1)), clock).also { it.start(SessionInfo(wokenByVoice = voice, locked = false, lang = lang)) }
 
     private fun reply(response: io.github.sodafmr.cardo.brain.schema.Response, listen: Boolean) = Turn.Reply(response, listen)
 
@@ -71,9 +52,9 @@ class CardoDialogTest {
 
     @Test
     fun `(a) a Spanish timer runs and its result is answered in Spanish without listening`() {
-        val d = dialog(lang = Lang.EN)
+        val d = dialog(lang = Lang.ES)
         assertEquals(run(SetTimer(minutes(10), null)), d.onUtterance("pon un temporizador de diez minutos"))
-        val outcome = Outcome.TimerSet(minutes(10), null)
+        val outcome = timerSet(minutes(10), null)
         assertEquals(reply(expect.done(outcome, Lang.ES), false), d.onResult(ActionResult.Done(outcome)))
     }
 
@@ -97,20 +78,17 @@ class CardoDialogTest {
     }
 
     @Test
-    fun `(d) a reminder without a time asks when, and at 5 is 17_00 today`() {
-        val d = dialog()
-        val asked = d.onUtterance("remind me to buy milk")
-        assertEquals(reply(expect.ask("datetime", CreateReminder("buy milk", null, oneOff), Lang.EN), true), asked)
-        assertEquals(run(CreateReminder("buy milk", LocalDateTime.of(2026, 11, 4, 17, 0), oneOff)), d.onUtterance("at 5"))
+    fun `(d) a reminder without a time runs without one`() {
+        assertEquals(run(CreateReminder("buy milk", null, oneOff)), dialog().onUtterance("remind me to buy milk"))
     }
 
     @Test
     fun `(e) a new command while a slot is pending switches to it`() {
         val d = dialog()
-        d.onUtterance("remind me to buy milk")
+        d.onUtterance("add dentist to my calendar")
         assertEquals(run(SetTimer(minutes(5), null)), d.onUtterance("set a timer for 5 minutes"))
         // The old question is gone: the timer's result is answered normally.
-        val outcome = Outcome.TimerSet(minutes(5), null)
+        val outcome = timerSet(minutes(5), null)
         assertEquals(reply(expect.done(outcome, Lang.EN), false), d.onResult(ActionResult.Done(outcome)))
     }
 
@@ -148,11 +126,11 @@ class CardoDialogTest {
     @Test
     fun `(j) repeat replays the last reply identically`() {
         val d = dialog()
-        val asked = d.onUtterance("remind me to buy milk")
+        val asked = d.onUtterance("add dentist to my calendar")
         assertSame(asked, d.onUtterance("repeat"))
         assertEquals(asked, d.onUtterance("say that again"))
         // The question is still pending after the repeat.
-        assertEquals(run(CreateReminder("buy milk", LocalDateTime.of(2026, 11, 4, 17, 0), oneOff)), d.onUtterance("at 5"))
+        assertEquals(run(CreateEvent("dentist", LocalDateTime.of(2026, 11, 4, 17, 0), null, false, null)), d.onUtterance("at 5"))
     }
 
     @Test
@@ -163,24 +141,42 @@ class CardoDialogTest {
         assertEquals(reply(expect.cancelled(Lang.EN), false), d.onUtterance("never mind"))
         assertEquals(Turn.Close, d.onUtterance("yes"))
         assertEquals(Turn.Close, d.onUiAction(UiAction.Confirm))
-        d.start(SessionInfo(wokenByVoice = false, locked = false, langHint = Lang.EN))
+        d.start(SessionInfo(wokenByVoice = false, locked = false, lang = Lang.EN))
         assertEquals(run(SetTimer(minutes(5), null)), d.onUtterance("set a timer for 5 minutes"))
     }
 
     // ---- wake words (R3, R12) --------------------------------------------------------------------------------------
 
     @Test
-    fun `repeated wake words are all stripped`() {
-        assertEquals(reply(expect.listening(Lang.EN), true), dialog(voice = true).onUtterance("cardo cardo"))
-        assertEquals(run(SetTimer(minutes(5), null)), dialog(voice = true).onUtterance("cardo, cardo, set a timer for 5 minutes"))
+    fun `repeated wake phrases are all stripped`() {
+        assertEquals(reply(expect.listening(Lang.EN), true), dialog(voice = true).onUtterance("hey cardo hey cardo"))
+        assertEquals(run(SetTimer(minutes(5), null)), dialog(voice = true).onUtterance("hey cardo, cardo, set a timer for 5 minutes"))
     }
 
     @Test
-    fun `the wake prefix sets the language, a bare cardo keeps the current one`() {
-        assertEquals(reply(expect.listening(Lang.ES), true), dialog(voice = true, lang = Lang.EN).onUtterance("Oye Cardo"))
-        assertEquals(reply(expect.listening(Lang.EN), true), dialog(voice = true, lang = Lang.ES).onUtterance("hey cardo"))
-        assertEquals(reply(expect.listening(Lang.ES), true), dialog(voice = true, lang = Lang.ES).onUtterance("cardo"))
-        assertEquals(reply(expect.listening(Lang.EN), true), dialog(voice = true, lang = Lang.EN).onUtterance("cardo"))
+    fun `a voice session wakes only with the phrase of its language`() {
+        assertEquals(reply(expect.listening(Lang.ES), true), dialog(voice = true, lang = Lang.ES).onUtterance("Oye Cardo"))
+        assertEquals(Turn.Close, dialog(voice = true, lang = Lang.EN).onUtterance("Oye Cardo"))
+        assertEquals(Turn.Close, dialog(voice = true, lang = Lang.ES).onUtterance("hey cardo"))
+        for (lang in Lang.entries) for (text in listOf("cardo", "ricardo", "oye ricardo dice hola", "hey ricardo")) {
+            assertEquals(Turn.Close, dialog(voice = true, lang = lang).onUtterance(text), "$lang $text")
+        }
+    }
+
+    @Test
+    fun `the bare name wakes a voice session only with the setting on`() {
+        val d = CardoDialog(keywords, ResponseWriter(clock, Random(1)), clock)
+        d.start(SessionInfo(wokenByVoice = true, locked = false, lang = Lang.EN, bareWakeWord = true))
+        assertEquals(run(SetTimer(minutes(5), null)), d.onUtterance("cardo set a timer for 5 minutes"))
+        d.start(SessionInfo(wokenByVoice = true, locked = false, lang = Lang.EN, bareWakeWord = true))
+        assertEquals(Turn.Close, d.onUtterance("ricardo set a timer for 5 minutes"))
+    }
+
+    @Test
+    fun `an answer that starts with the plant's name keeps it`() {
+        val d = dialog(lang = Lang.ES, understanding = fixed("busca", 0.9f, "web.search", "out_of_scope", WebSearch(null)))
+        assertEquals(reply(expect.ask("search_query", WebSearch(null), Lang.ES), true), d.onUtterance("busca"))
+        assertEquals(run(WebSearch("cardo mariano")), d.onUtterance("cardo mariano"))
     }
 
     @Test
@@ -189,7 +185,7 @@ class CardoDialogTest {
         assertEquals(Turn.Close, dialog(voice = true).onUtterance(""))
         val d = dialog(voice = true)
         assertEquals(run(SetTimer(minutes(5), null)), d.onUtterance("hey cardo set a timer for 5 minutes"))
-        d.onResult(ActionResult.Done(Outcome.TimerSet(minutes(5), null)))
+        d.onResult(ActionResult.Done(timerSet(minutes(5), null)))
         assertEquals(run(SetTimer(minutes(10), null)), d.onUtterance("set a timer for 10 minutes"))
     }
 
@@ -203,43 +199,12 @@ class CardoDialogTest {
     @Test
     fun `a gesture session needs no wake word and still strips one`() {
         assertEquals(run(SetTimer(minutes(5), null)), dialog().onUtterance("set a timer for 5 minutes"))
-        assertEquals(run(SetTimer(minutes(5), null)), dialog().onUtterance("ok cardo set a timer for 5 minutes"))
+        assertEquals(run(SetTimer(minutes(5), null)), dialog().onUtterance("cardo set a timer for 5 minutes"))
     }
 
     @Test
-    fun `before any interpretation the language is the session hint`() {
+    fun `replies use the session language`() {
         assertEquals(reply(expect.notHeard(1, Lang.ES), true), dialog(lang = Lang.ES).onUtterance(""))
-    }
-
-    @Test
-    fun `a short answer keeps the language of the flow`() {
-        // Simulates an understanding that reads "5" and "2" as English (a tie broken the other way).
-        fun english(text: String, others: Understanding) =
-            FixedUnderstanding(text, Interpretation("out_of_scope", 0.3f, listOf("out_of_scope" to 0.3f, "web.search" to 0.1f), emptyList(), null, Lang.EN), others)
-        val understanding = english("5", english("2", keywords))
-
-        val timer = dialog(lang = Lang.ES, understanding = understanding)
-        val asked = timer.onUtterance("pon un temporizador")
-        assertEquals(reply(expect.ask("duration", SetTimer(null, null), Lang.ES), true), asked)
-        assertEquals(asked, timer.onUtterance("5"))
-
-        val choice = dialog(lang = Lang.ES, understanding = understanding)
-        val call = CallContact("ana", null, false)
-        assertEquals(run(call), choice.onUtterance("llama a Ana"))
-        choice.onResult(ActionResult.NeedsChoice("contact", listOf(anaLopez, anaGarcia)))
-        assertEquals(run(call, chosen = anaGarcia), choice.onUtterance("2"))
-        val outcome = Outcome.CallStarted("Ana García", "612345678", null)
-        assertEquals(reply(expect.done(outcome, Lang.ES), false), choice.onResult(ActionResult.Done(outcome)))
-    }
-
-    @Test
-    fun `a new command in another language switches the language`() {
-        val d = dialog(lang = Lang.ES)
-        d.onUtterance("pon un temporizador")
-        val alarm = SetAlarm(java.time.LocalTime.of(19, 0), java.time.LocalDate.of(2026, 11, 4), oneOff, null)
-        assertEquals(run(alarm), d.onUtterance("set an alarm for 7 pm"))
-        val outcome = Outcome.AlarmSet(alarm.time!!, alarm.date, oneOff, null)
-        assertEquals(reply(expect.done(outcome, Lang.EN), false), d.onResult(ActionResult.Done(outcome)))
     }
 
     // ---- slots (R5, R9, slot filling) ------------------------------------------------------------------------------
@@ -247,9 +212,9 @@ class CardoDialogTest {
     @Test
     fun `a stated date is kept when the time arrives (R5)`() {
         val d = dialog(lang = Lang.ES)
-        val asked = d.onUtterance("recuérdame mañana llamar a pedro")
-        assertEquals(reply(expect.ask("datetime", CreateReminder("llamar a pedro", null, oneOff), Lang.ES), true), asked)
-        assertEquals(run(CreateReminder("llamar a pedro", LocalDateTime.of(2026, 11, 5, 17, 0), oneOff)), d.onUtterance("a las 5"))
+        val asked = d.onUtterance("añade dentista a mi calendario mañana")
+        assertEquals(reply(expect.ask("datetime", CreateEvent("dentista", null, null, false, null), Lang.ES), true), asked)
+        assertEquals(run(CreateEvent("dentista", LocalDateTime.of(2026, 11, 5, 17, 0), null, false, null)), d.onUtterance("a las 5"))
     }
 
     @Test
@@ -288,10 +253,11 @@ class CardoDialogTest {
 
     @Test
     fun `missing slots are asked one at a time`() {
-        val d = dialog()
-        assertEquals(reply(expect.ask("task", CreateReminder(null, null, oneOff), Lang.EN), true), d.onUtterance("remind me"))
-        assertEquals(reply(expect.ask("datetime", CreateReminder("buy milk", null, oneOff), Lang.EN), true), d.onUtterance("buy milk"))
-        assertEquals(run(CreateReminder("buy milk", LocalDateTime.of(2026, 11, 4, 17, 0), oneOff)), d.onUtterance("at 5"))
+        val untitled = CreateEvent(null, null, null, false, null)
+        val d = dialog(understanding = fixed("create an event", 0.9f, "calendar.create", "out_of_scope", untitled))
+        assertEquals(reply(expect.ask("event_title", untitled, Lang.EN), true), d.onUtterance("create an event"))
+        assertEquals(reply(expect.ask("datetime", CreateEvent("dinner", null, null, false, null), Lang.EN), true), d.onUtterance("dinner"))
+        assertEquals(run(CreateEvent("dinner", LocalDateTime.of(2026, 11, 4, 17, 0), null, false, null)), d.onUtterance("at 5"))
     }
 
     @Test
@@ -357,15 +323,14 @@ class CardoDialogTest {
         val two = listOf(anaLopez, anaGarcia)
         assertEquals(run(call, chosen = anaLopez), pending(two).onUtterance("the first one"))
         assertEquals(run(call, chosen = anaGarcia), pending(two).onUtterance("the last one"))
-        assertEquals(run(call, chosen = anaGarcia), pending(two).onUtterance("la segunda"))
         assertEquals(run(call, chosen = anaGarcia), pending(two).onUtterance("2"))
         assertEquals(run(call, chosen = anaGarcia), pending(two).onUtterance("Ana García"))
         assertEquals(run(call, chosen = anaGarcia), pending(two).onUtterance("garcia"))
         assertEquals(run(call, chosen = anaLopez), pending(two).onUiAction(UiAction.Pick(anaLopez)))
         val numbers = listOf(anaMobile, anaHome)
         assertEquals(run(call, chosen = anaHome), pending(numbers).onUtterance("home"))
-        assertEquals(run(call, chosen = anaMobile), pending(numbers).onUtterance("al móvil"))
-        assertEquals(run(call, chosen = anaHome), pending(numbers).onUtterance("casa"))
+        assertEquals(run(call, chosen = anaMobile), pending(numbers).onUtterance("the mobile"))
+        assertEquals(run(call, chosen = anaHome), pending(numbers).onUtterance("landline"))
     }
 
     @Test
@@ -415,7 +380,7 @@ class CardoDialogTest {
         assertEquals(run(textMum, confirmed = true), pending().onUiAction(UiAction.Confirm))
         assertEquals(reply(expect.cancelled(Lang.EN), false), pending().onUtterance("no"))
         assertEquals(reply(expect.cancelled(Lang.EN), false), pending().onUiAction(UiAction.CancelAction))
-        assertEquals(run(textMum, confirmed = true), pending().onUtterance("sí"))
+        assertEquals(run(textMum, confirmed = true), pending().onUtterance("yes please"))
     }
 
     // ---- Review Focus 4 on every pending kind ----------------------------------------------------------------------
@@ -451,7 +416,7 @@ class CardoDialogTest {
 
         val note = dialog()
         note.onUtterance("remind me")
-        assertEquals(reply(expect.ask("datetime", CreateReminder("call ana", null, oneOff), Lang.EN), true), note.onUtterance("call Ana"))
+        assertEquals(run(CreateReminder("call ana", null, oneOff)), note.onUtterance("call Ana"))
     }
 
     @Test
@@ -570,8 +535,8 @@ class CardoDialogTest {
         assertEquals(run(ReadMessages(null, MessagingApp.ANY)), d.onUtterance("read my messages"))
         val at = LocalDateTime.of(2026, 11, 4, 10, 0)
         val messages = listOf(
-            IncomingMessage("k1", MessagingApp.WHATSAPP, "WhatsApp", "Luis", "hi", at, true),
-            IncomingMessage("k2", MessagingApp.WHATSAPP, "WhatsApp", "Ana", "dinner?", at, true),
+            IncomingMessage("k1", MessagingApp.WHATSAPP, "WhatsApp", UntrustedText("Luis"), UntrustedText("hi"), at, true),
+            IncomingMessage("k2", MessagingApp.WHATSAPP, "WhatsApp", UntrustedText("Ana"), UntrustedText("dinner?"), at, true),
         )
         val outcome = Outcome.MessagesRead(messages)
         assertEquals(reply(expect.done(outcome, Lang.EN), false), d.onResult(ActionResult.Done(outcome)))
@@ -597,6 +562,35 @@ class CardoDialogTest {
         d.onUtterance("call Ana")
         assertEquals(reply(expect.permission(CardoPermission.CONTACTS, Lang.EN), false), d.onResult(ActionResult.NeedsPermission(CardoPermission.CONTACTS)))
         assertEquals(Turn.Close, d.onUiAction(UiAction.Grant(CardoPermission.CONTACTS)))
+    }
+
+    @Test
+    fun `going online is asked by voice or button, and both answers run the command again`() {
+        val weather = Weather("paris", null, WeatherAspect.GENERAL)
+        fun asked(locked: Boolean = false): CardoDialog {
+            val d = CardoDialog(keywords, ResponseWriter(clock, Random(1)), clock)
+            d.start(SessionInfo(wokenByVoice = false, locked = locked, lang = Lang.EN))
+            assertEquals(run(weather), d.onUtterance("what's the weather in paris"))
+            return d
+        }
+        val needs = ActionResult.NeedsPermission(CardoPermission.ONLINE)
+        val question = reply(expect.permission(CardoPermission.ONLINE, Lang.EN), true)
+        for ((granted, answer) in listOf<Pair<Boolean, (CardoDialog) -> Turn>>(
+            true to { it.onUtterance("yes") }, true to { it.onUiAction(UiAction.Confirm) },
+            false to { it.onUtterance("no") }, false to { it.onUiAction(UiAction.CancelAction) },
+        )) {
+            val d = asked()
+            assertEquals(question, d.onResult(needs))
+            assertEquals(Turn.Run(weather, consent = granted), answer(d))
+        }
+        val cancelled = asked()
+        cancelled.onResult(needs)
+        assertEquals(reply(expect.cancelled(Lang.EN), false), cancelled.onUtterance("cancel"))
+        // A locked phone is unlocked first; then the question comes.
+        val locked = asked(locked = true)
+        assertEquals(reply(expect.unlock(Lang.EN), false), locked.onResult(needs))
+        assertEquals(run(weather), locked.onUiAction(UiAction.Unlock))
+        assertEquals(question, locked.onResult(needs))
     }
 
     @Test
@@ -672,10 +666,10 @@ class CardoDialogTest {
     fun `a fault is reported to the hook and closes instead of throwing`() {
         val faults = mutableListOf<RuntimeException>()
         val broken = object : Understanding {
-            override fun interpret(text: String, langHint: Lang): Interpretation = throw IllegalStateException("model exploded")
+            override fun interpret(text: String, lang: Lang): Interpretation = throw IllegalStateException("model exploded")
         }
         val d = CardoDialog(broken, ResponseWriter(clock, Random(1)), clock, onFault = { faults += it })
-        d.start(SessionInfo(wokenByVoice = false, locked = false, langHint = Lang.EN))
+        d.start(SessionInfo(wokenByVoice = false, locked = false, lang = Lang.EN))
         assertEquals(Turn.Close, d.onUtterance("set a timer for 5 minutes"))
         assertEquals(listOf("model exploded"), faults.map { it.message })
         // The default hook ignores faults.
@@ -684,10 +678,10 @@ class CardoDialogTest {
 
     /** An [Understanding] that answers [text] with a fixed interpretation and delegates everything else to the keywords. */
     private fun fixed(text: String, confidence: Float, top: String, second: String, command: Command?): Understanding =
-        FixedUnderstanding(text, Interpretation(top, confidence, listOf(top to confidence, second to confidence - 0.1f), emptyList(), command, Lang.EN), keywords)
+        FixedUnderstanding(text, Interpretation(top, confidence, listOf(top to confidence, second to confidence - 0.1f), emptyList(), command), keywords)
 
     private class FixedUnderstanding(private val text: String, private val answer: Interpretation, private val others: Understanding) : Understanding {
-        override fun interpret(text: String, langHint: Lang): Interpretation =
-            if (text.equals(this.text, ignoreCase = true)) answer else others.interpret(text, langHint)
+        override fun interpret(text: String, lang: Lang): Interpretation =
+            if (text.equals(this.text, ignoreCase = true)) answer else others.interpret(text, lang)
     }
 }

@@ -1,71 +1,40 @@
 package io.github.sodafmr.cardo.brain.text
 
+import io.github.sodafmr.cardo.brain.Lang
 import java.text.Normalizer
 
 /**
- * Detects the "Cardo" wake word at the start of an already normalized transcript
- * (see [TextNormalizer]). Matching is accent-insensitive but otherwise exact; there is no edit
- * distance, so the Python mirror stays trivial.
+ * Finds the wake phrase at the start of an already normalized transcript (see [TextNormalizer]): "hey Cardo" in
+ * English and "oye Cardo" in Spanish, only the one of the chosen language. "Cardo" alone counts only when `bare` is
+ * set.
  *
- * The input is split into tokens on spaces (and, defensively, commas). Each token is folded
- * (NFD, then every `\p{Mn}` removed, so "cardó", "cárdo" and "cardò" all become "cardo"), and
- * the leading folded tokens must equal one of:
- *  - `cardo`, `kardo`, or `car do` (two tokens), optionally preceded by one of the prefixes
- *    `hey`, `hei`, `oye`, `oie`, `ok`.
- *
- * Every matched token must be a whole word, so "ricardo", "cardio", "cardos", "cardo's", "cardó's"
- * and "cardo-x" never match. Apostrophes and hyphens are NOT folded away (unlike [Fold.key]).
+ * Matching is accent-insensitive but otherwise exact, with a few recogniser spellings ("hei", "oie", "kardo",
+ * "car do") and no edit distance, so the Python mirror stays trivial. Every matched token must be a whole word:
+ * "oye ricardo", "cardio", "cardos", "cardo's" and "cardo-x" never match.
  */
 object WakeWord {
-    /**
-     * [variant] is the matched text exactly as it appears in the input (accents included);
-     * [endIndex] is its exclusive end offset in that input.
-     */
-    data class Match(val variant: String, val endIndex: Int)
-
-    private val prefixes = setOf("hey", "hei", "oye", "oie", "ok")
-    private val singleTokenBases = setOf("cardo", "kardo")
-    private val tokenRegex = Regex("[^ ,]+")
+    private val prefixes = mapOf(Lang.EN to setOf("hey", "hei"), Lang.ES to setOf("oye", "oie"))
+    private val names = setOf("cardo", "kardo")
+    private val token = Regex("[^ ,]+")
     private val combiningMarks = Regex("\\p{Mn}+")
 
-    private class Token(val folded: String, val start: Int, val end: Int)
-
-    private fun fold(token: String): String =
-        combiningMarks.replace(Normalizer.normalize(token, Normalizer.Form.NFD), "")
-
-    fun leading(normalized: String): Match? {
+    /** The exclusive end offset of the wake phrase that [normalized] starts with, or null. */
+    fun end(normalized: String, lang: Lang, bare: Boolean = false): Int? {
         // Three tokens are enough: prefix + "car" + "do" is the longest variant.
-        val tokens = tokenRegex.findAll(normalized).take(3)
-            .map { Token(fold(it.value), it.range.first, it.range.last + 1) }
-            .toList()
-        var i = 0
-        if (tokens.isNotEmpty() && tokens[0].folded in prefixes && gapIsSpace(normalized, tokens, 0)) i = 1
-        val end = baseEnd(normalized, tokens, i) ?: return null
-        return Match(normalized.substring(0, end), end)
-    }
-
-    private fun baseEnd(text: String, tokens: List<Token>, i: Int): Int? {
-        val first = tokens.getOrNull(i) ?: return null
-        if (first.folded in singleTokenBases) return first.end
-        if (first.folded == "car") {
-            val second = tokens.getOrNull(i + 1) ?: return null
-            if (second.folded == "do" && gapIsSpace(text, tokens, i)) return second.end
+        val tokens = token.findAll(normalized).take(3).toList()
+        val words = tokens.map { combiningMarks.replace(Normalizer.normalize(it.value, Normalizer.Form.NFD), "") }
+        val name = if (words.firstOrNull() in prefixes.getValue(lang)) 1 else if (bare) 0 else return null
+        val last = when {
+            words.getOrNull(name) in names -> name
+            words.getOrNull(name) == "car" && words.getOrNull(name + 1) == "do" -> name + 1
+            else -> return null
         }
-        return null
+        return tokens[last].range.last + 1
     }
 
-    /** True when exactly one space separates token [i] from token [i] + 1. */
-    private fun gapIsSpace(text: String, tokens: List<Token>, i: Int): Boolean {
-        val next = tokens.getOrNull(i + 1) ?: return false
-        return next.start - tokens[i].end == 1 && text[tokens[i].end] == ' '
-    }
-
-    /** Removes the leading wake word and one following separator; unchanged when there is none. */
-    fun strip(normalized: String): String {
-        val match = leading(normalized) ?: return normalized
-        var i = match.endIndex
-        if (i < normalized.length && normalized[i] == ',') i++
-        if (i < normalized.length && normalized[i] == ' ') i++
-        return normalized.substring(i)
+    /** [normalized] without its leading wake phrase and the separator after it; unchanged when there is none. */
+    fun strip(normalized: String, lang: Lang, bare: Boolean = false): String {
+        val end = end(normalized, lang, bare) ?: return normalized
+        return normalized.substring(end).trimStart(' ', ',')
     }
 }

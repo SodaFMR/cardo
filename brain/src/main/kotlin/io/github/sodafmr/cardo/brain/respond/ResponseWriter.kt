@@ -1,29 +1,7 @@
 package io.github.sodafmr.cardo.brain.respond
 
 import io.github.sodafmr.cardo.brain.Lang
-import io.github.sodafmr.cardo.brain.schema.CallEntry
-import io.github.sodafmr.cardo.brain.schema.CallNumber
-import io.github.sodafmr.cardo.brain.schema.Card
-import io.github.sodafmr.cardo.brain.schema.CardoPermission
-import io.github.sodafmr.cardo.brain.schema.Choice
-import io.github.sodafmr.cardo.brain.schema.Command
-import io.github.sodafmr.cardo.brain.schema.CreateEvent
-import io.github.sodafmr.cardo.brain.schema.DateRange
-import io.github.sodafmr.cardo.brain.schema.DeviceSetting
-import io.github.sodafmr.cardo.brain.schema.EventItem
-import io.github.sodafmr.cardo.brain.schema.FailReason
-import io.github.sodafmr.cardo.brain.schema.Greeting
-import io.github.sodafmr.cardo.brain.schema.Identity
-import io.github.sodafmr.cardo.brain.schema.MessagingApp
-import io.github.sodafmr.cardo.brain.schema.Outcome
-import io.github.sodafmr.cardo.brain.schema.Recipient
-import io.github.sodafmr.cardo.brain.schema.Recurrence
-import io.github.sodafmr.cardo.brain.schema.ReminderItem
-import io.github.sodafmr.cardo.brain.schema.ReplyMessage
-import io.github.sodafmr.cardo.brain.schema.Response
-import io.github.sodafmr.cardo.brain.schema.SendMessage
-import io.github.sodafmr.cardo.brain.schema.Thanks
-import io.github.sodafmr.cardo.brain.schema.UiAction
+import io.github.sodafmr.cardo.brain.schema.*
 import java.time.Clock
 import java.time.LocalDate
 import kotlin.random.Random
@@ -86,9 +64,10 @@ class ResponseWriter(private val clock: Clock, private val random: Random) {
             is Outcome.MessagesRead -> messagesRead(outcome, lang)
 
             is Outcome.AlarmSet -> {
-                val whenText = Formats.scheduleFor(outcome.time, outcome.date, outcome.repeat, today, lang)
-                val text = if (outcome.label != null) t("done.alarm.label", lang, whenText, outcome.label) else t("done.alarm", lang, whenText)
-                response(lang, text, card = Card.Alarm(outcome.time, outcome.date, outcome.repeat, outcome.label))
+                val alarm = outcome.alarm
+                val whenText = Formats.scheduleFor(alarm.time, alarm.date, alarm.repeat, today, lang)
+                val text = if (alarm.label != null) t("done.alarm.label", lang, whenText, alarm.label) else t("done.alarm", lang, whenText)
+                response(lang, text, card = Card.Alarm(alarm.time, alarm.date, alarm.repeat, alarm.label))
             }
 
             is Outcome.NextAlarmIs ->
@@ -99,9 +78,10 @@ class ResponseWriter(private val clock: Clock, private val random: Random) {
                 }
 
             is Outcome.TimerSet -> {
-                val length = Formats.duration(outcome.duration, lang)
-                val text = if (outcome.label != null) t("done.timer.label", lang, length, outcome.label) else t("done.timer", lang, length)
-                response(lang, text, card = Card.Timer(outcome.duration, outcome.label))
+                val timer = outcome.timer
+                val length = Formats.duration(timer.total, lang)
+                val text = if (timer.label != null) t("done.timer.label", lang, length, timer.label) else t("done.timer", lang, length)
+                response(lang, text, card = Card.Timers(listOf(timer)))
             }
 
             is Outcome.StopwatchStarted -> response(lang, t("done.stopwatch.started", lang))
@@ -109,8 +89,9 @@ class ResponseWriter(private val clock: Clock, private val random: Random) {
             is Outcome.StopwatchStopped -> response(lang, t("done.stopwatch.stopped", lang, Formats.duration(outcome.elapsed, lang)))
 
             is Outcome.ReminderCreated -> {
-                val whenText = Formats.scheduleFor(outcome.at.toLocalTime(), outcome.at.toLocalDate(), outcome.repeat, today, lang)
-                response(lang, t("done.reminder", lang, whenText, outcome.task), card = Card.Reminder(outcome.task, outcome.at))
+                val at = outcome.at
+                val text = if (at == null) t("done.reminder.untimed", lang, outcome.task) else t("done.reminder", lang, Formats.scheduleFor(at.toLocalTime(), at.toLocalDate(), outcome.repeat, today, lang), outcome.task)
+                response(lang, text, card = Card.Reminder(outcome.task, at))
             }
 
             is Outcome.RemindersListed -> remindersListed(outcome, lang)
@@ -185,6 +166,8 @@ class ResponseWriter(private val clock: Clock, private val random: Random) {
             }
 
             Outcome.Screen -> response(lang, t("done.screen", lang))
+
+            else -> response(lang, t("done.generic", lang))
         }
 
     private fun callHistory(outcome: Outcome.CallHistoryListed, lang: Lang): Response {
@@ -206,9 +189,9 @@ class ResponseWriter(private val clock: Clock, private val random: Random) {
         val messages = outcome.messages
         if (messages.isEmpty()) return response(lang, t("done.messages.none", lang))
         val display =
-            messages.joinToString("\n") { m -> t("done.messages.line", lang, m.sender, m.appLabel, m.text) }
+            messages.joinToString("\n") { m -> t("done.messages.line", lang, m.sender.shown, m.appLabel, m.text?.shown.orEmpty()) }
                 .let { lines -> if (messages.size > 1) t("done.messages.count", lang, messages.size.toString()) + "\n" + lines else lines }
-        val spoken = messages.take(MAX_SPOKEN).joinToString(" ") { m -> endSentence(t("done.messages.says", lang, m.sender, m.text)) }
+        val spoken = messages.take(MAX_SPOKEN).joinToString(" ") { m -> endSentence(t("done.messages.says", lang, m.sender.shown, m.text?.shown.orEmpty())) }
         val speech =
             buildString {
                 if (messages.size > 1) append(t("done.messages.count", lang, messages.size.toString())).append(' ')
@@ -223,7 +206,8 @@ class ResponseWriter(private val clock: Clock, private val random: Random) {
         if (items.isEmpty()) return response(lang, t("done.reminders.none", lang))
         val header = if (items.size == 1) t("done.reminders.one", lang) else t("done.reminders.other", lang, items.size.toString())
         fun item(r: ReminderItem): String {
-            val whenText = Formats.recurrence(r.repeat, lang)?.let { Formats.atTime(r.at.toLocalTime(), lang) + " " + it } ?: Formats.whenText(r.at, today, lang, on = true)
+            val at = r.at ?: return r.task
+            val whenText = Formats.recurrence(r.repeat, lang)?.let { Formats.atTime(at.toLocalTime(), lang) + " " + it } ?: Formats.whenText(at, today, lang, on = true)
             return "${r.task} $whenText"
         }
         val display = header + "\n" + items.joinToString("\n") { item(it) }
@@ -369,7 +353,9 @@ class ResponseWriter(private val clock: Clock, private val random: Random) {
 
     // ---- permissions, failures and everything else -----------------------------------------------------------------
 
-    fun permission(p: CardoPermission, lang: Lang): Response = response(lang, t("perm.$p", lang), buttons = listOf(UiAction.Grant(p)))
+    /** Why [p] is needed. ONLINE is a yes/no question to answer here; the others open a system screen. */
+    fun permission(p: CardoPermission, lang: Lang): Response =
+        response(lang, t("perm.$p", lang), buttons = if (p == CardoPermission.ONLINE) confirmButtons else listOf(UiAction.Grant(p)))
 
     fun unlock(lang: Lang): Response = response(lang, t("unlock", lang), buttons = listOf(UiAction.Unlock))
 

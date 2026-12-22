@@ -15,12 +15,11 @@ import org.junit.jupiter.api.Test
  * `GoldenParityTest`.
  */
 class OrtIntentModelTest {
-    private val intents = FloatArray(50) { it * 0.5f }
-    private val slots = Array(NLU_MAX_TOKENS) { t -> FloatArray(63) { k -> t * 100f + k } }
-    private val langs = floatArrayOf(-1.5f, 2.5f)
+    private val intents = FloatArray(63) { it * 0.5f }
+    private val slots = Array(NLU_MAX_TOKENS) { t -> FloatArray(71) { k -> t * 100f + k } }
 
     @Test
-    fun `runs a session and unwraps the three outputs`() {
+    fun `runs a session and unwraps the two outputs`() {
         OrtIntentModel(tinyModel()).use { model ->
             val ids = LongArray(NLU_MAX_TOKENS) { it.toLong() }
             val mask = LongArray(NLU_MAX_TOKENS) { 1 }
@@ -29,7 +28,6 @@ class OrtIntentModelTest {
                 assertArrayEquals(intents, out.intentLogits)
                 assertEquals(NLU_MAX_TOKENS, out.slotLogits.size)
                 for (t in 0 until NLU_MAX_TOKENS) assertArrayEquals(slots[t], out.slotLogits[t])
-                assertArrayEquals(langs, out.langLogits)
             }
         }
     }
@@ -80,15 +78,13 @@ class OrtIntentModelTest {
 
     private fun tinyModel(): ByteArray {
         val graph = msg(
-            constant("intent_logits", intents, 1, 50),
-            constant("slot_logits", FloatArray(NLU_MAX_TOKENS * 63) { slots[it / 63][it % 63] }, 1, NLU_MAX_TOKENS.toLong(), 63),
-            constant("lang_logits", langs, 1, 2),
+            constant("intent_logits", intents, 1, 63),
+            constant("slot_logits", FloatArray(NLU_MAX_TOKENS * 71) { slots[it / 71][it % 71] }, 1, NLU_MAX_TOKENS.toLong(), 71),
             field(2, "tiny"),
             field(11, valueInfo("input_ids", 7, 1, NLU_MAX_TOKENS.toLong())),
             field(11, valueInfo("attention_mask", 7, 1, NLU_MAX_TOKENS.toLong())),
-            field(12, valueInfo("intent_logits", 1, 1, 50)),
-            field(12, valueInfo("slot_logits", 1, 1, NLU_MAX_TOKENS.toLong(), 63)),
-            field(12, valueInfo("lang_logits", 1, 1, 2)),
+            field(12, valueInfo("intent_logits", 1, 1, 63)),
+            field(12, valueInfo("slot_logits", 1, 1, NLU_MAX_TOKENS.toLong(), 71)),
         )
         return msg(field(1, 8L), field(7, graph), field(8, field(2, 13L)))
     }

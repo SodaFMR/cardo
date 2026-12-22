@@ -4,6 +4,7 @@ import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.brain.schema.CallContact
 import io.github.sodafmr.cardo.brain.schema.IntentCatalog
 import io.github.sodafmr.cardo.brain.schema.OutOfScope
+import io.github.sodafmr.cardo.brain.schema.SetAlarm
 import java.time.Clock
 import java.time.LocalDateTime
 import java.time.ZoneId
@@ -22,21 +23,19 @@ class ModelUnderstandingTest {
         ModelUnderstandingTest::class.java.getResource("/nlu/tiny-vocab.tsv")!!.readText(),
     )
     private val tags: List<String> = listOf("O") + IntentCatalog.slotTypes.flatMap { listOf("B-$it", "I-$it") }
-    private val labels = NluLabels(IntentCatalog.ids, tags, listOf(Lang.EN, Lang.ES))
+    private val labels = NluLabels(IntentCatalog.ids, tags)
 
     private fun tag(name: String) = tags.indexOf(name).also { check(it >= 0) { name } }
 
-    /** Crafted logits: intent logits by intent id, slot tags by token index, language logits. */
+    /** Crafted logits: intent logits by intent id, slot tags by token index. */
     private fun output(
         intents: Map<String, Float>,
         slotTags: Map<Int, String> = emptyMap(),
-        lang: FloatArray = floatArrayOf(0f, 5f),
     ): ModelOutput = ModelOutput(
         FloatArray(IntentCatalog.ids.size) { intents[IntentCatalog.ids[it]] ?: 0f },
         Array(NLU_MAX_TOKENS) { t ->
             FloatArray(tags.size).also { row -> row[slotTags[t]?.let(::tag) ?: 0] = 6f }
         },
-        lang,
     )
 
     private fun model(block: (LongArray, LongArray) -> ModelOutput) = object : IntentModel {
@@ -74,18 +73,16 @@ class ModelUnderstandingTest {
         assertEquals(expected[IntentCatalog.ids.indexOf("call.number")].toFloat(), r.alternatives[1].second, 1e-6f)
         assertTrue(r.alternatives.zipWithNext().all { (a, b) -> a.second >= b.second })
         assertEquals(listOf(SlotSpan("contact", "mamá", 8, 12)), r.slots)
-        assertEquals(Lang.ES, r.lang)
         val command = r.command as CallContact
         assertEquals("mamá", command.contact)
     }
 
     @Test
-    fun `the language comes from the model and the hint only breaks a tie`() {
-        val model = model { _, _ -> output(mapOf("cardo.help" to 3f), lang = floatArrayOf(2f, 1f)) }
-        assertEquals(Lang.EN, understanding(model).interpret("llama a a", Lang.ES).lang)
-        val tie = model { _, _ -> output(mapOf("cardo.help" to 3f), lang = floatArrayOf(1f, 1f)) }
-        assertEquals(Lang.ES, understanding(tie).interpret("llama a a", Lang.ES).lang)
-        assertEquals(Lang.EN, understanding(tie).interpret("llama a a", Lang.EN).lang)
+    fun `the command is built in the chosen language`() {
+        // "de la mañana" only means anything to the Spanish date rules.
+        val model = model { _, _ -> output(mapOf("alarm.set" to 8f), slotTags = (1..20).associateWith { if (it == 1) "B-datetime" else "I-datetime" }) }
+        assertEquals(java.time.LocalTime.of(7, 0), (understanding(model).interpret("a las 7 de la mañana", Lang.ES).command as SetAlarm).time)
+        assertNull((understanding(model).interpret("a las 7 de la mañana", Lang.EN).command as SetAlarm).time)
     }
 
     @Test
@@ -139,7 +136,6 @@ class ModelUnderstandingTest {
             val r = understanding(model).interpret(text, Lang.EN)
             assertEquals("out_of_scope", r.intent)
             assertEquals(0f, r.confidence)
-            assertEquals(Lang.EN, r.lang)
             assertEquals(OutOfScope(""), r.command)
             assertTrue(r.alternatives.size >= 2)
         }
@@ -153,7 +149,6 @@ class ModelUnderstandingTest {
         assertEquals(0f, r.confidence)
         assertEquals(OutOfScope("llama a mamá"), r.command)
         assertTrue(r.slots.isEmpty())
-        assertEquals(Lang.ES, r.lang)
     }
 
     @Test
@@ -176,14 +171,10 @@ class ModelUnderstandingTest {
     fun `logits that do not match the labels are out of scope`() {
         val good = output(mapOf("call.contact" to 5f))
         val bad = listOf(
-            good.copy(intentLogits = FloatArray(49)),
+            good.copy(intentLogits = FloatArray(50)),
             good.copy(slotLogits = Array(10) { FloatArray(tags.size) }),
             good.copy(slotLogits = Array(NLU_MAX_TOKENS) { FloatArray(3) }),
-            good.copy(langLogits = FloatArray(3)),
             good.copy(intentLogits = good.intentLogits.copyOf().also { it[0] = Float.NaN }),
-            good.copy(langLogits = floatArrayOf(Float.NaN, 1f)),
-            good.copy(langLogits = floatArrayOf(Float.NaN, Float.NaN)),
-            good.copy(langLogits = floatArrayOf(Float.POSITIVE_INFINITY, 1f)),
             good.copy(slotLogits = Array(NLU_MAX_TOKENS) { t -> good.slotLogits[t].copyOf().also { if (t == 3) it[5] = Float.NaN } }),
             good.copy(slotLogits = Array(NLU_MAX_TOKENS) { t -> good.slotLogits[t].copyOf().also { if (t == 0) it[0] = Float.NaN } }),
         )
@@ -205,28 +196,27 @@ class ModelUnderstandingTest {
 
     @Test
     fun `labels are validated`() {
-        val ok = labelsJson(IntentCatalog.ids, tags, listOf("EN", "ES"))
+        val ok = labelsJson(IntentCatalog.ids, tags)
         val parsed = NluLabels.fromJson(ok)
         assertEquals(IntentCatalog.ids, parsed.intents)
         assertEquals(tags, parsed.slots)
-        assertEquals(listOf(Lang.EN, Lang.ES), parsed.langs)
 
         fun fails(json: String, vararg words: String) {
             val e = assertThrows(IllegalArgumentException::class.java) { NluLabels.fromJson(json) }
             for (w in words) assertTrue(e.message!!.contains(w), "'$w' not in '${e.message}'")
         }
-        fails(labelsJson(IntentCatalog.ids.drop(1), tags, listOf("EN", "ES")), "intents")
-        fails(labelsJson(IntentCatalog.ids + "bogus", tags, listOf("EN", "ES")), "intents")
-        fails(labelsJson(IntentCatalog.ids, tags + "B-bogus_type", listOf("EN", "ES")), "bogus_type")
-        fails(labelsJson(IntentCatalog.ids, listOf("B-contact") + tags, listOf("EN", "ES")), "slots[0]")
-        fails(labelsJson(IntentCatalog.ids, tags, listOf("EN", "FR")), "FR")
+        fails(labelsJson(IntentCatalog.ids.drop(1), tags), "intents")
+        fails(labelsJson(IntentCatalog.ids + "bogus", tags), "intents")
+        fails(labelsJson(IntentCatalog.ids, tags + "B-bogus_type"), "bogus_type")
+        fails(labelsJson(IntentCatalog.ids, listOf("B-contact") + tags), "slots[0]")
+        fails(labelsJson(IntentCatalog.ids, tags.dropLast(1)), "I-language")
         fails("""{"intents": []}""", "slots")
         fails("not json")
     }
 
-    private fun labelsJson(intents: List<String>, slots: List<String>, langs: List<String>): String {
+    private fun labelsJson(intents: List<String>, slots: List<String>): String {
         fun arr(xs: List<String>) = xs.joinToString(",", "[", "]") { "\"$it\"" }
-        return """{"intents":${arr(intents)},"slots":${arr(slots)},"langs":${arr(langs)}}"""
+        return """{"intents":${arr(intents)},"slots":${arr(slots)}}"""
     }
 
     @Test

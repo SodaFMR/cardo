@@ -31,7 +31,6 @@ class OrtIntentModel(modelBytes: ByteArray) : IntentModel, AutoCloseable {
                     return ModelOutput(
                         intentLogits = (tensor(result, "intent_logits").value as Array<FloatArray>)[0],
                         slotLogits = (tensor(result, "slot_logits").value as Array<Array<FloatArray>>)[0],
-                        langLogits = (tensor(result, "lang_logits").value as Array<FloatArray>)[0],
                     )
                 }
             }

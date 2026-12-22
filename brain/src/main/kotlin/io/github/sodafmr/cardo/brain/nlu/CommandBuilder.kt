@@ -7,72 +7,7 @@ import io.github.sodafmr.cardo.brain.rules.DurationParser
 import io.github.sodafmr.cardo.brain.rules.NumberParser
 import io.github.sodafmr.cardo.brain.rules.PhoneNumberParser
 import io.github.sodafmr.cardo.brain.rules.TimeContext
-import io.github.sodafmr.cardo.brain.schema.BatteryLevel
-import io.github.sodafmr.cardo.brain.schema.Brightness
-import io.github.sodafmr.cardo.brain.schema.Calculate
-import io.github.sodafmr.cardo.brain.schema.CallContact
-import io.github.sodafmr.cardo.brain.schema.CallHistory
-import io.github.sodafmr.cardo.brain.schema.CallLast
-import io.github.sodafmr.cardo.brain.schema.CallLastKind
-import io.github.sodafmr.cardo.brain.schema.CallNumber
-import io.github.sodafmr.cardo.brain.schema.CameraMode
-import io.github.sodafmr.cardo.brain.schema.Cancel
-import io.github.sodafmr.cardo.brain.schema.CancelReminder
-import io.github.sodafmr.cardo.brain.schema.Command
-import io.github.sodafmr.cardo.brain.schema.ComposeEmail
-import io.github.sodafmr.cardo.brain.schema.ControlMedia
-import io.github.sodafmr.cardo.brain.schema.ConvertUnits
-import io.github.sodafmr.cardo.brain.schema.CreateEvent
-import io.github.sodafmr.cardo.brain.schema.CreateNote
-import io.github.sodafmr.cardo.brain.schema.CreateReminder
-import io.github.sodafmr.cardo.brain.schema.DateRange
-import io.github.sodafmr.cardo.brain.schema.Directions
-import io.github.sodafmr.cardo.brain.schema.DoNotDisturb
-import io.github.sodafmr.cardo.brain.schema.Flashlight
-import io.github.sodafmr.cardo.brain.schema.Greeting
-import io.github.sodafmr.cardo.brain.schema.Help
-import io.github.sodafmr.cardo.brain.schema.Identity
-import io.github.sodafmr.cardo.brain.schema.LevelAction
-import io.github.sodafmr.cardo.brain.schema.ListReminders
-import io.github.sodafmr.cardo.brain.schema.MapsSearch
-import io.github.sodafmr.cardo.brain.schema.MediaAction
-import io.github.sodafmr.cardo.brain.schema.MessagingApp
-import io.github.sodafmr.cardo.brain.schema.NextAlarm
-import io.github.sodafmr.cardo.brain.schema.No
-import io.github.sodafmr.cardo.brain.schema.NumberLabel
-import io.github.sodafmr.cardo.brain.schema.OpenApp
-import io.github.sodafmr.cardo.brain.schema.OpenCamera
-import io.github.sodafmr.cardo.brain.schema.OpenPanel
-import io.github.sodafmr.cardo.brain.schema.OutOfScope
-import io.github.sodafmr.cardo.brain.schema.PlayMedia
-import io.github.sodafmr.cardo.brain.schema.QueryCalendar
-import io.github.sodafmr.cardo.brain.schema.ReadMessages
-import io.github.sodafmr.cardo.brain.schema.Recipient
-import io.github.sodafmr.cardo.brain.schema.Recurrence
-import io.github.sodafmr.cardo.brain.schema.Repeat
-import io.github.sodafmr.cardo.brain.schema.ReplyMessage
-import io.github.sodafmr.cardo.brain.schema.Ringer
-import io.github.sodafmr.cardo.brain.schema.RingerMode
-import io.github.sodafmr.cardo.brain.schema.SendMessage
-import io.github.sodafmr.cardo.brain.schema.SetAlarm
-import io.github.sodafmr.cardo.brain.schema.SetTimer
-import io.github.sodafmr.cardo.brain.schema.SettingPanel
-import io.github.sodafmr.cardo.brain.schema.ShowAlarms
-import io.github.sodafmr.cardo.brain.schema.ShowNotes
-import io.github.sodafmr.cardo.brain.schema.ShowTimers
-import io.github.sodafmr.cardo.brain.schema.StartStopwatch
-import io.github.sodafmr.cardo.brain.schema.StopStopwatch
-import io.github.sodafmr.cardo.brain.schema.TellDate
-import io.github.sodafmr.cardo.brain.schema.TellTime
-import io.github.sodafmr.cardo.brain.schema.Thanks
-import io.github.sodafmr.cardo.brain.schema.Toggle
-import io.github.sodafmr.cardo.brain.schema.TravelMode
-import io.github.sodafmr.cardo.brain.schema.Volume
-import io.github.sodafmr.cardo.brain.schema.VolumeAction
-import io.github.sodafmr.cardo.brain.schema.VolumeStream
-import io.github.sodafmr.cardo.brain.schema.Weather
-import io.github.sodafmr.cardo.brain.schema.WebSearch
-import io.github.sodafmr.cardo.brain.schema.Yes
+import io.github.sodafmr.cardo.brain.schema.*
 import io.github.sodafmr.cardo.brain.text.Fold
 import java.time.Clock
 import java.time.LocalDateTime
@@ -105,6 +40,7 @@ class CommandBuilder(private val clock: Clock) {
             "call.number" -> CallNumber(phone(), speaker())
             "call.last" -> CallLast(if (s.contextHas(REDIAL)) CallLastKind.REDIAL else CallLastKind.CALL_BACK)
             "call.history" -> CallHistory(s.contextHas(MISSED))
+            "call.control" -> s.pick("call_action", CALL_ACTIONS)?.let { ControlCall(it) }
             "message.send" -> SendMessage(recipient(), s.text("message_body"), s.pick("messaging_app", MESSAGING_APPS) ?: MessagingApp.SMS)
             "message.read" -> ReadMessages(s.text("contact"), s.pick("messaging_app", MESSAGING_APPS) ?: MessagingApp.ANY)
             "message.reply" -> ReplyMessage(s.text("message_body"))
@@ -112,17 +48,21 @@ class CommandBuilder(private val clock: Clock) {
             "alarm.set" -> alarm()
             "alarm.show" -> ShowAlarms
             "alarm.next" -> NextAlarm
+            "alarm.control" -> ControlAlarm(AlarmAction.DELETE, datetime(TimeContext.ALARM)?.time, null, s.text("label"), null, false)
+            "timer.control" -> ControlTimer(TimerAction.CANCEL, s.text("label"), s.text("duration")?.let { DurationParser.parse(it, lang) }, false)
             "timer.set" -> SetTimer(s.text("duration")?.let { DurationParser.parse(it, lang) }, s.text("label"))
-            "timer.show" -> ShowTimers
+            "timer.show" -> ShowTimers(s.text("label"), s.text("duration")?.let { DurationParser.parse(it, lang) })
             "stopwatch.start" -> StartStopwatch
             "stopwatch.stop" -> StopStopwatch
             "reminder.create" -> reminder()
             "reminder.list" -> ListReminders(range())
             "reminder.cancel" -> CancelReminder(s.text("task"))
             "note.create" -> CreateNote(s.text("note_text"))
-            "note.show" -> ShowNotes
+            "note.show" -> ShowNotes(s.text("search_query"))
             "calendar.create" -> event()
             "calendar.query" -> QueryCalendar(range(), s.contextHas(NEXT))
+            "calendar.control" -> ControlEvent(EventAction.DELETE, s.text("event_title"), range()?.start, null, null, null)
+            "contact.query" -> ShowContact(s.text("contact"), null)
             "app.open" -> OpenApp(s.text("app_name"))
             "camera.open" -> OpenCamera(s.pick("camera_mode", CAMERA_MODES) ?: CameraMode.PHOTO)
             "device.flashlight" -> Flashlight(toggle() ?: Toggle.TOGGLE)
@@ -134,14 +74,22 @@ class CommandBuilder(private val clock: Clock) {
             "device.battery" -> BatteryLevel
             "media.control" -> s.pick("media_action", MEDIA_ACTIONS)?.let { ControlMedia(it) }
             "media.play" -> PlayMedia(s.text("media_query"), s.text("app_name"))
+            "media.now" -> NowPlaying
+            "info.briefing" -> Briefing
             "info.time" -> TellTime(s.text("place"))
             "info.date" -> TellDate(datetime(TimeContext.QUERY)?.date)
             "calc.evaluate" -> Calculate(s.text("expression"))
             "convert.units" -> ConvertUnits(quantity(), s.text("unit_from"), s.text("unit_to"))
             "web.search" -> WebSearch(s.text("search_query"))
-            "weather.query" -> Weather(s.text("place"), datetime(TimeContext.QUERY)?.date ?: range()?.start)
+            "knowledge.query" -> AskFact(s.text("search_query"), FactAspect.SUMMARY, s.normalized)
+            "translate.text" -> Translate(s.text("search_query"), s.text("language"))
+            "weather.query" -> Weather(s.text("place"), range(), WeatherAspect.GENERAL)
             "maps.search" -> MapsSearch(s.text("search_query"))
             "maps.directions" -> Directions(s.text("destination"), s.pick("travel_mode", TRAVEL_MODES) ?: TravelMode.DRIVING)
+            "maps.parking" -> Parking(ParkingAction.FIND)
+            "cardo.settings" -> OpenCardoSettings(null)
+            "chitchat.joke" -> Joke
+            "chitchat.random" -> PickRandom(RandomKind.NUMBER, null)
             "cardo.help" -> Help
             "cardo.cancel" -> Cancel
             "cardo.yes" -> Yes
@@ -341,6 +289,11 @@ class CommandBuilder(private val clock: Clock) {
             MessagingApp.TELEGRAM to "telegram",
             MessagingApp.SIGNAL to "signal",
             MessagingApp.SMS to "sms",
+        )
+        val CALL_ACTIONS = table(
+            CallAction.HANG_UP to "hang up, end, cuelga, colgar",
+            CallAction.REJECT to "reject, decline, rechaza, rechazar",
+            CallAction.ANSWER to "answer, pick up, contesta, contestar, coge, responde",
         )
         val CAMERA_MODES = table(
             CameraMode.SELFIE to "selfie, selfies, front, frontal, delantera",

@@ -16,14 +16,13 @@ import java.util.regex.Pattern
  *  2. Fold accents one character for one character (`á` -> `a`, `ñ` -> `n`), so rules are written
  *     without accents and offsets stay valid; slot texts are cut from the normalized (accented) text.
  *  3. Ignore polite fillers at the edges ("please", "can you", "por favor", "puedes", "porfa"...).
- *  4. Try each language's ordered rules from `keywords/{en,es}.tsv`:
+ *  4. Try the ordered rules of the chosen language, `keywords/en.tsv` or `keywords/es.tsv`:
  *     **0.9** when a rule matches the whole text (the first such rule wins), else **0.6** when a rule
  *     only finds a whole-word match inside it (keyword-only; the first such rule wins), else
  *     `out_of_scope` at **0.3**.
- *  5. The language with the higher confidence wins; a tie goes to `langHint`. Text longer than 400
- *     characters or [NLU_MAX_TOKENS] (48) words, after the fillers, is `out_of_scope` without trying the rules.
+ *  5. Text longer than 400 characters or [NLU_MAX_TOKENS] (48) words, after the fillers, is `out_of_scope` without trying the rules.
  *  6. `alternatives` (at least two, descending): the chosen intent, then every other intent whose rules
- *     hit in that language (0.6 after a full match, 0.5 after a keyword-only one), then `out_of_scope`
+ *     hit (0.6 after a full match, 0.5 after a keyword-only one), then `out_of_scope`
  *     at 0.3. When `out_of_scope` itself is chosen, `web.search` at 0.1 follows, since the out-of-scope
  *     reply offers a web search.
  *
@@ -37,19 +36,16 @@ import java.util.regex.Pattern
  * `(?<datetime2>...)`.
  */
 class KeywordUnderstanding(private val builder: CommandBuilder) : Understanding {
-    private val rules: Map<Lang, List<KeywordRule>> = Lang.entries.associateWith { KeywordRules.load(it) }
+    private val rules: Map<Lang, Lazy<List<KeywordRule>>> = Lang.entries.associateWith { lazy { KeywordRules.load(it) } }
 
-    override fun interpret(text: String, langHint: Lang): Interpretation {
+    override fun interpret(text: String, lang: Lang): Interpretation {
         val normalized = TextNormalizer.normalize(text)
         val folded = foldAccents(normalized)
         val (from, to) = withoutFillers(folded)
         // A spoken command is never this long. The bound keeps the polynomial cost of the rules small and
         // the regex recursion shallow; the rules themselves are written so no input backtracks exponentially.
         val tooLong = to - from > MAX_CHARS || wordCount(folded, from, to) > MAX_WORDS
-        val scans = Lang.entries.associateWith { if (tooLong) NO_HIT else scan(rules.getValue(it), folded, from, to) }
-        val best = scans.getValue(langHint).confidence
-        val lang = Lang.entries.firstOrNull { scans.getValue(it).confidence > best } ?: langHint
-        val scan = scans.getValue(lang)
+        val scan = if (tooLong) NO_HIT else scan(rules.getValue(lang).value, folded, from, to)
         val hit = scan.hit
         val intent = hit?.rule?.intent ?: OUT_OF_SCOPE
         val slots = hit?.let { slotsOf(it, normalized) }.orEmpty()
@@ -59,7 +55,6 @@ class KeywordUnderstanding(private val builder: CommandBuilder) : Understanding 
             alternatives = alternatives(intent, scan),
             slots = slots,
             command = builder.build(intent, slots, lang, normalized),
-            lang = lang,
         )
     }
 

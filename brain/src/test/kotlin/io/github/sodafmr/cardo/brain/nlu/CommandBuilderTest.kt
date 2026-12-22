@@ -66,6 +66,7 @@ import io.github.sodafmr.cardo.brain.schema.Volume
 import io.github.sodafmr.cardo.brain.schema.VolumeAction
 import io.github.sodafmr.cardo.brain.schema.VolumeStream
 import io.github.sodafmr.cardo.brain.schema.Weather
+import io.github.sodafmr.cardo.brain.schema.WeatherAspect
 import io.github.sodafmr.cardo.brain.schema.WebSearch
 import io.github.sodafmr.cardo.brain.schema.Yes
 import io.github.sodafmr.cardo.brain.text.TextNormalizer
@@ -148,7 +149,7 @@ class CommandBuilderTest {
         )
         assertEquals(ShowAlarms, build("alarm.show", "show my alarms", Lang.EN))
         assertEquals(NextAlarm, build("alarm.next", "when is my next alarm", Lang.EN))
-        assertEquals(ShowTimers, build("timer.show", "how much time is left", Lang.EN))
+        assertEquals(ShowTimers(), build("timer.show", "how much time is left", Lang.EN))
         assertEquals(StartStopwatch, build("stopwatch.start", "start the stopwatch", Lang.EN))
         assertEquals(StopStopwatch, build("stopwatch.stop", "para el cronómetro", Lang.ES))
     }
@@ -165,7 +166,7 @@ class CommandBuilderTest {
         )
         assertEquals(CancelReminder("dentist"), build("reminder.cancel", "cancel the reminder about dentist", Lang.EN, "task" to "dentist"))
         assertEquals(CreateNote("buy eggs"), build("note.create", "take a note buy eggs", Lang.EN, "note_text" to "buy eggs"))
-        assertEquals(ShowNotes, build("note.show", "muéstrame mis notas", Lang.ES))
+        assertEquals(ShowNotes(), build("note.show", "muéstrame mis notas", Lang.ES))
     }
 
     @Test
@@ -221,7 +222,7 @@ class CommandBuilderTest {
         )
         assertEquals(WebSearch("the eiffel tower"), build("web.search", "search for the eiffel tower", Lang.EN, "search_query" to "the eiffel tower"))
         assertEquals(
-            Weather("paris", tomorrow),
+            Weather("paris", DateRange(tomorrow, tomorrow), WeatherAspect.GENERAL),
             build("weather.query", "what's the weather in paris tomorrow", Lang.EN, "place" to "paris", "datetime" to "tomorrow"),
         )
         assertEquals(MapsSearch("pharmacy"), build("maps.search", "find a pharmacy near me", Lang.EN, "search_query" to "pharmacy"))
@@ -247,7 +248,7 @@ class CommandBuilderTest {
     @Test
     fun everyCatalogIntentBuildsWithoutSlotsOrIsNullByRule() {
         // Intents whose non-nullable field has no sensible default return null; every other one builds.
-        val nullWithoutSlots = setOf("device.ringer", "device.panel", "media.control", "device.volume", "device.brightness")
+        val nullWithoutSlots = setOf("device.ringer", "device.panel", "media.control", "device.volume", "device.brightness", "call.control")
         for (intent in IntentCatalog.ids) {
             val command = builder.build(intent, emptyList(), Lang.EN, "xyzzy")
             if (intent in nullWithoutSlots) assertNull(command, intent) else assertEquals(intent, command?.intent, intent)
@@ -359,9 +360,8 @@ class CommandBuilderTest {
             build("calendar.query", "cuál es mi próxima reunión hoy", Lang.ES, "datetime" to "hoy"),
         )
         assertEquals(TellDate(null), build("info.date", "what's the date", Lang.EN))
-        assertEquals(Weather(null, null), build("weather.query", "weather", Lang.EN))
-        // a range-only phrase gives the weather for its first day
-        assertEquals(Weather(null, LocalDate.of(2026, 11, 7)), build("weather.query", "weather this weekend", Lang.EN, "datetime" to "this weekend"))
+        assertEquals(Weather(null, null, WeatherAspect.GENERAL), build("weather.query", "weather", Lang.EN))
+        assertEquals(Weather(null, DateRange(LocalDate.of(2026, 11, 7), LocalDate.of(2026, 11, 8)), WeatherAspect.GENERAL), build("weather.query", "weather this weekend", Lang.EN, "datetime" to "this weekend"))
     }
 
     @Test

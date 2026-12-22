@@ -1,6 +1,5 @@
 package io.github.sodafmr.cardo.brain.dialog
 
-import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.brain.nlu.Interpretation
 import io.github.sodafmr.cardo.brain.nlu.SlotSpan
 import io.github.sodafmr.cardo.brain.schema.Choice
@@ -21,14 +20,13 @@ internal sealed interface DialogState {
 
     /**
      * Asked for [slot] of [intent]. The answer is appended to [normalizedText] as one more [SlotSpan] and the command
-     * is rebuilt from [slots] plus that span, in [lang].
+     * is rebuilt from [slots] plus that span.
      */
     data class AwaitingSlot(
         val intent: String,
         val slot: String,
         val slots: List<SlotSpan>,
         val normalizedText: String,
-        val lang: Lang,
         val retries: Int,
     ) : DialogState
 
@@ -43,6 +41,9 @@ internal sealed interface DialogState {
      * it was a yes/no question about [first].
      */
     data class AwaitingIntent(val interpretation: Interpretation, val normalizedText: String, val first: String, val second: String) : DialogState
+
+    /** Asked whether [command] may go online; a yes or a no re-runs it with that answer. */
+    data class AwaitingConsent(val command: Command, val chosen: Choice?, val confirmed: Boolean, val retries: Int) : DialogState
 
     /** Offered to search the web for [query]. */
     data class OfferingWebSearch(val query: String) : DialogState

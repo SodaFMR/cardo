@@ -21,6 +21,11 @@ import org.junit.jupiter.api.Assertions.assertTimeoutPreemptively
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
+private val WITHOUT_RULES_YET = setOf(
+    "call.control", "alarm.control", "timer.control", "calendar.control", "contact.query", "media.now", "info.briefing",
+    "knowledge.query", "translate.text", "maps.parking", "cardo.settings", "chitchat.joke", "chitchat.random",
+)
+
 class KeywordUnderstandingTest {
     private val zone = ZoneId.of("Europe/Madrid")
     private val clock = Clock.fixed(LocalDateTime.of(2026, 11, 4, 10, 15).atZone(zone).toInstant(), zone)
@@ -43,7 +48,7 @@ class KeywordUnderstandingTest {
 
     @Test
     fun casesCoverEveryIntentSixTimesPerLanguage() {
-        for (intent in IntentCatalog.ids) for (lang in Lang.entries) {
+        for (intent in IntentCatalog.ids - WITHOUT_RULES_YET) for (lang in Lang.entries) {
             val n = cases.count { it.intent == intent && it.lang == lang }
             assertTrue(n >= 6, "$intent/$lang has only $n cases")
         }
@@ -61,7 +66,6 @@ class KeywordUnderstandingTest {
                     if (result.confidence >= 0.5f) add("confidence ${result.confidence}")
                 } else {
                     if (result.confidence < 0.85f) add("confidence ${result.confidence}")
-                    if (result.lang != case.lang) add("lang ${result.lang}")
                     if (result.command?.intent != case.intent) add("command ${result.command}")
                 }
             }
@@ -72,20 +76,14 @@ class KeywordUnderstandingTest {
 
     // ---- strings later tasks rely on -------------------------------------------------------------
 
-    private fun sure(text: String, hint: Lang = Lang.EN) = understanding.interpret(text, hint).also {
+    private fun sure(text: String, lang: Lang = Lang.EN) = understanding.interpret(text, lang).also {
         assertTrue(it.confidence >= 0.85f, "'$text' confidence ${it.confidence} (${it.intent})")
     }
 
     @Test
     fun stringsLaterTasksRelyOn() {
-        sure("pon un temporizador de diez minutos", Lang.EN).let {
-            assertEquals(SetTimer(Duration.ofMinutes(10), null), it.command)
-            assertEquals(Lang.ES, it.lang)
-        }
-        sure("set a timer for 5 minutes", Lang.ES).let {
-            assertEquals(SetTimer(Duration.ofMinutes(5), null), it.command)
-            assertEquals(Lang.EN, it.lang)
-        }
+        assertEquals(SetTimer(Duration.ofMinutes(10), null), sure("pon un temporizador de diez minutos", Lang.ES).command)
+        assertEquals(SetTimer(Duration.ofMinutes(5), null), sure("set a timer for 5 minutes").command)
         assertEquals(CallContact("ana", null, false), sure("call ana").command)
         assertEquals(CallContact("mum", null, true), sure("call mum on speaker").command)
         assertEquals(SendMessage(Recipient.Contact("mum"), "i'm late", MessagingApp.SMS), sure("text mum i'm late").command)
@@ -128,7 +126,6 @@ class KeywordUnderstandingTest {
         val result = understanding.interpret("um so i want to call ana right now", Lang.EN)
         assertEquals("call.contact", result.intent)
         assertEquals(0.6f, result.confidence)
-        assertEquals(Lang.EN, result.lang)
     }
 
     @Test
@@ -169,13 +166,10 @@ class KeywordUnderstandingTest {
     }
 
     @Test
-    fun tieGoesToTheLanguageHint() {
-        assertEquals(Lang.EN, understanding.interpret("ok", Lang.EN).lang)
-        assertEquals(Lang.ES, understanding.interpret("ok", Lang.ES).lang)
-        assertEquals(Lang.ES, understanding.interpret("ricardo dice hola", Lang.ES).lang)
-        // a full match in one language beats any keyword-only match in the other
-        assertEquals(Lang.ES, understanding.interpret("llama a ana", Lang.EN).lang)
-        assertEquals(Lang.EN, understanding.interpret("call ana", Lang.ES).lang)
+    fun onlyTheChosenLanguageIsUnderstood() {
+        assertEquals("out_of_scope", understanding.interpret("llama a ana", Lang.EN).intent)
+        assertEquals("out_of_scope", understanding.interpret("call ana", Lang.ES).intent)
+        assertEquals("out_of_scope", understanding.interpret("set a timer for five minutes", Lang.ES).intent)
     }
 
     @Test

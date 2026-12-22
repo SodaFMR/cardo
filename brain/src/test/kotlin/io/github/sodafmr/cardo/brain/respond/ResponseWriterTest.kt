@@ -1,39 +1,9 @@
 package io.github.sodafmr.cardo.brain.respond
 
 import io.github.sodafmr.cardo.brain.Lang
-import io.github.sodafmr.cardo.brain.schema.CallContact
-import io.github.sodafmr.cardo.brain.schema.CallEntry
-import io.github.sodafmr.cardo.brain.schema.CallNumber
-import io.github.sodafmr.cardo.brain.schema.Card
-import io.github.sodafmr.cardo.brain.schema.CardoPermission
-import io.github.sodafmr.cardo.brain.schema.Choice
-import io.github.sodafmr.cardo.brain.schema.Command
-import io.github.sodafmr.cardo.brain.schema.CreateEvent
-import io.github.sodafmr.cardo.brain.schema.DateRange
-import io.github.sodafmr.cardo.brain.schema.DeviceSetting
-import io.github.sodafmr.cardo.brain.schema.EventItem
-import io.github.sodafmr.cardo.brain.schema.FailReason
-import io.github.sodafmr.cardo.brain.schema.Greeting
-import io.github.sodafmr.cardo.brain.schema.Help
-import io.github.sodafmr.cardo.brain.schema.Identity
-import io.github.sodafmr.cardo.brain.schema.IncomingMessage
-import io.github.sodafmr.cardo.brain.schema.IntentCatalog
-import io.github.sodafmr.cardo.brain.schema.MediaAction
-import io.github.sodafmr.cardo.brain.schema.MessagingApp
-import io.github.sodafmr.cardo.brain.schema.NumberLabel
-import io.github.sodafmr.cardo.brain.schema.Outcome
-import io.github.sodafmr.cardo.brain.schema.Recipient
-import io.github.sodafmr.cardo.brain.schema.Recurrence
-import io.github.sodafmr.cardo.brain.schema.ReminderItem
-import io.github.sodafmr.cardo.brain.schema.ReplyMessage
-import io.github.sodafmr.cardo.brain.schema.Response
-import io.github.sodafmr.cardo.brain.schema.RingerMode
-import io.github.sodafmr.cardo.brain.schema.SendMessage
-import io.github.sodafmr.cardo.brain.schema.SetAlarm
-import io.github.sodafmr.cardo.brain.schema.SetTimer
-import io.github.sodafmr.cardo.brain.schema.SettingPanel
-import io.github.sodafmr.cardo.brain.schema.Thanks
-import io.github.sodafmr.cardo.brain.schema.UiAction
+import io.github.sodafmr.cardo.brain.alarmSet
+import io.github.sodafmr.cardo.brain.schema.*
+import io.github.sodafmr.cardo.brain.timerSet
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotEquals
@@ -64,7 +34,14 @@ class ResponseWriterTest {
     private val anaHome = Choice("3", "Ana", null, NumberLabel.HOME)
     private val luis = Choice("4", "Luis", "Madrid")
     private val tomorrow9 = LocalDateTime.of(2026, 11, 5, 9, 0)
-    private val msg = IncomingMessage("k1", MessagingApp.WHATSAPP, "WhatsApp", "Ana", "running late 😀 50%", tomorrow9, true)
+    private val msg = IncomingMessage("k1", MessagingApp.WHATSAPP, "WhatsApp", UntrustedText("Ana"), UntrustedText("running late 😀 50%"), tomorrow9, true)
+
+    private val gymAlarm = AlarmItem(1, LocalTime.of(7, 0), today.plusDays(1), Recurrence(emptySet()), "gym", true)
+    private val pastaTimer = TimerItem(1, Duration.ofMinutes(10), Duration.ofSeconds(200), clock.instant().plusSeconds(200), "pasta")
+    private val dentist = EventItem(1, "Dentist", tomorrow9, tomorrow9.plusHours(1), false, null)
+    private val url = "https://en.wikipedia.org/wiki/X"
+
+    private fun day(date: LocalDate, sky: Sky = Sky.RAIN) = DayForecast(date, sky, 8, 15, 80, 25, LocalTime.of(7, 21), LocalTime.of(18, 4))
 
     private val everyOutcome: List<Outcome> =
         listOf(
@@ -74,13 +51,13 @@ class ResponseWriterTest {
             Outcome.CallHistoryListed(emptyList()),
             Outcome.MessageSent("Ana", MessagingApp.WHATSAPP),
             Outcome.MessageSent(null, MessagingApp.SMS),
-            Outcome.MessagesRead(listOf(msg, msg.copy(sender = "Luis", text = "ok"))),
+            Outcome.MessagesRead(listOf(msg, msg.copy(sender = UntrustedText("Luis"), text = UntrustedText("ok")))),
             Outcome.MessagesRead(emptyList()),
-            Outcome.AlarmSet(LocalTime.of(7, 0), today.plusDays(1), Recurrence(emptySet()), "gym"),
-            Outcome.AlarmSet(LocalTime.of(7, 0), null, Recurrence(DayOfWeek.entries.toSet()), null),
+            alarmSet(LocalTime.of(7, 0), today.plusDays(1), Recurrence(emptySet()), "gym"),
+            alarmSet(LocalTime.of(7, 0), null, Recurrence(DayOfWeek.entries.toSet()), null),
             Outcome.NextAlarmIs(tomorrow9),
             Outcome.NextAlarmIs(null),
-            Outcome.TimerSet(Duration.ofMinutes(10), "pasta"),
+            timerSet(Duration.ofMinutes(10), "pasta"),
             Outcome.StopwatchStarted(Instant.EPOCH),
             Outcome.StopwatchStopped(Duration.ofSeconds(65)),
             Outcome.ReminderCreated(1, "call mum", tomorrow9, Recurrence(emptySet())),
@@ -88,9 +65,9 @@ class ResponseWriterTest {
             Outcome.RemindersListed(emptyList()),
             Outcome.ReminderCancelled("call mum"),
             Outcome.NoteCreated(1, "buy milk"),
-            Outcome.EventCreated("Dentist", tomorrow9, tomorrow9.plusHours(1), "Personal"),
-            Outcome.EventsListed(DateRange(today, today), listOf(EventItem("Dentist", tomorrow9, tomorrow9.plusHours(1), false, null), EventItem("Holiday", today.atStartOfDay(), today.atTime(23, 59), true, "Beach"))),
-            Outcome.EventsListed(DateRange(today, today.plusDays(6)), listOf(EventItem("Dentist", tomorrow9, tomorrow9.plusHours(1), false, null))),
+            Outcome.EventCreated(1, "Dentist", tomorrow9, tomorrow9.plusHours(1), "Personal"),
+            Outcome.EventsListed(DateRange(today, today), listOf(EventItem(1, "Dentist", tomorrow9, tomorrow9.plusHours(1), false, null), EventItem(1, "Holiday", today.atStartOfDay(), today.atTime(23, 59), true, "Beach"))),
+            Outcome.EventsListed(DateRange(today, today.plusDays(6)), listOf(EventItem(1, "Dentist", tomorrow9, tomorrow9.plusHours(1), false, null))),
             Outcome.EventsListed(DateRange(today, today), emptyList()),
             Outcome.AppOpened("Spotify"),
             Outcome.DeviceChanged(DeviceSetting.FLASHLIGHT, on = true),
@@ -120,7 +97,47 @@ class ResponseWriterTest {
             Outcome.HandedOff("Maps", "Sagrada Familia"),
             Outcome.HandedOff("Spotify", null),
             Outcome.Screen,
-        )
+            Outcome.CallControlled(CallAction.ANSWER, "Ana"),
+            Outcome.CallControlled(CallAction.REJECT, null),
+            Outcome.CallControlled(CallAction.HANG_UP, null),
+            Outcome.AlarmsListed(emptyList()),
+            Outcome.AlarmsListed(listOf(gymAlarm)),
+            Outcome.AlarmsListed(listOf(gymAlarm, gymAlarm.copy(id = 2, date = null, repeat = Recurrence(DayOfWeek.entries.toSet()), label = null), gymAlarm.copy(id = 3, enabled = false))),
+            Outcome.TimersListed(emptyList()),
+            Outcome.TimersListed(listOf(pastaTimer)),
+            Outcome.TimersListed(listOf(pastaTimer, pastaTimer.copy(id = 2, label = null, endsAt = null))),
+            Outcome.NoteDeleted,
+            Outcome.ReminderCreated(1, "milk", null, Recurrence(emptySet()), list = "shopping"),
+            Outcome.ReminderCreated(1, "milk", null, Recurrence(emptySet()), trigger = ReminderTrigger.ARRIVE_HOME),
+            Outcome.ReminderCancelled("milk", done = true),
+            Outcome.EventChanged(EventAction.MOVE, dentist),
+            Outcome.EventChanged(EventAction.DELETE, dentist),
+            Outcome.ContactIs("Ana", ContactField.PHONE, listOf("612345678", "915555555")),
+            Outcome.ContactIs("Ana", ContactField.EMAIL, listOf("ana@example.com")),
+            Outcome.ContactIs("Ana", ContactField.ADDRESS, listOf("Calle Mayor 1, Madrid")),
+            Outcome.ContactIs("Ana", ContactField.BIRTHDAY, listOf("--05-12")),
+            Outcome.ContactIs("Ana", ContactField.BIRTHDAY, emptyList()),
+            Outcome.NowPlayingIs("Bohemian Rhapsody", "Queen", "Spotify"),
+            Outcome.NowPlayingIs("Podcast 12", null, "Spotify"),
+            Outcome.DaysUntil(LocalDate.of(2026, 12, 25), 51),
+            Outcome.DaysUntil(today, 0),
+            Outcome.DaysUntil(today.minusDays(3), -3),
+            Outcome.MoneyConverted(20.0, "USD", 17.123, "EUR", today),
+            Outcome.FactIs("Australia", FactAspect.CAPITAL, "Canberra", null, null, null, url),
+            Outcome.FactIs("Rainbow", FactAspect.SUMMARY, "A rainbow is an optical phenomenon.", null, null, null, url),
+            Outcome.FactIs("Everest", FactAspect.HEIGHT, null, null, 8848.86, "meter", url),
+            Outcome.FactIs("Marie Curie", FactAspect.BORN, null, LocalDate.of(1867, 11, 7), null, null, url),
+            Outcome.RandomPicked(RandomKind.COIN, 1),
+            Outcome.RandomPicked(RandomKind.DICE, 6),
+            Outcome.RandomPicked(RandomKind.NUMBER, 42),
+            Outcome.HandedOff("Chrome", "weather", HandoffReason.OFFLINE),
+            Outcome.HandedOff("Chrome", "weather", HandoffReason.ONLINE_OFF),
+            Outcome.HandedOff("Chrome", null, HandoffReason.NO_ANSWER),
+        ) + AlarmAction.entries.map { Outcome.AlarmChanged(it, listOf(gymAlarm)) } +
+            Outcome.AlarmChanged(AlarmAction.DELETE, listOf(gymAlarm, gymAlarm)) +
+            TimerAction.entries.map { Outcome.TimerChanged(it, listOf(pastaTimer)) } +
+            Outcome.TimerChanged(TimerAction.CANCEL, listOf(pastaTimer, pastaTimer)) +
+            WeatherAspect.entries.flatMap { listOf(Outcome.WeatherIs("Madrid", 12, 10, Sky.CLEAR, listOf(day(today)), it), Outcome.WeatherIs("Madrid", null, null, null, listOf(day(today.plusDays(1))), it), Outcome.WeatherIs("Madrid", null, null, null, listOf(day(today), day(today.plusDays(1))), it)) }
 
     /** User-supplied text with emoji, variation selectors, ZWJ sequences, keycaps and stray combining marks. */
     private val userTexts =
@@ -156,8 +173,8 @@ class ResponseWriterTest {
         }
         IntentCatalog.ids.forEach { out += writer.askIntent(it, "out_of_scope", lang); out += writer.askIntent(it, "alarm.set", lang) }
         for (text in userTexts) {
-            out += writer.done(Outcome.MessagesRead(listOf(msg.copy(sender = text, text = text))), lang)
-            out += writer.done(Outcome.TimerSet(Duration.ofMinutes(1), text), lang)
+            out += writer.done(Outcome.MessagesRead(listOf(msg.copy(sender = UntrustedText(text), text = UntrustedText(text)))), lang)
+            out += writer.done(timerSet(Duration.ofMinutes(1), text), lang)
             out += writer.confirm(SendMessage(Recipient.Contact(text), text, MessagingApp.SMS), null, lang)
             out += writer.failed(FailReason.NOT_FOUND_CONTACT, text, lang, text)
         }
@@ -232,7 +249,7 @@ class ResponseWriterTest {
         val es = allResponses(Lang.ES)
         assertEquals(en.size, es.size)
         // a proper name or a bare digit string can be identical; sentences must not be
-        val same = en.indices.filter { en[it].display == es[it].display && en[it].display.length > 12 && userTexts.none { u -> u in en[it].display } }
+        val same = en.indices.filter { en[it].display == es[it].display && en[it].display.length > 12 && userTexts.none { u -> UntrustedText(u).shown in en[it].display || u in en[it].display } }
         assertTrue(same.isEmpty(), "untranslated: ${same.map { en[it].display }}")
     }
 
@@ -273,31 +290,31 @@ class ResponseWriterTest {
 
     @Test
     fun `timer set copy and card`() {
-        val r = writer.done(Outcome.TimerSet(Duration.ofMinutes(10), null), Lang.ES)
+        val r = writer.done(timerSet(Duration.ofMinutes(10), null), Lang.ES)
         assertEquals("Temporizador de 10 minutos en marcha.", r.speech)
-        assertEquals(Card.Timer(Duration.ofMinutes(10), null), r.card)
-        assertEquals("Timer set for 10 minutes.", writer.done(Outcome.TimerSet(Duration.ofMinutes(10), null), Lang.EN).speech)
-        assertTrue(writer.done(Outcome.TimerSet(Duration.ofMinutes(10), "pasta"), Lang.EN).speech.contains("pasta"))
-        assertEquals(Card.Timer(Duration.ofMinutes(10), "pasta"), writer.done(Outcome.TimerSet(Duration.ofMinutes(10), "pasta"), Lang.EN).card)
+        assertEquals(Card.Timers(listOf(timerSet(Duration.ofMinutes(10), null).timer)), r.card)
+        assertEquals("Timer set for 10 minutes.", writer.done(timerSet(Duration.ofMinutes(10), null), Lang.EN).speech)
+        assertTrue(writer.done(timerSet(Duration.ofMinutes(10), "pasta"), Lang.EN).speech.contains("pasta"))
+        assertEquals(Card.Timers(listOf(timerSet(Duration.ofMinutes(10), "pasta").timer)), writer.done(timerSet(Duration.ofMinutes(10), "pasta"), Lang.EN).card)
     }
 
     @Test
     fun `alarm set shows the time in the language format and carries its date`() {
-        val o = Outcome.AlarmSet(LocalTime.of(7, 0), today.plusDays(1), Recurrence(emptySet()), null)
+        val o = alarmSet(LocalTime.of(7, 0), today.plusDays(1), Recurrence(emptySet()), null)
         val en = writer.done(o, Lang.EN)
         assertTrue(en.display.contains("7:00 AM"), en.display)
         assertEquals("Alarm set for tomorrow at 7:00 AM.", en.speech)
         assertEquals(Card.Alarm(LocalTime.of(7, 0), today.plusDays(1), Recurrence(emptySet()), null), en.card)
         val es = writer.done(o, Lang.ES)
         assertEquals("Alarma puesta para mañana a las 7:00.", es.speech)
-        val daily = writer.done(Outcome.AlarmSet(LocalTime.of(19, 30), null, Recurrence(DayOfWeek.entries.toSet()), null), Lang.ES)
+        val daily = writer.done(alarmSet(LocalTime.of(19, 30), null, Recurrence(DayOfWeek.entries.toSet()), null), Lang.ES)
         assertEquals("Alarma puesta a las 19:30 todos los días.", daily.speech)
         val weekdays = Recurrence(setOf(DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY, DayOfWeek.THURSDAY, DayOfWeek.FRIDAY))
-        assertEquals("Alarm set for 7:00 AM on weekdays.", writer.done(Outcome.AlarmSet(LocalTime.of(7, 0), null, weekdays, null), Lang.EN).speech)
+        assertEquals("Alarm set for 7:00 AM on weekdays.", writer.done(alarmSet(LocalTime.of(7, 0), null, weekdays, null), Lang.EN).speech)
         val mw = Recurrence(setOf(DayOfWeek.WEDNESDAY, DayOfWeek.MONDAY))
-        assertEquals("Alarm set for 7:00 AM every Monday and Wednesday.", writer.done(Outcome.AlarmSet(LocalTime.of(7, 0), null, mw, null), Lang.EN).speech)
-        assertEquals("Alarma puesta a las 7:00 todos los lunes y miércoles.", writer.done(Outcome.AlarmSet(LocalTime.of(7, 0), null, mw, null), Lang.ES).speech)
-        assertEquals("Alarma puesta a las 7:00 los fines de semana.", writer.done(Outcome.AlarmSet(LocalTime.of(7, 0), null, Recurrence(setOf(DayOfWeek.SUNDAY, DayOfWeek.SATURDAY)), null), Lang.ES).speech)
+        assertEquals("Alarm set for 7:00 AM every Monday and Wednesday.", writer.done(alarmSet(LocalTime.of(7, 0), null, mw, null), Lang.EN).speech)
+        assertEquals("Alarma puesta a las 7:00 todos los lunes y miércoles.", writer.done(alarmSet(LocalTime.of(7, 0), null, mw, null), Lang.ES).speech)
+        assertEquals("Alarma puesta a las 7:00 los fines de semana.", writer.done(alarmSet(LocalTime.of(7, 0), null, Recurrence(setOf(DayOfWeek.SUNDAY, DayOfWeek.SATURDAY)), null), Lang.ES).speech)
     }
 
     @Test
@@ -341,7 +358,7 @@ class ResponseWriterTest {
         assertEquals(Card.Calls(calls), card(Outcome.CallHistoryListed(calls)))
         assertEquals(Card.Messages(listOf(msg)), card(Outcome.MessagesRead(listOf(msg))))
         val range = DateRange(today, today)
-        val events = listOf(EventItem("Dentist", tomorrow9, tomorrow9.plusHours(1), false, null))
+        val events = listOf(EventItem(1, "Dentist", tomorrow9, tomorrow9.plusHours(1), false, null))
         assertEquals(Card.Events(range, events), card(Outcome.EventsListed(range, events)))
         val reminders = listOf(ReminderItem(1, "call mum", tomorrow9, Recurrence(emptySet())))
         assertEquals(Card.Reminders(reminders), card(Outcome.RemindersListed(reminders)))
@@ -361,7 +378,7 @@ class ResponseWriterTest {
                 Outcome.StopwatchStarted(Instant.EPOCH),
                 Outcome.StopwatchStopped(Duration.ofSeconds(5)),
                 Outcome.ReminderCancelled("x"),
-                Outcome.EventCreated("a", tomorrow9, tomorrow9, "c"),
+                Outcome.EventCreated(1, "a", tomorrow9, tomorrow9, "c"),
                 Outcome.AppOpened("Spotify"),
                 Outcome.DeviceChanged(DeviceSetting.DND, on = true),
                 Outcome.PanelOpened(SettingPanel.WIFI),
@@ -388,20 +405,20 @@ class ResponseWriterTest {
 
     @Test
     fun `messages are read aloud with a cap`() {
-        val many = (1..5).map { msg.copy(key = "k$it", sender = "S$it", text = "t$it") }
+        val many = (1..5).map { msg.copy(key = "k$it", sender = UntrustedText("S$it"), text = UntrustedText("t$it")) }
         val r = writer.done(Outcome.MessagesRead(many), Lang.EN)
         assertTrue(r.speech.startsWith("You have 5 messages."), r.speech)
         assertTrue(r.speech.contains("S3 says: t3"), r.speech)
         assertFalse(r.speech.contains("S4"), r.speech)
         assertTrue(r.speech.contains("2 more"), r.speech)
         assertTrue(r.display.contains("S5"), r.display)
-        val one = writer.done(Outcome.MessagesRead(listOf(msg.copy(text = "see you at 6"))), Lang.ES)
+        val one = writer.done(Outcome.MessagesRead(listOf(msg.copy(text = UntrustedText("see you at 6")))), Lang.ES)
         assertEquals("Ana dice: see you at 6.", one.speech)
     }
 
     @Test
     fun `events are listed`() {
-        val r = writer.done(Outcome.EventsListed(DateRange(today, today), listOf(EventItem("Dentist", today.atTime(15, 0), today.atTime(16, 0), false, null), EventItem("Holiday", today.atStartOfDay(), today.atTime(23, 59), true, null))), Lang.EN)
+        val r = writer.done(Outcome.EventsListed(DateRange(today, today), listOf(EventItem(1, "Dentist", today.atTime(15, 0), today.atTime(16, 0), false, null), EventItem(1, "Holiday", today.atStartOfDay(), today.atTime(23, 59), true, null))), Lang.EN)
         assertEquals("You have 2 events today: Dentist at 3:00 PM and Holiday all day.", r.speech)
         assertEquals("No tienes nada en la agenda mañana.", writer.done(Outcome.EventsListed(DateRange(today.plusDays(1), today.plusDays(1)), emptyList()), Lang.ES).speech)
     }
@@ -613,11 +630,11 @@ class ResponseWriterTest {
     fun `permission explains why and offers Grant`() {
         for (p in CardoPermission.entries) for (lang in langs) {
             val r = writer.permission(p, lang)
-            assertEquals(listOf<UiAction>(UiAction.Grant(p)), r.buttons)
+            assertEquals(if (p == CardoPermission.ONLINE) listOf(UiAction.Confirm, UiAction.CancelAction) else listOf(UiAction.Grant(p)), r.buttons)
             assertTrue(r.display.isNotBlank())
         }
         assertEquals("Necesito el micrófono para oírte.", writer.permission(CardoPermission.MICROPHONE, Lang.ES).speech)
-        assertEquals(11, CardoPermission.entries.size)
+        assertEquals(14, CardoPermission.entries.size)
     }
 
     @Test

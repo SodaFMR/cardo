@@ -1,17 +1,26 @@
 package io.github.sodafmr.cardo.brain.schema
 
-/** One class per intent id; nullable = may be missing, the dialog asks for it. */
+import java.time.Duration
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.LocalTime
+
+/** One class per intent id; nullable = may be missing, the dialog asks for it when the command cannot run without it. */
 sealed interface Command {
     val intent: String
 }
 
-data class CallContact(val contact: String?, val label: NumberLabel?, val speaker: Boolean) : Command { override val intent = "call.contact" }
+/** [app] null = a normal phone call. */
+data class CallContact(val contact: String?, val label: NumberLabel?, val speaker: Boolean, val app: MessagingApp? = null) : Command { override val intent = "call.contact" }
 
 data class CallNumber(val digits: String?, val speaker: Boolean) : Command { override val intent = "call.number" }
 
 data class CallLast(val kind: CallLastKind) : Command { override val intent = "call.last" }
 
-data class CallHistory(val missedOnly: Boolean) : Command { override val intent = "call.history" }
+/** [contact] keeps only that person's calls ("did Ana call me?"). */
+data class CallHistory(val missedOnly: Boolean, val contact: String? = null) : Command { override val intent = "call.history" }
+
+data class ControlCall(val action: CallAction) : Command { override val intent = "call.control" }
 
 data class SendMessage(val recipient: Recipient?, val body: String?, val app: MessagingApp) : Command { override val intent = "message.send" }
 
@@ -22,33 +31,49 @@ data class ReplyMessage(val body: String?, val target: String? = null) : Command
 
 data class ComposeEmail(val recipient: String?, val subject: String?, val body: String?) : Command { override val intent = "email.compose" }
 
-data class SetAlarm(val time: java.time.LocalTime?, val date: java.time.LocalDate?, val repeat: Recurrence, val label: String?) : Command { override val intent = "alarm.set" }
+data class SetAlarm(val time: LocalTime?, val date: LocalDate?, val repeat: Recurrence, val label: String?) : Command { override val intent = "alarm.set" }
 
 data object ShowAlarms : Command { override val intent = "alarm.show" }
 
 data object NextAlarm : Command { override val intent = "alarm.next" }
 
-data class SetTimer(val duration: java.time.Duration?, val label: String?) : Command { override val intent = "timer.set" }
+/** [time], [date] and [label] identify the alarm (all null = the ringing one, the only one or the next one); [newTime] is for MOVE. */
+data class ControlAlarm(val action: AlarmAction, val time: LocalTime?, val date: LocalDate?, val label: String?, val newTime: LocalTime?, val all: Boolean) : Command { override val intent = "alarm.control" }
 
-data object ShowTimers : Command { override val intent = "timer.show" }
+data class SetTimer(val duration: Duration?, val label: String?) : Command { override val intent = "timer.set" }
+
+/** [label] or [duration] (the length it was set for) narrow it to one timer. */
+data class ShowTimers(val label: String? = null, val duration: Duration? = null) : Command { override val intent = "timer.show" }
+
+/** [duration] is the amount for ADD and SET; otherwise it identifies the timer by the length it was set for. */
+data class ControlTimer(val action: TimerAction, val label: String?, val duration: Duration?, val all: Boolean) : Command { override val intent = "timer.control" }
 
 data object StartStopwatch : Command { override val intent = "stopwatch.start" }
 
 data object StopStopwatch : Command { override val intent = "stopwatch.stop" }
 
-data class CreateReminder(val task: String?, val at: java.time.LocalDateTime?, val repeat: Recurrence) : Command { override val intent = "reminder.create" }
+/** [at] null = kept without a time. [list] is the list name as spoken; [trigger] fires it on a place or the car instead of a time. */
+data class CreateReminder(val task: String?, val at: LocalDateTime?, val repeat: Recurrence, val list: String? = null, val trigger: ReminderTrigger? = null) : Command { override val intent = "reminder.create" }
 
-data class ListReminders(val range: DateRange?) : Command { override val intent = "reminder.list" }
+data class ListReminders(val range: DateRange?, val list: String? = null) : Command { override val intent = "reminder.list" }
 
-data class CancelReminder(val query: String?) : Command { override val intent = "reminder.cancel" }
+/** [done] = mark as completed instead of deleting. */
+data class CancelReminder(val query: String?, val date: LocalDate? = null, val time: LocalTime? = null, val list: String? = null, val done: Boolean = false) : Command { override val intent = "reminder.cancel" }
 
 data class CreateNote(val text: String?) : Command { override val intent = "note.create" }
 
-data object ShowNotes : Command { override val intent = "note.show" }
+/** [query] searches the notes; null = all of them. */
+data class ShowNotes(val query: String? = null) : Command { override val intent = "note.show" }
 
-data class CreateEvent(val title: String?, val start: java.time.LocalDateTime?, val duration: java.time.Duration?, val allDay: Boolean, val location: String?) : Command { override val intent = "calendar.create" }
+data class CreateEvent(val title: String?, val start: LocalDateTime?, val duration: Duration?, val allDay: Boolean, val location: String?) : Command { override val intent = "calendar.create" }
 
-data class QueryCalendar(val range: DateRange?, val nextOnly: Boolean) : Command { override val intent = "calendar.query" }
+data class QueryCalendar(val range: DateRange?, val nextOnly: Boolean, val title: String? = null, val time: LocalTime? = null) : Command { override val intent = "calendar.query" }
+
+/** [title], [date] and [time] identify the event; [newDate] and [newTime] are for MOVE. */
+data class ControlEvent(val action: EventAction, val title: String?, val date: LocalDate?, val time: LocalTime?, val newDate: LocalDate?, val newTime: LocalTime?) : Command { override val intent = "calendar.control" }
+
+/** [field] null = the whole contact. */
+data class ShowContact(val contact: String?, val field: ContactField?) : Command { override val intent = "contact.query" }
 
 data class OpenApp(val name: String?) : Command { override val intent = "app.open" }
 
@@ -60,7 +85,7 @@ data class Volume(val stream: VolumeStream, val action: VolumeAction, val percen
 
 data class Ringer(val mode: RingerMode) : Command { override val intent = "device.ringer" }
 
-data class DoNotDisturb(val state: Toggle, val duration: java.time.Duration?) : Command { override val intent = "device.dnd" }
+data class DoNotDisturb(val state: Toggle, val duration: Duration?) : Command { override val intent = "device.dnd" }
 
 data class Brightness(val action: LevelAction, val percent: Int?) : Command { override val intent = "device.brightness" }
 
@@ -68,33 +93,53 @@ data class OpenPanel(val setting: SettingPanel, val desired: Toggle?) : Command 
 
 data object BatteryLevel : Command { override val intent = "device.battery" }
 
-data class ControlMedia(val action: MediaAction) : Command { override val intent = "media.control" }
+/** [amount] is for FORWARD and BACK; null = the executor's default jump. */
+data class ControlMedia(val action: MediaAction, val amount: Duration? = null) : Command { override val intent = "media.control" }
 
 data class PlayMedia(val query: String?, val app: String?) : Command { override val intent = "media.play" }
 
+data object NowPlaying : Command { override val intent = "media.now" }
+
 data class TellTime(val place: String?) : Command { override val intent = "info.time" }
 
-data class TellDate(val date: java.time.LocalDate?) : Command { override val intent = "info.date" }
+/** [countdown] = "how many days until [date]?". */
+data class TellDate(val date: LocalDate?, val countdown: Boolean = false) : Command { override val intent = "info.date" }
+
+data object Briefing : Command { override val intent = "info.briefing" }
 
 /** [expression] is the normalized spoken expression text, parsed by `MathParser`. */
 data class Calculate(val expression: String?) : Command { override val intent = "calc.evaluate" }
 
 /**
- * [from] and [to] are unit phrases as spoken, resolved by `Units.resolve`. Local answers (time, date, calc,
- * convert) are executed by `:actions` InfoActions using `:brain` parsers.
+ * [from] and [to] are unit phrases as spoken, resolved by `Units.resolve`, or currencies as spoken (or ISO 4217
+ * codes), resolved by `Currencies.resolve`. Local answers (time, date, calc, convert) are executed by `:actions`
+ * using `:brain` parsers.
  */
 data class ConvertUnits(val value: Double?, val from: String?, val to: String?) : Command { override val intent = "convert.units" }
 
 data class WebSearch(val query: String?) : Command { override val intent = "web.search" }
 
-data class Weather(val place: String?, val date: java.time.LocalDate?) : Command { override val intent = "weather.query" }
+/** Only [topic] goes online; [question] is for the hand-off. */
+data class AskFact(val topic: String?, val aspect: FactAspect, val question: String) : Command { override val intent = "knowledge.query" }
+
+/** [to] is the language as spoken. */
+data class Translate(val text: String?, val to: String?) : Command { override val intent = "translate.text" }
+
+/** [place] null = the home city; the executor answers [ActionResult.NeedsSlot] when there is none yet. */
+data class Weather(val place: String?, val range: DateRange?, val aspect: WeatherAspect) : Command { override val intent = "weather.query" }
 
 data class MapsSearch(val query: String?) : Command { override val intent = "maps.search" }
 
 data class Directions(val destination: String?, val mode: TravelMode) : Command { override val intent = "maps.directions" }
 
+data class Parking(val action: ParkingAction) : Command { override val intent = "maps.parking" }
+
 data object Help : Command { override val intent = "cardo.help" }
 
+/**
+ * Handled by the dialog, with one exception: "undo that" right after saving a note runs it with the note's id as the
+ * chosen [Choice], and the executor deletes that note ([Outcome.NoteDeleted]).
+ */
 data object Cancel : Command { override val intent = "cardo.cancel" }
 
 data object Yes : Command { override val intent = "cardo.yes" }
@@ -103,10 +148,18 @@ data object No : Command { override val intent = "cardo.no" }
 
 data object Repeat : Command { override val intent = "cardo.repeat" }
 
+/** [page] null = the main settings screen. Nothing changes by voice; the page is only opened. */
+data class OpenCardoSettings(val page: CardoPage?) : Command { override val intent = "cardo.settings" }
+
 data object Greeting : Command { override val intent = "chitchat.greeting" }
 
 data object Thanks : Command { override val intent = "chitchat.thanks" }
 
 data object Identity : Command { override val intent = "chitchat.identity" }
+
+data object Joke : Command { override val intent = "chitchat.joke" }
+
+/** [max] is the highest number for DICE and NUMBER; null = 6 and 100. */
+data class PickRandom(val kind: RandomKind, val max: Int?) : Command { override val intent = "chitchat.random" }
 
 data class OutOfScope(val text: String) : Command { override val intent = "out_of_scope" }
