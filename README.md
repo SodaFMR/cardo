@@ -102,6 +102,7 @@ The first build downloads sherpa-onnx and checks its hash. Release APKs come out
 
 - `scripts/emulator.sh start|stop` runs the test emulator.
 - `scripts/set-assistant.sh` makes Cardo the default assistant on the connected device. Pass `io.github.sodafmr.cardo.offline` for Cardo Offline.
+- `scripts/box-check.sh` attacks the box that creations run in, on a phone or an emulator that is connected, and says which attacks each wall stops.
 - `scripts/release.sh <version>` builds, signs and checks both APKs. Add `--publish` to create the GitHub release. The signing key lives in `~/.cardo-keys/`, outside the repository. Back it up, because without it installed copies cannot be updated.
 
 ## Contributing
