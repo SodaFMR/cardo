@@ -32,27 +32,60 @@ val privacyLists = rootProject.file("gradle/privacy")
 
 /** The shape of the keys, tokens and secrets of the services Cardo can use, and of the most common ones besides. */
 object KeyShapes {
-    private val shapes = mapOf(
-        "OpenAI key" to "sk-(?:proj|svcacct|admin)-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{32,}",
-        "Claude key" to "sk-ant-[A-Za-z0-9]+-[A-Za-z0-9_-]{20,}",
-        "OpenRouter key" to "sk-or-(?:v\\d+-)?[A-Za-z0-9]{32,}",
-        "Google key" to "AIza[A-Za-z0-9_-]{35}",
-        "Google client secret" to "GOCSPX-[A-Za-z0-9_-]{20,}",
-        "GitHub token" to "gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{30,}",
-        "AWS key" to "(?:AKIA|ASIA)[A-Z0-9]{16}",
-        "Slack token" to "xox[abeoprs]-[A-Za-z0-9-]{20,}",
-        "signed token" to "eyJ[A-Za-z0-9_-]{10,}\\.eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{16,}",
-        "private key" to "-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----",
-        "client secret" to "(?i:client[_-]?secret)[\"']?\\s*[:=,]\\s*[\"'][^\"'\\s$\\{<]{12,}[\"']",
-        "token in a header" to "Bearer [A-Za-z0-9_.-]{32,}",
-    ).mapValues { (_, shape) -> Regex("(?<![A-Za-z0-9])(?:$shape)") }
+    /** All keys of a kind begin with one of [starts], which is quick to look for in a large file. The [shape] decides. */
+    private class Kind(val name: String, val starts: List<String>, shape: String) {
+        val shape = Regex("(?<![A-Za-z0-9])(?:$shape)")
+    }
+
+    private val kinds = listOf(
+        Kind("OpenAI key", listOf("sk-"), "sk-(?:proj|svcacct|admin)-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{32,}"),
+        Kind("Claude key", listOf("sk-ant-"), "sk-ant-[A-Za-z0-9]+-[A-Za-z0-9_-]{20,}"),
+        Kind("OpenRouter key", listOf("sk-or-"), "sk-or-(?:v\\d+-)?[A-Za-z0-9]{32,}"),
+        Kind("Google key", listOf("aiza"), "AIza[A-Za-z0-9_-]{35}"),
+        Kind("Google client secret", listOf("gocspx-"), "GOCSPX-[A-Za-z0-9_-]{20,}"),
+        Kind("GitHub token", listOf("ghp_", "gho_", "ghu_", "ghs_", "ghr_", "github_pat_"), "gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{30,}"),
+        Kind("AWS key", listOf("akia", "asia"), "(?:AKIA|ASIA)[A-Z0-9]{16}"),
+        Kind("Slack token", listOf("xox"), "xox[abeoprs]-[A-Za-z0-9-]{20,}"),
+        Kind("signed token", listOf("eyj"), "eyJ[A-Za-z0-9_-]{10,}\\.eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{16,}"),
+        Kind("private key", listOf("-----begin "), "-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----"),
+        Kind("client secret", listOf("client"), "(?i:client[_-]?secret)[\"']?\\s*[:=,]\\s*[\"'][^\"'\\s$\\{<]{12,}[\"']"),
+        Kind("token in a header", listOf("bearer "), "Bearer [A-Za-z0-9_.-]{32,}"),
+    )
+
+    /** For each byte, the kinds that can begin with it. */
+    private val byFirst = Array(256) { byte -> kinds.filter { kind -> kind.starts.any { it[0].code == small(byte.toByte()) } }.takeIf { it.isNotEmpty() } }
+
+    /** More letters than any of these keys has. */
+    private const val LONGEST = 4096
 
     /** The kinds of key in [text]. Never the text itself, because the output of a build is public. */
-    fun find(text: String): List<String> = shapes.filterValues { it.containsMatchIn(text) }.keys.toList()
+    fun find(text: String): List<String> = kinds.filter { it.shape.containsMatchIn(text) }.map { it.name }
 
-    /** The same in a binary file, with one or two bytes for each letter. */
-    fun find(bytes: ByteArray): List<String> =
-        (find(String(bytes, Charsets.ISO_8859_1)) + find(String(bytes.filter { it != 0.toByte() }.toByteArray(), Charsets.ISO_8859_1))).distinct()
+    /** The same in a binary file, with one or two bytes for each letter. The models of the voice have hundreds of millions, so only what begins like a key is read closely. */
+    fun find(bytes: ByteArray): List<String> {
+        val found = linkedSetOf<String>()
+        for (at in bytes.indices) {
+            val possible = byFirst[bytes[at].toInt() and 0xff] ?: continue
+            for (step in 1..2) for (kind in possible) {
+                if (kind.starts.any { begins(bytes, at, step, it) } && kind.shape.containsMatchIn(letters(bytes, at, step))) found += kind.name
+            }
+        }
+        return found.toList()
+    }
+
+    private fun begins(bytes: ByteArray, at: Int, step: Int, start: String): Boolean =
+        at + (start.length - 1) * step < bytes.size && start.indices.all { small(bytes[at + it * step]) == start[it].code }
+
+    /** From the letter before [at], which says whether a word begins there. */
+    private fun letters(bytes: ByteArray, at: Int, step: Int): String = buildString {
+        var next = if (at >= step) at - step else at
+        while (next < bytes.size && length < LONGEST) {
+            append((bytes[next].toInt() and 0xff).toChar())
+            next += step
+        }
+    }
+
+    private fun small(byte: Byte): Int = if (byte in 'A'.code..'Z'.code) byte + 32 else byte.toInt()
 }
 
 /** Reads every text file of the repository. */
@@ -87,8 +120,10 @@ abstract class ProveKeyShapesTask : DefaultTask() {
             listOfNotNull(
                 "a key passed: ${text.take(12)}…".takeIf { KeyShapes.find("val x = \"$text\"").isEmpty() },
                 "a key in an APK passed: ${text.take(12)}…".takeIf { KeyShapes.find("\u0001$text\u0000".toByteArray(Charsets.UTF_16LE)).isEmpty() },
+                "a key in a file of an APK passed: ${text.take(12)}…".takeIf { KeyShapes.find("\u0001$text\u0000".toByteArray(Charsets.ISO_8859_1)).isEmpty() },
+                "a key at the very end passed: ${text.take(12)}…".takeIf { KeyShapes.find(text.toByteArray(Charsets.ISO_8859_1)).isEmpty() },
             )
-        } + passed.map(::real).filter { KeyShapes.find(it).isNotEmpty() }.map { "not a key: $it" }
+        } + passed.map(::real).filter { (KeyShapes.find(it) + KeyShapes.find(it.toByteArray(Charsets.ISO_8859_1))).isNotEmpty() }.map { "not a key: $it" }
         if (problems.isNotEmpty()) throw GradleException(problems.joinToString("\n"))
     }
 
