@@ -58,7 +58,6 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -127,7 +126,7 @@ internal object HomeTags {
  *
  * Top to bottom, in one scrolling column (so long Spanish and 200% text never clip):
  * - "Cardo" and the "No internet permission" badge (opens the privacy settings);
- * - the flower: alive and swaying while Cardo is listening (its crown follows [level]), greyed and still-ish while
+ * - the flower: alive and flowing while Cardo is listening (its florets follow [level]), greyed and still-ish while
  *   listening is off or paused;
  * - the listening status, which is also the switch: "Listening for “Cardo”" with the mode or the pause reason under it;
  * - a calm banner while Cardo is not the default assistant;
@@ -229,8 +228,8 @@ private fun TopBar(onOpenPrivacy: () -> Unit) {
 // --- the flower --------------------------------------------------------------------------------------
 
 /**
- * The hero flower. While Cardo listens it is the live listening bloom (idle sway, crown following the microphone).
- * While listening is off or paused it goes dormant: it keeps its gentle sway (a plant at rest, not a frozen image),
+ * The hero flower. While Cardo listens it is the live listening bloom (idle flow, florets following the microphone).
+ * While listening is off or paused it goes dormant: it keeps its gentle flow (a plant at rest, not a frozen image),
  * stops reacting to sound, loses most of its colour and settles a little smaller, on a slow spring (a fade under
  * reduced motion), so "not listening" reads at a glance without words.
  */
@@ -255,7 +254,6 @@ private fun Hero(awake: Boolean, level: () -> Float, frame: FlowerFrame?, size: 
                 alpha = 1f - DORMANT_FADE * d
                 scaleX = 1f - DORMANT_SHRINK * d
                 scaleY = scaleX
-                transformOrigin = TransformOrigin(0.5f, 1f)
             }
             .drawWithCache {
                 val paint = Paint()

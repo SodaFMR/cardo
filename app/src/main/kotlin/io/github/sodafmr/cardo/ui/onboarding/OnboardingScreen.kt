@@ -40,6 +40,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -748,15 +749,15 @@ private fun IconTile(icon: ImageVector) {
     }
 }
 
-/** Cardo as the system's app picker shows it: the flower on Night, like the launcher icon. */
+/** Cardo as the system's app picker shows it: the bloom on Night, like the launcher icon. */
 @Composable
 private fun AppIconTile() {
-    Box(Modifier.size(48.dp).clip(CircleShape).background(CardoColors.Night), contentAlignment = Alignment.BottomCenter) {
-        // An icon, so always the resting bloom: never animating.
+    Box(Modifier.size(48.dp).clip(CircleShape).background(CardoColors.Night), contentAlignment = Alignment.Center) {
+        // An icon, so always the resting bloom: never animating. Its box is wider than the tile; only glow is clipped.
         CardoFlower(
             state = FlowerState.Appear,
             level = { 0f },
-            modifier = Modifier.size(40.dp).offset(y = (-2).dp),
+            modifier = Modifier.requiredSize(60.dp),
             frameOverride = RestingBloom,
         )
     }
