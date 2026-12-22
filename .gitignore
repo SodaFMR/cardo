@@ -8,5 +8,4 @@ third_party/
 *.keystore
 /captures
 
-.scratch/
 /dist/

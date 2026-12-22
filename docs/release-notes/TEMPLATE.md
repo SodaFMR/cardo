@@ -16,7 +16,7 @@ One to three sentences on what matters most in this release.
 
 ## Verify
 
-Check the download before installing it (see "Download & updates" in the README):
+Check the download before installing it (see "Install and update" in the README):
 
 - APK SHA-256: `<paste from dist/SHA256SUMS>`
 - Signing certificate SHA-256: `<paste the "certificate SHA-256 digest" printed by scripts/release.sh>`
