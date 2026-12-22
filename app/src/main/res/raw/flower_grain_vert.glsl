@@ -29,9 +29,11 @@ void main() {
     vec2 along = vt.xy / max(seen, 1e-3);
     vec2 across = vec2(-along.y, along.x);
     // A closed bud shows no pollen yet.
-    float halfWidth = fl.width * uGrain.x * (0.65 + 0.7 * h2) * (1.0 - 0.35 * fl.f) * smoothstep(0.15, 0.8, fl.open)
+    // Clumps of every size, most of them small, clinging to one side of the style or the other.
+    float halfWidth = fl.width * uGrain.x * (0.40 + 1.25 * h2 * h2) * (1.0 - 0.25 * fl.f) * smoothstep(0.15, 0.8, fl.open)
         * step(0.001, fl.pollen);
-    float halfLength = clamp(fl.pollen * fl.len / float(per) * 0.85 * seen, halfWidth, halfWidth * 1.8) * (0.8 + 0.5 * h3);
+    float halfLength = clamp(fl.pollen * fl.len / float(per) * 0.85 * seen, halfWidth, halfWidth * 1.7) * (0.8 + 0.5 * h3);
+    v.xy += across * (h3 - 0.5) * fl.width * 1.5;
     v.xy += along * aCorner.x * halfLength + across * aCorner.y * halfWidth;
     v.z += fl.width * 1.2;
 

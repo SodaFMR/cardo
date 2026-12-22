@@ -13,7 +13,7 @@ vec4 currents(vec3 p, float t) {
     float b = sin(-p.x * 1.1 + p.y * 1.9 - t * 0.41 + 1.5 * sin(p.x * 1.6 + t * 0.23) + 2.0);
     float c = sin(length(p.xy) * 3.2 - t * 0.70 + a * 1.2);
     vec3 magenta = vec3(1.00, 0.30, 0.86);
-    vec3 violet = vec3(0.58, 0.36, 1.00);
+    vec3 violet = vec3(0.80, 0.34, 1.00);
     vec3 pink = vec3(1.00, 0.62, 0.88);
     vec3 blue = vec3(0.42, 0.48, 1.00);
     vec3 tint = mix(magenta, violet, 0.5 + 0.5 * a);

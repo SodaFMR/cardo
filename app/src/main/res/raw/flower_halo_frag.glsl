@@ -12,11 +12,11 @@ void main() {
     float open = clamp(uHalo.y, 0.0, 1.0);
     // Ragged edge, so the dark heart never reads as a drawn circle.
     float ragged = 0.5 + 0.5 * sin(a * 31.0 + 2.5 * sin(a * 7.0)) * sin(a * 13.0 + 1.3);
-    float edge = mix(0.12, 0.92, open) + 0.10 * ragged * open;
-    float heart = smoothstep(edge, edge - 0.34, r);
+    float edge = mix(0.12, 1.02, open) + 0.12 * ragged * open;
+    float heart = smoothstep(edge, edge - 0.30, r);
     // Lit from inside at the core, deep purple shade further out.
-    vec3 deep = mix(vec3(0.20, 0.015, 0.25), vec3(0.36, 0.05, 0.42), smoothstep(0.9, 0.35, r));
-    deep = mix(deep, vec3(0.90, 0.56, 0.90), exp(-r * r * 14.0) * (0.55 + 0.35 * uLook.x) * open);
+    vec3 deep = mix(vec3(0.27, 0.02, 0.30), vec3(0.40, 0.05, 0.43), smoothstep(0.9, 0.35, r));
+    deep = mix(deep, vec3(0.84, 0.46, 0.84), exp(-r * r * 14.0) * (0.40 + 0.30 * uLook.x) * open);
 
     float glow = uHalo.x * (0.55 + 0.45 * uLook.x + 0.6 * uHalo.z);
     float reach = mix(0.30, 1.0, open) * (1.0 + 0.12 * uHalo.z);

@@ -16,10 +16,9 @@ import kotlin.math.sin
  * @param width half-width of a floret, in bloom radii
  */
 internal enum class FlowerLod(val lobes: Int, val styles: Int, val rings: Int, val sides: Int, val clumps: Int, val width: Float) {
-    Small(380, 180, 4, 4, 2, 0.0260f),
-    Medium(620, 300, 6, 5, 3, 0.0205f),
-    Large(800, 400, 7, 6, 3, 0.0182f),
-    Hero(900, 450, 9, 8, 3, 0.0170f);
+    Small(440, 220, 4, 4, 2, 0.0235f),
+    Medium(760, 380, 6, 5, 3, 0.0180f),
+    Large(1000, 500, 7, 6, 4, 0.0160f);
 
     val florets get() = lobes + styles
 
@@ -33,10 +32,9 @@ internal enum class FlowerLod(val lobes: Int, val styles: Int, val rings: Int, v
 
         /** The detail for a surface whose shorter side is [pixels]. */
         fun forSize(pixels: Int): FlowerLod = when {
-            pixels <= 260 -> Small
-            pixels <= 520 -> Medium
-            pixels <= 900 -> Large
-            else -> Hero
+            pixels <= 280 -> Small
+            pixels <= 640 -> Medium
+            else -> Large
         }
     }
 }
@@ -146,7 +144,7 @@ internal object FlowerUniforms {
         // With nothing moving, colour alone has to tell the states apart.
         out[TINT] = pose.wave * if (still) 0.6f else 0.35f
         out[TINT + 1] = speak * if (still) 0.7f else 0.2f
-        out[TINT + 2] = 0.4f
+        out[TINT + 2] = 0.28f
         out[TINT + 3] = 0.3f
 
         out[HALO] = 1f
@@ -159,12 +157,12 @@ internal object FlowerUniforms {
         out[SEEDS_AT + 2] = 0f
         out[SEEDS_AT + 3] = 0f
 
-        out[GRAIN] = 1.9f
+        out[GRAIN] = 1.75f
         out[GRAIN + 1] = lod.clumps.toFloat()
         out[GRAIN + 2] = 5f
         out[GRAIN + 3] = 0f
 
-        out[GLOW] = 0.14f + 0.10f * pose.glow + 0.20f * pose.brighten + 0.14f * pose.amplitude
+        out[GLOW] = 0.10f + 0.06f * pose.glow + 0.20f * pose.brighten + 0.14f * pose.amplitude
         out[GLOW + 1] = 0.15f
         out[GLOW + 2] = 0f
         out[GLOW + 3] = 0f

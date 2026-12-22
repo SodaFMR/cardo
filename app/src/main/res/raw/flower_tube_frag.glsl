@@ -11,11 +11,11 @@ uniform vec4 uTint;   // cool (thinking), warm (speaking), current strength, lev
 
 out vec4 fragColor;
 
-const vec3 PALE = vec3(0.985, 0.720, 0.975);
-const vec3 PINK = vec3(0.900, 0.440, 0.890);
-const vec3 MAGENTA = vec3(0.740, 0.160, 0.740);
-const vec3 VIOLET = vec3(0.520, 0.090, 0.600);
-const vec3 DEEP = vec3(0.270, 0.020, 0.330);
+const vec3 PALE = vec3(0.970, 0.680, 0.965);
+const vec3 PINK = vec3(0.870, 0.430, 0.865);
+const vec3 MAGENTA = vec3(0.760, 0.150, 0.740);
+const vec3 VIOLET = vec3(0.560, 0.080, 0.600);
+const vec3 DEEP = vec3(0.300, 0.020, 0.330);
 const vec3 POLLEN = vec3(0.985, 0.950, 0.990);
 
 void main() {
@@ -27,10 +27,11 @@ void main() {
 
     // Corolla lobes: pale at the core, pink and then vivid magenta towards the rim, lighter at their rounded tips.
     float where = f + (r - 0.5) * 0.3;
-    vec3 lobe = mix(PALE, PINK, smoothstep(0.10, 0.66, where));
-    lobe = mix(lobe, MAGENTA, smoothstep(0.58, 1.05, where));
+    vec3 lobe = mix(mix(PALE, vec3(1.0), 0.22), PALE, smoothstep(0.0, 0.30, where));
+    lobe = mix(lobe, PINK, smoothstep(0.22, 0.90, where) * 0.80);
+    lobe = mix(lobe, MAGENTA, smoothstep(0.70, 1.10, where) * 0.55);
     lobe = mix(lobe * mix(MAGENTA, vec3(1.0), 0.35), lobe, smoothstep(0.0, 0.6, s));
-    lobe = mix(lobe, mix(lobe, PALE, 0.5), smoothstep(0.78, 1.0, s));
+    lobe = mix(lobe, mix(lobe, mix(PALE, vec3(1.0), 0.25), 0.7), smoothstep(0.72, 1.0, s));
     // Styles: saturated magenta with a darker violet band below the tip, pale where the pollen sits.
     vec3 stem = mix(MAGENTA, VIOLET, 0.15 + 0.35 * r);
     stem = mix(stem, VIOLET * 0.85, smoothstep(0.50, 0.72, s) * (1.0 - smoothstep(0.90, 0.98, s)) * 0.75);
@@ -47,12 +48,15 @@ void main() {
     float facing = clamp(n.z, 0.0, 1.0);
     // The side of the bloom turned away from the light sits in soft shade.
     float side = dot(normalize(vModel + vec3(0.0, 0.0, 0.4)), vec3(-0.45, 0.62, 0.64));
-    vec3 color = albedo * (0.40 + 0.70 * diffuse) * mix(0.08, 1.0, occlusion) * (0.82 + 0.28 * side);
+    // Lit tops are pale; away from the light a petal does not go grey, it goes deeper and more saturated.
+    float light = (0.30 + 0.80 * diffuse) * mix(0.08, 1.0, occlusion) * (0.90 + 0.16 * side);
+    vec3 rich = albedo * albedo * mix(vec3(1.0), albedo, 0.5);
+    vec3 color = mix(rich, albedo, smoothstep(0.20, 0.80, light)) * mix(0.27, 0.93, smoothstep(0.15, 0.92, light));
     // Petals are thin: where light is blocked it still seeps through, saturated and dark.
-    color += albedo * albedo * DEEP * 2.0 * (1.0 - occlusion);
+    color += albedo * albedo * DEEP * 2.2 * (1.0 - occlusion);
     // Light scatters inside them too, so their edges turn richer, not greyer.
     float edge = pow(1.0 - facing, 2.0);
-    color = mix(color, color * mix(vec3(1.0, 0.62, 0.98), vec3(1.0), style), edge * 0.75);
+    color = mix(color, color * mix(vec3(0.62, 0.30, 0.64), vec3(0.85), style), edge * mix(0.55, 0.85, smoothstep(0.1, 0.5, f)));
     color += mix(PINK, PALE, 0.6) * edge * 0.22 * occlusion * style;
     // A soft sheen along the top.
     vec3 h = normalize(key + vec3(0.0, 0.0, 1.0));
@@ -60,7 +64,7 @@ void main() {
 
     // The core glows as if lit from inside.
     float core = exp(-dot(vModel.xy, vModel.xy) * 5.5);
-    color += PALE * core * (0.04 + 0.16 * uLook.x) * (0.4 + 0.6 * occlusion);
+    color += PALE * core * (0.03 + 0.10 * uLook.x) * (0.4 + 0.6 * occlusion);
     // Voice, swirl and currents add light of their own.
     float tip = smoothstep(0.35, 1.0, s);
     color += mix(MAGENTA, PALE, 0.55) * vLight.y * uTint.w * (0.25 + 0.75 * tip);

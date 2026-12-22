@@ -96,8 +96,9 @@ Floret floret(int id) {
     float spread = mix(0.45, 1.0, open);
     fl.base = vec3(radial * 0.30 * sqrt(f) * spread, -0.12 * f);
 
-    float len = mix(0.44, 0.80, smoothstep(0.0, 0.70, f)) * (0.74 + 0.40 * r.z);
-    len *= 1.0 + 0.30 * step(0.94, r.w) * f;
+    // Lengths vary a good deal, and a few strays reach well past the rest.
+    float len = mix(0.44, 0.80, smoothstep(0.0, 0.70, f)) * (0.60 + 0.66 * r.z);
+    len *= 1.0 + 0.28 * step(0.92, r.w) * f;
     len *= mix(1.0 - 0.05 * f, 1.10 + 0.08 * f, style);
     len *= mix(0.42, 1.0, open) * uGrow.z;
     len *= 1.0 + uWave.x * level + 0.02 * breath - 0.10 * uGrow.y;
@@ -106,7 +107,7 @@ Floret floret(int id) {
     fl.width = uGrow.w * mix(1.12, 0.92, f) * (0.86 + 0.28 * r.x) * mix(1.0, 0.52, style);
     fl.style = style;
     // About a third of the styles have shed their pollen already.
-    fl.pollen = style * step(0.34, rnd(id, 5)) * (0.08 + 0.26 * rnd(id, 5) * rnd(id, 6)) * (1.0 - 0.45 * f);
+    fl.pollen = style * step(0.30, rnd(id, 5)) * (0.12 + 0.30 * rnd(id, 5) * rnd(id, 6)) * (1.0 - 0.30 * f);
     fl.f = f;
     fl.open = open;
     fl.level = level;
@@ -162,7 +163,7 @@ float canopy(float r) {
 // How much daylight reaches a point: less the deeper it sits under the bloom's surface.
 float occlusionAt(vec3 p, float s) {
     float depth = max(canopy(length(p.xy)) - p.z, 0.0);
-    float shade = exp(-depth * 4.4) * mix(0.40, 1.0, smoothstep(0.0, 0.6, s));
+    float shade = exp(-depth * 5.2) * mix(0.40, 1.0, smoothstep(0.0, 0.6, s));
     // The core is lit from inside, so its gaps never go dark.
     return mix(shade, 1.0, exp(-dot(p.xy, p.xy) * 7.0) * 0.6);
 }
