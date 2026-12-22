@@ -1,5 +1,3 @@
-import java.util.Properties
-
 import com.android.build.api.artifact.ScopedArtifact
 import com.android.build.api.artifact.SingleArtifact
 import com.android.build.api.variant.ScopedArtifacts
@@ -43,6 +41,7 @@ androidComponents {
                     }.sorted()
                 },
                 "libraryFiles" to classJars.artifactFiles,
+                "fixtureClasspath" to files(sdkComponents.bootClasspath, classJars.artifactFiles),
             ),
         ).forEach { task ->
             variant.artifacts.forScope(ScopedArtifacts.Scope.PROJECT).use(task)
@@ -79,27 +78,12 @@ android {
         }
     }
 
-    // Release signing comes from ~/.cardo-keys/keystore.properties (created by scripts/release.sh, never
-    // committed). Without that file the release variant stays unsigned, which is what CI builds.
-    val keystoreProps = File(System.getProperty("user.home"), ".cardo-keys/keystore.properties")
-    val releaseSigning = if (keystoreProps.isFile) {
-        val props = Properties().apply { keystoreProps.inputStream().use { load(it) } }
-        signingConfigs.create("release") {
-            storeFile = file(props.getProperty("storeFile"))
-            storePassword = props.getProperty("storePassword")
-            keyAlias = props.getProperty("keyAlias")
-            keyPassword = props.getProperty("keyPassword")
-        }
-    } else {
-        null
-    }
-
     buildTypes {
         debug {
             ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
         }
         release {
-            signingConfig = releaseSigning
+            // Always unsigned: scripts/release.sh signs the finished APK, so no plugin ever runs next to the key.
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // Its rules keep the telemetry client. proguard-rules.pro keeps what the native code needs.

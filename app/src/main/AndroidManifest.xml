@@ -13,6 +13,8 @@
     <application
         android:name=".CardoApp"
         android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
         android:icon="@mipmap/ic_launcher"
         android:label="Cardo"
         android:localeConfig="@xml/locales_config"
@@ -40,7 +42,8 @@
             </intent-filter>
         </activity>
 
-        <!-- The screens other parts of Cardo open: its alarms, reminders, notes and settings. Not for other apps. -->
+        <!-- The screens other parts of Cardo open: its alarms, reminders, notes and settings. Not for other apps, so
+             MainActivity only goes to a screen when it was started by this name (AppScreens.DOOR). -->
         <activity-alias
             android:name=".ShowScreen"
             android:exported="false"

@@ -90,12 +90,15 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    /** The screen an intent of [AppScreens] asks for, or null for any other intent. What comes with it is only used to look things up. */
-    private fun routeOf(intent: Intent?): String? = when (intent?.action) {
+    /**
+     * The screen an intent of [AppScreens] asks for. Null for any other intent, also for one that names the same screen
+     * but came in by the launcher's door, which every app can use. What comes with it is only used to look things up.
+     */
+    private fun routeOf(intent: Intent?): String? = when (intent?.action.takeIf { intent?.component?.className == AppScreens.DOOR }) {
         AppScreens.SHOW_ALARMS -> Routes.CLOCK
         AppScreens.SHOW_REMINDERS -> Routes.REMINDERS
-        AppScreens.SHOW_NOTES -> Routes.notes(intent.getStringExtra(AppScreens.EXTRA_QUERY)?.take(MAX_QUERY))
-        AppScreens.SHOW_SETTINGS -> SettingsPage.named(intent.getStringExtra(AppScreens.EXTRA_PAGE))?.let(Routes::settings) ?: Routes.SETTINGS
+        AppScreens.SHOW_NOTES -> Routes.notes(intent?.getStringExtra(AppScreens.EXTRA_QUERY)?.take(MAX_QUERY))
+        AppScreens.SHOW_SETTINGS -> SettingsPage.named(intent?.getStringExtra(AppScreens.EXTRA_PAGE))?.let(Routes::settings) ?: Routes.SETTINGS
         else -> null
     }
 

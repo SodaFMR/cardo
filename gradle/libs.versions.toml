@@ -12,6 +12,8 @@ onnxruntime = "1.31.1"
 junit4 = "4.13.2"
 junit5 = "5.14.4"
 robolectric = "4.17"
+# Android 15 as the tests run it. Robolectric would fetch it by itself, outside of Gradle's checks.
+robolectricAndroid = "15-robolectric-13954326-i7"
 roborazzi = "1.77.0"
 navigationCompose = "2.10.2"
 commonsCodec = "1.23.0"
@@ -47,6 +49,7 @@ roborazzi = { module = "io.github.takahirom.roborazzi:roborazzi", version.ref = 
 roborazzi-compose = { module = "io.github.takahirom.roborazzi:roborazzi-compose", version.ref = "roborazzi" }
 roborazzi-junit-rule = { module = "io.github.takahirom.roborazzi:roborazzi-junit-rule", version.ref = "roborazzi" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+robolectric-android = { module = "org.robolectric:android-all-instrumented", version.ref = "robolectricAndroid" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
