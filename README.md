@@ -68,7 +68,7 @@ A part is marked done when it works in the app. So far everything has been teste
 | `:app` | Assistant service, screens, bloom and settings |
 | `ml/` | Python tools for training and benchmarks, not shipped |
 
-Speech runs on [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) and the language model on ONNX Runtime.
+Speech runs on [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) and ONNX Runtime. The models of both languages are inside the APK, which takes about 570 MB. [`models/LICENSES.md`](models/LICENSES.md) says who made each one and under which licence.
 
 ## Install and update
 
@@ -95,7 +95,7 @@ You need JDK 17 and the Android SDK with platform `android-37.0` and build-tools
 ./gradlew build
 ```
 
-The first build downloads sherpa-onnx and checks its hash. Release APKs come out unsigned, because only `scripts/release.sh` has the key.
+The first build downloads sherpa-onnx and the speech models, about 475 MB, and checks the hash of every file. Release APKs come out unsigned, because only `scripts/release.sh` has the key.
 
 - `scripts/emulator.sh start|stop` runs the test emulator.
 - `scripts/set-assistant.sh` makes Cardo the default assistant on the connected device. Pass `io.github.sodafmr.cardo.offline` for Cardo Offline.

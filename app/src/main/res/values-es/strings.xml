@@ -597,7 +597,7 @@
     <string name="licenses_show_text">Mostrar el texto de la licencia</string>
     <string name="licenses_hide_text">Ocultar el texto de la licencia</string>
     <string name="licenses_data_title">Datos</string>
-    <string name="licenses_software_title">Software</string>
+    <string name="licenses_software_title">Software y modelos</string>
     <string name="licenses_software_note">Toca uno para leer su licencia.</string>
     <string name="source_ecb">Banco Central Europeo</string>
     <string name="credit_geonames_use">Los nombres y las coordenadas de las ciudades que Cardo conoce. Vienen con la aplicación.</string>

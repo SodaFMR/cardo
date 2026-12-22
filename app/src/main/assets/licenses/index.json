@@ -1,5 +1,5 @@
 {
-  "_doc": "Bundled third-party components, shown on Settings > About > Open-source licences. Append an object to \"components\" for every new bundled component (libraries, speech and language models). Fields: name (shown as the title), license (SPDX identifier, shown as the subtitle), url (project home page, shown as text), file (name of the full licence text in this folder, read by the licences screen), copyright (optional, one line shown above the text). Several components may share one licence file.",
+  "_doc": "Bundled third-party components, shown on Settings > About > Open-source licences. Append an object to \"components\" for every new bundled component (libraries, speech and language models). Fields: name (shown as the title), license (SPDX identifier, shown as the subtitle), url (project home page, shown as text), file (name of the full licence text in this folder, read by the licences screen), copyright (optional, shown above the text: who made it and, for a model, what it does and what was changed). Several components may share one licence file.",
   "components": [
     {
       "name": "Plus Jakarta Sans",
@@ -42,6 +42,69 @@
       "url": "https://fonts.google.com/icons",
       "file": "apache-2.0.txt",
       "copyright": "Copyright Google LLC (icon shapes copied into the app)"
+    },
+    {
+      "name": "multilingual-e5-small",
+      "license": "MIT",
+      "url": "https://huggingface.co/intfloat/multilingual-e5-small",
+      "file": "mit.txt",
+      "copyright": "Copyright (c) intfloat. The base of the model that understands requests. Cut to English and Spanish and trained again for Cardo."
+    },
+    {
+      "name": "Parakeet TDT-CTC 110M",
+      "license": "CC-BY-4.0",
+      "url": "https://huggingface.co/nvidia/parakeet-tdt_ctc-110m",
+      "file": "cc-by-4.0.txt",
+      "copyright": "Made by NVIDIA. Writes down spoken English. Converted to int8 by the sherpa-onnx project."
+    },
+    {
+      "name": "FastConformer Hybrid Large (es)",
+      "license": "CC-BY-4.0",
+      "url": "https://huggingface.co/nvidia/stt_es_fastconformer_hybrid_large_pc",
+      "file": "cc-by-4.0.txt",
+      "copyright": "Made by NVIDIA. Writes down spoken Spanish. Converted to int8 by the sherpa-onnx project."
+    },
+    {
+      "name": "Silero VAD",
+      "license": "MIT",
+      "url": "https://github.com/snakers4/silero-vad",
+      "file": "mit.txt",
+      "copyright": "Copyright (c) 2020-present Silero Team. Notices when somebody is speaking."
+    },
+    {
+      "name": "speech_embedding",
+      "license": "Apache-2.0",
+      "url": "https://www.kaggle.com/models/google/speech-embedding",
+      "file": "apache-2.0.txt",
+      "copyright": "Made by Google. The base of the model that hears the wake phrase, with a network trained for Cardo on top."
+    },
+    {
+      "name": "3D-Speaker CAM++",
+      "license": "Apache-2.0",
+      "url": "https://github.com/modelscope/3D-Speaker",
+      "file": "apache-2.0.txt",
+      "copyright": "Copyright the 3D-Speaker authors. Tells your voice from others."
+    },
+    {
+      "name": "Pocket TTS",
+      "license": "CC-BY-4.0",
+      "url": "https://huggingface.co/kyutai/pocket-tts-without-voice-cloning",
+      "file": "cc-by-4.0.txt",
+      "copyright": "Made by Kyutai. The English voice of Cardo. Converted to ONNX and int8 by rxdtech."
+    },
+    {
+      "name": "VCTK Corpus",
+      "license": "CC-BY-4.0",
+      "url": "https://datashare.ed.ac.uk/handle/10283/3443",
+      "file": "cc-by-4.0.txt",
+      "copyright": "Made by the University of Edinburgh. Speaker p339 is the one the English voice of Cardo imitates."
+    },
+    {
+      "name": "Piper voice es_ES-carlfm",
+      "license": "MIT",
+      "url": "https://huggingface.co/rhasspy/piper-voices",
+      "file": "mit.txt",
+      "copyright": "Copyright the Piper authors. The Spanish voice of Cardo, trained on public domain recordings of LibriVox."
     }
   ]
 }

@@ -40,7 +40,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.dp
 import io.github.sodafmr.cardo.R
@@ -89,6 +88,14 @@ internal fun parseLicenseIndex(json: String): List<LicenseEntry> {
 
 internal fun AssetManager.readLicenseText(file: String): String =
     open("$LICENSES_DIR/$file").bufferedReader().use { it.readText() }
+
+/** The licence files break their lines at 80 columns. This joins the lines of each paragraph again, so that the screen decides where they end. */
+internal fun reflow(text: String) = text.replace(RULE, "").replace(LINE_BREAK, " ").replace(INDENT, "").replace(GAP, "\n\n").trim()
+
+private val RULE = Regex("(?m)^[ \\t]*[=-]{5,}[ \\t]*$")
+private val LINE_BREAK = Regex("(?<=\\S)[ \\t]*\\r?\\n[ \\t]*(?=\\S)")
+private val INDENT = Regex("(?m)^[ \\t]+")
+private val GAP = Regex("\n{3,}")
 
 internal object LicensesTags {
     const val LIST = "licenses_list"
@@ -266,10 +273,10 @@ private fun LicenseTile(
             }
             Text(entry.url, style = CardoType.Small, color = colors.onSurfaceVariant)
             HorizontalDivider(Modifier.padding(vertical = Space.M), color = colors.outlineVariant)
-            val text by produceState<String?>(null, entry.file) { value = readText(entry.file) }
+            val text by produceState<String?>(null, entry.file) { value = readText(entry.file)?.let(::reflow) }
             Text(
                 text ?: "",
-                style = CardoType.Caption.copy(fontFamily = FontFamily.Monospace),
+                style = CardoType.Caption,
                 color = colors.onSurfaceVariant,
                 modifier = Modifier.testTag(LicensesTags.text(entry.name)),
             )

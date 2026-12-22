@@ -94,7 +94,9 @@ class AboutTest {
     fun indexListsEveryBundledThirdPartyComponentWithItsLicenseFile() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val byName = entries.associateBy { it.name }
-        listOf("Plus Jakarta Sans", "sherpa-onnx", "ONNX Runtime", "AndroidX and Jetpack Compose", "Kotlin standard library and coroutines", "Material Icons")
+        listOf("Plus Jakarta Sans", "sherpa-onnx", "ONNX Runtime", "AndroidX and Jetpack Compose", "Kotlin standard library and coroutines", "Material Icons",
+            "multilingual-e5-small", "Parakeet TDT-CTC 110M", "FastConformer Hybrid Large (es)", "Silero VAD", "speech_embedding", "3D-Speaker CAM++",
+            "Pocket TTS", "VCTK Corpus", "Piper voice es_ES-carlfm")
             .forEach { assertTrue("$it is missing from licenses/index.json", it in byName) }
         assertEquals("OFL-1.1", byName.getValue("Plus Jakarta Sans").license)
         assertEquals("Apache-2.0", byName.getValue("sherpa-onnx").license)
@@ -157,6 +159,14 @@ class AboutTest {
         rule.onNodeWithText("Copyright 2020 The Plus Jakarta Sans Project Authors").assertIsDisplayed()
         rule.onNodeWithText("https://github.com/tokotype/PlusJakartaSans").assertIsDisplayed()
         rule.onNodeWithTag(LicensesTags.text("Plus Jakarta Sans")).assert(hasText("SIL OPEN FONT LICENSE", substring = true))
+    }
+
+    @Test
+    fun theLinesOfALicenseAreJoinedAndItsParagraphsKept() {
+        assertEquals(
+            "TITLE 1.0\n\nFirst line and second line.\n\n1. An item that goes on.",
+            reflow("  TITLE 1.0\n=======\n\nFirst line \nand second line.\n\n   1. An item\n      that goes on.\n"),
+        )
     }
 
     @Test
