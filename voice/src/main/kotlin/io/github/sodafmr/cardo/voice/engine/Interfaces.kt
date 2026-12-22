@@ -36,11 +36,11 @@ interface SpeechRecognizer : AutoCloseable {
     fun open(): Utterance
 
     interface Utterance : AutoCloseable {
-        /** The text so far. It can change until [finish]. */
+        /** Adds audio and returns the text so far, which can change until [finish]. Returns at once. */
         fun accept(samples: FloatArray, n: Int): String
 
-        /** The final text. Nothing can be added afterwards. */
-        fun finish(): String
+        /** Waits for the final text. The last [silence] samples hold no speech. Nothing can be added afterwards. */
+        fun finish(silence: Int = 0): String
     }
 }
 

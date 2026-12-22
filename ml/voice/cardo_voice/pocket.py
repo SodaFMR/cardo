@@ -61,6 +61,22 @@ class PocketTts:
         empty = np.zeros((1, 0, self.latent_dim), np.float32)
         return self._step(self._state(self.meta["flow_lm_state_manifest"]), empty, emb)[2]
 
+    def stored_voice(self, path: Path) -> dict[str, np.ndarray]:
+        """A voice published as a transformer state (safetensors with `cache` and `offset` for each layer)."""
+        raw = path.read_bytes()
+        size = int.from_bytes(raw[:8], "little")
+        table, body = json.loads(raw[8:8 + size]), raw[8 + size:]
+        types = {"F32": np.float32, "I64": np.int64}
+        get = lambda key: np.frombuffer(body[slice(*table[key]["data_offsets"])], types[table[key]["dtype"]]).reshape(table[key]["shape"])  # noqa: E731
+        state = self._state(self.meta["flow_lm_state_manifest"])
+        for e in self.meta["flow_lm_state_manifest"]:
+            if e["key"] == "cache":
+                cache = get(f"{e['module']}/cache")
+                state[e["input_name"]][:, :, :cache.shape[2]] = cache
+            elif e["key"] == "step":
+                state[e["input_name"]] = get(f"{e['module']}/offset").reshape(1)
+        return state
+
     def _latents(self, text: str, voice: dict[str, np.ndarray]) -> Iterator[np.ndarray]:
         text = text.strip()
         text = text[0].upper() + text[1:] + ("." if text[-1].isalnum() else "")

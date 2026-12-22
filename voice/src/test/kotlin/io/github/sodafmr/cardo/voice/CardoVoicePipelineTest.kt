@@ -93,7 +93,7 @@ class CardoVoicePipelineTest {
                     return said.joinToString(" ")
                 }
 
-                override fun finish() = said.joinToString(" ")
+                override fun finish(silence: Int) = said.joinToString(" ")
 
                 override fun close() {
                     openUtterances--

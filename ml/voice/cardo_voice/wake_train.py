@@ -1,9 +1,9 @@
 """Trains and measures the dedicated wake model: a small temporal network over the frozen speech embedding.
 
+    uv run python -m cardo_voice.wake_train extra                # more test audio: one-breath commands, Spanish parliament
     uv run python -m cardo_voice.wake_train testset --part 0/3   # embeddings of the test audio, resumable
     uv run python -m cardo_voice.wake_train train --lang en
     uv run python -m cardo_voice.wake_train eval --lang en
-    uv run python -m cardo_voice.wake_train export --lang en     # out/wake/export/wake-en.onnx, with its state inside
 
 One network per language with two outputs per 80 ms: the phrase ("Hey Cardo" or "Oye Cardo") and the bare word. In a
 positive clip the highest score inside the span where the phrase may end must be high; in a negative clip the highest score must be
@@ -24,10 +24,13 @@ from .corpora import DL, FIX
 from .mix import SR
 from .models import OUT_DIR
 from .speech_embedding import DIM, SPAN, STEP, load
+from .synth import NOISE_TYPES, seed_for
+from .wake_data import SPEECH
 from .wake_embed import EMB, KINDS, LANGS
 
 OUT = OUT_DIR / "wake"
 TEST = OUT / "test"
+EXTRA = OUT / "extra"
 CONTEXT = 14                 # rows of history the network needs before the current one
 WINDOW = 64                  # rows per training example
 POSITIVE = {0: ("phrase", "phrase_cmd"), 1: ("phrase", "phrase_cmd", "bare", "bare_cmd")}
@@ -170,13 +173,50 @@ def load_head(lang: str) -> Head:
 
 
 # ---------------------------------------------------------------- test audio
+def extra() -> None:
+    """Writes `out/wake/extra/`: the held-out speakers saying phrase and command in one breath, clean and with noise, and the
+    VoxPopuli Spanish test set joined into recordings of about ten minutes."""
+    import io
+
+    import pyarrow.parquet as pq
+
+    from .mix import mix
+    from .synth import NoiseBank
+
+    EXTRA.mkdir(parents=True, exist_ok=True)
+    bank = NoiseBank()
+    for f in sorted(SPEECH.glob("heldout-*.npz")):
+        _, lang, rest = f.stem.split("-", 2)
+        index, voice = rest.split("_", 1)
+        if (EXTRA / f"breath-{lang}-{index}-5.wav").exists():
+            continue
+        rng = np.random.default_rng(seed_for("breath", f.stem))
+        clip = np.concatenate([np.load(f)["audio"].astype(np.float32) / 32768, np.zeros(SR // 2, np.float32)])
+        clip += rng.normal(0, 1e-4, len(clip)).astype(np.float32)
+        for k, snr in enumerate((None, 20, 10, 5)):
+            kind = NOISE_TYPES[(int(index) + 4 * k) % len(NOISE_TYPES)]
+            x = clip if snr is None else mix(clip, bank.source(kind, lang, voice.replace("_", "/", 1), len(clip), rng)[0], float(snr))
+            sf.write(EXTRA / f"breath-{lang}-{index}-{'clean' if snr is None else snr}.wav", x, SR)
+    out, n = None, 0
+    for batch in pq.ParquetFile(DL / "voxpopuli_es-test.parquet").iter_batches(20, columns=["audio", "normalized_text"]):
+        for audio, words in zip(batch["audio"].to_pylist(), batch["normalized_text"].to_pylist()):
+            if "cardo" in words.lower().split():
+                continue
+            if out is None or out.frames > 600 * SR:
+                out, n = sf.SoundFile(EXTRA / f"talk-es-{n:02d}.wav", "w", SR, 1, "PCM_16"), n + 1
+            out.write(sf.read(io.BytesIO(audio["bytes"]), dtype="float32")[0])
+
+
 def test_items() -> list[tuple[str, dict]]:
     """(set, row) for all test audio. Positives are every fourth base clip of the fixtures with its three noisy copies."""
     from .bench_wake import load_set
 
     items = [("pos", r) for r in load_set("posq")]
     items += [("corpus", r) for r in load_set("corpus")] + [("hard", r) for r in load_set("synth")]
-    items += [("talk", {"path": str(p), "lang": "en", "duration_s": 0}) for p in sorted(DL.glob("ami-*.wav"))]
+    items += [("talk", {"path": str(p), "lang": "en"}) for p in sorted(DL.glob("ami-*.wav"))]
+    for p in sorted(EXTRA.glob("*.wav")):
+        name, lang, _, *snr = p.stem.split("-")
+        items.append((name, {"path": str(p), "lang": lang, "snr": int(snr[0]) if snr and snr[0] != "clean" else None}))
     return items
 
 
@@ -211,7 +251,7 @@ def scores(lang: str) -> list[tuple[str, dict, np.ndarray]]:
     for i in range(0, len(items), 400):
         d = np.load(TEST / f"block-{i:06d}.npz")
         for (name, r), e in zip(items[i:i + 400], np.split(d["emb"], np.cumsum(d["sizes"])[:-1])):
-            if name != "pos" or r["lang"] == lang:
+            if name not in ("pos", "breath") or r["lang"] == lang:
                 x = torch.from_numpy(e.astype(np.float32).T)[None]
                 x = torch.cat([x[..., :1].expand(-1, -1, CONTEXT), x], -1)
                 out.append((name, r, torch.sigmoid(net(x))[0].numpy()))
@@ -237,10 +277,10 @@ def evaluate(lang: str) -> None:
     data = scores(lang)
     report = {}
     for output, text in ((0, PHRASE[lang]), (1, "Cardo")):
-        print(f"\n{lang} {text}\n| threshold | clean | 20 dB | 10 dB | 5 dB | p90 delay ms | near miss % | "
-              "read own /h | read other /h | meetings /h |\n|" + "---|" * 10)
+        print(f"\n{lang} {text}\n| threshold | clean | 20 dB | 10 dB | 5 dB | one breath clean | 10 dB | 5 dB | p90 delay ms | near miss % | "
+              "read own /h | read other /h | talk /h |\n|" + "---|" * 13)
         for th in (0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.98, 0.99, 0.995):
-            hit, n, delay = {}, {}, []
+            hit, n, delay, quick = {}, {}, [], {}
             alarms, hours = {}, {}
             for name, r, p in data:
                 if name == "pos":
@@ -253,19 +293,24 @@ def evaluate(lang: str) -> None:
                     if found:
                         hit[r["snr"]] = hit.get(r["snr"], 0) + 1
                         delay.append(when(found[0] + max(0, lo)) - r["wake_end_s"])
+                elif name == "breath":
+                    if output == 0:  # the phrase is over well before the third second
+                        quick.setdefault(r["snr"], []).append(p[0, :int(4 * SR / STEP)].max() >= th)
                 else:
-                    key = name if name in ("hard", "talk") else "own" if r["lang"] == lang else "other"
+                    key = name if name == "hard" else ("talk" if name == "talk" else "own") if r["lang"] == lang else "other"
                     if key == "hard" and (r["lang"] != lang or "cardo" in r["text"].lower().split()):
                         continue
                     e = len(events(p[output], th))
                     alarms[key] = alarms.get(key, 0) + (e > 0 if key == "hard" else e)
                     hours[key] = hours.get(key, 0) + (1 if key == "hard" else p.shape[1] * STEP / SR / 3600)
             recall = {s: 100 * hit.get(s, 0) / n[s] for s in n}
-            row = {"recall": {str(k): v for k, v in recall.items()}, "n": {str(k): v for k, v in n.items()},
+            quick = {s: 100 * float(np.mean(v)) for s, v in quick.items()}
+            row = {"recall": {str(k): v for k, v in recall.items()}, "one_breath": {str(k): v for k, v in quick.items()}, "n": {str(k): v for k, v in n.items()},
                    "delay_ms": 1000 * float(np.quantile(delay, 0.9)) if delay else None,
                    "alarms": alarms, "hours": hours}
             report[f"{text}@{th}"] = row
             cells = [f"{recall.get(s, float('nan')):.1f}" for s in (None, 20, 10, 5)]
+            cells += [f"{quick[s]:.1f}" if quick else "-" for s in (None, 10, 5)]
             print(f"| {th} | " + " | ".join(cells) + f" | {row['delay_ms'] or 0:.0f} | "
                   + " | ".join(f"{(100 if k == 'hard' else 1) * alarms.get(k, 0) / hours[k]:.2f}" if k in hours else "-"
                                for k in ("hard", "own", "other", "talk")) + " |")
@@ -274,7 +319,7 @@ def evaluate(lang: str) -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["testset", "train", "eval"])
+    ap.add_argument("cmd", choices=["extra", "testset", "train", "eval"])
     ap.add_argument("--part", default="0/1")
     ap.add_argument("--lang", choices=LANGS)
     ap.add_argument("--steps", type=int, default=8000)
@@ -282,7 +327,9 @@ if __name__ == "__main__":
     ap.add_argument("--width", type=int, default=48)
     ap.add_argument("--seed", type=int, default=1)
     a = ap.parse_args()
-    if a.cmd == "testset":
+    if a.cmd == "extra":
+        extra()
+    elif a.cmd == "testset":
         testset(*map(int, a.part.split("/")))
     elif a.cmd == "train":
         train(a.lang, a.steps, a.batch, a.seed, a.width)

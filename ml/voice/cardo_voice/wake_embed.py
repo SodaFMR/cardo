@@ -236,7 +236,7 @@ def run(part: int, parts: int, what: list[str]) -> None:
     net = load()
     sink = Sink(net)
     if "voices" in what:
-        files = sorted(SPEECH.glob("*.npz"))
+        files = sorted(SPEECH.glob("train-*.npz"))
         groups = [files[i:i + 40] for i in range(0, len(files), 40)]
         for g, group in enumerate(groups):
             name = f"voices-{group[0].stem}"

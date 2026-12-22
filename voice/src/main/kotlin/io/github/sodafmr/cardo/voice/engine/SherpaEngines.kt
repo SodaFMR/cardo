@@ -2,18 +2,18 @@ package io.github.sodafmr.cardo.voice.engine
 
 import android.content.res.AssetManager
 import com.k2fsa.sherpa.onnx.FeatureConfig
-import com.k2fsa.sherpa.onnx.OnlineModelConfig
-import com.k2fsa.sherpa.onnx.OnlineRecognizer
-import com.k2fsa.sherpa.onnx.OnlineRecognizerConfig
+import com.k2fsa.sherpa.onnx.OfflineModelConfig
+import com.k2fsa.sherpa.onnx.OfflineRecognizer
+import com.k2fsa.sherpa.onnx.OfflineRecognizerConfig
 import com.k2fsa.sherpa.onnx.SileroVadModelConfig
 import com.k2fsa.sherpa.onnx.SpeakerEmbeddingExtractor
 import com.k2fsa.sherpa.onnx.SpeakerEmbeddingExtractorConfig
 import com.k2fsa.sherpa.onnx.Vad
 import com.k2fsa.sherpa.onnx.VadModelConfig
 import io.github.sodafmr.cardo.voice.audio.SAMPLE_RATE
-
-/** The first [n] samples, without a copy when that is all of them. */
-private fun FloatArray.first(n: Int) = if (n == size) this else copyOf(n)
+import java.util.concurrent.Executors
+import java.util.concurrent.Future
+import java.util.concurrent.TimeUnit
 
 /** Silero's speech probability with two limits, so that a weak syllable does not end the speech. */
 class SileroEndpointDetector(assets: AssetManager, model: String) : EndpointDetector {
@@ -56,48 +56,78 @@ class SileroEndpointDetector(assets: AssetManager, model: String) : EndpointDete
     }
 }
 
-/** A streaming transducer. The words arrive while the user speaks. */
-class StreamingRecognizer(assets: AssetManager, model: OnlineModelConfig) : SpeechRecognizer {
-    private val recognizer = OnlineRecognizer(
+/**
+ * The most accurate small models read whole recordings, so this one reads everything heard so far again after every
+ * [NEW_AUDIO] and gives the words while the user speaks. Reading has its own thread and never delays the microphone. When the user
+ * stops, the last reading usually has all the speech already and [SpeechRecognizer.Utterance.finish] returns at once.
+ */
+class RereadingRecognizer(assets: AssetManager, model: OfflineModelConfig) : SpeechRecognizer {
+    private val recognizer = OfflineRecognizer(
         assets,
-        OnlineRecognizerConfig(
-            featConfig = FeatureConfig(sampleRate = SAMPLE_RATE, featureDim = 80),
-            modelConfig = model,
-            enableEndpoint = false,
-        ),
+        OfflineRecognizerConfig(featConfig = FeatureConfig(sampleRate = SAMPLE_RATE, featureDim = 80), modelConfig = model),
     )
+    private val reader = Executors.newSingleThreadExecutor { Thread(it, "cardo-words") }
 
-    override fun open(): SpeechRecognizer.Utterance = object : SpeechRecognizer.Utterance {
-        private val stream = recognizer.createStream()
-        private var closed = false
+    override fun open(): SpeechRecognizer.Utterance = Reading()
+
+    private inner class Reading : SpeechRecognizer.Utterance {
+        private var audio = FloatArray(4 * SAMPLE_RATE)
+        private var size = 0
+
+        @Volatile
+        private var text = ""
+        private var asked = 0
+        private var task: Future<*>? = null
 
         override fun accept(samples: FloatArray, n: Int): String {
-            stream.acceptWaveform(samples.first(n), SAMPLE_RATE)
-            return decode()
+            if (size + n > audio.size) audio = audio.copyOf(maxOf(2 * audio.size, size + n)).also { audio.fill(0f) }
+            samples.copyInto(audio, size, 0, n)
+            size += n
+            if (size - asked >= NEW_AUDIO && task?.isDone != false) read()
+            return text
         }
 
-        override fun finish(): String {
-            // The model needs audio after the last word before it writes it.
-            stream.acceptWaveform(FloatArray(TAIL), SAMPLE_RATE)
-            stream.inputFinished()
-            return decode()
+        private fun read() {
+            val heard = audio.copyOf(size)
+            asked = size
+            task = reader.submit {
+                val stream = recognizer.createStream()
+                try {
+                    stream.acceptWaveform(heard, SAMPLE_RATE)
+                    recognizer.decode(stream)
+                    text = recognizer.getResult(stream).text.trim()
+                } finally {
+                    stream.release()
+                    heard.fill(0f)
+                }
+            }
         }
 
-        private fun decode(): String {
-            while (recognizer.isReady(stream)) recognizer.decode(stream)
-            return recognizer.getResult(stream).text.trim()
+        override fun finish(silence: Int): String {
+            task?.get()
+            // The models write the last word better with a little silence after it.
+            if (asked < minOf(size, size - silence + QUIET_END)) {
+                read()
+                task?.get()
+            }
+            return text
         }
 
         override fun close() {
-            if (!closed) stream.release()
-            closed = true
+            audio.fill(0f)
+            size = 0
         }
     }
 
-    override fun close() = recognizer.release()
+    override fun close() {
+        reader.shutdown()
+        reader.awaitTermination(5, TimeUnit.SECONDS)
+        recognizer.release()
+    }
 
     private companion object {
-        const val TAIL = SAMPLE_RATE * 7 / 10
+        const val NEW_AUDIO = SAMPLE_RATE * 3 / 10
+        const val QUIET_END = SAMPLE_RATE * 2 / 10
     }
 }
 

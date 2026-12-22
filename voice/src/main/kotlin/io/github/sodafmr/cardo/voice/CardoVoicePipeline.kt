@@ -276,7 +276,7 @@ class CardoVoicePipeline(
 
     /** A doubtful hit went quiet before its words were clear. The final text decides. */
     private fun settle(c: Capture) {
-        if (command(c, c.words.finish()) == null) {
+        if (command(c, c.words.finish(minOf(c.silence, c.total))) == null) {
             dropCapture()
             engines.wake.reset()
         } else {
@@ -291,7 +291,7 @@ class CardoVoicePipeline(
 
     /** The user stopped talking. With words this is the command; with only the wake phrase, keep listening for one. */
     private fun end(c: Capture, cut: Boolean) {
-        val text = command(c, c.words.finish())
+        val text = command(c, c.words.finish(minOf(c.silence, c.total)))
         val check = voiceCheck
         when {
             text == null -> conclude(VoiceEvent.Dismissed(Reason.NO_WAKE_PHRASE))
