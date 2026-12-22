@@ -31,6 +31,13 @@ class PocketVoiceTest {
     }
 
     @Test
+    fun `signs that the model never read are changed`() {
+        val signs = mapOf('¿' to "", '¡' to "", '’' to "'")
+        assertEquals("Algo más? O'Donnell, hecho!", PocketVoice.known("¿Algo más? O’Donnell, ¡hecho!", signs))
+        assertEquals("¿Algo más?", PocketVoice.known("¿Algo más?", emptyMap()))
+    }
+
+    @Test
     fun `only the sizes that mean the memory change`() {
         val size = byteArrayOf(0x0a, 3, 8, 0xe8.toByte(), 7)
         val model = ByteBuffer.wrap(byteArrayOf(9, 8, 0xe8.toByte(), 7, 1) + size + size + byteArrayOf(0x0a, 3, 8, 0xe9.toByte(), 7))

@@ -1,16 +1,11 @@
 """Spanish text to the phonemes that the Piper voices learned (the ones espeak-ng writes for Spain), without espeak-ng, which is GPL.
 
     uv run python -m cardo_voice.spanish_phonemes           # compares with espeak-ng on the texts of the bench
-    uv run python -m cardo_voice.spanish_phonemes golden    # writes the file that keeps SpanishPhonemes.kt in step with this one
 """
 from __future__ import annotations
 
 import re
-import sys
 import unicodedata
-from pathlib import Path
-
-GOLDEN = Path(__file__).parents[3] / "voice/src/test/resources/phonemes_es.tsv"
 
 STRONG, WEAK = "aeo", "iuU"
 ACCENTS = dict(zip("áéíóú", "aeiou"))
@@ -207,14 +202,5 @@ def compare() -> None:
         print(k, w)
 
 
-def golden() -> None:
-    from . import synth
-
-    lines = [x for f in ("tts_es.txt", "commands/es.txt") for x in synth.read_lines(synth.DATA / f)]
-    lines += ["El pingüino Wenceslao pidió kiwis, whisky y yogur en Alcázar.", "¡Ay, qué lío! Desháganlo rápidamente, por favor.",
-              "NFC, USB y DNI: tres siglas.", "Raúl oyó un guiño; Israel y Enrique huyen hacia Sevilla.", "", "¿?"]
-    GOLDEN.write_text("".join(f"{x}\t{phonemes(x)}\n" for x in lines))
-
-
 if __name__ == "__main__":
-    golden() if sys.argv[1:] == ["golden"] else compare()
+    compare()
