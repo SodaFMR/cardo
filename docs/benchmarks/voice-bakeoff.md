@@ -10,7 +10,29 @@ Pending.
 
 ## ASR
 
-Pending.
+One recogniser per language, so models of 600 million parameters (Nemotron, Parakeet 0.6B; about 600 MB each) were left out: both languages ship
+inside the APK. Each cell is WER % and the share of clips written without a single error.
+
+| Set | What it is |
+|---|---|
+| Commands | 408 synthesized commands per language, many voices, clean |
+| Noisy | The same clips with café, street, living room, babble or television noise at 10 dB |
+| Car | The same clips through a hands-free link (8 kHz, mu-law) with car noise at 10 dB |
+| Names | Contact and artist names, a third of them from the other language |
+| Phone | MInDS-14 (CC BY 4.0), real people on the telephone at 8 kHz. Its reference texts have mistakes |
+| Read | FLEURS dev (CC BY 4.0), real people reading. The Spanish is Latin American |
+
+ASR-TABLE
+
+**Choice.** Parakeet TDT 110M for English and FastConformer 1424 for Spanish, both from NVIDIA under CC BY 4.0. Neither streams, so the app
+reads the audio again every 300 ms while the user talks and shows the text of each pass. This beats the streaming models where it matters
+most in Cardo, which is commands, the car and names. Kroko is better in Spanish with background noise (15.3 % against 18.4 %) and in English
+with noise (18.6 % against 24.8 %).
+
+**Speed.** With two threads the last pass over a command of 2.5 to 4.5 s takes 126 ms in Spanish and 156 ms in English on the host, a Ryzen 7
+6800H with other work running. The estimate for a Pixel 9 doubles that: about 250 ms and 310 ms. The factor comes from two facts. In Geekbench 6 the two
+processors score about the same with one core (1,842 for the 6800H; 1,653 to 1,787 in published Pixel 9 runs). A phone has a single core of that speed, so the
+second thread runs on a slower one, and heat lowers both. It has not been measured on a phone.
 
 ## TTS
 
@@ -50,7 +72,23 @@ espeak-ng 1.52. Most of the others are foreign names, some of them changed on pu
 
 ### English
 
-Pending.
+| Voice | UTMOS mean (lowest) | WER % | First audio, ms | RTF | Result |
+|---|---|---|---|---|---|
+| **Pocket TTS `jane`** | 4.36 (4.08) | 0.0 | 92 | 0.36 | **Chosen** |
+| Pocket TTS `alba` | 4.35 (4.20) | 1.1 | 100 | 0.39 | |
+| Pocket TTS `vera` | 4.31 (4.14) | 1.1 | 130 | 0.53 | |
+| Pocket TTS `michael` | 4.24 (3.90) | 0.0 | 86 | 0.34 | Best male voice |
+| Pocket TTS `george` | 4.24 (3.65) | 0.0 | 112 | 0.43 | |
+| Pocket TTS `anna` | 4.19 (3.91) | 0.6 | 100 | 0.41 | |
+| Kokoro `af_heart` | 4.44 (4.36) | 1.1 | 2679 | 0.90 | First audio far too late |
+| Kokoro `af_bella` | 3.96 (3.68) | 1.1 | 3099 | 1.03 | Slower than real time |
+| Piper `libritts_r` | 4.20 (3.82) | 5.1 | 219 | 0.08 | |
+| Piper `alba` | 4.16 (3.82) | 2.8 | 342 | 0.11 | |
+| Piper `joe` | 4.12 (3.83) | 2.3 | 285 | 0.10 | |
+| Supertonic 3 | 4.11 (3.41) | 0.0 | 1218 | 0.37 | OpenRAIL licence, late first audio |
+
+`jane` also read 48 clips (16 sentences, three times each) from the voice file that ships. A recogniser wrote all of them correctly, apart from one
+"to morrow" and the American spelling of "kilometres". `jane` is speaker p339 of VCTK. Another Pocket voice only needs another `voice.bin` (3.7 MB).
 
 ## Owner voice
 
