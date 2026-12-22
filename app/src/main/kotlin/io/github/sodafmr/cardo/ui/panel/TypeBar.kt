@@ -27,6 +27,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isShiftPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -40,7 +46,7 @@ import io.github.sodafmr.cardo.ui.theme.Corners
 
 /**
  * Type to Cardo: a dark field with a send button, and the close button beside it. It takes focus when it
- * appears (so the keyboard opens) and submits on the send button or the keyboard's Send key. Blank text is ignored;
+ * appears (so the keyboard opens) and submits on the send button, the keyboard's Send key or Enter. Blank text is ignored;
  * the rest is trimmed.
  */
 @Composable
@@ -74,7 +80,16 @@ fun TypeBar(onSubmit: (String) -> Unit, onClose: () -> Unit, modifier: Modifier 
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Send),
                 keyboardActions = KeyboardActions(onSend = { submit() }),
                 maxLines = 4,
-                modifier = Modifier.weight(1f).focusRequester(focus).testTag(PanelTags.TYPE_FIELD),
+                modifier = Modifier
+                    .weight(1f)
+                    .focusRequester(focus)
+                    // A keyboard with real keys has no Send: its Enter sends, and with Shift it begins a line.
+                    .onPreviewKeyEvent { event ->
+                        val sends = event.key == Key.Enter && !event.isShiftPressed
+                        if (sends && event.type == KeyEventType.KeyDown) submit()
+                        sends
+                    }
+                    .testTag(PanelTags.TYPE_FIELD),
                 decorationBox = { field ->
                     Box(contentAlignment = Alignment.CenterStart) {
                         if (text.isEmpty()) Text(stringResource(R.string.panel_type_hint), style = PanelType.Body, color = PanelPalette.Secondary)

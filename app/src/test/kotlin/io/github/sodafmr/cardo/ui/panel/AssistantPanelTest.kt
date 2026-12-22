@@ -23,6 +23,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalGraphicsContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.click
@@ -34,8 +35,11 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.withKeyDown
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.height
 import androidx.core.graphics.createBitmap
@@ -258,6 +262,19 @@ class AssistantPanelTest {
         rule.onNodeWithTag(PanelTags.TYPE_FIELD).performTextInput("  hola  ")
         rule.onNodeWithTag(PanelTags.TYPE_FIELD).performImeAction()
         assertEquals(listOf("hola"), typed)
+    }
+
+    /** A keyboard with real keys has no Send. */
+    @Test
+    fun enterSubmitsAndShiftEnterBeginsALine() {
+        setPanel(PanelUiState(PanelPhase.Listening, typing = true))
+        val field = rule.onNodeWithTag(PanelTags.TYPE_FIELD)
+        field.performTextInput("hola")
+        field.performKeyInput { withKeyDown(Key.ShiftLeft) { pressKey(Key.Enter) } }
+        assertTrue(typed.isEmpty())
+        field.performTextInput("Cardo")
+        field.performKeyInput { pressKey(Key.Enter) }
+        assertEquals(listOf("hola\nCardo"), typed)
     }
 
     @Test
