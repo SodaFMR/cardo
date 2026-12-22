@@ -31,6 +31,7 @@ from cardo_nlu.evaluate import INFO_FILE, INPUT_NAMES, OUTPUT_NAMES, OnnxNlu, ma
 from cardo_nlu.model import Labels, NluModel
 from cardo_nlu.normalize import normalize
 from cardo_nlu.tokenizer import BASE_MODELS, MAX_TOKENS, TrimmedTokenizer, heldout_texts
+from cardo_nlu.train import MAX_THREADS
 
 OPSET = 17
 FLOAT_FILE = "model-float.onnx"
@@ -181,11 +182,9 @@ def export_run(run_dir: Path, out_dir: Path, data_dir: Path, golden_n: int = GOL
         "best_epoch",
         "dev_intent_acc",
         "dev_slot_em",
-        "dev_lang_acc",
     )
     info = {k: meta[k] for k in keys if k in meta} | {
-        "run": str(run_dir.resolve()),
-        "data": str(data_dir.resolve()),
+        "run": run_dir.name,
         "quantization": QUANTIZATION,
         "opset": OPSET,
         "size_bytes": (out_dir / "model.onnx").stat().st_size,
@@ -215,7 +214,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--tok", type=Path, default=Path("out/tok"), help="with --untrained: trimmed tokenizer dir")
     ap.add_argument("--float-embeddings", action="store_true", help="with --untrained: keep Gather tables float")
     args = ap.parse_args(argv)
-    torch.set_num_threads(min(12, torch.get_num_threads()))
+    torch.set_num_threads(min(MAX_THREADS, torch.get_num_threads()))
 
     if args.untrained:
         path = export_untrained(args.untrained, args.layers, args.tok, args.out, not args.float_embeddings)

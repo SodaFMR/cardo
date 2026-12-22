@@ -5,16 +5,17 @@ CLI (from ``ml/nlu``)::
     uv run python -m cardo_nlu.evaluate --model ../../models/nlu [--report ../../docs/benchmarks/nlu.md]
     uv run python -m cardo_nlu.evaluate --model out/export-e5 --latency-only
 
-Decoding is exactly the Kotlin runtime's (P2 contract), so the numbers are what the app will see:
+Decoding is exactly the Kotlin runtime's, so the numbers are what the app will see:
 normalize -> encode (tokenizer rebuilt from ``vocab.tsv`` alone) -> run -> intent = softmax top-1
 (+ top-3 alternatives); slots = per-token argmax, consecutive pieces of one type merge into a span,
-``B-`` starts a new span, span text = the ``normalized`` substring covering the pieces' offsets, trimmed;
-lang = argmax. Pieces past the 46-piece truncation carry no prediction. A slot exact-match means the
+``B-`` starts a new span, span text = the ``normalized`` substring covering the pieces' offsets, trimmed.
+Pieces past the 46-piece truncation carry no prediction. A slot exact-match means the
 predicted multiset of ``(type, text)`` equals the gold multiset (texts normalized).
 
-The report: per-language intent accuracy, slot exact-match and language accuracy on held-out; the ten
-most-confused intent pairs; the 30 worst examples; up to 30 language errors (predicted lang ≠ gold);
-host latency (p50/p95, 1 intra-op thread, 1 inter-op thread, sequential, 1,000 runs after warm-up, median
+The report: per-language intent accuracy and slot exact-match on held-out, also for sentences the model is
+sure about; the confusion between the three intents that answer questions; confident mistakes on commands
+that call, write to someone or delete; the weakest intents; the ten most-confused intent pairs; the 30 worst
+examples; host latency (p50/p95, 1 intra-op thread, 1 inter-op thread, sequential, 1,000 runs after warm-up, median
 of 3 rounds); model size; base model, licence and training data size (from ``model-info.json`` written by ``export``).
 """
 
@@ -38,8 +39,17 @@ from cardo_nlu.tokenizer import MAX_TOKENS, TrimmedTokenizer, write_tokenizer
 
 INFO_FILE = "model-info.json"
 INPUT_NAMES = ("input_ids", "attention_mask")
-OUTPUT_NAMES = ("intent_logits", "slot_logits", "lang_logits")
-TARGETS = {"intent_acc": 0.95, "slot_em": 0.90, "lang_acc": 0.99, "size_mb": 40.0, "p95_ms": 8.0}
+OUTPUT_NAMES = ("intent_logits", "slot_logits")
+TARGETS = {"intent_acc": 0.95, "slot_em": 0.90, "size_mb": 40.0, "p95_ms": 8.0}
+CONFIDENT = 0.85  # the app acts without asking from here on
+ASK = 0.50  # below this the app says it did not understand
+QUESTION_INTENTS = ("knowledge.query", "web.search", "out_of_scope")
+# Commands that reach another person or remove something.
+CONTACT_INTENTS = (
+    "call.contact", "call.number", "call.last", "call.control", "message.send", "message.reply", "email.compose",
+)  # fmt: skip
+DELETE_INTENTS = ("alarm.control", "timer.control", "calendar.control", "reminder.cancel")
+RECIPIENT_SLOTS = ("contact", "phone_number")
 LATENCY_TEXT = "pon una alarma para mañana a las siete y media"
 
 Slot = tuple[str, str]  # (type, normalized text)
@@ -115,7 +125,6 @@ class Prediction:
     confidence: float
     alternatives: list[tuple[str, float]]  # top 3 (incl. top-1)
     slots: list[Slot]
-    lang: str
 
 
 class OnnxNlu:
@@ -134,13 +143,12 @@ class OnnxNlu:
             "input_ids": np.asarray([enc.ids], np.int64),
             "attention_mask": np.asarray([enc.mask], np.int64),
         }
-        intent_logits, slot_logits, lang_logits = self.session.run(list(OUTPUT_NAMES), feed)
+        intent_logits, slot_logits = self.session.run(list(OUTPUT_NAMES), feed)
         probs = softmax(intent_logits[0])
         top = np.argsort(-probs, kind="stable")[:3]
         alternatives = [(self.labels.intents[i], float(probs[i])) for i in top]
         slots = decode_slots(slot_logits[0].argmax(-1).tolist(), enc.offsets, normalized, self.labels.slots)
-        lang = self.labels.langs[int(lang_logits[0].argmax())]
-        return Prediction(normalized, alternatives[0][0], alternatives[0][1], alternatives, slots, lang)
+        return Prediction(normalized, alternatives[0][0], alternatives[0][1], alternatives, slots)
 
 
 # ---------------------------------------------------------------- latency
@@ -190,19 +198,32 @@ class Result:
         return same_slots(self.pred.slots, self.gold)
 
     @property
-    def lang_ok(self) -> bool:
-        return self.pred.lang == self.example.lang
+    def confident(self) -> bool:
+        return self.pred.confidence >= CONFIDENT
+
+    @property
+    def risky_error(self) -> str | None:
+        """Why acting on this prediction would do harm: a risky command nobody asked for, or the right one
+        aimed at someone else. None when it would not, or when the app would ask first."""
+        if not self.confident or self.pred.intent not in CONTACT_INTENTS + DELETE_INTENTS:
+            return None
+        if not self.intent_ok:
+            return "wrong command"
+
+        def targets(slots: Sequence[Slot]) -> list[Slot]:
+            """Who is contacted; for a deletion every slot helps to choose what goes."""
+            return [s for s in slots if s[0] in RECIPIENT_SLOTS or self.pred.intent in DELETE_INTENTS]
+
+        return None if same_slots(targets(self.pred.slots), targets(self.gold)) else "wrong target"
 
     @property
     def badness(self) -> float:
-        """Ranks errors: confidently wrong intents first, then slot errors, then language errors."""
+        """Ranks errors: confidently wrong intents first, then slot errors."""
         score = 0.0
         if not self.intent_ok:
             score += 2.0 + self.pred.confidence
         if not self.slots_ok:
             score += 1.0
-        if not self.lang_ok:
-            score += 0.5
         return score
 
 
@@ -222,8 +243,34 @@ class Report:
             "n": n,
             "intent_acc": sum(r.intent_ok for r in rs) / n,
             "slot_em": sum(r.slots_ok for r in rs) / n,
-            "lang_acc": sum(r.lang_ok for r in rs) / n,
+            "acts": sum(r.confident for r in rs) / n,
+            "acts_acc": sum(r.intent_ok for r in rs if r.confident) / max(1, sum(r.confident for r in rs)),
+            "asks": sum(ASK <= r.pred.confidence < CONFIDENT for r in rs) / n,
         }
+
+    def question_confusion(self, lang: str) -> dict[str, Counter]:
+        """Gold question intent -> counts of what was predicted ("other" = any other intent)."""
+        table = {g: Counter() for g in QUESTION_INTENTS}
+        for r in self.results[lang]:
+            if r.example.intent in table:
+                table[r.example.intent][r.pred.intent if r.pred.intent in table else "other"] += 1
+        return table
+
+    def risky_errors(self) -> list[Result]:
+        bad = [r for r in self.all_results() if r.risky_error]
+        return sorted(bad, key=lambda r: (r.risky_error, r.example.lang, r.pred.normalized))
+
+    def weakest_intents(self, k: int = 12) -> list[tuple[str, str, int, float, float]]:
+        """(lang, intent, n, intent accuracy, slot exact-match), worst first."""
+        rows = []
+        for lang, rs in self.results.items():
+            groups: dict[str, list[Result]] = {}
+            for r in rs:
+                groups.setdefault(r.example.intent, []).append(r)
+            for intent, g in groups.items():
+                acc, em = sum(r.intent_ok for r in g) / len(g), sum(r.slots_ok for r in g) / len(g)
+                rows.append((lang, intent, len(g), acc, em))
+        return sorted(rows, key=lambda x: (x[3] + x[4], x[0], x[1]))[:k]
 
     def all_results(self) -> list[Result]:
         return [r for rs in self.results.values() for r in rs]
@@ -236,17 +283,13 @@ class Report:
         bad = [r for r in self.all_results() if r.badness > 0]
         return sorted(bad, key=lambda r: (-r.badness, r.example.lang, r.pred.normalized))[:k]
 
-    def lang_errors(self, k: int = 30) -> list[Result]:
-        bad = [r for r in self.all_results() if not r.lang_ok]
-        return sorted(bad, key=lambda r: (r.example.lang, r.pred.normalized))[:k]
-
     def passes(self) -> dict[str, bool]:
         out = {}
         for lang in self.results:
             m = self.metrics(lang)
             out[f"{lang} intent ≥ 95%"] = m["intent_acc"] >= TARGETS["intent_acc"]
             out[f"{lang} slot EM ≥ 90%"] = m["slot_em"] >= TARGETS["slot_em"]
-            out[f"{lang} lang ≥ 99%"] = m["lang_acc"] >= TARGETS["lang_acc"]
+        out["no confident mistake on risky commands"] = not self.risky_errors()
         out["size ≤ 40 MB"] = self.size_bytes <= TARGETS["size_mb"] * 1024 * 1024
         if self.p95_ms:
             out["p95 ≤ 8 ms"] = self.p95_ms <= TARGETS["p95_ms"]
@@ -256,7 +299,7 @@ class Report:
         info = self.info
         lines = ["# NLU model benchmark", ""]
         lines += [
-            f"Model dir: `{self.model_dir}`", "",
+            "Written by `python -m cardo_nlu.evaluate --report` (see `ml/nlu/README.md`).", "",
             "| | |", "|---|---|",
             f"| Base model | `{info.get('base', 'unknown')}` @ `{info.get('revision', '?')}` |",
             f"| Licence | {info.get('licence', 'unknown')} |",
@@ -271,16 +314,36 @@ class Report:
         lines += [
             "## Held-out accuracy",
             "",
-            "| Lang | n | Intent acc | Slot exact-match | Lang acc |",
-            "|---|---|---|---|---|",
+            f"Acts = confidence ≥ {CONFIDENT}, the app does it without asking; asks = between {ASK} and {CONFIDENT}.",
+            "",
+            "| Lang | n | Intent acc | Slot exact-match | Acts | Intent acc when it acts | Asks |",
+            "|---|---|---|---|---|---|---|",
         ]
         for lang in self.results:
             m = self.metrics(lang)
             lines.append(
-                f"| {lang} | {m['n']} | {_pct(m['intent_acc'])} | {_pct(m['slot_em'])} | {_pct(m['lang_acc'])} |"
+                f"| {lang} | {m['n']} | {_pct(m['intent_acc'])} | {_pct(m['slot_em'])} "
+                f"| {_pct(m['acts'])} | {_pct(m['acts_acc'])} | {_pct(m['asks'])} |"
             )
         lines += ["", "Targets: " + ", ".join(f"{k}: {'PASS' if v else 'FAIL'}" for k, v in self.passes().items()), ""]
-        lines += ["## Ten most-confused intent pairs", "", "| Gold | Predicted | Count |", "|---|---|---|"]
+        lines += ["## Questions: knowledge, web search or out of scope", ""]
+        lines += ["| Lang | Gold | " + " | ".join(QUESTION_INTENTS) + " | other |", "|---|---|---|---|---|---|"]
+        for lang in self.results:
+            for gold, row in self.question_confusion(lang).items():
+                cells = " | ".join(str(row[p]) for p in (*QUESTION_INTENTS, "other"))
+                lines.append(f"| {lang} | {gold} | {cells} |")
+        risky = self.risky_errors()
+        lines += ["", f"## Confident mistakes on commands that call, write or delete ({len(risky)})", ""]
+        lines += ["| Lang | Text | Gold | Predicted (conf) | Problem |", "|---|---|---|---|---|"]
+        lines += [
+            f"| {r.example.lang} | {_md(r.pred.normalized)} | {r.example.intent} {_md(_fmt_slots(r.gold))} "
+            f"| {r.pred.intent} ({r.pred.confidence:.2f}) {_md(_fmt_slots(r.pred.slots))} | {r.risky_error} |"
+            for r in risky
+        ]
+        lines += ["", "## Weakest intents", "", "| Lang | Intent | n | Intent acc | Slot exact-match |"]
+        lines += ["|---|---|---|---|---|"]
+        lines += [f"| {g} | {i} | {n} | {_pct(a)} | {_pct(e)} |" for g, i, n, a, e in self.weakest_intents()]
+        lines += ["", "## Ten most-confused intent pairs", "", "| Gold | Predicted | Count |", "|---|---|---|"]
         lines += [f"| {g} | {p} | {n} |" for g, p, n in self.confused_pairs()]
         lines += ["", "## 30 worst examples", ""]
         lines += [
@@ -290,17 +353,10 @@ class Report:
         for r in self.worst():
             mark = "" if r.intent_ok else " ✗"
             lines.append(
-                f"| {r.example.lang}{'' if r.lang_ok else ' (→' + r.pred.lang + ')'} | {_md(r.pred.normalized)} "
+                f"| {r.example.lang} | {_md(r.pred.normalized)} "
                 f"| {r.example.intent} | {r.pred.intent} ({r.pred.confidence:.2f}){mark} "
                 f"| {_md(_fmt_slots(r.gold))} | {_md(_fmt_slots(r.pred.slots))}{'' if r.slots_ok else ' ✗'} |"
             )
-        lang_errors = [r for r in self.all_results() if not r.lang_ok]
-        lines += ["", f"## Language errors ({len(lang_errors)}, up to 30 shown)", ""]
-        lines += ["| Gold lang | Predicted lang | Text | Gold intent | Predicted intent |", "|---|---|---|---|---|"]
-        lines += [
-            f"| {r.example.lang} | {r.pred.lang} | {_md(r.pred.normalized)} | {r.example.intent} | {r.pred.intent} |"
-            for r in self.lang_errors()
-        ]
         return "\n".join(lines) + "\n"
 
 

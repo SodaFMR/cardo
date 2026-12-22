@@ -18,10 +18,9 @@ def labels() -> Labels:
 
 
 def test_labels_follow_the_catalog(labels: Labels) -> None:
-    assert len(labels.intents) == 50
-    assert len(labels.slots) == 63
+    assert len(labels.intents) == 63
+    assert len(labels.slots) == 71
     assert labels.slots[0] == "O" and labels.slots[1].startswith("B-") and labels.slots[2].startswith("I-")
-    assert labels.langs == ["EN", "ES"]
     assert Labels.from_json(labels.to_json()) == labels
 
 
@@ -30,10 +29,9 @@ def test_forward_gives_contract_shapes(labels: Labels) -> None:
     ids = torch.tensor([[1, 10, 11, 2] + [0] * 44, [1, 12, 2] + [0] * 45])
     mask = (ids != 0).long()
     mask[:, 0] = 1
-    intent, slot, lang = model(ids, mask)
-    assert intent.shape == (2, 50)
-    assert slot.shape == (2, MAX_TOKENS, 63)
-    assert lang.shape == (2, 2)
+    intent, slot = model(ids, mask)
+    assert intent.shape == (2, 63)
+    assert slot.shape == (2, MAX_TOKENS, 71)
 
 
 def test_padding_does_not_change_the_prediction(labels: Labels) -> None:
@@ -45,26 +43,22 @@ def test_padding_does_not_change_the_prediction(labels: Labels) -> None:
     long = model(padded_ids, (padded_ids != 0).long())
     torch.testing.assert_close(short[0], long[0], atol=1e-5, rtol=1e-5)
     torch.testing.assert_close(short[1], long[1][:, :5], atol=1e-5, rtol=1e-5)
-    torch.testing.assert_close(short[2], long[2], atol=1e-5, rtol=1e-5)
 
 
 def test_joint_loss_ignores_unlabelled_tokens(labels: Labels) -> None:
     torch.manual_seed(0)
-    intent, slot, lang = torch.randn(2, 50), torch.randn(2, 48, 63), torch.randn(2, 2)
+    intent, slot = torch.randn(2, 63), torch.randn(2, 48, 71)
     y_slot = torch.full((2, 48), SLOT_IGNORE)
     y_slot[:, 1:3] = 0
-    loss = joint_loss(intent, slot, lang, torch.tensor([3, 4]), y_slot, torch.tensor([0, 1]))
+    loss = joint_loss(intent, slot, torch.tensor([3, 4]), y_slot)
     y_slot2 = y_slot.clone()
     slot2 = slot.clone()
     slot2[:, 10:] += 100.0  # unlabelled positions must not matter
-    loss2 = joint_loss(intent, slot2, lang, torch.tensor([3, 4]), y_slot2, torch.tensor([0, 1]))
+    loss2 = joint_loss(intent, slot2, torch.tensor([3, 4]), y_slot2)
     torch.testing.assert_close(loss, loss2)
     ce = torch.nn.functional.cross_entropy
-    expected = (
-        ce(intent, torch.tensor([3, 4]))
-        + ce(slot.reshape(-1, 63), y_slot.reshape(-1), ignore_index=SLOT_IGNORE)
-        + 0.2 * ce(lang, torch.tensor([0, 1]))
-    )
+    slot_loss = ce(slot.reshape(-1, 71), y_slot.reshape(-1), ignore_index=SLOT_IGNORE)
+    expected = ce(intent, torch.tensor([3, 4])) + slot_loss
     torch.testing.assert_close(loss, expected)
 
 

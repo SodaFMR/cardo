@@ -1,4 +1,4 @@
-"""Joint intent / slot / language model over a (trimmed, optionally truncated) BERT encoder.
+"""Joint intent / slot model over a (trimmed, optionally truncated) BERT encoder.
 
 Both candidate bases (``intfloat/multilingual-e5-small``, ``sentence-transformers/paraphrase-multilingual-
 MiniLM-L12-v2``) are ``BertModel`` encoders with the XLM-R vocabulary: absolute position embeddings
@@ -7,8 +7,9 @@ embedding matrix with the trimmed tokenizer's ``new_to_old`` (HF id space), so p
 ``forward`` passes explicit ``position_ids`` and zero ``token_type_ids``, so nothing depends on the pad
 id. ``layers=k`` keeps the bottom ``k`` encoder layers (latency budget, see ``export``).
 
-Heads: intent = masked mean pool -> dropout 0.1 -> linear; lang = masked mean pool -> linear;
-slot = per-token linear. Loss = CE(intent) + CE(slot, ignoring unlabelled tokens) + 0.2 * CE(lang).
+Heads: intent = masked mean pool -> dropout 0.1 -> linear; slot = per-token linear.
+Loss = CE(intent) + CE(slot, ignoring unlabelled tokens). One model serves both languages and is not told
+which one it reads; the app knows it from its settings.
 """
 
 import json
@@ -22,8 +23,6 @@ from cardo_nlu.catalog import Catalog
 from cardo_nlu.tokenizer import BASE_MODELS, PAD_ID
 
 SLOT_IGNORE = -100  # specials, padding and truncated pieces carry no slot label
-LANGS = ["EN", "ES"]
-LANG_LOSS_WEIGHT = 0.2
 HEAD_DROPOUT = 0.1
 
 
@@ -33,11 +32,10 @@ class Labels:
 
     intents: list[str]
     slots: list[str]
-    langs: list[str]
 
     @classmethod
     def from_catalog(cls, catalog: Catalog) -> "Labels":
-        return cls(list(catalog.intents), list(catalog.slot_tags), list(LANGS))
+        return cls(list(catalog.intents), list(catalog.slot_tags))
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), ensure_ascii=False, indent=1) + "\n"
@@ -45,7 +43,7 @@ class Labels:
     @classmethod
     def from_json(cls, text: str) -> "Labels":
         d = json.loads(text)
-        return cls(d["intents"], d["slots"], d["langs"])
+        return cls(d["intents"], d["slots"])
 
 
 def _encoder_config(config: BertConfig | dict) -> BertConfig:
@@ -78,7 +76,6 @@ class NluModel(nn.Module):
         self.dropout = nn.Dropout(HEAD_DROPOUT)
         self.intent_head = nn.Linear(hidden, len(labels.intents))
         self.slot_head = nn.Linear(hidden, len(labels.slots))
-        self.lang_head = nn.Linear(hidden, len(labels.langs))
 
     @property
     def encoder_config(self) -> dict:
@@ -94,11 +91,9 @@ class NluModel(nn.Module):
         return {k: v for k, v in self.encoder.config.to_dict().items() if k not in drop}
 
     def head_parameters(self) -> list[nn.Parameter]:
-        return [p for m in (self.intent_head, self.slot_head, self.lang_head) for p in m.parameters()]
+        return [p for m in (self.intent_head, self.slot_head) for p in m.parameters()]
 
-    def forward(
-        self, input_ids: torch.Tensor, attention_mask: torch.Tensor
-    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    def forward(self, input_ids: torch.Tensor, attention_mask: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
         seq = input_ids.shape[1]
         position_ids = torch.arange(seq, device=input_ids.device).unsqueeze(0).expand_as(input_ids)
         hidden = self.encoder(
@@ -109,7 +104,7 @@ class NluModel(nn.Module):
         ).last_hidden_state
         m = attention_mask.unsqueeze(-1).to(hidden.dtype)
         pooled = (hidden * m).sum(1) / m.sum(1).clamp(min=1.0)
-        return self.intent_head(self.dropout(pooled)), self.slot_head(hidden), self.lang_head(pooled)
+        return self.intent_head(self.dropout(pooled)), self.slot_head(hidden)
 
     @classmethod
     def from_base(cls, base_id: str, new_to_old: list[int], labels: Labels, layers: int | None = None) -> "NluModel":
@@ -135,13 +130,8 @@ class NluModel(nn.Module):
 
 
 def joint_loss(
-    intent_logits: torch.Tensor,
-    slot_logits: torch.Tensor,
-    lang_logits: torch.Tensor,
-    intent: torch.Tensor,
-    slots: torch.Tensor,
-    lang: torch.Tensor,
+    intent_logits: torch.Tensor, slot_logits: torch.Tensor, intent: torch.Tensor, slots: torch.Tensor
 ) -> torch.Tensor:
     ce = nn.functional.cross_entropy
     slot_loss = ce(slot_logits.reshape(-1, slot_logits.shape[-1]), slots.reshape(-1), ignore_index=SLOT_IGNORE)
-    return ce(intent_logits, intent) + slot_loss + LANG_LOSS_WEIGHT * ce(lang_logits, lang)
+    return ce(intent_logits, intent) + slot_loss

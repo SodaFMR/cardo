@@ -1,9 +1,9 @@
-"""Fine-tune the joint intent/slot/lang model on the generated data (CPU).
+"""Fine-tune the joint intent/slot model on the generated data (CPU).
 
 CLI (from ``ml/nlu``; CPU only)::
 
     CUDA_VISIBLE_DEVICES="" uv run python -m cardo_nlu.train --base <id> --data out/data --out out/run-<name> \
-        [--layers 3] [--epochs 6] [--resume]
+        [--layers 4] [--epochs 6] [--resume]
     # smoke: ... --limit-train 4000 --limit-dev 500 --max-steps 60 --epochs 1
 
 AdamW, lr 5e-5 for the encoder and 1e-3 for the heads, weight decay 0.01, linear warm-up (6% of the
@@ -14,7 +14,8 @@ only; the held-out set is never read here.
 
 Run dir: ``run.json`` (base, revision, licence, layers, encoder config, data sizes, best dev metrics),
 ``labels.json``, ``tok/`` (copy of the trimmed tokenizer), ``best.pt`` (best-epoch weights),
-``last.pt`` (weights + optimizer + scheduler + epoch, for ``--resume``), ``metrics.jsonl`` (one line per
+``last.pt`` (weights, optimizer, scheduler and position, every ``--save-every`` steps
+and after each epoch, for ``--resume``), ``metrics.jsonl`` (one line per
 epoch) and ``train.log`` (progress lines with examples/s and ETA).
 """
 
@@ -36,13 +37,13 @@ from cardo_nlu.evaluate import decode_slots, gold_slots, same_slots
 from cardo_nlu.model import SLOT_IGNORE, Labels, NluModel, joint_loss
 from cardo_nlu.tokenizer import BASE_MODELS, ID_MAP_FILE, MAX_TOKENS, MODEL_FILE, VOCAB_FILE, TrimmedTokenizer
 
-DEFAULT_LAYERS = 3  # R18: largest depth with int8 p95 <= 7.2 ms on the (loaded) host; see README
+DEFAULT_LAYERS = 4  # accuracy against latency, see README
 BATCH = 64
 LR_ENCODER = 5e-5
 LR_HEADS = 1e-3
 WEIGHT_DECAY = 0.01
 WARMUP_FRACTION = 0.06
-MAX_THREADS = 12
+MAX_THREADS = 8
 BUCKET_POOL = 50  # batches per length-sorting pool
 
 
@@ -80,7 +81,7 @@ def read_jsonl(path: Path, limit: int | None = None, seed: int = 0) -> list[dict
 
 
 class Encoded:
-    """Tensors for a list of generated rows (``words``/``tags``/``intent``/``lang``)."""
+    """Tensors for a list of generated rows (``words``/``tags``/``intent``)."""
 
     def __init__(self, rows: list[dict], tok: TrimmedTokenizer, labels: Labels):
         enc = [encode_example(tok, r["words"], r["tags"], labels) for r in rows]
@@ -89,7 +90,6 @@ class Encoded:
         self.mask = torch.tensor([e[1] for e in enc], dtype=torch.int8)
         self.slots = torch.tensor([e[2] for e in enc], dtype=torch.int16)
         self.intent = torch.tensor([labels.intents.index(r["intent"]) for r in rows])
-        self.lang = torch.tensor([labels.langs.index(r["lang"]) for r in rows])
 
     def __len__(self) -> int:
         return len(self.rows)
@@ -102,23 +102,21 @@ class Encoded:
             mask[:, :width].long(),
             self.slots[idx, :width].long(),
             self.intent[idx],
-            self.lang[idx],
         )
 
 
 @torch.no_grad()
 def dev_metrics(model: NluModel, dev: Encoded, tok: TrimmedTokenizer, labels: Labels) -> dict[str, float]:
-    """Dev intent accuracy, slot exact-match (runtime span decoding) and language accuracy."""
+    """Dev intent accuracy and slot exact-match (runtime span decoding)."""
     model.eval()
-    n_intent = n_slot = n_lang = 0
+    n_intent = n_slot = 0
     loss_sum = 0.0
     for start in range(0, len(dev), 256):
         idx = torch.arange(start, min(start + 256, len(dev)))
-        ids, mask, slots, intent, lang = dev.batch(idx)
-        il, sl, ll = model(ids, mask)
-        loss_sum += float(joint_loss(il, sl, ll, intent, slots, lang)) * len(idx)
+        ids, mask, slots, intent = dev.batch(idx)
+        il, sl = model(ids, mask)
+        loss_sum += float(joint_loss(il, sl, intent, slots)) * len(idx)
         n_intent += int((il.argmax(-1) == intent).sum())
-        n_lang += int((ll.argmax(-1) == lang).sum())
         tags = sl.argmax(-1).tolist()
         for j, i in enumerate(idx.tolist()):
             row = dev.rows[i]
@@ -132,7 +130,6 @@ def dev_metrics(model: NluModel, dev: Encoded, tok: TrimmedTokenizer, labels: La
         "dev_loss": loss_sum / n,
         "dev_intent_acc": n_intent / n,
         "dev_slot_em": n_slot / n,
-        "dev_lang_acc": n_lang / n,
     }
 
 
@@ -227,16 +224,17 @@ def train(args: argparse.Namespace) -> dict:
         "epochs_max": args.epochs,
         "seed": args.seed,
     }
-    start_epoch, best_key, bad_epochs = 1, None, 0
+    start_epoch, start_step, best_key, bad_epochs = 1, 0, None, 0
     if args.resume and (run / "last.pt").exists():
         ck = torch.load(run / "last.pt", map_location="cpu", weights_only=False)
         model.load_state_dict(ck["model"])
         optimizer.load_state_dict(ck["optimizer"])
         scheduler.load_state_dict(ck["scheduler"])
         torch.set_rng_state(ck["torch_rng"])
-        start_epoch, best_key, bad_epochs = ck["epoch"] + 1, ck["best_key"], ck["bad_epochs"]
+        start_epoch, start_step = ck["epoch"], ck["step"]  # the next step to run
+        best_key, bad_epochs = ck["best_key"], ck["bad_epochs"]
         meta = json.loads((run / "run.json").read_text(encoding="utf-8")) | {"resumed_at_epoch": start_epoch}
-        log(f"resumed after epoch {ck['epoch']} (best {best_key}, {bad_epochs} epochs without improvement)")
+        log(f"resumed at epoch {start_epoch} step {start_step} (best {best_key}, {bad_epochs} epochs without improvement)")
     else:
         save_run(run, model, labels, tok, meta)
 
@@ -244,6 +242,22 @@ def train(args: argparse.Namespace) -> dict:
         f"base {args.base} layers {meta['layers']} threads {torch.get_num_threads()} "
         f"steps/epoch {steps_per_epoch} epochs {args.epochs}"
     )
+
+    def checkpoint(epoch: int, step: int) -> None:
+        """Everything ``--resume`` needs to go on at ``step`` of ``epoch``; replaced atomically."""
+        state = {
+            "model": model.state_dict(),
+            "optimizer": optimizer.state_dict(),
+            "scheduler": scheduler.state_dict(),
+            "torch_rng": torch.get_rng_state(),
+            "epoch": epoch,
+            "step": step,
+            "best_key": best_key,
+            "bad_epochs": bad_epochs,
+        }
+        torch.save(state, run / "last.pt.tmp")
+        (run / "last.pt.tmp").replace(run / "last.pt")
+
     gen = torch.Generator().manual_seed(args.seed)
     for _ in range(1, start_epoch):  # keep the per-epoch shuffles identical across resumes
         epoch_batches(lengths, gen)
@@ -254,8 +268,10 @@ def train(args: argparse.Namespace) -> dict:
         batches = epoch_batches(lengths, gen)[:steps_per_epoch]
         t_epoch, seen, loss_ema = time.time(), 0, None
         for step, idx in enumerate(batches):
-            ids, mask, slots, intent, lang = train_set.batch(idx)
-            loss = joint_loss(*model(ids, mask), intent, slots, lang)
+            if step < start_step:
+                continue
+            ids, mask, slots, intent = train_set.batch(idx)
+            loss = joint_loss(*model(ids, mask), intent, slots)
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -273,40 +289,32 @@ def train(args: argparse.Namespace) -> dict:
                     f"epoch {epoch} step {step + 1}/{steps_per_epoch} loss {loss_ema:.4f} {rate:.0f} ex/s "
                     f"eta-epoch {_fmt_secs(left)} eta-max {_fmt_secs(left_all)}"
                 )
+            if (step + 1) % args.save_every == 0 and step + 1 < steps_per_epoch:
+                checkpoint(epoch, step + 1)
+        start_step = 0
         train_secs = time.time() - t_epoch
         m = dev_metrics(model, dev_set, tok, labels)
         key = [m["dev_intent_acc"], m["dev_slot_em"]]
         improved = best_key is None or key > best_key
-        record = {"epoch": epoch, "train_examples_per_sec": seen / train_secs, "train_secs": train_secs} | m
+        record = {"epoch": epoch, "train_examples_per_sec": seen / max(train_secs, 1e-9), "train_secs": train_secs} | m
         record["improved"] = improved
         with (run / "metrics.jsonl").open("a", encoding="utf-8") as f:
             f.write(json.dumps(record) + "\n")
         log("dev " + " ".join(f"{k} {v:.4f}" if isinstance(v, float) else f"{k} {v}" for k, v in record.items()))
         if improved:
             best_key, bad_epochs = key, 0
-            meta |= {"best_epoch": epoch} | {k: m[k] for k in ("dev_intent_acc", "dev_slot_em", "dev_lang_acc")}
+            meta |= {"best_epoch": epoch} | {k: m[k] for k in ("dev_intent_acc", "dev_slot_em")}
             save_run(run, model, labels, tok, meta)
         else:
             bad_epochs += 1
-        torch.save(
-            {
-                "model": model.state_dict(),
-                "optimizer": optimizer.state_dict(),
-                "scheduler": scheduler.state_dict(),
-                "torch_rng": torch.get_rng_state(),
-                "epoch": epoch,
-                "best_key": best_key,
-                "bad_epochs": bad_epochs,
-            },
-            run / "last.pt",
-        )
+        checkpoint(epoch + 1, 0)
     log(f"done; best epoch {meta.get('best_epoch')} dev intent {meta.get('dev_intent_acc')}")
     log_file.close()
     return meta
 
 
 def main(argv: list[str] | None = None) -> None:
-    ap = argparse.ArgumentParser(description="Train the joint intent/slot/lang NLU model (CPU).")
+    ap = argparse.ArgumentParser(description="Train the joint intent/slot NLU model (CPU).")
     ap.add_argument("--base", required=True, choices=sorted(BASE_MODELS))
     ap.add_argument("--data", type=Path, default=Path("out/data"))
     ap.add_argument("--tok", type=Path, default=Path("out/tok"))
@@ -318,6 +326,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--seed", type=int, default=13)
     ap.add_argument("--resume", action="store_true", help="continue from <out>/last.pt")
     ap.add_argument("--log-every", type=int, default=50)
+    ap.add_argument("--save-every", type=int, default=250, help="steps between checkpoints inside an epoch")
     ap.add_argument("--max-steps", type=int, help="cap steps per epoch (smoke runs)")
     ap.add_argument("--limit-train", type=int, help="random subset of train (smoke runs)")
     ap.add_argument("--limit-dev", type=int, help="random subset of dev (smoke runs)")

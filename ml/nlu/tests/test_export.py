@@ -61,16 +61,14 @@ def test_quantized_model_has_contract_names_and_shapes(tiny_export) -> None:
     ins = {i.name: (i.type, i.shape) for i in sess.get_inputs()}
     outs = {o.name: o.shape for o in sess.get_outputs()}
     assert ins == {"input_ids": ("tensor(int64)", [1, 48]), "attention_mask": ("tensor(int64)", [1, 48])}
-    assert outs == {"intent_logits": [1, 50], "slot_logits": [1, 48, 63], "lang_logits": [1, 2]}
+    assert outs == {"intent_logits": [1, 63], "slot_logits": [1, 48, 71]}
     assert ort.__version__ == "1.31.1"
     ids = np.zeros((1, MAX_TOKENS), np.int64)
     ids[0, :3] = [1, 5, 2]
     mask = (ids != 0).astype(np.int64)
     mask[0, 0] = 1
-    intent, slot, lang = sess.run(
-        ["intent_logits", "slot_logits", "lang_logits"], {"input_ids": ids, "attention_mask": mask}
-    )
-    assert intent.dtype == np.float32 and intent.shape == (1, 50) and slot.shape == (1, 48, 63) and lang.shape == (1, 2)
+    intent, slot = sess.run(["intent_logits", "slot_logits"], {"input_ids": ids, "attention_mask": mask})
+    assert intent.dtype == np.float32 and intent.shape == (1, 63) and slot.shape == (1, 48, 71)
 
 
 def test_float_export_matches_torch(tiny_export) -> None:
@@ -93,8 +91,8 @@ def test_artifact_files(tiny_export) -> None:
     assert [line.split("\t")[0] for line in vocab[:4]] == list(SPECIALS)
     assert all(len(line.split("\t")) == 2 for line in vocab)
     labels = json.loads((out / "labels.json").read_text(encoding="utf-8"))
-    assert list(labels) == ["intents", "slots", "langs"]
-    assert len(labels["intents"]) == 50 and len(labels["slots"]) == 63 and labels["langs"] == ["EN", "ES"]
+    assert list(labels) == ["intents", "slots"]
+    assert len(labels["intents"]) == 63 and len(labels["slots"]) == 71
     golden = [json.loads(line) for line in (out / "model-golden.jsonl").read_text(encoding="utf-8").splitlines()]
     assert len(golden) == 3
     nlu = OnnxNlu(out)
@@ -171,19 +169,47 @@ def test_gold_slots_and_multiset_match() -> None:
     assert not same_slots([("datetime", "a las 7")], gold)
 
 
-def test_report_lists_language_errors() -> None:
-    from cardo_nlu.evaluate import Prediction, Report, Result
+def _result(text: str, gold: str, pred: str, conf: float = 0.9, gold_slots=(), pred_slots=()):
+    from cardo_nlu.evaluate import Prediction, Result
     from cardo_nlu.example import Example
 
-    def result(text: str, gold_lang: str, pred_lang: str) -> Result:
-        words = normalize(text).split()
-        ex = Example(text, words, ["O"] * len(words), "cardo.yes", gold_lang)
-        pred = Prediction(normalize(text), "out_of_scope", 0.9, [("out_of_scope", 0.9)], [], pred_lang)
-        return Result(ex, pred, [])
+    words = normalize(text).split()
+    prediction = Prediction(normalize(text), pred, conf, [(pred, conf)], list(pred_slots))
+    return Result(Example(text, words, ["O"] * len(words), gold, "ES"), prediction, list(gold_slots))
 
-    report = Report(Path("x"), results={"ES": [result("vale", "ES", "ES"), result("okey dokey", "ES", "EN")]})
-    assert [r.pred.normalized for r in report.lang_errors()] == ["okey dokey"]
+
+def test_risky_errors_are_confident_wrong_commands_or_targets() -> None:
+    from cardo_nlu.evaluate import Report
+
+    ana, eva = ("contact", "ana"), ("contact", "eva")
+    rows = [
+        _result("vale", "cardo.yes", "call.last"),
+        _result("eso", "cardo.yes", "call.last", conf=0.6),  # the app asks first
+        _result("para", "cardo.cancel", "media.control"),  # wrong, but harmless
+        _result("llama a ana", "call.contact", "call.contact", gold_slots=[ana], pred_slots=[eva]),
+        _result("llama a eva", "call.contact", "call.contact", gold_slots=[eva], pred_slots=[eva]),
+    ]
+    report = Report(Path("x"), results={"ES": rows})
+    assert [(r.pred.normalized, r.risky_error) for r in report.risky_errors()] == [
+        ("llama a ana", "wrong target"),
+        ("vale", "wrong command"),
+    ]
+    assert not report.passes()["no confident mistake on risky commands"]
     md = report.markdown()
-    assert "## Language errors (1, up to 30 shown)" in md
-    assert "| ES | EN | okey dokey | cardo.yes | out_of_scope |" in md
-    assert "| ES | ES | vale |" not in md
+    assert "call, write or delete (2)" in md
+    assert report.metrics("ES")["asks"] == 0.2
+
+
+def test_question_confusion_counts_other_intents_together() -> None:
+    from cardo_nlu.evaluate import Report
+
+    rows = [
+        _result("quién es", "knowledge.query", "knowledge.query"),
+        _result("cómo se hace", "web.search", "knowledge.query"),
+        _result("cuéntame", "web.search", "chitchat.joke"),
+        _result("hola", "chitchat.greeting", "web.search"),
+    ]
+    table = Report(Path("x"), results={"ES": rows}).question_confusion("ES")
+    assert table["knowledge.query"] == {"knowledge.query": 1}
+    assert table["web.search"] == {"knowledge.query": 1, "other": 1}
+    assert not table["out_of_scope"]
