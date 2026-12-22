@@ -49,7 +49,7 @@ people and a phone. The false accepts are measured with real speech.
 - Calling somebody else, 24 voices for each sentence. "Oye Carlos" passed in 8, "Oye Carla" in 5 and "Oye Carmen" in 4, so the check of the
   words now refuses Carlos, Carla, Carmen, Carol, Carolina and Karen, which the recogniser writes well. The panel can still open for a
   moment. "Hey Carter" passes in 8 and "Hey Carl" in 6, because the recogniser writes those two names for "Hey Cardo" too. "Hoy cargo yo
-  con todo" also passes in 8. The other 14 English sentences and 12 Spanish ones never do, "Hey Siri" and "Oye Google" among them.
+  con todo" also passes in 8. The other 14 English sentences and 12 Spanish ones never do, the wake phrases of other assistants among them.
 - Most English voices cannot say "Oye Cardo". The recogniser understood none of 90 such clips, so the Spanish training speech comes from
   voices of Spanish, Basque, Italian, Portuguese and Romanian and from donated voices that were cloned, and every training phrase was checked.
 
