@@ -314,7 +314,7 @@ internal class PanelFormats(private val res: Resources, val locale: Locale, val 
         }
     }
 
-    /** "18°": the unit is the one of the country, and the spoken answer names it. */
+    /** "18°", without naming the unit. */
     fun degrees(value: Int): String = res.getString(R.string.degrees, value)
 
     fun numberLabel(label: NumberLabel): String = res.getString(

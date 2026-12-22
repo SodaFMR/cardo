@@ -2,6 +2,7 @@ package io.github.sodafmr.cardo.settings
 
 import io.github.sodafmr.cardo.actions.SearchEngine
 import io.github.sodafmr.cardo.brain.Lang
+import io.github.sodafmr.cardo.brain.schema.TemperatureUnit
 
 enum class ListeningMode { ALWAYS, SCREEN_ON_OR_CHARGING, CHARGING_ONLY, OFF }
 
@@ -27,6 +28,7 @@ val DefaultLockRules: Map<LockGroup, LockRule> = mapOf(
  * @param bareWakeWord also wake on "Cardo" alone, without "Hey" or "Oye".
  * @param onlyMyVoice answer the wake phrase only when the enrolled voice says it.
  * @param sendWithoutConfirming send a dictated message without reading it back first.
+ * @param temperatureUnit what the weather is told in; null is the one of the country of the phone.
  * @param musicApp the package of the app that plays music when none is named.
  */
 data class CardoPrefs(
@@ -48,6 +50,7 @@ data class CardoPrefs(
     val sendWithoutConfirming: Boolean = false,
     val calendarId: Long? = null,
     val searchEngine: SearchEngine = SearchEngine.DUCKDUCKGO,
+    val temperatureUnit: TemperatureUnit? = null,
     val homeCity: String? = null,
     val homeAddress: String? = null,
     val workAddress: String? = null,

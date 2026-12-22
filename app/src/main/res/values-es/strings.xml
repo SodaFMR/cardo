@@ -336,8 +336,8 @@
     <string name="settings_my_voice_title">Mi voz</string>
     <string name="settings_speech_title">Voz y sonidos</string>
     <string name="settings_mode_title">Modo</string>
-    <string name="settings_places_title">Lugares</string>
-    <string name="settings_places_body">Ciudad, casa y trabajo</string>
+    <string name="settings_places_title">Tiempo y lugares</string>
+    <string name="settings_places_body">Temperatura, ciudad y direcciones</string>
     <string name="settings_services_title">Aplicaciones y servicios</string>
     <string name="settings_services_body">Buscador, música y calendario</string>
     <string name="settings_messages_body">Lectura en voz alta y envío</string>
@@ -425,13 +425,15 @@
     <string name="settings_calendar_target">Añadir eventos a</string>
     <string name="settings_calendar_choose">Elige un calendario</string>
     <string name="settings_calendar_none">No hay calendarios en este móvil</string>
+    <string name="settings_temperature">Temperatura</string>
+    <string name="settings_temperature_body">Cardo muestra y dice el tiempo en esta unidad</string>
     <string name="settings_home_city">Ciudad de casa</string>
     <string name="settings_home_city_body">Para el tiempo</string>
     <string name="settings_home_address">Dirección de casa</string>
     <string name="settings_home_address_body">Para ir a casa</string>
     <string name="settings_work_address">Dirección del trabajo</string>
     <string name="settings_work_address_body">Para ir al trabajo</string>
-    <string name="settings_places_note">Se quedan en este móvil. Para consultar el tiempo Cardo envía la ciudad y no las direcciones. Cuando pides una ruta, pasa la dirección a tu aplicación de mapas.</string>
+    <string name="settings_places_note">Tus lugares se quedan en este móvil. Para consultar el tiempo Cardo envía la ciudad y no las direcciones. Cuando pides una ruta, pasa la dirección a tu aplicación de mapas.</string>
     <string name="settings_place_remove">Quitar</string>
     <string name="settings_place_too_long">Como máximo %1$d caracteres</string>
     <string name="settings_search_engine">Buscador</string>

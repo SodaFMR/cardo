@@ -24,21 +24,18 @@ import io.github.sodafmr.cardo.brain.schema.DayForecast
 import io.github.sodafmr.cardo.brain.schema.Sky
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
 import io.github.sodafmr.cardo.ui.theme.Space
-import kotlin.math.roundToInt
 
 /** Days shown before the card would outgrow the sheet. */
 private const val DAYS_SHOWN = 5
 
 /**
  * The weather of a place: the temperature now in large numerals with the sky beside it, then one row per day with the
- * sky, the chance of rain and the lowest and highest temperature. Degrees follow the country of the phone, as the
- * spoken answer does. The source is credited under the data.
+ * sky, the chance of rain and the lowest and highest temperature. The source is credited under the data.
  */
 @Composable
 fun WeatherCard(card: Card.Weather, modifier: Modifier = Modifier) {
     val formats = rememberPanelFormats()
-    val fahrenheit = formats.locale.country in FAHRENHEIT_COUNTRIES
-    fun degrees(celsius: Int) = formats.degrees(if (fahrenheit) (celsius * 9 / 5.0 + 32).roundToInt() else celsius)
+    fun degrees(celsius: Int) = formats.degrees(card.unit.from(celsius))
     val nowC = card.nowC
     val nowSky = card.nowSky
     PanelCard(modifier) {
@@ -82,9 +79,6 @@ private fun DayRow(day: DayForecast, formats: PanelFormats, degrees: (Int) -> St
 }
 
 private const val OPEN_METEO = "https://open-meteo.com/"
-
-/** The countries that read temperatures in Fahrenheit, the same list as the spoken answer. */
-private val FAHRENHEIT_COUNTRIES = setOf("US", "LR", "BS", "BZ", "KY", "PW", "FM", "MH")
 
 private val Sky.icon: ImageVector
     get() = when (this) {

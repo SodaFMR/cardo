@@ -17,11 +17,17 @@ import kotlin.random.Random
  * The speech text of every response is passed through [Formats.speakable], so it never carries emoji, symbols or
  * markdown whatever the user's own words (message bodies, names) contained.
  *
- * [region] is the country of the phone (ISO 3166), which decides between Celsius and Fahrenheit.
+ * [region] is the country of the phone (ISO 3166). It decides between kilometers and miles, and between Celsius and
+ * Fahrenheit while [temperatureUnit] is null, which means that the user has not chosen.
  */
-class ResponseWriter(private val clock: Clock, private val random: Random, region: () -> String = { Locale.getDefault().country }) {
+class ResponseWriter(
+    private val clock: Clock,
+    private val random: Random,
+    temperatureUnit: () -> TemperatureUnit? = { null },
+    region: () -> String = { Locale.getDefault().country },
+) {
     private val today: LocalDate get() = LocalDate.now(clock)
-    private val answers = Answers(this, clock, region)
+    private val answers = Answers(this, clock, region) { temperatureUnit() ?: TemperatureUnit.of(region()) }
 
     private fun t(key: String, lang: Lang, vararg args: String) = Phrasebook.get(key, lang, *args)
 

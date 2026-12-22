@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import android.util.Log
 import io.github.sodafmr.cardo.actions.SearchEngine
 import io.github.sodafmr.cardo.brain.Lang
+import io.github.sodafmr.cardo.brain.schema.TemperatureUnit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -39,6 +40,7 @@ private object Keys {
     const val HISTORY_ENABLED = "history_enabled"
     const val LOW_BATTERY_PAUSE = "low_battery_pause"
     const val SEARCH_ENGINE = "search_engine"
+    const val TEMPERATURE_UNIT = "temperature_unit"
     const val HOME_CITY = "home_city"
     const val HOME_ADDRESS = "home_address"
     const val WORK_ADDRESS = "work_address"
@@ -77,6 +79,7 @@ private fun Map<String, *>.toCardoPrefs(): CardoPrefs {
         historyEnabled = this[Keys.HISTORY_ENABLED] as? Boolean ?: d.historyEnabled,
         lowBatteryPause = this[Keys.LOW_BATTERY_PAUSE] as? Boolean ?: d.lowBatteryPause,
         searchEngine = enumOrNull<SearchEngine>(Keys.SEARCH_ENGINE) ?: d.searchEngine,
+        temperatureUnit = enumOrNull<TemperatureUnit>(Keys.TEMPERATURE_UNIT),
         homeCity = this[Keys.HOME_CITY] as? String,
         homeAddress = this[Keys.HOME_ADDRESS] as? String,
         workAddress = this[Keys.WORK_ADDRESS] as? String,
@@ -108,6 +111,7 @@ private fun SharedPreferences.Editor.write(p: CardoPrefs) {
     putBoolean(Keys.HISTORY_ENABLED, p.historyEnabled)
     putBoolean(Keys.LOW_BATTERY_PAUSE, p.lowBatteryPause)
     putString(Keys.SEARCH_ENGINE, p.searchEngine.name)
+    putString(Keys.TEMPERATURE_UNIT, p.temperatureUnit?.name)
     putString(Keys.HOME_CITY, p.homeCity)
     putString(Keys.HOME_ADDRESS, p.homeAddress)
     putString(Keys.WORK_ADDRESS, p.workAddress)

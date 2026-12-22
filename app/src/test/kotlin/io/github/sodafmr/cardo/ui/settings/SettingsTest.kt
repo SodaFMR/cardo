@@ -24,6 +24,7 @@ import io.github.sodafmr.cardo.actions.SearchEngine
 import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.brain.schema.CardoPage
 import io.github.sodafmr.cardo.brain.schema.CardoPermission
+import io.github.sodafmr.cardo.brain.schema.TemperatureUnit
 import io.github.sodafmr.cardo.net.NetMode
 import io.github.sodafmr.cardo.settings.CardoPrefs
 import io.github.sodafmr.cardo.settings.ListeningMode
@@ -194,6 +195,23 @@ class SettingsTest {
         show(SettingsPage.MODE) { copy(modes = setOf(NetMode.OFFLINE)) }
         for (mode in NetMode.entries) assertEquals(0, rule.onAllNodesWithTag(OnboardingTags.mode(mode)).fetchSemanticsNodes().size)
         rule.onNodeWithText(text(R.string.badge_no_internet)).assertExists()
+    }
+
+    @Test
+    fun theWeatherIsToldInTheUnitOfTheCountryUntilTheUserPicks() {
+        show(SettingsPage.PLACES)
+        rule.onNodeWithText("Fahrenheit").assertIsSelected() // the phone of the tests is from the United States
+        rule.onNodeWithText("Celsius").performClick()
+        settle()
+        assertEquals(TemperatureUnit.CELSIUS, host.prefs.temperatureUnit)
+        rule.onNodeWithText("Celsius").assertIsSelected()
+    }
+
+    @Test
+    fun theEditionWithoutInternetHasNoTemperatureToChoose() {
+        show(SettingsPage.PLACES) { copy(modes = setOf(NetMode.OFFLINE), mode = null) }
+        assertEquals(0, rule.onAllNodesWithTag(SettingsTags.TEMPERATURE).fetchSemanticsNodes().size)
+        rule.onNodeWithTag(SettingsTags.HOME_CITY).assertExists()
     }
 
     @Test

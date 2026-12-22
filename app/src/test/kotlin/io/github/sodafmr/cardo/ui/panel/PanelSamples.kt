@@ -15,6 +15,7 @@ import io.github.sodafmr.cardo.brain.schema.Recurrence
 import io.github.sodafmr.cardo.brain.schema.ReminderItem
 import io.github.sodafmr.cardo.brain.schema.Response
 import io.github.sodafmr.cardo.brain.schema.Sky
+import io.github.sodafmr.cardo.brain.schema.TemperatureUnit
 import io.github.sodafmr.cardo.brain.schema.TimerItem
 import io.github.sodafmr.cardo.brain.schema.UiAction
 import io.github.sodafmr.cardo.brain.schema.UntrustedText
@@ -182,6 +183,7 @@ internal object PanelSamples {
                         day(3, Sky.CLOUDY, 6, 15, null),
                         day(4, Sky.CLEAR, 4, 17, 0),
                     ),
+                    if (es) TemperatureUnit.CELSIUS else TemperatureUnit.FAHRENHEIT,
                 ),
             ),
             "Fact" to Sample(

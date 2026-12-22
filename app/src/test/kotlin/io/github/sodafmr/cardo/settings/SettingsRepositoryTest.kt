@@ -6,6 +6,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.sodafmr.cardo.actions.SearchEngine
 import io.github.sodafmr.cardo.brain.Lang
+import io.github.sodafmr.cardo.brain.schema.TemperatureUnit
 import java.util.concurrent.CopyOnWriteArrayList
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -50,6 +51,7 @@ class SettingsRepositoryTest {
         assertEquals(true, p.lowBatteryPause)
         assertEquals(SearchEngine.DUCKDUCKGO, p.searchEngine)
         assertEquals(false, p.sendWithoutConfirming)
+        assertNull(p.temperatureUnit)
         assertNull(p.homeCity)
         assertNull(p.homeAddress)
         assertNull(p.workAddress)
@@ -111,6 +113,7 @@ class SettingsRepositoryTest {
             lowBatteryPause = false,
             sendWithoutConfirming = true,
             searchEngine = SearchEngine.STARTPAGE,
+            temperatureUnit = TemperatureUnit.FAHRENHEIT,
             homeCity = "A Coruña",
             homeAddress = "Rúa Real 1, A Coruña",
             workAddress = "Calle Mayor 2, Madrid",
@@ -137,6 +140,10 @@ class SettingsRepositoryTest {
         for (e in SearchEngine.entries) {
             runBlocking { repo.update { it.copy(searchEngine = e) } }
             assertEquals(e, read().searchEngine)
+        }
+        for (u in TemperatureUnit.entries) {
+            runBlocking { repo.update { it.copy(temperatureUnit = u) } }
+            assertEquals(u, read().temperatureUnit)
         }
         for (f in VoiceFeedback.entries) {
             runBlocking { repo.update { it.copy(voiceFeedback = f) } }
@@ -179,6 +186,7 @@ class SettingsRepositoryTest {
             .putString("lang", "FR")
             .putString("search_engine", "ALTAVISTA")
             .putString("voice_feedback", "LOUD")
+            .putString("temperature_unit", "KELVIN")
             .putString("lock_CALLS", "MAYBE")
             .putString("lock_MESSAGES", "CONFIRM")
             .putString("lock_TELEPORT", "ALLOW")
@@ -190,6 +198,7 @@ class SettingsRepositoryTest {
         assertEquals(d.lang, p.lang)
         assertEquals(d.searchEngine, p.searchEngine)
         assertEquals(d.voiceFeedback, p.voiceFeedback)
+        assertNull(p.temperatureUnit)
         assertEquals(LockRule.ALLOW, p.lockRules.getValue(LockGroup.CALLS))
         assertEquals(LockRule.CONFIRM, p.lockRules.getValue(LockGroup.MESSAGES))
         assertEquals(LockGroup.entries.toSet(), p.lockRules.keys)
