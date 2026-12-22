@@ -85,15 +85,19 @@ uv run python -m cardo_nlu.evaluate --model out/probe/e5-L3 --latency-only
 
 - Model: encoder embeddings sliced with `out/tok/id_map.json` `new_to_old` (pad becomes id 0; both bases are
   `BertModel`s with absolute positions `0..T-1`), bottom `--layers` encoder layers kept. Heads: intent = masked
-  mean pool -> dropout 0.1 -> linear 63; slot = per token -> linear 71 (word-level BIO
-  on the first piece of a word, `I-<type>`/`O` on continuation pieces). Loss = CE(intent) + CE(slot).
+  mean pool -> dropout 0.1 -> linear 63; slot = per token -> linear 71. The first piece of a word decides its tag and
+  the graph copies it to the rest of the word (`B-x` becomes `I-x`), so a slot never ends inside a word and the app
+  can keep reading one tag per piece. Loss = CE(intent, label smoothing `--smoothing` 0.05) + CE(slot, first pieces only).
+  Smoothing makes wrong intents less certain, because the app acts without asking from 0.85.
 - Training: AdamW lr 5e-5 (heads 1e-3), batch 64, length-bucketed batches with dynamic padding, <= 6 epochs,
   early stop (patience 2) on dev intent accuracy (ties: dev slot exact-match). A progress line (examples/s, ETA)
   is printed and appended to `train.log` every `--log-every` steps; `--resume` continues from
   `last.pt`, which is written every `--save-every` steps (250) and after each epoch.
-  The held-out set is never read by training or export.
-- Depth: the full 12-layer encoder runs at p95 ~23-29 ms (int8, 1 thread, this host), far over the 8 ms budget,
-  so `--layers` defaults to 3 (the largest k with p95 <= 7.2 ms measured under the usual shared-host load).
+  The held-out sets are never read by training or export.
+- Held-out: the report covers `data/heldout/` and the smaller `data/heldout/second/`, written after the errors of an
+  earlier model on the first had been read. Compare models on both.
+- Depth: the full 12-layer encoder runs at p95 ~23-29 ms (int8, 1 thread, development machine), far over the 8 ms budget.
+  `--layers` defaults to 4, which measures p95 5.6 ms. `docs/benchmarks/nlu.md` has the figure of the model in use.
 - Export: `torch.onnx.export` (TorchScript exporter, opset 17, static `[1,48]`) -> `quantize_dynamic` QInt8
   (MatMul weights and the embedding Gather; int8 embeddings save ~25 MB). onnxruntime is pinned to 1.31.1, the
   version the app uses.
