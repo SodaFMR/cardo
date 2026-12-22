@@ -281,7 +281,8 @@ Numbers may be digits or words in every slot type ("7:30", "seven thirty", "siet
 - Same edges as `datetime`: "to", "until", "para" and "hasta" are outside, while "a las", "a la", "al" and "el" are in.
 - What says which alarm or event it is stays `datetime`; only the target is `new_datetime`. In "from 7 to 8" and
   "de las 7 a las 8" they are two spans.
-- An amount to shift by, when it is said with later, earlier, más tarde or antes, is one span with that word.
+- An amount to shift by is a `new_datetime` too, with later, earlier, más tarde or antes when they are said:
+  `retrasa la alarma media hora` → `media hora`.
 - Examples:
   - `move my 7 am alarm to 8` → datetime `7 am`, new_datetime `8`
   - `cambia la alarma de las 7 a las 8` → datetime `las 7`, new_datetime `a las 8`

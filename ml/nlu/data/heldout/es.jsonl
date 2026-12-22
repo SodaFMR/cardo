@@ -69,6 +69,13 @@
 {"text": "llama a mom", "intent": "call.contact", "slots": [{"type": "contact", "text": "mom"}]}
 {"text": "Haz una videollamada a mamá.", "intent": "call.contact", "slots": [{"type": "contact", "text": "mamá"}]}
 {"text": "empieza una videollamada con ana", "intent": "call.contact", "slots": [{"type": "contact", "text": "ana"}]}
+{"text": "llama a Ana por WhatsApp", "intent": "call.contact", "slots": [{"type": "contact", "text": "Ana"}, {"type": "messaging_app", "text": "WhatsApp"}]}
+{"text": "Llama a papá con Telegram.", "intent": "call.contact", "slots": [{"type": "contact", "text": "papá"}, {"type": "messaging_app", "text": "Telegram"}]}
+{"text": "hazle una llamada de whatsapp a Marcos", "intent": "call.contact", "slots": [{"type": "messaging_app", "text": "whatsapp"}, {"type": "contact", "text": "Marcos"}]}
+{"text": "videollamada con mi hermana", "intent": "call.contact", "slots": [{"type": "contact", "text": "hermana"}]}
+{"text": "llama por signal a Elena", "intent": "call.contact", "slots": [{"type": "messaging_app", "text": "signal"}, {"type": "contact", "text": "Elena"}]}
+{"text": "haz una videollamada por WhatsApp con los abuelos", "intent": "call.contact", "slots": [{"type": "messaging_app", "text": "WhatsApp"}, {"type": "contact", "text": "abuelos"}]}
+{"text": "eh llama a Rocío por wasap", "intent": "call.contact", "slots": [{"type": "contact", "text": "Rocío"}, {"type": "messaging_app", "text": "wasap"}]}
 {"text": "Llama al 612 345 678", "intent": "call.number", "slots": [{"type": "phone_number", "text": "612 345 678"}]}
 {"text": "llama al 612345678", "intent": "call.number", "slots": [{"type": "phone_number", "text": "612345678"}]}
 {"text": "Marca el 112", "intent": "call.number", "slots": [{"type": "phone_number", "text": "112"}]}
@@ -271,6 +278,76 @@
 {"text": "Eh, ¿me ha llamado alguien?", "intent": "call.history", "slots": []}
 {"text": "bueno enséñame las llamadas perdidas", "intent": "call.history", "slots": []}
 {"text": "pues muestra el registro de llamadas", "intent": "call.history", "slots": []}
+{"text": "ha llamado hoy Elena", "intent": "call.history", "slots": [{"type": "contact", "text": "Elena"}]}
+{"text": "cuándo me llamó Luis por última vez", "intent": "call.history", "slots": [{"type": "contact", "text": "Luis"}]}
+{"text": "enséñame las llamadas perdidas de mi jefa", "intent": "call.history", "slots": [{"type": "contact", "text": "jefa"}]}
+{"text": "¿tengo llamadas de Javier?", "intent": "call.history", "slots": [{"type": "contact", "text": "Javier"}]}
+{"text": "cuántas veces me ha llamado mi hermano", "intent": "call.history", "slots": [{"type": "contact", "text": "hermano"}]}
+{"text": "ha llamado alguien del colegio", "intent": "call.history", "slots": []}
+{"text": "a qué hora me llamó Nuria", "intent": "call.history", "slots": [{"type": "contact", "text": "Nuria"}]}
+{"text": "contesta el teléfono", "intent": "call.control", "slots": []}
+{"text": "Coge el teléfono.", "intent": "call.control", "slots": []}
+{"text": "cógelo", "intent": "call.control", "slots": []}
+{"text": "coge la llamada", "intent": "call.control", "slots": []}
+{"text": "Contesta la llamada, por favor.", "intent": "call.control", "slots": []}
+{"text": "descuelga", "intent": "call.control", "slots": []}
+{"text": "descuelga el teléfono", "intent": "call.control", "slots": []}
+{"text": "atiende la llamada", "intent": "call.control", "slots": []}
+{"text": "acepta la llamada", "intent": "call.control", "slots": []}
+{"text": "cuelga", "intent": "call.control", "slots": []}
+{"text": "Cuelga el teléfono.", "intent": "call.control", "slots": []}
+{"text": "cuelga la llamada", "intent": "call.control", "slots": []}
+{"text": "cuélgale", "intent": "call.control", "slots": []}
+{"text": "termina la llamada", "intent": "call.control", "slots": []}
+{"text": "finaliza la llamada", "intent": "call.control", "slots": []}
+{"text": "eh cuelga ya", "intent": "call.control", "slots": []}
+{"text": "corta la llamada", "intent": "call.control", "slots": []}
+{"text": "rechaza la llamada", "intent": "call.control", "slots": []}
+{"text": "Rechaza esta llamada.", "intent": "call.control", "slots": []}
+{"text": "recházala", "intent": "call.control", "slots": []}
+{"text": "no contestes", "intent": "call.control", "slots": []}
+{"text": "no lo cojas", "intent": "call.control", "slots": []}
+{"text": "no cojas el teléfono", "intent": "call.control", "slots": []}
+{"text": "ignora la llamada", "intent": "call.control", "slots": []}
+{"text": "ignora esa llamada", "intent": "call.control", "slots": []}
+{"text": "mándala al buzón de voz", "intent": "call.control", "slots": []}
+{"text": "manda la llamada al buzón", "intent": "call.control", "slots": []}
+{"text": "que salte el contestador", "intent": "call.control", "slots": []}
+{"text": "Pásala al buzón, que estoy ocupado.", "intent": "call.control", "slots": []}
+{"text": "ahora no puedo hablar, recházala", "intent": "call.control", "slots": []}
+{"text": "puedes coger el teléfono", "intent": "call.control", "slots": []}
+{"text": "me están llamando, cógelo", "intent": "call.control", "slots": []}
+{"text": "está sonando el teléfono, contesta tú", "intent": "call.control", "slots": []}
+{"text": "responde a la llamada", "intent": "call.control", "slots": []}
+{"text": "responde al teléfono", "intent": "call.control", "slots": []}
+{"text": "pues cógeme la llamada", "intent": "call.control", "slots": []}
+{"text": "coge la llamada en altavoz", "intent": "call.control", "slots": []}
+{"text": "voy conduciendo, coge la llamada", "intent": "call.control", "slots": []}
+{"text": "quiero contestar la llamada", "intent": "call.control", "slots": []}
+{"text": "no quiero coger esta llamada", "intent": "call.control", "slots": []}
+{"text": "a ver cuelga el teléfono", "intent": "call.control", "slots": []}
+{"text": "colgar", "intent": "call.control", "slots": []}
+{"text": "colgar la llamada", "intent": "call.control", "slots": []}
+{"text": "rechazar llamada", "intent": "call.control", "slots": []}
+{"text": "aceptar llamada entrante", "intent": "call.control", "slots": []}
+{"text": "contestar la llamada", "intent": "call.control", "slots": []}
+{"text": "contéstale, que es mi madre", "intent": "call.control", "slots": []}
+{"text": "no le cojas el teléfono", "intent": "call.control", "slots": []}
+{"text": "no respondas a esa llamada", "intent": "call.control", "slots": []}
+{"text": "no atiendas la llamada", "intent": "call.control", "slots": []}
+{"text": "ya hemos terminado, cuelga", "intent": "call.control", "slots": []}
+{"text": "acaba la llamada", "intent": "call.control", "slots": []}
+{"text": "pon fin a la llamada", "intent": "call.control", "slots": []}
+{"text": "déjalo sonar, no lo cojas", "intent": "call.control", "slots": []}
+{"text": "desvía la llamada al buzón", "intent": "call.control", "slots": []}
+{"text": "o sea cuelga que ya está", "intent": "call.control", "slots": []}
+{"text": "silencia esa llamada y mándala al buzón", "intent": "call.control", "slots": []}
+{"text": "venga coge el teléfono", "intent": "call.control", "slots": []}
+{"text": "dale a colgar", "intent": "call.control", "slots": []}
+{"text": "Finaliza esta llamada ahora.", "intent": "call.control", "slots": []}
+{"text": "sí, acepta la llamada", "intent": "call.control", "slots": []}
+{"text": "deniega la llamada", "intent": "call.control", "slots": []}
+{"text": "corta ya la llamada", "intent": "call.control", "slots": []}
 {"text": "Dile a Pedro que me llame cuando salga", "intent": "message.send", "slots": [{"type": "contact", "text": "Pedro"}, {"type": "message_body", "text": "me llame cuando salga"}]}
 {"text": "mándale un mensaje a Luis diciendo que llego tarde", "intent": "message.send", "slots": [{"type": "contact", "text": "Luis"}, {"type": "message_body", "text": "llego tarde"}]}
 {"text": "Escríbele a Marta por WhatsApp que ya estoy en casa", "intent": "message.send", "slots": [{"type": "contact", "text": "Marta"}, {"type": "messaging_app", "text": "WhatsApp"}, {"type": "message_body", "text": "ya estoy en casa"}]}
@@ -409,6 +486,15 @@
 {"text": "lee los mensajes que me han llegado", "intent": "message.read", "slots": []}
 {"text": "mensajes de Pedro", "intent": "message.read", "slots": [{"type": "contact", "text": "Pedro"}]}
 {"text": "léeme los messages nuevos", "intent": "message.read", "slots": []}
+{"text": "lee mis correos", "intent": "message.read", "slots": [{"type": "messaging_app", "text": "correos"}]}
+{"text": "¿Tengo correos nuevos?", "intent": "message.read", "slots": [{"type": "messaging_app", "text": "correos"}]}
+{"text": "mira mi bandeja de entrada", "intent": "message.read", "slots": [{"type": "messaging_app", "text": "bandeja de entrada"}]}
+{"text": "hay algún correo sin leer", "intent": "message.read", "slots": [{"type": "messaging_app", "text": "correo"}]}
+{"text": "léeme el último email de Marta", "intent": "message.read", "slots": [{"type": "messaging_app", "text": "email"}, {"type": "contact", "text": "Marta"}]}
+{"text": "me ha escrito un correo Pablo", "intent": "message.read", "slots": [{"type": "messaging_app", "text": "correo"}, {"type": "contact", "text": "Pablo"}]}
+{"text": "abre mi correo", "intent": "message.read", "slots": [{"type": "messaging_app", "text": "correo"}]}
+{"text": "eh qué correos me han llegado hoy", "intent": "message.read", "slots": [{"type": "messaging_app", "text": "correos"}]}
+{"text": "enséñame los emails sin leer", "intent": "message.read", "slots": [{"type": "messaging_app", "text": "emails"}]}
 {"text": "Contéstale que voy para allá", "intent": "message.reply", "slots": [{"type": "message_body", "text": "voy para allá"}]}
 {"text": "responde que sí", "intent": "message.reply", "slots": [{"type": "message_body", "text": "sí"}]}
 {"text": "Contesta diciendo que ahora no puedo", "intent": "message.reply", "slots": [{"type": "message_body", "text": "ahora no puedo"}]}
@@ -641,6 +727,37 @@
 {"text": "Repasa mis alarmas.", "intent": "alarm.show", "slots": []}
 {"text": "bueno ver alarmas", "intent": "alarm.show", "slots": []}
 {"text": "dime qué alarmas hay", "intent": "alarm.show", "slots": []}
+{"text": "dime las alarmas que tengo", "intent": "alarm.show", "slots": []}
+{"text": "qué alarmas he puesto", "intent": "alarm.show", "slots": []}
+{"text": "¿Hay alarmas puestas en este móvil?", "intent": "alarm.show", "slots": []}
+{"text": "quiero mirar la lista de alarmas", "intent": "alarm.show", "slots": []}
+{"text": "a qué horas tengo puestas las alarmas", "intent": "alarm.show", "slots": []}
+{"text": "léeme las alarmas", "intent": "alarm.show", "slots": []}
+{"text": "ve a mis alarmas", "intent": "alarm.show", "slots": []}
+{"text": "lista todas las alarmas", "intent": "alarm.show", "slots": []}
+{"text": "cuáles están encendidas de mis alarmas", "intent": "alarm.show", "slots": []}
+{"text": "Enséñame las alarmas, por favor.", "intent": "alarm.show", "slots": []}
+{"text": "eh cuántas alarmas hay", "intent": "alarm.show", "slots": []}
+{"text": "me gustaría ver todas mis alarmas", "intent": "alarm.show", "slots": []}
+{"text": "alarmas guardadas", "intent": "alarm.show", "slots": []}
+{"text": "tengo muchas alarmas puestas", "intent": "alarm.show", "slots": []}
+{"text": "dame una lista de mis alarmas", "intent": "alarm.show", "slots": []}
+{"text": "pues qué alarmas tengo activadas", "intent": "alarm.show", "slots": []}
+{"text": "llévame a las alarmas", "intent": "alarm.show", "slots": []}
+{"text": "alarmas por favor", "intent": "alarm.show", "slots": []}
+{"text": "me dices qué alarmas tengo", "intent": "alarm.show", "slots": []}
+{"text": "abre la lista de alarmas", "intent": "alarm.show", "slots": []}
+{"text": "puedo ver mis alarmas", "intent": "alarm.show", "slots": []}
+{"text": "dime todas las alarmas que hay", "intent": "alarm.show", "slots": []}
+{"text": "alguna alarma encendida", "intent": "alarm.show", "slots": []}
+{"text": "ver todas las alarmas", "intent": "alarm.show", "slots": []}
+{"text": "eh qué alarmas siguen activas", "intent": "alarm.show", "slots": []}
+{"text": "cómo está mi lista de alarmas", "intent": "alarm.show", "slots": []}
+{"text": "repasa las alarmas que tengo", "intent": "alarm.show", "slots": []}
+{"text": "échale un ojo a mis alarmas", "intent": "alarm.show", "slots": []}
+{"text": "sácame las alarmas", "intent": "alarm.show", "slots": []}
+{"text": "quiero saber qué alarmas tengo", "intent": "alarm.show", "slots": []}
+{"text": "mostrar alarmas", "intent": "alarm.show", "slots": []}
 {"text": "¿A qué hora es mi alarma de mañana temprano?", "intent": "alarm.next", "slots": []}
 {"text": "cuándo es mi próxima alarma", "intent": "alarm.next", "slots": []}
 {"text": "eh a qué hora es mi alarma", "intent": "alarm.next", "slots": []}
@@ -704,6 +821,11 @@
 {"text": "a qué hora es la alarma de hoy", "intent": "alarm.next", "slots": []}
 {"text": "¿Cuándo toca la siguiente alarma?", "intent": "alarm.next", "slots": []}
 {"text": "tengo la alarma programada", "intent": "alarm.next", "slots": []}
+{"text": "a qué hora me vas a despertar", "intent": "alarm.next", "slots": []}
+{"text": "seguro que está puesta la alarma", "intent": "alarm.next", "slots": []}
+{"text": "cuándo me tengo que levantar", "intent": "alarm.next", "slots": []}
+{"text": "qué alarma suena primero", "intent": "alarm.next", "slots": []}
+{"text": "a qué hora sonará el despertador mañana", "intent": "alarm.next", "slots": []}
 {"text": "¿Cancela mi alarma?", "intent": "alarm.control", "slots": []}
 {"text": "borra la alarma de las 7", "intent": "alarm.control", "slots": [{"type": "datetime", "text": "las 7"}]}
 {"text": "apaga la alarma", "intent": "alarm.control", "slots": []}
@@ -734,6 +856,46 @@
 {"text": "Borra mi alarma de despertarme.", "intent": "alarm.control", "slots": [{"type": "label", "text": "despertarme"}]}
 {"text": "quita todas las alarmas", "intent": "alarm.control", "slots": []}
 {"text": "¿Cancela las alarmas de este fin de semana?", "intent": "alarm.control", "slots": [{"type": "datetime", "text": "este fin de semana"}]}
+{"text": "posponer", "intent": "alarm.control", "slots": []}
+{"text": "Pospón la alarma.", "intent": "alarm.control", "slots": []}
+{"text": "pospónla diez minutos", "intent": "alarm.control", "slots": []}
+{"text": "cinco minutitos más", "intent": "alarm.control", "slots": []}
+{"text": "diez minutos más por favor", "intent": "alarm.control", "slots": []}
+{"text": "dame nueve minutos más", "intent": "alarm.control", "slots": []}
+{"text": "déjame dormir un poco más", "intent": "alarm.control", "slots": []}
+{"text": "déjame un ratito más en la cama", "intent": "alarm.control", "slots": []}
+{"text": "para la alarma", "intent": "alarm.control", "slots": []}
+{"text": "Apaga esa alarma, que ya estoy despierto.", "intent": "alarm.control", "slots": []}
+{"text": "vale ya me levanto, para la alarma", "intent": "alarm.control", "slots": []}
+{"text": "calla la alarma", "intent": "alarm.control", "slots": []}
+{"text": "silencia la alarma", "intent": "alarm.control", "slots": []}
+{"text": "activa mi alarma de las 7", "intent": "alarm.control", "slots": [{"type": "datetime", "text": "las 7"}]}
+{"text": "Vuelve a encender la alarma del gimnasio.", "intent": "alarm.control", "slots": [{"type": "label", "text": "gimnasio"}]}
+{"text": "activa la alarma del trabajo", "intent": "alarm.control", "slots": [{"type": "label", "text": "trabajo"}]}
+{"text": "reactiva la alarma de por la mañana", "intent": "alarm.control", "slots": [{"type": "datetime", "text": "por la mañana"}]}
+{"text": "mueve la alarma a las 8", "intent": "alarm.control", "slots": [{"type": "new_datetime", "text": "a las 8"}]}
+{"text": "pasa la alarma de las 6:30 a las 7", "intent": "alarm.control", "slots": [{"type": "datetime", "text": "las 6:30"}, {"type": "new_datetime", "text": "a las 7"}]}
+{"text": "cambia la alarma del trabajo a las seis y cuarto", "intent": "alarm.control", "slots": [{"type": "label", "text": "trabajo"}, {"type": "new_datetime", "text": "a las seis y cuarto"}]}
+{"text": "Cambia la alarma de las 7 a las siete y media.", "intent": "alarm.control", "slots": [{"type": "datetime", "text": "las 7"}, {"type": "new_datetime", "text": "a las siete y media"}]}
+{"text": "retrasa la alarma una hora", "intent": "alarm.control", "slots": [{"type": "new_datetime", "text": "una hora"}]}
+{"text": "retrasa mi alarma hasta las 9:15", "intent": "alarm.control", "slots": [{"type": "new_datetime", "text": "las 9:15"}]}
+{"text": "adelanta la alarma media hora", "intent": "alarm.control", "slots": [{"type": "new_datetime", "text": "media hora"}]}
+{"text": "pon la alarma de las 7:30 mejor a las 8", "intent": "alarm.control", "slots": [{"type": "datetime", "text": "las 7:30"}, {"type": "new_datetime", "text": "a las 8"}]}
+{"text": "puedes cambiar la alarma de mañana a las 6", "intent": "alarm.control", "slots": [{"type": "datetime", "text": "mañana"}, {"type": "new_datetime", "text": "a las 6"}]}
+{"text": "pues mueve mi alarma de las 7 a las 7:20", "intent": "alarm.control", "slots": [{"type": "datetime", "text": "las 7"}, {"type": "new_datetime", "text": "a las 7:20"}]}
+{"text": "adelanta el despertador a las 6", "intent": "alarm.control", "slots": [{"type": "new_datetime", "text": "a las 6"}]}
+{"text": "la alarma de la medicina ya no la necesito, bórrala", "intent": "alarm.control", "slots": [{"type": "label", "text": "medicina"}]}
+{"text": "quita la alarma del sábado", "intent": "alarm.control", "slots": [{"type": "datetime", "text": "sábado"}]}
+{"text": "borra la alarma que se llama cole", "intent": "alarm.control", "slots": [{"type": "label", "text": "cole"}]}
+{"text": "cancela las dos alarmas", "intent": "alarm.control", "slots": []}
+{"text": "apaga todas las alarmas del fin de semana", "intent": "alarm.control", "slots": [{"type": "datetime", "text": "fin de semana"}]}
+{"text": "eh quítame la alarma", "intent": "alarm.control", "slots": []}
+{"text": "desactiva el despertador de mañana", "intent": "alarm.control", "slots": [{"type": "datetime", "text": "mañana"}]}
+{"text": "elimina la alarma de las 5 de la mañana", "intent": "alarm.control", "slots": [{"type": "datetime", "text": "las 5 de la mañana"}]}
+{"text": "desactiva la alarma de yoga", "intent": "alarm.control", "slots": [{"type": "label", "text": "yoga"}]}
+{"text": "eh aplaza la alarma", "intent": "alarm.control", "slots": []}
+{"text": "quita la alarma de las siete menos cuarto", "intent": "alarm.control", "slots": [{"type": "datetime", "text": "las siete menos cuarto"}]}
+{"text": "mañana no madrugo, quita la alarma", "intent": "alarm.control", "slots": []}
 {"text": "Temporizador de siete minutos.", "intent": "timer.set", "slots": [{"type": "duration", "text": "siete minutos"}]}
 {"text": "pon un temporizador de 16 minutos para la tarta", "intent": "timer.set", "slots": [{"type": "duration", "text": "16 minutos"}, {"type": "label", "text": "tarta"}]}
 {"text": "eh pon un temporizador de 10 minutos", "intent": "timer.set", "slots": [{"type": "duration", "text": "10 minutos"}]}
@@ -834,6 +996,30 @@
 {"text": "cuánto tiempo falta para que suene", "intent": "timer.show", "slots": []}
 {"text": "tiempo restante", "intent": "timer.show", "slots": []}
 {"text": "cuánto falta en la cuenta atrás", "intent": "timer.show", "slots": []}
+{"text": "sigue en marcha el temporizador de la lavadora", "intent": "timer.show", "slots": [{"type": "label", "text": "lavadora"}]}
+{"text": "cuánto le queda al de la pizza", "intent": "timer.show", "slots": [{"type": "label", "text": "pizza"}]}
+{"text": "¿Qué le queda al temporizador de 20 minutos?", "intent": "timer.show", "slots": [{"type": "duration", "text": "20 minutos"}]}
+{"text": "cómo va el temporizador del té", "intent": "timer.show", "slots": [{"type": "label", "text": "té"}]}
+{"text": "mira el temporizador de cinco minutos", "intent": "timer.show", "slots": [{"type": "duration", "text": "cinco minutos"}]}
+{"text": "le queda mucho al temporizador", "intent": "timer.show", "slots": []}
+{"text": "cuándo termina el temporizador", "intent": "timer.show", "slots": []}
+{"text": "hay algún temporizador puesto", "intent": "timer.show", "slots": []}
+{"text": "siguen corriendo los temporizadores", "intent": "timer.show", "slots": []}
+{"text": "qué temporizadores tengo puestos", "intent": "timer.show", "slots": []}
+{"text": "cuántos minutos faltan", "intent": "timer.show", "slots": []}
+{"text": "ha terminado ya el temporizador", "intent": "timer.show", "slots": []}
+{"text": "cuánto le queda al temporizador del horno", "intent": "timer.show", "slots": [{"type": "label", "text": "horno"}]}
+{"text": "ver los temporizadores", "intent": "timer.show", "slots": []}
+{"text": "qué pasa con mi temporizador", "intent": "timer.show", "slots": []}
+{"text": "por dónde va el temporizador", "intent": "timer.show", "slots": []}
+{"text": "léeme mis temporizadores", "intent": "timer.show", "slots": []}
+{"text": "eh por cuánto va la cuenta atrás", "intent": "timer.show", "slots": []}
+{"text": "qué temporizadores están activos", "intent": "timer.show", "slots": []}
+{"text": "déjame ver el temporizador del arroz", "intent": "timer.show", "slots": [{"type": "label", "text": "arroz"}]}
+{"text": "me queda mucho de temporizador", "intent": "timer.show", "slots": []}
+{"text": "tiempo que le queda al de media hora", "intent": "timer.show", "slots": [{"type": "duration", "text": "media hora"}]}
+{"text": "abre los temporizadores", "intent": "timer.show", "slots": []}
+{"text": "cuánto falta para que pite el temporizador", "intent": "timer.show", "slots": []}
 {"text": "cancela el temporizador", "intent": "timer.control", "slots": []}
 {"text": "para el temporizador", "intent": "timer.control", "slots": []}
 {"text": "Pausa el temporizador.", "intent": "timer.control", "slots": []}
@@ -859,6 +1045,41 @@
 {"text": "Termina el temporizador.", "intent": "timer.control", "slots": []}
 {"text": "bueno elimina el temporizador", "intent": "timer.control", "slots": []}
 {"text": "Para mi temporizador porfa.", "intent": "timer.control", "slots": []}
+{"text": "añade 5 minutos al temporizador", "intent": "timer.control", "slots": [{"type": "duration", "text": "5 minutos"}]}
+{"text": "Añade otro minuto al temporizador.", "intent": "timer.control", "slots": [{"type": "duration", "text": "minuto"}]}
+{"text": "ponle dos minutos más al temporizador del huevo", "intent": "timer.control", "slots": [{"type": "duration", "text": "dos minutos"}, {"type": "label", "text": "huevo"}]}
+{"text": "dale diez minutos más al del asado", "intent": "timer.control", "slots": [{"type": "duration", "text": "diez minutos"}, {"type": "label", "text": "asado"}]}
+{"text": "alarga el temporizador de la lavadora 15 minutos", "intent": "timer.control", "slots": [{"type": "label", "text": "lavadora"}, {"type": "duration", "text": "15 minutos"}]}
+{"text": "súmale tres minutos al temporizador", "intent": "timer.control", "slots": [{"type": "duration", "text": "tres minutos"}]}
+{"text": "reanuda el temporizador", "intent": "timer.control", "slots": []}
+{"text": "sigue con el temporizador", "intent": "timer.control", "slots": []}
+{"text": "continúa el temporizador", "intent": "timer.control", "slots": []}
+{"text": "vuelve a poner en marcha el temporizador del té", "intent": "timer.control", "slots": [{"type": "label", "text": "té"}]}
+{"text": "congela el temporizador", "intent": "timer.control", "slots": []}
+{"text": "cambia el temporizador a 25 minutos", "intent": "timer.control", "slots": [{"type": "duration", "text": "25 minutos"}]}
+{"text": "deja el temporizador en media hora", "intent": "timer.control", "slots": [{"type": "duration", "text": "media hora"}]}
+{"text": "cancela el temporizador del pan", "intent": "timer.control", "slots": [{"type": "label", "text": "pan"}]}
+{"text": "para el temporizador de 5 minutos", "intent": "timer.control", "slots": [{"type": "duration", "text": "5 minutos"}]}
+{"text": "eh pausa el temporizador del entrenamiento", "intent": "timer.control", "slots": [{"type": "label", "text": "entrenamiento"}]}
+{"text": "Apaga el temporizador del horno.", "intent": "timer.control", "slots": [{"type": "label", "text": "horno"}]}
+{"text": "borra el temporizador de una hora", "intent": "timer.control", "slots": [{"type": "duration", "text": "una hora"}]}
+{"text": "ya no necesito el temporizador", "intent": "timer.control", "slots": []}
+{"text": "ese temporizador ya lo puedes parar", "intent": "timer.control", "slots": []}
+{"text": "la pasta ya está, para el temporizador", "intent": "timer.control", "slots": []}
+{"text": "quita todos los temporizadores", "intent": "timer.control", "slots": []}
+{"text": "elimina los dos temporizadores", "intent": "timer.control", "slots": []}
+{"text": "desactiva el temporizador del arroz", "intent": "timer.control", "slots": [{"type": "label", "text": "arroz"}]}
+{"text": "dale un poco más de tiempo al temporizador", "intent": "timer.control", "slots": []}
+{"text": "pues súbele 30 segundos al temporizador", "intent": "timer.control", "slots": [{"type": "duration", "text": "30 segundos"}]}
+{"text": "pon en pausa el temporizador", "intent": "timer.control", "slots": []}
+{"text": "deja de contar el tiempo del bizcocho, cancela ese temporizador", "intent": "timer.control", "slots": [{"type": "label", "text": "bizcocho"}]}
+{"text": "termina el temporizador de la siesta", "intent": "timer.control", "slots": [{"type": "label", "text": "siesta"}]}
+{"text": "quítale cinco minutos al temporizador", "intent": "timer.control", "slots": [{"type": "duration", "text": "cinco minutos"}]}
+{"text": "cancela la cuenta atrás de diez minutos", "intent": "timer.control", "slots": [{"type": "duration", "text": "diez minutos"}]}
+{"text": "para ya la cuenta atrás", "intent": "timer.control", "slots": []}
+{"text": "interrumpe el temporizador", "intent": "timer.control", "slots": []}
+{"text": "amplía el temporizador un cuarto de hora", "intent": "timer.control", "slots": [{"type": "duration", "text": "un cuarto de hora"}]}
+{"text": "anula el temporizador del filete", "intent": "timer.control", "slots": [{"type": "label", "text": "filete"}]}
 {"text": "Inicia el cronómetro de la clase.", "intent": "stopwatch.start", "slots": []}
 {"text": "inicia el cronómetro", "intent": "stopwatch.start", "slots": []}
 {"text": "eh empieza el cronómetro", "intent": "stopwatch.start", "slots": []}
@@ -1049,6 +1270,27 @@
 {"text": "recuérdame todos los domingos a las siete de la tarde que saque los contenedores y compruebe que el reciclaje está separado y la basura del jardín en el contenedor verde porque la recogida es temprano el lunes", "intent": "reminder.create", "slots": [{"type": "recurrence", "text": "todos los domingos"}, {"type": "datetime", "text": "a las siete de la tarde"}, {"type": "task", "text": "saque los contenedores y compruebe que el reciclaje está separado y la basura del jardín en el contenedor verde porque la recogida es temprano el lunes"}]}
 {"text": "o sea recuérdame el viernes a las cuatro y media que recoja la ropa de la tintorería y luego me pase por la farmacia a por las pastillas de la alergia y compre tomates y albahaca para la cena de esta noche con los vecinos", "intent": "reminder.create", "slots": [{"type": "datetime", "text": "el viernes a las cuatro y media"}, {"type": "task", "text": "recoja la ropa de la tintorería y luego me pase por la farmacia a por las pastillas de la alergia y compre tomates y albahaca para la cena de esta noche con los vecinos"}]}
 {"text": "recuérdame el lunes por la mañana que escriba al casero por el grifo que gotea en el baño y le pregunte cuándo puede venir alguien a arreglarlo", "intent": "reminder.create", "slots": [{"type": "datetime", "text": "el lunes por la mañana"}, {"type": "task", "text": "escriba al casero por el grifo que gotea en el baño y le pregunte cuándo puede venir alguien a arreglarlo"}]}
+{"text": "Añade leche a la lista de la compra", "intent": "reminder.create", "slots": [{"type": "task", "text": "leche"}, {"type": "list_name", "text": "compra"}]}
+{"text": "apunta pilas y bombillas en la lista de la compra", "intent": "reminder.create", "slots": [{"type": "task", "text": "pilas y bombillas"}, {"type": "list_name", "text": "compra"}]}
+{"text": "mete huevos en la lista del súper", "intent": "reminder.create", "slots": [{"type": "task", "text": "huevos"}, {"type": "list_name", "text": "súper"}]}
+{"text": "Añade pedir cita en el veterinario a mi lista de tareas.", "intent": "reminder.create", "slots": [{"type": "task", "text": "pedir cita en el veterinario"}, {"type": "list_name", "text": "tareas"}]}
+{"text": "pon pasta de dientes en la lista de la compra", "intent": "reminder.create", "slots": [{"type": "task", "text": "pasta de dientes"}, {"type": "list_name", "text": "compra"}]}
+{"text": "añade crema solar a la lista del viaje", "intent": "reminder.create", "slots": [{"type": "task", "text": "crema solar"}, {"type": "list_name", "text": "viaje"}]}
+{"text": "eh pon bolsas de basura en mi lista", "intent": "reminder.create", "slots": [{"type": "task", "text": "bolsas de basura"}]}
+{"text": "no queda café, apunta café en la lista de la compra", "intent": "reminder.create", "slots": [{"type": "task", "text": "café"}, {"type": "list_name", "text": "compra"}]}
+{"text": "añade arreglar la puerta a la lista de cosas de casa", "intent": "reminder.create", "slots": [{"type": "task", "text": "arreglar la puerta"}, {"type": "list_name", "text": "cosas de casa"}]}
+{"text": "recuérdame regar las plantas cuando llegue a casa", "intent": "reminder.create", "slots": [{"type": "task", "text": "regar las plantas"}, {"type": "trigger", "text": "llegue a casa"}]}
+{"text": "Cuando salga del trabajo recuérdame comprar pan.", "intent": "reminder.create", "slots": [{"type": "trigger", "text": "salga del trabajo"}, {"type": "task", "text": "comprar pan"}]}
+{"text": "en cuanto llegue a la oficina recuérdame imprimir el contrato", "intent": "reminder.create", "slots": [{"type": "trigger", "text": "llegue a la oficina"}, {"type": "task", "text": "imprimir el contrato"}]}
+{"text": "recuérdame mirar las ruedas cuando me suba al coche", "intent": "reminder.create", "slots": [{"type": "task", "text": "mirar las ruedas"}, {"type": "trigger", "text": "me suba al coche"}]}
+{"text": "recuérdame al salir de casa coger el paraguas", "intent": "reminder.create", "slots": [{"type": "trigger", "text": "salir de casa"}, {"type": "task", "text": "coger el paraguas"}]}
+{"text": "Recuérdame llamar al taller en cuanto esté en casa.", "intent": "reminder.create", "slots": [{"type": "task", "text": "llamar al taller"}, {"type": "trigger", "text": "esté en casa"}]}
+{"text": "la próxima vez que vaya al súper recuérdame comprar aceite", "intent": "reminder.create", "slots": [{"type": "trigger", "text": "vaya al súper"}, {"type": "task", "text": "comprar aceite"}]}
+{"text": "recuérdame devolverle el libro a Samuel cuando lo vea", "intent": "reminder.create", "slots": [{"type": "task", "text": "devolverle el libro a Samuel"}, {"type": "trigger", "text": "lo vea"}]}
+{"text": "cuando me baje del coche recuérdame coger la bolsa del maletero", "intent": "reminder.create", "slots": [{"type": "trigger", "text": "me baje del coche"}, {"type": "task", "text": "coger la bolsa del maletero"}]}
+{"text": "recuérdame comprar un regalo para Nora", "intent": "reminder.create", "slots": [{"type": "task", "text": "comprar un regalo para Nora"}]}
+{"text": "recuérdame lo de la multa", "intent": "reminder.create", "slots": [{"type": "task", "text": "la multa"}]}
+{"text": "que no se me olvide mandar el formulario", "intent": "reminder.create", "slots": [{"type": "task", "text": "mandar el formulario"}]}
 {"text": "¿Qué recordatorios tengo?", "intent": "reminder.list", "slots": []}
 {"text": "Eh, muéstrame mis recordatorios", "intent": "reminder.list", "slots": []}
 {"text": "lista mis recordatorios", "intent": "reminder.list", "slots": []}
@@ -1113,6 +1355,14 @@
 {"text": "bueno déjame oír mis recordatorios de mañana a las 9", "intent": "reminder.list", "slots": [{"type": "datetime", "text": "mañana a las 9"}]}
 {"text": "Mira si tengo recordatorios esta tarde", "intent": "reminder.list", "slots": [{"type": "datetime", "text": "esta tarde"}]}
 {"text": "Muestra los recordatorios del martes que viene", "intent": "reminder.list", "slots": [{"type": "datetime", "text": "martes que viene"}]}
+{"text": "qué hay en la lista de la compra", "intent": "reminder.list", "slots": [{"type": "list_name", "text": "compra"}]}
+{"text": "Enséñame la lista del súper.", "intent": "reminder.list", "slots": [{"type": "list_name", "text": "súper"}]}
+{"text": "lee mi lista de tareas", "intent": "reminder.list", "slots": [{"type": "list_name", "text": "tareas"}]}
+{"text": "abre la lista de la maleta", "intent": "reminder.list", "slots": [{"type": "list_name", "text": "maleta"}]}
+{"text": "tengo leche en la lista de la compra", "intent": "reminder.list", "slots": [{"type": "list_name", "text": "compra"}]}
+{"text": "qué me falta de la lista de la compra", "intent": "reminder.list", "slots": [{"type": "list_name", "text": "compra"}]}
+{"text": "eh déjame ver la lista del viaje", "intent": "reminder.list", "slots": [{"type": "list_name", "text": "viaje"}]}
+{"text": "qué hay en mi lista", "intent": "reminder.list", "slots": []}
 {"text": "Cancela el recordatorio de llamar a mamá", "intent": "reminder.cancel", "slots": [{"type": "task", "text": "llamar a mamá"}]}
 {"text": "eh borra el recordatorio del dentista", "intent": "reminder.cancel", "slots": [{"type": "task", "text": "dentista"}]}
 {"text": "Cancela mi recordatorio de las 5", "intent": "reminder.cancel", "slots": [{"type": "datetime", "text": "las 5"}]}
@@ -1175,6 +1425,14 @@
 {"text": "Cancela el próximo recordatorio", "intent": "reminder.cancel", "slots": []}
 {"text": "Borra el recordatorio de mover el coche", "intent": "reminder.cancel", "slots": [{"type": "task", "text": "mover el coche"}]}
 {"text": "bueno elimina el recordatorio de las diez de la noche", "intent": "reminder.cancel", "slots": [{"type": "datetime", "text": "las diez de la noche"}]}
+{"text": "quita la leche de la lista de la compra", "intent": "reminder.cancel", "slots": [{"type": "task", "text": "leche"}, {"type": "list_name", "text": "compra"}]}
+{"text": "Borra los huevos de la lista del súper.", "intent": "reminder.cancel", "slots": [{"type": "task", "text": "huevos"}, {"type": "list_name", "text": "súper"}]}
+{"text": "tacha las pilas de la lista", "intent": "reminder.cancel", "slots": [{"type": "task", "text": "pilas"}]}
+{"text": "marca pedir cita en el veterinario como hecho", "intent": "reminder.cancel", "slots": [{"type": "task", "text": "pedir cita en el veterinario"}]}
+{"text": "tacha bolsas de basura", "intent": "reminder.cancel", "slots": [{"type": "task", "text": "bolsas de basura"}]}
+{"text": "ya he pagado el alquiler", "intent": "reminder.cancel", "slots": [{"type": "task", "text": "pagado el alquiler"}]}
+{"text": "elimina crema solar de la lista del viaje", "intent": "reminder.cancel", "slots": [{"type": "task", "text": "crema solar"}, {"type": "list_name", "text": "viaje"}]}
+{"text": "eh ya he terminado la colada", "intent": "reminder.cancel", "slots": [{"type": "task", "text": "la colada"}]}
 {"text": "Apunta que el código del wifi es 4471", "intent": "note.create", "slots": [{"type": "note_text", "text": "el código del wifi es 4471"}]}
 {"text": "toma nota comprar leche huevos y pan", "intent": "note.create", "slots": [{"type": "note_text", "text": "comprar leche huevos y pan"}]}
 {"text": "Eh, anota que el vuelo de María aterriza a las 6:40", "intent": "note.create", "slots": [{"type": "note_text", "text": "el vuelo de María aterriza a las 6:40"}]}
@@ -1310,6 +1568,14 @@
 {"text": "¿Puedes sacar lo que apunté?", "intent": "note.show", "slots": []}
 {"text": "Enséñame el cuaderno de notas", "intent": "note.show", "slots": []}
 {"text": "abre mi bloc de notas", "intent": "note.show", "slots": []}
+{"text": "busca mi nota sobre la caldera", "intent": "note.show", "slots": [{"type": "search_query", "text": "caldera"}]}
+{"text": "Busca wifi en mis notas.", "intent": "note.show", "slots": [{"type": "search_query", "text": "wifi"}]}
+{"text": "qué apunté del seguro del coche", "intent": "note.show", "slots": [{"type": "search_query", "text": "seguro del coche"}]}
+{"text": "enséñame las notas sobre la receta de la abuela", "intent": "note.show", "slots": [{"type": "search_query", "text": "receta de la abuela"}]}
+{"text": "tengo alguna nota de colores de pintura", "intent": "note.show", "slots": [{"type": "search_query", "text": "colores de pintura"}]}
+{"text": "mira en mis notas el código del portal", "intent": "note.show", "slots": [{"type": "search_query", "text": "código del portal"}]}
+{"text": "léeme la nota de Lisboa", "intent": "note.show", "slots": [{"type": "search_query", "text": "Lisboa"}]}
+{"text": "eh saca mi nota del jardín", "intent": "note.show", "slots": [{"type": "search_query", "text": "jardín"}]}
 {"text": "Eh, agenda reunión con Juan el viernes a las 3", "intent": "calendar.create", "slots": [{"type": "event_title", "text": "reunión con Juan"}, {"type": "datetime", "text": "el viernes a las 3"}]}
 {"text": "añade comida con marta a mi calendario mañana a las 2 en oficina", "intent": "calendar.create", "slots": [{"type": "event_title", "text": "comida con marta"}, {"type": "datetime", "text": "mañana a las 2"}, {"type": "location", "text": "oficina"}]}
 {"text": "Pon cita con el dentista en mi calendario el martes que viene a las 10 de la mañana", "intent": "calendar.create", "slots": [{"type": "event_title", "text": "cita con el dentista"}, {"type": "datetime", "text": "el martes que viene a las 10 de la mañana"}]}
@@ -1442,6 +1708,140 @@
 {"text": "Este, ¿cuál es la agenda esta tarde?", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "esta tarde"}]}
 {"text": "Mmm, ¿qué tengo mañana?", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "mañana"}]}
 {"text": "ver calendario", "intent": "calendar.query", "slots": []}
+{"text": "cuándo es la cita del dentista", "intent": "calendar.query", "slots": [{"type": "event_title", "text": "dentista"}]}
+{"text": "a qué hora es la entrevista", "intent": "calendar.query", "slots": [{"type": "event_title", "text": "entrevista"}]}
+{"text": "¿Qué día es la función del cole?", "intent": "calendar.query", "slots": [{"type": "event_title", "text": "función del cole"}]}
+{"text": "cuándo tengo la reunión con Sandra", "intent": "calendar.query", "slots": [{"type": "event_title", "text": "reunión con Sandra"}]}
+{"text": "dónde es la comida con Omar", "intent": "calendar.query", "slots": [{"type": "event_title", "text": "comida con Omar"}]}
+{"text": "a qué hora sale mi vuelo", "intent": "calendar.query", "slots": [{"type": "event_title", "text": "vuelo"}]}
+{"text": "tengo yoga esta semana", "intent": "calendar.query", "slots": [{"type": "event_title", "text": "yoga"}, {"type": "datetime", "text": "esta semana"}]}
+{"text": "cuándo voy al fisio", "intent": "calendar.query", "slots": [{"type": "event_title", "text": "fisio"}]}
+{"text": "cuánto falta para mi próxima reunión", "intent": "calendar.query", "slots": []}
+{"text": "con quién es mi próxima reunión", "intent": "calendar.query", "slots": []}
+{"text": "eh cuándo es la reunión de presupuestos", "intent": "calendar.query", "slots": [{"type": "event_title", "text": "presupuestos"}]}
+{"text": "cancela la cita del dentista", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "dentista"}]}
+{"text": "Cancela la comida de equipo.", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "comida de equipo"}]}
+{"text": "cancela la reunión de mañana", "intent": "calendar.control", "slots": [{"type": "datetime", "text": "mañana"}]}
+{"text": "borra la reunión de las 3 de la tarde", "intent": "calendar.control", "slots": [{"type": "datetime", "text": "las 3 de la tarde"}]}
+{"text": "Mueve la reunión de las 2 a las 4.", "intent": "calendar.control", "slots": [{"type": "datetime", "text": "las 2"}, {"type": "new_datetime", "text": "a las 4"}]}
+{"text": "pasa la reunión de presupuestos al jueves", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "presupuestos"}, {"type": "new_datetime", "text": "al jueves"}]}
+{"text": "cambia la cita del dentista al martes que viene a las 10", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "dentista"}, {"type": "new_datetime", "text": "al martes que viene a las 10"}]}
+{"text": "Retrasa la reunión con Sandra a las cinco y media.", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "reunión con Sandra"}, {"type": "new_datetime", "text": "a las cinco y media"}]}
+{"text": "aplaza la entrevista hasta el lunes", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "entrevista"}, {"type": "new_datetime", "text": "el lunes"}]}
+{"text": "puedes mover la comida con Omar a la una y media", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "comida con Omar"}, {"type": "new_datetime", "text": "a la una y media"}]}
+{"text": "borra la función del cole del calendario", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "función del cole"}]}
+{"text": "quita yoga de la agenda", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "yoga"}]}
+{"text": "saca la barbacoa del calendario", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "barbacoa"}]}
+{"text": "anula la reunión de esta tarde", "intent": "calendar.control", "slots": [{"type": "datetime", "text": "esta tarde"}]}
+{"text": "cancela todo lo del viernes", "intent": "calendar.control", "slots": [{"type": "datetime", "text": "viernes"}]}
+{"text": "vacía mi agenda del miércoles", "intent": "calendar.control", "slots": [{"type": "datetime", "text": "miércoles"}]}
+{"text": "adelanta la cita del fisio a las 9", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "fisio"}, {"type": "new_datetime", "text": "a las 9"}]}
+{"text": "eh cambia la cita del veterinario al sábado por la mañana", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "veterinario"}, {"type": "new_datetime", "text": "al sábado por la mañana"}]}
+{"text": "no puedo ir al club de lectura, cancélalo", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "club de lectura"}]}
+{"text": "cancela el evento que acabo de crear", "intent": "calendar.control", "slots": []}
+{"text": "mueve mi próxima reunión a mañana", "intent": "calendar.control", "slots": [{"type": "new_datetime", "text": "a mañana"}]}
+{"text": "pasa la llamada de las 11 a las 12", "intent": "calendar.control", "slots": [{"type": "datetime", "text": "las 11"}, {"type": "new_datetime", "text": "a las 12"}]}
+{"text": "Cambia la reunión de hoy a la semana que viene.", "intent": "calendar.control", "slots": [{"type": "datetime", "text": "hoy"}, {"type": "new_datetime", "text": "a la semana que viene"}]}
+{"text": "quita la reunión de las cinco", "intent": "calendar.control", "slots": [{"type": "datetime", "text": "las cinco"}]}
+{"text": "elimina mi cita del día 14", "intent": "calendar.control", "slots": [{"type": "datetime", "text": "día 14"}]}
+{"text": "borra el evento de la reunión de padres", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "reunión de padres"}]}
+{"text": "cancela la cena con los García", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "cena con los García"}]}
+{"text": "cancela la peluquería de mañana", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "peluquería"}, {"type": "datetime", "text": "mañana"}]}
+{"text": "cambia las copas con Mía al viernes a las 8", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "copas con Mía"}, {"type": "new_datetime", "text": "al viernes a las 8"}]}
+{"text": "Quita la reunión de seguimiento de mi calendario.", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "seguimiento"}]}
+{"text": "mueve el evento del domingo al fin de semana siguiente", "intent": "calendar.control", "slots": [{"type": "datetime", "text": "domingo"}, {"type": "new_datetime", "text": "al fin de semana siguiente"}]}
+{"text": "retrasa la cita de las 4 a las cinco y cuarto", "intent": "calendar.control", "slots": [{"type": "datetime", "text": "las 4"}, {"type": "new_datetime", "text": "a las cinco y cuarto"}]}
+{"text": "pues cancela esa cita", "intent": "calendar.control", "slots": []}
+{"text": "han suspendido el concierto, quítalo del calendario", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "concierto"}]}
+{"text": "pasa la clase de conducir del martes al miércoles", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "clase de conducir"}, {"type": "datetime", "text": "martes"}, {"type": "new_datetime", "text": "al miércoles"}]}
+{"text": "cambia de día la revisión de la vista", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "revisión de la vista"}]}
+{"text": "cámbiame la hora de la peluquería", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "peluquería"}]}
+{"text": "por favor cancela mis citas de esta tarde", "intent": "calendar.control", "slots": [{"type": "datetime", "text": "esta tarde"}]}
+{"text": "borra las reuniones del jueves", "intent": "calendar.control", "slots": [{"type": "datetime", "text": "jueves"}]}
+{"text": "eh borra la cena del sábado", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "cena"}, {"type": "datetime", "text": "sábado"}]}
+{"text": "pasa el entrenamiento de fútbol a las 7 de la tarde", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "entrenamiento de fútbol"}, {"type": "new_datetime", "text": "a las 7 de la tarde"}]}
+{"text": "¿Puedes cancelar la llamada con el banco?", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "llamada con el banco"}]}
+{"text": "mueve la visita al piso una hora más tarde", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "visita al piso"}, {"type": "new_datetime", "text": "una hora más tarde"}]}
+{"text": "elimina el evento comida de cumpleaños del día 3", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "comida de cumpleaños"}, {"type": "datetime", "text": "día 3"}]}
+{"text": "cancela la reunión de equipo del lunes", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "reunión de equipo"}, {"type": "datetime", "text": "lunes"}]}
+{"text": "el fontanero no viene, borra la cita", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "fontanero"}]}
+{"text": "cambia la cita del médico a la tarde", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "médico"}, {"type": "new_datetime", "text": "a la tarde"}]}
+{"text": "quita el taller de la agenda", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "taller"}]}
+{"text": "cambia la clase de spinning de las 6 a las 7", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "clase de spinning"}, {"type": "datetime", "text": "las 6"}, {"type": "new_datetime", "text": "a las 7"}]}
+{"text": "cancela mi próxima cita", "intent": "calendar.control", "slots": []}
+{"text": "quita la visita de mamá del calendario", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "visita de mamá"}]}
+{"text": "pasa la cena romántica al sábado", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "cena romántica"}, {"type": "new_datetime", "text": "al sábado"}]}
+{"text": "tengo que mover la evaluación al mes que viene", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "evaluación"}, {"type": "new_datetime", "text": "al mes que viene"}]}
+{"text": "han cambiado el partido a las 8:45, actualiza la agenda", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "partido"}, {"type": "new_datetime", "text": "a las 8:45"}]}
+{"text": "cancela todas mis reuniones de hoy", "intent": "calendar.control", "slots": [{"type": "datetime", "text": "hoy"}]}
+{"text": "mueve la cita de las 10 a las 11", "intent": "calendar.control", "slots": [{"type": "datetime", "text": "las 10"}, {"type": "new_datetime", "text": "a las 11"}]}
+{"text": "borra ese evento", "intent": "calendar.control", "slots": []}
+{"text": "puedes retrasar la revisión de diseño al viernes por la mañana", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "revisión de diseño"}, {"type": "new_datetime", "text": "al viernes por la mañana"}]}
+{"text": "al final no hay cena con mis padres, cancélala", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "cena con mis padres"}]}
+{"text": "reprograma la tutoría para el lunes a las 4", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "tutoría"}, {"type": "new_datetime", "text": "el lunes a las 4"}]}
+{"text": "se ha anulado el seminario, bórralo del calendario", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "seminario"}]}
+{"text": "anula la cita con el notario", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "notario"}]}
+{"text": "desconvoca la reunión de las nueve", "intent": "calendar.control", "slots": [{"type": "datetime", "text": "las nueve"}]}
+{"text": "cuál es el número de Ana", "intent": "contact.query", "slots": [{"type": "contact", "text": "Ana"}]}
+{"text": "¿Cuál es el teléfono de Tomás?", "intent": "contact.query", "slots": [{"type": "contact", "text": "Tomás"}]}
+{"text": "dame el número de mi hermano", "intent": "contact.query", "slots": [{"type": "contact", "text": "hermano"}]}
+{"text": "cuál es el correo de Paula", "intent": "contact.query", "slots": [{"type": "contact", "text": "Paula"}]}
+{"text": "tengo el email de don Julián", "intent": "contact.query", "slots": [{"type": "contact", "text": "don Julián"}]}
+{"text": "busca el número de Laura", "intent": "contact.query", "slots": [{"type": "contact", "text": "Laura"}]}
+{"text": "dónde vive Marcos", "intent": "contact.query", "slots": [{"type": "contact", "text": "Marcos"}]}
+{"text": "¿Cuál es la dirección de mi hermana?", "intent": "contact.query", "slots": [{"type": "contact", "text": "hermana"}]}
+{"text": "cuándo es el cumpleaños de mi padre", "intent": "contact.query", "slots": [{"type": "contact", "text": "padre"}]}
+{"text": "cuándo cumple años Olivia", "intent": "contact.query", "slots": [{"type": "contact", "text": "Olivia"}]}
+{"text": "qué día es el cumple de mi jefe", "intent": "contact.query", "slots": [{"type": "contact", "text": "jefe"}]}
+{"text": "enséñame los datos del doctor Pérez", "intent": "contact.query", "slots": [{"type": "contact", "text": "doctor Pérez"}]}
+{"text": "abre el contacto de Emma", "intent": "contact.query", "slots": [{"type": "contact", "text": "Emma"}]}
+{"text": "búscame el número del fontanero", "intent": "contact.query", "slots": [{"type": "contact", "text": "fontanero"}]}
+{"text": "eh cuál es el teléfono del veterinario", "intent": "contact.query", "slots": [{"type": "contact", "text": "veterinario"}]}
+{"text": "dime la dirección de mi suegra", "intent": "contact.query", "slots": [{"type": "contact", "text": "suegra"}]}
+{"text": "léeme el móvil de Jaime", "intent": "contact.query", "slots": [{"type": "contact", "text": "Jaime"}]}
+{"text": "necesito el número del dentista", "intent": "contact.query", "slots": [{"type": "contact", "text": "dentista"}]}
+{"text": "tienes la dirección de Alicia", "intent": "contact.query", "slots": [{"type": "contact", "text": "Alicia"}]}
+{"text": "¿Me das el correo de Leo?", "intent": "contact.query", "slots": [{"type": "contact", "text": "Leo"}]}
+{"text": "saca a tío Roberto de mis contactos", "intent": "contact.query", "slots": [{"type": "contact", "text": "tío Roberto"}]}
+{"text": "muestra la ficha de Sandra", "intent": "contact.query", "slots": [{"type": "contact", "text": "Sandra"}]}
+{"text": "cuál es el correo de contabilidad", "intent": "contact.query", "slots": [{"type": "contact", "text": "contabilidad"}]}
+{"text": "qué número tengo de Nora", "intent": "contact.query", "slots": [{"type": "contact", "text": "Nora"}]}
+{"text": "pues dónde vive la tía Carmen", "intent": "contact.query", "slots": [{"type": "contact", "text": "tía Carmen"}]}
+{"text": "cuál era el número del casero", "intent": "contact.query", "slots": [{"type": "contact", "text": "casero"}]}
+{"text": "falta mucho para el cumple de Benito", "intent": "contact.query", "slots": [{"type": "contact", "text": "Benito"}]}
+{"text": "qué hay en la ficha de Mía", "intent": "contact.query", "slots": [{"type": "contact", "text": "Mía"}]}
+{"text": "dame los datos de contacto del colegio", "intent": "contact.query", "slots": [{"type": "contact", "text": "colegio"}]}
+{"text": "enséñame la dirección que tengo de Omar", "intent": "contact.query", "slots": [{"type": "contact", "text": "Omar"}]}
+{"text": "cuál es el teléfono del trabajo de mi mujer", "intent": "contact.query", "slots": [{"type": "contact", "text": "mujer"}]}
+{"text": "tengo algún correo guardado de Esteban", "intent": "contact.query", "slots": [{"type": "contact", "text": "Esteban"}]}
+{"text": "búscame el teléfono de la canguro", "intent": "contact.query", "slots": [{"type": "contact", "text": "canguro"}]}
+{"text": "cumpleaños de Cloe", "intent": "contact.query", "slots": [{"type": "contact", "text": "Cloe"}]}
+{"text": "teléfono de Daniel por favor", "intent": "contact.query", "slots": [{"type": "contact", "text": "Daniel"}]}
+{"text": "cuál es la dirección de la casa de mi prima", "intent": "contact.query", "slots": [{"type": "contact", "text": "prima"}]}
+{"text": "tenemos número del electricista", "intent": "contact.query", "slots": [{"type": "contact", "text": "electricista"}]}
+{"text": "ver el contacto de Víctor", "intent": "contact.query", "slots": [{"type": "contact", "text": "Víctor"}]}
+{"text": "cuándo nació la abuela", "intent": "contact.query", "slots": [{"type": "contact", "text": "abuela"}]}
+{"text": "muestra el número de Sofía", "intent": "contact.query", "slots": [{"type": "contact", "text": "Sofía"}]}
+{"text": "eh tengo teléfono de Yusuf", "intent": "contact.query", "slots": [{"type": "contact", "text": "Yusuf"}]}
+{"text": "cuál es la dirección particular de Raquel", "intent": "contact.query", "slots": [{"type": "contact", "text": "Raquel"}]}
+{"text": "pásame el correo de Pedro", "intent": "contact.query", "slots": [{"type": "contact", "text": "Pedro"}]}
+{"text": "busca en mis contactos a Fátima", "intent": "contact.query", "slots": [{"type": "contact", "text": "Fátima"}]}
+{"text": "cómo puedo localizar a Luis", "intent": "contact.query", "slots": [{"type": "contact", "text": "Luis"}]}
+{"text": "qué móvil tiene Amaya", "intent": "contact.query", "slots": [{"type": "contact", "text": "Amaya"}]}
+{"text": "¿Hay algún número de Carla del trabajo?", "intent": "contact.query", "slots": [{"type": "contact", "text": "Carla del trabajo"}]}
+{"text": "dame las señas del abuelo", "intent": "contact.query", "slots": [{"type": "contact", "text": "abuelo"}]}
+{"text": "qué número de móvil tiene Erik", "intent": "contact.query", "slots": [{"type": "contact", "text": "Erik"}]}
+{"text": "saca el teléfono del entrenador", "intent": "contact.query", "slots": [{"type": "contact", "text": "entrenador"}]}
+{"text": "dime cuándo es el cumpleaños de Julia", "intent": "contact.query", "slots": [{"type": "contact", "text": "Julia"}]}
+{"text": "quiero ver los datos de Nicolás", "intent": "contact.query", "slots": [{"type": "contact", "text": "Nicolás"}]}
+{"text": "cuál es la dirección postal de mi gestor", "intent": "contact.query", "slots": [{"type": "contact", "text": "gestor"}]}
+{"text": "mira el cumpleaños de Alba", "intent": "contact.query", "slots": [{"type": "contact", "text": "Alba"}]}
+{"text": "muéstrame el contacto de mi hijo", "intent": "contact.query", "slots": [{"type": "contact", "text": "hijo"}]}
+{"text": "tengo guardada la dirección de Quique", "intent": "contact.query", "slots": [{"type": "contact", "text": "Quique"}]}
+{"text": "eh correo electrónico de Zoe", "intent": "contact.query", "slots": [{"type": "contact", "text": "Zoe"}]}
+{"text": "cuál es el número de mi médico", "intent": "contact.query", "slots": [{"type": "contact", "text": "médico"}]}
+{"text": "cuándo es el cumple de mi sobrino", "intent": "contact.query", "slots": [{"type": "contact", "text": "sobrino"}]}
+{"text": "recuérdame cuál es el número de Pablo", "intent": "contact.query", "slots": [{"type": "contact", "text": "Pablo"}]}
 {"text": "Abre mi calendario", "intent": "app.open", "slots": [{"type": "app_name", "text": "calendario"}]}
 {"text": "abre whatsapp", "intent": "app.open", "slots": [{"type": "app_name", "text": "whatsapp"}]}
 {"text": "Abre spotify.", "intent": "app.open", "slots": [{"type": "app_name", "text": "spotify"}]}
@@ -2093,6 +2493,14 @@
 {"text": "detén la reproducción", "intent": "media.control", "slots": [{"type": "media_action", "text": "detén"}]}
 {"text": "reanuda la reproducción", "intent": "media.control", "slots": [{"type": "media_action", "text": "reanuda"}]}
 {"text": "anterior canción", "intent": "media.control", "slots": [{"type": "media_action", "text": "anterior"}]}
+{"text": "avanza 30 segundos", "intent": "media.control", "slots": [{"type": "media_action", "text": "avanza"}, {"type": "duration", "text": "30 segundos"}]}
+{"text": "retrocede 15 segundos", "intent": "media.control", "slots": [{"type": "media_action", "text": "retrocede"}, {"type": "duration", "text": "15 segundos"}]}
+{"text": "rebobina", "intent": "media.control", "slots": [{"type": "media_action", "text": "rebobina"}]}
+{"text": "Adelanta dos minutos.", "intent": "media.control", "slots": [{"type": "media_action", "text": "Adelanta"}, {"type": "duration", "text": "dos minutos"}]}
+{"text": "rebobina diez segundos", "intent": "media.control", "slots": [{"type": "media_action", "text": "rebobina"}, {"type": "duration", "text": "diez segundos"}]}
+{"text": "salta un minuto hacia delante", "intent": "media.control", "slots": [{"type": "media_action", "text": "salta"}, {"type": "duration", "text": "un minuto"}]}
+{"text": "eh vuelve 20 segundos atrás", "intent": "media.control", "slots": [{"type": "media_action", "text": "vuelve"}, {"type": "duration", "text": "20 segundos"}]}
+{"text": "adelanta un poco", "intent": "media.control", "slots": [{"type": "media_action", "text": "adelanta"}]}
 {"text": "Pon música.", "intent": "media.play", "slots": []}
 {"text": "pon algo de música", "intent": "media.play", "slots": []}
 {"text": "ponme música", "intent": "media.play", "slots": []}
@@ -2155,6 +2563,67 @@
 {"text": "reproduce el disco Abbey Road", "intent": "media.play", "slots": [{"type": "media_query", "text": "disco abbey road"}]}
 {"text": "reproduce lo nuevo de Aitana", "intent": "media.play", "slots": [{"type": "media_query", "text": "nuevo de aitana"}]}
 {"text": "ponme música para estudiar", "intent": "media.play", "slots": [{"type": "media_query", "text": "música para estudiar"}]}
+{"text": "qué está sonando", "intent": "media.now", "slots": []}
+{"text": "¿Qué canción es esta?", "intent": "media.now", "slots": []}
+{"text": "quién canta esto", "intent": "media.now", "slots": []}
+{"text": "cómo se llama esta canción", "intent": "media.now", "slots": []}
+{"text": "de quién es esta canción", "intent": "media.now", "slots": []}
+{"text": "qué tema es este", "intent": "media.now", "slots": []}
+{"text": "eh qué estoy escuchando", "intent": "media.now", "slots": []}
+{"text": "cuál es el nombre de esta canción", "intent": "media.now", "slots": []}
+{"text": "¿De qué disco es esto?", "intent": "media.now", "slots": []}
+{"text": "qué canción suena ahora", "intent": "media.now", "slots": []}
+{"text": "quién canta", "intent": "media.now", "slots": []}
+{"text": "dime qué está sonando", "intent": "media.now", "slots": []}
+{"text": "qué melodía es esta", "intent": "media.now", "slots": []}
+{"text": "conoces esta canción", "intent": "media.now", "slots": []}
+{"text": "dime el título de esta canción", "intent": "media.now", "slots": []}
+{"text": "cuál es el título de este tema", "intent": "media.now", "slots": []}
+{"text": "¿Quién es el artista?", "intent": "media.now", "slots": []}
+{"text": "qué grupo es este", "intent": "media.now", "slots": []}
+{"text": "qué música es esta", "intent": "media.now", "slots": []}
+{"text": "pues qué canción está sonando", "intent": "media.now", "slots": []}
+{"text": "qué estamos escuchando", "intent": "media.now", "slots": []}
+{"text": "me puedes decir el nombre de la canción que suena", "intent": "media.now", "slots": []}
+{"text": "qué suena ahora mismo", "intent": "media.now", "slots": []}
+{"text": "quién toca esto", "intent": "media.now", "slots": []}
+{"text": "quién es este cantante", "intent": "media.now", "slots": []}
+{"text": "me gusta esto, qué es", "intent": "media.now", "slots": []}
+{"text": "o sea cómo se llama este tema", "intent": "media.now", "slots": []}
+{"text": "qué podcast es este", "intent": "media.now", "slots": []}
+{"text": "qué episodio estoy escuchando", "intent": "media.now", "slots": []}
+{"text": "cómo se llama esta", "intent": "media.now", "slots": []}
+{"text": "esto es de Estopa", "intent": "media.now", "slots": []}
+{"text": "oye qué canción es esta", "intent": "media.now", "slots": []}
+{"text": "¿Qué se está reproduciendo?", "intent": "media.now", "slots": []}
+{"text": "identifica lo que suena", "intent": "media.now", "slots": []}
+{"text": "nombre de la canción", "intent": "media.now", "slots": []}
+{"text": "cuál es la canción actual", "intent": "media.now", "slots": []}
+{"text": "quién ha hecho esta canción", "intent": "media.now", "slots": []}
+{"text": "esta canción de quién es", "intent": "media.now", "slots": []}
+{"text": "me dices quién canta esto", "intent": "media.now", "slots": []}
+{"text": "artista y título de esto", "intent": "media.now", "slots": []}
+{"text": "eh nombre de esta canción por favor", "intent": "media.now", "slots": []}
+{"text": "cuál es la canción que está puesta", "intent": "media.now", "slots": []}
+{"text": "y esta quién la canta", "intent": "media.now", "slots": []}
+{"text": "dime el artista", "intent": "media.now", "slots": []}
+{"text": "enséñame lo que está sonando", "intent": "media.now", "slots": []}
+{"text": "qué álbum estoy escuchando", "intent": "media.now", "slots": []}
+{"text": "qué es eso que suena en el móvil", "intent": "media.now", "slots": []}
+{"text": "que cancion es esta", "intent": "media.now", "slots": []}
+{"text": "quién interpreta esta canción", "intent": "media.now", "slots": []}
+{"text": "dame el nombre del tema", "intent": "media.now", "slots": []}
+{"text": "qué tema es el que suena", "intent": "media.now", "slots": []}
+{"text": "qué está sonando en Spotify", "intent": "media.now", "slots": []}
+{"text": "ay me encanta, quién es", "intent": "media.now", "slots": []}
+{"text": "cómo se llama el grupo que suena", "intent": "media.now", "slots": []}
+{"text": "quién es la que canta", "intent": "media.now", "slots": []}
+{"text": "qué versión de la canción es esta", "intent": "media.now", "slots": []}
+{"text": "el título de esta canción por favor", "intent": "media.now", "slots": []}
+{"text": "qué emisora es esta", "intent": "media.now", "slots": []}
+{"text": "sabes quién canta esta", "intent": "media.now", "slots": []}
+{"text": "cómo se titula lo que suena", "intent": "media.now", "slots": []}
+{"text": "qué es lo que está puesto de fondo", "intent": "media.now", "slots": []}
 {"text": "¿Qué hora es?", "intent": "info.time", "slots": []}
 {"text": "La hora.", "intent": "info.time", "slots": []}
 {"text": "dime la hora", "intent": "info.time", "slots": []}
@@ -2287,7 +2756,76 @@
 {"text": "¿Cuántos días faltan para navidad?", "intent": "info.date", "slots": [{"type": "datetime", "text": "navidad"}]}
 {"text": "cuántos días faltan para mi cumpleaños", "intent": "info.date", "slots": [{"type": "datetime", "text": "mi cumpleaños"}]}
 {"text": "cuántas semanas faltan para el verano", "intent": "info.date", "slots": [{"type": "datetime", "text": "el verano"}]}
+{"text": "cuánto falta para halloween", "intent": "info.date", "slots": [{"type": "datetime", "text": "halloween"}]}
+{"text": "cuándo es semana santa", "intent": "info.date", "slots": [{"type": "datetime", "text": "semana santa"}]}
+{"text": "cuántas semanas quedan para el primero de junio", "intent": "info.date", "slots": [{"type": "datetime", "text": "el primero de junio"}]}
+{"text": "cuántos días quedan para el 20", "intent": "info.date", "slots": [{"type": "datetime", "text": "el 20"}]}
+{"text": "cuándo cae el día de la madre este año", "intent": "info.date", "slots": [{"type": "datetime", "text": "el día de la madre este año"}]}
+{"text": "eh cuánto queda para nochevieja", "intent": "info.date", "slots": [{"type": "datetime", "text": "nochevieja"}]}
+{"text": "días que faltan para el viernes", "intent": "info.date", "slots": [{"type": "datetime", "text": "el viernes"}]}
+{"text": "cuántos meses quedan para agosto", "intent": "info.date", "slots": [{"type": "datetime", "text": "agosto"}]}
 {"text": "¿Cómo es mi día hoy?", "intent": "info.briefing", "slots": []}
+{"text": "ponme al día", "intent": "info.briefing", "slots": []}
+{"text": "dame mi resumen", "intent": "info.briefing", "slots": []}
+{"text": "cómo es mi día", "intent": "info.briefing", "slots": []}
+{"text": "¿Cómo se me presenta el día?", "intent": "info.briefing", "slots": []}
+{"text": "qué pinta tiene mi día", "intent": "info.briefing", "slots": []}
+{"text": "buenos días, hazme un repaso de hoy", "intent": "info.briefing", "slots": []}
+{"text": "resúmeme el día", "intent": "info.briefing", "slots": []}
+{"text": "resumen de la mañana", "intent": "info.briefing", "slots": []}
+{"text": "resumen diario por favor", "intent": "info.briefing", "slots": []}
+{"text": "Repásame el día.", "intent": "info.briefing", "slots": []}
+{"text": "qué tengo que saber hoy", "intent": "info.briefing", "slots": []}
+{"text": "hazme un resumen de la jornada", "intent": "info.briefing", "slots": []}
+{"text": "ponme al corriente de hoy", "intent": "info.briefing", "slots": []}
+{"text": "cuéntame cómo va a ser mi día", "intent": "info.briefing", "slots": []}
+{"text": "cómo viene el día", "intent": "info.briefing", "slots": []}
+{"text": "cuál es el plan de hoy", "intent": "info.briefing", "slots": []}
+{"text": "eh dame el resumen diario", "intent": "info.briefing", "slots": []}
+{"text": "empieza mi día", "intent": "info.briefing", "slots": []}
+{"text": "léeme el resumen de la mañana", "intent": "info.briefing", "slots": []}
+{"text": "qué me espera hoy", "intent": "info.briefing", "slots": []}
+{"text": "repasa conmigo el día de hoy", "intent": "info.briefing", "slots": []}
+{"text": "a ver ese resumen", "intent": "info.briefing", "slots": []}
+{"text": "pues cómo pinta hoy", "intent": "info.briefing", "slots": []}
+{"text": "dame el resumen de hoy", "intent": "info.briefing", "slots": []}
+{"text": "¿Qué me depara el día?", "intent": "info.briefing", "slots": []}
+{"text": "ponme al tanto del día", "intent": "info.briefing", "slots": []}
+{"text": "algo que deba saber hoy", "intent": "info.briefing", "slots": []}
+{"text": "infórmame de mi día", "intent": "info.briefing", "slots": []}
+{"text": "me resumes el día", "intent": "info.briefing", "slots": []}
+{"text": "mi día de un vistazo", "intent": "info.briefing", "slots": []}
+{"text": "visión general de hoy", "intent": "info.briefing", "slots": []}
+{"text": "qué tal se presenta hoy", "intent": "info.briefing", "slots": []}
+{"text": "reproduce mi resumen", "intent": "info.briefing", "slots": []}
+{"text": "hazme el resumen matinal", "intent": "info.briefing", "slots": []}
+{"text": "quiero mi resumen diario", "intent": "info.briefing", "slots": []}
+{"text": "dime cómo va a ser el día", "intent": "info.briefing", "slots": []}
+{"text": "o sea qué tal pinta el día", "intent": "info.briefing", "slots": []}
+{"text": "tengo un día muy lleno", "intent": "info.briefing", "slots": []}
+{"text": "prepárame para el día", "intent": "info.briefing", "slots": []}
+{"text": "repaso del día por favor", "intent": "info.briefing", "slots": []}
+{"text": "qué hay en mi día", "intent": "info.briefing", "slots": []}
+{"text": "lista para el resumen", "intent": "info.briefing", "slots": []}
+{"text": "dime lo más importante de mi día", "intent": "info.briefing", "slots": []}
+{"text": "resumen rápido de hoy", "intent": "info.briefing", "slots": []}
+{"text": "qué necesito saber esta mañana", "intent": "info.briefing", "slots": []}
+{"text": "cómo viene la jornada", "intent": "info.briefing", "slots": []}
+{"text": "háblame de mi día", "intent": "info.briefing", "slots": []}
+{"text": "qué tengo por delante hoy", "intent": "info.briefing", "slots": []}
+{"text": "eh cómo va a ser mi día", "intent": "info.briefing", "slots": []}
+{"text": "el resumen por favor", "intent": "info.briefing", "slots": []}
+{"text": "resumen del día", "intent": "info.briefing", "slots": []}
+{"text": "cuéntame qué tal es mi día", "intent": "info.briefing", "slots": []}
+{"text": "tienes listo mi resumen", "intent": "info.briefing", "slots": []}
+{"text": "actualízame sobre mi día", "intent": "info.briefing", "slots": []}
+{"text": "hazme un repaso rápido del día", "intent": "info.briefing", "slots": []}
+{"text": "va a ser un día ajetreado hoy", "intent": "info.briefing", "slots": []}
+{"text": "cuéntamelo todo sobre hoy", "intent": "info.briefing", "slots": []}
+{"text": "cómo irá mi día", "intent": "info.briefing", "slots": []}
+{"text": "ponme al día de hoy por favor", "intent": "info.briefing", "slots": []}
+{"text": "muéstrame mi día", "intent": "info.briefing", "slots": []}
+{"text": "venga dame el parte del día", "intent": "info.briefing", "slots": []}
 {"text": "¿Cuánto es 7 por 8?", "intent": "calc.evaluate", "slots": [{"type": "expression", "text": "7 por 8"}]}
 {"text": "cuánto es el 15 por ciento de 80", "intent": "calc.evaluate", "slots": [{"type": "expression", "text": "el 15 por ciento de 80"}]}
 {"text": "¿Cuánto son 25 más 38?", "intent": "calc.evaluate", "slots": [{"type": "expression", "text": "25 más 38"}]}
@@ -2424,6 +2962,15 @@
 {"text": "pasa 50 dólares a pesos", "intent": "convert.units", "slots": [{"type": "quantity", "text": "50"}, {"type": "unit_from", "text": "dólares"}, {"type": "unit_to", "text": "pesos"}]}
 {"text": "A cuánto está el yen.", "intent": "convert.units", "slots": [{"type": "unit_from", "text": "yen"}]}
 {"text": "cuánto es un euro en pesos mexicanos", "intent": "convert.units", "slots": [{"type": "quantity", "text": "un"}, {"type": "unit_from", "text": "euro"}, {"type": "unit_to", "text": "pesos mexicanos"}]}
+{"text": "cuánto son 100 dólares en euros", "intent": "convert.units", "slots": [{"type": "quantity", "text": "100"}, {"type": "unit_from", "text": "dólares"}, {"type": "unit_to", "text": "euros"}]}
+{"text": "treinta libras a euros", "intent": "convert.units", "slots": [{"type": "quantity", "text": "treinta"}, {"type": "unit_from", "text": "libras"}, {"type": "unit_to", "text": "euros"}]}
+{"text": "a cuánto está el dólar", "intent": "convert.units", "slots": [{"type": "unit_from", "text": "dólar"}]}
+{"text": "¿A cuánto está la libra en euros hoy?", "intent": "convert.units", "slots": [{"type": "unit_from", "text": "libra"}, {"type": "unit_to", "text": "euros"}]}
+{"text": "cuántos yenes son quinientos euros", "intent": "convert.units", "slots": [{"type": "unit_to", "text": "yenes"}, {"type": "quantity", "text": "quinientos"}, {"type": "unit_from", "text": "euros"}]}
+{"text": "tipo de cambio del franco suizo", "intent": "convert.units", "slots": [{"type": "unit_from", "text": "franco suizo"}]}
+{"text": "eh convierte 2.000 pesos mexicanos a dólares", "intent": "convert.units", "slots": [{"type": "quantity", "text": "2.000"}, {"type": "unit_from", "text": "pesos mexicanos"}, {"type": "unit_to", "text": "dólares"}]}
+{"text": "cómo va el euro frente al dólar", "intent": "convert.units", "slots": [{"type": "unit_from", "text": "euro"}, {"type": "unit_to", "text": "dólar"}]}
+{"text": "cuánto valen 80 dólares canadienses en libras", "intent": "convert.units", "slots": [{"type": "quantity", "text": "80"}, {"type": "unit_from", "text": "dólares canadienses"}, {"type": "unit_to", "text": "libras"}]}
 {"text": "Busca recetas de lentejas", "intent": "web.search", "slots": [{"type": "search_query", "text": "recetas de lentejas"}]}
 {"text": "busca en google cómo hacer paella", "intent": "web.search", "slots": [{"type": "search_query", "text": "cómo hacer paella"}]}
 {"text": "Googlea cómo quitar una mancha de vino.", "intent": "web.search", "slots": [{"type": "search_query", "text": "cómo quitar una mancha de vino"}]}
