@@ -236,7 +236,7 @@ The open-vocabulary spotters above miss too many wake phrases, so Cardo has its 
 Google's `speech_embedding` (Apache-2.0), which stays as published.
 
 ```
-uv run python -m cardo_voice.wake_data [--lang es] [--engines latin accent kokoro pocket] [--part 0/4]   # synthetic speech
+uv run python -m cardo_voice.wake_data [--lang es] [--engines latin accent kokoro pocket names]   # synthetic speech
 uv run python -m cardo_voice.wake_audit --lang es                # which clips the recogniser understands, --table to see them
 uv run python -m cardo_voice.wake_embed --caches                 # one file of noise and one of rooms
 uv run python -m cardo_voice.wake_embed --what voices speech noise [--part 0/4]
@@ -245,9 +245,13 @@ uv run python -m cardo_voice.wake_train testset [--part 0/6]
 uv run python -m cardo_voice.wake_train train --lang es
 uv run python -m cardo_voice.wake_train eval --lang es           # the network alone
 uv run python -m cardo_voice.wake_confirm read --lang es         # what the recogniser writes after each hit
+uv run python -m cardo_voice.wake_confirm clean --lang es        # which test phrases it understands without noise
 uv run python -m cardo_voice.wake_confirm table --lang es        # network and recogniser together, as in the app
 uv run python -m cardo_voice.wake_export en es                   # out/wake/export/, copied to the assets of :voice
 ```
+
+`data/wake/near_*.txt` has sentences that share sounds with the phrase and `data/wake/names_*.txt` the names closest to it, such as
+"Ricardo, dime" for "Oye Cardo". None of them is in the test list `data/hard_negatives.txt`.
 
 Training and test never share a speaker or a noise recording. Every step skips what is already done. `wake_embed` leaves out the
 clips that the recogniser did not understand, because some voices say the phrase wrong: English voices given Spanish phonemes said
