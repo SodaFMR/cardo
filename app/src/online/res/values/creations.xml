@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The window of a creation -->
+    <string name="creation_kind">A creation in Cardo</string>
+    <string name="creation_opening">Opening…</string>
+    <string name="creation_more">More options</string>
+    <string name="creation_before">Go back to version %1$d</string>
+    <string name="creation_before_body">What it has saved stays as it is</string>
+    <string name="creation_again">Open again</string>
+    <string name="creation_again_body">If something on the screen went wrong</string>
+    <string name="creation_stuck_title">“%1$s” is not answering</string>
+    <string name="creation_stuck_body">It was busy for too long, so Cardo closed it. What it had saved is still there.</string>
+    <string name="creation_stopped_title">“%1$s” has stopped</string>
+    <string name="creation_stopped_body">Something in it failed or used too much memory. What it had saved is still there.</string>
+    <string name="creation_gone_title">This creation has been deleted</string>
+    <string name="creation_gone_body">You can remove it from your home screen too.</string>
+    <string name="creation_phone_title">Creations cannot be opened on this phone</string>
+    <string name="creation_phone_body">Cardo only opens a creation when the phone lets it cut off its internet, and this phone does not.</string>
+    <string name="creation_engine_title">Update Android System WebView</string>
+    <string name="creation_engine_body">It is the part of Android that shows creations. On this phone it is missing, turned off or too old. You can update it in the app store.</string>
+
+    <!-- The list -->
+    <string name="creations_title">Creations</string>
+    <string name="creations_samples">Samples</string>
+    <string name="creations_none">You have none of your own yet. Change a sample, add one from a file, or ask your AI for one if you have connected it.</string>
+    <string name="creations_open_file">Add from a file</string>
+    <string name="creations_restore">Bring back the samples</string>
+    <string name="creations_deleted">“%1$s” deleted</string>
+    <string name="creations_more">Options of %1$s</string>
+    <string name="creations_version">Version %1$d, %2$s</string>
+
+    <!-- The sheet of one of them -->
+    <plurals name="creations_versions_count">
+        <item quantity="one">%1$d version</item>
+        <item quantity="other">%1$d versions</item>
+    </plurals>
+    <string name="creations_versions">Versions</string>
+    <string name="creations_versions_note">Choose the one to use. The others are kept, up to 20.</string>
+    <string name="creations_version_number">Version %1$d</string>
+    <string name="creations_version_shipped">As it came with Cardo</string>
+    <string name="creations_rename">Rename</string>
+    <string name="creations_name">Name</string>
+    <string name="creations_save">Save</string>
+    <string name="creations_name_missing">Write a name.</string>
+    <string name="creations_pin">Put on the home screen</string>
+    <string name="creations_share">Share</string>
+    <string name="creations_share_body">As a file that opens in any browser</string>
+    <string name="creations_export">Save to a file</string>
+    <string name="creations_export_body">In the folder you choose</string>
+    <string name="creations_export_failed">The file could not be written.</string>
+    <string name="creations_delete">Delete</string>
+    <string name="creations_delete_body">With everything it has saved</string>
+
+    <!-- Adding one from a file -->
+    <string name="creations_import_title">Add “%1$s”?</string>
+    <string name="creations_import_body">This page was made outside Cardo. It will have no internet, and it cannot see your files or anything else in Cardo.</string>
+    <string name="creations_import_warning">It can still show things that are not true. Do not write passwords or bank details in it.</string>
+    <string name="creations_import_add">Add</string>
+    <string name="creations_import_refused">This file cannot be added</string>
+    <string name="creations_import_needs">It needs the internet or parts of the phone that creations do not have.</string>
+    <string name="creations_import_big">It is larger than 512 KB.</string>
+    <string name="creations_import_unreadable">It is empty or it is not a web page.</string>
+    <string name="creations_import_full">There is no room for more. Delete a creation first.</string>
+    <string name="creations_import_understood">OK</string>
+    <string name="creations_import_unnamed">Untitled</string>
+
+    <!-- The samples -->
+    <string name="sample_tip">Split the bill</string>
+    <string name="sample_tip_body">The tip and what each one pays</string>
+    <string name="sample_shopping">Shopping list</string>
+    <string name="sample_shopping_body">Sorted by aisle</string>
+    <string name="sample_workout">Workout</string>
+    <string name="sample_workout_body">Sets, rest and history</string>
+    <string name="sample_habits">Habits</string>
+    <string name="sample_habits_body">Day by day</string>
+    <string name="sample_quiz">Quiz</string>
+    <string name="sample_quiz_body">Play, or write the questions</string>
+</resources>

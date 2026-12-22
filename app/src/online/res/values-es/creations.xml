@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="creation_kind">Una creación en Cardo</string>
+    <string name="creation_opening">Abriendo…</string>
+    <string name="creation_more">Más opciones</string>
+    <string name="creation_before">Volver a la versión %1$d</string>
+    <string name="creation_before_body">Lo que ha guardado se queda como está</string>
+    <string name="creation_again">Abrir de nuevo</string>
+    <string name="creation_again_body">Si algo se ha quedado mal en la pantalla</string>
+    <string name="creation_stuck_title">“%1$s” no responde</string>
+    <string name="creation_stuck_body">Llevaba demasiado tiempo ocupada y Cardo la ha cerrado. Lo que había guardado sigue ahí.</string>
+    <string name="creation_stopped_title">“%1$s” se ha parado</string>
+    <string name="creation_stopped_body">Algo ha fallado en ella o ha usado demasiada memoria. Lo que había guardado sigue ahí.</string>
+    <string name="creation_gone_title">Esta creación se ha eliminado</string>
+    <string name="creation_gone_body">También puedes quitarla de tu pantalla de inicio.</string>
+    <string name="creation_phone_title">Este móvil no puede abrir creaciones</string>
+    <string name="creation_phone_body">Cardo solo abre una creación si el móvil le deja cortarle internet, y este no le deja.</string>
+    <string name="creation_engine_title">Actualiza Android System WebView</string>
+    <string name="creation_engine_body">Es la parte de Android que muestra las creaciones. En este móvil falta, está desactivada o es demasiado antigua. Puedes actualizarla en la tienda de aplicaciones.</string>
+
+    <string name="creations_title">Creaciones</string>
+    <string name="creations_samples">Ejemplos</string>
+    <string name="creations_none">Todavía no tienes ninguna tuya. Cambia un ejemplo, añade una desde un archivo o pídesela a tu IA si la has conectado.</string>
+    <string name="creations_open_file">Añadir desde un archivo</string>
+    <string name="creations_restore">Recuperar los ejemplos</string>
+    <string name="creations_deleted">“%1$s” eliminada</string>
+    <string name="creations_more">Opciones de %1$s</string>
+    <string name="creations_version">Versión %1$d, %2$s</string>
+
+    <plurals name="creations_versions_count">
+        <item quantity="one">%1$d versión</item>
+        <item quantity="many">%1$d versiones</item>
+        <item quantity="other">%1$d versiones</item>
+    </plurals>
+    <string name="creations_versions">Versiones</string>
+    <string name="creations_versions_note">Elige la que quieres usar. Las demás se conservan, hasta 20.</string>
+    <string name="creations_version_number">Versión %1$d</string>
+    <string name="creations_version_shipped">La que venía con Cardo</string>
+    <string name="creations_rename">Cambiar el nombre</string>
+    <string name="creations_name">Nombre</string>
+    <string name="creations_save">Guardar</string>
+    <string name="creations_name_missing">Escribe un nombre.</string>
+    <string name="creations_pin">Poner en la pantalla de inicio</string>
+    <string name="creations_share">Compartir</string>
+    <string name="creations_share_body">En un archivo que se abre en cualquier navegador</string>
+    <string name="creations_export">Guardar en un archivo</string>
+    <string name="creations_export_body">En la carpeta que elijas</string>
+    <string name="creations_export_failed">No se ha podido escribir el archivo.</string>
+    <string name="creations_delete">Eliminar</string>
+    <string name="creations_delete_body">Con todo lo que ha guardado</string>
+
+    <string name="creations_import_title">¿Añadir “%1$s”?</string>
+    <string name="creations_import_body">Esta página se ha hecho fuera de Cardo. No tendrá internet ni podrá ver tus archivos ni nada más de Cardo.</string>
+    <string name="creations_import_warning">Aun así puede mostrar cosas que no son ciertas. No escribas en ella contraseñas ni datos del banco.</string>
+    <string name="creations_import_add">Añadir</string>
+    <string name="creations_import_refused">Este archivo no se puede añadir</string>
+    <string name="creations_import_needs">Necesita internet o partes del móvil que las creaciones no tienen.</string>
+    <string name="creations_import_big">Ocupa más de 512 KB.</string>
+    <string name="creations_import_unreadable">Está vacío o no es una página web.</string>
+    <string name="creations_import_full">No queda sitio para más. Elimina antes una creación.</string>
+    <string name="creations_import_understood">Entendido</string>
+    <string name="creations_import_unnamed">Sin nombre</string>
+
+    <string name="sample_tip">Dividir la cuenta</string>
+    <string name="sample_tip_body">La propina y lo que paga cada uno</string>
+    <string name="sample_shopping">Lista de la compra</string>
+    <string name="sample_shopping_body">Ordenada por pasillos</string>
+    <string name="sample_workout">Entrenamiento</string>
+    <string name="sample_workout_body">Series, descansos e historial</string>
+    <string name="sample_habits">Hábitos</string>
+    <string name="sample_habits_body">Día a día</string>
+    <string name="sample_quiz">Preguntas</string>
+    <string name="sample_quiz_body">Juega o escribe las tuyas</string>
+</resources>

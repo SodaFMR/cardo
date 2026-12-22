@@ -47,6 +47,9 @@ object MessageStore {
     /** The apps, besides the ones Cardo knows, whose messages the user wants to hear. */
     @Volatile var allowed: () -> Set<String> = { emptySet() }
 
+    /** Apps of which every notification counts as a message, whatever kind it says it is. */
+    @Volatile var followed: () -> Set<String> = { emptySet() }
+
     /** Apps that have shown a message and are not in [allowed], for the user to choose from. */
     val others: Set<String> @Synchronized get() = refused.toSet()
 

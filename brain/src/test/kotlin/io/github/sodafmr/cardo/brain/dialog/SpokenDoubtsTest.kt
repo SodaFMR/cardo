@@ -38,7 +38,7 @@ class SpokenDoubtsTest {
     private fun shown(turn: Turn): Any = when (turn) {
         is Turn.Run -> turn.command
         is Turn.Reply -> turn.response.display
-        Turn.Close -> turn
+        is Turn.Ask, Turn.Close -> turn
     }
 
     @Test

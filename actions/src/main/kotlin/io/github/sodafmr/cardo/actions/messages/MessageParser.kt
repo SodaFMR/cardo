@@ -67,6 +67,7 @@ internal class MessageParser(private val context: Context, private val contacts:
     private fun appOf(packageName: String, content: Notification): MessagingApp? {
         Messengers.appOf(packageName)?.let { return it }
         if (packageName == Telephony.Sms.getDefaultSmsPackage(context)) return MessagingApp.SMS
+        if (packageName in MessageStore.followed()) return MessagingApp.ANY
         val app = when (content.category) {
             Notification.CATEGORY_EMAIL -> MessagingApp.EMAIL
             Notification.CATEGORY_MESSAGE -> MessagingApp.ANY

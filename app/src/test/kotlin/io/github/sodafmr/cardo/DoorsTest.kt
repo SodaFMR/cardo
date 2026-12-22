@@ -37,6 +37,15 @@ class DoorsTest {
         assertEquals(doors, exported - DEBUG_ONLY)
     }
 
+    /** The one that asks for the unlock is not here: Android takes the PIN away when a window begins to cover the lock screen. */
+    @Test
+    fun onlyTheseScreensCoverTheLockScreen() {
+        val context = RuntimeEnvironment.getApplication()
+        val screens = context.packageManager.getPackageInfo(context.packageName, PackageManager.PackageInfoFlags.of(PackageManager.GET_ACTIVITIES.toLong())).activities.orEmpty()
+        val covering = screens.filter { it.flags and SHOW_WHEN_LOCKED != 0 }.map { it.name.removePrefix(CARDO) }.toSet()
+        assertEquals(setOf("assistant.VoiceCommandActivity", "actions.clock.RingingActivity"), covering - DEBUG_ONLY)
+    }
+
     /** What goes to the log is a name of a list and numbers, so nothing the user said can be in it. */
     @Test
     fun onlyOneFileWritesToTheLog() {
@@ -47,6 +56,9 @@ class DoorsTest {
 
     private companion object {
         const val CARDO = "io.github.sodafmr.cardo."
+
+        /** `ActivityInfo.FLAG_SHOW_WHEN_LOCKED`, which is not public. */
+        const val SHOW_WHEN_LOCKED = 0x800000
         val DEBUG_ONLY = setOf("e2e.E2eReceiver", "ui.panel.PanelDemoActivity")
         val LOG = Regex("""android\.util\.Log|\bprintln\(|printStackTrace""")
     }

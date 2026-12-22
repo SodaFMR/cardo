@@ -18,7 +18,7 @@ class AnswerServices internal constructor(private val gate: Gate, version: Strin
     private val facts = FactService(http)
     private val rates = RatesService(http)
 
-    override val availableModes = setOf(NetMode.OFFLINE, NetMode.ONLINE_ANSWERS)
+    override val availableModes = NetMode.entries.toSet()
     override val hosts = NetHost.entries.filter { it.channel == Channel.ANSWERS }.map { it.host }.toSet()
 
     override suspend fun ask(query: NetQuery): NetAnswer {

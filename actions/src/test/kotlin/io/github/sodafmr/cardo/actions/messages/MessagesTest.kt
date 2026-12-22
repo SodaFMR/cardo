@@ -194,6 +194,22 @@ class MessagesTest : ActionsTest() {
     }
 
     @Test
+    fun `an app that is followed is read whatever kind of notification it shows, and by its own name`() {
+        val app = "com.helper"
+        install(app, "Helper")
+        arrives("Table booked", "Friday at nine, for two", app = app, category = Notification.CATEGORY_STATUS, chat = false, canReply = false)
+        MessageStore.followed = { setOf(app) }
+        try {
+            arrives("Ana Pérez", "¿Vienes?")
+            arrives("Table booked", "Friday at nine, for two", app = app, category = Notification.CATEGORY_STATUS, chat = false, canReply = false)
+            val read = done<Outcome.MessagesRead>(ReadMessages("Helper", MessagingApp.ANY)).messages
+            assertEquals(listOf("Friday at nine, for two"), read.map { it.text?.shown })
+        } finally {
+            MessageStore.followed = { emptySet() }
+        }
+    }
+
+    @Test
     fun `says whether the sender is a contact, by number and not by name`() {
         val sms = "com.sms"
         ShadowSms.setDefaultSmsPackage(sms)

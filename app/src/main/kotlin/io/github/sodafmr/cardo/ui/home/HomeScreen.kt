@@ -111,6 +111,7 @@ import io.github.sodafmr.cardo.ui.theme.Space
  * @param upcomingReminders how many reminders are still to come (shown on the Reminders tile).
  * @param nextAlarm when the next alarm rings ("Tomorrow, 7:30"), already written out; null when none is set.
  * @param runningTimers how many timers are counting down.
+ * @param creations this app keeps small apps, and Home has a key for them.
  */
 @Immutable
 data class HomeUiState(
@@ -123,6 +124,7 @@ data class HomeUiState(
     val upcomingReminders: Int = 0,
     val nextAlarm: String? = null,
     val runningTimers: Int = 0,
+    val creations: Boolean = false,
 )
 
 /** What Home asks of its host. */
@@ -142,6 +144,8 @@ interface HomeCallbacks {
 
     fun openNotes()
 
+    fun openCreations()
+
     fun openSettings()
 
     /** The badge: what Cardo sends and to whom. */
@@ -152,7 +156,7 @@ interface HomeCallbacks {
 }
 
 /** The pieces of Home that other screens can share an element with (navigation attaches the transitions). */
-enum class HomeElement { Hero, Clock, Reminders, Notes, Settings }
+enum class HomeElement { Hero, Clock, Reminders, Notes, Creations, Settings }
 
 internal object HomeTags {
     const val LISTENING = "home_listening"
@@ -164,6 +168,7 @@ internal object HomeTags {
     const val TILE_CLOCK = "home_tile_clock"
     const val TILE_REMINDERS = "home_tile_reminders"
     const val TILE_NOTES = "home_tile_notes"
+    const val TILE_CREATIONS = "home_tile_creations"
     const val TILE_SETTINGS = "home_tile_settings"
 }
 
@@ -178,7 +183,7 @@ internal object HomeTags {
  * - the listening status, which is also the switch, and says what is really happening: listening and for what
  *   phrase, paused and why, off, or without the microphone (with the button that asks for it);
  * - a calm card while Cardo is not the default assistant;
- * - four keys: alarms and timers, reminders, notes and settings.
+ * - a key for each place: alarms and timers, reminders, notes, creations if there are any, and settings.
  *
  * A narrow window is one scrolling column, so long text and 200 % sizes never clip. A wide one (a phone on its side,
  * an open foldable, a tablet) has two columns: the bloom and the status, and beside them the examples and shortcuts.
@@ -529,18 +534,19 @@ private fun Shortcuts(state: HomeUiState, callbacks: HomeCallbacks, sharedElemen
     val reminders =
         if (state.upcomingReminders > 0) pluralStringResource(R.plurals.home_reminders_upcoming, state.upcomingReminders, state.upcomingReminders)
         else stringResource(R.string.home_reminders_none)
-    val keys = listOf<@Composable (Modifier) -> Unit>(
+    val keys = listOfNotNull<@Composable (Modifier) -> Unit>(
         { Key(CardoIcons.Alarm, stringResource(R.string.home_clock), clock, callbacks::openClock, it.then(sharedElement(HomeElement.Clock)).testTag(HomeTags.TILE_CLOCK)) },
         { Key(CardoIcons.Notifications, stringResource(R.string.home_reminders), reminders, callbacks::openReminders, it.then(sharedElement(HomeElement.Reminders)).testTag(HomeTags.TILE_REMINDERS)) },
         { Key(CardoIcons.StickyNote, stringResource(R.string.home_notes), stringResource(R.string.home_notes_body), callbacks::openNotes, it.then(sharedElement(HomeElement.Notes)).testTag(HomeTags.TILE_NOTES)) },
-        { Key(CardoIcons.Settings, stringResource(R.string.home_settings), stringResource(R.string.home_settings_body), callbacks::openSettings, it.then(sharedElement(HomeElement.Settings)).testTag(HomeTags.TILE_SETTINGS)) },
+        if (!state.creations) null else { it -> Key(CardoIcons.Creations, stringResource(R.string.home_creations), stringResource(R.string.home_creations_body), callbacks::openCreations, it.then(sharedElement(HomeElement.Creations)).testTag(HomeTags.TILE_CREATIONS)) },
+        { Key(CardoIcons.Settings, stringResource(R.string.home_settings), stringResource(R.string.home_settings_body), callbacks::openSettings, it.then(sharedElement(HomeElement.Settings)).testTag(HomeTags.TILE_SETTINGS), low = state.creations) },
     )
     Column(verticalArrangement = Arrangement.spacedBy(Space.M)) {
         if (LocalDensity.current.fontScale >= 1.3f) {
             keys.forEach { it(Modifier.fillMaxWidth()) }
         } else {
             keys.chunked(2).forEach { pair ->
-                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Space.M)) {
+                if (pair.size == 1) pair.single()(Modifier.fillMaxWidth()) else Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Space.M)) {
                     pair.forEach { it(Modifier.weight(1f).fillMaxHeight()) }
                 }
             }
@@ -548,9 +554,20 @@ private fun Shortcuts(state: HomeUiState, callbacks: HomeCallbacks, sharedElemen
     }
 }
 
-/** One key: its glyph at the top, its name and a line of what is behind it at the foot. */
+/** One key: its glyph at the top, its name and a line of what is behind it at the foot. A [low] one, alone in its row, has them side by side. */
 @Composable
-private fun Key(icon: ImageVector, title: String, body: String, onClick: () -> Unit, modifier: Modifier) {
+private fun Key(icon: ImageVector, title: String, body: String, onClick: () -> Unit, modifier: Modifier, low: Boolean = false) {
+    if (low) {
+        Row(
+            modifier.reliefButton(CardShape, onClick).semantics(mergeDescendants = true) {}.heightIn(min = 76.dp).padding(horizontal = Space.L, vertical = Space.M),
+            horizontalArrangement = Arrangement.spacedBy(Space.L),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            RowGlyph(icon)
+            TileText(title, body)
+        }
+        return
+    }
     Column(
         modifier
             .reliefButton(CardShape, onClick)

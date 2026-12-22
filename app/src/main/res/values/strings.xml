@@ -183,7 +183,7 @@
     <string name="mode_online_detail">Cardo sends the city or the topic you ask about to Open-Meteo, Wikipedia, Wikidata and the European Central Bank. It does not send your voice, your contacts or your messages.</string>
     <string name="mode_your_ai">Your AI</string>
     <string name="mode_your_ai_body">Online answers, and your AI for the rest.</string>
-    <string name="mode_your_ai_detail">When Cardo has no answer of its own, it sends the text of your question to the AI service you connect with your own key.</string>
+    <string name="mode_your_ai_detail">When Cardo has no answer of its own, it sends the text of your question to an AI account that you connect. You pay for that account, and Cardo charges nothing.</string>
     <string name="onboarding_offline_title">This is Cardo Offline</string>
     <string name="onboarding_offline_body">This version has no internet permission, so Android stops it from sending anything. Calls, messages, alarms, reminders and notes work the same.</string>
 
@@ -326,6 +326,8 @@
     <string name="home_notes_body">What you have dictated</string>
     <string name="home_settings_body">Language and voice</string>
     <string name="home_notes">Notes</string>
+    <string name="home_creations">Creations</string>
+    <string name="home_creations_body">Small apps inside Cardo</string>
     <string name="home_settings">Settings</string>
 
     <!-- App screens: shared -->
@@ -446,8 +448,8 @@
     <string name="settings_music_app_ask">Ask me the first time</string>
     <string name="settings_send_without_confirming">Send without confirming</string>
     <string name="settings_send_without_confirming_body">Cardo sends a dictated message without reading it back first.</string>
-    <string name="settings_mode_your_ai">Connect your AI</string>
-    <string name="settings_mode_your_ai_body">The service and your key</string>
+    <string name="settings_mode_your_ai">Your AI account</string>
+    <string name="settings_mode_your_ai_body">Connect it, see what it used and set its limits</string>
 
     <!-- Settings: sounds and haptics -->
     <string name="settings_earcons">Sounds</string>
@@ -458,7 +460,7 @@
     <!-- Settings: privacy -->
     <string name="settings_history">Keep a history</string>
     <string name="settings_history_body">Remember what you ask, on this phone only. Off by default.</string>
-    <string name="settings_low_battery">Pause below 10% battery</string>
+    <string name="settings_low_battery" formatted="false">Pause below 10% battery</string>
     <string name="settings_low_battery_body">Saves power. Cardo is back as soon as you charge.</string>
     <string name="settings_clear_data">Clear Cardo’s data</string>
     <string name="settings_clear_data_body">Erase history, reminders and notes from this phone</string>
@@ -544,7 +546,7 @@
     <string name="privacy_online_rates">Cardo downloads the whole table of the day from the European Central Bank, which does not learn which currencies you asked about.</string>
     <string name="privacy_online_address">Each of these services sees the phone’s internet address, as any website does.</string>
     <string name="privacy_online_never">Cardo does not send your voice, the sentence you said, your contacts, your messages or your position.</string>
-    <string name="privacy_your_ai">When Cardo has no answer of its own, it sends the text of your question to the AI service you connected with your own key. Weather, facts and exchange rates work as in Online answers.</string>
+    <string name="privacy_your_ai">When Cardo has no answer of its own, it sends the text of your question and the open conversation to the AI account you connected. Your screen only goes when you ask for it and accept the picture. Weather, facts and exchange rates work as in Online answers.</string>
     <string name="privacy_change_mode">Change mode</string>
     <string name="privacy_permissions_title">What Cardo can access</string>
     <string name="privacy_permissions_body">Cardo asks for each one only when a feature needs it. Tap one that isn’t granted to allow it.</string>

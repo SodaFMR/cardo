@@ -14,12 +14,19 @@ import kotlin.concurrent.thread
 class FakeServer : AutoCloseable {
     class Answer(val body: ByteArray, val status: Int = 200, val type: String = "application/json; charset=utf-8", val headers: List<String> = emptyList(), val delayMillis: Long = 0)
 
+    /** An answer that comes in pieces, with [pauseMillis] before each one. It has no length, so it ends when the connection closes. */
+    class Stream(val pieces: Sequence<String>, val pauseMillis: Long = 0, val type: String = "text/event-stream; charset=utf-8")
+
     private val socket = ServerSocket(0, 50, InetAddress.getLoopbackAddress())
-    private val routes = CopyOnWriteArrayList<Pair<String, Answer>>()
+    private val routes = CopyOnWriteArrayList<Pair<String, Any>>()
 
     /** The request lines without the verb, in order, and the headers of each. */
     val requests = CopyOnWriteArrayList<String>()
     val headers = CopyOnWriteArrayList<Map<String, String>>()
+    val bodies = CopyOnWriteArrayList<String>()
+
+    /** How many streams the other side closed before their end. */
+    @Volatile var abandoned = 0
 
     init {
         thread(isDaemon = true) {
@@ -33,6 +40,13 @@ class FakeServer : AutoCloseable {
     /** Answers any address that contains [part]; the first match wins. */
     fun on(part: String, answer: Answer) = apply { routes += part to answer }
 
+    fun on(part: String, stream: Stream) = apply { routes += part to stream }
+
+    /** Answers with what [answer] makes of the body of the request: an [Answer] or a [Stream]. */
+    fun onBody(part: String, answer: (String) -> Any) = apply { routes += part to answer }
+
+    fun forget(part: String) = apply { routes.removeAll { it.first == part } }
+
     fun recorded(part: String, file: String, type: String = "application/json; charset=utf-8") =
         on(part, Answer(checkNotNull(javaClass.getResourceAsStream("/recorded/$file")) { file }.readBytes(), type = type))
 
@@ -42,14 +56,36 @@ class FakeServer : AutoCloseable {
         val lines = generateSequence { readLine(client) }.takeWhile { it.isNotEmpty() }.toList()
         val address = lines.first().split(' ')[1]
         requests += address
-        headers += lines.drop(1).associate { it.substringBefore(':').lowercase() to it.substringAfter(':').trim() }
-        val answer = routes.firstOrNull { it.first in address }?.second ?: Answer("{}".toByteArray(), status = 404)
+        val sent = lines.drop(1).associate { it.substringBefore(':').lowercase() to it.substringAfter(':').trim() }
+        headers += sent
+        val body = String(client.getInputStream().readNBytes(sent["content-length"]?.toInt() ?: 0))
+        bodies += body
+        val route = routes.firstOrNull { it.first in address }?.second
+        @Suppress("UNCHECKED_CAST")
+        val answer = (if (route is Function1<*, *>) (route as (String) -> Any)(body) else route) ?: Answer("{}".toByteArray(), status = 404)
+        if (answer is Stream) return pour(client, answer)
+        answer as Answer
         if (answer.delayMillis > 0) Thread.sleep(answer.delayMillis)
         val head = listOf("HTTP/1.1 ${answer.status} X", "Content-Type: ${answer.type}", "Content-Length: ${answer.body.size}", "Connection: close") + answer.headers
         client.getOutputStream().apply {
             write((head.joinToString("\r\n") + "\r\n\r\n").toByteArray())
             write(answer.body)
             flush()
+        }
+    }
+
+    private fun pour(client: Socket, stream: Stream) {
+        try {
+            client.getOutputStream().run {
+                write("HTTP/1.1 200 OK\r\nContent-Type: ${stream.type}\r\nConnection: close\r\n\r\n".toByteArray())
+                for (piece in stream.pieces) {
+                    if (stream.pauseMillis > 0) Thread.sleep(stream.pauseMillis)
+                    write(piece.toByteArray())
+                    flush()
+                }
+            }
+        } catch (_: java.io.IOException) {
+            abandoned++
         }
     }
 

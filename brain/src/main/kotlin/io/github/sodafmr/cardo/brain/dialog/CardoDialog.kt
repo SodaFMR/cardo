@@ -52,6 +52,9 @@ import java.time.Duration
  *   anything that opened a screen. Only a full match counts there, or a television would talk to Cardo: silence and
  *   everything unclear close without a word. "And tomorrow?" and "and in Cádiz?" repeat a weather, calendar or time
  *   question, "another one" a joke or a throw, and "undo that" deletes what was just created or puts back what was deleted.
+ * - **The user's own AI.** When there is one ([SessionInfo.external]), it gets what surely is no command, the questions
+ *   that Cardo could only hand to a browser and the facts that nobody else knew; with a doubt the user is asked first.
+ *   From then until the conversation closes everything that is not surely a command goes to it. Commands are never sent.
  * - **Ringing.** A bare "stop" is about the ringing alarm, and "yes" or "no" about the ringing call.
  * - **Language.** The session's language, from start to end.
  * - **Faults.** Anything thrown inside is reported to [onFault] and the turn is [Turn.Close].
@@ -74,6 +77,13 @@ class CardoDialog(
     private var misses = 0
     private var lastReply: Turn.Reply? = null
     private var lastMessageKey: String? = null
+    private var external: ((String) -> Boolean)? = null
+
+    /** The last request, for when it turns out that only the user's own AI can answer it. */
+    private var request: Utterance? = null
+
+    /** The user's own AI has been asked something in this conversation. */
+    private var talking = false
 
     override fun start(session: SessionInfo) {
         state = DialogState.Idle
@@ -85,6 +95,9 @@ class CardoDialog(
         misses = 0
         lastReply = null
         lastMessageKey = null
+        external = session.external
+        talking = false
+        request = null
     }
 
     override fun onUtterance(text: String): Turn = guarded { utterance(text) }
@@ -94,6 +107,8 @@ class CardoDialog(
     override fun onUndo(): Turn = guarded { (state as? DialogState.FollowUp)?.undo?.let(::undo) ?: Turn.Close }
 
     override fun onResult(result: ActionResult): Turn = guarded { result(result) }
+
+    override fun onChosen(command: Command): Turn = guarded { run(command) }
 
     /**
      * The parsers and the writer do not throw; this only keeps the "never throws" promise if something else does (an
@@ -144,7 +159,7 @@ class CardoDialog(
         if (rest.isEmpty()) {
             return when {
                 woke -> say(writer.listening(lang), listen = true)
-                state is DialogState.FollowUp -> end()
+                state is DialogState.FollowUp || state == DialogState.Talking -> end()
                 else -> notHeard()
             }
         }
@@ -164,7 +179,9 @@ class CardoDialog(
             is DialogState.AwaitingIntent -> answerIntent(s, u)
             is DialogState.AwaitingConsent -> answerConsent(s, u)
             is DialogState.OfferingWebSearch -> answerOffer(u) { run(WebSearch(s.query)) }
+            is DialogState.OfferingToAsk -> answerOffer(u) { ask(s.query) }
             is DialogState.OfferingSuggestion -> answerOffer(u) { acceptSuggestion(s) }
+            DialogState.Talking -> converse(u)
             else -> fresh(u)
         }
     }
@@ -202,10 +219,50 @@ class CardoDialog(
             words in AGAIN_WORDS && same is Joke -> tellJoke()
             words in AGAIN_WORDS && same is PickRandom -> run(same)
             u.says(CANCEL) && s.undo != null && UNDO.containsMatchIn(words) -> undo(s.undo)
+            talking -> next(same, u.text)?.let { run(it) } ?: converse(u)
             u.says(CANCEL) && ONLY_UNDO.containsMatchIn(words) -> fresh(u)
             u.says(CANCEL, YES, NO) -> end()
             else -> next(same, u.text)?.let { run(it) } ?: if (u.meaning.confidence >= ACT && u.meaning.intent != OUT_OF_SCOPE) fresh(u) else end()
         }
+    }
+
+    /** The next words of a conversation with the user's own AI: only a sure command, a goodbye or "never mind" stays here. */
+    private fun converse(u: Utterance): Turn {
+        val m = u.meaning
+        return when {
+            isForTheAi(u) -> ask(u.original)
+            m.confidence >= ACT && m.intent == CANCEL && !ONLY_UNDO.containsMatchIn(Fold.key(u.text)) -> cancel()
+            m.confidence >= ACT && m.intent == THANKS -> act(m, u.text)
+            // "Who was she?" is about the talk, and an article would not know it.
+            u.isNewCommand && sure(m, u.text) && m.intent != FACT && !isQuestion(u) -> act(m, u.text)
+            else -> ask(u.original)
+        }
+    }
+
+    private fun isForTheAi(u: Utterance) = external?.invoke(u.original) == true
+
+    /**
+     * The understanding calls "why do cats purr" a web search and "how many bones has a shark" a fact, but a page of results
+     * or the start of an article does not answer them and the user's own AI does. What stays with Cardo is a search that
+     * was asked for and "what is a fjord", which an article does answer.
+     */
+    private fun isQuestion(u: Utterance): Boolean {
+        if (external == null) return false
+        val words = Fold.key(u.text)
+        val command = u.meaning.command
+        return when (u.meaning.intent) {
+            WEB_SEARCH -> !SEARCH.containsMatchIn(words)
+            FACT -> command is AskFact && command.aspect == FactAspect.SUMMARY &&
+                ABOUT.matchEntire(words)?.groupValues?.get(1).let { it == null || it != ARTICLE.replaceFirst(Fold.key(command.topic.orEmpty()), "") }
+            else -> false
+        }
+    }
+
+    private fun ask(words: String): Turn {
+        misses = 0
+        talking = true
+        state = DialogState.Talking
+        return Turn.Ask(words)
     }
 
     /** [last] asked again for the day or place in "and tomorrow?" or "¿y en Cádiz?"; null when [text] is not that. */
@@ -245,8 +302,14 @@ class CardoDialog(
     /** A new request, with nothing pending (or replacing what was). */
     private fun fresh(u: Utterance): Turn {
         val m = u.meaning
+        request = u
         return when {
+            isForTheAi(u) || (talking && !sure(m, u.text)) -> ask(u.original)
+            external != null && m.intent == OUT_OF_SCOPE && m.confidence >= ACT -> ask(u.original)
+            isQuestion(u) && sure(m, u.text) -> ask(u.original)
+            isQuestion(u) && m.alternatives.none { (intent, score) -> intent !in QUESTIONS && score >= RIVAL } -> offerToAsk(u)
             m.intent == OUT_OF_SCOPE || m.intent !in IntentCatalog.ids || m.confidence < ASK -> {
+                if (external != null) return offerToAsk(u)
                 state = DialogState.OfferingWebSearch(u.original)
                 say(writer.outOfScope(lang), listen = true)
             }
@@ -257,6 +320,11 @@ class CardoDialog(
             }
             else -> act(m, u.text)
         }
+    }
+
+    private fun offerToAsk(u: Utterance): Turn {
+        state = DialogState.OfferingToAsk(u.original)
+        return say(writer.offerToAsk(lang), listen = true)
     }
 
     private fun sure(m: Interpretation, text: String) = m.confidence >= ACT && builder.supported(m.intent, m.slots, text)
@@ -481,13 +549,14 @@ class CardoDialog(
                     is DialogState.AwaitingConfirmation -> run(s.command, s.chosen, confirmed = true)
                     is DialogState.AwaitingConsent -> consent(s, true)
                     is DialogState.OfferingWebSearch -> run(WebSearch(s.query))
+                    is DialogState.OfferingToAsk -> ask(s.query)
                     is DialogState.OfferingSuggestion -> acceptSuggestion(s)
                     is DialogState.AwaitingIntent -> if (s.second == OUT_OF_SCOPE) pickIntent(s, s.first) else Turn.Close
                     else -> Turn.Close
                 }
             UiAction.CancelAction ->
                 when (s) {
-                    DialogState.Idle, is DialogState.FollowUp, is DialogState.Running -> Turn.Close
+                    DialogState.Idle, is DialogState.FollowUp, is DialogState.Running, DialogState.Talking -> Turn.Close
                     is DialogState.AwaitingConsent -> consent(s, false)
                     else -> cancel()
                 }
@@ -520,7 +589,7 @@ class CardoDialog(
                 val outcome = result.outcome
                 if (outcome is Outcome.MessagesRead) lastMessageKey = outcome.messages.lastOrNull { it.canReply }?.key
                 val response = writer.done(outcome, lang, running.command)
-                if (leavesTheTurn(outcome)) say(response, listen = false) else answer(response, running.command, undo(outcome))
+                if (leavesTheTurn(outcome)) say(response, listen = false) else answer(response, running.command, undoOf(outcome))
             }
             is ActionResult.NeedsChoice -> {
                 if (result.options.isEmpty()) return say(writer.failed(FailReason.ERROR, null, lang), listen = false)
@@ -544,6 +613,10 @@ class CardoDialog(
                 }
             is ActionResult.NeedsUnlock -> askUnlock(result.command, running)
             is ActionResult.Failed -> {
+                val command = running.command
+                if (external != null && command is AskFact && result.reason == FailReason.NOT_FOUND) {
+                    return ask(request?.takeIf { it.text == command.question }?.original ?: command.question)
+                }
                 val suggestion = result.suggestion?.takeIf { it.isNotBlank() }
                 if (suggestion != null) state = DialogState.OfferingSuggestion(running.command, result.reason, suggestion)
                 say(writer.failed(result.reason, result.detail, lang, suggestion, running.command), listen = suggestion != null)
@@ -593,8 +666,11 @@ class CardoDialog(
         return last
     }
 
-    /** "Okay." and the session is over until the next [start]. */
-    private fun cancel(): Turn = say(writer.cancelled(lang), listen = false).also { state = DialogState.Ended }
+    /** "Okay." and the session is over until the next [start]. A question dropped in the middle of a talk with the AI goes back to it. */
+    private fun cancel(): Turn {
+        val goesOn = talking && state != DialogState.Talking && state !is DialogState.FollowUp
+        return say(writer.cancelled(lang), listen = goesOn, followUp = goesOn).also { state = if (goesOn) DialogState.Talking else DialogState.Ended }
+    }
 
     private fun end(): Turn {
         state = DialogState.Ended
@@ -638,10 +714,15 @@ class CardoDialog(
     private companion object {
         const val ACT = 0.85f
         const val ASK = 0.50f
+
+        /** From here on another meaning is worth a question. */
+        const val RIVAL = 0.05f
         const val SURE_MATCH = 0.85f
         const val MAX_RETRIES = 1
 
         const val OUT_OF_SCOPE = "out_of_scope"
+        const val FACT = "knowledge.query"
+        const val WEB_SEARCH = "web.search"
         const val CANCEL = "cardo.cancel"
         const val REPEAT = "cardo.repeat"
         const val YES = "cardo.yes"
@@ -671,13 +752,16 @@ class CardoDialog(
             "999" to "nine nine nine, nine nine, nine ninety nine",
         ).flatMap { (digits, names) -> names.split(", ").map { it to digits } }.toMap()
         val PHONE_SETTINGS = Regex("""(?:open|abre|abreme|abrir)(?: the| los)? (settings|ajustes)""")
+        val QUESTIONS = setOf(FACT, WEB_SEARCH, OUT_OF_SCOPE)
+        val SEARCH = Regex("""\b(?:search|google|look up|look (?:it|this|that) up|find|web|internet|online|busca\w*|busques?|busqueda|googlea\w*|encuentra\w*|en linea)\b""")
+        private const val AN_ARTICLE = "(?:the|an|a|el|la|los|las|unos|unas|una|un) "
+        val ARTICLE = Regex("^$AN_ARTICLE")
+        val ABOUT = Regex("(?:(?:what|who) (?:is|are|was|were)|whats|whos|tell me about|define|(?:que|quien|quienes) (?:es|son|fue|fueron|era|eran)|hablame (?:del|de|sobre)) (?:$AN_ARTICLE)?(.+)")
         val DIALOG_WORDS = setOf(YES, NO, CANCEL, REPEAT)
         val SMALL_TALK = setOf(GREETING, THANKS, IDENTITY, HELP)
 
         /** How long an unlock still means "go on with what I asked". */
         val UNLOCK_WINDOW: Duration = Duration.ofSeconds(30)
-
-        val RESTORE = Turn.Run(Restore, chosen = null, confirmed = true)
 
         val STOP_ALARM = ControlAlarm(AlarmAction.STOP, null, null, null, null, all = false)
         val STOP_ACTIONS = setOf(MediaAction.STOP, MediaAction.PAUSE)
@@ -827,22 +911,6 @@ class CardoDialog(
                 else -> false
             }
 
-        /** What deletes the thing [outcome] just created, or puts back what it deleted; null when it did neither. */
-        fun undo(outcome: Outcome): Turn.Run? {
-            fun run(command: Command, id: Long, label: String) = Turn.Run(command, Choice(id.toString(), label, null), confirmed = true)
-            return when (outcome) {
-                is Outcome.AlarmSet -> run(ControlAlarm(AlarmAction.DELETE, null, null, null, null, all = false), outcome.alarm.id, outcome.alarm.label.orEmpty())
-                is Outcome.TimerSet -> run(ControlTimer(TimerAction.CANCEL, null, null, all = false), outcome.timer.id, outcome.timer.label.orEmpty())
-                is Outcome.ReminderCreated -> run(CancelReminder(null), outcome.id, outcome.task)
-                is Outcome.NoteCreated -> run(Cancel, outcome.id, outcome.text)
-                is Outcome.AlarmChanged -> RESTORE.takeIf { outcome.action == AlarmAction.DELETE }
-                is Outcome.TimerChanged -> RESTORE.takeIf { outcome.action == TimerAction.CANCEL }
-                is Outcome.ReminderCancelled -> RESTORE
-                is Outcome.EventCreated -> run(ControlEvent(EventAction.DELETE, null, null, null, null, null), outcome.id, outcome.title)
-                else -> null
-            }
-        }
-
         /** [command] with the not-found name replaced by [name]; null when it has no such name. */
         fun renamed(command: Command, reason: FailReason, name: String): Command? =
             when (reason) {
@@ -859,5 +927,23 @@ class CardoDialog(
                 FailReason.NOT_FOUND_APP -> (command as? OpenApp)?.copy(name = name)
                 else -> null
             }
+    }
+}
+
+private val RESTORE = Turn.Run(Restore, chosen = null, confirmed = true)
+
+/** What deletes the thing [outcome] just created, or puts back what it deleted; null when it did neither. */
+fun undoOf(outcome: Outcome): Turn.Run? {
+    fun run(command: Command, id: Long, label: String) = Turn.Run(command, Choice(id.toString(), label, null), confirmed = true)
+    return when (outcome) {
+        is Outcome.AlarmSet -> run(ControlAlarm(AlarmAction.DELETE, null, null, null, null, all = false), outcome.alarm.id, outcome.alarm.label.orEmpty())
+        is Outcome.TimerSet -> run(ControlTimer(TimerAction.CANCEL, null, null, all = false), outcome.timer.id, outcome.timer.label.orEmpty())
+        is Outcome.ReminderCreated -> run(CancelReminder(null), outcome.id, outcome.task)
+        is Outcome.NoteCreated -> run(Cancel, outcome.id, outcome.text)
+        is Outcome.AlarmChanged -> RESTORE.takeIf { outcome.action == AlarmAction.DELETE }
+        is Outcome.TimerChanged -> RESTORE.takeIf { outcome.action == TimerAction.CANCEL }
+        is Outcome.ReminderCancelled -> RESTORE
+        is Outcome.EventCreated -> run(ControlEvent(EventAction.DELETE, null, null, null, null, null), outcome.id, outcome.title)
+        else -> null
     }
 }

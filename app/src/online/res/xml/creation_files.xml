@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The only folder other apps can be given a file of: the creation the user is sharing at the moment. -->
+<paths>
+    <cache-path name="creations" path="creations/" />
+</paths>

@@ -3,14 +3,19 @@ package io.github.sodafmr.cardo.assistant
 import android.app.KeyguardManager
 import android.bluetooth.BluetoothDevice
 import android.content.Intent
+import android.graphics.Bitmap
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
+import android.os.PowerManager
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityManager
 import io.github.sodafmr.cardo.CardoApp
 import io.github.sodafmr.cardo.actions.clock.ClockCore
 import io.github.sodafmr.cardo.actions.clock.PhoneClock
+import io.github.sodafmr.cardo.ai.PanelExtra
+import io.github.sodafmr.cardo.ai.Stage
+import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.brain.dialog.CardoDialog
 import io.github.sodafmr.cardo.brain.dialog.FOLLOW_UP_WINDOW
 import io.github.sodafmr.cardo.brain.dialog.SessionInfo
@@ -18,6 +23,7 @@ import io.github.sodafmr.cardo.brain.dialog.Turn
 import io.github.sodafmr.cardo.brain.respond.ResponseWriter
 import io.github.sodafmr.cardo.brain.schema.ActionResult
 import io.github.sodafmr.cardo.brain.schema.CardoPermission
+import io.github.sodafmr.cardo.brain.schema.Command
 import io.github.sodafmr.cardo.brain.schema.ControlCall
 import io.github.sodafmr.cardo.brain.schema.ControlMedia
 import io.github.sodafmr.cardo.brain.schema.FailReason
@@ -219,9 +225,7 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
 
     /** A tap on the bloom: Cardo stops talking and listens. */
     fun interrupt() {
-        if (state.value.phase in setOf(PanelPhase.Speaking, PanelPhase.Result, PanelPhase.Error)) {
-            step { talk(null) }
-        }
+        if (state.value.canInterrupt) step { talk(null) }
     }
 
     /** The user is done with Cardo, or the system took the panel away. */
@@ -255,9 +259,19 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
         val prefs = prefs()
         typed = false
         state.value = PanelUiState(phase, successPulse = state.value.successPulse, haptics = prefs.haptics)
-        dialog.start(SessionInfo(wokenByVoice = false, locked = keyguard.isKeyguardLocked, lang = prefs.lang, ringing = ringing(), bareWakeWord = prefs.bareWakeWord))
+        app.yourAi?.end()
+        dialog.start(SessionInfo(wokenByVoice = false, locked = keyguard.isKeyguardLocked, lang = prefs.lang, ringing = ringing(), bareWakeWord = prefs.bareWakeWord, external = external(prefs.lang)))
         audio.requestAudioFocus(focus)
     }
+
+    /** Which words are always for the user's own AI; null when there is none to ask. */
+    private fun external(lang: Lang): ((String) -> Boolean)? {
+        val ai = app.yourAi?.takeIf { app.choices.mode == NetMode.YOUR_AI && it.connected.value } ?: return null
+        return { words -> ai.claims(words, lang, nobodyLooks) }
+    }
+
+    /** The phone is locked, its screen is off or its owner drives. */
+    private val nobodyLooks get() = keyguard.isKeyguardLocked || app.car.isOpen || !app.getSystemService(PowerManager::class.java).isInteractive
 
     private fun ringing(): Ringing? = when {
         ClockCore.get(app).ringing.value.isNotEmpty() -> Ringing.ALARM
@@ -272,6 +286,7 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
             turn = when (turn) {
                 is Turn.Run -> run(turn)
                 is Turn.Reply -> answer(turn) ?: return
+                is Turn.Ask -> ask(turn.words) ?: return
                 Turn.Close -> return fold()
             }
         }
@@ -281,7 +296,7 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
         // Whoever is next to a locked phone does not decide what may leave it.
         turn.consent?.takeUnless { keyguard.isKeyguardLocked }?.let { yes ->
             val online = app.choices.mode?.takeIf { it != NetMode.OFFLINE } ?: NetMode.ONLINE_ANSWERS
-            app.choices.decide(if (yes) online else NetMode.OFFLINE, app.online.hosts)
+            app.decide(if (yes) online else NetMode.OFFLINE)
         }
         // The music or the call takes the sound over, so Cardo lets go of it first.
         if (turn.command is ControlMedia || turn.command is PlayMedia || turn.command is ControlCall) letGoOfTheSound()
@@ -305,13 +320,9 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
     private suspend fun answer(turn: Turn.Reply): Turn? {
         val response = turn.response
         val away = leaving.also { leaving = false }
-        state.update { it.copy(phase = if (it.phase == PanelPhase.Error) it.phase else PanelPhase.Speaking, response = response, canUndo = turn.canUndo) }
+        state.update { it.copy(phase = if (it.phase == PanelPhase.Error) it.phase else PanelPhase.Speaking, response = response, canUndo = turn.canUndo, extra = null) }
         time(CardoLog.Event.ANSWERED)
-        val aloud = when (prefs().voiceFeedback) {
-            VoiceFeedback.ALWAYS -> true
-            VoiceFeedback.AUTOMATIC -> !typed
-            VoiceFeedback.NEVER -> false
-        }
+        val aloud = aloud(prefs())
         if (aloud) say(response)
         spokenAt = 0
         if (UiAction.Unlock in response.buttons) {
@@ -329,21 +340,113 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
         return Turn.Close
     }
 
+    private fun aloud(prefs: CardoPrefs) = when (prefs.voiceFeedback) {
+        VoiceFeedback.ALWAYS -> true
+        VoiceFeedback.AUTOMATIC -> !typed
+        VoiceFeedback.NEVER -> false
+    }
+
+    /** The user's own AI answers [words]. Null when somebody who types reads the answer in their own time. */
+    private suspend fun ask(words: String): Turn? {
+        val ai = app.yourAi ?: return Turn.Close
+        state.update { it.copy(phase = PanelPhase.Thinking, transcript = words, response = null, typing = false, canUndo = false) }
+        val stage = StageOf(prefs())
+        coroutineScope {
+            // Whoever types did not open the microphone.
+            val ear = if (stage.aloud && !typed) launch { stopWhenTold(stage) } else null
+            ai.answer(words, stage)
+            ear?.cancel()
+        }
+        time(CardoLog.Event.ANSWERED)
+        spokenAt = 0
+        return goOn()
+    }
+
+    /** Listens while the AI answers, only for the word that ends it. */
+    private suspend fun stopWhenTold(stage: StageOf) {
+        if (!app.permissions.has(CardoPermission.MICROPHONE)) return
+        val pipeline = engine.load(stage.lang).pipeline
+        while (heard.tryReceive().isSuccess) Unit
+        openMicrophone(pipeline)
+        while (true) {
+            pipeline.captureNow(STOP_WINDOW)
+            do {
+                val event = heard.receive()
+                val words = when (event) {
+                    is VoiceEvent.Partial -> event.text
+                    is VoiceEvent.Transcribed -> event.text
+                    is VoiceEvent.Failed -> return
+                    else -> ""
+                }
+                if (StopWords.endIn(words, stage.said, stage.lang)) return interrupt()
+            } while (event is VoiceEvent.Partial)
+        }
+    }
+
+    /** After an answer of the AI or a tap on it. */
+    private suspend fun goOn(): Turn? {
+        dialog.locked = keyguard.isKeyguardLocked
+        if (!typed) return listen(ANSWER_WINDOW)
+        state.update { it.copy(phase = PanelPhase.Result) }
+        return null
+    }
+
+    private inner class StageOf(private val prefs: CardoPrefs) : Stage {
+        override val lang get() = prefs.lang
+        override val onlyAnswers get() = nobodyLooks
+        override val aloud get() = aloud(prefs)
+
+        override fun show(extra: PanelExtra) = state.update { it.copy(extra = extra, response = null, canUndo = false) }
+
+        override fun phase(phase: PanelPhase) = state.update { it.copy(phase = phase) }
+
+        /** The last two sentences, because the words of one are still being recognised when the next one starts. */
+        @Volatile
+        var said = ""
+            private set
+        private var sentence = ""
+
+        override suspend fun say(sentence: String) {
+            said = "${this.sentence} $sentence"
+            this.sentence = sentence
+            this@Conversation.say(sentence, lang)
+        }
+
+        override suspend fun picture(): Bitmap? = (app.launcher.session as? CardoSession)?.look()
+
+        override fun succeeded() = state.update { it.copy(successPulse = it.successPulse + 1) }
+
+        override fun act(work: suspend () -> Unit) = step {
+            work()
+            goOn()?.let { talk(it) }
+        }
+
+        override fun run(command: Command) = step { talk(dialog.onChosen(command)) }
+
+        override fun ask(words: String) = step { talk(Turn.Ask(words)) }
+
+        override fun leaveFor(window: Intent) = step { this@Conversation.leaveFor(window) }
+    }
+
     /** Long enough to read [response], and longer for whoever asked the phone for more time. */
     private fun readingTime(response: Response, aloud: Boolean): Long {
         val base = if (response.buttons.isNotEmpty()) BUTTONS_MILLIS else READING_MILLIS + if (aloud) 0 else response.display.length * READING_MILLIS_PER_LETTER
         val shown = AccessibilityManager.FLAG_CONTENT_TEXT or if (response.buttons.isNotEmpty()) AccessibilityManager.FLAG_CONTENT_CONTROLS else 0
-        return app.getSystemService(AccessibilityManager::class.java).getRecommendedTimeoutMillis(base.toInt(), shown).toLong()
+        return patience(base, shown)
     }
 
-    private suspend fun say(response: Response) = coroutineScope {
-        val speech = engine.load(response.lang).speech
+    private fun patience(millis: Long, shown: Int) = app.getSystemService(AccessibilityManager::class.java).getRecommendedTimeoutMillis(millis.toInt(), shown).toLong()
+
+    private suspend fun say(response: Response) = say(response.speech, response.lang)
+
+    private suspend fun say(words: String, lang: Lang) = coroutineScope {
+        val speech = engine.load(lang).speech
         val first = launch {
             speech.speaking.first { it }
             time(CardoLog.Event.SPOKE)
         }
         try {
-            speech.speak(response.speech)
+            speech.speak(words)
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
@@ -394,10 +497,15 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
         }
     }
 
-    /** Nobody said anything. A question is asked once more; without one the panel folds away. */
-    private fun silence(): Turn = if (state.value.response == null) Turn.Close else dialog.onUtterance("")
+    /** Nobody said anything. A question is asked once more; without one the panel folds away, after the time it takes to read what the AI wrote. */
+    private suspend fun silence(): Turn {
+        val extra = state.value.extra ?: return if (state.value.response == null) Turn.Close else dialog.onUtterance("")
+        state.update { it.copy(phase = PanelPhase.Result) }
+        delay(patience(if (extra.waits) WAITING_MILLIS else BUTTONS_MILLIS, AccessibilityManager.FLAG_CONTENT_TEXT or AccessibilityManager.FLAG_CONTENT_CONTROLS))
+        return Turn.Close
+    }
 
-    private fun show(words: String) = state.update { it.copy(transcript = words, response = null, canUndo = false) }
+    private fun show(words: String) = state.update { it.copy(transcript = words, response = null, canUndo = false, extra = it.extra?.takeIf(PanelExtra::waits)) }
 
     private suspend fun cannotListen(why: Response): Turn? {
         state.update { it.copy(phase = PanelPhase.Error, response = why) }
@@ -408,6 +516,7 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
     private fun fold() {
         letGoOfTheSound()
         state.update { it.copy(phase = PanelPhase.Hidden, typing = false) }
+        app.yourAi?.end()
         rest()
     }
 
@@ -450,6 +559,9 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
         val COMMAND_WINDOW: Duration = Duration.ofSeconds(5)
         val ANSWER_WINDOW: Duration = Duration.ofSeconds(7)
 
+        /** Listening for "stop" begins again after this. */
+        val STOP_WINDOW: Duration = Duration.ofSeconds(30)
+
         /** The pipeline needs this much silence to know that the user stopped. */
         const val SILENCE_MILLIS = 600L
 
@@ -461,6 +573,9 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
         const val READING_MILLIS = 4_000L
         const val READING_MILLIS_PER_LETTER = 50L
         const val BUTTONS_MILLIS = 20_000L
+
+        /** How long the AI waits for a tap on what it proposes. */
+        const val WAITING_MILLIS = 120_000L
         const val AWAY_MILLIS = 700L
 
         /** The length of the wake sound, which is not part of the request. */

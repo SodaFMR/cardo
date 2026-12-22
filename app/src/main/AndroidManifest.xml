@@ -96,12 +96,12 @@
             </intent-filter>
         </activity>
 
-        <!-- Asks for the unlock and for permissions on behalf of the panel. -->
+        <!-- Asks for the unlock and for permissions on behalf of the panel. Without showWhenLocked, because Android takes the
+             PIN away when a window begins to cover the lock screen. -->
         <activity
             android:name=".assistant.AskActivity"
             android:excludeFromRecents="true"
             android:exported="false"
-            android:showWhenLocked="true"
             android:taskAffinity=""
             android:theme="@style/Theme.Cardo.Unseen" />
 
