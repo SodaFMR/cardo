@@ -3075,6 +3075,32 @@
 {"text": "eh cómo se cuece un huevo", "intent": "web.search", "slots": [{"type": "search_query", "text": "cómo se cuece un huevo"}]}
 {"text": "eh cómo se cocina la pasta", "intent": "web.search", "slots": [{"type": "search_query", "text": "cómo se cocina la pasta"}]}
 {"text": "Este cómo arreglo el wifi del router.", "intent": "web.search", "slots": [{"type": "search_query", "text": "cómo arreglo el wifi del router"}]}
+{"text": "cómo quito una mancha de vino de la alfombra", "intent": "web.search", "slots": [{"type": "search_query", "text": "cómo quito una mancha de vino de la alfombra"}]}
+{"text": "por qué ronronean los gatos", "intent": "web.search", "slots": [{"type": "search_query", "text": "por qué ronronean los gatos"}]}
+{"text": "cómo desatasco el fregadero", "intent": "web.search", "slots": [{"type": "search_query", "text": "cómo desatasco el fregadero"}]}
+{"text": "Por qué se gasta tan rápido la batería del móvil.", "intent": "web.search", "slots": [{"type": "search_query", "text": "Por qué se gasta tan rápido la batería del móvil"}]}
+{"text": "cuál es la mejor forma de limpiar el horno", "intent": "web.search", "slots": [{"type": "search_query", "text": "cuál es la mejor forma de limpiar el horno"}]}
+{"text": "dónde puedo comprar entradas para conciertos", "intent": "web.search", "slots": [{"type": "search_query", "text": "dónde puedo comprar entradas para conciertos"}]}
+{"text": "cómo puedo gastar menos en calefacción", "intent": "web.search", "slots": [{"type": "search_query", "text": "cómo puedo gastar menos en calefacción"}]}
+{"text": "qué portátil es bueno para estudiar", "intent": "web.search", "slots": [{"type": "search_query", "text": "qué portátil es bueno para estudiar"}]}
+{"text": "eh cómo se dobla una sábana bajera", "intent": "web.search", "slots": [{"type": "search_query", "text": "cómo se dobla una sábana bajera"}]}
+{"text": "cómo renuevo el carnet de conducir", "intent": "web.search", "slots": [{"type": "search_query", "text": "cómo renuevo el carnet de conducir"}]}
+{"text": "por qué bostezamos", "intent": "web.search", "slots": [{"type": "search_query", "text": "por qué bostezamos"}]}
+{"text": "¿Cuánto cuesta reformar una cocina?", "intent": "web.search", "slots": [{"type": "search_query", "text": "Cuánto cuesta reformar una cocina"}]}
+{"text": "qué le regalo a un niño de diez años", "intent": "web.search", "slots": [{"type": "search_query", "text": "qué le regalo a un niño de diez años"}]}
+{"text": "búscame una receta de pan de plátano", "intent": "web.search", "slots": [{"type": "search_query", "text": "receta de pan de plátano"}]}
+{"text": "cómo acabo con las hormigas", "intent": "web.search", "slots": [{"type": "search_query", "text": "cómo acabo con las hormigas"}]}
+{"text": "cómo se escribe una carta de presentación", "intent": "web.search", "slots": [{"type": "search_query", "text": "cómo se escribe una carta de presentación"}]}
+{"text": "por qué me duele la espalda por la mañana", "intent": "web.search", "slots": [{"type": "search_query", "text": "por qué me duele la espalda por la mañana"}]}
+{"text": "a qué hora cierran las tiendas el domingo", "intent": "web.search", "slots": [{"type": "search_query", "text": "a qué hora cierran las tiendas el domingo"}]}
+{"text": "pues cómo se hace la masa madre", "intent": "web.search", "slots": [{"type": "search_query", "text": "cómo se hace la masa madre"}]}
+{"text": "cuánto tiempo hay que asar un pollo", "intent": "web.search", "slots": [{"type": "search_query", "text": "cuánto tiempo hay que asar un pollo"}]}
+{"text": "busca quién ganó las elecciones", "intent": "web.search", "slots": [{"type": "search_query", "text": "quién ganó las elecciones"}]}
+{"text": "Busca la altura del Teide.", "intent": "web.search", "slots": [{"type": "search_query", "text": "altura del Teide"}]}
+{"text": "googlea Marie Curie", "intent": "web.search", "slots": [{"type": "search_query", "text": "Marie Curie"}]}
+{"text": "busca en internet noticias de la huelga", "intent": "web.search", "slots": [{"type": "search_query", "text": "noticias de la huelga"}]}
+{"text": "mira en internet cómo se forman los volcanes", "intent": "web.search", "slots": [{"type": "search_query", "text": "cómo se forman los volcanes"}]}
+{"text": "eh busca qué es la materia oscura", "intent": "web.search", "slots": [{"type": "search_query", "text": "qué es la materia oscura"}]}
 {"text": "¿Cuál es la historia del despertador?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "despertador"}]}
 {"text": "quién inventó el cronómetro", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "cronómetro"}]}
 {"text": "cómo funciona un temporizador de cocina", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "temporizador de cocina"}]}
@@ -3178,12 +3204,115 @@
 {"text": "este cuál es la historia del celular", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "celular"}]}
 {"text": "bueno cuál es la historia de las alarmas", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "alarmas"}]}
 {"text": "mi hija tiene un trabajo del cole sobre el imperio romano y quiere saber por qué cayó y quién fue el último emperador y si de verdad se hundió de golpe o poco a poco a lo largo de siglos así que explícamelo", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "imperio romano"}]}
+{"text": "quién es Marie Curie", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Marie Curie"}]}
+{"text": "háblame de los agujeros negros", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "agujeros negros"}]}
+{"text": "qué es un púlsar", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "púlsar"}]}
+{"text": "quién pintó las meninas", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "las meninas"}]}
+{"text": "¿Quién escribió Cien años de soledad?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Cien años de soledad"}]}
+{"text": "cuándo murió Frida Kahlo", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Frida Kahlo"}]}
+{"text": "cuántos años tiene Rafa Nadal", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Rafa Nadal"}]}
+{"text": "¿Cuándo nació Beethoven?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Beethoven"}]}
+{"text": "qué población tiene Noruega", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Noruega"}]}
+{"text": "cómo de grande es Groenlandia", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Groenlandia"}]}
+{"text": "¿Cuál es la capital de Kenia?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Kenia"}]}
+{"text": "qué altura tiene el Teide", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Teide"}]}
+{"text": "quién es el alcalde de Madrid", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Madrid"}]}
+{"text": "quién fundó Amazon", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Amazon"}]}
+{"text": "cuándo se construyó el muro de Berlín", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "muro de Berlín"}]}
+{"text": "eh qué son las mitocondrias", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "mitocondrias"}]}
+{"text": "define inflación", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "inflación"}]}
+{"text": "qué significa efímero", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "efímero"}]}
+{"text": "quién descubrió la penicilina", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "penicilina"}]}
+{"text": "quién compuso las cuatro estaciones", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "las cuatro estaciones"}]}
+{"text": "ha ganado el Betis", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Betis"}]}
+{"text": "cuál fue el resultado del Barcelona", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Barcelona"}]}
+{"text": "¿Cuándo juega el Athletic?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Athletic"}]}
+{"text": "quién va ganando la vuelta a España", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "vuelta a España"}]}
+{"text": "cómo van las acciones de Iberdrola", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Iberdrola"}]}
+{"text": "a cuánto cotiza Telefónica", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Telefónica"}]}
+{"text": "hay noticias de Ucrania", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Ucrania"}]}
+{"text": "¿Qué es lo último sobre la cumbre del clima?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "cumbre del clima"}]}
+{"text": "ha subido hoy la bolsa", "intent": "knowledge.query", "slots": []}
+{"text": "cuáles son los resultados del fútbol", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "fútbol"}]}
+{"text": "quién es el papa actual", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "papa"}]}
+{"text": "dónde nació Pablo Neruda", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Pablo Neruda"}]}
+{"text": "quién dirigió Volver", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Volver"}]}
+{"text": "qué idioma se habla en Brasil", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Brasil"}]}
+{"text": "cuál es la moneda de Tailandia", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Tailandia"}]}
+{"text": "cuántos huesos tiene el cuerpo humano", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "cuerpo humano"}]}
+{"text": "qué sabes de los vikingos", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "vikingos"}]}
+{"text": "quién fue Cleopatra", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Cleopatra"}]}
+{"text": "pues qué es un eclipse solar", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "eclipse solar"}]}
+{"text": "en qué año se hundió el Titanic", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Titanic"}]}
+{"text": "cuántas lunas tiene Júpiter", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Júpiter"}]}
+{"text": "¿Quién es el director ejecutivo de Google?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Google"}]}
+{"text": "qué superficie tiene Portugal", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Portugal"}]}
+{"text": "o sea cuándo se construyó la torre Eiffel", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "torre Eiffel"}]}
+{"text": "cuál es el nombre real de Rosalía", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Rosalía"}]}
+{"text": "dame información sobre Marte", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Marte"}]}
+{"text": "a qué temperatura hierve el agua", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "agua"}]}
+{"text": "qué equipo ganó la liga de campeones", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "liga de campeones"}]}
 {"text": "Traduce hola al francés.", "intent": "translate.text", "slots": [{"type": "search_query", "text": "hola"}, {"type": "language", "text": "francés"}]}
 {"text": "cómo se dice gracias en japonés", "intent": "translate.text", "slots": [{"type": "search_query", "text": "gracias"}, {"type": "language", "text": "japonés"}]}
 {"text": "traduce esta frase al alemán", "intent": "translate.text", "slots": [{"type": "language", "text": "alemán"}]}
 {"text": "¿Cómo se dice buenos días en italiano?", "intent": "translate.text", "slots": [{"type": "search_query", "text": "buenos días"}, {"type": "language", "text": "italiano"}]}
 {"text": "oye traduce buenas noches al inglés", "intent": "translate.text", "slots": [{"type": "search_query", "text": "buenas noches"}, {"type": "language", "text": "inglés"}]}
 {"text": "traduce al francés la frase entera quisiera una mesa para cuatro personas a las ocho el viernes cerca de la ventana si es posible y por favor que sea una zona tranquila lejos de la cocina", "intent": "translate.text", "slots": [{"type": "language", "text": "francés"}, {"type": "search_query", "text": "quisiera una mesa para cuatro personas a las ocho el viernes cerca de la ventana si es posible y por favor que sea una zona tranquila lejos de la cocina"}]}
+{"text": "traduce dónde está la estación de tren al inglés", "intent": "translate.text", "slots": [{"type": "search_query", "text": "dónde está la estación de tren"}, {"type": "language", "text": "inglés"}]}
+{"text": "Traduce buenas tardes al italiano.", "intent": "translate.text", "slots": [{"type": "search_query", "text": "buenas tardes"}, {"type": "language", "text": "italiano"}]}
+{"text": "cómo se dice queso en portugués", "intent": "translate.text", "slots": [{"type": "search_query", "text": "queso"}, {"type": "language", "text": "portugués"}]}
+{"text": "cómo digo soy alérgico a los frutos secos en francés", "intent": "translate.text", "slots": [{"type": "search_query", "text": "soy alérgico a los frutos secos"}, {"type": "language", "text": "francés"}]}
+{"text": "cuál es la palabra alemana para mariposa", "intent": "translate.text", "slots": [{"type": "language", "text": "alemana"}, {"type": "search_query", "text": "mariposa"}]}
+{"text": "qué es cuchara en japonés", "intent": "translate.text", "slots": [{"type": "search_query", "text": "cuchara"}, {"type": "language", "text": "japonés"}]}
+{"text": "¿Qué significa danke schön en español?", "intent": "translate.text", "slots": [{"type": "search_query", "text": "danke schön"}, {"type": "language", "text": "español"}]}
+{"text": "di feliz cumpleaños en holandés", "intent": "translate.text", "slots": [{"type": "search_query", "text": "feliz cumpleaños"}, {"type": "language", "text": "holandés"}]}
+{"text": "traduce hasta mañana al griego", "intent": "translate.text", "slots": [{"type": "search_query", "text": "hasta mañana"}, {"type": "language", "text": "griego"}]}
+{"text": "eh cómo se dice perdón por el retraso en coreano", "intent": "translate.text", "slots": [{"type": "search_query", "text": "perdón por el retraso"}, {"type": "language", "text": "coreano"}]}
+{"text": "cómo dirías la cuenta por favor en catalán", "intent": "translate.text", "slots": [{"type": "search_query", "text": "la cuenta por favor"}, {"type": "language", "text": "catalán"}]}
+{"text": "traduce al ruso muchas gracias", "intent": "translate.text", "slots": [{"type": "language", "text": "ruso"}, {"type": "search_query", "text": "muchas gracias"}]}
+{"text": "cómo es perdone en turco", "intent": "translate.text", "slots": [{"type": "search_query", "text": "perdone"}, {"type": "language", "text": "turco"}]}
+{"text": "cómo puedo decir no lo entiendo en chino", "intent": "translate.text", "slots": [{"type": "search_query", "text": "no lo entiendo"}, {"type": "language", "text": "chino"}]}
+{"text": "dime cómo se dice encantado de conocerte en polaco", "intent": "translate.text", "slots": [{"type": "search_query", "text": "encantado de conocerte"}, {"type": "language", "text": "polaco"}]}
+{"text": "fresa en inglés", "intent": "translate.text", "slots": [{"type": "search_query", "text": "fresa"}, {"type": "language", "text": "inglés"}]}
+{"text": "traduce esto al francés", "intent": "translate.text", "slots": [{"type": "language", "text": "francés"}]}
+{"text": "tradúcelo al italiano", "intent": "translate.text", "slots": [{"type": "language", "text": "italiano"}]}
+{"text": "la palabra francesa para ventana", "intent": "translate.text", "slots": [{"type": "language", "text": "francesa"}, {"type": "search_query", "text": "ventana"}]}
+{"text": "¿Cómo dicen salud en sueco?", "intent": "translate.text", "slots": [{"type": "search_query", "text": "salud"}, {"type": "language", "text": "sueco"}]}
+{"text": "traduce tenemos una reserva para dos al portugués", "intent": "translate.text", "slots": [{"type": "search_query", "text": "tenemos una reserva para dos"}, {"type": "language", "text": "portugués"}]}
+{"text": "puedes traducir a qué hora cierran al árabe", "intent": "translate.text", "slots": [{"type": "search_query", "text": "a qué hora cierran"}, {"type": "language", "text": "árabe"}]}
+{"text": "necesito buena suerte en irlandés", "intent": "translate.text", "slots": [{"type": "search_query", "text": "buena suerte"}, {"type": "language", "text": "irlandés"}]}
+{"text": "cómo se dice en italiano cuchillo", "intent": "translate.text", "slots": [{"type": "language", "text": "italiano"}, {"type": "search_query", "text": "cuchillo"}]}
+{"text": "cómo se dice me llamo Samuel en chino mandarín", "intent": "translate.text", "slots": [{"type": "search_query", "text": "me llamo Samuel"}, {"type": "language", "text": "chino mandarín"}]}
+{"text": "traduce la palabra almohada al hindi", "intent": "translate.text", "slots": [{"type": "search_query", "text": "almohada"}, {"type": "language", "text": "hindi"}]}
+{"text": "traduce la frase estoy en las nubes al inglés", "intent": "translate.text", "slots": [{"type": "search_query", "text": "estoy en las nubes"}, {"type": "language", "text": "inglés"}]}
+{"text": "pues cómo se dice pan en euskera", "intent": "translate.text", "slots": [{"type": "search_query", "text": "pan"}, {"type": "language", "text": "euskera"}]}
+{"text": "qué quiere decir obrigado en español", "intent": "translate.text", "slots": [{"type": "search_query", "text": "obrigado"}, {"type": "language", "text": "español"}]}
+{"text": "cómo pregunto dónde está el baño en checo", "intent": "translate.text", "slots": [{"type": "search_query", "text": "dónde está el baño"}, {"type": "language", "text": "checo"}]}
+{"text": "traduce te quiero al ucraniano", "intent": "translate.text", "slots": [{"type": "search_query", "text": "te quiero"}, {"type": "language", "text": "ucraniano"}]}
+{"text": "¿Puedes decir buenas noches en finés?", "intent": "translate.text", "slots": [{"type": "search_query", "text": "buenas noches"}, {"type": "language", "text": "finés"}]}
+{"text": "traduce del español al alemán el ascensor está roto", "intent": "translate.text", "slots": [{"type": "language", "text": "alemán"}, {"type": "search_query", "text": "el ascensor está roto"}]}
+{"text": "pon ahora mismo vuelvo en francés", "intent": "translate.text", "slots": [{"type": "search_query", "text": "ahora mismo vuelvo"}, {"type": "language", "text": "francés"}]}
+{"text": "eh traduce tiene una mesa junto a la ventana al inglés", "intent": "translate.text", "slots": [{"type": "search_query", "text": "tiene una mesa junto a la ventana"}, {"type": "language", "text": "inglés"}]}
+{"text": "cómo sería paraguas en noruego", "intent": "translate.text", "slots": [{"type": "search_query", "text": "paraguas"}, {"type": "language", "text": "noruego"}]}
+{"text": "cómo se llama manzana en húngaro", "intent": "translate.text", "slots": [{"type": "search_query", "text": "manzana"}, {"type": "language", "text": "húngaro"}]}
+{"text": "pásame al danés se dejó las llaves en el hotel", "intent": "translate.text", "slots": [{"type": "language", "text": "danés"}, {"type": "search_query", "text": "se dejó las llaves en el hotel"}]}
+{"text": "dame la traducción de desayuno al portugués", "intent": "translate.text", "slots": [{"type": "search_query", "text": "desayuno"}, {"type": "language", "text": "portugués"}]}
+{"text": "ayúdeme por favor en griego", "intent": "translate.text", "slots": [{"type": "search_query", "text": "ayúdeme por favor"}, {"type": "language", "text": "griego"}]}
+{"text": "traduce cuánto cuesta esto al tailandés", "intent": "translate.text", "slots": [{"type": "search_query", "text": "cuánto cuesta esto"}, {"type": "language", "text": "tailandés"}]}
+{"text": "o sea cómo se dice abuela en hebreo", "intent": "translate.text", "slots": [{"type": "search_query", "text": "abuela"}, {"type": "language", "text": "hebreo"}]}
+{"text": "¿Cuál es la palabra para nieve en islandés?", "intent": "translate.text", "slots": [{"type": "search_query", "text": "nieve"}, {"type": "language", "text": "islandés"}]}
+{"text": "qué significa see you later en español", "intent": "translate.text", "slots": [{"type": "search_query", "text": "see you later"}, {"type": "language", "text": "español"}]}
+{"text": "cómo digo puedo pagar con tarjeta en inglés", "intent": "translate.text", "slots": [{"type": "search_query", "text": "puedo pagar con tarjeta"}, {"type": "language", "text": "inglés"}]}
+{"text": "traduce gire a la izquierda en la esquina al italiano", "intent": "translate.text", "slots": [{"type": "search_query", "text": "gire a la izquierda en la esquina"}, {"type": "language", "text": "italiano"}]}
+{"text": "ayúdame a decir quería un café en francés", "intent": "translate.text", "slots": [{"type": "search_query", "text": "quería un café"}, {"type": "language", "text": "francés"}]}
+{"text": "traduce han cancelado mi vuelo al japonés", "intent": "translate.text", "slots": [{"type": "search_query", "text": "han cancelado mi vuelo"}, {"type": "language", "text": "japonés"}]}
+{"text": "en inglés cómo se dice semáforo", "intent": "translate.text", "slots": [{"type": "language", "text": "inglés"}, {"type": "search_query", "text": "semáforo"}]}
+{"text": "cómo se dice pon una alarma en alemán", "intent": "translate.text", "slots": [{"type": "search_query", "text": "pon una alarma"}, {"type": "language", "text": "alemán"}]}
+{"text": "traduce llámame cuando aterrices al vietnamita", "intent": "translate.text", "slots": [{"type": "search_query", "text": "llámame cuando aterrices"}, {"type": "language", "text": "vietnamita"}]}
+{"text": "cómo se dice dónde hay una farmacia en croata", "intent": "translate.text", "slots": [{"type": "search_query", "text": "dónde hay una farmacia"}, {"type": "language", "text": "croata"}]}
+{"text": "traduce la cocina está cerrada al catalán", "intent": "translate.text", "slots": [{"type": "search_query", "text": "la cocina está cerrada"}, {"type": "language", "text": "catalán"}]}
+{"text": "qué es buenos días en gallego", "intent": "translate.text", "slots": [{"type": "search_query", "text": "buenos días"}, {"type": "language", "text": "gallego"}]}
+{"text": "cómo se dice en valenciano hasta luego", "intent": "translate.text", "slots": [{"type": "language", "text": "valenciano"}, {"type": "search_query", "text": "hasta luego"}]}
 {"text": "¿Qué tiempo hace mañana en Sevilla?", "intent": "weather.query", "slots": [{"type": "datetime", "text": "mañana"}, {"type": "place", "text": "sevilla"}]}
 {"text": "¿Va a llover hoy?", "intent": "weather.query", "slots": [{"type": "datetime", "text": "hoy"}]}
 {"text": "va a llover esta tarde", "intent": "weather.query", "slots": [{"type": "datetime", "text": "esta tarde"}]}
@@ -3385,6 +3514,67 @@
 {"text": "ruta a la plaza de armas en taxi", "intent": "maps.directions", "slots": [{"type": "destination", "text": "plaza de armas"}, {"type": "travel_mode", "text": "taxi"}]}
 {"text": "Llévame al airport.", "intent": "maps.directions", "slots": [{"type": "destination", "text": "airport"}]}
 {"text": "cómo llego al airport en metro", "intent": "maps.directions", "slots": [{"type": "destination", "text": "airport"}, {"type": "travel_mode", "text": "metro"}]}
+{"text": "he aparcado aquí", "intent": "maps.parking", "slots": []}
+{"text": "Recuerda dónde he aparcado.", "intent": "maps.parking", "slots": []}
+{"text": "dónde he aparcado", "intent": "maps.parking", "slots": []}
+{"text": "dónde está mi coche", "intent": "maps.parking", "slots": []}
+{"text": "encuentra mi coche", "intent": "maps.parking", "slots": []}
+{"text": "guarda mi sitio de aparcamiento", "intent": "maps.parking", "slots": []}
+{"text": "eh dónde he dejado el coche", "intent": "maps.parking", "slots": []}
+{"text": "acuérdate de esta plaza de aparcamiento", "intent": "maps.parking", "slots": []}
+{"text": "llévame a mi coche", "intent": "maps.parking", "slots": []}
+{"text": "dónde está aparcado el coche", "intent": "maps.parking", "slots": []}
+{"text": "acabo de aparcar", "intent": "maps.parking", "slots": []}
+{"text": "marca dónde he aparcado", "intent": "maps.parking", "slots": []}
+{"text": "he dejado el coche aquí", "intent": "maps.parking", "slots": []}
+{"text": "enséñame dónde está mi coche", "intent": "maps.parking", "slots": []}
+{"text": "recuerda que he aparcado aquí", "intent": "maps.parking", "slots": []}
+{"text": "guarda la ubicación del coche", "intent": "maps.parking", "slots": []}
+{"text": "¿Dónde aparcamos?", "intent": "maps.parking", "slots": []}
+{"text": "apunta dónde he aparcado el coche", "intent": "maps.parking", "slots": []}
+{"text": "dónde tengo el coche", "intent": "maps.parking", "slots": []}
+{"text": "llévame de vuelta al coche", "intent": "maps.parking", "slots": []}
+{"text": "el coche está aparcado aquí, acuérdate", "intent": "maps.parking", "slots": []}
+{"text": "no te olvides de dónde he aparcado", "intent": "maps.parking", "slots": []}
+{"text": "qué he hecho con el coche, dónde está", "intent": "maps.parking", "slots": []}
+{"text": "guíame hasta mi coche", "intent": "maps.parking", "slots": []}
+{"text": "ayúdame a encontrar el coche", "intent": "maps.parking", "slots": []}
+{"text": "no encuentro el coche", "intent": "maps.parking", "slots": []}
+{"text": "no me acuerdo de dónde he aparcado", "intent": "maps.parking", "slots": []}
+{"text": "guarda esto como mi aparcamiento", "intent": "maps.parking", "slots": []}
+{"text": "dónde era que había aparcado", "intent": "maps.parking", "slots": []}
+{"text": "memoriza mi plaza de aparcamiento", "intent": "maps.parking", "slots": []}
+{"text": "pon una marca donde he aparcado", "intent": "maps.parking", "slots": []}
+{"text": "localiza mi coche", "intent": "maps.parking", "slots": []}
+{"text": "ubica mi coche aparcado", "intent": "maps.parking", "slots": []}
+{"text": "pues dónde está el coche", "intent": "maps.parking", "slots": []}
+{"text": "recuerda mi plaza de garaje", "intent": "maps.parking", "slots": []}
+{"text": "aquí es donde he aparcado", "intent": "maps.parking", "slots": []}
+{"text": "eh estoy aparcado aquí", "intent": "maps.parking", "slots": []}
+{"text": "mi coche está aquí, guárdalo", "intent": "maps.parking", "slots": []}
+{"text": "dónde he puesto el coche", "intent": "maps.parking", "slots": []}
+{"text": "dónde está aparcada la furgoneta", "intent": "maps.parking", "slots": []}
+{"text": "cómo vuelvo a mi coche", "intent": "maps.parking", "slots": []}
+{"text": "guarda dónde está el coche", "intent": "maps.parking", "slots": []}
+{"text": "registra dónde he aparcado", "intent": "maps.parking", "slots": []}
+{"text": "condúceme al coche", "intent": "maps.parking", "slots": []}
+{"text": "guardaste dónde aparqué", "intent": "maps.parking", "slots": []}
+{"text": "muéstrame mi aparcamiento", "intent": "maps.parking", "slots": []}
+{"text": "llévame a donde he aparcado", "intent": "maps.parking", "slots": []}
+{"text": "te acuerdas de dónde está mi coche", "intent": "maps.parking", "slots": []}
+{"text": "dónde narices está mi coche", "intent": "maps.parking", "slots": []}
+{"text": "fija mi sitio de aparcamiento", "intent": "maps.parking", "slots": []}
+{"text": "ubicación del coche", "intent": "maps.parking", "slots": []}
+{"text": "sitio del coche por favor", "intent": "maps.parking", "slots": []}
+{"text": "eh busca dónde he aparcado", "intent": "maps.parking", "slots": []}
+{"text": "dejo el coche aquí", "intent": "maps.parking", "slots": []}
+{"text": "guarda el sitio donde he dejado el coche", "intent": "maps.parking", "slots": []}
+{"text": "acompáñame al coche", "intent": "maps.parking", "slots": []}
+{"text": "recuerda que el coche está aquí", "intent": "maps.parking", "slots": []}
+{"text": "hacia dónde está mi coche", "intent": "maps.parking", "slots": []}
+{"text": "o sea dónde he aparcado esta mañana", "intent": "maps.parking", "slots": []}
+{"text": "puedes acordarte de dónde he aparcado", "intent": "maps.parking", "slots": []}
+{"text": "dime dónde dejé el coche", "intent": "maps.parking", "slots": []}
 {"text": "Ayuda", "intent": "cardo.help", "slots": []}
 {"text": "ayúdame", "intent": "cardo.help", "slots": []}
 {"text": "Ayúdame, por favor.", "intent": "cardo.help", "slots": []}
@@ -3514,6 +3704,12 @@
 {"text": "vale déjalo", "intent": "cardo.cancel", "slots": []}
 {"text": "vale olvídalo", "intent": "cardo.cancel", "slots": []}
 {"text": "Dale olvídalo.", "intent": "cardo.cancel", "slots": []}
+{"text": "deshaz eso", "intent": "cardo.cancel", "slots": []}
+{"text": "Deshacer.", "intent": "cardo.cancel", "slots": []}
+{"text": "retira lo que acabas de hacer", "intent": "cardo.cancel", "slots": []}
+{"text": "deshaz lo último", "intent": "cardo.cancel", "slots": []}
+{"text": "eh deshaz lo que has hecho", "intent": "cardo.cancel", "slots": []}
+{"text": "no, deshazlo", "intent": "cardo.cancel", "slots": []}
 {"text": "Sí", "intent": "cardo.yes", "slots": []}
 {"text": "si", "intent": "cardo.yes", "slots": []}
 {"text": "Sí, por favor.", "intent": "cardo.yes", "slots": []}
@@ -3719,6 +3915,68 @@
 {"text": "ay perdón no te escuché", "intent": "cardo.repeat", "slots": []}
 {"text": "espera qué dijiste", "intent": "cardo.repeat", "slots": []}
 {"text": "Espera repite.", "intent": "cardo.repeat", "slots": []}
+{"text": "cambia el idioma", "intent": "cardo.settings", "slots": []}
+{"text": "habla en inglés", "intent": "cardo.settings", "slots": []}
+{"text": "Cambia a inglés.", "intent": "cardo.settings", "slots": []}
+{"text": "háblame en inglés", "intent": "cardo.settings", "slots": []}
+{"text": "quiero usarte en inglés", "intent": "cardo.settings", "slots": []}
+{"text": "pon el idioma en inglés", "intent": "cardo.settings", "slots": []}
+{"text": "aprende mi voz otra vez", "intent": "cardo.settings", "slots": []}
+{"text": "Quiero enseñarte mi voz.", "intent": "cardo.settings", "slots": []}
+{"text": "borra mi voz", "intent": "cardo.settings", "slots": []}
+{"text": "olvida mi voz", "intent": "cardo.settings", "slots": []}
+{"text": "eh vuelve a entrenar mi voz", "intent": "cardo.settings", "slots": []}
+{"text": "hazme caso solo a mí", "intent": "cardo.settings", "slots": []}
+{"text": "reconoce mejor mi voz", "intent": "cardo.settings", "slots": []}
+{"text": "graba mi voz de nuevo", "intent": "cardo.settings", "slots": []}
+{"text": "cambia la palabra de activación", "intent": "cardo.settings", "slots": []}
+{"text": "quiero otra palabra para llamarte", "intent": "cardo.settings", "slots": []}
+{"text": "cambia tu frase de activación", "intent": "cardo.settings", "slots": []}
+{"text": "deja de usar internet", "intent": "cardo.settings", "slots": []}
+{"text": "No te conectes más a internet.", "intent": "cardo.settings", "slots": []}
+{"text": "trabaja sin conexión", "intent": "cardo.settings", "slots": []}
+{"text": "activa las respuestas por internet", "intent": "cardo.settings", "slots": []}
+{"text": "desactiva las respuestas en línea", "intent": "cardo.settings", "slots": []}
+{"text": "no busques cosas en internet", "intent": "cardo.settings", "slots": []}
+{"text": "abre tus ajustes", "intent": "cardo.settings", "slots": []}
+{"text": "enséñame tu configuración", "intent": "cardo.settings", "slots": []}
+{"text": "ajustes de Cardo", "intent": "cardo.settings", "slots": []}
+{"text": "llévame a los ajustes de Cardo", "intent": "cardo.settings", "slots": []}
+{"text": "tus preferencias", "intent": "cardo.settings", "slots": []}
+{"text": "cambia de voz", "intent": "cardo.settings", "slots": []}
+{"text": "quiero cambiar cómo suenas", "intent": "cardo.settings", "slots": []}
+{"text": "puedes usar otra voz", "intent": "cardo.settings", "slots": []}
+{"text": "eh cambiar idioma", "intent": "cardo.settings", "slots": []}
+{"text": "en qué idiomas hablas, cámbialo", "intent": "cardo.settings", "slots": []}
+{"text": "funciona sin internet", "intent": "cardo.settings", "slots": []}
+{"text": "pasa al modo sin conexión", "intent": "cardo.settings", "slots": []}
+{"text": "permítete usar internet", "intent": "cardo.settings", "slots": []}
+{"text": "elimina mi huella de voz", "intent": "cardo.settings", "slots": []}
+{"text": "repite la configuración de voz", "intent": "cardo.settings", "slots": []}
+{"text": "configura mi voz", "intent": "cardo.settings", "slots": []}
+{"text": "empieza a escucharme solo a mí", "intent": "cardo.settings", "slots": []}
+{"text": "no hagas caso a otras personas", "intent": "cardo.settings", "slots": []}
+{"text": "No me reconoces, apréndete mi voz otra vez.", "intent": "cardo.settings", "slots": []}
+{"text": "cuál es la palabra de activación que tengo puesta", "intent": "cardo.settings", "slots": []}
+{"text": "quita la palabra de activación", "intent": "cardo.settings", "slots": []}
+{"text": "deja de atender cuando digo oye Cardo", "intent": "cardo.settings", "slots": []}
+{"text": "responde solo con Cardo", "intent": "cardo.settings", "slots": []}
+{"text": "abre las opciones de Cardo", "intent": "cardo.settings", "slots": []}
+{"text": "ve a los ajustes del asistente", "intent": "cardo.settings", "slots": []}
+{"text": "conecta mi inteligencia artificial", "intent": "cardo.settings", "slots": []}
+{"text": "cambia la IA que usas", "intent": "cardo.settings", "slots": []}
+{"text": "pon tu idioma en español", "intent": "cardo.settings", "slots": []}
+{"text": "me gustaría cambiarte el idioma", "intent": "cardo.settings", "slots": []}
+{"text": "pues cambia tu configuración", "intent": "cardo.settings", "slots": []}
+{"text": "déjame tocar tus ajustes", "intent": "cardo.settings", "slots": []}
+{"text": "permite las respuestas en línea", "intent": "cardo.settings", "slots": []}
+{"text": "borra los datos de mi voz", "intent": "cardo.settings", "slots": []}
+{"text": "vuelve a grabar la muestra de mi voz", "intent": "cardo.settings", "slots": []}
+{"text": "enséñame los ajustes de idioma de Cardo", "intent": "cardo.settings", "slots": []}
+{"text": "configura Cardo", "intent": "cardo.settings", "slots": []}
+{"text": "cambia el modo a sin conexión", "intent": "cardo.settings", "slots": []}
+{"text": "usa solo lo que hay en el móvil", "intent": "cardo.settings", "slots": []}
+{"text": "a partir de ahora háblame en español", "intent": "cardo.settings", "slots": []}
 {"text": "Hola", "intent": "chitchat.greeting", "slots": []}
 {"text": "hola hola", "intent": "chitchat.greeting", "slots": []}
 {"text": "holi", "intent": "chitchat.greeting", "slots": []}
@@ -3935,9 +4193,119 @@
 {"text": "oye cuéntame un chiste", "intent": "chitchat.joke", "slots": []}
 {"text": "Chistes.", "intent": "chitchat.joke", "slots": []}
 {"text": "Oye cuéntame un chiste gracioso.", "intent": "chitchat.joke", "slots": []}
+{"text": "te sabes algún chiste", "intent": "chitchat.joke", "slots": []}
+{"text": "¿Tienes chistes?", "intent": "chitchat.joke", "slots": []}
+{"text": "otro chiste", "intent": "chitchat.joke", "slots": []}
+{"text": "cuéntame otro de tus chistes", "intent": "chitchat.joke", "slots": []}
+{"text": "dame un chiste", "intent": "chitchat.joke", "slots": []}
+{"text": "necesito reírme", "intent": "chitchat.joke", "slots": []}
+{"text": "alégrame con un chiste", "intent": "chitchat.joke", "slots": []}
+{"text": "di algo que me haga reír", "intent": "chitchat.joke", "slots": []}
+{"text": "suelta un chiste", "intent": "chitchat.joke", "slots": []}
+{"text": "eh sabes chistes buenos", "intent": "chitchat.joke", "slots": []}
+{"text": "cuéntame un chiste malo", "intent": "chitchat.joke", "slots": []}
+{"text": "cuéntame un chiste de Jaimito", "intent": "chitchat.joke", "slots": []}
+{"text": "a ver un chiste", "intent": "chitchat.joke", "slots": []}
+{"text": "sorpréndeme con tu mejor chiste", "intent": "chitchat.joke", "slots": []}
+{"text": "cuéntales un chiste a los niños", "intent": "chitchat.joke", "slots": []}
+{"text": "un chiste por favor", "intent": "chitchat.joke", "slots": []}
+{"text": "¿Cuál es tu mejor chiste?", "intent": "chitchat.joke", "slots": []}
+{"text": "cuéntanos un chiste", "intent": "chitchat.joke", "slots": []}
+{"text": "tienes un chiste para mí", "intent": "chitchat.joke", "slots": []}
+{"text": "dime un juego de palabras gracioso", "intent": "chitchat.joke", "slots": []}
+{"text": "puedes ser gracioso", "intent": "chitchat.joke", "slots": []}
+{"text": "hazte el gracioso", "intent": "chitchat.joke", "slots": []}
+{"text": "un chiste más", "intent": "chitchat.joke", "slots": []}
+{"text": "me vendría bien un chiste", "intent": "chitchat.joke", "slots": []}
+{"text": "cuéntame un chiste de gatos", "intent": "chitchat.joke", "slots": []}
+{"text": "pues dime tu chiste más divertido", "intent": "chitchat.joke", "slots": []}
+{"text": "¿Me cuentas un chiste?", "intent": "chitchat.joke", "slots": []}
+{"text": "sabes un chiste de abogados", "intent": "chitchat.joke", "slots": []}
+{"text": "haznos reír", "intent": "chitchat.joke", "slots": []}
+{"text": "quiero oír algo divertido", "intent": "chitchat.joke", "slots": []}
+{"text": "hora del chiste", "intent": "chitchat.joke", "slots": []}
+{"text": "cuéntame un chiste tonto", "intent": "chitchat.joke", "slots": []}
+{"text": "cuéntame un chiste corto", "intent": "chitchat.joke", "slots": []}
+{"text": "arráncame una carcajada", "intent": "chitchat.joke", "slots": []}
+{"text": "ese era malísimo, cuéntame uno mejor", "intent": "chitchat.joke", "slots": []}
+{"text": "oye te sabes alguno bueno", "intent": "chitchat.joke", "slots": []}
+{"text": "comparte un chiste", "intent": "chitchat.joke", "slots": []}
+{"text": "échanos unas risas", "intent": "chitchat.joke", "slots": []}
+{"text": "cuéntale un chiste a mi hija", "intent": "chitchat.joke", "slots": []}
+{"text": "tienes algún chiste gracioso", "intent": "chitchat.joke", "slots": []}
+{"text": "cuál es un buen chiste", "intent": "chitchat.joke", "slots": []}
+{"text": "entretenme con un chiste", "intent": "chitchat.joke", "slots": []}
+{"text": "cuéntame un chiste de navidad", "intent": "chitchat.joke", "slots": []}
+{"text": "o sea dime un chiste o algo", "intent": "chitchat.joke", "slots": []}
+{"text": "cuéntame un chiste que no haya oído", "intent": "chitchat.joke", "slots": []}
+{"text": "diviérteme con un chiste", "intent": "chitchat.joke", "slots": []}
+{"text": "léeme un chiste", "intent": "chitchat.joke", "slots": []}
+{"text": "va un chiste", "intent": "chitchat.joke", "slots": []}
+{"text": "algún chiste", "intent": "chitchat.joke", "slots": []}
+{"text": "me contarías un chiste", "intent": "chitchat.joke", "slots": []}
+{"text": "algo gracioso por favor", "intent": "chitchat.joke", "slots": []}
+{"text": "toca chiste", "intent": "chitchat.joke", "slots": []}
+{"text": "te toca, cuenta un chiste", "intent": "chitchat.joke", "slots": []}
 {"text": "lanza una moneda", "intent": "chitchat.random", "slots": []}
 {"text": "Tira un dado.", "intent": "chitchat.random", "slots": []}
 {"text": "elige un número del uno al diez", "intent": "chitchat.random", "slots": []}
+{"text": "cara o cruz", "intent": "chitchat.random", "slots": []}
+{"text": "Lánzame una moneda al aire.", "intent": "chitchat.random", "slots": []}
+{"text": "tira una moneda", "intent": "chitchat.random", "slots": []}
+{"text": "lanza un dado", "intent": "chitchat.random", "slots": []}
+{"text": "tira los dados", "intent": "chitchat.random", "slots": []}
+{"text": "Tira dos dados.", "intent": "chitchat.random", "slots": []}
+{"text": "echa un dado", "intent": "chitchat.random", "slots": []}
+{"text": "elige un número", "intent": "chitchat.random", "slots": []}
+{"text": "dame un número al azar", "intent": "chitchat.random", "slots": []}
+{"text": "número aleatorio entre 1 y 100", "intent": "chitchat.random", "slots": []}
+{"text": "escoge un número del uno al veinte", "intent": "chitchat.random", "slots": []}
+{"text": "eh tira una moneda al aire", "intent": "chitchat.random", "slots": []}
+{"text": "lanza un dado de 20 caras", "intent": "chitchat.random", "slots": []}
+{"text": "tira un dado de doce", "intent": "chitchat.random", "slots": []}
+{"text": "Dame un número entre 5 y 50.", "intent": "chitchat.random", "slots": []}
+{"text": "piensa un número", "intent": "chitchat.random", "slots": []}
+{"text": "haz girar una moneda", "intent": "chitchat.random", "slots": []}
+{"text": "échalo a suertes", "intent": "chitchat.random", "slots": []}
+{"text": "vamos a tirar una moneda", "intent": "chitchat.random", "slots": []}
+{"text": "puedes tirar un dado por mí", "intent": "chitchat.random", "slots": []}
+{"text": "cara o cruz, decide tú", "intent": "chitchat.random", "slots": []}
+{"text": "di un número cualquiera hasta diez", "intent": "chitchat.random", "slots": []}
+{"text": "genera un número aleatorio", "intent": "chitchat.random", "slots": []}
+{"text": "dime un número al azar del 1 al 6", "intent": "chitchat.random", "slots": []}
+{"text": "moneda al aire", "intent": "chitchat.random", "slots": []}
+{"text": "tirada de dados", "intent": "chitchat.random", "slots": []}
+{"text": "pues tira unos dados", "intent": "chitchat.random", "slots": []}
+{"text": "lanza una moneda para decidir", "intent": "chitchat.random", "slots": []}
+{"text": "elige un número al azar menor que mil", "intent": "chitchat.random", "slots": []}
+{"text": "tira el dado para el parchís", "intent": "chitchat.random", "slots": []}
+{"text": "necesito un número aleatorio", "intent": "chitchat.random", "slots": []}
+{"text": "lanza otra vez un dado de seis caras", "intent": "chitchat.random", "slots": []}
+{"text": "eh elige un número del 1 al 3", "intent": "chitchat.random", "slots": []}
+{"text": "podrías lanzar una moneda por favor", "intent": "chitchat.random", "slots": []}
+{"text": "saca un número entre uno y cuarenta y nueve", "intent": "chitchat.random", "slots": []}
+{"text": "ayúdame a decidir, tira una moneda", "intent": "chitchat.random", "slots": []}
+{"text": "dame un número cualquiera", "intent": "chitchat.random", "slots": []}
+{"text": "tira un dado de ocho caras", "intent": "chitchat.random", "slots": []}
+{"text": "cuál sería un número al azar entre 20 y 30", "intent": "chitchat.random", "slots": []}
+{"text": "lanza solo un dado", "intent": "chitchat.random", "slots": []}
+{"text": "nos hace falta tirar una moneda", "intent": "chitchat.random", "slots": []}
+{"text": "número entre uno y cinco", "intent": "chitchat.random", "slots": []}
+{"text": "que decida la moneda", "intent": "chitchat.random", "slots": []}
+{"text": "elige un número de lotería del 1 al 49", "intent": "chitchat.random", "slots": []}
+{"text": "un dado virtual por favor", "intent": "chitchat.random", "slots": []}
+{"text": "elige cara o cruz", "intent": "chitchat.random", "slots": []}
+{"text": "quieres tirar una moneda", "intent": "chitchat.random", "slots": []}
+{"text": "tírala, cara o cruz", "intent": "chitchat.random", "slots": []}
+{"text": "eh número al azar por favor", "intent": "chitchat.random", "slots": []}
+{"text": "echa los dados", "intent": "chitchat.random", "slots": []}
+{"text": "lánzame dos dados", "intent": "chitchat.random", "slots": []}
+{"text": "rápido, dime un número del uno al diez", "intent": "chitchat.random", "slots": []}
+{"text": "vuelve a tirar el dado", "intent": "chitchat.random", "slots": []}
+{"text": "generador de números", "intent": "chitchat.random", "slots": []}
+{"text": "selecciona un número al azar entre cero y nueve", "intent": "chitchat.random", "slots": []}
+{"text": "juguémoslo a cara o cruz", "intent": "chitchat.random", "slots": []}
+{"text": "di un número al azar", "intent": "chitchat.random", "slots": []}
 {"text": "enciende las luces del salón", "intent": "out_of_scope", "slots": []}
 {"text": "Apaga la tele.", "intent": "out_of_scope", "slots": []}
 {"text": "pon el termostato a 21 grados", "intent": "out_of_scope", "slots": []}
@@ -4018,3 +4386,87 @@
 {"text": "estaba leyendo un artículo ayer sobre cómo negociar un sueldo mejor cuando cambias de trabajo y uno de los consejos era no decir nunca el primer número así que tú qué opinas de cómo plantear esa conversación", "intent": "out_of_scope", "slots": []}
 {"text": "cuéntame un cuento largo de un dragón que le tiene miedo al fuego y se va de aventura con un caballero pequeño a buscar el reino perdido de las nubes porque mi hijo no se puede dormir y me lo ha pedido", "intent": "out_of_scope", "slots": []}
 {"text": "pídeme una pizza grande de champiñones y aceitunas en la pizzería de la esquina y que me la traigan a casa sobre las siete y media y pago con la tarjeta que tengo guardada y déjales propina al repartidor", "intent": "out_of_scope", "slots": []}
+{"text": "sube la calefacción", "intent": "out_of_scope", "slots": []}
+{"text": "abre la puerta del garaje", "intent": "out_of_scope", "slots": []}
+{"text": "pon la lavadora", "intent": "out_of_scope", "slots": []}
+{"text": "sigue encendido el horno", "intent": "out_of_scope", "slots": []}
+{"text": "pon más calor en el salón", "intent": "out_of_scope", "slots": []}
+{"text": "baja las persianas", "intent": "out_of_scope", "slots": []}
+{"text": "conecta la alarma de casa", "intent": "out_of_scope", "slots": []}
+{"text": "Enciende las luces del árbol de navidad.", "intent": "out_of_scope", "slots": []}
+{"text": "pide más papel para la impresora", "intent": "out_of_scope", "slots": []}
+{"text": "consígueme un taxi a la estación", "intent": "out_of_scope", "slots": []}
+{"text": "Resérvame dos butacas en el cine.", "intent": "out_of_scope", "slots": []}
+{"text": "da de baja mi cuota del gimnasio", "intent": "out_of_scope", "slots": []}
+{"text": "devuelve los zapatos que compré", "intent": "out_of_scope", "slots": []}
+{"text": "recarga el saldo del móvil", "intent": "out_of_scope", "slots": []}
+{"text": "hazle un bizum a Marcos por la comida", "intent": "out_of_scope", "slots": []}
+{"text": "cuánto dinero tengo en el banco", "intent": "out_of_scope", "slots": []}
+{"text": "cuánto he gastado este mes", "intent": "out_of_scope", "slots": []}
+{"text": "dale me gusta a la última foto de Instagram", "intent": "out_of_scope", "slots": []}
+{"text": "síguela en TikTok", "intent": "out_of_scope", "slots": []}
+{"text": "cambia mi foto de perfil", "intent": "out_of_scope", "slots": []}
+{"text": "bloquea ese número", "intent": "out_of_scope", "slots": []}
+{"text": "borra el historial del navegador", "intent": "out_of_scope", "slots": []}
+{"text": "libera espacio en el teléfono", "intent": "out_of_scope", "slots": []}
+{"text": "cierra todas las aplicaciones", "intent": "out_of_scope", "slots": []}
+{"text": "reinicia el móvil", "intent": "out_of_scope", "slots": []}
+{"text": "apaga el teléfono", "intent": "out_of_scope", "slots": []}
+{"text": "escanea este documento", "intent": "out_of_scope", "slots": []}
+{"text": "léeme la página que hay en pantalla", "intent": "out_of_scope", "slots": []}
+{"text": "qué hay en mi pantalla", "intent": "out_of_scope", "slots": []}
+{"text": "graba esta conversación", "intent": "out_of_scope", "slots": []}
+{"text": "eh imprime mi tarjeta de embarque", "intent": "out_of_scope", "slots": []}
+{"text": "hazme una lista de reproducción para correr", "intent": "out_of_scope", "slots": []}
+{"text": "borra la última foto que hice", "intent": "out_of_scope", "slots": []}
+{"text": "hazme un bocadillo", "intent": "out_of_scope", "slots": []}
+{"text": "hazme los deberes", "intent": "out_of_scope", "slots": []}
+{"text": "cuéntame una historia de miedo", "intent": "out_of_scope", "slots": []}
+{"text": "Inventa un haiku sobre el invierno.", "intent": "out_of_scope", "slots": []}
+{"text": "Cántame una nana.", "intent": "out_of_scope", "slots": []}
+{"text": "quién es tu mejor amigo", "intent": "out_of_scope", "slots": []}
+{"text": "estás casado", "intent": "out_of_scope", "slots": []}
+{"text": "te aburres", "intent": "out_of_scope", "slots": []}
+{"text": "qué opinas de los tatuajes", "intent": "out_of_scope", "slots": []}
+{"text": "de qué equipo eres", "intent": "out_of_scope", "slots": []}
+{"text": "crees en los fantasmas", "intent": "out_of_scope", "slots": []}
+{"text": "soy buena persona", "intent": "out_of_scope", "slots": []}
+{"text": "le gusto a Laura", "intent": "out_of_scope", "slots": []}
+{"text": "debería dejarlo con él", "intent": "out_of_scope", "slots": []}
+{"text": "debería mudarme de ciudad", "intent": "out_of_scope", "slots": []}
+{"text": "voy a ser rico algún día", "intent": "out_of_scope", "slots": []}
+{"text": "dónde he dejado las llaves", "intent": "out_of_scope", "slots": []}
+{"text": "qué comí ayer", "intent": "out_of_scope", "slots": []}
+{"text": "cuánto peso", "intent": "out_of_scope", "slots": []}
+{"text": "he tenido un día horrible", "intent": "out_of_scope", "slots": []}
+{"text": "me duele la espalda", "intent": "out_of_scope", "slots": []}
+{"text": "los niños por fin se han dormido", "intent": "out_of_scope", "slots": []}
+{"text": "aquí hay mucho ruido", "intent": "out_of_scope", "slots": []}
+{"text": "hoy cenamos macarrones", "intent": "out_of_scope", "slots": []}
+{"text": "dijo que la llamaría mañana", "intent": "out_of_scope", "slots": []}
+{"text": "apagó la alarma y se volvió a dormir", "intent": "out_of_scope", "slots": []}
+{"text": "perdí la última llamada del vuelo", "intent": "out_of_scope", "slots": []}
+{"text": "eh el temporizador del horno está roto", "intent": "out_of_scope", "slots": []}
+{"text": "esa canción fue número uno muchas semanas", "intent": "out_of_scope", "slots": []}
+{"text": "y luego se puso a llover a cántaros", "intent": "out_of_scope", "slots": []}
+{"text": "la reunión fue una pérdida de tiempo", "intent": "out_of_scope", "slots": []}
+{"text": "cancelaron la serie después de una temporada", "intent": "out_of_scope", "slots": []}
+{"text": "Se me ha caído el móvil a la piscina.", "intent": "out_of_scope", "slots": []}
+{"text": "que no, escucha lo que me dijo", "intent": "out_of_scope", "slots": []}
+{"text": "total que me fui a comprar", "intent": "out_of_scope", "slots": []}
+{"text": "y ahora volvemos al estudio", "intent": "out_of_scope", "slots": []}
+{"text": "tres por dos solo este fin de semana", "intent": "out_of_scope", "slots": []}
+{"text": "después de la publicidad seguimos", "intent": "out_of_scope", "slots": []}
+{"text": "pásame la sal", "intent": "out_of_scope", "slots": []}
+{"text": "bájate de ahí", "intent": "out_of_scope", "slots": []}
+{"text": "quién ha dejado la puerta abierta", "intent": "out_of_scope", "slots": []}
+{"text": "ven aquí bonito", "intent": "out_of_scope", "slots": []}
+{"text": "hemos llegado ya", "intent": "out_of_scope", "slots": []}
+{"text": "espérame", "intent": "out_of_scope", "slots": []}
+{"text": "mamá dónde están mis zapatos", "intent": "out_of_scope", "slots": []}
+{"text": "el rojo", "intent": "out_of_scope", "slots": []}
+{"text": "mono morado", "intent": "out_of_scope", "slots": []}
+{"text": "bla bla bla", "intent": "out_of_scope", "slots": []}
+{"text": "uno dos tres probando", "intent": "out_of_scope", "slots": []}
+{"text": "la la la", "intent": "out_of_scope", "slots": []}
+{"text": "eh la cosa esa con el chisme", "intent": "out_of_scope", "slots": []}
