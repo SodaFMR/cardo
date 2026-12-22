@@ -17,3 +17,13 @@ def test_phrase_is_closer_than_other_words():
     assert closest("hey car do play music", "en", False) == (0, 10)
     assert closest("Oye Carmen, ven", "es", False)[0] > 2
     assert closest("Hey, how are you", "en", False)[0] > 2
+
+
+def test_the_phrase_must_be_at_the_start():
+    for text, lang in (("Llama a Ricardo", "es"), ("I told him hey Cardo", "en"), ("", "en")):
+        assert closest(text, lang, True)[0] > 2, text
+
+
+def test_the_name_alone():
+    assert closest("Cardo, pon música", "es", True) == (0, 5)
+    assert closest("Cardo, pon música", "es", False)[0] == 1
