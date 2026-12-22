@@ -94,6 +94,9 @@ internal interface AnswerButtons {
 /** Everything the sheet shows of one answer. It changes while the answer arrives. */
 @Stable
 internal class AnswerView(override val lang: Lang, val provider: Provider?, val words: String, val buttons: AnswerButtons) : PanelExtra {
+    /** Who got the question. Null while nothing has left the phone. */
+    var sentTo by mutableStateOf<Provider?>(null)
+
     /** A sentence of Cardo's own, for what has nothing to do with the provider. */
     var note by mutableStateOf<String?>(null)
     var text by mutableStateOf("")

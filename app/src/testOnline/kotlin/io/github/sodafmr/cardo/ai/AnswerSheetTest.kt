@@ -85,6 +85,7 @@ class AnswerSheetTest {
         AnswerView(lang, provider, words, buttons).apply {
             text = answer
             this.progress = progress
+            sentTo = provider
             more()
         }
 
@@ -184,7 +185,7 @@ class AnswerSheetTest {
         CardoAi.jpeg(bitmap)
     }
 
-    @Test fun screenEn() = shot("screen_en", view("What's on my screen?") { offer = Offer.Screen(picture, words); note = "Check the picture before it goes to ChatGPT." }, scrollTo = AnswerTags.ACCEPT)
+    @Test fun screenEn() = shot("screen_en", view("What's on my screen?") { sentTo = null; offer = Offer.Screen(picture, words); note = "Check the picture before it goes to ChatGPT." }, scrollTo = AnswerTags.ACCEPT)
 
     @Config(qualifiers = Devices.PHONE_ES)
     @Test
@@ -227,7 +228,7 @@ class AnswerSheetTest {
 
     @Test
     fun aPictureThatWaitsForATapIsNotCalledSent() {
-        val view = view("What's on my screen?") { offer = Offer.Screen(picture, words) }
+        val view = view("What's on my screen?") { sentTo = null; offer = Offer.Screen(picture, words) }
         show(view)
         rule.onNodeWithTag(AnswerTags.SENT_TO).assertDoesNotExist()
         rule.onNodeWithText(text(R.string.ai_screen_body, "ChatGPT")).assertExists()

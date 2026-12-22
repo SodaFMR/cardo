@@ -180,6 +180,21 @@ class TalkTest {
     // ---- no answer -----------------------------------------------------------------------------------------------------
 
     @Test
+    fun `the panel says who got the question only when it left the phone`() = runTest {
+        val stage = stage()
+        phone.answers(text("Yes."), DONE)
+        talk.answer("first", stage)
+        assertEquals(Provider.CHATGPT, stage.view.sentTo)
+        phone.fails(AiFailure.BUSY)
+        talk.answer("second", stage)
+        assertEquals(Provider.CHATGPT, stage.view.sentTo)
+        phone.answers(AiEvent.Failed(AiFailure.DAILY_LIMIT, sent = false))
+        talk.answer("third", stage)
+        assertNull(stage.view.sentTo)
+        assertEquals(AiFailure.DAILY_LIMIT, stage.view.trouble)
+    }
+
+    @Test
     fun `each problem has its own words, and the way out is always there`() = runTest {
         for (reason in AiFailure.entries) {
             val stage = stage(aloud = true)
@@ -407,10 +422,12 @@ class TalkTest {
         talk.answer("what's on my screen", stage)
         stage.view.buttons.refuse(stage.view)
         assertNull(stage.offer)
+        assertNull(stage.view.sentTo)
         phone.picture = null
         talk.answer("what's on my screen", stage)
         assertNull(stage.offer)
         assertTrue(stage.view.note.orEmpty().startsWith("Android didn’t give me"))
+        assertNull(stage.view.sentTo)
         assertEquals(0, phone.asked.size)
     }
 

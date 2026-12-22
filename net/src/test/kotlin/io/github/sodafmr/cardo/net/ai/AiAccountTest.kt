@@ -199,7 +199,7 @@ class AiAccountTest {
         assertEquals(listOf(AiEvent.Failed(AiFailure.SIGN_IN_AGAIN)), ask(account))
         assertEquals(true, account.connection.value?.ended)
         val before = server.requests.size
-        assertEquals(listOf(AiEvent.Failed(AiFailure.SIGN_IN_AGAIN)), ask(account))
+        assertEquals(listOf(AiEvent.Failed(AiFailure.SIGN_IN_AGAIN, sent = false)), ask(account))
         assertEquals(before, server.requests.size)
         plan()
         assertEquals(false, bench.account().connection.value?.ended)
@@ -348,11 +348,11 @@ class AiAccountTest {
         val before = server.requests.size
         for (mode in listOf(NetMode.OFFLINE, NetMode.ONLINE_ANSWERS, null)) {
             bench.choices.mode = mode
-            assertEquals(listOf(AiEvent.Failed(AiFailure.OFF)), ask(account))
+            assertEquals(listOf(AiEvent.Failed(AiFailure.OFF, sent = false)), ask(account))
         }
         bench.choices.mode = NetMode.YOUR_AI
         bench.choices.accepted = setOf("auth.openai.com")
-        assertEquals(listOf(AiEvent.Failed(AiFailure.OFF)), ask(account))
+        assertEquals(listOf(AiEvent.Failed(AiFailure.OFF, sent = false)), ask(account))
         assertEquals(before, server.requests.size)
     }
 
@@ -363,7 +363,7 @@ class AiAccountTest {
         account.limitTo(2)
         repeat(2) { assertEquals("Yes.", ask(account).text()) }
         val before = server.requests.size
-        assertEquals(listOf(AiEvent.Failed(AiFailure.DAILY_LIMIT)), ask(account))
+        assertEquals(listOf(AiEvent.Failed(AiFailure.DAILY_LIMIT, sent = false)), ask(account))
         assertEquals(before, server.requests.size)
         bench.now = bench.now.plusSeconds(86_400)
         assertEquals("Yes.", ask(account).text())

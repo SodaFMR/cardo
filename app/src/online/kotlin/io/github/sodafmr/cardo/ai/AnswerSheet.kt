@@ -93,8 +93,7 @@ internal object AnswerTags {
 internal fun AnswerSheet(view: AnswerView, modifier: Modifier = Modifier) {
     val buttons = view.buttons
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.M)) {
-        // A picture that waits for a tap has not gone anywhere.
-        view.provider?.takeUnless { view.offer is Offer.Screen }?.let { SentTo(it.label) }
+        view.sentTo?.let { SentTo(it.label) }
         if (view.startsAnew) Quiet(stringResource(R.string.ai_starts_anew))
         val status = view.provider?.label?.let { name ->
             when (view.progress) {

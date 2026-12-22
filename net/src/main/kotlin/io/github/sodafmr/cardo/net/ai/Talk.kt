@@ -55,6 +55,6 @@ sealed interface AiEvent {
     /** The end of an answer. When it is not [complete] it broke off or reached a limit, and what it proposed is dropped. */
     data class Done(val complete: Boolean) : AiEvent
 
-    /** The end of an answer that did not come. */
-    data class Failed(val reason: AiFailure) : AiEvent
+    /** The end of an answer that did not come. With [sent] false the question never left the phone. */
+    data class Failed(val reason: AiFailure, val sent: Boolean = true) : AiEvent
 }

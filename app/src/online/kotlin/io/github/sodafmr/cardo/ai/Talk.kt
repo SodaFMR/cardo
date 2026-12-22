@@ -142,6 +142,7 @@ internal class Talk(private val phone: TalkPhone, private val workshop: Workshop
             turns + AiTurn(fromUser = true, notes.joinToString("") { "[Cardo: $it]\n" } + words),
             offered.map { it.definition }, picture, web,
         )
+        view.sentTo = provider
         stage.phase(PanelPhase.Thinking)
         // With nobody looking at the label, the voice says it.
         if (stage.onlyAnswers && stage.aloud && turns.isEmpty()) stage.say(phone.text(stage.lang, R.string.ai_say_asking, provider.label))
@@ -197,7 +198,10 @@ internal class Talk(private val phone: TalkPhone, private val workshop: Workshop
             throw e
         }
         val failed = end as? AiEvent.Failed
-        if (failed != null) return fail(view, stage, failed.reason)
+        if (failed != null) {
+            if (!failed.sent) view.sentTo = null
+            return fail(view, stage, failed.reason)
+        }
         val complete = (end as? AiEvent.Done)?.complete == true
         view.progress = if (complete) Progress.DONE else Progress.INCOMPLETE
         if (complete && !stage.onlyAnswers) offer(view, stage, proposals, isBuild)

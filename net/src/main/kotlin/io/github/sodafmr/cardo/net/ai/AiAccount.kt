@@ -134,14 +134,15 @@ class AiAccount internal constructor(private val calls: Calls, private val vault
         val now = current.value
         val model = now?.model
         when {
-            now == null || now.ended -> return@flow emit(AiEvent.Failed(AiFailure.SIGN_IN_AGAIN))
-            model == null -> return@flow emit(AiEvent.Failed(AiFailure.NO_MODEL))
-            !counted() -> return@flow emit(AiEvent.Failed(AiFailure.DAILY_LIMIT))
+            now == null || now.ended -> return@flow emit(AiEvent.Failed(AiFailure.SIGN_IN_AGAIN, sent = false))
+            model == null -> return@flow emit(AiEvent.Failed(AiFailure.NO_MODEL, sent = false))
+            !counted() -> return@flow emit(AiEvent.Failed(AiFailure.DAILY_LIMIT, sent = false))
         }
         val wire = Wire.of(now.provider)
         var web = request.web
         var refused: Secret? = null
         var tries = 0
+        var sent = false
         while (true) {
             val reader = wire.reader()
             // What the AI proposes waits here until its answer is whole.
@@ -164,6 +165,7 @@ class AiAccount internal constructor(private val calls: Calls, private val vault
                         }
                     }
                 }.collect { emit(it) }
+                sent = true
                 reply?.let { failureOf(now.provider, it) } ?: reader.failure?.let { failureOf(now.provider, 0, it) } ?: AiFailure.DECLINED.takeIf { reader.declined }
             } catch (e: CancellationException) {
                 throw e
@@ -174,6 +176,8 @@ class AiAccount internal constructor(private val calls: Calls, private val vault
                 }
                 e.reason
             } catch (e: AiException) {
+                // Without a key, or with the internet switched off in Cardo, no connection was opened.
+                if (secret != null && e.reason != AiFailure.OFF) sent = true
                 e.reason
             }
             val answer = reply
@@ -197,7 +201,7 @@ class AiAccount internal constructor(private val calls: Calls, private val vault
                     emit(AiEvent.Done(complete = true))
                 }
                 reader.hasText && problem != AiFailure.DECLINED -> emit(AiEvent.Done(complete = false))
-                else -> emit(AiEvent.Failed(problem ?: AiFailure.BAD_ANSWER))
+                else -> emit(AiEvent.Failed(problem ?: AiFailure.BAD_ANSWER, sent))
             }
             return@flow
         }
