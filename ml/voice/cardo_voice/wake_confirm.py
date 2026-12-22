@@ -1,6 +1,7 @@
 """The second look at a wake hit: does the recogniser write the phrase? Same rules as `WakeText.kt` and `CardoVoicePipeline.kt`.
 
     uv run python -m cardo_voice.wake_confirm read --lang es    # transcribes every hit over LOWEST, resumable
+    uv run python -m cardo_voice.wake_confirm clean --lang es   # which test phrases it understands without noise
     uv run python -m cardo_voice.wake_confirm table --lang es   # recall and false accepts of pairs of thresholds
 
 A hit is read as the app does: 1.6 s before it, then again after every 0.3 s of new audio for at most two seconds, until the text
@@ -23,7 +24,7 @@ from .speech_embedding import SPAN, STEP
 from .wake_audit import ASR
 from .wake_data import PHRASE
 from .wake_text import closest
-from .wake_train import OUT, events, scores, when
+from .wake_train import OUT, events, scores, test_items, when
 
 LOWEST = 0.2
 SURE, UNSURE = 2.0, 1.0         # how far the words may be from the phrase after a certain and after a possible hit
@@ -60,8 +61,23 @@ def read(lang: str, output: int) -> None:
     print(lang, output, "done", len(said), flush=True)
 
 
+def clean(lang: str) -> None:
+    """Some synthetic voices say the phrase wrong. Finds the test phrases that are understood when there is no noise."""
+    rec, good, quiet = Recogniser(ASR[lang], lang, 2), {}, np.zeros(SR // 4, np.float32)
+    for name, r in test_items():
+        if name == "pos" and r["lang"] == lang and r["snr"] is None:
+            x = audio_of(r["path"])[SR:]
+            phrase = np.concatenate([quiet, x[int(r["wake_start_s"] * SR):int(r["wake_end_s"] * SR)], quiet, quiet])
+            texts = [rec.text(phrase)[0], rec.text(x)[0]]
+            good[r["base_id"]] = min(closest(t, lang, r["wake_text"] == "Cardo")[0] for t in texts) <= SURE
+    (OUT / f"clean-{lang}.json").write_text(json.dumps(good))
+    print(lang, sum(good.values()), "of", len(good), flush=True)
+
+
 def table(lang: str, output: int, pairs: list[tuple[float, float]]) -> None:
     said = json.loads((OUT / f"confirm-{lang}-{output}.json").read_text())
+    good = json.loads((OUT / f"clean-{lang}.json").read_text())
+    print(f"{lang}: {sum(good.values())} of {len(good)} test phrases are understood without noise; the second value counts only those")
     text = PHRASE[lang] if output == 0 else "Cardo"
     far = lambda path, row: min(closest(t, lang, output == 1)[0] for t in said[f"{path}@{row}"])  # noqa: E731
     print(f"\n{lang} {text}\n| possible | certain | clean | 20 dB | 10 dB | 5 dB | one breath clean | 10 dB | near miss % | name alone % | "
@@ -89,6 +105,8 @@ def table(lang: str, output: int, pairs: list[tuple[float, float]]) -> None:
                     alone.append(found)
                 else:
                     hits.setdefault((name, r["snr"]), []).append(found)
+                    if name == "pos" and good[r["base_id"]]:
+                        hits.setdefault(("good", r["snr"]), []).append(found)
             elif name == "hard":
                 if r["lang"] == lang and "cardo" not in r["text"].lower().split():
                     near.append(any(words.values()))
@@ -97,7 +115,7 @@ def table(lang: str, output: int, pairs: list[tuple[float, float]]) -> None:
                 panel += sum(top[n] >= high or words[n] for n in words)
                 accepted += sum(words.values())
         rate = lambda *k: f"{100 * np.mean(hits[k]):.1f}" if k in hits else "-"  # noqa: E731
-        print(f"| {low} | {high} | " + " | ".join(rate("pos", s) for s in (None, 20, 10, 5))
+        print(f"| {low} | {high} | " + " | ".join(f"{rate('pos', s)} / {rate('good', s)}" for s in (None, 20, 10, 5))
               + f" | {rate('breath', None)} | {rate('breath', 10)} | {100 * np.mean(near):.1f} | "
               f"{100 * np.mean(alone):.1f} | {10 * panel / hours:.2f} | "
               f"{10 * accepted / hours:.2f} | {hours:.1f} |")
@@ -105,11 +123,13 @@ def table(lang: str, output: int, pairs: list[tuple[float, float]]) -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["read", "table"])
+    ap.add_argument("cmd", choices=["read", "clean", "table"])
     ap.add_argument("--lang", choices=["en", "es"], required=True)
     ap.add_argument("--output", type=int, default=0, help="0 for the phrase, 1 for the bare name")
     a = ap.parse_args()
     if a.cmd == "read":
         read(a.lang, a.output)
+    elif a.cmd == "clean":
+        clean(a.lang)
     else:
         table(a.lang, a.output, [(0.2, 0.9), (0.3, 0.9), (0.4, 0.95), (0.5, 0.95), (0.6, 0.98), (0.8, 0.98)])
