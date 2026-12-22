@@ -45,6 +45,11 @@ Spanish, 18.6 % against 24.8 % in English).
 Canary 180M makes fewer mistakes in Spanish, but each pass takes 2.7 times longer in Spanish and 3.6 times longer in English, which breaks the limit
 of 300 ms on a phone. It also invents text now and then. It wrote "Llama a mamá" as one syllable repeated a hundred times.
 
+**Lists of preferred words.** sherpa-onnx can favour a list of words with a beam search. With 33 command openings and 85 contact names, among them the
+right ones, the Spanish names stayed at 45 % of clips without errors (WER 21.6 % against 21.9 %) and each pass took three times longer. The app
+does not use it. What the recogniser writes for a name it does not know sounds like the name ("Llama Taqui" for "Llama a Paqui"), so
+contacts should be searched by sound.
+
 **Speed.** The last pass over a command of 2.5 to 4.5 s, with two threads, takes 142 ms in Spanish and 101 ms in English on the host (Ryzen 7
 6800H, median of 12 commands, other work running). An earlier run with a busier machine gave 126 ms and 156 ms. The estimate for a Pixel 9 doubles the worst
 run: about 285 ms in Spanish and 310 ms in English. The factor comes from two facts. In Geekbench 6 the two processors score about the same
