@@ -43,6 +43,8 @@ Cardo sends:
 
 It never sends audio, contacts, messages, notes, reminders or your calendar. The panel shows "Sent to" with the name of the provider before anything leaves. The conversation is deleted from the phone when you close the panel.
 
+Android gives Cardo the texts of the app on the screen together with the picture. Cardo does not read, keep or send them.
+
 What the AI proposes, such as a reminder or an email, appears on a card and waits for your tap. Your key or your sign-in is encrypted on the phone and is deleted when you disconnect. [docs/your-ai.md](docs/your-ai.md) has the details.
 
 If you wrote down the address of a dot of yours, "tell my dot to..." opens your mail app with an email to it. Cardo does not send the email. If Cardo may also see your notifications, "what did my dot say?" reads aloud the ones of the ChatGPT app. They are kept like your messages, in memory and for up to 24 hours, and your AI does not receive them.

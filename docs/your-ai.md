@@ -32,12 +32,12 @@ One account is connected at a time. The screen says who charges before the user 
 - The words of the request, as text. The audio stays on the phone.
 - The conversation that is open, up to ten questions. Closing the panel deletes it.
 - Cardo's own instructions, the language, the local date and time, and the list of what Cardo can propose.
-- A picture of the screen, only after the user asks for it, sees it and taps "Send it".
+- A picture of the screen, only after the user asks for it, sees it and taps "Send it". Android gives the picture only when both "Use text from screen" and "Use screenshot" are on in the assistant settings of the phone, and it gives Cardo the texts of the app together with it. Cardo does not read those texts. When the panel opens without a question about the screen, Cardo tells Android to give it neither.
 - For a creation, its source code when the user asks for a change.
 
 Contacts, messages, notes, calendar and reminders are not sent. When the AI proposes a message, it uses the name that the user said, and the phone looks up the number.
 
-The panel shows "Sent to" and the name of the provider before the first byte leaves, and keeps it there while the conversation is open. Cardo's own commands (alarms, calls, settings) are understood on the phone and are not sent.
+The panel shows "Sent to" and the name of the provider before the first byte leaves, and keeps it there while that answer is open. It goes away when nothing could be sent, for example at the limit of the day or without a connection. Cardo's own commands (alarms, calls, settings) are understood on the phone and are not sent.
 
 ## What the AI can do
 
@@ -114,6 +114,11 @@ Tried on the same day on an emulator with Android 17 and Chrome 145:
 
 - "Continue with ChatGPT" opens OpenAI's own page over Cardo, and the page says "To continue to Cardo".
 - With a pretend OpenAI in its place, allowing the access brings the user back to Cardo by itself, and Cardo exchanges the code, checks who answered and shows the models of the account. Android asked for no permission.
+- With pretend servers for OpenAI and Claude: an expired token is renewed and the question answered, a session that ended says so and can be connected again, and disconnecting ends the session at the server and deletes everything on the phone. A key that is refused says so.
+- Answers appear while they are being written, with "Sent to" and the provider above them. A tap on the bloom stops the answer, and Cardo closes the connection.
+- A sentence with several things to do becomes one card. The steps that stay switched on are done, the ones switched off are not, and "Undo" takes them back. A tool that the server made up was ignored.
+- "What is on my screen" shows the picture without the panel in it, and nothing leaves until "Send it". With "No", or with the settings of the phone switched off, nothing leaves.
+- A creation goes on with the panel closed and the screen off, and a notification says that it is ready. This was tried with a stand-in for the library of creations.
 
 Not verified, because it needs a real account:
 

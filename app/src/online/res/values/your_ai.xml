@@ -80,7 +80,7 @@
     <string name="ai_say_stopped">Stopped.</string>
     <string name="ai_say_nothing_before">There’s no earlier version.</string>
     <string name="ai_say_version_before">“%1$s” is back to the version before.</string>
-    <string name="ai_say_no_screen">Android didn’t give me a picture of the screen. Allow “Use screenshot” in the assistant settings of your phone. Some apps hide their screen from everyone.</string>
+    <string name="ai_say_no_screen">Android didn’t give me a picture of the screen. Allow “Use text from screen” and “Use screenshot” in the assistant settings of your phone. Some apps hide their screen from everyone.</string>
     <string name="ai_say_check_screen">Check the picture before it goes to %1$s.</string>
     <string name="ai_say_dot">Here’s the email for your dot. You send it from your mail app.</string>
     <string name="ai_say_no_dot">I don’t have the address of your dot. Add it in Settings, under your AI.</string>

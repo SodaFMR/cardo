@@ -80,7 +80,7 @@
     <string name="ai_say_stopped">Parado.</string>
     <string name="ai_say_nothing_before">No hay ninguna versión anterior.</string>
     <string name="ai_say_version_before">“%1$s” vuelve a la versión anterior.</string>
-    <string name="ai_say_no_screen">Android no me ha dado la imagen de la pantalla. Permite “Usar captura de pantalla” en los ajustes del asistente del móvil. Algunas aplicaciones ocultan su pantalla a todos.</string>
+    <string name="ai_say_no_screen">Android no me ha dado la imagen de la pantalla. Permite “Usar texto de la pantalla” y “Usar captura de pantalla” en los ajustes del asistente del móvil. Algunas aplicaciones ocultan su pantalla a todos.</string>
     <string name="ai_say_check_screen">Mira la imagen antes de que vaya a %1$s.</string>
     <string name="ai_say_dot">Aquí tienes el correo para tu dot. Lo envías desde tu correo.</string>
     <string name="ai_say_no_dot">No tengo la dirección de tu dot. Añádela en Ajustes, en tu IA.</string>
