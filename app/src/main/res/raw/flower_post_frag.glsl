@@ -16,6 +16,6 @@ void main() {
     float alpha = clamp(scene.a + glow.a * uGlow.x * 0.55, 0.0, 1.0);
     // Whatever reaches the edge of the surface (a stray, a seed, the rising bud) fades out instead of being cut.
     vec2 e = abs(vUv - 0.5) * 2.0;
-    float fade = smoothstep(1.0, 0.86, max(e.x, e.y));
+    float fade = smoothstep(1.0, 0.86, max(max(e.x, e.y), length(e) * 0.8));
     fragColor = vec4(min(color, vec3(1.0)), alpha) * fade;
 }

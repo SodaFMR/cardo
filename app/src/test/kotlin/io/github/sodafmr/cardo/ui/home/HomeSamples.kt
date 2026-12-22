@@ -16,5 +16,5 @@ internal val ListeningHome = HomeUiState(
     upcomingReminders = 3,
 )
 
-/** The listening bloom mid-sway, crown lifted by a little sound. */
+/** The listening bloom mid-flow, lifted by a little sound. */
 internal val HomeFlowerFrame = FlowerFrame(FlowerState.Listening, progress = 0.35f, level = 0.3f)

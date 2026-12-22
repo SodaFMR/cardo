@@ -390,9 +390,9 @@ private fun BottomControls(
 private fun Modifier.bloomShade(strength: () -> Float): Modifier = drawWithCache {
     val radius = size.minDimension * 0.5f
     val brush = Brush.radialGradient(
-        0f to CardoColors.Night.copy(alpha = 0.50f),
-        0.55f to CardoColors.Night.copy(alpha = 0.34f),
-        0.8f to CardoColors.Night.copy(alpha = 0.12f),
+        0f to CardoColors.Night.copy(alpha = 0.40f),
+        0.55f to CardoColors.Night.copy(alpha = 0.27f),
+        0.8f to CardoColors.Night.copy(alpha = 0.09f),
         1f to CardoColors.Night.copy(alpha = 0f),
         center = size.center,
         radius = radius,

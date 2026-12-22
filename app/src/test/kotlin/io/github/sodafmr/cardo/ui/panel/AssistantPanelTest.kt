@@ -124,7 +124,7 @@ class AssistantPanelTest {
         assertEquals(listOf<UiAction>(UiAction.Pick(choice)), actions)
     }
 
-    /** An error always says so, even when the response has no text: reduced motion has no droop to show it. */
+    /** An error always says so, even when the response has no text: reduced motion has no folding bloom to show it. */
     @Test
     fun errorWithBlankReplyStillSaysSo() {
         setPanel(PanelUiState(PanelPhase.Error, "Call Pedro", Response("", "", Lang.EN)))

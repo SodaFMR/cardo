@@ -20,7 +20,7 @@ void main() {
 
     float glow = uHalo.x * (0.55 + 0.45 * uLook.x + 0.6 * uHalo.z);
     float reach = mix(0.30, 1.0, open) * (1.0 + 0.12 * uHalo.z);
-    float halo = exp(-r * r / (0.95 * reach * reach)) * glow;
+    float halo = exp(-r * r / (0.72 * reach * reach)) * glow;
     vec3 haloColor = mix(vec3(0.62, 0.20, 0.80), vec3(0.40, 0.36, 0.95), uTint.x * 0.6);
     haloColor = mix(haloColor, vec3(0.86, 0.30, 0.72), uTint.y * 0.5);
 

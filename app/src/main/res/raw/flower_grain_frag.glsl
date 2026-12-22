@@ -30,14 +30,14 @@ vec4 grains(vec2 p, float density) {
 }
 
 void main() {
-    // A solid crust in the middle of the clump, breaking up into stray grains at its ragged edge.
+    // A soft crust in the middle of the clump, breaking up into stray grains towards its edge.
     float r2 = dot(vLocal, vLocal);
     float density = clamp(1.35 - r2 * 1.35, 0.0, 1.0);
     vec4 a = grains(vCell, density);
     vec4 b = grains(vCell * 1.37 + 19.7, density * 0.85);
     vec4 g = a.w >= b.w ? a : b;
-    float crust = smoothstep(0.45, 0.05, r2 + (cell(vCell * 0.5).x - 0.5) * 0.9);
-    g = vec4(mix(vec3(0.0, 0.0, 1.0), g.xyz, 0.75), max(g.w, crust * 0.80));
+    float crust = smoothstep(0.42, 0.0, r2);
+    g = vec4(mix(vec3(0.0, 0.0, 1.0), g.xyz, 0.75), max(g.w, crust * 0.72));
     if (g.w < 0.02) discard;
 
     vec3 key = normalize(vec3(-0.38, 0.52, 0.76));

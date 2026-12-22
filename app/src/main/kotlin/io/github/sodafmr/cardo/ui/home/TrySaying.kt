@@ -148,7 +148,7 @@ private val LiftSpring = spring(dampingRatio = Spring.DampingRatioNoBouncy, stif
 
 private val CarouselShape = RoundedCornerShape(24.dp)
 
-/** The card's wash: lilac drifting into a blush of magenta, the crown's colours turned down to a whisper. */
+/** The card's wash: lilac drifting into a blush of magenta, the bloom's colours turned down to a whisper. */
 @Composable
 private fun tryCardBrush(): Brush = Brush.linearGradient(if (isLightTheme) TryCardLight else TryCardDark)
 
