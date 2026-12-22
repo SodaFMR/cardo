@@ -11,15 +11,17 @@ internal object Words {
 
     /** The items of [among] whose text has every word of [query]; the ones that say exactly that, when there are any. */
     fun <T> find(query: String, among: List<T>, text: (T) -> String): List<T> {
-        val key = Fold.key(query)
-        val same = among.filter { Fold.key(text(it)) == key }
-        if (same.isNotEmpty()) return same
-        val wanted = tokens(key).filter { it !in EMPTY }.ifEmpty { tokens(key) }
+        val wanted = words(query)
         if (wanted.isEmpty()) return emptyList()
-        return among.filter { item -> tokens(Fold.key(text(item))).let { words -> wanted.all { word -> words.any { alike(word, it) } } } }
+        return among.filter { words(text(it)) == wanted }.ifEmpty {
+            among.filter { item -> tokens(text(item)).let { words -> wanted.all { word -> words.any { alike(word, it) } } } }
+        }
     }
 
-    private fun tokens(key: String) = key.split(' ').filter { it.isNotEmpty() }
+    private fun tokens(text: String) = Fold.key(text).split(' ').filter { it.isNotEmpty() }
+
+    /** Without the ones that say nothing, unless there are no others. */
+    private fun words(text: String) = tokens(text).let { all -> all.filter { it !in EMPTY }.ifEmpty { all } }
 
     /** The same word, in singular or plural, or heard with one letter wrong when it is long enough for that. */
     private fun alike(a: String, b: String): Boolean {

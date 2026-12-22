@@ -6,6 +6,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.PackageManager
 import android.telephony.SmsManager
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicInteger
@@ -14,6 +15,9 @@ import kotlinx.coroutines.withTimeoutOrNull
 
 /** Sends text messages through the phone. Android keeps a copy in the user's messages app. */
 class SmsSender(private val context: Context) {
+    /** False on a tablet without a phone in it, where Android may take the message and do nothing. */
+    val works: Boolean get() = context.packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY)
+
     /** False when the phone says that it could not send it. No answer in time counts as sent: the phone goes on trying. */
     suspend fun send(digits: String, text: String): Boolean {
         val sms = context.getSystemService(SmsManager::class.java)

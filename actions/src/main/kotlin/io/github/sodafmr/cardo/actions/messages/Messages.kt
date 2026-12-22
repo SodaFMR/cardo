@@ -55,6 +55,7 @@ internal class Messages(private val env: ActionEnv, private val people: People, 
             val draft = Intent(Intent.ACTION_SENDTO, Uri.fromParts("smsto", digits, null)).putExtra("sms_body", body)
             return Done(Outcome.HandedOff(env.open(draft) ?: fail(FailReason.NO_HANDLER_APP), body))
         }
+        if (!sms.works) fail(FailReason.NOT_SUPPORTED)
         env.require(CardoPermission.SMS)
         val sent = Outcome.MessageSent(contact?.name ?: people.nameOf(digits), MessagingApp.SMS)
         if (!confirmed && !env.settings.sendWithoutConfirming) return ActionResult.NeedsConfirmation(command, sent)
