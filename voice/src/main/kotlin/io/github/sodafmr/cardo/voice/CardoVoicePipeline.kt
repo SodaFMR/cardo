@@ -27,6 +27,12 @@ interface ListeningEngines {
     val endpoint: EndpointDetector
     val recognizer: SpeechRecognizer
     val wakeText: WakeText
+
+    /** What to put before a sentence when nothing was heard before it. The Spanish model loses the first word of a recording that starts with it. */
+    val lead: FloatArray get() = FloatArray(0)
+
+    /** Starts the words of one sentence, after [before]. */
+    fun sentence(before: FloatArray = lead): SpeechRecognizer.Utterance = recognizer.open().also { if (before.isNotEmpty()) it.accept(before, before.size) }
 }
 
 /** Decides whether the voice after a wake phrase is the enrolled one. */
@@ -238,8 +244,7 @@ class CardoVoicePipeline(
 
     private fun begin(expectsPhrase: Boolean, shown: Boolean, seed: FloatArray?, wait: Int = SPEECH_WAIT) {
         engines.endpoint.reset()
-        val words = engines.recognizer.open()
-        if (seed != null) words.accept(seed, seed.size)
+        val words = engines.sentence(seed ?: engines.lead)
         capture = Capture(words, expectsPhrase, shown = false, speech = seed?.takeIf { voiceCheck != null }?.let(::SpeechLog), wait)
             .also { if (shown) show(it) }
         ring.clear()
@@ -307,7 +312,7 @@ class CardoVoicePipeline(
             cut || c.silence >= c.wait -> conclude(VoiceEvent.NoSpeech)
             else -> {
                 c.words.close()
-                c.words = engines.recognizer.open()
+                c.words = engines.sentence()
                 c.expectsPhrase = false
                 c.firstSpeech = -1
             }

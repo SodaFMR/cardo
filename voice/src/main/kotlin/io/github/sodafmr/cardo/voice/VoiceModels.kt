@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.res.AssetManager
 import com.k2fsa.sherpa.onnx.OfflineModelConfig
 import com.k2fsa.sherpa.onnx.OfflineTransducerModelConfig
+import io.github.sodafmr.cardo.voice.audio.SAMPLE_RATE
 import io.github.sodafmr.cardo.voice.engine.OnnxWakeWordDetector
 import io.github.sodafmr.cardo.voice.engine.PocketVoice
 import io.github.sodafmr.cardo.voice.engine.RereadingRecognizer
@@ -16,6 +17,7 @@ import io.github.sodafmr.cardo.voice.engine.SpeechRecognizer
 import io.github.sodafmr.cardo.voice.engine.VoiceModel
 import io.github.sodafmr.cardo.voice.engine.WakeThresholds
 import io.github.sodafmr.cardo.voice.engine.WakeWordDetector
+import java.util.Random
 import kotlinx.coroutines.CoroutineDispatcher
 
 /**
@@ -30,6 +32,7 @@ class VoiceModels(context: Context, val language: VoiceLanguage) : ListeningEngi
     override val endpoint: SileroEndpointDetector
     override val recognizer: SpeechRecognizer
     override val wakeText = WakeText(language)
+    override val lead = Random(1).let { noise -> FloatArray(if (language == VoiceLanguage.ES) SAMPLE_RATE / 2 else 0) { QUIET_ROOM * noise.nextGaussian().toFloat() } }
 
     /** Only for the check of the enrolled voice. It loads when it is first used. */
     val speakerEmbedder: SpeakerEmbedder by lazy {
@@ -74,6 +77,9 @@ class VoiceModels(context: Context, val language: VoiceLanguage) : ListeningEngi
 
     companion object {
         private const val ROOT = "voice"
+
+        /** The noise of a phone in a quiet room, 66 dB under full scale. The recogniser reads better after it than after zeros. */
+        private const val QUIET_ROOM = 0.0005f
 
         /** Changes with the file `speaker.onnx`, because a stored voice is only valid for the model that made it. */
         const val SPEAKER_MODEL = "campplus-zh-en-1"

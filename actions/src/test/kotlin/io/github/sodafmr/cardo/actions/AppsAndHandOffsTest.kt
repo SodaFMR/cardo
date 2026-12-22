@@ -26,6 +26,7 @@ import io.github.sodafmr.cardo.brain.schema.TravelMode
 import io.github.sodafmr.cardo.brain.schema.WebSearch
 import java.time.LocalDate
 import java.time.LocalTime
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -52,6 +53,16 @@ class AppsAndHandOffsTest : ActionsTest() {
         assertEquals("app_name" to setOf("com.bank.one", "com.bank.two"), question.slot to question.options.map { it.id }.toSet())
         done<Outcome.AppOpened>(OpenApp("mi banco"), chosen = question.options.single { it.id == "com.bank.two" })
         assertEquals("com.bank.two", started.single().component?.packageName)
+    }
+
+    @Test
+    fun `the name of an app is read once for each version of it`() {
+        install("com.notes", "Jotter")
+        runBlocking { actions.warmUp() }
+        shadowOf(context.packageManager).getInternalMutablePackageInfo("com.notes").activities!!.single().nonLocalizedLabel = "Scribbler"
+        done<Outcome.AppOpened>(OpenApp("Jotter"))
+        install("com.notes", "Scribbler")
+        done<Outcome.AppOpened>(OpenApp("Scribbler"))
     }
 
     @Test
