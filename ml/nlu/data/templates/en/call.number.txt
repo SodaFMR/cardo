@@ -43,77 +43,50 @@ okay call {phone_number}
 uh dial {phone_number}
 so call {phone_number}
 can you ring {phone_number} for me?
-call mom at {phone_number}
-call john on {phone_number}
 call the office at {phone_number}
-call the restaurant on {phone_number}
-call the clinic at {phone_number}
 call back {phone_number}
 # date ranges, self-corrections, regional
 call 612 345 678 no wait {phone_number}
 dial 555 0123 sorry I mean {phone_number}
 # long preambles
 so I was just talking to a friend of mine and she said I should ask you to call el {phone_number}
-hey so um I know this is probably a silly thing to ask but could you please call the clinic at {phone_number}
 right so I'm about to head out the door and I just remembered, so please call the number {phone_number} for me
-try Callum on {phone_number}
-dial the plumber on {phone_number}
-ring Priya at {phone_number}
-ring Kai at {phone_number}
-try Flo at {phone_number}
-try Dominic at {phone_number}
-phone Kim on {phone_number}
-dial Angus at {phone_number}
-dial Mei on {phone_number}
-call Dominic at {phone_number}
-phone the school at {phone_number}
-ring Tim on {phone_number}
-dial Keith on {phone_number}
-ring Amy on {phone_number}
-try Dana on {phone_number}
-phone Mia on {phone_number}
-ring John on {phone_number}
-call Tess at {phone_number}
-try my mom on {phone_number}
-try my mom at {phone_number}
-call Ana on {phone_number}
-call Flo on {phone_number}
-dial Troy on {phone_number}
-ring the bank on {phone_number}
-phone the clinic at {phone_number}
-try Elsie on {phone_number}
-phone Cath at {phone_number}
-call Dana at {phone_number}
-dial John at {phone_number}
-phone Callum on {phone_number}
-call Finn at {phone_number}
-dial Theo on {phone_number}
-call Kofi on {phone_number}
-try Kai on {phone_number}
-phone Nate at {phone_number}
-dial Flo at {phone_number}
-call Theo on {phone_number}
-dial Cath on {phone_number}
-dial Bianca on {phone_number}
-call my landlord on {phone_number}
-dial the plumber at {phone_number}
-dial the restaurant at {phone_number}
-phone reception at {phone_number}
-call Chad at {phone_number}
-dial Elsie at {phone_number}
-try the office on {phone_number}
-Tess is on {phone_number} so call it
-Theo has changed number to {phone_number} so call it
-Kofi has changed number to {phone_number} so call it
-Ana is on {phone_number} so call it
-Angus is on {phone_number} so call it
-Mei has changed number to {phone_number} so call it
-my mom is on {phone_number} so call it
-Nate has changed number to {phone_number} so call it
-Owen has changed number to {phone_number} so call it
-Yara has changed number to {phone_number} so call it
-Amy is on {phone_number} so call it
-Kim is on {phone_number} so call it
+try <contact> at {phone_number}
+dial <contact> at {phone_number}
+call <contact> at {phone_number}
+phone <contact> on {phone_number}
+dial <contact> on {phone_number}
+ring <contact> on {phone_number}
+ring <contact> at {phone_number}
+call <contact> on {phone_number}
+try <contact> on {phone_number}
+phone <contact> at {phone_number}
+dial my <contact.relation> at {phone_number}
+phone my <contact.relation> at {phone_number}
+try my <contact.relation> at {phone_number}
+try my <contact.relation> on {phone_number}
+ring my <contact.relation> at {phone_number}
+call my <contact.relation> at {phone_number}
+ring my <contact.relation> on {phone_number}
+dial my <contact.relation> on {phone_number}
+call my <contact.relation> on {phone_number}
+phone my <contact.relation> on {phone_number}
+call the <contact.role> on {phone_number}
+dial the <contact.role> at {phone_number}
+ring the <contact.role> on {phone_number}
+ring the <contact.role> at {phone_number}
+try the <contact.role> at {phone_number}
+dial the <contact.role> on {phone_number}
+try the <contact.role> on {phone_number}
+call the <contact.role> at {phone_number}
+phone the <contact.role> on {phone_number}
+phone the <contact.role> at {phone_number}
+<contact> has changed number to {phone_number} so call it
+the <contact.role> has changed number to {phone_number} so call it
+my <contact.relation> has changed number to {phone_number} so call it
+the <contact.role> is on {phone_number} so call it
+<contact> is on {phone_number} so call it
+my <contact.relation> is on {phone_number} so call it
 dial the number {phone_number} for me
 ring the number {phone_number} please
 call the number {phone_number} now

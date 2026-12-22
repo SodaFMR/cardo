@@ -3328,83 +3328,16 @@ a little spoon
 the man with the hat
 my end of the road
 a rest of them
-does Sue hate me
-does Pat like me
-did Maya hate me
-does Asha like me
-does Sue love me
-does Emre hate me
-does Jo like me
-does Farah like me
-did Emre love me
-does Maya love me
-does Pam like me
-did Emre like me
-did Cody love me
-does Pat hate me
-did Sasha love me
-did Asha hate me
-did Farah remember me
-did Jo like me
-did Cleo love me
-does Pam love me
-does Cleo hate me
-did Cody hate me
-did Aisha hate me
-did Sasha hate me
-does Maya like me
-did Maya remember me
-did Aisha like me
-does Kofi hate me
-does Sasha hate me
-does Aaron hate me
-does Ross love me
-does Farah remember me
-did Nell like me
-did June hate me
-did Aisha love me
-did Aaron remember me
-did Edith remember me
-did June remember me
-did Zoe hate me
-does Cleo remember me
-Hope called me names
-Hope never picks up
-Beth is my best friend
-Chen owes me money
-Drew owes me money
-Beth texted me all night
-Kofi texted me all night
-Callum is my best friend
-Gemma called me names
-Drew called me names
-Rosa is my best friend
-Brooke owes me money
-Amy owes me money
-Robin never picks up
-Amy never picks up
-Darren never picks up
-Callum texted me all night
-Aisha never picks up
-Joan never picks up
-Beth never picks up
-Callum owes me money
-Amy is my best friend
-Joan is my best friend
-Darren called me names
-Callum never picks up
-Callum called me names
-Archie never picks up
-Kofi owes me money
-Farah called me names
-Gemma texted me all night
-Darren owes me money
-Ruth called me names
-Zack texted me all night
-Archie owes me money
-Rosa never picks up
-Beth called me names
-Amy called me names
-Hope texted me all night
-Tess called me names
-Darren texted me all night
+did <contact> remember me
+did <contact> love me
+does <contact> love me
+does <contact> hate me
+does <contact> like me
+did <contact> like me
+does <contact> remember me
+did <contact> hate me
+<contact> called me names
+<contact> texted me all night
+<contact> owes me money
+<contact> never picks up
+<contact> is my best friend

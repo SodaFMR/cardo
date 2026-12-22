@@ -3080,83 +3080,20 @@ el del sombrero
 el del fondo
 un del sombrero
 un rojo
-Moisés me quiere o no
-César me echa de menos o no
-Rebeca me odia de verdad
-Héctor me recuerda de verdad
-Óscar me echa de menos
-Moisés me recuerda o no
-Nadia me odia
-Nadia me odia de verdad
-Joan me odia de verdad
-Irene me quiere de verdad
-César me odia de verdad
-Mateo me quiere de verdad
-Héctor me quiere
-Pau me echa de menos
-Eva me odia
-Marta me odia de verdad
-Marta me odia
-Eva me odia o no
-Héctor me recuerda
-Iris me quiere
-Iris me echa de menos
-Salma me odia o no
-Adolfo me recuerda o no
-Iris me quiere o no
-Eva me odia de verdad
-Óscar me recuerda o no
-Pau me odia o no
-Nieves me echa de menos de verdad
-Marta me recuerda o no
-Hilda me quiere de verdad
-Eva me recuerda de verdad
-Martina me recuerda o no
-Iris me recuerda
-Rebeca me odia o no
-Óscar me odia o no
-César me quiere de verdad
-Moisés me echa de menos o no
-César me odia
-Eva me echa de menos de verdad
-Nieves me odia
-Irene me debe dinero
-Ester me escribió toda la noche
-Santi me puso verde
-Paloma me puso verde
-Aurora nunca lo coge
-Paloma me debe dinero
-Jacobo me puso verde
-Omar me escribió toda la noche
-Delia es mi mejor amiga
-Darío me debe dinero
-Salma me escribió toda la noche
-Elena es mi mejor amiga
-Irene me puso verde
-Ester nunca lo coge
-Leo me puso verde
-Isa me puso verde
-Fran nunca lo coge
-Mireia me debe dinero
-Carme me debe dinero
-Fran me escribió toda la noche
-Aurora es mi mejor amiga
-Isa nunca lo coge
-Jacobo es mi mejor amiga
-Judit me debe dinero
-Delia me debe dinero
-Zaira me escribió toda la noche
-Conchi me escribió toda la noche
-Salma me debe dinero
-Aurora me puso verde
-Zaira es mi mejor amiga
-Leo nunca lo coge
-Mar es mi mejor amiga
-Carme nunca lo coge
-Judit es mi mejor amiga
-Salma me puso verde
-Fran es mi mejor amiga
-Delia nunca lo coge
-Delia me escribió toda la noche
-Paloma es mi mejor amiga
-Omar nunca lo coge
+<contact> me quiere de verdad
+<contact> me echa de menos de verdad
+<contact> me quiere o no
+<contact> me recuerda
+<contact> me recuerda o no
+<contact> me echa de menos o no
+<contact> me echa de menos
+<contact> me quiere
+<contact> me recuerda de verdad
+<contact> me odia
+<contact> me odia o no
+<contact> me odia de verdad
+<contact> es mi mejor amiga
+<contact> me puso verde
+<contact> me debe dinero
+<contact> nunca lo coge
+<contact> me escribió toda la noche

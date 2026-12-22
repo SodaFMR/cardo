@@ -84,23 +84,35 @@ ocho cero cero uno dos tres cuatro cinco seis siete
 nueve cero cero uno dos tres cuatro cinco seis
 cero ochocientos uno dos tres cuatro cinco seis siete
 once veintitrés cuarenta y cinco sesenta y siete ochenta y nueve
-6 1 6 0 1 7 4 0 1
-637 855 174
-700 67 84 72
-502 057 982
-cinco uno cuatro ocho uno tres dos seis nueve
-7 2 7 5 7 8 7 0 7
-975542897
-637 49 22 88
-9 0 2 7 1 7 1 1 9
-6 1 4 9 9 7 4 4 9
-9 3 8 0 0 2 4 8 2
-838 274 370
-688 111 185
-6 0 7 8 9 6 3 3 5
-7 0 9 1 3 8 1 8 0
-ocho siete ocho tres nueve uno ocho cuatro uno
-6 4 2 8 1 8 5 8 8
+657185071
+994 108 930
+619 48 69 56
+6 0 8 5 1 7 6 5 1
+707 361 999
+cuatro seis seis tres dos nueve ocho dos dos
+6 9 1 9 0 1 1 6 5
+9 3 5 1 5 6 3 7 7
+633 534 056
+698 68 39 27
+678 730 516
+9 4 0 1 0 9 3 9 3
+siete ocho cuatro siete dos cinco siete siete tres
+9 6 8 0 2 9 3 0 5
+7 5 1 6 8 0 0 1 7
+651 48 13 26
+975 787 074
+7 5 5 4 2 8 9 7 6
+6 7 4 9 2 2 8 8 0
+627 17 11 96
+6 9 9 7 4 4 9 0 0
+900 248 277
+968 151 542
+670 83 48 81
+9 8 5 2 1 6 0 7 8
+650 060 913
+9 8 5 3 8 7 2 9 7
+768 78 39 18
+6 3 4 2 8 1 8 5 8
 7 0 2 2 6 1 8 1 6
 cuatro cinco uno uno cuatro cero cero dos nueve
 9 7 9 3 1 2 5 8 2
@@ -232,15 +244,3 @@ seis cinco seis nueve dos siete siete dos cinco
 671168229
 739106373
 6 9 5 1 4 9 2 6 1
-231 248 307
-952532430
-6 1 0 8 3 9 6 5 0
-668 432 405
-668 495 125
-cinco uno cero cero cuatro dos tres dos cero
-6 6 6 8 0 3 1 8 1
-693 058 314
-6 4 7 2 1 0 3 2 7
-7 4 0 1 8 2 7 1 0
-9 9 8 8 2 7 5 6 4
-9 3 3 9 9 3 5 2 3

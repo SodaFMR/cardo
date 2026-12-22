@@ -45,10 +45,6 @@ pues llama al {phone_number}
 este llama al {phone_number}
 a ver llama al {phone_number}
 llámale al {phone_number}
-llama a mi madre al {phone_number}
-llama a la oficina al {phone_number}
-llama al restaurante al {phone_number}
-llama a la clínica al {phone_number}
 vuelve a llamar al {phone_number}
 # date ranges, self-corrections, regional
 llama al 612 345 678 no perdón al {phone_number}
@@ -57,60 +53,36 @@ llamá al {phone_number}
 pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que llama al {phone_number} en altavoz
 bueno perdona que te moleste, ya sé que es una tontería pero marca el {phone_number}
 vale pues estoy a punto de salir de casa y no quiero olvidarme así que llama al número de teléfono {phone_number}
-telefonea a Mireia al {phone_number}
-marca a Ana al {phone_number}
-telefonea a mi hermano al {phone_number}
-telefonea al restaurante en el {phone_number}
-llama a Cloe al {phone_number}
-marca a mi hermano en el {phone_number}
-llama a Guille al {phone_number}
-llama a Vero en el {phone_number}
-llama a mi madre en el {phone_number}
-llama al restaurante en el {phone_number}
-telefonea a Ana al {phone_number}
-telefonea al fontanero en el {phone_number}
-telefonea al colegio en el {phone_number}
-telefonea a Jairo al {phone_number}
-llama a César en el {phone_number}
-telefonea a Joana en el {phone_number}
-llama a Blanca en el {phone_number}
-llama a Enrique al {phone_number}
-marca al banco en el {phone_number}
-marca a Emma en el {phone_number}
-telefonea a Emma al {phone_number}
-llama a la oficina en el {phone_number}
-telefonea a Fátima al {phone_number}
-marca a Fátima en el {phone_number}
-llama a Joan en el {phone_number}
-llama a la clínica en el {phone_number}
-llama a Cloe en el {phone_number}
-llama a Pablo en el {phone_number}
-llama a Delia en el {phone_number}
-llama al banco al {phone_number}
-llama a Ariadna en el {phone_number}
-telefonea a Pablo al {phone_number}
-telefonea a Blanca en el {phone_number}
-llama a Erika en el {phone_number}
-telefonea a Pablo en el {phone_number}
-marca a Adolfo en el {phone_number}
-llama a Héctor en el {phone_number}
-marca a Alba al {phone_number}
-marca a Elsa al {phone_number}
-telefonea a Gloria en el {phone_number}
-telefonea a Josefa en el {phone_number}
-llama a Ana al {phone_number}
-marca a Izan al {phone_number}
-marca a Enzo al {phone_number}
-telefonea a Nico en el {phone_number}
-marca a la oficina al {phone_number}
-marca el número {phone_number} por mí
-marca el el número {phone_number} ya
 llama al número {phone_number} por favor
-marca el número {phone_number} por favor
-marca número {phone_number} por favor
-llama al el número {phone_number} ya
-llama al número {phone_number} ya
 marca el {phone_number} por mí
-marca número {phone_number} ya
-llama al {phone_number} ya
-marca el el número {phone_number}
+llama al {phone_number} por mí
+marca el {phone_number} por favor
+marca el {phone_number} ya
+marca el número {phone_number} ya
+llama al número {phone_number} por mí
+marca el número {phone_number} por mí
+llama al número {phone_number} ya
+llámame a <contact> en el {phone_number}
+llama a <contact> al {phone_number}
+llama a <contact> en el {phone_number}
+telefonea a <contact> en el {phone_number}
+llámame a <contact> al {phone_number}
+telefonea a <contact> al {phone_number}
+llama a mi <contact.relation> al {phone_number}
+telefonea a mi <contact.relation> al {phone_number}
+llámame a mi <contact.relation> en el {phone_number}
+telefonea a mi <contact.relation> en el {phone_number}
+llama a mi <contact.relation> en el {phone_number}
+llámame a mi <contact.relation> al {phone_number}
+telefonea a la <contact.role_f> en el {phone_number}
+telefonea a la <contact.role_f> al {phone_number}
+llámame a la <contact.role_f> al {phone_number}
+llama a la <contact.role_f> en el {phone_number}
+llama a la <contact.role_f> al {phone_number}
+llámame a la <contact.role_f> en el {phone_number}
+llámame al <contact.role_m> en el {phone_number}
+telefonea al <contact.role_m> al {phone_number}
+llama al <contact.role_m> en el {phone_number}
+telefonea al <contact.role_m> en el {phone_number}
+llama al <contact.role_m> al {phone_number}
+llámame al <contact.role_m> al {phone_number}

@@ -76,10 +76,6 @@ call my {contact.relation} at {number_label.at}
 can you call {contact} on {number_label.mobile} please
 could you ring {contact} on the {number_label} number
 # date ranges, self-corrections, regional
-call ana no wait {contact}
-call mom I mean {contact}
-uh call pedro no actually {contact}
-call john sorry {contact}
 give {contact} a bell
 ring my {contact.relation} on {number_label.mobile}
 # long preambles
@@ -178,3 +174,13 @@ connect me with my {contact.relation} for me
 get hold of my {contact.relation}
 get the {contact.relation} for me
 call the {contact.role} on speaker
+call <contact> actually no {contact}
+phone <contact> no wait {contact}
+phone <contact> no actually {contact}
+call <contact> no actually {contact}
+phone <contact> sorry {contact}
+phone <contact> I mean {contact}
+call <contact> sorry {contact}
+phone <contact> actually no {contact}
+call <contact> I mean {contact}
+call <contact> no wait {contact}

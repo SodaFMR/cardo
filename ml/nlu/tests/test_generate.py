@@ -182,6 +182,14 @@ def test_a_fixed_span_is_labelled_like_a_value(tmp_path: Path) -> None:
     assert ex.tags == ["O", "O", "O", "B-search_query", "I-search_query"]
 
 
+def test_an_unlabelled_draw_carries_no_slot(tmp_path: Path) -> None:
+    values = {"contact": ["Ana", "Tom Hall"], "phone_number": ["112"]}
+    root = _mini_root(tmp_path, {"call.number": ["call <contact> at {phone_number}"]}, values)
+    out = generate("en", 20, 4, data_root=root, rates=NO_NOISE, heldout=set())
+    assert {ex.text for ex in out} == {"call Ana at 112", "call Tom Hall at 112"}
+    assert all([t for t in ex.tags if t != "O"] == ["B-phone_number"] for ex in out)
+
+
 def test_repeats_within_an_intent_are_avoided_when_possible(tmp_path: Path) -> None:
     root = _mini_root(tmp_path, {"app.open": ["open {app_name}"]}, {"app_name": [f"app{i}" for i in range(60)]})
     out = generate("en", 50, 8, data_root=root, rates=NO_NOISE, heldout=set())

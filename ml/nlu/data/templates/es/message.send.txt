@@ -79,7 +79,6 @@ este dile a {contact} que {message_body}
 pues mándale un mensaje a {contact} diciendo que {message_body}
 a ver dile a {contact} que {message_body}
 # date ranges, self-corrections, regional
-dile a pedro no a {contact} que {message_body}
 decile a {contact} que {message_body}
 mandale un mensaje a {contact} diciendo que {message_body}
 escribile a {contact} que {message_body}
@@ -99,6 +98,18 @@ ponle un {messaging_app} a {contact} {message_body.short}
 mándale a {contact} un {messaging_app} {message_body.question}
 dile a {contact} que {message_body} y nada más
 dile al {contact.role_m} que {message_body}
+escríbele a <contact> quiero decir a {contact} que {message_body}
+escríbele a <contact> perdona a {contact} que {message_body}
+escribe a <contact> quiero decir a {contact} que {message_body}
+escribe a <contact> no a {contact} que {message_body}
+dile a <contact> quiero decir a {contact} que {message_body}
+escribe a <contact> perdona a {contact} que {message_body}
+escribe a <contact> no espera a {contact} que {message_body}
+dile a <contact> no a {contact} que {message_body}
+dile a <contact> no espera a {contact} que {message_body}
+escríbele a <contact> no a {contact} que {message_body}
+escríbele a <contact> no espera a {contact} que {message_body}
+dile a <contact> perdona a {contact} que {message_body}
 escribe un mensaje que diga {message_body} a {contact}
 envía un mensaje que diga {message_body} a {contact}
 escribe un mensaje diciendo {message_body} a {contact}

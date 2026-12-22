@@ -15,6 +15,9 @@ value forms that fit its grammar. Values are slot spans exactly as LABELING.md d
 
 ``{type=text}`` is a fixed span written in the template itself (``who built the {search_query=pyramids}``),
 for sentences whose wording only fits one value.
+
+``<key>`` draws a value that stays unlabelled: ``call <contact> at {phone_number}`` is a call to the number, and
+with a fixed name there the model would learn to overlook that name everywhere.
 """
 
 import re
@@ -26,6 +29,7 @@ from cardo_nlu.normalize import normalize
 LANGS = ("en", "es")
 DATA_ROOT = Path(__file__).resolve().parent.parent / "data"
 PLACEHOLDER = re.compile(r"\{([^{}]*)\}")
+UNLABELLED = re.compile(r"<([a-z_.0-9]+)>")
 
 _POLICY_ROW = re.compile(r"^\|\s*`([a-z_.]+)`\s*\|([^|]*)\|([^|]*)\|")
 _BACKTICKED = re.compile(r"`([a-z_]+)`")

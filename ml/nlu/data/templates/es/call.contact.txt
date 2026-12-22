@@ -74,9 +74,7 @@ dale un toque a {contact} al {number_label.al}
 marca el {number_label.al} de {contact}
 call a mi {contact.relation}
 # date ranges, self-corrections, regional
-llama a ana no espera {contact}
 llama a mamá perdón {contact}
-llama a pedro no digo {contact}
 llamá a {contact}
 llamale a {contact}
 llamá a mi {contact.relation}
@@ -235,3 +233,13 @@ llama a la {contact=doctora Ortega}
 llama a la {contact=profesora Blanco} por favor
 llama a la {contact=doctora Ortega} al trabajo
 llama a la {contact=señora Marín}
+llama a <contact> no no {contact}
+llama a <contact> no espera a {contact}
+llama a <contact> quiero decir {contact}
+llama a <contact> no no a {contact}
+llama a <contact> perdona a {contact}
+llama a <contact> no espera {contact}
+llama a <contact> digo a {contact}
+llama a <contact> quiero decir a {contact}
+llama a <contact> perdona {contact}
+llama a <contact> digo {contact}

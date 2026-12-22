@@ -12,6 +12,7 @@ import pytest
 from cardo_nlu.catalog import CATALOG_KOTLIN, find_repo_root, load_catalog
 from cardo_nlu.normalize import normalize
 from cardo_nlu.templates import (
+    UNLABELLED,
     DATA_ROOT,
     LANGS,
     literal_value,
@@ -255,6 +256,7 @@ def test_bank_placeholders_allowed_for_intent(lang: str) -> None:
 def test_bank_value_files(lang: str) -> None:
     templates, values = _bank(lang)
     used = {k for lines in templates.values() for t in lines for k in placeholders(t) if literal_value(k) is None}
+    used |= {k for lines in templates.values() for t in lines for k in UNLABELLED.findall(t)}
     missing = sorted(used - set(values))
     assert not missing, f"placeholders without a value file: {missing}"
     unknown = sorted(k for k in values if slot_type(k) not in CATALOG.slot_types)

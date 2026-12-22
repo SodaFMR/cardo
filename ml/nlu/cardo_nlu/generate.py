@@ -42,7 +42,15 @@ from cardo_nlu.noise import (
     tokens_to_example_parts,
 )
 from cardo_nlu.normalize import normalize
-from cardo_nlu.templates import LANGS, literal_value, load_templates, load_values, slot_type, split_template
+from cardo_nlu.templates import (
+    LANGS,
+    UNLABELLED,
+    literal_value,
+    load_templates,
+    load_values,
+    slot_type,
+    split_template,
+)
 
 DEV_FRACTION = 0.05
 DEDUPE_RETRIES = 20  # redraws of a repeated fill within an intent before accepting the repeat
@@ -114,6 +122,7 @@ def draw_fill(
     template: str, values: dict[str, list[str]], lang: str, rng: random.Random, rates: NoiseRates
 ) -> tuple[Tokens, SpanTypes, bool] | None:
     """One noise-free fill of ``template``; the flag says a free-text slot was extended (noise "long")."""
+    template = UNLABELLED.sub(lambda m: rng.choice(values[m.group(1)]), template)
     has_free_text = any(slot_type(k) in EXTENDABLE_SLOTS for k in split_template(template)[1::2])
     extend = rng.random() < rates.long and has_free_text
     filled = fill_template(template, values, rng, lang, extend)
