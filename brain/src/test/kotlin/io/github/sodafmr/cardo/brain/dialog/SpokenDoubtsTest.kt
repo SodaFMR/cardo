@@ -8,7 +8,9 @@ import io.github.sodafmr.cardo.brain.schema.CallNumber
 import io.github.sodafmr.cardo.brain.schema.ControlAlarm
 import io.github.sodafmr.cardo.brain.schema.OpenApp
 import io.github.sodafmr.cardo.brain.schema.OpenCardoSettings
+import io.github.sodafmr.cardo.brain.schema.SetTimer
 import java.time.Clock
+import java.time.Duration
 import java.time.Instant
 import java.time.LocalTime
 import java.time.ZoneId
@@ -59,6 +61,13 @@ class SpokenDoubtsTest {
             "Call nine hundred eleven." to Lang.EN, "Call nine one." to Lang.EN, "Cole one two" to Lang.EN, "Llama al uno dos." to Lang.ES, "Clama el uno uno dos." to Lang.ES,
         )
         assertEquals(listOf("112", "112", "112", "112", "112", "091", "911", "112", "911", "112", "112", "5551234", "911", "911", "112", "112", "112").map { CallNumber(it, speaker = false) }, answers)
+    }
+
+    @Test
+    fun `a timer is set however its first word was written`() {
+        // "Pon un temporizador", as the recogniser wrote it for sixteen voices.
+        val answers = asked(*listOf("Pon", "pon", "Con", "con", "Por", "Pone").map { "$it un temporizador de diez minutos." to Lang.ES }.toTypedArray())
+        assertEquals(List(6) { SetTimer(Duration.ofMinutes(10), label = null) }, answers)
     }
 
     @Test
