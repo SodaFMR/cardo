@@ -197,14 +197,17 @@ def extra() -> None:
             kind = NOISE_TYPES[(int(index) + 4 * k) % len(NOISE_TYPES)]
             x = clip if snr is None else mix(clip, bank.source(kind, lang, voice.replace("_", "/", 1), len(clip), rng)[0], float(snr))
             sf.write(EXTRA / f"breath-{lang}-{index}-{'clean' if snr is None else snr}.wav", x, SR)
-    out, n = None, 0
+    out, n, size = None, 0, 0
     for batch in pq.ParquetFile(DL / "voxpopuli_es-test.parquet").iter_batches(20, columns=["audio", "normalized_text"]):
         for audio, words in zip(batch["audio"].to_pylist(), batch["normalized_text"].to_pylist()):
             if "cardo" in words.lower().split():
                 continue
-            if out is None or out.frames > 600 * SR:
-                out, n = sf.SoundFile(EXTRA / f"talk-es-{n:02d}.wav", "w", SR, 1, "PCM_16"), n + 1
-            out.write(sf.read(io.BytesIO(audio["bytes"]), dtype="float32")[0])
+            if out is None or size > 600 * SR:
+                out, n, size = sf.SoundFile(EXTRA / f"talk-es-{n:02d}.wav", "w", SR, 1, "PCM_16"), n + 1, 0
+            x, rate = sf.read(io.BytesIO(audio["bytes"]), dtype="float32")
+            assert rate == SR
+            out.write(x)
+            size += len(x)
 
 
 def test_items() -> list[tuple[str, dict]]:

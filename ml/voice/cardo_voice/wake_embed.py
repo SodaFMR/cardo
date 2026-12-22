@@ -232,12 +232,13 @@ class Sink:
 def run(part: int, parts: int, what: list[str]) -> None:
     import torch
 
-    torch.set_num_threads(1)
+    torch.set_num_threads(4)
     net = load()
     sink = Sink(net)
     if "voices" in what:
         files = sorted(SPEECH.glob("train-*.npz"))
-        groups = [files[i:i + 40] for i in range(0, len(files), 40)]
+        slow = [f for f in files if "-pocket_" in f.name]     # rendered last, so the groups of the others do not depend on them
+        groups = [g[i:i + 40] for g in (sorted(set(files) - set(slow)), slow) for i in range(0, len(g), 40)]
         for g, group in enumerate(groups):
             name = f"voices-{group[0].stem}"
             if g % parts != part or (EMB / f"{name}.npz").exists():

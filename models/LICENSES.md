@@ -1,0 +1,28 @@
+# Licences of the models in the app
+
+Every file below is inside the APK. `artifacts.lock.json` has the address and the SHA-256 of the ones that are downloaded. The app must
+show these credits, because most of the licences ask for it.
+
+| Files in `voice/src/main/assets/voice/` | What it is | Made by | Licence |
+|---|---|---|---|
+| `silero_vad.onnx` | Speech detection | [Silero](https://github.com/snakers4/silero-vad) | MIT |
+| `speaker.onnx` | Voice vectors for the owner's voice: CAM++ trained on VoxCeleb | [3D-Speaker](https://github.com/modelscope/3D-Speaker) | Apache-2.0 |
+| `en/words/` | English recognition: Parakeet TDT-CTC 110M, converted to int8 by sherpa-onnx | [NVIDIA](https://huggingface.co/nvidia/parakeet-tdt_ctc-110m) | CC BY 4.0 |
+| `es/words/` | Spanish recognition: FastConformer Hybrid Large, converted to int8 by sherpa-onnx | [NVIDIA](https://huggingface.co/nvidia/stt_es_fastconformer_hybrid_large_pc) | CC BY 4.0 |
+| `en/speech/`, `es/speech/` | Speech synthesis: Pocket TTS, [converted to ONNX](https://huggingface.co/rxdtech/pocket-tts-onnx) | [Kyutai](https://huggingface.co/kyutai/pocket-tts-without-voice-cloning) | CC BY 4.0 |
+| `en/voice.bin` | The English voice | See below | See below |
+| `es/voice.bin` | The Spanish voice | See below | See below |
+| `en/wake.onnx`, `es/wake.onnx` and their `.state` files | Wake phrase: a small network trained in `ml/voice`, on top of [speech_embedding](https://www.kaggle.com/models/google/speech-embedding) | Google (the embedding), this project (the rest) | Apache-2.0 |
+
+## Data used to train the wake phrase models
+
+No recording is in the app. The training audio was made or taken from these sources.
+
+| Source | Use | Licence |
+|---|---|---|
+| Piper voices `en_US-libritts_r`, `en_GB-vctk`, `es_ES-davefx` | Speech with the wake phrase | CC BY 4.0, CC BY 4.0, CC0 |
+| Kokoro v1.0 | Speech with the wake phrase | Apache-2.0 |
+| [LibriSpeech](https://www.openslr.org/12) train-clean-100 | English speech without the phrase | CC BY 4.0 |
+| [Multilingual LibriSpeech](https://www.openslr.org/94/), Spanish | Spanish speech without the phrase | CC BY 4.0 |
+| [DEMAND](https://zenodo.org/records/1227121) | Background noise | CC BY 4.0 |
+| [RIRs and noises](https://www.openslr.org/28/) | Rooms and noises | Apache-2.0 |

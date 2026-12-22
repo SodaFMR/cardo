@@ -3,6 +3,7 @@ import pytest
 import torch
 
 from cardo_voice.speech_embedding import DIR, SPAN, STEP, load
+from cardo_voice.wake_confirm import command
 from cardo_voice.wake_embed import KINDS, row_at
 from cardo_voice.wake_export import Streaming
 from cardo_voice.wake_train import CONTEXT, Head, events, example_loss, when
@@ -55,3 +56,14 @@ def test_streaming_equals_the_whole_clip():
         clip = audio[:, last - SPAN - (rows - 1) * STEP:last]
         whole = torch.sigmoid(head(front(clip).transpose(1, 2)))[0].T
     assert np.allclose(torch.stack(out[-5:]).numpy(), whole[-5:].numpy(), atol=1e-4)
+
+
+def test_command_needs_the_phrase_at_the_start():
+    assert command("Hey Cardo, set a timer", "en", bare=False)
+    assert command("¡Oye, Cardo!", "es", bare=False)
+    assert command("Oye car do pon música", "es", bare=False)
+    assert not command("Cardo, pon música", "es", bare=False)
+    assert command("Cardo, pon música", "es", bare=True)
+    assert not command("Llama a Ricardo", "es", bare=True)
+    assert not command("I told him hey Cardo", "en", bare=True)
+    assert not command("", "en", bare=True)

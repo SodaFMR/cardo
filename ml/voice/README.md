@@ -1,10 +1,11 @@
-# cardo-voice: voice bake-off bench
+# cardo-voice: voice bench and models
 
-Host-side Python tooling (not shipped) for picking Cardo's wake word engine, speech recognizer and
-speech synthesizer, and generating the audio fixtures used to test `:voice`. CPU only.
+Host-side Python tools, not shipped. They compare the candidates for Cardo's wake phrase, speech recognition, speech synthesis and
+owner's voice, train the wake phrase models and make the small model files that `:voice` has in its assets. CPU only.
+Results: `docs/benchmarks/voice-bakeoff.md`. Licences of what ships: `models/LICENSES.md`.
 
 ```
-uv sync                                   # Python 3.12, sherpa-onnx==2.0.1
+uv sync                                   # Python 3.12, sherpa-onnx==2.0.4
 uv run pytest                             # no network needed
 uv run python -m cardo_voice.models --list
 uv run python -m cardo_voice.models       # fetch every candidate (3.4 GB download, ~4.9 GB extracted)
@@ -14,7 +15,7 @@ uv run python -m cardo_voice.models vits-piper-es_ES-davefx-medium   # or just o
 `models.fetch(name) -> Path` downloads into `out/downloads/`, checks the archive's sha256, extracts to
 `out/models/<name>/` (a lone top-level directory is stripped) and writes a `.sha256` marker, so repeated calls
 do nothing. `out/` is git-ignored. Sherpa assets come from the `k2-fsa/sherpa-onnx` release tags `kws-models`,
-`asr-models` and `tts-models` (names checked 2026-11-02, latest code release v2.0.1). The sha256 values were
+`asr-models` and `tts-models` (names checked 2026-11-02, latest code release then v2.0.1). The sha256 values were
 computed from our own downloads; the three KWS ones also match the release's `checksum.txt`.
 
 ## Layout
@@ -114,7 +115,7 @@ Also not included:
    The external phonemizer options are GPL (`espeak-ng`); `piper-phonemize` has no cp312 Linux wheel, while
    `espeakng-loader` + `phonemizer-fork` resolve for Python 3.12. This decides whether Piper/Kokoro Spanish can ship in an app.
 2. Kokoro v1.0 in the sherpa packaging has only one Spanish voice.
-3. Whisper, Canary, Parakeet, FastConformer and KWS models load with 2.0.1; Whisper tiny int8 transcribed its sample wav.
+3. Whisper, Canary, Parakeet, FastConformer and KWS models load with 2.0.1 and 2.0.4; Whisper tiny int8 transcribed its sample wav.
 
 ## Test fixtures
 
@@ -192,7 +193,7 @@ with the voice id: `kokoro/af_bella`, `piper/en_US-libritts_r-medium:`, ...).
 
 ### Phonemes
 
-sherpa-onnx 2.0.1 has no espeak-ng, so `synth.py` phonemizes with espeak-ng 1.52 (`phonemizer-fork` + `espeakng-loader`) and
+sherpa-onnx 2.x has no espeak-ng, so `synth.py` phonemizes with espeak-ng 1.52 (`phonemizer-fork` + `espeakng-loader`) and
 passes `GenerationConfig.phoneme_codepoints`. Piper: the voice's own espeak voice from its `.onnx.json`, NFD-normalised,
 characters not in `tokens.txt` dropped (only the Spanish `¿`). Kokoro ES: espeak `es` as is; Kokoro EN: espeak `en-us`/`en-gb`
 mapped to Kokoro's set (`eɪ`->`A`, `aɪ`->`I`, `oʊ`->`O`, `aʊ`->`W`, `ɔɪ`->`Y`, `tʃ`->`ʧ`, `ɚ`->`əɹ`, no length marks), because the
@@ -228,3 +229,38 @@ uv run python -m cardo_voice.bench_wake rtf --config <id>         # 1-thread RTF
   values in `bench_wake.ESKWS_FILES`; it is not in `candidates.json`.
 - The separate `-mobile` gigaspeech archive does not run in sherpa-onnx 2.0.1 (static-shape Reshape error in
   `/downsample`), so `giga-int8` (the int8 encoder + joiner shipped in the main archive) stands in for it.
+
+## Wake phrase models
+
+The open-vocabulary spotters above miss too many wake phrases, so Cardo has its own small network for each language. It runs on
+Google's `speech_embedding` (Apache-2.0), which stays as published.
+
+```
+uv run python -m cardo_voice.wake_data --engines piper kokoro    # synthetic phrases, names, near misses and commands
+uv run python -m cardo_voice.wake_embed --caches                 # one file of noise and one of rooms
+uv run python -m cardo_voice.wake_embed --what voices speech noise [--part 0/4]
+uv run python -m cardo_voice.wake_train extra                    # extra test audio
+uv run python -m cardo_voice.wake_train testset [--part 0/6]
+uv run python -m cardo_voice.wake_train train --lang es
+uv run python -m cardo_voice.wake_train eval --lang es           # the network alone
+uv run python -m cardo_voice.wake_confirm read --lang es         # what the recogniser writes after each hit
+uv run python -m cardo_voice.wake_confirm table --lang es        # network and recogniser together, as in the app
+uv run python -m cardo_voice.wake_export en es                   # out/wake/export/, copied to the assets of :voice
+```
+
+Training and test never share a speaker or a noise recording. Every step skips what is already done.
+
+## Speech recognition, owner's voice and speech synthesis
+
+```
+uv run python -m cardo_voice.asr_sets                            # commands, noisy, car, names, phone and read
+uv run python -m cardo_voice.bench_asr run --model fastconformer-es --lang es
+uv run python -m cardo_voice.bench_speaker clips --lang es
+uv run python -m cardo_voice.bench_speaker run --lang es --model campplus-en
+uv run python -m cardo_voice.bench_tts render --lang es --system pocket-davefx
+uv run python -m cardo_voice.pocket_voice es <recording> voice.bin   # the voice file that ships
+```
+
+`bench_asr`, `bench_speaker` and `bench_tts` have a `table` command. Pocket TTS is not an archive, so it is not in
+`candidates.json`: `artifacts.lock.json` has the address of each file, plus `mimi_encoder.onnx` and `bos_before_voice.npy` from the same
+folder, which are only needed to make a voice. They go in `out/models/pocket-spanish/` and `out/models/pocket-english_2026-10/`.

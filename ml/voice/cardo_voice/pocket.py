@@ -15,10 +15,13 @@ import numpy as np
 
 FLOATS = {"float32": np.float32, "int64": np.int64, "bool": np.bool_}
 EOS_LOGIT = -4.0
+PUBLISHED_MEMORY = 1000  # frames of context in the published transformer
+DESCRIPTION = 1 << 18    # bytes at the end of its file with the inputs and outputs
 
 
 class PocketTts:
-    def __init__(self, bundle: Path, threads: int = 1, temperature: float = 0.7, steps: int = 1, seed: int = 0) -> None:
+    def __init__(self, bundle: Path, threads: int = 1, temperature: float = 0.7, steps: int = 1, seed: int = 0,
+                 memory: int = 400) -> None:
         import onnxruntime as ort
         import sentencepiece as spm
 
@@ -33,10 +36,18 @@ class PocketTts:
         opts.intra_op_num_threads, opts.inter_op_num_threads = threads, 1
         opts.add_session_config_entry("session.intra_op.allow_spinning", "0")
 
+        # Every call copies the whole context, so a shorter one is faster. The transformer works with any size, but its inputs
+        # and outputs, described at the end of the file, declare a fixed one.
+        for part in self.meta["flow_lm_state_manifest"]:
+            part["shape"] = [memory if n == PUBLISHED_MEMORY else n for n in part["shape"]]
+
         def load(stem: str):
             path = bundle / f"{stem}_int8.onnx"
-            return ort.InferenceSession(str(path if path.exists() else bundle / f"{stem}.onnx"), opts,
-                                        providers=["CPUExecutionProvider"])
+            graph = (path if path.exists() else bundle / f"{stem}.onnx").read_bytes()
+            size = lambda n: b"\x0a\x03\x08" + bytes([n & 127 | 128, n >> 7])  # noqa: E731
+            if stem == "flow_lm_main":
+                graph = graph[:-DESCRIPTION] + graph[-DESCRIPTION:].replace(size(PUBLISHED_MEMORY), size(memory))
+            return ort.InferenceSession(graph, opts, providers=["CPUExecutionProvider"])
 
         self.encoder, self.conditioner = load("mimi_encoder"), load("text_conditioner")
         self.main, self.flow, self.decoder = load("flow_lm_main"), load("flow_lm_flow"), load("mimi_decoder")
@@ -99,18 +110,18 @@ class PocketTts:
             current = x.reshape(1, 1, -1).astype(np.float32)
             yield current
 
-    def stream(self, text: str, voice: dict[str, np.ndarray], first: int = 2, chunk: int = 12) -> Iterator[np.ndarray]:
-        """Audio pieces; the first one holds `first` 80 ms frames so playback can start early."""
+    def stream(self, text: str, voice: dict[str, np.ndarray], chunks: tuple[int, ...] = (2, 3, 4, 6, 8)) -> Iterator[np.ndarray]:
+        """Audio pieces of `chunks` frames of 80 ms. The first ones are short, so playback can start early."""
         manifest = self.meta["mimi_state_manifest"]
-        state, pending, size = self._state(manifest), [], first
+        state, pending, sizes = self._state(manifest), [], list(chunks)
         for latent in self._latents(text, voice):
             pending.append(latent)
-            if len(pending) == size:
+            if len(pending) == sizes[0]:
                 out = self.decoder.run(None, {"latent": np.concatenate(pending, axis=1), **state})
-                state, pending, size = self._advance(manifest, out, 1), [], chunk
+                state, pending, sizes = self._advance(manifest, out, 1), [], sizes[1:] or sizes
                 yield out[0].reshape(-1)
         if pending:
             yield self.decoder.run(None, {"latent": np.concatenate(pending, axis=1), **state})[0].reshape(-1)
 
     def say(self, text: str, voice: dict[str, np.ndarray]) -> np.ndarray:
-        return np.concatenate([*self.stream(text, voice, first=12)] or [np.zeros(0, np.float32)])
+        return np.concatenate([*self.stream(text, voice, (12,))] or [np.zeros(0, np.float32)])
