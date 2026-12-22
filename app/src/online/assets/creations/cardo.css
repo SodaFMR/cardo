@@ -140,6 +140,7 @@ progress::-webkit-progress-bar { background: none }
 progress::-webkit-progress-value { background: var(--main); border-radius: 7px; transition: width .4s cubic-bezier(.22, 1, .36, 1) }
 
 /* Where things go. */
+.row > * { margin-top: 0 }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px }
 .grow { flex: 1 1 0; min-width: 0 }
 button.grow { min-width: min-content }
