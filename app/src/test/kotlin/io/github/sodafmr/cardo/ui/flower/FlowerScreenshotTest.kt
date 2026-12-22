@@ -5,9 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -19,8 +17,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -31,15 +27,15 @@ import io.github.sodafmr.cardo.testing.screenshotPath
 import io.github.sodafmr.cardo.ui.theme.CardoColors
 import io.github.sodafmr.cardo.ui.theme.CardoTheme
 import io.github.sodafmr.cardo.ui.theme.LocalReducedMotion
-import io.github.sodafmr.cardo.ui.theme.PanelTheme
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 
 /**
- * Golden frames of the flower. Every [FlowerState] is pinned at progress 0.5 and 1.0 through [FlowerFrame] on a
- * Night background in a 240 dp box; two framings show how the panel and the home hero place it.
+ * Golden frames of the flower as the JVM can draw it: the pre-rendered still, placed and tinted by the pose (the
+ * OpenGL renderer needs a device). Every [FlowerState] is pinned at progress 0.5 and 1.0 through [FlowerFrame] on a
+ * Night background in a 240 dp box; two more show the home hero on dark and light.
  */
 @RunWith(AndroidJUnit4::class)
 @Config(qualifiers = "w411dp-h891dp-xxhdpi")
@@ -57,8 +53,8 @@ class FlowerScreenshotTest {
     @Test fun dismiss() = states(FlowerState.Dismiss)
 
     /**
-     * Reduced motion: each state still reads through a static tint. Listening is the natural crown, Thinking cool
-     * periwinkle, Speaking warm rose with the strongest glow, Success brighter, Error greyed with its glow nearly out.
+     * Reduced motion: each state still reads through a static tint. Listening is the natural bloom, Thinking cooler,
+     * Speaking warmer with the strongest glow, Success brighter, Error greyed, dimmed and folded in.
      */
     @Test
     fun reducedMotionTints() {
@@ -74,36 +70,6 @@ class FlowerScreenshotTest {
             rule.waitForIdle()
             rule.onNodeWithTag(TAG).captureRoboImage(screenshotPath("flower", "CardoFlower", "reduced_" + state.name.lowercase()))
         }
-    }
-
-    /** The panel framing: a phone-width dark scrim with the flower growing out of the bottom edge. */
-    @Test
-    fun panelBottomEdge() {
-        rule.setContent {
-            PanelTheme {
-                Box(
-                    Modifier
-                        .testTag(TAG)
-                        .size(411.dp, 520.dp)
-                        .background(AppBehind)
-                        .background(Brush.verticalGradient(0f to Color.Transparent, 0.55f to Color.Transparent, 1f to CardoColors.Night.copy(alpha = 0.92f))),
-                ) {
-                    Text(
-                        "Set a timer for ten minutes",
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = CardoColors.PetalWhite,
-                        modifier = Modifier.align(Alignment.TopStart).padding(24.dp),
-                    )
-                    CardoFlower(
-                        state = FlowerState.Listening,
-                        level = { 0.4f },
-                        modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(220.dp),
-                        frameOverride = FlowerFrame(FlowerState.Listening, progress = 0.3f, level = 0.4f),
-                    )
-                }
-            }
-        }
-        rule.onNodeWithTag(TAG).captureRoboImage(screenshotPath("flower", "CardoFlower", "panel_bottom_edge"))
     }
 
     /** The home hero: the resting bloom fully visible in its own box, above the status line. */
@@ -156,8 +122,5 @@ class FlowerScreenshotTest {
 
     private companion object {
         const val TAG = "flower"
-
-        /** Stand-in for whatever app is under the panel: a muted dark-slate screen. */
-        val AppBehind = Color(0xFF3A3F4B)
     }
 }

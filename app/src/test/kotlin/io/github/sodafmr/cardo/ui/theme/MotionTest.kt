@@ -26,9 +26,14 @@ class MotionTest {
     }
 
     @Test
+    fun unfurlSpringIsExact() {
+        assertEquals(0.62f, Motion.unfurlSpring.dampingRatio, 0f)
+        assertEquals(70f, Motion.unfurlSpring.stiffness, 0f)
+    }
+
+    @Test
     fun phaseDurationsAreExact() {
-        assertEquals(listOf(250, 450, 220, 900, 400),
-            listOf(Motion.BRACTS_MS, Motion.BLOOM_MS, Motion.RETRACT_MS, Motion.SEEDS_MS, Motion.ERROR_MS))
+        assertEquals(listOf(90, 900), listOf(Motion.BUD_MS, Motion.SEEDS_MS))
     }
 
     @Test

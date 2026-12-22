@@ -2,7 +2,6 @@ package io.github.sodafmr.cardo.ui.flower
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationSpec
-import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Spring
@@ -24,38 +23,37 @@ import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.exp
-import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.math.sqrt
 
 /** What the assistant is doing, as the flower shows it. */
 enum class FlowerState { Hidden, Appear, Listening, Thinking, Speaking, Success, Error, Dismiss }
 
-/** Every scalar the drawer reads for one frame. Implemented by the live [FlowerAnimator] and by fixed [FlowerFrame]s. */
+/** Every scalar the renderer reads for one frame. Implemented by the live [FlowerAnimator] and by fixed [FlowerFrame]s. */
 internal interface FlowerPose {
     /** 0 = entirely below the bottom edge, 1 = resting (springs overshoot slightly). */
     val rise: Float
 
-    /** 0 = closed bud, 1 = bracts open. */
-    val bractOpen: Float
+    /** 0 = closed bud, 1 = open bloom (springs overshoot slightly). The florets open from the centre to the rim. */
+    val bloom: Float
 
-    /** Shared bloom timeline 0..1; each filament's own bloom is [FlowerGeometry.bloomAt]. */
-    val bloomProgress: Float
-
-    /** Smoothed level 0..1 that lengthens the filaments (up to +35%). */
+    /** Smoothed level 0..1 right now. */
     val amplitude: Float
 
-    /** Position of the thinking hue wave around the crown, in turns. */
-    val hueShift: Float
+    /** Fraction of a history sample elapsed since [levelAgo] `(0)` was taken, 0..1. */
+    val levelShift: Float
 
-    /** Strength of the thinking tint: a travelling wave, or a static cool tint under reduced motion. */
+    /** Strength of the thinking swirl: travelling light and twist, or a static cool tint under reduced motion. */
     val wave: Float
+
+    /** Where the thinking swirl is around the bloom, in turns. */
+    val swirl: Float
 
     /** Glow intensity, about 0..1.4. */
     val glow: Float
 
-    /** 0..1 filament droop (error). */
-    val droop: Float
+    /** 0..1: the bloom folds in a little (error). */
+    val fold: Float
 
     /** 0..0.3 saturation drop (error). */
     val desaturate: Float
@@ -63,49 +61,48 @@ internal interface FlowerPose {
     /** 0..1 success brightening. */
     val brighten: Float
 
-    /** 0..1 thistle-down flight; nothing is drawn at 0 or 1. */
+    /** 0..1 flight of the pappus seeds; nothing is drawn at 0 or 1. */
     val seedsProgress: Float
 
-    /** Current sway, degrees (±3). */
-    val sway: Float
-
-    /** Seconds of idle motion; drives per-filament noise. */
+    /** Seconds of idle motion: drives the current the florets bend in, the tilt and the colour drifting inside. */
     val time: Float
 
-    /** 0 = listening-style per-filament waveform, 1 = speaking-style uniform pulse. */
+    /** 0 = listening (waves run out through the florets), 1 = speaking (soft pulses from the core). */
     val speak: Float
 
     /** Whole-flower opacity, used for reduced-motion crossfades. */
     val alpha: Float
 
     val reducedMotion: Boolean
+
+    /** False once nothing of the flower can be seen, so its surface can be released. */
+    val present: Boolean
+
+    /** The smoothed level [samples] history samples ago (one sample every [FlowerMotion.SAMPLE_S]), newest at 0. */
+    fun levelAgo(samples: Int): Float
 }
 
 /**
- * Drives the flower through its [FlowerState]s. All values are snapshot state, so reading them while drawing
- * redraws the flower when they change (draw phase only, no recomposition).
+ * Drives the flower through its [FlowerState]s. All values are snapshot state, so reading them while drawing redraws
+ * the flower when they change (draw phase only, no recomposition).
  *
- * - [animateTo] cancels the transition in flight and continues from the current values (and, for the rise, the current
- *   velocity), so Dismiss mid-Appear or Listening → Thinking → Success inside 150 ms never snaps.
- * - [runFrames] is the frame loop: level smoothing (60 ms attack, 150 ms release), idle time for sway, filament noise and the
- *   hue wave, and the seed flight. Keep it running while the flower is on screen.
- * - With [reducedMotion] there is no sway, no seeds, no level motion and no continuous animation: entering and leaving
- *   crossfade, and each state shows a static tint (thinking cooler, error greyer, success brighter).
+ * - [animateTo] cancels the transition in flight and continues from the current values and velocities: every
+ *   transition is a spring, so Dismiss mid-Appear or Listening → Thinking → Success inside 150 ms never snaps.
+ * - [runFrames] is the frame loop: level smoothing (60 ms attack, 150 ms release) and its history, the idle time behind
+ *   the current, the tilt and the swirl, and the seed flight. Keep it running while the flower is on screen. It idles
+ *   once the flower is out of sight.
+ * - With [reducedMotion] nothing moves: entering and leaving crossfade, and each state shows a still bloom with its
+ *   own colour (thinking cooler, speaking warmer, success brighter, error greyer and dimmer).
  */
 @Stable
-class FlowerAnimator(
-    override val reducedMotion: Boolean,
-    private val geometry: FlowerGeometry = FlowerGeometry(),
-) : FlowerPose {
+class FlowerAnimator(override val reducedMotion: Boolean) : FlowerPose {
     private val riseAnim = Animatable(0f)
-    private val bractAnim = Animatable(0f)
     private val bloomAnim = Animatable(0f)
     private val glowAnim = Animatable(0f)
     private val waveAnim = Animatable(0f)
-    private val droopAnim = Animatable(0f)
+    private val foldAnim = Animatable(0f)
     private val desaturateAnim = Animatable(0f)
     private val brightenAnim = Animatable(0f)
-    private val swayAnim = Animatable(0f)
     private val speakAnim = Animatable(0f)
 
     /** Full motion hides the flower below the edge and never fades it; reduced motion only fades. */
@@ -115,32 +112,37 @@ class FlowerAnimator(
     private var levelTarget = 0f
     private var amplitudeState by mutableFloatStateOf(0f)
     private var seedsState by mutableFloatStateOf(0f)
-    private var timeState by mutableFloatStateOf(0f)
+    private var timeState by mutableFloatStateOf(if (reducedMotion) FlowerMotion.STILL_TIME_S else 0f)
     private var clock = 0.0
     private var seedClock = -1f
+
+    /** Ring of smoothed levels, one every [FlowerMotion.SAMPLE_S]; [historyHead] is the newest. */
+    private val history = FloatArray(FlowerMotion.HISTORY)
+    private var historyHead = 0
+    private var sinceSample = 0f
 
     /** The state most recently asked for. */
     var state by mutableStateOf(FlowerState.Hidden)
         private set
 
-    /** Per-filament bloom (0..1, briefly overshooting), in [FlowerGeometry] order. */
-    val bloom = FloatArray(geometry.filamentCount)
-
     override val rise get() = riseAnim.value
-    override val bractOpen get() = bractAnim.value
-    override val bloomProgress get() = bloomAnim.value
+    override val bloom get() = bloomAnim.value
     override val amplitude get() = amplitudeState
+    override val levelShift get() = (sinceSample / FlowerMotion.SAMPLE_S).coerceIn(0f, 1f)
     override val wave get() = waveAnim.value
-    override val droop get() = droopAnim.value
+    override val fold get() = foldAnim.value
     override val desaturate get() = desaturateAnim.value
     override val brighten get() = brightenAnim.value
     override val seedsProgress get() = seedsState
     override val speak get() = speakAnim.value
     override val alpha get() = alphaAnim.value
     override val time get() = timeState
-    override val hueShift get() = if (reducedMotion) 0f else FlowerMotion.hueShift(time)
-    override val sway get() = if (reducedMotion) 0f else swayAnim.value * FlowerMotion.sway(time)
-    override val glow get() = FlowerMotion.glow(glowAnim.value, wave, time, amplitude, speak, brighten)
+    override val swirl get() = if (reducedMotion) 0f else FlowerMotion.swirl(time)
+    override val glow get() = FlowerMotion.glow(glowAnim.value, wave, time, amplitude, speak, brighten, reducedMotion)
+    override val present get() = !gone(state)
+
+    override fun levelAgo(samples: Int): Float =
+        history[(historyHead - samples.coerceIn(0, FlowerMotion.HISTORY - 1) + FlowerMotion.HISTORY) % FlowerMotion.HISTORY]
 
     /**
      * Raw level (mic while listening, speech output while speaking), 0..1. The 60 ms attack / 150 ms release smoothing
@@ -152,11 +154,10 @@ class FlowerAnimator(
 
     /** Moves to [target], interrupting whatever transition is running. Returns when the transition has settled. */
     suspend fun animateTo(target: FlowerState) {
-        val riseVelocity = riseAnim.velocity
         mutex.mutate {
             state = target
             coroutineScope {
-                if (reducedMotion) crossfadeTo(target) else moveTo(target, riseVelocity)
+                if (reducedMotion) crossfadeTo(target) else moveTo(target)
             }
         }
     }
@@ -191,10 +192,15 @@ class FlowerAnimator(
         amplitudeState += (target - amplitudeState) * (1f - exp(-dt / tau))
 
         // Idle time only runs while the flower can be seen, so a hidden or dismissed flower stops redrawing.
-        val gone = (state == FlowerState.Hidden || state == FlowerState.Dismiss) && riseAnim.value <= 0f
-        if (!gone) {
-            clock = (clock + dt) % TIME_WRAP_S
-            timeState = clock.toFloat()
+        if (gone(state)) return
+        clock = (clock + dt) % TIME_WRAP_S
+        timeState = clock.toFloat()
+
+        sinceSample += dt
+        while (sinceSample >= FlowerMotion.SAMPLE_S) {
+            sinceSample -= FlowerMotion.SAMPLE_S
+            historyHead = (historyHead + 1) % FlowerMotion.HISTORY
+            history[historyHead] = amplitudeState
         }
 
         if (seedClock >= 0f) {
@@ -209,91 +215,83 @@ class FlowerAnimator(
         }
     }
 
+    private fun gone(state: FlowerState): Boolean {
+        if (state != FlowerState.Hidden && state != FlowerState.Dismiss) return false
+        return if (reducedMotion) alphaAnim.value <= 0f else riseAnim.value <= 0f
+    }
+
     // --- full motion ---------------------------------------------------------------------------------
 
-    private fun CoroutineScope.moveTo(target: FlowerState, riseVelocity: Float) {
+    private fun CoroutineScope.moveTo(target: FlowerState) {
         if (target == FlowerState.Hidden) {
-            launch { snapAll(0f) }
+            launch { snapAll() }
             return
         }
         if (target == FlowerState.Dismiss) {
-            dismiss(riseVelocity)
+            dismiss()
             return
         }
-        launch { riseAnim.animateTo(1f, Motion.bloomSpring, riseVelocity) }
-        val bractsLeft = 1f - bractAnim.value.coerceIn(0f, 1f)
-        tweenTo(bractAnim, 1f, (Motion.BRACTS_MS * bractsLeft).roundToInt(), easing = EaseOutCubic)
-        // Bracts unfold over 250 ms, then the filaments bloom (staggered) over 450 ms: open by 700 ms.
-        tweenTo(
-            bloomAnim, 1f, (Motion.BLOOM_MS * (1f - bloomAnim.value.coerceIn(0f, 1f))).roundToInt(),
-            delayMs = (Motion.BRACTS_MS * bractsLeft).roundToInt(), easing = Linear,
-        ) { refreshBloom() }
+        launch { riseAnim.animateTo(1f, Motion.bloomSpring) }
+        launch {
+            // The bud clears the edge first, then opens. A bloom already under way just carries on.
+            if (bloomAnim.value <= 0f && riseAnim.value < BUD_CLEAR_RISE) waitFrames(Motion.BUD_MS)
+            bloomAnim.animateTo(1f, Motion.unfurlSpring)
+        }
 
         launch { glowAnim.animateTo(restingGlow(target), Soft) }
         launch { waveAnim.animateTo(if (target == FlowerState.Thinking) 1f else 0f, Soft) }
         launch { speakAnim.animateTo(if (target == FlowerState.Speaking) 1f else 0f, Soft) }
-        launch { swayAnim.animateTo(if (target == FlowerState.Error) 0.35f else 1f, Soft) }
-
-        if (target == FlowerState.Error) {
-            tweenTo(droopAnim, 1f, Motion.ERROR_MS, easing = EaseOutCubic)
-            tweenTo(desaturateAnim, FlowerMotion.ERROR_DESATURATION, Motion.ERROR_MS, easing = EaseOutCubic)
-        } else {
-            launch { droopAnim.animateTo(0f, Soft) }
-            launch { desaturateAnim.animateTo(0f, Soft) }
-        }
+        launch { foldAnim.animateTo(if (target == FlowerState.Error) 1f else 0f, Fold) }
+        launch { desaturateAnim.animateTo(if (target == FlowerState.Error) FlowerMotion.ERROR_DESATURATION else 0f, Fold) }
 
         if (target == FlowerState.Success) {
             seedClock = 0f
             launch {
-                brightenAnim.animateTo(1f, tween(BRIGHTEN_UP_MS, easing = FastOutSlowInEasing))
-                brightenAnim.animateTo(0f, tween(BRIGHTEN_DOWN_MS, easing = FastOutSlowInEasing))
+                brightenAnim.animateTo(1f, Flash)
+                brightenAnim.animateTo(0f, Soft)
             }
         } else {
             launch { brightenAnim.animateTo(0f, Soft) }
         }
     }
 
-    private fun CoroutineScope.dismiss(riseVelocity: Float) {
-        tweenTo(bloomAnim, 0f, (Motion.RETRACT_MS * bloomAnim.value.coerceIn(0f, 1f)).roundToInt(), easing = FastOutSlowInEasing) {
-            refreshBloom()
-        }
-        tweenTo(bractAnim, 0f, Motion.RETRACT_MS, easing = FastOutSlowInEasing)
+    private fun CoroutineScope.dismiss() {
+        launch { bloomAnim.animateTo(0f, Close) }
         launch {
-            // A settled flower first pulls its filaments most of the way in, then sinks; a moving one sinks at once,
-            // keeping its momentum.
-            val settled = abs(riseVelocity) < 0.5f && riseAnim.value > 0.9f
+            // An open flower first closes most of the way, then sinks; one caught mid-move sinks at once, keeping
+            // its momentum.
+            val settled = abs(riseAnim.velocity) < 0.5f && riseAnim.value > 0.9f
             if (settled) waitFrames(SINK_HOLD_MS)
-            riseAnim.animateTo(0f, Motion.bloomSpring, if (settled) 0f else riseVelocity)
+            riseAnim.animateTo(0f, Motion.bloomSpring)
+            // The spring's tail hovers a hair above zero for a long while; nothing is on screen by then.
+            riseAnim.snapTo(0f)
         }
-        launch { glowAnim.animateTo(0f, tween(Motion.RETRACT_MS + 120, easing = FastOutSlowInEasing)) }
-        launch { swayAnim.animateTo(0f, Soft) }
+        launch { glowAnim.animateTo(0f, Soft) }
         launch { waveAnim.animateTo(0f, Soft) }
         launch { speakAnim.animateTo(0f, Soft) }
-        launch { droopAnim.animateTo(0f, Soft) }
+        launch { foldAnim.animateTo(0f, Soft) }
         launch { desaturateAnim.animateTo(0f, Soft) }
         launch { brightenAnim.animateTo(0f, Soft) }
     }
 
-    // --- reduced motion: crossfades and static tints --------------------------------------------------
+    // --- reduced motion: crossfades and static colours ------------------------------------------------
 
     private fun CoroutineScope.crossfadeTo(target: FlowerState) {
         if (target == FlowerState.Hidden) {
-            launch { snapAll(0f) }
+            launch { snapAll() }
             return
         }
         if (target == FlowerState.Dismiss) {
             launch {
                 alphaAnim.animateTo(0f, Crossfade)
-                snapAll(0f)
+                snapAll()
             }
             return
         }
         launch {
             if (alphaAnim.value == 0f) {
                 riseAnim.snapTo(1f)
-                bractAnim.snapTo(1f)
                 bloomAnim.snapTo(1f)
-                refreshBloom()
             }
             alphaAnim.animateTo(1f, Crossfade)
         }
@@ -313,32 +311,13 @@ class FlowerAnimator(
 
     // --- helpers -------------------------------------------------------------------------------------
 
-    private suspend fun snapAll(value: Float) {
-        listOf(riseAnim, bractAnim, bloomAnim, glowAnim).forEach { it.snapTo(value) }
-        alphaAnim.snapTo(if (reducedMotion) value else 1f)
-        listOf(waveAnim, droopAnim, desaturateAnim, brightenAnim, swayAnim, speakAnim).forEach { it.snapTo(0f) }
-        refreshBloom()
+    private suspend fun snapAll() {
+        listOf(riseAnim, bloomAnim, glowAnim, waveAnim, foldAnim, desaturateAnim, brightenAnim, speakAnim).forEach { it.snapTo(0f) }
+        alphaAnim.snapTo(if (reducedMotion) 0f else 1f)
         seedClock = -1f
         seedsState = 0f
         amplitudeState = 0f
-    }
-
-    private fun CoroutineScope.tweenTo(
-        anim: Animatable<Float, AnimationVector1D>,
-        target: Float,
-        durationMs: Int,
-        delayMs: Int = 0,
-        easing: Easing,
-        onFrame: () -> Unit = {},
-    ) = launch {
-        if (anim.value == target) return@launch
-        anim.animateTo(target, tween(durationMs.coerceAtLeast(1), delayMs.coerceAtLeast(0), easing)) { onFrame() }
-        onFrame()
-    }
-
-    private fun refreshBloom() {
-        val p = bloomAnim.value
-        for (i in bloom.indices) bloom[i] = geometry.bloomAt(i, p)
+        history.fill(0f)
     }
 
     /** Waits on the frame clock (not wall time), so tests on a virtual clock and the real choreographer agree. */
@@ -357,16 +336,25 @@ class FlowerAnimator(
 
         const val MAX_FRAME_S = 0.1f
         const val TIME_WRAP_S = 3600.0
-        const val SINK_HOLD_MS = 140
+        const val SINK_HOLD_MS = 120
+
+        /** Above this rise the bud is already clear of the edge, so a late bloom need not wait. */
+        const val BUD_CLEAR_RISE = 0.5f
         const val SEEDS_DELAY_S = 0.12f
-        const val BRIGHTEN_UP_MS = 200
-        const val BRIGHTEN_DOWN_MS = 520
         const val CROSSFADE_MS = 250
         const val REDUCED_SUCCESS_HOLD_MS = 700
 
         val Soft: AnimationSpec<Float> = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessLow)
+
+        /** Error: about 400 ms to fold in, without a bounce. */
+        val Fold: AnimationSpec<Float> = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 140f)
+
+        /** Success: the flash is up within about 200 ms. */
+        val Flash: AnimationSpec<Float> = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 600f)
+
+        /** Dismiss: the bloom closes to a bud in about 250 ms. */
+        val Close: AnimationSpec<Float> = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 300f)
         val Crossfade: AnimationSpec<Float> = tween(CROSSFADE_MS, easing = FastOutSlowInEasing)
-        val Linear = Easing { it }
     }
 }
 
@@ -376,13 +364,13 @@ private fun restingGlow(state: FlowerState): Float = when (state) {
     FlowerState.Hidden, FlowerState.Dismiss -> 0f
     FlowerState.Thinking, FlowerState.Speaking -> 0.85f
     FlowerState.Success -> 0.9f
-    FlowerState.Error -> 0.45f
+    FlowerState.Error -> 0.3f
     else -> FlowerMotion.REST_GLOW
 }
 
 /**
  * Reduced motion has no movement to tell states apart, so the glow carries more of it: Speaking glows brightest (with a
- * warm rose tint on the crown), Success bright, Thinking cool, Error nearly dark on top of its 30% colour drop.
+ * warm rose tint), Success bright, Thinking cool, Error nearly dark on top of its 30% colour drop.
  */
 private fun reducedGlow(state: FlowerState): Float = when (state) {
     FlowerState.Hidden, FlowerState.Dismiss -> 0f
@@ -399,26 +387,38 @@ internal object FlowerMotion {
 
     /** Error: colour drops by 30%. */
     const val ERROR_DESATURATION = 0.3f
-    const val SWAY_DEG = 3f
-    const val HUE_REV_PER_S = 1.2f
+
+    /** The thinking swirl goes round a little under once every two seconds. */
+    const val SWIRL_REV_PER_S = 0.55f
+
+    /** Level history kept for the waves: [HISTORY] samples, one every [SAMPLE_S] (0.7 s in all). */
+    const val HISTORY = 32
+    const val SAMPLE_S = 1f / 45f
+
+    /** The moment a reduced-motion bloom is frozen at. */
+    const val STILL_TIME_S = 3f
     private const val TAU = (2.0 * PI).toFloat()
 
-    /** ±3° idle sway from two incommensurate sines, so it never looks like a metronome. */
-    fun sway(time: Float): Float =
-        SWAY_DEG * (0.72f * sin(TAU * time / 3.1f) + 0.28f * sin(TAU * time / 1.7f + 1.3f))
-
-    fun hueShift(time: Float): Float = (time * HUE_REV_PER_S) % 1f
+    fun swirl(time: Float): Float = (time * SWIRL_REV_PER_S) % 1f
 
     /** Slow breath used by the thinking glow. */
     fun breath(time: Float): Float = sin(TAU * 0.55f * time)
 
-    fun glow(base: Float, wave: Float, time: Float, amplitude: Float, speak: Float, brighten: Float): Float =
-        base * (1f + 0.22f * wave * breath(time)) + amplitude * (0.18f + 0.2f * speak) + 0.35f * brighten
+    fun glow(base: Float, wave: Float, time: Float, amplitude: Float, speak: Float, brighten: Float, still: Boolean): Float =
+        base * (1f + if (still) 0f else 0.18f * wave * breath(time)) + amplitude * (0.18f + 0.2f * speak) + 0.35f * brighten
 
-    /** Rise of a spring released from rest towards 1 after [t] seconds ([Motion.bloomSpring]: damping 0.72, stiffness 380). */
+    /** A voice-like level for fixed frames: syllables at about 4 Hz inside slower phrases, 0..1. */
+    fun envelope(time: Float): Float {
+        val syllable = 0.5f + 0.5f * sin(TAU * 3.7f * time)
+        val phrase = 0.5f + 0.5f * sin(TAU * 0.9f * time + 1.1f)
+        return (0.25f + 0.75f * phrase) * (0.45f + 0.55f * syllable)
+    }
+
+    /** Rise of a spring released from rest towards 1 after [t] seconds ([Motion.bloomSpring] by default). */
     fun springStep(t: Float, damping: Float = 0.72f, stiffness: Float = 380f): Float {
         if (t <= 0f) return 0f
         val w = sqrt(stiffness)
+        if (damping >= 1f) return 1f - exp(-w * t) * (1f + w * t)
         val wd = w * sqrt(1f - damping * damping)
         return 1f - exp(-damping * w * t) * (cos(wd * t) + damping * w / wd * sin(wd * t))
     }
@@ -427,26 +427,33 @@ internal object FlowerMotion {
 /** A fixed pose for [FlowerFrame]: [FlowerState] at a progress through its own timeline (0..1). */
 internal class StaticFlowerPose(frame: FlowerFrame, override val reducedMotion: Boolean) : FlowerPose {
     override var rise = 1f; private set
-    override var bractOpen = 1f; private set
-    override var bloomProgress = 1f; private set
+    override var bloom = 1f; private set
     override var amplitude = 0f; private set
-    override var hueShift = 0f; private set
     override var wave = 0f; private set
+    override var swirl = 0f; private set
     override var glow = 0f; private set
-    override var droop = 0f; private set
+    override var fold = 0f; private set
     override var desaturate = 0f; private set
     override var brighten = 0f; private set
     override var seedsProgress = 0f; private set
-    override var sway = 0f; private set
     override var time = 0f; private set
     override var speak = 0f; private set
     override var alpha = 1f; private set
+    override var present = true; private set
+    override val levelShift get() = 0f
+
+    /** Level over time, so the waves a frame shows are the ones the moments before it would have sent out. */
+    private val level = frame.level.coerceIn(0f, 1f)
+    private var voiced = false
+
+    override fun levelAgo(samples: Int): Float =
+        if (voiced) level * FlowerMotion.envelope(time - samples * FlowerMotion.SAMPLE_S) else 0f
 
     init {
         val p = frame.progress.coerceIn(0f, 1f)
-        val level = frame.level.coerceIn(0f, 1f)
         var base = FlowerMotion.REST_GLOW
         if (reducedMotion) {
+            time = FlowerMotion.STILL_TIME_S
             when (frame.state) {
                 FlowerState.Hidden -> alpha = 0f
                 FlowerState.Appear -> alpha = FastOutSlowInEasing.transform(p)
@@ -457,64 +464,68 @@ internal class StaticFlowerPose(frame: FlowerFrame, override val reducedMotion: 
                 FlowerState.Error -> { desaturate = FlowerMotion.ERROR_DESATURATION; base = reducedGlow(FlowerState.Error) }
                 FlowerState.Listening -> Unit
             }
+            present = alpha > 0f
         } else {
             when (frame.state) {
-                FlowerState.Hidden -> { rise = 0f; bractOpen = 0f; bloomProgress = 0f; base = 0f }
+                FlowerState.Hidden -> { rise = 0f; bloom = 0f; base = 0f; present = false }
                 FlowerState.Appear -> {
-                    val t = p * 0.7f
+                    val t = p * APPEAR_S
                     rise = FlowerMotion.springStep(t)
-                    bractOpen = EaseOutCubic.transform((t / 0.25f).coerceIn(0f, 1f))
-                    bloomProgress = ((t - 0.25f) / 0.45f).coerceIn(0f, 1f)
+                    bloom = FlowerMotion.springStep(t - Motion.BUD_MS / 1000f, Motion.unfurlSpring.dampingRatio, Motion.unfurlSpring.stiffness)
                     base = FlowerMotion.REST_GLOW * (1f - exp(-t * 6f))
-                    amplitude = level * bloomProgress
                     time = t
+                    present = p > 0f
                 }
-                FlowerState.Listening -> { amplitude = level; time = 0.4f + p * 2.6f; sway = FlowerMotion.sway(time) }
+                FlowerState.Listening -> { voiced = true; time = 0.4f + p * 2.6f }
                 FlowerState.Thinking -> {
-                    time = 0.3f + p / FlowerMotion.HUE_REV_PER_S
-                    hueShift = FlowerMotion.hueShift(time)
+                    time = 0.3f + p / FlowerMotion.SWIRL_REV_PER_S
+                    swirl = FlowerMotion.swirl(time)
                     wave = 1f
                     base = restingGlow(FlowerState.Thinking)
-                    sway = FlowerMotion.sway(time)
                 }
                 FlowerState.Speaking -> {
+                    voiced = true
                     speak = 1f
-                    time = 0.2f + p * 2f
-                    amplitude = level * (0.55f + 0.45f * abs(sin(PI.toFloat() * 2.5f * p)))
+                    time = 0.2f + p * 2.6f
                     base = restingGlow(FlowerState.Speaking)
-                    sway = FlowerMotion.sway(time)
                 }
                 FlowerState.Success -> {
-                    val t = p * 1.02f
+                    val t = p * SUCCESS_S
                     brighten = if (t < 0.2f) {
                         FastOutSlowInEasing.transform(t / 0.2f)
                     } else {
-                        1f - FastOutSlowInEasing.transform(((t - 0.2f) / 0.52f).coerceIn(0f, 1f))
+                        1f - FastOutSlowInEasing.transform(((t - 0.2f) / 0.6f).coerceIn(0f, 1f))
                     }
-                    seedsProgress = ((t - 0.12f) / 0.9f).coerceIn(0f, 1f)
+                    // The seeds are in mid-flight at the last frame, so a still of it shows them.
+                    seedsProgress = ((t - 0.12f) / (Motion.SEEDS_MS / 1000f)).coerceIn(0f, 0.999f)
                     base = restingGlow(FlowerState.Success)
                     time = 1.1f + t
-                    sway = FlowerMotion.sway(time)
                 }
                 FlowerState.Error -> {
                     val e = EaseOutCubic.transform(p)
-                    droop = e
+                    fold = e
                     desaturate = FlowerMotion.ERROR_DESATURATION * e
                     base = FlowerMotion.REST_GLOW + (restingGlow(FlowerState.Error) - FlowerMotion.REST_GLOW) * e
-                    time = 0.9f
-                    sway = 0.35f * FlowerMotion.sway(time)
+                    time = 0.9f + 0.4f * p
                 }
                 FlowerState.Dismiss -> {
-                    val t = p * 0.32f
-                    val retract = FastOutSlowInEasing.transform((t / 0.22f).coerceIn(0f, 1f))
-                    bloomProgress = 1f - retract
-                    bractOpen = 1f - retract
-                    rise = 1f - FlowerMotion.springStep(t - 0.14f)
-                    base = FlowerMotion.REST_GLOW * (1f - FastOutSlowInEasing.transform((t / 0.34f).coerceIn(0f, 1f)))
-                    time = 2f
+                    val t = p * DISMISS_S
+                    bloom = 1f - FlowerMotion.springStep(t, 1f, 300f)
+                    rise = 1f - FlowerMotion.springStep(t - 0.12f)
+                    if (p >= 1f) rise = 0f
+                    base = FlowerMotion.REST_GLOW * (1f - FastOutSlowInEasing.transform((t / 0.4f).coerceIn(0f, 1f)))
+                    time = 2f + t
+                    present = p < 1f
                 }
             }
+            amplitude = levelAgo(0)
         }
-        glow = FlowerMotion.glow(base, wave, time, amplitude, speak, brighten)
+        glow = FlowerMotion.glow(base, wave, time, amplitude, speak, brighten, reducedMotion)
+    }
+
+    private companion object {
+        const val APPEAR_S = 1.3f
+        const val SUCCESS_S = 1.02f
+        const val DISMISS_S = 0.6f
     }
 }

@@ -13,8 +13,8 @@ import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
-import io.github.sodafmr.cardo.ui.theme.Motion
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.math.abs
@@ -26,37 +26,23 @@ import kotlin.math.abs
 @OptIn(ExperimentalCoroutinesApi::class)
 class FlowerAnimatorTest {
 
-    /**
-     * Bracts unfold over 250 ms, then the filaments bloom over 450 ms: no filament moves before 250 ms, and the bud is
-     * fully open at the first frame at or after 700 ms. Animation time starts at the clock's first frame (16 ms in).
-     */
+    /** The closed bud clears the edge first; the bloom then opens on its spring, overshoots once and settles. */
     @Test
-    fun appearUnfoldsBractsThenBloomsAndIsOpenBy700ms() = flowerTest { animator ->
+    fun appearRisesAsABudThenOpens() = flowerTest { animator ->
         launch { animator.animateTo(FlowerState.Appear) }
-        var bloomedBy300 = false
-        while (true) {
+        advanceTimeBy(70)
+        assertTrue("bud is rising", animator.rise > 0.05f)
+        assertEquals("still closed", 0f, animator.bloom, 0f)
+        var peak = 0f
+        repeat(120) {
             advanceTimeBy(FRAME_MS)
-            runCurrent()
-            val animMs = currentTime - FRAME_MS
-            if (animMs < Motion.BRACTS_MS) {
-                assertTrue("bloom started at $animMs ms", animator.bloom.all { it == 0f })
-            } else {
-                assertEquals("bracts open at $animMs ms", 1f, animator.bractOpen, 0f)
-            }
-            if (animMs <= 300) bloomedBy300 = animator.bloom.any { it > 0f }
-            if (animMs >= 700) break
+            peak = maxOf(peak, animator.bloom)
         }
-        assertTrue("filaments bloom right after the bracts", bloomedBy300)
-        assertEquals(1f, animator.rise, 0f)
-        assertTrue(animator.bloom.joinToString(), animator.bloom.all { it == 1f })
-    }
-
-    @Test
-    fun appearUnfoldsBractsBeforeFilamentsBloom() = flowerTest { animator ->
-        launch { animator.animateTo(FlowerState.Appear) }
-        advanceTimeBy(130)
-        assertTrue(animator.bractOpen > 0.3f)
-        assertTrue(animator.bloom.all { it == 0f })
+        runCurrent()
+        assertTrue("the florets overshoot as they open: $peak", peak > 1.02f && peak < 1.15f)
+        assertEquals(1f, animator.rise, 0.01f)
+        assertEquals(1f, animator.bloom, 0.01f)
+        assertTrue(animator.present)
     }
 
     @Test
@@ -69,21 +55,26 @@ class FlowerAnimatorTest {
         advanceTimeBy(1500)
         runCurrent()
         assertEquals(0f, animator.rise, 0f)
-        assertTrue(animator.bloom.all { it == 0f })
+        assertEquals(0f, animator.bloom, 0.01f)
+        assertFalse(animator.present)
         samples.assertNoJumpsAbove(0.2f)
     }
 
     @Test
-    fun dismissAfterFullBloomRetractsThenSinks() = flowerTest { animator ->
+    fun dismissAfterFullBloomClosesToABudThenSinks() = flowerTest { animator ->
         val samples = sample(animator)
         launch { animator.animateTo(FlowerState.Appear) }
-        advanceTimeBy(800)
+        advanceTimeBy(2000)
         launch { animator.animateTo(FlowerState.Dismiss) }
+        advanceTimeBy(110)
+        assertTrue("closing first: bloom ${animator.bloom}", animator.bloom < 0.8f)
+        assertTrue("not sinking yet: rise ${animator.rise}", animator.rise > 0.95f)
         advanceTimeBy(1500)
         runCurrent()
         assertEquals(0f, animator.rise, 0f)
-        assertEquals(0f, animator.bloomProgress, 0f)
-        samples.assertNoJumpsAbove(0.2f, skipBloom = true)
+        assertEquals(0f, animator.bloom, 0.01f)
+        assertFalse(animator.present)
+        samples.assertNoJumpsAbove(0.2f)
     }
 
     @Test
@@ -99,10 +90,10 @@ class FlowerAnimatorTest {
         launch { animator.animateTo(FlowerState.Success) }
         advanceTimeBy(50)
         launch { animator.animateTo(FlowerState.Thinking) }
-        advanceTimeBy(1500)
+        advanceTimeBy(2500)
         samples.assertNoJumpsAbove(0.2f)
-        assertEquals(1f, animator.rise, 0f)
-        assertTrue(animator.bloom.all { it == 1f })
+        assertEquals(1f, animator.rise, 0.01f)
+        assertEquals(1f, animator.bloom, 0.01f)
         frames.cancel()
     }
 
@@ -131,7 +122,7 @@ class FlowerAnimatorTest {
     }
 
     @Test
-    fun levelOnlyDrivesTheCrownWhileListeningOrSpeaking() = flowerTest { animator ->
+    fun levelOnlyDrivesTheBloomWhileListeningOrSpeaking() = flowerTest { animator ->
         val frames = launch { animator.runFrames() }
         launch { animator.animateTo(FlowerState.Thinking) }
         animator.setLevel(1f)
@@ -143,60 +134,106 @@ class FlowerAnimatorTest {
         frames.cancel()
     }
 
+    /** The waves the florets show are the voice of a moment ago: the rim hears what the core heard before it. */
     @Test
-    fun fullMotionSwaysAndReleasesSeeds() = flowerTest { animator ->
+    fun levelHistoryReachesTheRimLater() = flowerTest { animator ->
+        val frames = launch { animator.runFrames() }
+        launch { animator.animateTo(FlowerState.Listening) }
+        advanceTimeBy(600)
+        animator.setLevel(1f)
+        advanceTimeBy(130)
+        val rim = FlowerMotion.HISTORY - 8
+        assertTrue("core is loud: ${animator.levelAgo(0)}", animator.levelAgo(0) > 0.7f)
+        assertEquals("rim has not heard it yet", 0f, animator.levelAgo(rim), 0.02f)
+        advanceTimeBy(600)
+        assertTrue("rim is loud now: ${animator.levelAgo(rim)}", animator.levelAgo(rim) > 0.7f)
+        assertTrue(animator.levelShift in 0f..1f)
+        frames.cancel()
+    }
+
+    @Test
+    fun successBrightensAndReleasesSeedsOnce() = flowerTest { animator ->
         val frames = launch { animator.runFrames() }
         launch { animator.animateTo(FlowerState.Appear) }
         advanceTimeBy(800)
-        launch { animator.animateTo(FlowerState.Listening) }
-        var maxSway = 0f
-        repeat(150) { advanceTimeBy(FRAME_MS); maxSway = maxOf(maxSway, abs(animator.sway)) }
-        assertTrue("sway $maxSway", maxSway in 1f..3f)
-
         launch { animator.animateTo(FlowerState.Success) }
         var maxSeeds = 0f
-        repeat(80) { advanceTimeBy(FRAME_MS); maxSeeds = maxOf(maxSeeds, animator.seedsProgress) }
-        assertTrue(maxSeeds > 0.5f)
+        var maxBright = 0f
+        repeat(80) {
+            advanceTimeBy(FRAME_MS)
+            maxSeeds = maxOf(maxSeeds, animator.seedsProgress)
+            maxBright = maxOf(maxBright, animator.brighten)
+        }
+        assertTrue("seeds flew: $maxSeeds", maxSeeds > 0.9f)
+        assertTrue("it flashed: $maxBright", maxBright > 0.8f)
+        advanceTimeBy(1500)
+        assertEquals("the seeds are gone", 0f, animator.seedsProgress, 0f)
+        assertEquals("and so is the flash", 0f, animator.brighten, 0.02f)
         frames.cancel()
     }
 
     @Test
-    fun thinkingSendsAHueWaveAroundTheCrown() = flowerTest { animator ->
+    fun thinkingSendsASwirlAroundTheBloom() = flowerTest { animator ->
         val frames = launch { animator.runFrames() }
         launch { animator.animateTo(FlowerState.Thinking) }
-        advanceTimeBy(600)
-        assertEquals(1f, animator.wave, 0.01f)
-        val start = animator.hueShift
+        advanceTimeBy(1200)
+        assertEquals(1f, animator.wave, 0.02f)
+        val start = animator.swirl
         advanceTimeBy(400)
-        // ~1.2 rev/s: 0.4 s moves the wave ~0.48 of a turn.
-        val moved = ((animator.hueShift - start) % 1f + 1f) % 1f
-        assertEquals(0.48f, moved, 0.05f)
+        // 0.55 rev/s: 0.4 s moves the swirl 0.22 of a turn.
+        val moved = ((animator.swirl - start) % 1f + 1f) % 1f
+        assertEquals(0.22f, moved, 0.03f)
         frames.cancel()
     }
 
     @Test
-    fun errorDesaturatesByThirtyPercentAndDroops() = flowerTest { animator ->
+    fun errorDesaturatesByThirtyPercentAndFoldsIn() = flowerTest { animator ->
         launch { animator.animateTo(FlowerState.Appear) }
         advanceTimeBy(800)
         launch { animator.animateTo(FlowerState.Error) }
-        advanceTimeBy(450)
-        assertEquals(0.3f, animator.desaturate, 0.001f)
-        assertEquals(1f, animator.droop, 0.001f)
+        advanceTimeBy(1200)
+        assertEquals(0.3f, animator.desaturate, 0.005f)
+        assertEquals(1f, animator.fold, 0.02f)
+        launch { animator.animateTo(FlowerState.Listening) }
+        advanceTimeBy(1500)
+        assertEquals("it opens again", 0f, animator.fold, 0.02f)
+    }
+
+    /** Idle time is what makes the renderer draw: once the flower is out of sight it must stand still. */
+    @Test
+    fun timeStopsOnceTheFlowerIsGone() = flowerTest { animator ->
+        val frames = launch { animator.runFrames() }
+        launch { animator.animateTo(FlowerState.Listening) }
+        advanceTimeBy(500)
+        val running = animator.time
+        advanceTimeBy(200)
+        assertTrue(animator.time > running)
+
+        launch { animator.animateTo(FlowerState.Dismiss) }
+        advanceTimeBy(2000)
+        assertFalse(animator.present)
+        val stopped = animator.time
+        advanceTimeBy(500)
+        assertEquals(stopped, animator.time, 0f)
+        frames.cancel()
     }
 
     @Test
-    fun reducedMotionHasNoSwayAndSkipsSeedsButStillShowsState() = flowerTest(reducedMotion = true) { animator ->
+    fun reducedMotionIsAStillBloomThatOnlyChangesColour() = flowerTest(reducedMotion = true) { animator ->
         val frames = launch { animator.runFrames() }
+        assertFalse(animator.present)
         launch { animator.animateTo(FlowerState.Appear) }
         advanceTimeBy(800)
         assertEquals(1f, animator.rise, 0f)
         assertEquals(1f, animator.alpha, 0f)
-        assertTrue("a static bloom, not a bud", animator.bloom.all { it == 1f })
+        assertEquals("an open bloom, not a bud", 1f, animator.bloom, 0f)
+        assertTrue(animator.present)
 
         launch { animator.animateTo(FlowerState.Listening) }
         animator.setLevel(1f)
         advanceTimeBy(400)
         val listeningGlow = animator.glow
+        val frozen = animator.time
         launch { animator.animateTo(FlowerState.Speaking) }
         advanceTimeBy(400)
         assertEquals("static speaking tint", 1f, animator.speak, 0.01f)
@@ -204,16 +241,14 @@ class FlowerAnimatorTest {
         launch { animator.animateTo(FlowerState.Listening) }
         repeat(120) {
             advanceTimeBy(FRAME_MS)
-            assertEquals(0f, animator.sway, 0f)
+            assertEquals("nothing moves", frozen, animator.time, 0f)
             assertEquals(0f, animator.amplitude, 0f)
         }
 
         launch { animator.animateTo(FlowerState.Thinking) }
         advanceTimeBy(600)
         assertEquals("static thinking tint", 1f, animator.wave, 0.01f)
-        val hue = animator.hueShift
-        advanceTimeBy(500)
-        assertEquals("no travelling wave", hue, animator.hueShift, 0f)
+        assertEquals("no travelling swirl", 0f, animator.swirl, 0f)
 
         launch { animator.animateTo(FlowerState.Success) }
         repeat(120) {
@@ -224,13 +259,14 @@ class FlowerAnimatorTest {
         launch { animator.animateTo(FlowerState.Error) }
         advanceTimeBy(600)
         assertEquals(0.3f, animator.desaturate, 0.001f)
-        assertEquals("no droop motion", 0f, animator.droop, 0f)
+        assertEquals("no folding motion", 0f, animator.fold, 0f)
         assertTrue("error glow nearly dark", animator.glow <= listeningGlow - 0.4f)
 
         launch { animator.animateTo(FlowerState.Dismiss) }
         advanceTimeBy(1000)
         assertEquals(0f, animator.alpha, 0f)
         assertEquals(0f, animator.rise, 0f)
+        assertFalse(animator.present)
         frames.cancel()
     }
 
@@ -252,23 +288,16 @@ class FlowerAnimatorTest {
         }
     }
 
-    /** Snapshot of every scalar the drawer reads, taken once per frame. */
+    /** Snapshot of every scalar the renderer reads, taken once per frame. */
     private class Samples {
         val frames = mutableListOf<FloatArray>()
-        val bloomColumns = mutableListOf<FloatArray>()
 
-        fun assertNoJumpsAbove(limit: Float, skipBloom: Boolean = false) {
+        fun assertNoJumpsAbove(limit: Float) {
             assertTrue(frames.size > 10)
             for (f in 1 until frames.size) {
                 frames[f].indices.forEach { k ->
                     val jump = abs(frames[f][k] - frames[f - 1][k])
                     assertTrue("scalar $k jumped $jump at frame $f", jump <= limit)
-                }
-                if (!skipBloom) {
-                    bloomColumns[f].indices.forEach { i ->
-                        val jump = abs(bloomColumns[f][i] - bloomColumns[f - 1][i])
-                        assertTrue("bloom[$i] jumped $jump at frame $f", jump <= limit)
-                    }
                 }
             }
         }
@@ -278,10 +307,7 @@ class FlowerAnimatorTest {
         val samples = Samples()
         launch {
             while (true) {
-                samples.frames += floatArrayOf(
-                    a.rise, a.bractOpen, a.glow, a.droop, a.desaturate, a.brighten, a.wave, a.alpha, a.sway / 3f,
-                )
-                samples.bloomColumns += a.bloom.copyOf()
+                samples.frames += floatArrayOf(a.rise, a.bloom, a.glow, a.fold, a.desaturate, a.brighten, a.wave, a.alpha, a.speak)
                 delay(FRAME_MS)
             }
         }
