@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Panel: the label and how far an answer is -->
+    <string name="ai_sent_to">Enviado a %1$s</string>
+    <string name="ai_waiting">Esperando a %1$s…</string>
+    <string name="ai_slow">%1$s está tardando. Sigo esperando…</string>
+    <string name="ai_searching">%1$s está buscando en internet…</string>
+    <string name="ai_incomplete">La respuesta se ha cortado aquí.</string>
+    <string name="ai_starts_anew">Conversación nueva. Lo anterior ya no se envía.</string>
+    <string name="ai_sources">De internet</string>
+    <string name="ai_source_open">Abrir la página</string>
+    <string name="ai_more_sources">Ver todas</string>
+
+    <!-- Panel: what is on the list card -->
+    <string name="ai_plan_title">Para tu móvil</string>
+    <string name="ai_plan_accept_one">Hazlo</string>
+    <string name="ai_plan_accept_many">Haz estas %1$d</string>
+    <string name="ai_plan_refuse">No</string>
+    <string name="ai_step_on">Incluido</string>
+    <string name="ai_step_off">Descartado</string>
+    <string name="ai_step_done">Hecho</string>
+    <string name="ai_step_failed">Sin hacer</string>
+    <string name="ai_step_undone">Deshecho</string>
+    <string name="ai_step_note">Nota</string>
+    <string name="ai_step_reminder">Recordatorio</string>
+    <string name="ai_step_list">Recordatorio en “%1$s”</string>
+    <string name="ai_step_no_time">Sin hora</string>
+    <string name="ai_step_alarm">Alarma</string>
+    <string name="ai_step_timer">Temporizador</string>
+    <string name="ai_step_event">Evento</string>
+    <string name="ai_step_all_day">%1$s, todo el día</string>
+    <string name="ai_message_title">Mensaje</string>
+    <string name="ai_email_title">Correo</string>
+    <string name="ai_email_to">Para %1$s</string>
+    <string name="ai_email_open">Abrir en tu correo</string>
+    <string name="ai_message_open">Preparar el mensaje</string>
+    <string name="ai_directions_title">Cómo llegar</string>
+    <string name="ai_directions_open">Abrir los mapas</string>
+    <string name="ai_build_title">Una creación nueva</string>
+    <string name="ai_build_accept">Constrúyela</string>
+    <string name="ai_change_title">Un cambio en “%1$s”</string>
+    <string name="ai_change_accept">Cámbiala</string>
+    <string name="ai_document_title">Documento</string>
+    <string name="ai_document_save">Guardar como archivo</string>
+    <string name="ai_screen_title">Tu pantalla</string>
+    <string name="ai_screen_body">Esta imagen va a %1$s con tu pregunta. Mira si hay algo que prefieras no compartir.</string>
+    <string name="ai_screen_send">Enviarla</string>
+    <string name="ai_screen_description">Tu pantalla tal como se enviará</string>
+    <string name="ai_undo">Deshacer</string>
+
+    <!-- Panel: work in progress -->
+    <string name="ai_work_thinking">Pensando en “%1$s”…</string>
+    <string name="ai_work_writing">Escribiendo “%1$s”. Van %2$s caracteres.</string>
+    <string name="ai_work_repairing">Corrigiendo “%1$s”. Intento %2$d de %3$d.</string>
+    <string name="ai_work_stop">Parar</string>
+    <string name="ai_work_mute">Puedes cerrar esto y el trabajo sigue. Para avisarte cuando esté lista, Cardo necesita permiso para mostrar notificaciones.</string>
+    <string name="ai_work_notify">Permitir</string>
+
+    <!-- Panel: buttons when there is no answer -->
+    <string name="ai_again">Probar otra vez</string>
+    <string name="ai_search">Buscar en internet</string>
+    <string name="ai_connect_again">Conectar de nuevo</string>
+    <string name="ai_open_account">Abrir tu IA</string>
+    <string name="ai_manage_usage">Gestionar el uso</string>
+
+    <!-- Said aloud -->
+    <string name="ai_say_asking">Le pregunto a %1$s.</string>
+    <string name="ai_say_slow">Sigo esperando a %1$s.</string>
+    <string name="ai_say_tap">Míralo en la pantalla y toca para aceptar.</string>
+    <string name="ai_say_dropped">Vale, lo dejo.</string>
+    <string name="ai_say_done">Hecho.</string>
+    <string name="ai_say_some_done">He hecho %1$d de %2$d.</string>
+    <string name="ai_say_undone">Deshecho.</string>
+    <string name="ai_say_not_undone">No he podido deshacerlo todo.</string>
+    <string name="ai_say_building">La estoy construyendo. Te aviso cuando esté lista, y mientras puedes cerrar esto.</string>
+    <string name="ai_say_changing">La estoy cambiando. Te aviso cuando esté lista.</string>
+    <string name="ai_say_busy">Todavía estoy con la anterior. Pídemelo cuando esté lista.</string>
+    <string name="ai_say_ready">“%1$s” está lista.</string>
+    <string name="ai_say_not_built">Lo que ha llegado no pasa la revisión de Cardo, así que no lo he guardado. Prueba a pedir algo más sencillo.</string>
+    <string name="ai_say_stopped">Parado.</string>
+    <string name="ai_say_nothing_before">No hay ninguna versión anterior.</string>
+    <string name="ai_say_version_before">“%1$s” vuelve a la versión anterior.</string>
+    <string name="ai_say_no_screen">Android no me ha dado la imagen de la pantalla. Permite “Usar captura de pantalla” en los ajustes del asistente del móvil. Algunas aplicaciones ocultan su pantalla a todos.</string>
+    <string name="ai_say_check_screen">Mira la imagen antes de que vaya a %1$s.</string>
+    <string name="ai_say_dot">Aquí tienes el correo para tu dot. Lo envías desde tu correo.</string>
+    <string name="ai_say_no_dot">No tengo la dirección de tu dot. Añádela en Ajustes, en tu IA.</string>
+    <string name="ai_say_empty_dot">¿Qué le digo a tu dot?</string>
+
+    <!-- Said and shown when there is no answer -->
+    <string name="ai_trouble_unreachable">Ahora no puedo conectar con %1$s.</string>
+    <string name="ai_trouble_sign_in">Tu conexión con %1$s ha terminado. Conéctala de nuevo.</string>
+    <string name="ai_trouble_not_eligible">%1$s no lo permite con tu cuenta o en tu país.</string>
+    <string name="ai_trouble_limit">Has llegado a un límite de tu cuenta de %1$s. Su página de uso dice cuál y hasta cuándo.</string>
+    <string name="ai_trouble_credit">A tu cuenta de %1$s no le queda saldo.</string>
+    <string name="ai_trouble_daily">Has llegado al límite de peticiones al día que pusiste en Cardo.</string>
+    <string name="ai_trouble_declined">%1$s no ha querido responder a eso.</string>
+    <string name="ai_trouble_busy">%1$s tiene demasiadas peticiones ahora mismo.</string>
+    <string name="ai_trouble_model">El modelo que elegiste no está disponible. Elige otro.</string>
+    <string name="ai_trouble_bad_answer">%1$s no ha enviado nada que pueda usar.</string>
+    <string name="ai_trouble_off">Tu IA está desactivada en Ajustes.</string>
+
+    <!-- The account screen -->
+    <string name="ai_title">Tu IA</string>
+    <string name="ai_intro">Cardo responde por sí mismo siempre que puede. Lo que no sabe hacer va a una cuenta de IA tuya, desde tu móvil directamente al proveedor.</string>
+    <string name="ai_who_pays_title">Quién paga</string>
+    <string name="ai_who_pays">Solo tú, con tu propia cuenta. Cardo no cobra nada y no tiene ningún servidor en medio.</string>
+    <string name="ai_what_is_sent_title">Qué se envía</string>
+    <string name="ai_what_is_sent">El texto de tu pregunta, la conversación abierta, tu idioma y la fecha y la hora. Nunca audio, contactos ni mensajes. Tu pantalla solo se envía cuando lo pides y tocas “Enviarla”.</string>
+    <string name="ai_plan_button">Continuar con ChatGPT</string>
+    <string name="ai_plan_note">Usa tu plan de ChatGPT y cuenta para sus límites. Se abre el navegador para que entres en OpenAI. Cardo nunca ve tu contraseña.</string>
+    <string name="ai_others">Otras formas de conectar</string>
+    <string name="ai_others_body">OpenRouter, o una clave de OpenAI o de Claude</string>
+    <string name="ai_openrouter">OpenRouter</string>
+    <string name="ai_openrouter_body">Entra con el navegador. OpenRouter cobra del saldo que has comprado allí, y Cardo propone un límite de 5 $ para su clave.</string>
+    <string name="ai_openai_key">Clave de OpenAI</string>
+    <string name="ai_openai_key_body">OpenAI cobra cada uso en tu cuenta de la API. El plan de ChatGPT no la incluye.</string>
+    <string name="ai_claude_key">Clave de Claude</string>
+    <string name="ai_claude_key_body">Anthropic cobra cada uso en tu cuenta de la consola. El plan de Claude no la incluye.</string>
+    <string name="ai_browser_title">Termina en el navegador</string>
+    <string name="ai_browser_body">Cardo espera aquí hasta que entres en %1$s.</string>
+    <string name="ai_checking">Comprobando con %1$s…</string>
+    <string name="ai_cancel">Cancelar</string>
+    <string name="ai_key_field">Tu clave de %1$s</string>
+    <string name="ai_key_where">Crear una clave</string>
+    <string name="ai_key_limits">Poner un límite mensual</string>
+    <string name="ai_key_note">La clave queda cifrada en este móvil y solo va a %1$s. Pon un límite allí antes de usarla.</string>
+    <string name="ai_key_connect">Conectar</string>
+    <string name="ai_failed_unreachable">Cardo no puede conectar con %1$s. Revisa la conexión y prueba otra vez.</string>
+    <string name="ai_failed_refused">%1$s no acepta esta clave.</string>
+    <string name="ai_failed_no_permission">Has entrado, pero no has dejado que Cardo use tu plan, así que no hay nada conectado.</string>
+    <string name="ai_failed_not_trusted">La respuesta no ha llegado de %1$s como debería y Cardo la ha descartado. Prueba otra vez.</string>
+    <string name="ai_failed_other">%1$s no ha completado la conexión. Prueba otra vez dentro de un rato.</string>
+    <string name="ai_ended">La conexión ha terminado</string>
+    <string name="ai_ended_body">%1$s ya no la acepta. Conéctala de nuevo para seguir.</string>
+    <string name="ai_using_plan">Usando el plan de ChatGPT</string>
+    <string name="ai_using_plan_notice">Estás usando tu plan de ChatGPT</string>
+    <string name="ai_using_plan_notice_body">Lo que preguntes aquí cuenta para los límites de tu plan. Puedes verlos y cambiarlos en ChatGPT.</string>
+    <string name="ai_got_it">Entendido</string>
+    <string name="ai_using_key">Se paga con tu cuenta de %1$s</string>
+    <string name="ai_switched_off">Sin usar</string>
+    <string name="ai_switched_off_body">Tu cuenta está conectada, pero ahora Cardo no le envía nada.</string>
+    <string name="ai_use_it">Usarla para lo que Cardo no sabe</string>
+    <string name="ai_model">Modelo</string>
+    <string name="ai_model_none">Elige uno</string>
+    <string name="ai_model_price">%1$s $ de entrada y %2$s $ de salida por millón de tokens</string>
+    <string name="ai_model_search">Buscar por nombre</string>
+    <string name="ai_models_none">%1$s no ha dado su lista de modelos.</string>
+    <string name="ai_use_title">Uso</string>
+    <string name="ai_use_today">Hoy</string>
+    <string name="ai_use_today_value">%1$d de %2$d peticiones</string>
+    <string name="ai_use_month">Este mes</string>
+    <string name="ai_use_month_value">%1$s peticiones, %2$s tokens</string>
+    <string name="ai_use_estimate">Unos %1$s $, calculados por Cardo con la lista de precios</string>
+    <string name="ai_use_reported">%1$s dice %2$s $ este mes</string>
+    <string name="ai_use_left">Quedan %1$s $ del límite de %2$s $</string>
+    <string name="ai_limit">Límite de peticiones al día</string>
+    <string name="ai_dot">Tu dot</string>
+    <string name="ai_dot_body">Si tienes uno en OpenAI, escribe su dirección de correo. Di “dile a mi dot que…” y Cardo escribe el correo para que lo envíes. Di “¿qué ha dicho mi dot?” y Cardo te lee lo que la aplicación ChatGPT muestra en sus notificaciones.</string>
+    <string name="ai_dot_field">Dirección de tu dot</string>
+    <string name="ai_dot_hint">nombre@dotmail.com</string>
+    <string name="ai_dot_remove">Quitar la dirección</string>
+    <string name="ai_dot_wrong">La dirección termina en @dotmail.com.</string>
+    <string name="ai_save">Guardar</string>
+    <string name="ai_disconnect">Desconectar</string>
+    <string name="ai_disconnect_title">¿Desconectar %1$s?</string>
+    <string name="ai_disconnect_plan">Cardo pide a OpenAI que termine la conexión y la borra de este móvil.</string>
+    <string name="ai_disconnect_key">Cardo borra la clave de este móvil. Para anularla del todo, bórrala en %1$s.</string>
+    <string name="ai_not_revoked">Borrada de este móvil. OpenAI no ha confirmado que haya terminado la conexión, así que quita Cardo en los ajustes de seguridad de ChatGPT.</string>
+
+    <!-- In the browser, at the end of a sign-in -->
+    <string name="ai_page_done">Conectada. Puedes cerrar esta página y volver a Cardo.</string>
+    <string name="ai_page_failed">Sin conectar. Puedes cerrar esta página y volver a Cardo.</string>
+
+    <!-- Notifications -->
+    <string name="ai_channel">Tu IA trabajando</string>
+    <string name="ai_channel_done">Creaciones listas</string>
+    <string name="ai_notice_signing">Esperando a que entres</string>
+    <string name="ai_notice_signing_body">Termina en el navegador para conectar %1$s.</string>
+    <string name="ai_notice_ready">“%1$s” está lista</string>
+    <string name="ai_notice_ready_body">Toca para abrirla.</string>
+    <string name="ai_notice_failed">“%1$s” no está lista</string>
+    <string name="ai_saved">Guardado</string>
+    <string name="ai_not_saved">No se ha podido guardar</string>
+</resources>

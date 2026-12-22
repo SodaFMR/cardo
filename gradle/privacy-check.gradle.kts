@@ -336,9 +336,9 @@ abstract class VerifyPrivacyTask : PrivacyRulesTask() {
         "ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION", "ACCESS_BACKGROUND_LOCATION",
     ).map { "android.permission.$it" }
 
-    /** What only the app that can go online asks for. */
+    /** What only the app that can go online asks for: the network, and to go on with a creation of the user's AI while its panel is closed. */
     @get:Internal
-    val onlineOnly = setOf("android.permission.INTERNET")
+    val onlineOnly = setOf("android.permission.INTERNET", "android.permission.FOREGROUND_SERVICE_DATA_SYNC")
 
     @get:Internal
     val telemetryPattern = Regex("(?i)(telemetry|analytics|crashlytics|firebase|sentry|bugsnag|appcenter)")
