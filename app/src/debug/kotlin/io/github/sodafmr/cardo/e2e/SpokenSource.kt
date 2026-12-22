@@ -5,16 +5,19 @@ import io.github.sodafmr.cardo.voice.audio.AudioSource
 import io.github.sodafmr.cardo.voice.audio.SAMPLE_RATE
 import io.github.sodafmr.cardo.voice.audio.WavAudioSource
 import java.io.File
+import java.util.Random
 import java.util.concurrent.ConcurrentLinkedQueue
 
 /**
- * Debug builds only: a microphone in a quiet room where the only sounds are the recordings given to [say]. It delivers
- * its audio at the pace of a real one, and [onSaid] is called when the last sample of a recording has been heard.
+ * Debug builds only: a microphone in a quiet room, where the only sounds are its own faint noise and the recordings
+ * given to [say]. It delivers its audio at the pace of a real one, and [onSaid] is called when the last sample of a
+ * recording has been heard.
  */
 class SpokenSource(private val said: ConcurrentLinkedQueue<File>, private val onSaid: () -> Unit) : AudioSource {
     override val deviceSampleRate = SAMPLE_RATE
     override val silenced = false
     override val available = true
+    private val noise = Random(1)
     private var speaking: WavAudioSource? = null
     private var next = 0L
 
@@ -34,6 +37,8 @@ class SpokenSource(private val said: ConcurrentLinkedQueue<File>, private val on
             speaking = null
             onSaid()
         }
+        // No microphone gives perfect silence, and the recogniser reads short words worse in it.
+        for (i in buffer.indices) buffer[i] += HISS * noise.nextGaussian().toFloat()
         return buffer.size
     }
 
@@ -44,5 +49,8 @@ class SpokenSource(private val said: ConcurrentLinkedQueue<File>, private val on
 
     private companion object {
         const val BUFFER_MILLIS = 500L
+
+        /** 66 dB under full scale, as a phone hears a quiet room. */
+        const val HISS = 0.0005f
     }
 }
