@@ -134,9 +134,9 @@ class RereadingRecognizer(assets: AssetManager, model: OfflineModelConfig, priva
 
 private val APART = Regex("""\b(to) (morrow|night)\b""", RegexOption.IGNORE_CASE)
 
-private val WIFE = Regex("""\bwife\b""", RegexOption.IGNORE_CASE)
+private val WIFE = Regex("""(?<!\p{L})w(?:\p{L}{1,3}f{1,2}[iíye]{1,2}|\p{L}{1,2} f[iíy])(?!\p{L})""", RegexOption.IGNORE_CASE)
 
-/** The English model sometimes writes "to morrow", which would no longer be a day, and the Spanish one writes "wife" for "wifi". */
+/** The English model sometimes writes "to morrow", which would no longer be a day, and the Spanish one "wife", "wafi" or "way fi" for "wifi". */
 internal fun corrected(text: String, language: VoiceLanguage) = when (language) {
     VoiceLanguage.EN -> APART.replace(text, "$1$2")
     VoiceLanguage.ES -> WIFE.replace(text, "wifi")

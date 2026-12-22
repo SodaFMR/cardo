@@ -150,7 +150,10 @@ class CardoDialog(
         }
 
         val original = if (woke) Dictation.after(text, rest) else text.trim()
-        val u = Utterance(rest, original, understanding.interpret(original, lang))
+        val meaning = understanding.interpret(original, lang)
+        val u = certain(rest)?.let { Utterance(rest, original, meaning.copy(intent = it.intent, confidence = 1f, command = it)) }
+            ?: (if (state == DialogState.Idle && !(sure(meaning, rest) && meaning.intent != OUT_OF_SCOPE)) misheardCall(rest) else null)
+            ?: Utterance(rest, original, meaning)
         ringing?.let { kind -> aboutRinging(kind, u)?.let { return it } }
         return when (val s = state) {
             is DialogState.FollowUp -> followUp(s, u)
@@ -242,22 +245,42 @@ class CardoDialog(
     /** A new request, with nothing pending (or replacing what was). */
     private fun fresh(u: Utterance): Turn {
         val m = u.meaning
-        // "Open the settings", without saying whose, means those of the phone.
-        PHONE_SETTINGS.matchEntire(Fold.key(u.text))?.let {
-            return act(m.copy(intent = "app.open", confidence = 1f, command = OpenApp(it.groupValues[1])), u.text)
-        }
         return when {
             m.intent == OUT_OF_SCOPE || m.intent !in IntentCatalog.ids || m.confidence < ASK -> {
                 state = DialogState.OfferingWebSearch(u.original)
                 say(writer.outOfScope(lang), listen = true)
             }
-            m.confidence < ACT || !builder.supported(m.intent, m.slots, u.text) -> {
+            !sure(m, u.text) -> {
                 val second = m.alternatives.map { it.first }.firstOrNull { it != m.intent && it in IntentCatalog.ids } ?: OUT_OF_SCOPE
                 state = DialogState.AwaitingIntent(m, u.text, m.intent, second)
                 say(writer.askIntent(m.intent, second, lang), listen = true)
             }
             else -> act(m, u.text)
         }
+    }
+
+    private fun sure(m: Interpretation, text: String) = m.confidence >= ACT && builder.supported(m.intent, m.slots, text)
+
+    /** The command of a sentence with only one meaning, whatever the model makes of it. Above all, a call for help. */
+    private fun certain(text: String): Command? {
+        val words = Fold.key(text)
+        // Without saying whose, the settings are those of the phone.
+        PHONE_SETTINGS.matchEntire(words)?.let { return OpenApp(it.groupValues[1]) }
+        val (verb, callee) = CALL.matchEntire(words)?.destructured ?: return null
+        val digits = when (verb) {
+            in CALL_WORDS -> EMERGENCIES[callee] ?: PhoneNumberParser.parse(callee, lang)
+            in CALL_SOUNDS -> EMERGENCIES[callee]
+            else -> null
+        }
+        return digits?.let { CallNumber(it, speaker = false) }
+    }
+
+    /** "Cole my sister": a sentence that means nothing until its first word is a call. It is asked about and never just done. */
+    private fun misheardCall(text: String): Utterance? {
+        if (Fold.key(text).substringBefore(' ') !in CALL_SOUNDS) return null
+        val call = (if (lang == Lang.EN) "call " else "llama ") + text.substringAfter(' ', "")
+        val meaning = understanding.interpret(call, lang)
+        return if (meaning.confidence >= ACT && meaning.intent.startsWith("call.")) Utterance(call, call, meaning.copy(confidence = ASK, alternatives = emptyList())) else null
     }
 
     /** Carries out an interpretation that is sure enough. */
@@ -628,6 +651,25 @@ class CardoDialog(
         const val THANKS = "chitchat.thanks"
         const val IDENTITY = "chitchat.identity"
         const val JOKE = "chitchat.joke"
+        val CALL = Regex("""(?:please )?(\w+)(?: (?:al|el|a la|a los|a una|a un|una|a|the|an|for an|for))? (.+?)(?: please| por favor)?""")
+        val CALL_WORDS = setOf("call", "dial", "phone", "ring", "llama", "llamar", "marca")
+
+        /** What the recognisers write for "call" and "llama" when they miss the first sound. */
+        val CALL_SOUNDS = setOf(
+            "cole", "col", "coll", "colle", "coal", "cold", "cool", "toll", "tull", "tall", "hall", "haul", "pall", "paul", "poll", "pole", "pull", "fall",
+            "clama", "cama", "llamas", "llamal",
+        )
+
+        /**
+         * Who helps, by name, by number, and by what the recognisers write for the number: of two equal digits they often drop
+         * one. These numbers only open the dialer, so a wrong guess calls nobody.
+         */
+        val EMERGENCIES = mapOf(
+            "112" to "emergency, emergencies, emergency services, emergency number, ambulance, one one two, one two, " +
+                "emergencias, servicios de emergencia, numero de emergencias, ambulancia, uno uno dos, uno dos, ciento doce, ciento a dos",
+            "911" to "nine one one, nine one, nine eleven, nine hundred one, nine hundred and one, nine hundred eleven, mine one",
+            "999" to "nine nine nine, nine nine, nine ninety nine",
+        ).flatMap { (digits, names) -> names.split(", ").map { it to digits } }.toMap()
         val PHONE_SETTINGS = Regex("""(?:open|abre|abreme|abrir)(?: the| los)? (settings|ajustes)""")
         val DIALOG_WORDS = setOf(YES, NO, CANCEL, REPEAT)
         val SMALL_TALK = setOf(GREETING, THANKS, IDENTITY, HELP)

@@ -15,7 +15,8 @@ class RecognizedTextTest {
 
     @Test
     fun wifiIsNotAWifeInSpanishOnly() {
-        assertEquals("Apaga el wifi.", corrected("Apaga el wife.", ES))
+        for (heard in listOf("wife", "wafi", "whife", "Wify", "wiifí", "waife", "Wi Fi", "way fi")) assertEquals("Apaga el wifi.", corrected("Apaga el $heard.", ES))
+        assertEquals("Un vino de Wilfredo", corrected("Un vino de Wilfredo", ES))
         assertEquals("Call my wife.", corrected("Call my wife.", EN))
     }
 }
