@@ -1,13 +1,13 @@
 package io.github.sodafmr.cardo.brain.schema
 
 object IntentCatalog {
-    /** The 50 intent ids, in the order of the [Command] subclasses. */
-    val ids: List<String> =
-        listOf(
+    /** The 63 intent ids, in the order of the [Command] subclasses. */
+    val ids: List<String> = listOf(
         "call.contact",
         "call.number",
         "call.last",
         "call.history",
+        "call.control",
         "message.send",
         "message.read",
         "message.reply",
@@ -15,8 +15,10 @@ object IntentCatalog {
         "alarm.set",
         "alarm.show",
         "alarm.next",
+        "alarm.control",
         "timer.set",
         "timer.show",
+        "timer.control",
         "stopwatch.start",
         "stopwatch.stop",
         "reminder.create",
@@ -26,6 +28,8 @@ object IntentCatalog {
         "note.show",
         "calendar.create",
         "calendar.query",
+        "calendar.control",
+        "contact.query",
         "app.open",
         "camera.open",
         "device.flashlight",
@@ -37,28 +41,35 @@ object IntentCatalog {
         "device.battery",
         "media.control",
         "media.play",
+        "media.now",
         "info.time",
         "info.date",
+        "info.briefing",
         "calc.evaluate",
         "convert.units",
         "web.search",
+        "knowledge.query",
+        "translate.text",
         "weather.query",
         "maps.search",
         "maps.directions",
+        "maps.parking",
         "cardo.help",
         "cardo.cancel",
         "cardo.yes",
         "cardo.no",
         "cardo.repeat",
+        "cardo.settings",
         "chitchat.greeting",
         "chitchat.thanks",
         "chitchat.identity",
+        "chitchat.joke",
+        "chitchat.random",
         "out_of_scope",
-        )
+    )
 
-    /** The 31 slot types, in model label order. */
-    val slotTypes: List<String> =
-        listOf(
+    /** The 35 slot types, in model label order. */
+    val slotTypes: List<String> = listOf(
         "contact",
         "phone_number",
         "number_label",
@@ -90,27 +101,35 @@ object IntentCatalog {
         "search_query",
         "destination",
         "travel_mode",
-        )
+        "new_datetime",
+        "list_name",
+        "trigger",
+        "language",
+    )
 
-    private val required: Map<String, Set<String>> =
-        mapOf(
-            "call.contact" to setOf("contact"),
-            "call.number" to setOf("phone_number"),
-            // a phone_number slot satisfies "contact"
-            "message.send" to setOf("contact", "message_body"),
-            "message.reply" to setOf("message_body"),
-            "alarm.set" to setOf("datetime"),
-            "timer.set" to setOf("duration"),
-            "reminder.create" to setOf("task", "datetime"),
-            "note.create" to setOf("note_text"),
-            "calendar.create" to setOf("event_title", "datetime"),
-            "app.open" to setOf("app_name"),
-            "calc.evaluate" to setOf("expression"),
-            "convert.units" to setOf("quantity", "unit_from", "unit_to"),
-            "web.search" to setOf("search_query"),
-            "maps.search" to setOf("search_query"),
-            "maps.directions" to setOf("destination"),
-        )
+    private val required: Map<String, Set<String>> = mapOf(
+        "call.contact" to setOf("contact"),
+        "call.number" to setOf("phone_number"),
+        // a phone_number slot satisfies "contact"
+        "message.send" to setOf("contact", "message_body"),
+        "message.reply" to setOf("message_body"),
+        "alarm.set" to setOf("datetime"),
+        "timer.set" to setOf("duration"),
+        "reminder.create" to setOf("task"),
+        "note.create" to setOf("note_text"),
+        "calendar.create" to setOf("event_title", "datetime"),
+        // a datetime slot satisfies "event_title"
+        "calendar.control" to setOf("event_title"),
+        "contact.query" to setOf("contact"),
+        "app.open" to setOf("app_name"),
+        "calc.evaluate" to setOf("expression"),
+        "convert.units" to setOf("quantity", "unit_from", "unit_to"),
+        "web.search" to setOf("search_query"),
+        "knowledge.query" to setOf("search_query"),
+        "translate.text" to setOf("search_query", "language"),
+        "maps.search" to setOf("search_query"),
+        "maps.directions" to setOf("destination"),
+    )
 
     /** Slot types an intent cannot run without; empty for intents that need none. */
     fun requiredSlots(intent: String): Set<String> {

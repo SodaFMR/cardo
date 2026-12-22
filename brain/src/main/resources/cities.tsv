@@ -1,0 +1,720 @@
+# cities.tsv: place name to IANA time zone and coordinates, used by Cities.
+# Columns (tab-separated): name_en, name_es, country_code (ISO 3166-1 alpha-2), iana_zone, latitude, longitude.
+# Coordinates come from GeoNames (https://www.geonames.org), licensed under CC BY 4.0, rounded to two decimals
+# (about a kilometer). An island or region has those of its main city.
+# Lines starting with '#' and blank lines are skipped.
+#
+# RULES
+# 1. The FIRST row of each country_code is that country's capital. A bare country name ("Japan",
+#    "Japón") resolves to the zone of that row, so capitals come first (section 1) and every other
+#    city of a country comes later. Do not reorder.
+# 2. Names are matched through Fold.key (case, accents, apostrophes and hyphens ignored), on either
+#    language column. When two rows fold to the same name, the FIRST row wins.
+#    Known deliberate clashes, resolved by that rule (the loser gets a qualified row):
+#      "Guadalajara": Mexico (a top-100 metro) wins; Spain's province capital is "Guadalajara España".
+#      "Cordoba" / "Valencia" / "Cuenca" / "Cartagena" / "Leon": the Spanish row wins where it is a
+#      province capital; the foreign city has a qualified name ("Córdoba Argentina", "Valencia
+#      Venezuela", "Cuenca Ecuador", "Cartagena" is Colombia, "Cartagena España").
+#      "Granada": the Spanish city wins over Spanish-language "Granada" for Grenada (use "Grenada").
+#    Zones of countries with several time zones (US, Canada, Brazil, Russia, Australia, Mexico) are
+#    each city's real zone; the capital row uses the capital's own zone.
+# 3. Coverage: every UN member state capital and the observers (section 1), the 100 largest metros,
+#    all 50 Spanish province capitals (+ Ceuta, Melilla), every Latin American capital, plus other
+#    major cities. Spanish names where they differ from English.
+#
+# SECTION 1: capitals (one per country, plus a few territories)
+Kabul	Kabul	AF	Asia/Kabul	34.53	69.17
+Tirana	Tirana	AL	Europe/Tirane	41.33	19.82
+Algiers	Argel	DZ	Africa/Algiers	36.73	3.09
+Andorra la Vella	Andorra la Vieja	AD	Europe/Andorra	42.51	1.52
+Luanda	Luanda	AO	Africa/Luanda	-8.84	13.23
+Saint John's	Saint John's	AG	America/Antigua	17.12	-61.84
+Buenos Aires	Buenos Aires	AR	America/Argentina/Buenos_Aires	-34.61	-58.38
+Yerevan	Ereván	AM	Asia/Yerevan	40.18	44.51
+Canberra	Canberra	AU	Australia/Sydney	-35.28	149.13
+Vienna	Viena	AT	Europe/Vienna	48.21	16.37
+Baku	Bakú	AZ	Asia/Baku	40.38	49.89
+Nassau	Nasáu	BS	America/Nassau	25.06	-77.34
+Manama	Manama	BH	Asia/Bahrain	26.23	50.59
+Dhaka	Daca	BD	Asia/Dhaka	23.71	90.41
+Bridgetown	Bridgetown	BB	America/Barbados	13.11	-59.62
+Minsk	Minsk	BY	Europe/Minsk	53.90	27.57
+Brussels	Bruselas	BE	Europe/Brussels	50.85	4.35
+Belmopan	Belmopán	BZ	America/Belize	17.25	-88.76
+Porto-Novo	Porto Novo	BJ	Africa/Porto-Novo	6.50	2.60
+Thimphu	Timbu	BT	Asia/Thimphu	27.47	89.64
+La Paz	La Paz	BO	America/La_Paz	-16.50	-68.15
+Sarajevo	Sarajevo	BA	Europe/Sarajevo	43.85	18.36
+Gaborone	Gaborone	BW	Africa/Gaborone	-24.65	25.91
+Brasília	Brasilia	BR	America/Sao_Paulo	-15.78	-47.93
+Bandar Seri Begawan	Bandar Seri Begawan	BN	Asia/Brunei	4.89	114.94
+Sofia	Sofía	BG	Europe/Sofia	42.70	23.32
+Ouagadougou	Uagadugú	BF	Africa/Ouagadougou	12.37	-1.53
+Gitega	Gitega	BI	Africa/Bujumbura	-3.43	29.92
+Praia	Praia	CV	Atlantic/Cape_Verde	14.93	-23.51
+Phnom Penh	Nom Pen	KH	Asia/Phnom_Penh	11.56	104.92
+Yaoundé	Yaundé	CM	Africa/Douala	3.87	11.52
+Ottawa	Ottawa	CA	America/Toronto	45.41	-75.70
+Bangui	Bangui	CF	Africa/Bangui	4.36	18.55
+N'Djamena	Yamena	TD	Africa/Ndjamena	12.11	15.04
+Santiago	Santiago de Chile	CL	America/Santiago	-33.46	-70.65
+Beijing	Pekín	CN	Asia/Shanghai	39.91	116.40
+Bogotá	Bogotá	CO	America/Bogota	4.61	-74.08
+Moroni	Moroni	KM	Indian/Comoro	-11.70	43.26
+Brazzaville	Brazzaville	CG	Africa/Brazzaville	-4.27	15.28
+Kinshasa	Kinsasa	CD	Africa/Kinshasa	-4.33	15.31
+San José	San José	CR	America/Costa_Rica	9.93	-84.08
+Yamoussoukro	Yamusukro	CI	Africa/Abidjan	6.82	-5.28
+Zagreb	Zagreb	HR	Europe/Zagreb	45.81	15.98
+Havana	La Habana	CU	America/Havana	23.13	-82.38
+Nicosia	Nicosia	CY	Asia/Nicosia	35.17	33.35
+Prague	Praga	CZ	Europe/Prague	50.09	14.42
+Copenhagen	Copenhague	DK	Europe/Copenhagen	55.68	12.57
+Djibouti	Yibuti	DJ	Africa/Djibouti	11.59	43.15
+Roseau	Roseau	DM	America/Dominica	15.30	-61.39
+Santo Domingo	Santo Domingo	DO	America/Santo_Domingo	18.47	-69.89
+Quito	Quito	EC	America/Guayaquil	-0.23	-78.52
+Cairo	El Cairo	EG	Africa/Cairo	30.06	31.25
+San Salvador	San Salvador	SV	America/El_Salvador	13.69	-89.19
+Malabo	Malabo	GQ	Africa/Malabo	3.76	8.78
+Asmara	Asmara	ER	Africa/Asmara	15.34	38.93
+Tallinn	Tallin	EE	Europe/Tallinn	59.44	24.75
+Mbabane	Mbabane	SZ	Africa/Mbabane	-26.32	31.13
+Addis Ababa	Adís Abeba	ET	Africa/Addis_Ababa	9.02	38.75
+Suva	Suva	FJ	Pacific/Fiji	-18.14	178.43
+Helsinki	Helsinki	FI	Europe/Helsinki	60.17	24.94
+Paris	París	FR	Europe/Paris	48.85	2.35
+Libreville	Libreville	GA	Africa/Libreville	0.39	9.45
+Banjul	Banjul	GM	Africa/Banjul	13.45	-16.58
+Tbilisi	Tiflis	GE	Asia/Tbilisi	41.69	44.83
+Berlin	Berlín	DE	Europe/Berlin	52.52	13.41
+Accra	Acra	GH	Africa/Accra	5.56	-0.20
+Athens	Atenas	GR	Europe/Athens	37.98	23.73
+St. George's	Saint George	GD	America/Grenada	12.05	-61.75
+Guatemala City	Ciudad de Guatemala	GT	America/Guatemala	14.64	-90.51
+Conakry	Conakri	GN	Africa/Conakry	9.54	-13.68
+Bissau	Bisáu	GW	Africa/Bissau	11.86	-15.60
+Georgetown	Georgetown	GY	America/Guyana	6.80	-58.16
+Port-au-Prince	Puerto Príncipe	HT	America/Port-au-Prince	18.54	-72.34
+Tegucigalpa	Tegucigalpa	HN	America/Tegucigalpa	14.08	-87.21
+Budapest	Budapest	HU	Europe/Budapest	47.50	19.04
+Reykjavik	Reikiavik	IS	Atlantic/Reykjavik	64.14	-21.90
+New Delhi	Nueva Delhi	IN	Asia/Kolkata	28.65	77.23
+Jakarta	Yakarta	ID	Asia/Jakarta	-6.21	106.85
+Tehran	Teherán	IR	Asia/Tehran	35.69	51.42
+Baghdad	Bagdad	IQ	Asia/Baghdad	33.34	44.40
+Dublin	Dublín	IE	Europe/Dublin	53.33	-6.25
+Jerusalem	Jerusalén	IL	Asia/Jerusalem	31.77	35.22
+Rome	Roma	IT	Europe/Rome	41.89	12.51
+Kingston	Kingston	JM	America/Jamaica	18.00	-76.79
+Tokyo	Tokio	JP	Asia/Tokyo	35.69	139.69
+Amman	Amán	JO	Asia/Amman	31.96	35.95
+Astana	Astaná	KZ	Asia/Almaty	51.18	71.45
+Nairobi	Nairobi	KE	Africa/Nairobi	-1.28	36.82
+Tarawa	Tarawa	KI	Pacific/Tarawa	1.33	172.98
+Pristina	Pristina	XK	Europe/Belgrade	42.67	21.17
+Kuwait City	Ciudad de Kuwait	KW	Asia/Kuwait	29.37	47.97
+Bishkek	Biskek	KG	Asia/Bishkek	42.87	74.59
+Vientiane	Vientián	LA	Asia/Vientiane	17.97	102.60
+Riga	Riga	LV	Europe/Riga	56.95	24.11
+Beirut	Beirut	LB	Asia/Beirut	33.89	35.50
+Maseru	Maseru	LS	Africa/Maseru	-29.32	27.48
+Monrovia	Monrovia	LR	Africa/Monrovia	6.30	-10.80
+Tripoli	Trípoli	LY	Africa/Tripoli	32.89	13.19
+Vaduz	Vaduz	LI	Europe/Vaduz	47.14	9.52
+Vilnius	Vilna	LT	Europe/Vilnius	54.69	25.28
+Luxembourg	Luxemburgo	LU	Europe/Luxembourg	49.61	6.13
+Antananarivo	Antananarivo	MG	Indian/Antananarivo	-18.91	47.54
+Lilongwe	Lilongüe	MW	Africa/Blantyre	-13.97	33.79
+Kuala Lumpur	Kuala Lumpur	MY	Asia/Kuala_Lumpur	3.14	101.69
+Malé	Malé	MV	Indian/Maldives	4.18	73.51
+Bamako	Bamako	ML	Africa/Bamako	12.61	-7.98
+Valletta	La Valeta	MT	Europe/Malta	35.90	14.51
+Majuro	Majuro	MH	Pacific/Majuro	7.09	171.38
+Nouakchott	Nuakchot	MR	Africa/Nouakchott	18.09	-15.98
+Port Louis	Port Louis	MU	Indian/Mauritius	-20.16	57.50
+Mexico City	Ciudad de México	MX	America/Mexico_City	19.43	-99.13
+Palikir	Palikir	FM	Pacific/Pohnpei	6.92	158.16
+Chisinau	Chisináu	MD	Europe/Chisinau	47.01	28.86
+Monaco	Mónaco	MC	Europe/Monaco	43.74	7.42
+Ulaanbaatar	Ulán Bator	MN	Asia/Ulaanbaatar	47.91	106.88
+Podgorica	Podgorica	ME	Europe/Podgorica	42.44	19.26
+Rabat	Rabat	MA	Africa/Casablanca	34.01	-6.83
+Maputo	Maputo	MZ	Africa/Maputo	-25.97	32.58
+Naypyidaw	Naipyidó	MM	Asia/Yangon	19.75	96.13
+Windhoek	Windhoek	NA	Africa/Windhoek	-22.56	17.08
+Yaren	Yaren	NR	Pacific/Nauru	-0.55	166.93
+Kathmandu	Katmandú	NP	Asia/Kathmandu	27.70	85.32
+Amsterdam	Ámsterdam	NL	Europe/Amsterdam	52.37	4.89
+Wellington	Wellington	NZ	Pacific/Auckland	-41.29	174.78
+Managua	Managua	NI	America/Managua	12.13	-86.25
+Niamey	Niamey	NE	Africa/Niamey	13.51	2.11
+Abuja	Abuya	NG	Africa/Lagos	9.06	7.50
+Pyongyang	Pionyang	KP	Asia/Pyongyang	39.03	125.75
+Skopje	Skopie	MK	Europe/Skopje	42.00	21.43
+Oslo	Oslo	NO	Europe/Oslo	59.91	10.75
+Muscat	Mascate	OM	Asia/Muscat	23.58	58.41
+Islamabad	Islamabad	PK	Asia/Karachi	33.72	73.04
+Ngerulmud	Ngerulmud	PW	Pacific/Palau	7.50	134.62
+Ramallah	Ramala	PS	Asia/Hebron	31.90	35.20
+Panama City	Ciudad de Panamá	PA	America/Panama	8.99	-79.52
+Port Moresby	Port Moresby	PG	Pacific/Port_Moresby	-9.48	147.15
+Asunción	Asunción	PY	America/Asuncion	-25.29	-57.65
+Lima	Lima	PE	America/Lima	-12.04	-77.03
+Manila	Manila	PH	Asia/Manila	14.60	120.98
+Warsaw	Varsovia	PL	Europe/Warsaw	52.23	21.01
+Lisbon	Lisboa	PT	Europe/Lisbon	38.73	-9.15
+Doha	Doha	QA	Asia/Qatar	25.29	51.53
+Bucharest	Bucarest	RO	Europe/Bucharest	44.43	26.11
+Moscow	Moscú	RU	Europe/Moscow	55.75	37.62
+Kigali	Kigali	RW	Africa/Kigali	-1.95	30.06
+Basseterre	Basseterre	KN	America/St_Kitts	17.30	-62.72
+Castries	Castries	LC	America/St_Lucia	14.00	-61.01
+Kingstown	Kingstown	VC	America/St_Vincent	13.16	-61.23
+Apia	Apia	WS	Pacific/Apia	-13.83	-171.77
+San Marino	San Marino	SM	Europe/San_Marino	43.94	12.45
+São Tomé	Santo Tomé	ST	Africa/Sao_Tome	0.34	6.73
+Riyadh	Riad	SA	Asia/Riyadh	24.69	46.72
+Dakar	Dakar	SN	Africa/Dakar	14.69	-17.44
+Belgrade	Belgrado	RS	Europe/Belgrade	44.80	20.47
+Victoria	Victoria	SC	Indian/Mahe	-4.62	55.46
+Freetown	Freetown	SL	Africa/Freetown	8.49	-13.24
+Singapore	Singapur	SG	Asia/Singapore	1.29	103.85
+Bratislava	Bratislava	SK	Europe/Bratislava	48.15	17.11
+Ljubljana	Liubliana	SI	Europe/Ljubljana	46.05	14.51
+Honiara	Honiara	SB	Pacific/Guadalcanal	-9.43	159.95
+Mogadishu	Mogadiscio	SO	Africa/Mogadishu	2.04	45.34
+Pretoria	Pretoria	ZA	Africa/Johannesburg	-25.74	28.19
+Seoul	Seúl	KR	Asia/Seoul	37.57	126.98
+Juba	Yuba	SS	Africa/Juba	4.85	31.58
+Madrid	Madrid	ES	Europe/Madrid	40.42	-3.70
+Colombo	Colombo	LK	Asia/Colombo	6.94	79.85
+Khartoum	Jartum	SD	Africa/Khartoum	15.55	32.53
+Paramaribo	Paramaribo	SR	America/Paramaribo	5.87	-55.17
+Stockholm	Estocolmo	SE	Europe/Stockholm	59.33	18.07
+Bern	Berna	CH	Europe/Zurich	46.95	7.45
+Damascus	Damasco	SY	Asia/Damascus	33.51	36.29
+Taipei	Taipéi	TW	Asia/Taipei	25.05	121.53
+Dushanbe	Dusambé	TJ	Asia/Dushanbe	38.54	68.78
+Dodoma	Dodoma	TZ	Africa/Dar_es_Salaam	-6.17	35.74
+Bangkok	Bangkok	TH	Asia/Bangkok	13.75	100.50
+Dili	Dili	TL	Asia/Dili	-8.56	125.57
+Lomé	Lomé	TG	Africa/Lome	6.13	1.22
+Nuku'alofa	Nukualofa	TO	Pacific/Tongatapu	-21.14	-175.20
+Port of Spain	Puerto España	TT	America/Port_of_Spain	10.67	-61.52
+Tunis	Túnez	TN	Africa/Tunis	36.82	10.17
+Ankara	Ankara	TR	Europe/Istanbul	39.92	32.85
+Ashgabat	Asjabad	TM	Asia/Ashgabat	37.95	58.38
+Funafuti	Funafuti	TV	Pacific/Funafuti	-8.52	179.19
+Kampala	Kampala	UG	Africa/Kampala	0.32	32.58
+Kyiv	Kiev	UA	Europe/Kiev	50.45	30.52
+Abu Dhabi	Abu Dabi	AE	Asia/Dubai	24.45	54.40
+London	Londres	GB	Europe/London	51.51	-0.13
+Washington DC	Washington D. C.	US	America/New_York	38.90	-77.04
+Montevideo	Montevideo	UY	America/Montevideo	-34.90	-56.19
+Tashkent	Taskent	UZ	Asia/Tashkent	41.26	69.22
+Port Vila	Port Vila	VU	Pacific/Efate	-17.74	168.31
+Vatican City	Ciudad del Vaticano	VA	Europe/Vatican	41.90	12.45
+Caracas	Caracas	VE	America/Caracas	10.49	-66.88
+Hanoi	Hanói	VN	Asia/Ho_Chi_Minh	21.02	105.84
+Sanaa	Saná	YE	Asia/Aden	15.35	44.21
+Lusaka	Lusaka	ZM	Africa/Lusaka	-15.41	28.29
+Harare	Harare	ZW	Africa/Harare	-17.83	31.05
+Hong Kong	Hong Kong	HK	Asia/Hong_Kong	22.28	114.17
+Macau	Macao	MO	Asia/Macau	22.20	113.55
+San Juan	San Juan	PR	America/Puerto_Rico	18.47	-66.11
+Nuuk	Nuuk	GL	America/Nuuk	64.18	-51.72
+Papeete	Papeete	PF	Pacific/Tahiti	-17.53	-149.57
+Noumea	Numea	NC	Pacific/Noumea	-22.27	166.45
+Hamilton	Hamilton	BM	Atlantic/Bermuda	32.29	-64.78
+Guam	Guam	GU	Pacific/Guam	13.48	144.75
+#
+# SECTION 2: Americas and Oceania (US, Canada, Mexico, Brazil, Russia, Australia first)
+Washington	Washington	US	America/New_York	38.90	-77.04
+New York	Nueva York	US	America/New_York	40.71	-74.01
+Los Angeles	Los Ángeles	US	America/Los_Angeles	34.05	-118.24
+Chicago	Chicago	US	America/Chicago	41.85	-87.65
+Houston	Houston	US	America/Chicago	29.76	-95.36
+Phoenix	Phoenix	US	America/Phoenix	33.45	-112.07
+Philadelphia	Filadelfia	US	America/New_York	39.95	-75.16
+San Antonio	San Antonio	US	America/Chicago	29.42	-98.49
+San Diego	San Diego	US	America/Los_Angeles	32.72	-117.16
+Dallas	Dallas	US	America/Chicago	32.78	-96.81
+Austin	Austin	US	America/Chicago	30.27	-97.74
+Jacksonville	Jacksonville	US	America/New_York	30.33	-81.66
+Fort Worth	Fort Worth	US	America/Chicago	32.73	-97.32
+Columbus	Columbus	US	America/New_York	39.96	-83.00
+Charlotte	Charlotte	US	America/New_York	35.23	-80.84
+San Francisco	San Francisco	US	America/Los_Angeles	37.77	-122.42
+Indianapolis	Indianápolis	US	America/Indiana/Indianapolis	39.77	-86.16
+Seattle	Seattle	US	America/Los_Angeles	47.61	-122.33
+Denver	Denver	US	America/Denver	39.74	-104.98
+Boston	Boston	US	America/New_York	42.36	-71.06
+El Paso	El Paso	US	America/Denver	31.76	-106.49
+Nashville	Nashville	US	America/Chicago	36.17	-86.78
+Detroit	Detroit	US	America/Detroit	42.33	-83.05
+Oklahoma City	Oklahoma City	US	America/Chicago	35.47	-97.52
+Portland	Portland	US	America/Los_Angeles	45.52	-122.68
+Las Vegas	Las Vegas	US	America/Los_Angeles	36.17	-115.14
+Memphis	Memphis	US	America/Chicago	35.15	-90.05
+Louisville	Louisville	US	America/Kentucky/Louisville	38.25	-85.76
+Baltimore	Baltimore	US	America/New_York	39.29	-76.61
+Milwaukee	Milwaukee	US	America/Chicago	43.04	-87.91
+Albuquerque	Albuquerque	US	America/Denver	35.08	-106.65
+Tucson	Tucson	US	America/Phoenix	32.22	-110.93
+Fresno	Fresno	US	America/Los_Angeles	36.75	-119.77
+Sacramento	Sacramento	US	America/Los_Angeles	38.58	-121.49
+Kansas City	Kansas City	US	America/Chicago	39.10	-94.58
+Atlanta	Atlanta	US	America/New_York	33.75	-84.39
+Miami	Miami	US	America/New_York	25.77	-80.19
+Orlando	Orlando	US	America/New_York	28.54	-81.38
+Tampa	Tampa	US	America/New_York	27.95	-82.46
+New Orleans	Nueva Orleans	US	America/Chicago	29.95	-90.08
+Minneapolis	Mineápolis	US	America/Chicago	44.98	-93.26
+Cleveland	Cleveland	US	America/New_York	41.50	-81.70
+Pittsburgh	Pittsburgh	US	America/New_York	40.44	-80.00
+Cincinnati	Cincinnati	US	America/New_York	39.13	-84.51
+Saint Louis	San Luis de Misuri	US	America/Chicago	38.63	-90.20
+Salt Lake City	Salt Lake City	US	America/Denver	40.76	-111.89
+Honolulu	Honolulu	US	Pacific/Honolulu	21.31	-157.86
+Anchorage	Anchorage	US	America/Anchorage	61.22	-149.90
+Boise	Boise	US	America/Boise	43.61	-116.20
+Omaha	Omaha	US	America/Chicago	41.26	-95.94
+Raleigh	Raleigh	US	America/New_York	35.77	-78.64
+Buffalo	Búfalo	US	America/New_York	42.89	-78.88
+Richmond	Richmond	US	America/New_York	37.55	-77.46
+San Jose California	San José California	US	America/Los_Angeles	37.34	-121.89
+Oakland	Oakland	US	America/Los_Angeles	37.80	-122.27
+Toronto	Toronto	CA	America/Toronto	43.65	-79.38
+Montreal	Montreal	CA	America/Toronto	45.51	-73.59
+Vancouver	Vancouver	CA	America/Vancouver	49.25	-123.12
+Calgary	Calgary	CA	America/Edmonton	51.05	-114.09
+Edmonton	Edmonton	CA	America/Edmonton	53.55	-113.47
+Winnipeg	Winnipeg	CA	America/Winnipeg	49.88	-97.15
+Halifax	Halifax	CA	America/Halifax	44.64	-63.58
+Quebec City	Ciudad de Quebec	CA	America/Toronto	46.81	-71.21
+Regina	Regina	CA	America/Regina	50.45	-104.62
+Saskatoon	Saskatoon	CA	America/Regina	52.13	-106.67
+St. John's	San Juan de Terranova	CA	America/St_Johns	47.56	-52.71
+Hamilton Ontario	Hamilton Ontario	CA	America/Toronto	43.25	-79.85
+Whitehorse	Whitehorse	CA	America/Whitehorse	60.72	-135.05
+Yellowknife	Yellowknife	CA	America/Yellowknife	62.45	-114.37
+Iqaluit	Iqaluit	CA	America/Iqaluit	63.75	-68.52
+Fredericton	Fredericton	CA	America/Moncton	45.95	-66.67
+Charlottetown	Charlottetown	CA	America/Halifax	46.23	-63.13
+Guadalajara	Guadalajara	MX	America/Mexico_City	20.68	-103.35
+Monterrey	Monterrey	MX	America/Monterrey	25.68	-100.32
+Puebla	Puebla	MX	America/Mexico_City	19.05	-98.21
+Tijuana	Tijuana	MX	America/Tijuana	32.50	-117.00
+Mexicali	Mexicali	MX	America/Tijuana	32.63	-115.45
+Chihuahua	Chihuahua	MX	America/Chihuahua	28.64	-106.09
+Mérida	Mérida	MX	America/Merida	20.97	-89.62
+Cancún	Cancún	MX	America/Cancun	21.17	-86.85
+Playa del Carmen	Playa del Carmen	MX	America/Cancun	20.63	-87.08
+Cozumel	Cozumel	MX	America/Cancun	20.50	-86.94
+Acapulco	Acapulco	MX	America/Mexico_City	16.85	-99.91
+Veracruz	Veracruz	MX	America/Mexico_City	19.18	-96.14
+Querétaro	Querétaro	MX	America/Mexico_City	20.59	-100.39
+San Luis Potosí	San Luis Potosí	MX	America/Mexico_City	22.15	-100.97
+Toluca	Toluca	MX	America/Mexico_City	19.29	-99.65
+Aguascalientes	Aguascalientes	MX	America/Mexico_City	21.88	-102.28
+Hermosillo	Hermosillo	MX	America/Hermosillo	29.09	-110.97
+Culiacán	Culiacán	MX	America/Mazatlan	24.80	-107.39
+Mazatlán	Mazatlán	MX	America/Mazatlan	23.22	-106.42
+Oaxaca	Oaxaca	MX	America/Mexico_City	17.06	-96.73
+Morelia	Morelia	MX	America/Mexico_City	19.70	-101.18
+Saltillo	Saltillo	MX	America/Monterrey	25.43	-100.98
+Durango	Durango	MX	America/Monterrey	24.02	-104.66
+Villahermosa	Villahermosa	MX	America/Mexico_City	17.99	-92.94
+Tuxtla Gutiérrez	Tuxtla Gutiérrez	MX	America/Mexico_City	16.75	-93.12
+Puerto Vallarta	Puerto Vallarta	MX	America/Bahia_Banderas	20.62	-105.23
+León de los Aldama	León de los Aldama	MX	America/Mexico_City	21.12	-101.68
+São Paulo	São Paulo	BR	America/Sao_Paulo	-23.55	-46.64
+Rio de Janeiro	Río de Janeiro	BR	America/Sao_Paulo	-22.91	-43.18
+Salvador	Salvador de Bahía	BR	America/Bahia	-12.98	-38.49
+Fortaleza	Fortaleza	BR	America/Fortaleza	-3.72	-38.54
+Belo Horizonte	Belo Horizonte	BR	America/Sao_Paulo	-19.92	-43.94
+Manaus	Manaos	BR	America/Manaus	-3.10	-60.02
+Curitiba	Curitiba	BR	America/Sao_Paulo	-25.43	-49.27
+Recife	Recife	BR	America/Recife	-8.05	-34.88
+Porto Alegre	Porto Alegre	BR	America/Sao_Paulo	-30.03	-51.23
+Belém	Belém	BR	America/Belem	-1.46	-48.50
+Goiânia	Goiânia	BR	America/Sao_Paulo	-16.68	-49.25
+Campinas	Campinas	BR	America/Sao_Paulo	-22.91	-47.06
+São Luís	São Luís	BR	America/Fortaleza	-2.53	-44.30
+Maceió	Maceió	BR	America/Maceio	-9.67	-35.74
+Natal	Natal	BR	America/Fortaleza	-5.79	-35.21
+Campo Grande	Campo Grande	BR	America/Campo_Grande	-20.44	-54.65
+Cuiabá	Cuiabá	BR	America/Cuiaba	-15.60	-56.10
+Florianópolis	Florianópolis	BR	America/Sao_Paulo	-27.60	-48.55
+Porto Velho	Porto Velho	BR	America/Porto_Velho	-8.76	-63.90
+Rio Branco	Rio Branco	BR	America/Rio_Branco	-9.97	-67.81
+Boa Vista	Boa Vista	BR	America/Boa_Vista	2.82	-60.67
+Santos	Santos	BR	America/Sao_Paulo	-23.96	-46.33
+Saint Petersburg	San Petersburgo	RU	Europe/Moscow	59.94	30.31
+Novosibirsk	Novosibirsk	RU	Asia/Novosibirsk	55.02	82.93
+Yekaterinburg	Ekaterimburgo	RU	Asia/Yekaterinburg	56.86	60.62
+Kazan	Kazán	RU	Europe/Moscow	55.79	49.12
+Nizhny Novgorod	Nizhni Nóvgorod	RU	Europe/Moscow	56.33	44.00
+Chelyabinsk	Cheliábinsk	RU	Asia/Yekaterinburg	55.16	61.43
+Samara	Samara	RU	Europe/Samara	53.21	50.14
+Omsk	Omsk	RU	Asia/Omsk	54.99	73.37
+Rostov-on-Don	Rostov del Don	RU	Europe/Moscow	47.22	39.71
+Ufa	Ufá	RU	Asia/Yekaterinburg	54.74	55.97
+Krasnoyarsk	Krasnoyarsk	RU	Asia/Krasnoyarsk	56.04	92.93
+Voronezh	Vorónezh	RU	Europe/Moscow	51.67	39.19
+Volgograd	Volgogrado	RU	Europe/Volgograd	48.71	44.50
+Vladivostok	Vladivostok	RU	Asia/Vladivostok	43.11	131.87
+Irkutsk	Irkutsk	RU	Asia/Irkutsk	52.30	104.29
+Yakutsk	Yakutsk	RU	Asia/Yakutsk	62.03	129.72
+Magadan	Magadán	RU	Asia/Magadan	59.56	150.80
+Petropavlovsk-Kamchatsky	Petropávlovsk-Kamchatski	RU	Asia/Kamchatka	53.06	158.63
+Kaliningrad	Kaliningrado	RU	Europe/Kaliningrad	54.71	20.51
+Sochi	Sochi	RU	Europe/Moscow	43.60	39.72
+Murmansk	Múrmansk	RU	Europe/Moscow	68.97	33.10
+Sydney	Sídney	AU	Australia/Sydney	-33.87	151.21
+Melbourne	Melbourne	AU	Australia/Melbourne	-37.81	144.96
+Brisbane	Brisbane	AU	Australia/Brisbane	-27.47	153.03
+Perth	Perth	AU	Australia/Perth	-31.95	115.86
+Adelaide	Adelaida	AU	Australia/Adelaide	-34.93	138.60
+Gold Coast	Gold Coast	AU	Australia/Brisbane	-28.00	153.43
+Hobart	Hobart	AU	Australia/Hobart	-42.88	147.33
+Darwin	Darwin	AU	Australia/Darwin	-12.46	130.84
+Cairns	Cairns	AU	Australia/Brisbane	-16.92	145.77
+Alice Springs	Alice Springs	AU	Australia/Darwin	-23.70	133.88
+Auckland	Auckland	NZ	Pacific/Auckland	-36.85	174.76
+Christchurch	Christchurch	NZ	Pacific/Auckland	-43.53	172.63
+Queenstown	Queenstown	NZ	Pacific/Auckland	-45.03	168.66
+Sucre	Sucre	BO	America/La_Paz	-19.03	-65.26
+Santa Cruz de la Sierra	Santa Cruz de la Sierra	BO	America/La_Paz	-17.79	-63.18
+Cochabamba	Cochabamba	BO	America/La_Paz	-17.38	-66.16
+Rosario	Rosario	AR	America/Argentina/Buenos_Aires	-32.95	-60.64
+Córdoba Argentina	Córdoba Argentina	AR	America/Argentina/Cordoba	-31.41	-64.19
+Mendoza	Mendoza	AR	America/Argentina/Mendoza	-32.89	-68.85
+La Plata	La Plata	AR	America/Argentina/Buenos_Aires	-34.92	-57.95
+Tucumán	Tucumán	AR	America/Argentina/Tucuman	-26.82	-65.21
+Salta	Salta	AR	America/Argentina/Salta	-24.81	-65.42
+Mar del Plata	Mar del Plata	AR	America/Argentina/Buenos_Aires	-38.00	-57.56
+Ushuaia	Ushuaia	AR	America/Argentina/Ushuaia	-54.81	-68.32
+Neuquén	Neuquén	AR	America/Argentina/Buenos_Aires	-38.95	-68.06
+Valparaíso	Valparaíso	CL	America/Santiago	-33.04	-71.63
+Concepción	Concepción	CL	America/Santiago	-36.83	-73.05
+Antofagasta	Antofagasta	CL	America/Santiago	-23.65	-70.40
+Punta Arenas	Punta Arenas	CL	America/Punta_Arenas	-53.16	-70.91
+Easter Island	Isla de Pascua	CL	Pacific/Easter	-27.15	-109.42
+Arequipa	Arequipa	PE	America/Lima	-16.40	-71.54
+Cusco	Cusco	PE	America/Lima	-13.53	-71.97
+Trujillo	Trujillo	PE	America/Lima	-8.12	-79.03
+Iquitos	Iquitos	PE	America/Lima	-3.75	-73.25
+Medellín	Medellín	CO	America/Bogota	6.25	-75.57
+Cali	Cali	CO	America/Bogota	3.43	-76.52
+Barranquilla	Barranquilla	CO	America/Bogota	10.97	-74.78
+Cartagena	Cartagena de Indias	CO	America/Bogota	10.40	-75.49
+Bucaramanga	Bucaramanga	CO	America/Bogota	7.12	-73.12
+Maracaibo	Maracaibo	VE	America/Caracas	10.64	-71.61
+Valencia Venezuela	Valencia Venezuela	VE	America/Caracas	10.16	-68.00
+Barquisimeto	Barquisimeto	VE	America/Caracas	10.06	-69.36
+Guayaquil	Guayaquil	EC	America/Guayaquil	-2.20	-79.89
+Cuenca Ecuador	Cuenca Ecuador	EC	America/Guayaquil	-2.90	-79.00
+Galapagos	Galápagos	EC	Pacific/Galapagos	-0.74	-90.31
+Ciudad del Este	Ciudad del Este	PY	America/Asuncion	-25.50	-54.65
+Punta del Este	Punta del Este	UY	America/Montevideo	-34.95	-54.93
+Santiago de Cuba	Santiago de Cuba	CU	America/Havana	20.02	-75.82
+Quetzaltenango	Quetzaltenango	GT	America/Guatemala	14.84	-91.52
+San Pedro Sula	San Pedro Sula	HN	America/Tegucigalpa	15.51	-88.03
+Colón	Colón	PA	America/Panama	9.36	-79.90
+Santiago de los Caballeros	Santiago de los Caballeros	DO	America/Santo_Domingo	19.45	-70.69
+Punta Cana	Punta Cana	DO	America/Santo_Domingo	18.58	-68.40
+Ponce	Ponce	PR	America/Puerto_Rico	18.01	-66.62
+Montego Bay	Montego Bay	JM	America/Jamaica	18.47	-77.92
+#
+# SECTION 3: Spain, Europe, Asia, Africa
+A Coruña	La Coruña	ES	Europe/Madrid	43.37	-8.40
+Vitoria-Gasteiz	Vitoria	ES	Europe/Madrid	42.85	-2.67
+Albacete	Albacete	ES	Europe/Madrid	38.99	-1.86
+Alicante	Alicante	ES	Europe/Madrid	38.35	-0.48
+Almería	Almería	ES	Europe/Madrid	36.84	-2.46
+Oviedo	Oviedo	ES	Europe/Madrid	43.36	-5.84
+Ávila	Ávila	ES	Europe/Madrid	40.66	-4.70
+Badajoz	Badajoz	ES	Europe/Madrid	38.88	-6.97
+Barcelona	Barcelona	ES	Europe/Madrid	41.39	2.16
+Bilbao	Bilbao	ES	Europe/Madrid	43.26	-2.93
+Burgos	Burgos	ES	Europe/Madrid	42.34	-3.70
+Cáceres	Cáceres	ES	Europe/Madrid	39.48	-6.37
+Cádiz	Cádiz	ES	Europe/Madrid	36.53	-6.29
+Santander	Santander	ES	Europe/Madrid	43.47	-3.80
+Castellón de la Plana	Castellón de la Plana	ES	Europe/Madrid	39.99	-0.05
+Ciudad Real	Ciudad Real	ES	Europe/Madrid	38.99	-3.93
+Córdoba	Córdoba	ES	Europe/Madrid	37.89	-4.77
+Cuenca	Cuenca	ES	Europe/Madrid	40.07	-2.13
+Girona	Gerona	ES	Europe/Madrid	41.98	2.82
+Granada	Granada	ES	Europe/Madrid	37.19	-3.61
+Guadalajara Spain	Guadalajara España	ES	Europe/Madrid	40.63	-3.16
+San Sebastián	Donostia	ES	Europe/Madrid	43.31	-1.97
+Huelva	Huelva	ES	Europe/Madrid	37.27	-6.94
+Huesca	Huesca	ES	Europe/Madrid	42.14	-0.41
+Jaén	Jaén	ES	Europe/Madrid	37.77	-3.79
+Logroño	Logroño	ES	Europe/Madrid	42.47	-2.45
+León	León	ES	Europe/Madrid	42.60	-5.57
+Lleida	Lérida	ES	Europe/Madrid	41.62	0.62
+Lugo	Lugo	ES	Europe/Madrid	43.01	-7.56
+Málaga	Málaga	ES	Europe/Madrid	36.72	-4.42
+Murcia	Murcia	ES	Europe/Madrid	37.99	-1.13
+Pamplona	Pamplona	ES	Europe/Madrid	42.82	-1.64
+Ourense	Orense	ES	Europe/Madrid	42.34	-7.86
+Palencia	Palencia	ES	Europe/Madrid	42.01	-4.52
+Palma de Mallorca	Palma	ES	Europe/Madrid	39.57	2.65
+Pontevedra	Pontevedra	ES	Europe/Madrid	42.43	-8.64
+Salamanca	Salamanca	ES	Europe/Madrid	40.43	-3.68
+Segovia	Segovia	ES	Europe/Madrid	40.95	-4.12
+Seville	Sevilla	ES	Europe/Madrid	37.38	-5.97
+Soria	Soria	ES	Europe/Madrid	41.76	-2.47
+Tarragona	Tarragona	ES	Europe/Madrid	41.12	1.25
+Teruel	Teruel	ES	Europe/Madrid	40.35	-1.11
+Toledo	Toledo	ES	Europe/Madrid	39.86	-4.02
+Valencia	Valencia	ES	Europe/Madrid	39.47	-0.38
+Valladolid	Valladolid	ES	Europe/Madrid	41.66	-4.72
+Zamora	Zamora	ES	Europe/Madrid	41.51	-5.74
+Zaragoza	Zaragoza	ES	Europe/Madrid	41.66	-0.88
+Las Palmas de Gran Canaria	Las Palmas	ES	Atlantic/Canary	28.10	-15.42
+Santa Cruz de Tenerife	Santa Cruz de Tenerife	ES	Atlantic/Canary	28.47	-16.25
+Ceuta	Ceuta	ES	Africa/Ceuta	35.89	-5.32
+Melilla	Melilla	ES	Africa/Ceuta	35.29	-2.94
+Santiago de Compostela	Santiago de Compostela	ES	Europe/Madrid	42.88	-8.55
+Ibiza	Ibiza	ES	Europe/Madrid	38.91	1.43
+Cartagena Spain	Cartagena España	ES	Europe/Madrid	37.60	-0.98
+Gijón	Gijón	ES	Europe/Madrid	43.54	-5.66
+Vigo	Vigo	ES	Europe/Madrid	42.23	-8.72
+Marbella	Marbella	ES	Europe/Madrid	36.52	-4.89
+Tenerife	Tenerife	ES	Atlantic/Canary	28.47	-16.25
+Canary Islands	Islas Canarias	ES	Atlantic/Canary	28.10	-15.42
+Canaries	Canarias	ES	Atlantic/Canary	28.10	-15.42
+Balearic Islands	Islas Baleares	ES	Europe/Madrid	39.57	2.65
+Balearics	Baleares	ES	Europe/Madrid	39.57	2.65
+Majorca	Mallorca	ES	Europe/Madrid	39.57	2.65
+Birmingham	Birmingham	GB	Europe/London	52.48	-1.90
+Manchester	Mánchester	GB	Europe/London	53.48	-2.24
+Glasgow	Glasgow	GB	Europe/London	55.87	-4.26
+Edinburgh	Edimburgo	GB	Europe/London	55.95	-3.20
+Liverpool	Liverpool	GB	Europe/London	53.41	-2.98
+Leeds	Leeds	GB	Europe/London	53.80	-1.55
+Bristol	Bristol	GB	Europe/London	51.46	-2.60
+Sheffield	Sheffield	GB	Europe/London	53.38	-1.47
+Cardiff	Cardiff	GB	Europe/London	51.48	-3.18
+Belfast	Belfast	GB	Europe/London	54.60	-5.93
+Newcastle	Newcastle	GB	Europe/London	54.97	-1.61
+Nottingham	Nottingham	GB	Europe/London	52.95	-1.15
+Oxford	Oxford	GB	Europe/London	51.75	-1.26
+Cambridge	Cambridge	GB	Europe/London	52.20	0.12
+Southampton	Southampton	GB	Europe/London	50.90	-1.40
+Aberdeen	Aberdeen	GB	Europe/London	57.14	-2.10
+Brighton	Brighton	GB	Europe/London	50.83	-0.14
+Cork	Cork	IE	Europe/Dublin	51.90	-8.47
+Galway	Galway	IE	Europe/Dublin	53.27	-9.05
+Marseille	Marsella	FR	Europe/Paris	43.30	5.38
+Lyon	Lyon	FR	Europe/Paris	45.75	4.85
+Toulouse	Toulouse	FR	Europe/Paris	43.60	1.44
+Nice	Niza	FR	Europe/Paris	43.70	7.27
+Nantes	Nantes	FR	Europe/Paris	47.22	-1.55
+Strasbourg	Estrasburgo	FR	Europe/Paris	48.58	7.75
+Montpellier	Montpellier	FR	Europe/Paris	43.61	3.88
+Bordeaux	Burdeos	FR	Europe/Paris	44.84	-0.58
+Lille	Lila	FR	Europe/Paris	50.63	3.06
+Rennes	Rennes	FR	Europe/Paris	48.11	-1.67
+Cannes	Cannes	FR	Europe/Paris	43.55	7.01
+Hamburg	Hamburgo	DE	Europe/Berlin	53.55	9.99
+Munich	Múnich	DE	Europe/Berlin	48.14	11.58
+Cologne	Colonia	DE	Europe/Berlin	50.93	6.95
+Frankfurt	Fráncfort	DE	Europe/Berlin	50.12	8.68
+Stuttgart	Stuttgart	DE	Europe/Berlin	48.78	9.18
+Düsseldorf	Düsseldorf	DE	Europe/Berlin	51.22	6.78
+Dortmund	Dortmund	DE	Europe/Berlin	51.51	7.47
+Essen	Essen	DE	Europe/Berlin	51.46	7.01
+Leipzig	Leipzig	DE	Europe/Berlin	51.34	12.37
+Dresden	Dresde	DE	Europe/Berlin	51.05	13.74
+Hanover	Hannover	DE	Europe/Berlin	52.37	9.73
+Nuremberg	Núremberg	DE	Europe/Berlin	49.45	11.08
+Bremen	Bremen	DE	Europe/Berlin	53.08	8.81
+Milan	Milán	IT	Europe/Rome	45.46	9.19
+Naples	Nápoles	IT	Europe/Rome	40.85	14.27
+Turin	Turín	IT	Europe/Rome	45.07	7.69
+Palermo	Palermo	IT	Europe/Rome	38.12	13.36
+Genoa	Génova	IT	Europe/Rome	44.40	8.94
+Bologna	Bolonia	IT	Europe/Rome	44.49	11.34
+Florence	Florencia	IT	Europe/Rome	43.78	11.25
+Venice	Venecia	IT	Europe/Rome	45.44	12.33
+Verona	Verona	IT	Europe/Rome	45.44	10.99
+Catania	Catania	IT	Europe/Rome	37.49	15.07
+Bari	Bari	IT	Europe/Rome	41.12	16.87
+Pisa	Pisa	IT	Europe/Rome	43.71	10.40
+Rotterdam	Róterdam	NL	Europe/Amsterdam	51.92	4.48
+The Hague	La Haya	NL	Europe/Amsterdam	52.08	4.30
+Utrecht	Utrecht	NL	Europe/Amsterdam	52.09	5.12
+Eindhoven	Eindhoven	NL	Europe/Amsterdam	51.44	5.48
+Antwerp	Amberes	BE	Europe/Brussels	51.22	4.40
+Ghent	Gante	BE	Europe/Brussels	51.05	3.72
+Bruges	Brujas	BE	Europe/Brussels	51.21	3.22
+Zurich	Zúrich	CH	Europe/Zurich	47.37	8.55
+Geneva	Ginebra	CH	Europe/Zurich	46.20	6.15
+Basel	Basilea	CH	Europe/Zurich	47.56	7.57
+Lausanne	Lausana	CH	Europe/Zurich	46.52	6.63
+Salzburg	Salzburgo	AT	Europe/Vienna	47.80	13.04
+Innsbruck	Innsbruck	AT	Europe/Vienna	47.26	11.39
+Graz	Graz	AT	Europe/Vienna	47.07	15.44
+Porto	Oporto	PT	Europe/Lisbon	41.15	-8.61
+Faro	Faro	PT	Europe/Lisbon	37.02	-7.93
+Funchal	Funchal	PT	Atlantic/Madeira	32.67	-16.93
+Ponta Delgada	Ponta Delgada	PT	Atlantic/Azores	37.74	-25.67
+Thessaloniki	Salónica	GR	Europe/Athens	40.64	22.93
+Heraklion	Heraclión	GR	Europe/Athens	35.33	25.14
+Krakow	Cracovia	PL	Europe/Warsaw	50.06	19.94
+Gdansk	Gdansk	PL	Europe/Warsaw	54.35	18.65
+Wroclaw	Breslavia	PL	Europe/Warsaw	51.10	17.03
+Poznan	Poznan	PL	Europe/Warsaw	52.41	16.93
+Lodz	Lodz	PL	Europe/Warsaw	51.77	19.47
+Brno	Brno	CZ	Europe/Prague	49.20	16.61
+Cluj-Napoca	Cluj-Napoca	RO	Europe/Bucharest	46.77	23.60
+Kharkiv	Járkov	UA	Europe/Kiev	49.98	36.25
+Odesa	Odesa	UA	Europe/Kiev	46.49	30.74
+Lviv	Leópolis	UA	Europe/Kiev	49.84	24.02
+Dnipro	Dnipró	UA	Europe/Kiev	48.47	35.04
+Istanbul	Estambul	TR	Europe/Istanbul	41.01	28.95
+Izmir	Esmirna	TR	Europe/Istanbul	38.41	27.14
+Antalya	Antalya	TR	Europe/Istanbul	36.91	30.70
+Gothenburg	Gotemburgo	SE	Europe/Stockholm	57.71	11.97
+Malmö	Malmö	SE	Europe/Stockholm	55.61	13.00
+Bergen	Bergen	NO	Europe/Oslo	60.39	5.32
+Aarhus	Aarhus	DK	Europe/Copenhagen	56.16	10.21
+Tampere	Tampere	FI	Europe/Helsinki	61.50	23.79
+Split	Split	HR	Europe/Zagreb	43.51	16.44
+Dubrovnik	Dubrovnik	HR	Europe/Zagreb	42.64	18.11
+Barcelona Venezuela	Barcelona Venezuela	VE	America/Caracas	10.14	-64.69
+Shanghai	Shanghái	CN	Asia/Shanghai	31.22	121.46
+Guangzhou	Cantón	CN	Asia/Shanghai	23.12	113.25
+Shenzhen	Shenzhen	CN	Asia/Shanghai	22.55	114.07
+Tianjin	Tianjin	CN	Asia/Shanghai	39.14	117.18
+Chongqing	Chongqing	CN	Asia/Shanghai	29.56	106.56
+Chengdu	Chengdú	CN	Asia/Shanghai	30.67	104.07
+Nanjing	Nankín	CN	Asia/Shanghai	32.06	118.78
+Wuhan	Wuhan	CN	Asia/Shanghai	30.58	114.27
+Xi'an	Xi'an	CN	Asia/Shanghai	34.26	108.93
+Hangzhou	Hangzhou	CN	Asia/Shanghai	30.29	120.16
+Shenyang	Shenyang	CN	Asia/Shanghai	41.79	123.43
+Harbin	Harbin	CN	Asia/Shanghai	45.75	126.65
+Qingdao	Qingdao	CN	Asia/Shanghai	36.06	120.38
+Dalian	Dalian	CN	Asia/Shanghai	38.91	121.60
+Jinan	Jinan	CN	Asia/Shanghai	36.67	117.00
+Zhengzhou	Zhengzhou	CN	Asia/Shanghai	34.76	113.65
+Changsha	Changsha	CN	Asia/Shanghai	28.20	112.97
+Kunming	Kunming	CN	Asia/Shanghai	25.04	102.72
+Foshan	Foshan	CN	Asia/Shanghai	23.03	113.13
+Dongguan	Dongguan	CN	Asia/Shanghai	23.02	113.75
+Suzhou	Suzhou	CN	Asia/Shanghai	31.30	120.60
+Ningbo	Ningbo	CN	Asia/Shanghai	29.88	121.55
+Hefei	Hefei	CN	Asia/Shanghai	31.86	117.28
+Fuzhou	Fuzhou	CN	Asia/Shanghai	26.06	119.31
+Xiamen	Xiamen	CN	Asia/Shanghai	24.48	118.08
+Nanchang	Nanchang	CN	Asia/Shanghai	28.68	115.85
+Lhasa	Lhasa	CN	Asia/Shanghai	29.65	91.10
+Urumqi	Urumqi	CN	Asia/Urumqi	43.80	87.60
+Kaohsiung	Kaohsiung	TW	Asia/Taipei	22.62	120.31
+Mumbai	Bombay	IN	Asia/Kolkata	19.07	72.88
+Delhi	Delhi	IN	Asia/Kolkata	28.65	77.23
+Kolkata	Calcuta	IN	Asia/Kolkata	22.56	88.36
+Bangalore	Bangalore	IN	Asia/Kolkata	12.97	77.59
+Chennai	Madrás	IN	Asia/Kolkata	13.09	80.28
+Hyderabad	Hyderabad	IN	Asia/Kolkata	17.38	78.46
+Ahmedabad	Ahmedabad	IN	Asia/Kolkata	23.03	72.59
+Pune	Pune	IN	Asia/Kolkata	18.52	73.86
+Surat	Surat	IN	Asia/Kolkata	21.20	72.83
+Jaipur	Jaipur	IN	Asia/Kolkata	26.92	75.79
+Lucknow	Lucknow	IN	Asia/Kolkata	26.84	80.92
+Kanpur	Kanpur	IN	Asia/Kolkata	26.47	80.35
+Nagpur	Nagpur	IN	Asia/Kolkata	21.15	79.08
+Indore	Indore	IN	Asia/Kolkata	22.72	75.83
+Bhopal	Bhopal	IN	Asia/Kolkata	23.25	77.40
+Patna	Patna	IN	Asia/Kolkata	25.59	85.14
+Kochi	Cochín	IN	Asia/Kolkata	9.94	76.26
+Goa	Goa	IN	Asia/Kolkata	15.39	73.81
+Karachi	Karachi	PK	Asia/Karachi	24.86	67.01
+Lahore	Lahore	PK	Asia/Karachi	31.56	74.35
+Faisalabad	Faisalabad	PK	Asia/Karachi	31.42	73.09
+Rawalpindi	Rawalpindi	PK	Asia/Karachi	33.60	73.05
+Peshawar	Peshawar	PK	Asia/Karachi	34.01	71.58
+Chittagong	Chittagong	BD	Asia/Dhaka	22.34	91.83
+Osaka	Osaka	JP	Asia/Tokyo	34.69	135.50
+Yokohama	Yokohama	JP	Asia/Tokyo	35.43	139.65
+Nagoya	Nagoya	JP	Asia/Tokyo	35.18	136.91
+Sapporo	Sapporo	JP	Asia/Tokyo	43.07	141.35
+Kobe	Kobe	JP	Asia/Tokyo	34.69	135.18
+Kyoto	Kioto	JP	Asia/Tokyo	35.02	135.75
+Fukuoka	Fukuoka	JP	Asia/Tokyo	33.60	130.42
+Hiroshima	Hiroshima	JP	Asia/Tokyo	34.40	132.45
+Sendai	Sendai	JP	Asia/Tokyo	38.27	140.87
+Kawasaki	Kawasaki	JP	Asia/Tokyo	35.52	139.72
+Naha	Naha	JP	Asia/Tokyo	26.21	127.68
+Busan	Busan	KR	Asia/Seoul	35.10	129.03
+Incheon	Incheon	KR	Asia/Seoul	37.46	126.71
+Daegu	Daegu	KR	Asia/Seoul	35.87	128.60
+Ho Chi Minh City	Ciudad Ho Chi Minh	VN	Asia/Ho_Chi_Minh	10.82	106.63
+Da Nang	Da Nang	VN	Asia/Ho_Chi_Minh	16.07	108.22
+Haiphong	Haiphong	VN	Asia/Ho_Chi_Minh	20.86	106.68
+Chiang Mai	Chiang Mai	TH	Asia/Bangkok	18.79	98.98
+Phuket	Phuket	TH	Asia/Bangkok	7.89	98.40
+Surabaya	Surabaya	ID	Asia/Jakarta	-7.25	112.75
+Bandung	Bandung	ID	Asia/Jakarta	-6.92	107.61
+Medan	Medán	ID	Asia/Jakarta	3.58	98.67
+Denpasar	Denpasar	ID	Asia/Makassar	-8.65	115.22
+Bali	Bali	ID	Asia/Makassar	-8.65	115.22
+Makassar	Makassar	ID	Asia/Makassar	-5.15	119.43
+Jayapura	Jayapura	ID	Asia/Jayapura	-2.53	140.72
+Cebu	Cebú	PH	Asia/Manila	10.32	123.89
+Davao	Davao	PH	Asia/Manila	7.07	125.61
+Quezon City	Quezon City	PH	Asia/Manila	14.65	121.05
+Penang	Penang	MY	Asia/Kuala_Lumpur	5.41	100.34
+Johor Bahru	Johor Bahru	MY	Asia/Kuala_Lumpur	1.47	103.76
+Yangon	Yangón	MM	Asia/Yangon	16.81	96.16
+Mashhad	Mashhad	IR	Asia/Tehran	36.30	59.61
+Isfahan	Isfahán	IR	Asia/Tehran	32.65	51.67
+Shiraz	Shiraz	IR	Asia/Tehran	29.61	52.53
+Basra	Basora	IQ	Asia/Baghdad	30.51	47.78
+Mosul	Mosul	IQ	Asia/Baghdad	36.34	43.12
+Jeddah	Yeda	SA	Asia/Riyadh	21.49	39.19
+Mecca	La Meca	SA	Asia/Riyadh	21.43	39.83
+Medina	Medina	SA	Asia/Riyadh	24.47	39.61
+Dammam	Dammam	SA	Asia/Riyadh	26.43	50.10
+Dubai	Dubái	AE	Asia/Dubai	25.08	55.31
+Sharjah	Sarja	AE	Asia/Dubai	25.33	55.41
+Tel Aviv	Tel Aviv	IL	Asia/Jerusalem	32.08	34.78
+Haifa	Haifa	IL	Asia/Jerusalem	32.81	35.00
+Aleppo	Alepo	SY	Asia/Damascus	36.20	37.16
+Almaty	Almaty	KZ	Asia/Almaty	43.25	76.91
+Samarkand	Samarcanda	UZ	Asia/Samarkand	39.65	66.96
+Kandahar	Kandahar	AF	Asia/Kabul	31.61	65.71
+Alexandria	Alejandría	EG	Africa/Cairo	31.20	29.92
+Giza	Guiza	EG	Africa/Cairo	30.01	31.21
+Luxor	Luxor	EG	Africa/Cairo	25.70	32.64
+Lagos	Lagos	NG	Africa/Lagos	6.45	3.39
+Kano	Kano	NG	Africa/Lagos	12.00	8.52
+Ibadan	Ibadán	NG	Africa/Lagos	7.38	3.91
+Port Harcourt	Port Harcourt	NG	Africa/Lagos	4.78	7.01
+Johannesburg	Johannesburgo	ZA	Africa/Johannesburg	-26.20	28.04
+Cape Town	Ciudad del Cabo	ZA	Africa/Johannesburg	-33.93	18.42
+Durban	Durban	ZA	Africa/Johannesburg	-29.86	31.03
+Casablanca	Casablanca	MA	Africa/Casablanca	33.59	-7.61
+Marrakesh	Marrakech	MA	Africa/Casablanca	31.63	-8.00
+Fez	Fez	MA	Africa/Casablanca	34.03	-5.00
+Tangier	Tánger	MA	Africa/Casablanca	35.77	-5.80
+Agadir	Agadir	MA	Africa/Casablanca	30.42	-9.60
+Oran	Orán	DZ	Africa/Algiers	35.70	-0.64
+Mombasa	Mombasa	KE	Africa/Nairobi	-4.05	39.66
+Dar es Salaam	Dar es Salaam	TZ	Africa/Dar_es_Salaam	-6.82	39.27
+Zanzibar	Zanzíbar	TZ	Africa/Dar_es_Salaam	-6.16	39.20
+Kumasi	Kumasi	GH	Africa/Accra	6.69	-1.62
+Abidjan	Abiyán	CI	Africa/Abidjan	5.35	-4.00
+Omdurman	Omdurmán	SD	Africa/Khartoum	15.64	32.48
+Lubumbashi	Lubumbashi	CD	Africa/Lubumbashi	-11.66	27.48
+Douala	Duala	CM	Africa/Douala	4.05	9.70
+Bulawayo	Bulawayo	ZW	Africa/Harare	-20.15	28.58
+Benghazi	Bengasi	LY	Africa/Tripoli	32.11	20.07
+Beira	Beira	MZ	Africa/Maputo	-19.84	34.84
