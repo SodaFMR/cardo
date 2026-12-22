@@ -109,9 +109,14 @@ Tried on 22 December 2026 against OpenAI's servers, without an account:
 - OpenAI accepts the request of an app without a developer account and shows its sign-in page, with `127.0.0.1` and any port.
 - It refuses an invented client, a return address that is not on `127.0.0.1`, an invented code and an invented token, with the errors that the pages describe.
 
+Tried on the same day on an emulator with Android 17 and Chrome 145:
+
+- "Continue with ChatGPT" opens OpenAI's own page over Cardo, and the page says "To continue to Cardo".
+- With a pretend OpenAI in its place, allowing the access brings the user back to Cardo by itself, and Cardo exchanges the code, checks who answered and shows the models of the account. Android asked for no permission.
+
 Not verified, because it needs a real account:
 
-- The page where the user allows Cardo to use the plan, and the return to Cardo in each browser.
+- The page where the user allows Cardo to use the plan, and the return to Cardo from browsers other than Chrome.
 - The exchange and the renewal of the tokens, and the end of the session.
 - Which plans OpenAI lets in. Its page names Plus and Pro.
 - The models of the plan, web search with the plan, and the errors at its limits.
