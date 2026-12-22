@@ -97,6 +97,7 @@ input:not([type=checkbox], [type=radio], [type=range], [type=color]), select, te
 input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px }
 input:is([type=checkbox], [type=radio], [type=range]):focus-visible { outline-offset: 2px }
 ::placeholder { color: var(--soft); opacity: 1 }
+input:placeholder-shown { text-overflow: ellipsis }
 textarea { min-height: 112px; resize: none; field-sizing: content; display: block }
 select {
   padding-right: 48px; background-repeat: no-repeat; background-position: right 18px center;

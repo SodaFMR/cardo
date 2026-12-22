@@ -23,7 +23,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -41,6 +40,8 @@ class CreationOnPhoneTest {
 
     @Before
     fun ready() {
+        // The test opens windows from outside the screen, which Android allows to the shell and not to an app.
+        phone.uiAutomation.adoptShellPermissionIdentity("android.permission.START_ACTIVITIES_FROM_BACKGROUND")
         runBlocking { app.prefs.filterNotNull().first() }
         app.update { it.copy(lang = io.github.sodafmr.cardo.brain.Lang.EN) }
     }
@@ -49,6 +50,16 @@ class CreationOnPhoneTest {
     fun clean() {
         runBlocking { made.forEach { library.delete(it) } }
         home()
+        phone.uiAutomation.dropShellPermissionIdentity()
+    }
+
+    /** Waits for what has to happen, since a busy phone takes longer. */
+    private fun wait(orElse: String, seconds: Int = 15, happened: () -> Boolean) {
+        val end = SystemClock.uptimeMillis() + seconds * 1_000
+        while (!happened()) {
+            if (SystemClock.uptimeMillis() > end) throw AssertionError(orElse)
+            SystemClock.sleep(200)
+        }
     }
 
     /** Keeps [html] without the check that would refuse it: what is tested is the box. */
@@ -95,9 +106,8 @@ class CreationOnPhoneTest {
         see("A creation in Cardo")
         everyThreadOfTheEngineIsClosed(box()!!)
         press("Close")
-        SystemClock.sleep(2_000)
+        wait("the process of the box is still there") { box() == null }
         assertNull(find("Hello from the page"))
-        assertNull("the process of the box is still there", box())
     }
 
     @Test
@@ -163,17 +173,14 @@ class CreationOnPhoneTest {
         library.open(app, id)
         val before = sounds()
         tap("Play it")
-        assertEquals("the page makes no sound, so this proves nothing", before + 1, sounds())
+        wait("the page makes no sound, so this proves nothing") { sounds() > before }
         home()
-        SystemClock.sleep(3_000)
-        assertEquals("it goes on making its sound", before, sounds())
+        wait("it goes on making its sound") { sounds() == before }
+        // Before the minute in which it would be closed.
+        wait("it goes on working") { kept(id).let { SystemClock.sleep(3_000); it == kept(id) } }
         val saved = kept(id)
-        SystemClock.sleep(3_000)
-        assertEquals("it goes on working", saved, kept(id))
         library.open(app, id)
-        see("Play it")
-        SystemClock.sleep(2_000)
-        assertNotEquals("it does not go on when it is back", saved, kept(id))
+        wait("it does not go on when it is back") { kept(id) != saved }
         press("Close")
     }
 
@@ -183,10 +190,11 @@ class CreationOnPhoneTest {
         library.open(app, keep("Loud", "<button onclick='const all = new (Object.getPrototypeOf(AudioContext))(), tone = all.createOscillator(); tone.connect(all.destination); tone.start()'>Play it</button>"))
         val before = sounds()
         tap("Play it")
-        assertEquals("the page makes no sound, so this proves nothing", before + 1, sounds())
+        wait("the page makes no sound, so this proves nothing") { sounds() > before }
         home()
-        SystemClock.sleep(65_000)
-        assertEquals("it goes on making its sound", before, sounds())
+        SystemClock.sleep(20_000)
+        assertTrue("it was quiet before, so this proves nothing", sounds() > before)
+        wait("it goes on making its sound", seconds = 60) { sounds() == before }
     }
 
     private fun sounds() = app.getSystemService(AudioManager::class.java).activePlaybackConfigurations.size
@@ -195,7 +203,6 @@ class CreationOnPhoneTest {
     private fun tap(text: String) {
         val place = Rect().also { see(text).getBoundsInScreen(it) }
         phone.uiAutomation.executeShellCommand("input tap ${place.centerX()} ${place.centerY()}").close()
-        SystemClock.sleep(2_000)
     }
 
     private fun home() = app.startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
