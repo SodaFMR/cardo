@@ -22,7 +22,7 @@ import io.github.sodafmr.cardo.ui.theme.CardoTextStyles
 import io.github.sodafmr.cardo.ui.theme.LocalReducedMotion
 
 /**
- * What Cardo says (20 sp, a softer lilac-tinted white), or a status line in Lilac when there is nothing to say yet
+ * What Cardo says (18 sp, a softer lilac-tinted white), or a status line in Lilac when there is nothing to say yet
  * ("Listening…", "Thinking…"). New text rises 8 dp and fades in; reduced motion only crossfades. It is a polite live
  * region, so TalkBack reads replies as they arrive.
  */

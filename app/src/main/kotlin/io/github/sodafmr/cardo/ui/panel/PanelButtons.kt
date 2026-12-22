@@ -40,10 +40,13 @@ import io.github.sodafmr.cardo.ui.icons.CardoIcons
 import io.github.sodafmr.cardo.ui.panel.cards.PanelPalette
 import io.github.sodafmr.cardo.ui.panel.cards.PanelType
 
-/** Size of the keyboard and close buttons that flank the flower. */
+/** Size of the round controls inside the type bar. */
 internal val ControlSize = 56.dp
 
-/** A round translucent control (keyboard, close, send): 56 dp by default, never under the 48 dp touch target. */
+/** Size of the keyboard and close buttons in the bottom corners: as small as a touch target may be. */
+internal val CornerControlSize = 48.dp
+
+/** A round control (keyboard, close, send) on an opaque fill: 56 dp by default, never under the 48 dp touch target. */
 @Composable
 internal fun CircleButton(
     icon: ImageVector,
@@ -161,8 +164,11 @@ private fun ActionButton(action: UiAction, labelAndIcon: Pair<String, ImageVecto
 private val PillShape = RoundedCornerShape(26.dp)
 private val TonalBrush = androidx.compose.ui.graphics.SolidColor(PanelPalette.Tonal)
 
-/** Keeps a row of controls clear of the bezel: the panel's side margin. */
-internal val PanelMargin = 20.dp
+/** Gap between the sheet (and the corner buttons) and the sides of the screen. */
+internal val SheetMargin = 12.dp
+
+/** Padding inside the sheet. */
+internal val SheetPadding = 16.dp
 
 /** Bottom inset of the round controls above the navigation bar. */
 internal val ControlBottomMargin = 20.dp

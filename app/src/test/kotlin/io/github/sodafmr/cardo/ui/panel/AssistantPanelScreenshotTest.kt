@@ -92,7 +92,7 @@ class AssistantPanelScreenshotTest {
     @Test
     fun phaseErrorWithoutReply() = phase(PanelUiState(PanelPhase.Error, transcript = "Call Pedro"), "error_no_reply")
 
-    /** blurBehind: the system blurs the app behind the window, so the scrim is a lighter tint. */
+    /** blurBehind: the system blurs the app behind the window, so the sheet is a lighter tint. */
     @Test
     fun blurBehind() {
         val sample = PanelSamples.samples(Lang.EN).getValue("Timer")
@@ -299,7 +299,7 @@ internal val LONG_BODY =
         "twenty minutes late. Please start without me and order the croquetas for the table. If it gets any worse " +
         "I'll grab a taxi from Méndez Álvaro. Sorry again, see you very soon, and save me a seat by the window!"
 
-/** A representative frame of each flower state: listening mid-word, thinking mid-wave, success after the seeds. */
+/** A representative frame of each flower state: listening mid-word, thinking mid-swirl, success with its seeds up. */
 internal fun frameFor(state: FlowerState): FlowerFrame = when (state) {
     FlowerState.Listening -> FlowerFrame(state, progress = 0.35f, level = 0.55f)
     FlowerState.Thinking -> FlowerFrame(state, progress = 0.4f, level = 0f)

@@ -39,7 +39,7 @@ fun PanelPhase.toFlower(): FlowerState = when (this) {
  * @param response Cardo's reply, card and buttons. Its [Response.lang] picks the language of the card and button labels.
  * @param typing opens the type bar (the keyboard button and [io.github.sodafmr.cardo.brain.schema.UiAction.Type] also
  *   open it locally).
- * @param blurBehind the window has real cross-window blur behind it, so the scrim is a lighter tint.
+ * @param blurBehind the window has real cross-window blur behind it, so the sheet is a lighter tint.
  * @param successPulse increment it when an action succeeded (timer set, message sent): each increment plays the
  *   flower's Success bloom once, and the flower then settles back to [phase]'s state. Pulses are counted from the value
  *   the panel first sees, so a count carried over from an earlier exchange does not replay.
@@ -55,7 +55,7 @@ data class PanelUiState(
 
 /** Test tags for the parts of the panel that tests find by structure rather than by text. */
 object PanelTags {
-    const val SCRIM = "panel_scrim"
+    const val OUTSIDE = "panel_outside"
     const val CONTENT = "panel_content"
     const val FLOWER = "panel_flower"
     const val TYPE_BAR = "panel_type_bar"

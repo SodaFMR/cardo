@@ -35,7 +35,7 @@ internal const val WORD_STAGGER_MS = 35L
 private const val MAX_STAGGERED_WORDS = 24
 
 /**
- * What the user said, in large type (28 sp, Petal White).
+ * What the user said, in small type (16 sp, Petal White).
  *
  * - As the transcript grows (streaming recognition), each new word fades in and rises 6 dp, 35 ms after the previous
  *   one. A revised word (the recognizer changing its mind) is a new word and appears the same way.

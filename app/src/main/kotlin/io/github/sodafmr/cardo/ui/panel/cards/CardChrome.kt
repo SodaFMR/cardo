@@ -73,7 +73,7 @@ import java.util.Locale
 val LocalPanelClock: ProvidableCompositionLocal<Clock> = staticCompositionLocalOf { Clock.systemDefaultZone() }
 
 /**
- * Panel colours, all on the always-dark panel. Contrast is measured against the card fill composited over the scrim
+ * Panel colours, all on the always-dark sheet. Contrast is measured against the card fill composited over the sheet
  * (about #1E1729): text ≥ 4.5:1, large numerals ≥ 3:1.
  */
 internal object PanelPalette {

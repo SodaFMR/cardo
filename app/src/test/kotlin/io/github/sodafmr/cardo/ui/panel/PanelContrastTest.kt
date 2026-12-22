@@ -10,25 +10,25 @@ import java.util.Locale
 import kotlin.math.pow
 
 /**
- * Every colour the panel writes text in, against the worst background it can land on: the scrim at its text-side
- * opacity over a white app, in both scrim modes (with blurBehind the blur is assumed missing, the worst case), and
- * the cards and buttons composited over that.
+ * Every colour the panel writes text in, against the worst background it can land on: the sheet over a white app, in
+ * both sheet tints (with blurBehind the blur is assumed missing, the worst case), the cards and buttons composited
+ * over that, and the round controls, which sit straight on the app.
  */
 class PanelContrastTest {
     private val white = Color.White
 
-    private fun scrim(blur: Boolean) = CardoColors.Night.copy(alpha = if (blur) ScrimTint.BLUR_PEAK else ScrimTint.PEAK).compositeOver(white)
+    private fun sheet(blur: Boolean) = CardoColors.Night.copy(alpha = if (blur) SheetTint.BLUR else SheetTint.SOLID).compositeOver(white)
 
-    private fun card(blur: Boolean) = PanelPalette.CardFill.compositeOver(scrim(blur))
+    private fun card(blur: Boolean) = PanelPalette.CardFill.compositeOver(sheet(blur))
 
     @Test
-    fun textOnTheScrim() = bothModes { blur ->
-        val bg = scrim(blur)
+    fun textOnTheSheet() = bothModes { blur ->
+        val bg = sheet(blur)
         listOf(
             "transcript" to PanelPalette.Transcript,
             "reply" to PanelPalette.Reply,
             "status line" to PanelPalette.Hint,
-        ).forEach { (name, fg) -> assertText("$name on scrim (blur=$blur)", fg, bg) }
+        ).forEach { (name, fg) -> assertText("$name on sheet (blur=$blur)", fg, bg) }
     }
 
     @Test
@@ -46,11 +46,13 @@ class PanelContrastTest {
 
     @Test
     fun textOnButtonsAndBubbles() = bothModes { blur ->
-        val bg = scrim(blur)
+        val bg = sheet(blur)
         // The primary gradient's two ends; anything between is darker than the lighter end.
         listOf(PanelPalette.Primary, Color(0xFF9A3FA6)).forEach { assertText("white on primary $it", PanelPalette.OnPrimary, it) }
         assertText("tonal button (blur=$blur)", PanelPalette.Text, PanelPalette.Tonal.compositeOver(bg))
-        assertText("round control icon (blur=$blur)", PanelPalette.Text, PanelPalette.ControlFill.compositeOver(bg))
+        assertText("round control icon", PanelPalette.Text, PanelPalette.ControlFill.compositeOver(white))
+        assertText("typed text", PanelPalette.Text, PanelPalette.CardFill.compositeOver(white))
+        assertText("type hint", PanelPalette.Secondary, PanelPalette.CardFill.compositeOver(white))
     }
 
     private fun bothModes(block: (Boolean) -> Unit) {

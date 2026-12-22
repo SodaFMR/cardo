@@ -47,8 +47,8 @@ val CardoTypography = Typography(
     labelSmall = style(11, 16, FontWeight.Medium, 0.5),
 )
 
-/** Panel text: what the user said (28 sp) and what Cardo answers (20 sp). */
+/** Panel text: what the user said (16 sp, small above the bloom) and what Cardo answers (18 sp). */
 object CardoTextStyles {
-    val Transcript: TextStyle = style(28, 36, FontWeight.SemiBold, -0.2)
-    val Reply: TextStyle = style(20, 28, FontWeight.Medium)
+    val Transcript: TextStyle = style(16, 22, FontWeight.Medium, 0.1)
+    val Reply: TextStyle = style(18, 26, FontWeight.Medium)
 }

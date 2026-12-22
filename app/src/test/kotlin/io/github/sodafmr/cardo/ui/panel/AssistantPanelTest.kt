@@ -165,10 +165,17 @@ class AssistantPanelTest {
     // --- dismissal ---------------------------------------------------------------------------------
 
     @Test
-    fun tappingTheScrimDismisses() {
+    fun tappingOutsideDismisses() {
         setPanel(result("Timer"))
-        rule.onNodeWithTag(PanelTags.SCRIM).performTouchInput { click(Offset(centerX, 120f)) }
+        rule.onNodeWithTag(PanelTags.OUTSIDE).performTouchInput { click(Offset(centerX, 120f)) }
         assertEquals(1, dismissed)
+    }
+
+    @Test
+    fun tappingTheBloomDoesNotDismiss() {
+        setPanel(result("Timer"))
+        rule.onNodeWithTag(PanelTags.FLOWER).performClick()
+        assertEquals(0, dismissed)
     }
 
     @Test
