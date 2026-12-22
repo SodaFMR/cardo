@@ -36,6 +36,30 @@ internal object Requests {
         Lang.ES to Regex("$ES_START(?:(?:que|lee|leeme|hay|hay algo|algo|ha|me ha|tengo)(?: \\w+){0,5} mi dot(?: \\w+){0,3})"),
     )
 
+    /** Where one thing ends and the next one begins. A dot inside "7.30" is not one of these. */
+    private val joint = Regex("[,;.!?]+(?:\\s+|$)|\\s+(?:and|then|also|plus|y|luego|después|despues|también|tambien|además|ademas)(?=\\s)", RegexOption.IGNORE_CASE)
+
+    /** The beginnings that are surely a command of the phone. "Remind me to buy bread and milk" has one, and "and call Ana" may be part of the reminder. */
+    private val step = mapOf(
+        Lang.EN to Regex(
+            "$EN_START(?:(?:set|start|create|make|add|schedule)(?: me)? (?:a|an|the|my|another) (?:\\w+ ){0,3}(?:alarm|timer|reminder|event|appointment|meeting)s?\\b.*|(?:remind|wake) me\\b.*|" +
+                "(?:put|add|save|write) .+ (?:in|on|to) (?:my|the) (?:calendar|diary|notes?|list|shopping list)|(?:give me directions|take me to|navigate to)\\b.*|another(?: one)? (?:for|at|in)\\b.*)",
+        ),
+        Lang.ES to Regex(
+            "$ES_START(?:(?:pon|ponme|programa|programame|crea|creame|anade|anademe|activa)(?: me)? (?:un|una|el|la|otro|otra) (?:\\w+ ){0,2}(?:alarma|temporizador|cuenta atras|recordatorio|evento|cita|reunion)\\b.*|" +
+                "(?:recuerdame|recuerdamelo|recuerdamela|avisame|despiertame)\\b.*|(?:ponlo|ponla|apuntalo|apuntala|anotalo|anotala|anadelo|anadela|metelo|metela|guardalo|guardala) en (?:mi|mis|el|la|las) (?:calendario|agenda|notas?|lista)\\b.*|" +
+                "(?:pon|apunta|anota|anade|mete) .+ en (?:mi|mis|el|la|las) (?:calendario|agenda|notas?|lista|lista de la compra)|(?:llevame a|dame indicaciones|guiame)\\b.*|otr[ao] (?:a las?|para|dentro de|en)\\b.*)",
+        ),
+    )
+
+    /** What comes after these is dictated, so an "and" in it says nothing. In second place they are one more thing to do, but not after a reminder: "remind me to call the bank and send the papers". */
+    private val dictation = mapOf(
+        Lang.EN to Regex("$EN_START(?:text|message|tell|send|write|e ?mail|mail|reply|answer|say|note|(?:take|make|create|add) a note|jot)\\b.*"),
+        Lang.ES to Regex("$ES_START(?:manda|mandale|envia|enviale|escribe|escribele|dile|di|responde|respondele|contesta|contestale|apunta|anota|toma nota|(?:crea|haz|anade|pon) una nota)\\b.*"),
+    )
+
+    private val reminder = Regex("\\b(?:remind me|recuerdame|avisame)\\b")
+
     /** Somebody would get a message, or a place would be looked up in the maps app. */
     private val towardsOthers = Regex(
         "\\b(?:message|messages|text|texts|sms|whatsapp|telegram|signal|e ?mails?|mail|send|reply|answer (?:him|her|them)|write to|tell (?:my|him|her|them)|let (?:him|her|them) know|directions|navigate|route|take me|way to|get to|" +
@@ -65,6 +89,15 @@ internal object Requests {
     fun isBuild(words: String, lang: Lang) = build.getValue(lang).matches(Fold.key(words))
 
     fun isScreen(words: String, lang: Lang) = screen.getValue(lang).matches(Fold.key(words))
+
+    /** Two or more things to do in one sentence. Cardo by itself does one, or takes the second for part of the first. */
+    fun isSeveral(words: String, lang: Lang): Boolean {
+        val parts = words.split(joint).map(Fold::key).filter { it.isNotEmpty() }
+        val step = step.getValue(lang)
+        val dictation = dictation.getValue(lang)
+        if (parts.size < 2 || (dictation.matches(parts[0]) && !step.matches(parts[0]))) return false
+        return parts.withIndex().count { (at, part) -> step.matches(part) || (at > 0 && dictation.matches(part) && !reminder.containsMatchIn(parts[at - 1])) } > 1
+    }
 
     fun isUndo(words: String) = undo.matches(Fold.key(words))
 

@@ -24,8 +24,11 @@ interface YourAi {
     /** The apps whose notifications are answers for the user. Cardo reads them aloud when asked, if it may see notifications. */
     val follows: Set<String>
 
-    /** Whether [words] are for the AI even if they sound like a command of the phone, as "build me a timer for my workouts". */
-    fun claims(words: String, lang: Lang): Boolean
+    /**
+     * Whether [words] are for the AI even if they sound like a command of the phone, as "build me a timer for my workouts"
+     * or "set an alarm for seven and remind me to call mum". With [onlyAnswers] there is nothing to press on its card.
+     */
+    fun claims(words: String, lang: Lang, onlyAnswers: Boolean): Boolean
 
     /** Answers [words] on the [stage] and returns when everything is said. Cancelling it ends the request too. */
     suspend fun answer(words: String, stage: Stage)

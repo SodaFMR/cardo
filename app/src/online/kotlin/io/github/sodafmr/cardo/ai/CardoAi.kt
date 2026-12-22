@@ -100,8 +100,8 @@ internal class CardoAi(private val app: CardoApp) : YourAi, TalkPhone {
 
     // ---- for the rest of Cardo -------------------------------------------------------------------------------------
 
-    override fun claims(words: String, lang: Lang): Boolean =
-        Requests.isScreen(words, lang) || (dotAddress != null && (Requests.isForTheDot(words, lang) || Requests.isFromTheDot(words, lang))) ||
+    override fun claims(words: String, lang: Lang, onlyAnswers: Boolean): Boolean =
+        Requests.isScreen(words, lang) || (!onlyAnswers && Requests.isSeveral(words, lang)) || (dotAddress != null && (Requests.isForTheDot(words, lang) || Requests.isFromTheDot(words, lang))) ||
             (workshop != null && (Requests.isBuild(words, lang) || (workshop.busy && Requests.isStop(words)) || (workshop.current != null && (Requests.isChange(words, lang) || Requests.isUndo(words)))))
 
     override suspend fun answer(words: String, stage: Stage) = talk.answer(words, stage)

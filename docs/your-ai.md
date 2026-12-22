@@ -22,6 +22,7 @@ One account is connected at a time. The screen says who charges before the user 
 - Commands stay on the phone, also in the middle of a conversation with the AI.
 - "What is a fjord", "the capital of France", the weather and exchange rates are answered as in "Online answers". If Wikipedia does not know, the question goes to the AI.
 - Other questions, such as "why do cats purr" or "what can I cook with eggs", go to the AI. Without an account Cardo would open them in the browser.
+- Several things to do in one sentence, such as "remind me to buy wine and set an alarm for seven", go to the AI, which puts them on one card. Cardo by itself does one thing at a time. With the phone locked or in the car they stay with Cardo. A message or a note that is being dictated does not count as several things.
 - "Search the web for cheap flights" opens the browser, because it asks for a search.
 - When Cardo is not sure of having understood a question, it asks "Shall I ask your AI?" and sends nothing until the user says yes.
 - Once the AI has answered, the next questions of that conversation go to it too, until the panel closes.

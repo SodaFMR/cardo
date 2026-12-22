@@ -270,8 +270,11 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
     /** Which words are always for the user's own AI; null when there is none to ask. */
     private fun external(lang: Lang): ((String) -> Boolean)? {
         val ai = app.yourAi?.takeIf { app.choices.mode == NetMode.YOUR_AI && it.connected.value } ?: return null
-        return { words -> ai.claims(words, lang) }
+        return { words -> ai.claims(words, lang, nobodyLooks) }
     }
+
+    /** The phone is locked, its screen is off or its owner drives. */
+    private val nobodyLooks get() = keyguard.isKeyguardLocked || app.car.isOpen || !app.getSystemService(PowerManager::class.java).isInteractive
 
     private fun ringing(): Ringing? = when {
         ClockCore.get(app).ringing.value.isNotEmpty() -> Ringing.ALARM
@@ -393,7 +396,7 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
 
     private inner class StageOf(private val prefs: CardoPrefs) : Stage {
         override val lang get() = prefs.lang
-        override val onlyAnswers get() = keyguard.isKeyguardLocked || app.car.isOpen || !app.getSystemService(PowerManager::class.java).isInteractive
+        override val onlyAnswers get() = nobodyLooks
         override val aloud get() = aloud(prefs)
 
         override fun show(extra: PanelExtra) = state.update { it.copy(extra = extra, response = null, canUndo = false) }
