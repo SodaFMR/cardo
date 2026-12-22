@@ -293,6 +293,21 @@ class ResponseWriterTest {
     }
 
     @Test
+    fun `a setting Cardo could switch says its new state instead of opening settings`() {
+        val command = OpenPanel(SettingPanel.AIRPLANE, Toggle.ON)
+        assertEquals("Airplane mode is on.", writer.done(Outcome.PanelOpened(SettingPanel.AIRPLANE, switched = true), Lang.EN, command).speech)
+        assertEquals("Ahorro de batería desactivado.", writer.done(Outcome.PanelOpened(SettingPanel.BATTERY_SAVER, switched = false), Lang.ES).speech)
+        assertEquals("I can't switch that myself, so here are the airplane mode settings.", writer.done(Outcome.PanelOpened(SettingPanel.AIRPLANE), Lang.EN, command).speech)
+    }
+
+    @Test
+    fun `an alarm nobody would hear says so`() {
+        val o = alarmSet(LocalTime.of(7, 0), today.plusDays(1), Recurrence(emptySet()), null).copy(silent = true)
+        assertEquals("Alarm set for tomorrow at 7:00 AM. Your alarm volume is at zero, so you won't hear it.", writer.done(o, Lang.EN).speech)
+        assertEquals("Alarma puesta para mañana a las 7:00. Tienes el volumen de las alarmas a cero, así que no la vas a oír.", writer.done(o, Lang.ES).speech)
+    }
+
+    @Test
     fun `timer set copy and card`() {
         val r = writer.done(timerSet(Duration.ofMinutes(10), null), Lang.ES)
         assertEquals("Temporizador de 10 minutos en marcha.", r.speech)
@@ -587,6 +602,13 @@ class ResponseWriterTest {
         val r = writer.confirm(SetTimer(Duration.ofMinutes(5), null), null, Lang.EN)
         assertEquals("Do you want to set a timer?", r.display)
         assertEquals("¿Quieres poner un temporizador?", writer.confirm(SetTimer(Duration.ofMinutes(5), null), null, Lang.ES).display)
+        assertEquals(listOf(UiAction.Confirm, UiAction.CancelAction), r.buttons)
+    }
+
+    @Test
+    fun `confirm a question Cardo cannot answer offline names the app it would open`() {
+        val r = writer.confirm(AskFact("Marie Curie", FactAspect.entries.first(), "who was Marie Curie"), Outcome.HandedOff("Firefox", "Marie Curie"), Lang.EN)
+        assertEquals("I can't answer that without a connection. Should I open Firefox?", r.display)
         assertEquals(listOf(UiAction.Confirm, UiAction.CancelAction), r.buttons)
     }
 
