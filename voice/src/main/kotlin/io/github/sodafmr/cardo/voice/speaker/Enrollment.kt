@@ -50,7 +50,7 @@ class Enrollment(
 ) {
     private class Voiceprint(val phrase: FloatArray, val sentence: FloatArray)
 
-    val phrases: List<String> = PHRASES.getValue(language)
+    val phrases: List<String> = phrases(language)
     private val accepted = arrayOfNulls<Voiceprint>(phrases.size)
     private val skipped = BooleanArray(phrases.size)
     private var failures = 0
@@ -194,6 +194,9 @@ class Enrollment(
                 "Oye Cardo, pon música",
             ),
         )
+
+        /** What to say, in order: the wake phrase alone, and then with a command. */
+        fun phrases(language: VoiceLanguage): List<String> = PHRASES.getValue(language)
 
         private fun words(text: String) =
             WORD.findAll(MARKS.replace(Normalizer.normalize(text.lowercase(), Normalizer.Form.NFD), "")).map { it.value }.toList()

@@ -4,6 +4,7 @@ import android.media.AudioAttributes
 import android.media.AudioDeviceInfo
 import android.media.AudioFormat
 import android.media.AudioTrack
+import android.media.PlaybackParams
 import io.github.sodafmr.cardo.voice.audio.levelOf
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -38,6 +39,10 @@ class SpeakingVoice(private val dispatcher: CoroutineDispatcher, private val loa
     /** Where to play, for example the car. Null lets the system choose. Applies from the next [speak]. */
     @Volatile
     var outputDevice: AudioDeviceInfo? = null
+
+    /** How fast to speak, without changing the pitch. 1 is the voice as it is. Applies from the next [speak]. */
+    @Volatile
+    var speed: Float = 1f
 
     private val turnLock = Any()
     private var turn = 0
@@ -144,6 +149,7 @@ class SpeakingVoice(private val dispatcher: CoroutineDispatcher, private val loa
                 // Start with the first piece instead of waiting for a full buffer.
                 setStartThresholdInFrames(rate / 10)
                 outputDevice?.let { setPreferredDevice(it) }
+                speed.takeIf { it != 1f }?.let { playbackParams = PlaybackParams().allowDefaults().setSpeed(it) }
             }
     }
 
