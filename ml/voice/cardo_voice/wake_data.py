@@ -53,17 +53,17 @@ LATIN = ("es_ES-davefx", "es_MX-ald", "eu_ES-antton", "eu_ES-maider", "it_IT-pao
          "ro_RO-mihai")
 COUNTS = {  # clips per voice: phrase, phrase + command, bare, bare + command, near misses
     "pocket": (4, 4, 2, 2, 4), "latin": (4, 3, 2, 2, 4), "accent": (2, 2, 1, 1, 3),
-    "piper": (3, 2, 1, 1, 4), "kokoro": (10, 8, 3, 3, 12), "heldout": (0, 1, 0, 0, 0),
+    "piper": (3, 2, 1, 1, 4), "kokoro": (10, 8, 3, 3, 12), "heldout": (0, 1, 0, 0, 0), "names": (0, 0, 0, 0, 8),
 }
 
 
-def script(lang: str, counts: tuple[int, ...], rng: np.random.Generator) -> list[tuple[str, str]]:
+def script(lang: str, engine: str, rng: np.random.Generator) -> list[tuple[str, str]]:
     """(kind, text) pairs for one voice."""
     commands = [c for c in synth.read_lines(DATA / "commands" / f"{lang}.txt") if len(c.split()) <= 6]
-    near = synth.read_lines(DATA / "wake" / f"near_{lang}.txt")
+    near = synth.read_lines(DATA / "wake" / f"{'names' if engine == 'names' else 'near'}_{lang}.txt")
     pick = lambda xs, n: [xs[i] for i in rng.choice(len(xs), n, replace=n > len(xs))]  # noqa: E731
     lower = lambda c: c[0].lower() + c[1:]  # noqa: E731
-    phrase, phrase_cmd, bare, bare_cmd, misses = counts
+    phrase, phrase_cmd, bare, bare_cmd, misses = COUNTS[engine]
     return ([("phrase", t) for t in pick(PHRASE_SPELLINGS[lang], phrase)]
             + [("phrase_cmd", f"{PHRASE[lang]}, {lower(c)}") for c in pick(commands, phrase_cmd)]
             + [("bare", t) for t in pick(BARE_SPELLINGS, bare)]
@@ -101,6 +101,9 @@ def jobs() -> list[tuple[str, str, str, synth.Speaker | Path]]:
         pitch, speed = synth.GRID[k % len(synth.GRID)]
         for name in LATIN:
             out.append((f"train-es-latin_{name}_{k}", "latin", "es", synth.Speaker(f"hf-piper-{name}-medium", 0, "es", name, pitch, speed)))
+    # The names that sound most like the phrase, from every voice that is quick to render.
+    out += [(name.replace(f"-{lang}-", f"-{lang}-names_"), "names", lang, who) for name, engine, lang, who in out
+            if engine in ("latin", "kokoro", "piper")]
     return out
 
 
@@ -122,13 +125,13 @@ def run(part: int, parts: int, engines: list[str], langs: list[str]) -> None:
     piper, folder = None, None
     for n, (name, engine, lang, who) in enumerate(todo, 1):
         rng = np.random.default_rng(synth.seed_for("wake", name))
-        lines = script(lang, COUNTS[engine], rng)
+        lines = script(lang, engine, rng)
         if engine == "pocket":
             if pocket_lang != lang:
                 pocket, pocket_lang = PocketTts(OUT_DIR / "models" / POCKET[lang], threads=THREADS, seed=part), lang
             state = pocket.voice(reference(who))
             clips = [synth.trim_silence(synth._resample(pocket.say(text, state), pocket.sample_rate, 0.0)) for _, text in lines]
-        elif engine in ("latin", "accent"):
+        elif who.voice.startswith(("hf-piper", "vits-piper")):
             if folder != who.voice:
                 piper, folder = Piper(OUT_DIR / "models" / who.voice, who.sid, THREADS, whole=True), who.voice
             if piper.sid:

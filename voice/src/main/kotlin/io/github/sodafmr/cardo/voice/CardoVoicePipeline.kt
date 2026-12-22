@@ -77,6 +77,9 @@ class CardoVoicePipeline(
         var total = 0
         var silence = 0
         var firstSpeech = -1
+
+        /** Whether the words have had the wake phrase at some point. */
+        var confirmed = false
         var partial = ""
     }
 
@@ -287,8 +290,11 @@ class CardoVoicePipeline(
     }
 
     /** What [text] asks for, or null while the expected wake phrase is missing. A doubtful hit needs clearer words. */
-    private fun command(c: Capture, text: String): String? =
-        if (c.expectsPhrase) engines.wakeText.command(text, engines.wake.bareName, sure = c.shown) else text.trim()
+    private fun command(c: Capture, text: String): String? {
+        if (!c.expectsPhrase) return text.trim()
+        val limit = if (c.confirmed) WakeText.CONFIRMED else if (c.shown) WakeText.SURE else WakeText.UNSURE
+        return engines.wakeText.command(text, limit)?.also { c.confirmed = true }
+    }
 
     /** The user stopped talking. With words this is the command; with only the wake phrase, keep listening for one. */
     private fun end(c: Capture, cut: Boolean) {
@@ -331,7 +337,7 @@ class CardoVoicePipeline(
         /** The quick voice check hears this much audio before the hit. */
         internal const val WAKE_CHECK = SAMPLE_RATE * 12 / 10
         internal const val END_SILENCE = SAMPLE_RATE * 6 / 10
-        internal const val SPEECH_WAIT = SAMPLE_RATE * 4
+        internal const val SPEECH_WAIT = SAMPLE_RATE * 5
         internal const val LONGEST_COMMAND = SAMPLE_RATE * 15
         private const val DOUBT_LIMIT = SAMPLE_RATE * 2
         private const val CHECK_LIMIT = SAMPLE_RATE * 5

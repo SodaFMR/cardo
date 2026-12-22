@@ -1,7 +1,8 @@
 """Does a transcript start with something that sounds like the wake phrase? Twin of `WakeText.kt`.
 
 The recogniser rarely knows the word "Cardo". It writes "hey Carter", "oyecardo" or "hoy ecardo", so the beginning of the text is compared
-by sound: the edit distance between the letters, where similar sounds cost less.
+by sound: the edit distance between the letters, where similar sounds cost less. "Cardo" alone is 1 away from
+the phrase, so it passes too, with less room for mistakes.
 """
 from __future__ import annotations
 
@@ -10,10 +11,10 @@ import unicodedata
 from functools import lru_cache
 
 TARGET = {"en": ("heikardo", "eikardo"), "es": ("oiekardo", "oikardo")}
-NAME = ("kardo",)
 VOWELS = "aeiou"
 SIMILAR = ({"k", "g"}, {"t", "d"}, {"p", "b"}, {"r", "l"}, {"m", "n"}, {"s", "f"})
 LONGEST = 4
+OTHERS = {"karlos", "karla", "karmen", "karol", "karolina", "karen"}     # people the recogniser spells well, so it is not the phrase
 
 
 def sounds(word: str) -> str:
@@ -49,11 +50,14 @@ def distance(heard: str, target: str) -> float:
     return row[-1]
 
 
-def closest(text: str, lang: str, bare: bool) -> tuple[float, int]:
+def closest(text: str, lang: str) -> tuple[float, int]:
     """(distance of the best beginning, where it ends in `text`). The beginning is one to LONGEST whole words."""
     best, heard = (99.0, 0), ""
     for m in list(re.finditer(r"\w+", text))[:LONGEST]:
-        heard += sounds(m.group())
-        for target in TARGET[lang] + (NAME if bare else ()):
+        sound = sounds(m.group())
+        if sound in OTHERS:
+            break
+        heard += sound
+        for target in TARGET[lang]:
             best = min(best, (distance(heard, target), m.end()))
     return best

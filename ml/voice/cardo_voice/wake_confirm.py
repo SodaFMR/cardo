@@ -27,7 +27,8 @@ from .wake_text import closest
 from .wake_train import OUT, events, scores, test_items, when
 
 LOWEST = 0.2
-SURE, UNSURE = 2.0, 1.0         # how far the words may be from the phrase after a certain and after a possible hit
+# How far the words may be from the phrase after a certain hit, after a possible one, and once a shorter text had the phrase.
+SURE, UNSURE, CONFIRMED = 2.5, 2.0, 3.5
 
 
 @lru_cache(maxsize=2)
@@ -50,7 +51,7 @@ def read(lang: str, output: int) -> None:
             texts = []
             for k in range(8):
                 texts.append(rec.text(x[max(0, at - 16 * SR // 10): at + 3 * k * SR // 10])[0])
-                if closest(texts[-1], lang, output == 1)[0] <= UNSURE:
+                if closest(texts[-1], lang)[0] <= 1:        # clear enough for any limit
                     break
             said[key] = texts
             new += 1
@@ -69,7 +70,7 @@ def clean(lang: str) -> None:
             x = audio_of(r["path"])[SR:]
             phrase = np.concatenate([quiet, x[int(r["wake_start_s"] * SR):int(r["wake_end_s"] * SR)], quiet, quiet])
             texts = [rec.text(phrase)[0], rec.text(x)[0]]
-            good[r["base_id"]] = min(closest(t, lang, r["wake_text"] == "Cardo")[0] for t in texts) <= SURE
+            good[r["base_id"]] = min(closest(t, lang)[0] for t in texts) <= SURE
     (OUT / f"clean-{lang}.json").write_text(json.dumps(good))
     print(lang, sum(good.values()), "of", len(good), flush=True)
 
@@ -79,9 +80,14 @@ def table(lang: str, output: int, pairs: list[tuple[float, float]]) -> None:
     good = json.loads((OUT / f"clean-{lang}.json").read_text())
     print(f"{lang}: {sum(good.values())} of {len(good)} test phrases are understood without noise; the second value counts only those")
     text = PHRASE[lang] if output == 0 else "Cardo"
-    far = lambda path, row: min(closest(t, lang, output == 1)[0] for t in said[f"{path}@{row}"])  # noqa: E731
-    print(f"\n{lang} {text}\n| possible | certain | clean | 20 dB | 10 dB | 5 dB | one breath clean | 10 dB | near miss % | name alone % | "
-          "panel /10 h | accepted /10 h | hours |\n|" + "---|" * 13)
+
+    def close(path: str, row: int, sure: bool) -> tuple[bool, bool]:
+        """Whether the panel opens, and whether the command is accepted: the last text, with more words, may be less clear."""
+        far = [closest(t, lang)[0] for t in said[f"{path}@{row}"]]
+        return sure or min(far) <= UNSURE, min(far) <= (SURE if sure else UNSURE) and far[-1] <= CONFIRMED
+
+    print(f"\n{lang} {text}\n| possible | certain | clean | 20 dB | 10 dB | 5 dB | one breath clean | 20 dB | 10 dB | 5 dB | near miss % | name alone % | "
+          "panel /10 h | accepted /10 h | hours |\n|" + "---|" * 15)
     data = scores(lang)
     for low, high in pairs:
         hits: dict[tuple, list[bool]] = {}
@@ -98,7 +104,8 @@ def table(lang: str, output: int, pairs: list[tuple[float, float]]) -> None:
             rows = [n for n in events(p, LOWEST)]
             # The strongest score close to each hit decides, because the detector goes on listening.
             top = {n: float(p[n:n + 12].max()) for n in rows}
-            words = {n: far(r["path"], n) <= (SURE if top[n] >= high else UNSURE) for n in rows if top[n] >= low}
+            heard = {n: close(r["path"], n, top[n] >= high) for n in rows if top[n] >= low}
+            words = {n: ok for n, (_, ok) in heard.items()}
             if name in ("pos", "breath"):
                 found = any(words[n] for n in words if a <= n <= b)
                 if name == "pos" and r["wake_text"] != text:
@@ -112,11 +119,11 @@ def table(lang: str, output: int, pairs: list[tuple[float, float]]) -> None:
                     near.append(any(words.values()))
             elif r["lang"] == lang:
                 hours += len(p) * STEP / SR / 3600
-                panel += sum(top[n] >= high or words[n] for n in words)
+                panel += sum(opens for opens, _ in heard.values())
                 accepted += sum(words.values())
         rate = lambda *k: f"{100 * np.mean(hits[k]):.1f}" if k in hits else "-"  # noqa: E731
         print(f"| {low} | {high} | " + " | ".join(f"{rate('pos', s)} / {rate('good', s)}" for s in (None, 20, 10, 5))
-              + f" | {rate('breath', None)} | {rate('breath', 10)} | {100 * np.mean(near):.1f} | "
+              + " | " + " | ".join(rate("breath", s) for s in (None, 20, 10, 5)) + f" | {100 * np.mean(near):.1f} | "
               f"{100 * np.mean(alone):.1f} | {10 * panel / hours:.2f} | "
               f"{10 * accepted / hours:.2f} | {hours:.1f} |")
 
@@ -132,4 +139,4 @@ if __name__ == "__main__":
     elif a.cmd == "clean":
         clean(a.lang)
     else:
-        table(a.lang, a.output, [(0.2, 0.9), (0.3, 0.9), (0.4, 0.95), (0.5, 0.95), (0.6, 0.98), (0.8, 0.98)])
+        table(a.lang, a.output, [(0.2, 0.9), (0.2, 0.99), (0.2, 0.995), (0.2, 0.998), (0.5, 0.99), (0.8, 0.998)])
