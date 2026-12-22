@@ -1,0 +1,126 @@
+# singular generic, no determiner (after: find a / the nearest / where is the closest)
+pharmacy
+24 hour pharmacy
+gas station
+petrol station
+coffee shop
+cafe
+supermarket
+grocery store
+convenience store
+atm
+bank
+post office
+hospital
+urgent care clinic
+walk in clinic
+dentist
+vet
+veterinarian
+italian restaurant
+mexican restaurant
+chinese restaurant
+indian restaurant
+thai restaurant
+sushi restaurant
+vegan restaurant
+vegetarian restaurant
+pizza place
+burger joint
+fast food restaurant
+steakhouse
+seafood restaurant
+bakery
+butcher
+fish market
+farmers market
+hardware store
+bookstore
+bookshop
+library
+laundromat
+dry cleaner
+hair salon
+barber shop
+nail salon
+gym
+swimming pool
+yoga studio
+park
+playground
+dog park
+public toilet
+public restroom
+parking garage
+parking lot
+car park
+ev charging station
+charging point
+bike shop
+bike rental
+car wash
+car rental
+mechanic
+tire shop
+taxi stand
+bus stop
+train station
+subway station
+tube station
+airport
+hotel
+hostel
+motel
+bed and breakfast
+cinema
+movie theater
+museum
+art gallery
+theater
+bowling alley
+pub
+bar
+nightclub
+ice cream shop
+donut shop
+sandwich shop
+food truck
+liquor store
+off licence
+wine shop
+florist
+pet store
+pet shop
+toy store
+clothing store
+shoe store
+shopping mall
+department store
+electronics store
+phone repair shop
+copy shop
+print shop
+courier office
+locksmith
+tailor
+optician
+chiropractor
+physiotherapist
+police station
+fire station
+church
+mosque
+synagogue
+town hall
+embassy
+tourist information office
+beach
+viewpoint
+picnic area
+campsite
+petrol pump
+drive through
+24 hour diner
+late night pharmacy
+cheap hotel
+open air market

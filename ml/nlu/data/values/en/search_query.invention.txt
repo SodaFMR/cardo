@@ -1,0 +1,41 @@
+# search_query.invention (EN)
+telephone
+television
+radio
+light bulb
+wheel
+steam engine
+printing press
+internet
+computer
+microscope
+telescope
+airplane
+bicycle
+car
+camera
+refrigerator
+washing machine
+zipper
+compass
+gunpowder
+dynamite
+paper
+pencil
+ballpoint pen
+umbrella
+toothbrush
+guitar
+piano
+violin
+vaccine
+X-ray
+pacemaker
+laser
+thermometer
+calculator
+escalator
+parachute
+helicopter
+submarine
+stapler

@@ -1,0 +1,77 @@
+# translate.text (EN)
+translate {search_query.phrase} to {language}
+translate {search_query.phrase} in {language}
+translate {search_query.phrase} into {language}
+how do you say {search_query.phrase} in {language}
+how do I say {search_query.phrase} in {language}
+how do you say in {language} {search_query.phrase}
+how do I say in {language} {search_query.phrase}
+what's {search_query.word} in {language}
+what is {search_query.word} in {language}
+what's the {language} word for for {search_query.word}
+what is the {language} word for for {search_query.word}
+what is the {language} expression for {search_query.word}
+what's the {language} word for {search_query.word}
+what's the {language} translation for {search_query.word}
+what is the {language} translation for {search_query.word}
+what is the {language} word for {search_query.word}
+what's the {language} expression for {search_query.word}
+what's the word for {search_query.word} in {language}
+what is the word for {search_query.word} in {language}
+say {search_query.phrase} in {language}
+what does {search_query.foreign} mean in {language.eng}
+what is {search_query.foreign} in {language.eng}
+can you say {search_query.phrase} into {language}
+could you say {search_query.phrase} to {language}
+please say {search_query.phrase} into {language}
+please translate {search_query.phrase} into {language}
+can you translate {search_query.phrase} into {language}
+please say {search_query.phrase} in {language}
+please say {search_query.phrase} to {language}
+please translate {search_query.phrase} in {language}
+how can I say {search_query.phrase} in {language}
+how could I say {search_query.phrase} in {language}
+how would you say {search_query.phrase} in {language}
+how should I say {search_query.phrase} in {language}
+help me say {search_query.phrase} in {language}
+I need to say {search_query.phrase} in {language}
+I want to say {search_query.phrase} in {language}
+how do I ask {search_query.phrase} in {language}
+how can I ask for {search_query.phrase} in {language}
+how do I write {search_query.phrase} in {language}
+how can I write {search_query.phrase} in {language}
+how do I ask for {search_query.phrase} in {language}
+how can I ask {search_query.phrase} in {language}
+translate to {language} {search_query.phrase}
+translate into {language} {search_query.phrase}
+translate from english to {language} {search_query.phrase}
+translate from english into {language} {search_query.phrase}
+translate the sentence {search_query.phrase} into {language}
+translate the phrase {search_query.phrase} into {language}
+translate the sentence {search_query.phrase} to {language}
+translate the word {search_query.phrase} into {language}
+translate the phrase {search_query.phrase} to {language}
+translate the word {search_query.phrase} to {language}
+translate this to {language}
+translate this for me into {language}
+translate it into {language}
+translate the following to {language}
+translate the following into {language}
+translate this into {language}
+can you translate something to {language}
+could you translate this into {language}
+can you translate this to {language}
+could you translate something into {language}
+can you translate something into {language}
+{search_query.phrase} in {language}
+in {language} how do you say {search_query.phrase}
+give me the {language} for {search_query.word}
+tell me how to say {search_query.phrase} in {language}
+do you know how to say {search_query.phrase} in {language}
+how do they say {search_query.phrase} in {language}
+how do people say {search_query.phrase} in {language}
+um how do you say {search_query.phrase} in {language}
+hey translate {search_query.phrase} to {language}
+hey translate {search_query.phrase} into {language}
+okay so I've got a really busy week and I keep forgetting things so can you translate {search_query.phrase} into {language}
+sorry to bother you but could you tell me how to say {search_query.phrase} in {language}

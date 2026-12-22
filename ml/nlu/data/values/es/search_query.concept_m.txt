@@ -1,0 +1,51 @@
+# search_query.concept_m (ES)
+capitalismo
+socialismo
+comunismo
+feminismo
+magnetismo
+colesterol
+asma
+autismo
+cáncer
+cambio climático
+calentamiento global
+efecto invernadero
+aprendizaje automático
+big bang
+teorema de Pitágoras
+número pi
+ciclo del agua
+sistema inmunitario
+sistema nervioso
+IVA
+PIB
+IRPF
+euríbor
+código postal
+budismo
+islam
+cristianismo
+hinduismo
+surrealismo
+impresionismo
+cubismo
+barroco
+existencialismo
+estoicismo
+karma
+metabolismo
+gluten
+hidrógeno
+oxígeno
+efecto placebo
+efecto mariposa
+bosón de Higgs
+insomnio
+estrés
+sistema métrico
+derecho romano
+modernismo
+flamenco
+ayuno intermitente
+código morse

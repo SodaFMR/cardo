@@ -1,0 +1,64 @@
+# message.reply (EN): reply to the latest message, no recipient named
+reply {message_body.short}
+reply {message_body}
+reply that {message_body}
+reply saying {message_body}
+reply saying that {message_body}
+reply with the message {message_body}
+reply with {message_body.short}
+reply to the message saying {message_body}
+reply to that message saying {message_body}
+reply to this message saying {message_body}
+reply to the last message saying {message_body}
+reply to the last text saying {message_body}
+reply to the text saying {message_body}
+reply to it saying {message_body}
+reply to him saying {message_body}
+reply to her saying {message_body}
+reply to him that {message_body}
+reply to her that {message_body}
+reply back saying {message_body}
+reply back that {message_body}
+reply back {message_body.short}
+respond {message_body.short}
+respond {message_body}
+respond that {message_body}
+respond saying {message_body}
+respond with {message_body.short}
+respond to the message saying {message_body}
+answer {message_body.short}
+answer that {message_body}
+answer saying {message_body}
+answer the message saying {message_body}
+answer back saying {message_body}
+write back {message_body.short}
+write back saying {message_body}
+write back that {message_body}
+text back {message_body.short}
+text back saying {message_body}
+text back that {message_body}
+message back saying {message_body}
+send a reply saying {message_body}
+send a reply that says {message_body}
+send back a message saying {message_body}
+send a quick reply saying {message_body}
+send a quick reply {message_body.short}
+quick reply {message_body.short}
+quick reply saying {message_body}
+can you reply saying {message_body}
+can you reply that {message_body}
+can you reply {message_body.short}
+could you reply saying {message_body}
+could you respond that {message_body}
+would you reply with the message {message_body}
+please reply {message_body.short}
+please reply saying {message_body}
+please reply that {message_body}
+please respond saying {message_body}
+I want to reply saying {message_body}
+I'd like to reply that {message_body}
+I need to reply saying {message_body}
+hey reply saying {message_body}
+um reply that {message_body}
+uh respond saying {message_body}
+okay reply {message_body.short}

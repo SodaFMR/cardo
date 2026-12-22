@@ -1,0 +1,33 @@
+# search_query.animal_f (ES)
+jirafa
+ballena azul
+tortuga
+cobra
+pitón
+tarántula
+vaca
+mariposa
+abeja
+cebra
+avestruz
+hiena
+orca
+foca
+rana
+serpiente
+hormiga
+gallina
+cigüeña
+medusa
+águila
+ardilla
+oveja
+cabra
+araña
+mosca
+libélula
+golondrina
+iguana
+llama
+nutria
+ballena

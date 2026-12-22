@@ -1,0 +1,6 @@
+# unit_from.mass_a (ES): unit_from.mass values on side A of the mass split; the from/to sides of a template never share a unit.
+kilos
+kilogramos
+kg
+gramos
+miligramos

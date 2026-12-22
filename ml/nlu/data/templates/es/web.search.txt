@@ -1,0 +1,311 @@
+# web.search (ES)
+busca {search_query}
+busca {search_query} por favor
+busca {search_query} porfa
+busca en google {search_query}
+busca en google sobre {search_query}
+busca en internet {search_query}
+busca en la web {search_query}
+busca en la red {search_query}
+busca en línea {search_query}
+busca en el navegador {search_query}
+búscame {search_query}
+búscame {search_query} en google
+búscame {search_query} en internet
+búscalo {search_query}
+buscar {search_query}
+buscar en google {search_query}
+buscar en internet {search_query}
+googlea {search_query}
+googlea {search_query} por favor
+googléame {search_query}
+googlear {search_query}
+google {search_query}
+en google {search_query}
+mira en internet {search_query}
+mira en google {search_query}
+mira a ver en internet {search_query}
+consulta en internet {search_query}
+consulta en google {search_query}
+consulta en la web sobre {search_query}
+haz una búsqueda de {search_query}
+haz una búsqueda en google de {search_query}
+haz una búsqueda en internet sobre {search_query}
+haz una búsqueda web de {search_query}
+haz una búsqueda sobre {search_query}
+realiza una búsqueda de {search_query}
+hazme una búsqueda de {search_query}
+búsqueda web de {search_query}
+búsqueda en google de {search_query}
+búsqueda en internet {search_query}
+quiero buscar {search_query}
+quiero buscar {search_query} en google
+quiero que busques {search_query}
+quiero que busques {search_query} en internet
+quiero que me busques {search_query}
+necesito buscar {search_query}
+necesito que busques {search_query}
+necesito buscar {search_query} en google
+necesito que googlees {search_query}
+¿puedes buscar {search_query}?
+¿puedes buscar {search_query} en google?
+¿puedes buscar {search_query} en internet?
+¿puedes googlear {search_query}?
+¿me puedes buscar {search_query}?
+¿me puedes buscar {search_query} en internet?
+¿me buscas {search_query}?
+¿me buscas {search_query} en google?
+¿me googleas {search_query}?
+¿podrías buscar {search_query}?
+¿podrías buscar {search_query} en google por favor?
+¿podrías buscar en internet {search_query}?
+¿podrías hacer una búsqueda de {search_query}?
+¿serías tan amable de buscar {search_query}?
+oye busca {search_query}
+oye busca en google {search_query}
+oye googlea {search_query}
+a ver busca {search_query}
+a ver busca en internet {search_query}
+este busca {search_query}
+pues busca {search_query}
+bueno busca en google {search_query}
+o sea busca {search_query}
+ándale busca {search_query}
+abre google y busca {search_query}
+abre el navegador y busca {search_query}
+abre chrome y busca {search_query}
+entra en google y busca {search_query}
+entra en internet y busca {search_query}
+usa google para buscar {search_query}
+usa internet para buscar {search_query}
+ve a google y busca {search_query}
+vete a internet y busca {search_query}
+navega por internet y busca {search_query}
+pon en google {search_query}
+pon en el buscador {search_query}
+escribe en google {search_query}
+teclea en google {search_query}
+{search_query} en google
+{search_query} en internet
+{search_query} búscalo en internet
+{search_query} búscalo en google
+búscalo en internet {search_query}
+búscalo en google {search_query}
+búsqueda rápida de {search_query}
+busca rápido {search_query}
+busca algo de {search_query}
+google busca {search_query}
+# date ranges, self-corrections, regional
+busca <search_query> no perdón {search_query}
+buscá {search_query}
+buscame {search_query}
+googleá {search_query}
+# long preambles
+pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que busca en google sobre {search_query}
+oye mira estaba pensando una cosa y la verdad es que necesito que busca en la red {search_query}
+bueno perdona que te moleste, ya sé que es una tontería pero busca {search_query}
+{search_query.ask}
+pues {search_query.ask}
+eh {search_query.ask}
+oye {search_query.ask}
+vale {search_query.ask}
+a ver {search_query.ask}
+por favor {search_query.ask}
+sabes {search_query.askind}
+no sé {search_query.askind}
+me gustaría saber {search_query.askind}
+me puedes decir {search_query.askind}
+averigua {search_query.askind}
+me pregunto {search_query.askind}
+dime {search_query.askind}
+podrías decirme {search_query.askind}
+quiero saber {search_query.askind}
+puedes decirme {search_query.askind}
+{search_query.why}
+eh {search_query.why}
+oye {search_query.why}
+pues {search_query.why}
+a ver {search_query.why}
+{search_query.how}
+{search_query.price}
+{search_query.best}
+{search_query.wordq}
+{search_query.yesno}
+sugiéreme un {search_query.reco_m}
+me recomiendas una {search_query.reco_f}
+recomiéndame una {search_query.reco_f}
+recomiéndame un {search_query.reco_m}
+sugiéreme una {search_query.reco_f}
+recomienda un {search_query.reco_m}
+recomienda una {search_query.reco_f}
+puedes recomendarme una {search_query.reco_f}
+necesito una {search_query.recipe}
+necesito la {search_query.recipe}
+tienes la {search_query.recipe}
+pásame una {search_query.recipe}
+enséñame una {search_query.recipe}
+enséñame la {search_query.recipe}
+dame la {search_query.recipe}
+búscame una {search_query.recipe}
+búscame la {search_query.recipe}
+quiero la {search_query.recipe}
+{search_query.recipe}
+googlea {search_query.askind}
+búscame {search_query.askind}
+mira en internet {search_query.askind}
+busca en internet {search_query.askind}
+busca {search_query.askind}
+busca en google {search_query.askind}
+consulta en internet {search_query.topicn}
+mira en internet {search_query.topicn}
+busca {search_query.topicn}
+busca en internet {search_query.topicn}
+busca en la web {search_query.topicn}
+busca en google {search_query.topicn}
+búscame {search_query.topicn}
+búscame la {search_query.topicf}
+mira en internet la {search_query.topicf}
+busca en google la {search_query.topicf}
+mira en internet el {search_query.topicm}
+busca en google el {search_query.topicm}
+busca en internet la {search_query.topicf}
+busca la {search_query.topicf}
+busca en internet el {search_query.topicm}
+busca algo acerca del {search_query.topicm}
+busca información sobre la {search_query.topicf}
+busca algo acerca de {search_query.topicn}
+infórmate acerca de la {search_query.topicf}
+busca información sobre {search_query.topicn}
+busca datos acerca de {search_query.topicn}
+busca información sobre el {search_query.topicm}
+infórmate sobre el {search_query.topicm}
+busca información de a {search_query.person}
+busca en google {search_query.person}
+busca en google a {search_query.person}
+busca en internet a {search_query.person}
+busca información sobre {search_query.person}
+busca información de {search_query.person}
+busca en internet {search_query.person}
+busca {search_query.person}
+busca a {search_query.person}
+googlea {search_query.person}
+busca información sobre a {search_query.person}
+googlea a {search_query.person}
+mira en internet cuándo {search_query=ganó las elecciones}
+mira en internet quién {search_query=ganó las elecciones}
+busca en internet quién {search_query=ganó las elecciones}
+busca en internet cuándo {search_query=ganó las elecciones}
+{search_query=cómo se usa un taladro}
+{search_query=cómo se usa una máquina de coser}
+{search_query=cómo se usa el excel}
+{search_query=cómo se usa un lavavajillas}
+{search_query=cómo se usa una olla exprés}
+{search_query=cómo se usa una sauna}
+{search_query=cómo se usa una cafetera italiana}
+{search_query=cómo se teje una bufanda}
+{search_query=cómo se salta a la comba}
+{search_query=cómo se toca la guitarra}
+{search_query=cómo se juega al ajedrez}
+{search_query=cómo se dibuja una cara}
+{search_query=cómo se cose un botón}
+{search_query=cómo se pinta una pared}
+{search_query=cuánto cuesta una semana en grecia}
+{search_query=cuánto vale un corte de pelo}
+{search_query=cuánto cuesta un fontanero}
+{search_query=cuánto cuesta un coche eléctrico}
+{search_query=cuánto vale una semana en grecia}
+{search_query=cuánto vale un fontanero}
+{search_query=cuánto vale un coche eléctrico}
+{search_query=cuánto vale un piano de segunda mano}
+{search_query=cuánto cuesta una bici nueva}
+{search_query=cuánto vale una bici nueva}
+{search_query=cuánto cuesta un corte de pelo}
+{search_query=cuánto cuesta un piano de segunda mano}
+{search_query=a cuánto está el barril de petróleo}
+{search_query=a qué precio está el barril de petróleo}
+{search_query=a qué precio está la plata}
+{search_query=a qué precio está el gasóleo}
+{search_query=a qué precio está el aceite de oliva}
+{search_query=a cuánto está el gasóleo}
+{search_query=a qué precio está la gasolina}
+{search_query=a cuánto está el cobre}
+{search_query=a cuánto está la plata}
+{search_query=a cuánto está la gasolina}
+{search_query=a cuánto está el aceite de oliva}
+{search_query=a qué precio está el cobre}
+{search_query=qué guitarra es buena para viajar}
+{search_query=qué colchón es buena para un piso pequeño}
+{search_query=qué cámara es buena para viajar}
+{search_query=qué bici es mejor para un piso pequeño}
+{search_query=qué coche es mejor para una familia}
+{search_query=qué tableta es buena para un piso pequeño}
+{search_query=qué coche es buena para estudiantes}
+{search_query=qué coche es mejor para principiantes}
+{search_query=qué colchón es mejor para una familia}
+{search_query=qué bici es mejor para principiantes}
+{search_query=qué colchón es mejor para viajar}
+{search_query=qué bici es buena para un piso pequeño}
+{search_query=qué cámara es mejor para un piso pequeño}
+{search_query=qué bici es buena para estudiantes}
+{search_query=qué colchón es mejor para estudiantes}
+{search_query=qué coche es mejor para un piso pequeño}
+{search_query=qué bici es mejor para una familia}
+{search_query=qué guitarra es mejor para una familia}
+{search_query=qué tableta es buena para principiantes}
+{search_query=qué cámara es mejor para principiantes}
+{search_query=qué tableta es mejor para una familia}
+{search_query=qué guitarra es buena para un piso pequeño}
+{search_query=qué cámara es buena para una familia}
+{search_query=qué tableta es buena para una familia}
+{search_query=qué cámara es mejor para una familia}
+{search_query=qué bici es mejor para estudiantes}
+{search_query=qué tableta es mejor para viajar}
+{search_query=qué guitarra es mejor para un piso pequeño}
+{search_query=qué bici es buena para principiantes}
+{search_query=qué colchón es buena para estudiantes}
+{search_query=qué película es bueno para un día de lluvia}
+{search_query=qué libro es bueno para un día de lluvia}
+{search_query=qué planta es buena para estudiar}
+{search_query=qué planta es buena para dos personas}
+{search_query=qué música es bueno para un día de lluvia}
+{search_query=qué música es buena para un día de lluvia}
+{search_query=qué música es bueno para estudiar}
+{search_query=qué planta es buena para un día de lluvia}
+{search_query=qué planta es bueno para dormir}
+{search_query=qué receta es buena para estudiar}
+{search_query=qué libro es buena para dos personas}
+{search_query=qué libro es buena para un día de lluvia}
+{search_query=qué película es buena para estudiar}
+{search_query=qué receta es bueno para dormir}
+{search_query=qué libro es bueno para estudiar}
+{search_query=qué película es bueno para dos personas}
+{search_query=qué música es bueno para dormir}
+{search_query=qué película es buena para dos personas}
+{search_query=qué película es bueno para estudiar}
+{search_query=qué música es buena para dos personas}
+{search_query=cuánto se tarda en aprender japonés}
+{search_query=cuánto se tarda en llegar a marte}
+{search_query=cuánto se tarda en andar diez kilómetros}
+{search_query=cuánto se tarda en cocer un huevo}
+{search_query=cuánto se tarda en sacar un visado}
+{search_query=cuánto se tarda en curar una gripe}
+{search_query=a qué hora cierran los bancos el sábado}
+{search_query=a qué hora abren los supermercados el lunes}
+{search_query=a qué hora abren los bancos el lunes}
+{search_query=a qué hora cierran los bancos los festivos}
+{search_query=a qué hora cierran las farmacias el sábado}
+{search_query=a qué hora cierran los bancos el lunes}
+{search_query=a qué hora abren las farmacias los festivos}
+{search_query=a qué hora abren las farmacias el sábado}
+{search_query=a qué hora abren los supermercados el sábado}
+{search_query=a qué hora cierran los supermercados el lunes}
+{search_query=a qué hora cierran los supermercados los festivos}
+{search_query=a qué hora abren los bancos el sábado}
+{search_query=a qué hora abren los supermercados los festivos}
+{search_query=a qué hora abren los museos los festivos}
+{search_query=a qué hora cierran los supermercados el sábado}
+{search_query=a qué hora cierran las farmacias los festivos}
+{search_query=a qué hora abren los museos el lunes}
+{search_query=a qué hora cierran los museos el lunes}
+{search_query=a qué hora abren las farmacias el lunes}
+{search_query=a qué hora cierran las farmacias el lunes}

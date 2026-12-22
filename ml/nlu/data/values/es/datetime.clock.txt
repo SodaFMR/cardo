@@ -1,0 +1,455 @@
+a las 2
+a las dos
+a las 2:30
+a las 2:15
+a las 2:45
+a las dos y media
+a las dos y cuarto
+a las dos en punto
+a las 2 en punto
+a las 2 y media
+a las 2 y cuarto
+a las dos y diez
+a las dos y veinte
+a las dos y cinco
+a las dos y veinticinco
+a las dos menos cuarto
+a las dos menos diez
+a las dos menos veinte
+a las dos menos cinco
+a las 2 menos cuarto
+a las 2 menos veinte
+a las 3
+a las tres
+a las 3:30
+a las 3:15
+a las 3:45
+a las tres y media
+a las tres y cuarto
+a las tres en punto
+a las 3 en punto
+a las 3 y media
+a las 3 y cuarto
+a las tres y diez
+a las tres y veinte
+a las tres y cinco
+a las tres y veinticinco
+a las tres menos cuarto
+a las tres menos diez
+a las tres menos veinte
+a las tres menos cinco
+a las 3 menos cuarto
+a las 3 menos veinte
+a las 4
+a las cuatro
+a las 4:30
+a las 4:15
+a las 4:45
+a las cuatro y media
+a las cuatro y cuarto
+a las cuatro en punto
+a las 4 en punto
+a las 4 y media
+a las 4 y cuarto
+a las cuatro y diez
+a las cuatro y veinte
+a las cuatro y cinco
+a las cuatro y veinticinco
+a las cuatro menos cuarto
+a las cuatro menos diez
+a las cuatro menos veinte
+a las cuatro menos cinco
+a las 4 menos cuarto
+a las 4 menos veinte
+a las 5
+a las cinco
+a las 5:30
+a las 5:15
+a las 5:45
+a las cinco y media
+a las cinco y cuarto
+a las cinco en punto
+a las 5 en punto
+a las 5 y media
+a las 5 y cuarto
+a las cinco y diez
+a las cinco y veinte
+a las cinco y cinco
+a las cinco y veinticinco
+a las cinco menos cuarto
+a las cinco menos diez
+a las cinco menos veinte
+a las cinco menos cinco
+a las 5 menos cuarto
+a las 5 menos veinte
+a las 6
+a las seis
+a las 6:30
+a las 6:15
+a las 6:45
+a las seis y media
+a las seis y cuarto
+a las seis en punto
+a las 6 en punto
+a las 6 y media
+a las 6 y cuarto
+a las seis y diez
+a las seis y veinte
+a las seis y cinco
+a las seis y veinticinco
+a las seis menos cuarto
+a las seis menos diez
+a las seis menos veinte
+a las seis menos cinco
+a las 6 menos cuarto
+a las 6 menos veinte
+a las 7
+a las siete
+a las 7:30
+a las 7:15
+a las 7:45
+a las siete y media
+a las siete y cuarto
+a las siete en punto
+a las 7 en punto
+a las 7 y media
+a las 7 y cuarto
+a las siete y diez
+a las siete y veinte
+a las siete y cinco
+a las siete y veinticinco
+a las siete menos cuarto
+a las siete menos diez
+a las siete menos veinte
+a las siete menos cinco
+a las 7 menos cuarto
+a las 7 menos veinte
+a las 8
+a las ocho
+a las 8:30
+a las 8:15
+a las 8:45
+a las ocho y media
+a las ocho y cuarto
+a las ocho en punto
+a las 8 en punto
+a las 8 y media
+a las 8 y cuarto
+a las ocho y diez
+a las ocho y veinte
+a las ocho y cinco
+a las ocho y veinticinco
+a las ocho menos cuarto
+a las ocho menos diez
+a las ocho menos veinte
+a las ocho menos cinco
+a las 8 menos cuarto
+a las 8 menos veinte
+a las 9
+a las nueve
+a las 9:30
+a las 9:15
+a las 9:45
+a las nueve y media
+a las nueve y cuarto
+a las nueve en punto
+a las 9 en punto
+a las 9 y media
+a las 9 y cuarto
+a las nueve y diez
+a las nueve y veinte
+a las nueve y cinco
+a las nueve y veinticinco
+a las nueve menos cuarto
+a las nueve menos diez
+a las nueve menos veinte
+a las nueve menos cinco
+a las 9 menos cuarto
+a las 9 menos veinte
+a las 10
+a las diez
+a las 10:30
+a las 10:15
+a las 10:45
+a las diez y media
+a las diez y cuarto
+a las diez en punto
+a las 10 en punto
+a las 10 y media
+a las 10 y cuarto
+a las diez y diez
+a las diez y veinte
+a las diez y cinco
+a las diez y veinticinco
+a las diez menos cuarto
+a las diez menos diez
+a las diez menos veinte
+a las diez menos cinco
+a las 10 menos cuarto
+a las 10 menos veinte
+a las 11
+a las once
+a las 11:30
+a las 11:15
+a las 11:45
+a las once y media
+a las once y cuarto
+a las once en punto
+a las 11 en punto
+a las 11 y media
+a las 11 y cuarto
+a las once y diez
+a las once y veinte
+a las once y cinco
+a las once y veinticinco
+a las once menos cuarto
+a las once menos diez
+a las once menos veinte
+a las once menos cinco
+a las 11 menos cuarto
+a las 11 menos veinte
+a las 12
+a las doce
+a las 12:30
+a las 12:15
+a las 12:45
+a las doce y media
+a las doce y cuarto
+a las doce en punto
+a las 12 en punto
+a las 12 y media
+a las 12 y cuarto
+a las doce y diez
+a las doce y veinte
+a las doce y cinco
+a las doce y veinticinco
+a las doce menos cuarto
+a las doce menos diez
+a las doce menos veinte
+a las doce menos cinco
+a las 12 menos cuarto
+a las 12 menos veinte
+a las 4 de la mañana
+a las cuatro de la mañana
+a las 4:30 de la mañana
+a las cuatro y media de la mañana
+a las 4 am
+a las 4:30 am
+a las cuatro y cuarto de la mañana
+a las 4 en la mañana
+a las cuatro en la mañana
+a las 5 de la mañana
+a las cinco de la mañana
+a las 5:30 de la mañana
+a las cinco y media de la mañana
+a las 5 am
+a las 5:30 am
+a las cinco y cuarto de la mañana
+a las 5 en la mañana
+a las cinco en la mañana
+a las 6 de la mañana
+a las seis de la mañana
+a las 6:30 de la mañana
+a las seis y media de la mañana
+a las 6 am
+a las 6:30 am
+a las seis y cuarto de la mañana
+a las 6 en la mañana
+a las seis en la mañana
+a las 7 de la mañana
+a las siete de la mañana
+a las 7:30 de la mañana
+a las siete y media de la mañana
+a las 7 am
+a las 7:30 am
+a las siete y cuarto de la mañana
+a las 7 en la mañana
+a las siete en la mañana
+a las 8 de la mañana
+a las ocho de la mañana
+a las 8:30 de la mañana
+a las ocho y media de la mañana
+a las 8 am
+a las 8:30 am
+a las ocho y cuarto de la mañana
+a las 8 en la mañana
+a las ocho en la mañana
+a las 9 de la mañana
+a las nueve de la mañana
+a las 9:30 de la mañana
+a las nueve y media de la mañana
+a las 9 am
+a las 9:30 am
+a las nueve y cuarto de la mañana
+a las 9 en la mañana
+a las nueve en la mañana
+a las 10 de la mañana
+a las diez de la mañana
+a las 10:30 de la mañana
+a las diez y media de la mañana
+a las 10 am
+a las 10:30 am
+a las diez y cuarto de la mañana
+a las 10 en la mañana
+a las diez en la mañana
+a las 11 de la mañana
+a las once de la mañana
+a las 11:30 de la mañana
+a las once y media de la mañana
+a las 11 am
+a las 11:30 am
+a las once y cuarto de la mañana
+a las 11 en la mañana
+a las once en la mañana
+a las 2 de la tarde
+a las dos de la tarde
+a las 2 pm
+a las 2:30 pm
+a las dos y media de la tarde
+a las 3 de la tarde
+a las tres de la tarde
+a las 3 pm
+a las 3:30 pm
+a las tres y media de la tarde
+a las 4 de la tarde
+a las cuatro de la tarde
+a las 4 pm
+a las 4:30 pm
+a las cuatro y media de la tarde
+a las 5 de la tarde
+a las cinco de la tarde
+a las 5 pm
+a las 5:30 pm
+a las cinco y media de la tarde
+a las 6 de la tarde
+a las seis de la tarde
+a las 6 pm
+a las 6:30 pm
+a las seis y media de la tarde
+a las 7 de la tarde
+a las siete de la tarde
+a las 7 pm
+a las 7:30 pm
+a las siete y media de la tarde
+a las 8 de la tarde
+a las ocho de la tarde
+a las 8 pm
+a las 8:30 pm
+a las ocho y media de la noche
+a las 9 de la noche
+a las nueve de la noche
+a las 9 pm
+a las 9:30 pm
+a las nueve y media de la noche
+a las 10 de la noche
+a las diez de la noche
+a las 10 pm
+a las 10:30 pm
+a las diez y media de la noche
+a las 11 de la noche
+a las once de la noche
+a las 11 pm
+a las 11:30 pm
+a las once y media de la noche
+a las 4 de la madrugada
+a las cuatro de la madrugada
+a las 3 de la madrugada
+a las cinco de la madrugada
+a las 12 de la noche
+a las doce de la noche
+a las 12 del mediodía
+a las doce del mediodía
+a las 2 del mediodía
+a las 14:00
+a las 18:30
+a las 21:00
+a las 19:45
+a las 22:30
+a las 23:15
+a las 17:00
+a las 16:45
+a las 06:30
+a las 07:00
+a las 05:45
+a las 08:15
+a las 6:00
+a las 7:00
+a las 06:00
+a las 8:00
+a las 13:30
+a las 20:00
+a las 15:30
+a la una
+a la una y media
+a la una y cuarto
+a la una y diez
+a la una menos cuarto
+a la 1
+a la 1:30
+a la 1 y media
+a la una de la tarde
+a la una de la madrugada
+a la 1 de la tarde
+a la una en punto
+a la una y veinte
+a la 1:15
+al mediodía
+a medianoche
+a mediodía
+a las 7 y 15
+a las 6 y 45
+a las 7 y 30
+a las seis y quince
+a las seis y treinta
+a las siete y quince
+a las siete y treinta
+a las ocho y quince
+a las ocho y cuarenta
+a las 5 y 15
+a las 6 y 30
+a las 8 y 45
+a las nueve y cuarenta y cinco
+a las seis y cuarenta y cinco
+a las siete y cuarenta
+a las 10 y 30
+a las 9 y 20
+a eso de las once y veinte
+a eso de las dos y veinte
+a eso de las cinco menos cinco
+a eso de las dos
+a eso de las 6:30 de la mañana
+a eso de las 11 de la noche
+a eso de las 12 menos veinte
+a eso de las once menos cinco
+a eso de las nueve en punto
+a eso de las 05:45
+a eso de las 5 y media
+a eso de las 12:15
+a eso de las 10 en punto
+a eso de las 11:15
+sobre las nueve y veinticinco
+sobre las 4 menos cuarto
+sobre las diez
+sobre las 2
+sobre las 9 menos cuarto
+sobre las seis y quince
+sobre las diez y media
+sobre las once y veinticinco
+sobre las seis menos diez
+sobre las 19:45
+hacia las dos y cuarto
+hacia las 13:30
+hacia las nueve
+hacia las 8:15
+hacia las once
+hacia las tres y veinte
+hacia las once y veinte
+hacia las 11 y cuarto
+como a las 11 en la mañana
+como a las tres menos cinco
+como a las diez menos diez
+como a las 12 y media
+como a las siete y quince
+como a las ocho y veinticinco
+como a las 3:15
+como a las ocho menos veinte

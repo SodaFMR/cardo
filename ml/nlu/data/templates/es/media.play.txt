@@ -1,0 +1,228 @@
+pon música
+pon algo de música
+pon un poco de música
+pon una canción
+pon unas canciones
+pon canciones
+pon algo
+ponme música
+ponme algo de música
+ponme un poco de música
+ponme una canción
+ponme algo
+ponme canciones
+pon música por favor
+por favor pon música
+pon algo de música por favor
+pon música porfa
+música por favor
+algo de música
+algo de música por favor
+un poco de música
+ponme algo de música porfa
+reproduce música
+reproduce algo de música
+reproduce una canción
+reproduce canciones
+reproduce algo
+empieza la música
+empieza a reproducir música
+empieza a poner música
+inicia la música
+arranca la música
+quiero escuchar música
+quiero escuchar algo de música
+quiero oír música
+quiero oír algo
+quiero escuchar una canción
+quiero escuchar algo
+quiero escuchar canciones
+me apetece escuchar música
+me apetece música
+me apetece oír algo
+necesito música
+necesito algo de música
+tengo ganas de escuchar música
+tengo ganas de oír una canción
+¿puedes poner música?
+¿puedes poner algo de música?
+¿puedes poner una canción?
+¿puedes ponerme música?
+¿puedes ponerme algo de música?
+¿me puedes poner música?
+¿me puedes poner algo de música?
+¿me pones música?
+¿me pones algo de música?
+¿me pones una canción?
+¿me pones algo?
+¿podrías poner música?
+¿podrías poner algo de música por favor?
+¿puedes reproducir música?
+¿me reproduces música?
+oye pon música
+oye ponme música
+oye pon algo de música
+oye pon una canción
+vale pon música
+bueno pon música
+este pon música
+eh pon algo de música
+pues pon música
+a ver pon música
+venga pon música
+ándale pon música
+dale pon música
+pon {media_query}
+pon {media_query} por favor
+por favor pon {media_query}
+pon {media_query} porfa
+ponme {media_query}
+ponme {media_query} por favor
+pon algo de {media_query.genre}
+pon un poco de {media_query.genre}
+pon algo de {media_query.artist}
+pon un poco de {media_query.artist}
+ponme algo de {media_query.genre}
+ponme algo de {media_query.artist}
+ponme un poco de {media_query.genre}
+ponme un poco de {media_query.artist}
+pon mi {media_query.playlist}
+pon la {media_query.playlist}
+pon {media_query.playlist}
+ponme mi {media_query.playlist}
+ponme la {media_query.playlist}
+pon {media_query.artist}
+ponme {media_query.artist}
+pon {media_query.artist} por favor
+reproduce {media_query}
+reproduce {media_query} por favor
+reproduce algo de {media_query.genre}
+reproduce algo de {media_query.artist}
+reproduce mi {media_query.playlist}
+reproduce la {media_query.playlist}
+reproduce {media_query.artist}
+reproduce {media_query.playlist}
+pon {media_query.genre}
+empieza a reproducir {media_query}
+empieza a poner {media_query}
+inicia {media_query}
+arranca {media_query}
+quiero escuchar {media_query}
+quiero escuchar algo de {media_query.genre}
+quiero escuchar algo de {media_query.artist}
+quiero escuchar un poco de {media_query.genre}
+quiero oír {media_query}
+quiero oír algo de {media_query.artist}
+quiero que pongas {media_query}
+quiero que pongas algo de {media_query.artist}
+quiero que pongas algo de {media_query.genre}
+me apetece escuchar {media_query}
+me apetece escuchar algo de {media_query.genre}
+me apetece oír algo de {media_query.artist}
+me apetece {media_query}
+tengo ganas de escuchar {media_query}
+tengo ganas de oír algo de {media_query.artist}
+necesito escuchar {media_query}
+¿puedes poner {media_query}?
+¿puedes poner {media_query} por favor?
+¿puedes poner algo de {media_query.genre}?
+¿puedes poner algo de {media_query.artist}?
+¿puedes poner mi {media_query.playlist}?
+¿puedes ponerme {media_query}?
+¿puedes reproducir {media_query}?
+¿me puedes poner {media_query}?
+¿me puedes poner algo de {media_query.genre}?
+¿me pones {media_query}?
+¿me pones {media_query} por favor?
+¿me pones algo de {media_query.genre}?
+¿me pones algo de {media_query.artist}?
+¿me pones mi {media_query.playlist}?
+¿me reproduces {media_query}?
+¿podrías poner {media_query}?
+¿podrías poner algo de {media_query.genre} por favor?
+¿podrías reproducir {media_query}?
+oye pon {media_query}
+oye ponme {media_query}
+oye pon algo de {media_query.genre}
+oye pon algo de {media_query.artist}
+vale pon {media_query}
+bueno pon {media_query}
+este pon {media_query}
+eh pon algo de {media_query.genre}
+pues pon {media_query}
+a ver pon {media_query}
+venga pon {media_query}
+ándale pon {media_query}
+dale pon {media_query}
+pon {media_query} en {app_name.music}
+pon {media_query} en {app_name.music} por favor
+pon {media_query} con {app_name.music}
+pon {media_query} desde {app_name.music}
+pon {media_query} por {app_name.music}
+ponme {media_query} en {app_name.music}
+pon algo de {media_query.genre} en {app_name.music}
+pon algo de {media_query.artist} en {app_name.music}
+pon mi {media_query.playlist} en {app_name.music}
+pon {media_query.artist} en {app_name.music}
+pon {media_query.playlist} en {app_name.music}
+ponme algo de {media_query.artist} en {app_name.music}
+ponme algo de {media_query.genre} en {app_name.music}
+reproduce {media_query} en {app_name.music}
+reproduce {media_query} con {app_name.music}
+reproduce algo de {media_query.genre} en {app_name.music}
+reproduce mi {media_query.playlist} en {app_name.music}
+reproduce {media_query.artist} en {app_name.music}
+en {app_name.music} pon {media_query}
+en {app_name.music} pon algo de {media_query.genre}
+en {app_name.music} reproduce {media_query}
+en {app_name.music} ponme {media_query}
+con {app_name.music} pon {media_query}
+quiero escuchar {media_query} en {app_name.music}
+quiero escuchar algo de {media_query.artist} en {app_name.music}
+quiero oír {media_query} en {app_name.music}
+quiero escuchar algo de {media_query.genre} en {app_name.music}
+¿puedes poner {media_query} en {app_name.music}?
+¿puedes poner algo de {media_query.genre} en {app_name.music}?
+¿me pones {media_query} en {app_name.music}?
+¿me pones algo de {media_query.artist} en {app_name.music}?
+¿podrías poner {media_query} en {app_name.music}?
+oye pon {media_query} en {app_name.music}
+pon música en {app_name.music}
+pon algo de música en {app_name.music}
+pon una canción en {app_name.music}
+pon algo en {app_name.music}
+ponme música en {app_name.music}
+ponme algo de música en {app_name.music}
+reproduce música en {app_name.music}
+reproduce algo en {app_name.music}
+reproduce una canción en {app_name.music}
+pon música con {app_name.music}
+pon música desde {app_name.music}
+pon música por {app_name.music}
+quiero escuchar música en {app_name.music}
+quiero escuchar algo en {app_name.music}
+¿puedes poner música en {app_name.music}?
+¿me pones música en {app_name.music}?
+oye pon música en {app_name.music}
+por favor pon música en {app_name.music}
+pon {app_name.music}
+pon {app_name.music} por favor
+ponme {app_name.music}
+reproduce {app_name.music}
+reproduce en {app_name.music}
+pon en {app_name.music}
+pon algo en {app_name.music} por favor
+oye pon {app_name.music}
+¿puedes poner {app_name.music}?
+¿me pones {app_name.music}?
+quiero escuchar {app_name.music}
+{app_name.music} pon música
+{app_name.music} pon {media_query}
+# date ranges, self-corrections, regional
+poné {media_query}
+poné algo de {media_query.artist}
+# long preambles
+oye pues tengo una semana muy liada y siempre se me olvidan las cosas así que pon {media_query} en {app_name.music}
+pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que reproduce música en {app_name.music}
+oye mira estaba pensando una cosa y la verdad es que necesito que pon {media_query} por favor
+bueno perdona que te moleste, ya sé que es una tontería pero reproduce {app_name.music}

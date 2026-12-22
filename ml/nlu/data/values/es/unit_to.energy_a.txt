@@ -1,0 +1,5 @@
+# unit_to.energy_a (ES): unit_to.energy values on side A of the energy split; the from/to sides of a template never share a unit.
+calorías
+julios
+vatios hora
+btus

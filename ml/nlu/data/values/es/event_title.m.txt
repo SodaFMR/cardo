@@ -1,0 +1,31 @@
+# event_title.m (ES): masculine nouns, used after "un"
+almuerzo con Marta
+almuerzo con el equipo
+café con Emma
+desayuno con el cliente
+cumpleaños de Lucía
+cumpleaños de Juan
+partido de fútbol
+partido de pádel con Miguel
+entrenamiento de fútbol
+concierto
+seminario web
+taller
+evento de networking
+paseo con el perro
+viaje a Madrid
+vuelo a Chicago
+tren a París
+chequeo médico
+examen de conducir
+examen de inglés
+corte de pelo
+brunch con Sam
+plan con Ana
+ensayo de la banda
+mercadillo
+recital de piano
+masaje
+repaso de diseño
+bautizo de Lucas
+sprint de planificación

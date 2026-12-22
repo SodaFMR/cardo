@@ -1,0 +1,32 @@
+# task.b_m (ES)
+pan
+queso
+café
+papel higiénico
+detergente
+pienso
+vino
+regalo
+arroz
+pollo
+champú
+aceite
+azúcar
+jamón
+vinagre
+pescado
+zumo
+lavavajillas
+chocolate
+suavizante
+gel
+papel de regalo
+cable
+yogur
+hielo
+cargador
+libro
+marisco
+salmón
+pastel
+periódico

@@ -1,0 +1,582 @@
+convert {quantity} {unit_from.length_a} to {unit_to.length_b}
+convert {quantity} {unit_from.length_b} to {unit_to.length_a}
+convert {quantity} {unit_from.volume_a} to {unit_to.volume_b}
+convert {quantity} {unit_from.volume_b} to {unit_to.volume_a}
+convert {quantity} {unit_from.speed_a} to {unit_to.speed_b}
+convert {quantity} {unit_from.speed_b} to {unit_to.speed_a}
+convert {quantity} {unit_from.mass_a} into {unit_to.mass_b}
+convert {quantity} {unit_from.mass_b} into {unit_to.mass_a}
+convert {quantity} {unit_from.temp_a} into {unit_to.temp_b}
+convert {quantity} {unit_from.temp_b} into {unit_to.temp_a}
+convert {quantity} {unit_from.time_a} into {unit_to.time_b}
+convert {quantity} {unit_from.time_b} into {unit_to.time_a}
+how many {unit_to.volume_b} is {quantity} {unit_from.volume_a}
+how many {unit_to.volume_a} is {quantity} {unit_from.volume_b}
+how many {unit_to.speed_b} is {quantity} {unit_from.speed_a}
+how many {unit_to.speed_a} is {quantity} {unit_from.speed_b}
+how many {unit_to.data_b} is {quantity} {unit_from.data_a}
+how many {unit_to.data_a} is {quantity} {unit_from.data_b}
+how many {unit_to.temp_b} are in {quantity} {unit_from.temp_a}
+how many {unit_to.temp_a} are in {quantity} {unit_from.temp_b}
+how many {unit_to.time_b} are in {quantity} {unit_from.time_a}
+how many {unit_to.time_a} are in {quantity} {unit_from.time_b}
+how many {unit_to.area_b} are in {quantity} {unit_from.area_a}
+how many {unit_to.area_a} are in {quantity} {unit_from.area_b}
+how many {unit_to.speed_b} in {quantity} {unit_from.speed_a}
+how many {unit_to.speed_a} in {quantity} {unit_from.speed_b}
+how many {unit_to.data_b} in {quantity} {unit_from.data_a}
+how many {unit_to.data_a} in {quantity} {unit_from.data_b}
+how many {unit_to.length_b} in {quantity} {unit_from.length_a}
+how many {unit_to.length_a} in {quantity} {unit_from.length_b}
+how many {unit_to.time_b} are there in {quantity} {unit_from.time_a}
+how many {unit_to.time_a} are there in {quantity} {unit_from.time_b}
+how many {unit_to.area_b} are there in {quantity} {unit_from.area_a}
+how many {unit_to.area_a} are there in {quantity} {unit_from.area_b}
+how many {unit_to.mass_b} are there in {quantity} {unit_from.mass_a}
+how many {unit_to.mass_a} are there in {quantity} {unit_from.mass_b}
+what is {quantity} {unit_from.data_a} in {unit_to.data_b}
+what is {quantity} {unit_from.data_b} in {unit_to.data_a}
+what is {quantity} {unit_from.length_a} in {unit_to.length_b}
+what is {quantity} {unit_from.length_b} in {unit_to.length_a}
+what is {quantity} {unit_from.volume_a} in {unit_to.volume_b}
+what is {quantity} {unit_from.volume_b} in {unit_to.volume_a}
+what's {quantity} {unit_from.area_a} in {unit_to.area_b}
+what's {quantity} {unit_from.area_b} in {unit_to.area_a}
+what's {quantity} {unit_from.mass_a} in {unit_to.mass_b}
+what's {quantity} {unit_from.mass_b} in {unit_to.mass_a}
+what's {quantity} {unit_from.temp_a} in {unit_to.temp_b}
+what's {quantity} {unit_from.temp_b} in {unit_to.temp_a}
+{quantity} {unit_from.length_a} in {unit_to.length_b}
+{quantity} {unit_from.length_b} in {unit_to.length_a}
+{quantity} {unit_from.volume_a} in {unit_to.volume_b}
+{quantity} {unit_from.volume_b} in {unit_to.volume_a}
+{quantity} {unit_from.speed_a} in {unit_to.speed_b}
+{quantity} {unit_from.speed_b} in {unit_to.speed_a}
+{quantity} {unit_from.mass_a} to {unit_to.mass_b}
+{quantity} {unit_from.mass_b} to {unit_to.mass_a}
+{quantity} {unit_from.temp_a} to {unit_to.temp_b}
+{quantity} {unit_from.temp_b} to {unit_to.temp_a}
+{quantity} {unit_from.time_a} to {unit_to.time_b}
+{quantity} {unit_from.time_b} to {unit_to.time_a}
+{quantity} {unit_from.volume_a} in {unit_to.volume_b} please
+{quantity} {unit_from.volume_b} in {unit_to.volume_a} please
+{quantity} {unit_from.speed_a} in {unit_to.speed_b} please
+{quantity} {unit_from.speed_b} in {unit_to.speed_a} please
+{quantity} {unit_from.data_a} in {unit_to.data_b} please
+{quantity} {unit_from.data_b} in {unit_to.data_a} please
+can you convert {quantity} {unit_from.temp_a} to {unit_to.temp_b}
+can you convert {quantity} {unit_from.temp_b} to {unit_to.temp_a}
+can you convert {quantity} {unit_from.time_a} to {unit_to.time_b}
+can you convert {quantity} {unit_from.time_b} to {unit_to.time_a}
+can you convert {quantity} {unit_from.area_a} to {unit_to.area_b}
+can you convert {quantity} {unit_from.area_b} to {unit_to.area_a}
+could you convert {quantity} {unit_from.speed_a} into {unit_to.speed_b} for me
+could you convert {quantity} {unit_from.speed_b} into {unit_to.speed_a} for me
+could you convert {quantity} {unit_from.data_a} into {unit_to.data_b} for me
+could you convert {quantity} {unit_from.data_b} into {unit_to.data_a} for me
+could you convert {quantity} {unit_from.length_a} into {unit_to.length_b} for me
+could you convert {quantity} {unit_from.length_b} into {unit_to.length_a} for me
+I need to convert {quantity} {unit_from.time_a} to {unit_to.time_b}
+I need to convert {quantity} {unit_from.time_b} to {unit_to.time_a}
+I need to convert {quantity} {unit_from.area_a} to {unit_to.area_b}
+I need to convert {quantity} {unit_from.area_b} to {unit_to.area_a}
+I need to convert {quantity} {unit_from.mass_a} to {unit_to.mass_b}
+I need to convert {quantity} {unit_from.mass_b} to {unit_to.mass_a}
+change {quantity} {unit_from.data_a} to {unit_to.data_b}
+change {quantity} {unit_from.data_b} to {unit_to.data_a}
+change {quantity} {unit_from.length_a} to {unit_to.length_b}
+change {quantity} {unit_from.length_b} to {unit_to.length_a}
+change {quantity} {unit_from.volume_a} to {unit_to.volume_b}
+change {quantity} {unit_from.volume_b} to {unit_to.volume_a}
+how much is {quantity} {unit_from.area_a} in {unit_to.area_b}
+how much is {quantity} {unit_from.area_b} in {unit_to.area_a}
+how much is {quantity} {unit_from.mass_a} in {unit_to.mass_b}
+how much is {quantity} {unit_from.mass_b} in {unit_to.mass_a}
+how much is {quantity} {unit_from.temp_a} in {unit_to.temp_b}
+how much is {quantity} {unit_from.temp_b} in {unit_to.temp_a}
+tell me how many {unit_to.length_b} are in {quantity} {unit_from.length_a}
+tell me how many {unit_to.length_a} are in {quantity} {unit_from.length_b}
+tell me how many {unit_to.volume_b} are in {quantity} {unit_from.volume_a}
+tell me how many {unit_to.volume_a} are in {quantity} {unit_from.volume_b}
+tell me how many {unit_to.speed_b} are in {quantity} {unit_from.speed_a}
+tell me how many {unit_to.speed_a} are in {quantity} {unit_from.speed_b}
+{unit_from.mass_a} to {unit_to.mass_b} {quantity}
+{unit_from.mass_b} to {unit_to.mass_a} {quantity}
+{unit_from.temp_a} to {unit_to.temp_b} {quantity}
+{unit_from.temp_b} to {unit_to.temp_a} {quantity}
+{unit_from.time_a} to {unit_to.time_b} {quantity}
+{unit_from.time_b} to {unit_to.time_a} {quantity}
+turn {quantity} {unit_from.volume_a} into {unit_to.volume_b}
+turn {quantity} {unit_from.volume_b} into {unit_to.volume_a}
+turn {quantity} {unit_from.speed_a} into {unit_to.speed_b}
+turn {quantity} {unit_from.speed_b} into {unit_to.speed_a}
+turn {quantity} {unit_from.data_a} into {unit_to.data_b}
+turn {quantity} {unit_from.data_b} into {unit_to.data_a}
+what is {quantity} {unit_from.temp_a} equal to in {unit_to.temp_b}
+what is {quantity} {unit_from.temp_b} equal to in {unit_to.temp_a}
+what is {quantity} {unit_from.time_a} equal to in {unit_to.time_b}
+what is {quantity} {unit_from.time_b} equal to in {unit_to.time_a}
+what is {quantity} {unit_from.area_a} equal to in {unit_to.area_b}
+what is {quantity} {unit_from.area_b} equal to in {unit_to.area_a}
+hey convert {quantity} {unit_from.speed_a} to {unit_to.speed_b}
+hey convert {quantity} {unit_from.speed_b} to {unit_to.speed_a}
+hey convert {quantity} {unit_from.data_a} to {unit_to.data_b}
+hey convert {quantity} {unit_from.data_b} to {unit_to.data_a}
+hey convert {quantity} {unit_from.length_a} to {unit_to.length_b}
+hey convert {quantity} {unit_from.length_b} to {unit_to.length_a}
+um how many {unit_to.time_b} is {quantity} {unit_from.time_a}
+um how many {unit_to.time_a} is {quantity} {unit_from.time_b}
+um how many {unit_to.area_b} is {quantity} {unit_from.area_a}
+um how many {unit_to.area_a} is {quantity} {unit_from.area_b}
+um how many {unit_to.mass_b} is {quantity} {unit_from.mass_a}
+um how many {unit_to.mass_a} is {quantity} {unit_from.mass_b}
+{quantity} {unit_from.data_a} is how many {unit_to.data_b}
+{quantity} {unit_from.data_b} is how many {unit_to.data_a}
+{quantity} {unit_from.length_a} is how many {unit_to.length_b}
+{quantity} {unit_from.length_b} is how many {unit_to.length_a}
+{quantity} {unit_from.volume_a} is how many {unit_to.volume_b}
+{quantity} {unit_from.volume_b} is how many {unit_to.volume_a}
+{quantity} {unit_from.area_a} equals how many {unit_to.area_b}
+{quantity} {unit_from.area_b} equals how many {unit_to.area_a}
+{quantity} {unit_from.mass_a} equals how many {unit_to.mass_b}
+{quantity} {unit_from.mass_b} equals how many {unit_to.mass_a}
+{quantity} {unit_from.temp_a} equals how many {unit_to.temp_b}
+{quantity} {unit_from.temp_b} equals how many {unit_to.temp_a}
+what does {quantity} {unit_from.length_a} come to in {unit_to.length_b}
+what does {quantity} {unit_from.length_b} come to in {unit_to.length_a}
+what does {quantity} {unit_from.volume_a} come to in {unit_to.volume_b}
+what does {quantity} {unit_from.volume_b} come to in {unit_to.volume_a}
+what does {quantity} {unit_from.speed_a} come to in {unit_to.speed_b}
+what does {quantity} {unit_from.speed_b} come to in {unit_to.speed_a}
+how many {unit_to.length_b} is {quantity} {unit_from.length_a}
+how many {unit_to.length_a} is {quantity} {unit_from.length_b}
+what's {quantity} {unit_from.length_a} in {unit_to.length_b}
+what's {quantity} {unit_from.length_b} in {unit_to.length_a}
+can you convert {quantity} {unit_from.length_a} to {unit_to.length_b}
+can you convert {quantity} {unit_from.length_b} to {unit_to.length_a}
+how many {unit_to.length_b} are in {quantity} {unit_from.length_a}
+how many {unit_to.length_a} are in {quantity} {unit_from.length_b}
+convert {quantity} {unit_from.mass_a} to {unit_to.mass_b}
+convert {quantity} {unit_from.mass_b} to {unit_to.mass_a}
+how many {unit_to.mass_b} is {quantity} {unit_from.mass_a}
+how many {unit_to.mass_a} is {quantity} {unit_from.mass_b}
+{quantity} {unit_from.mass_a} in {unit_to.mass_b}
+{quantity} {unit_from.mass_b} in {unit_to.mass_a}
+can you convert {quantity} {unit_from.mass_a} to {unit_to.mass_b}
+can you convert {quantity} {unit_from.mass_b} to {unit_to.mass_a}
+how many {unit_to.mass_b} are in {quantity} {unit_from.mass_a}
+how many {unit_to.mass_a} are in {quantity} {unit_from.mass_b}
+what's {quantity} {unit_from.volume_a} in {unit_to.volume_b}
+what's {quantity} {unit_from.volume_b} in {unit_to.volume_a}
+can you convert {quantity} {unit_from.volume_a} to {unit_to.volume_b}
+can you convert {quantity} {unit_from.volume_b} to {unit_to.volume_a}
+how many {unit_to.volume_b} are in {quantity} {unit_from.volume_a}
+how many {unit_to.volume_a} are in {quantity} {unit_from.volume_b}
+convert {quantity} {unit_from.temp_a} to {unit_to.temp_b}
+convert {quantity} {unit_from.temp_b} to {unit_to.temp_a}
+how many {unit_to.temp_b} is {quantity} {unit_from.temp_a}
+how many {unit_to.temp_a} is {quantity} {unit_from.temp_b}
+{quantity} {unit_from.temp_a} in {unit_to.temp_b}
+{quantity} {unit_from.temp_b} in {unit_to.temp_a}
+what's {quantity} {unit_from.speed_a} in {unit_to.speed_b}
+what's {quantity} {unit_from.speed_b} in {unit_to.speed_a}
+can you convert {quantity} {unit_from.speed_a} to {unit_to.speed_b}
+can you convert {quantity} {unit_from.speed_b} to {unit_to.speed_a}
+how many {unit_to.speed_b} are in {quantity} {unit_from.speed_a}
+how many {unit_to.speed_a} are in {quantity} {unit_from.speed_b}
+convert {quantity} {unit_from.area_a} to {unit_to.area_b}
+convert {quantity} {unit_from.area_b} to {unit_to.area_a}
+how many {unit_to.area_b} is {quantity} {unit_from.area_a}
+how many {unit_to.area_a} is {quantity} {unit_from.area_b}
+{quantity} {unit_from.area_a} in {unit_to.area_b}
+{quantity} {unit_from.area_b} in {unit_to.area_a}
+convert {quantity} {unit_from.time_a} to {unit_to.time_b}
+convert {quantity} {unit_from.time_b} to {unit_to.time_a}
+how many {unit_to.time_b} is {quantity} {unit_from.time_a}
+how many {unit_to.time_a} is {quantity} {unit_from.time_b}
+what's {quantity} {unit_from.time_a} in {unit_to.time_b}
+what's {quantity} {unit_from.time_b} in {unit_to.time_a}
+{quantity} {unit_from.time_a} in {unit_to.time_b}
+{quantity} {unit_from.time_b} in {unit_to.time_a}
+convert {quantity} {unit_from.data_a} to {unit_to.data_b}
+convert {quantity} {unit_from.data_b} to {unit_to.data_a}
+what's {quantity} {unit_from.data_a} in {unit_to.data_b}
+what's {quantity} {unit_from.data_b} in {unit_to.data_a}
+{quantity} {unit_from.data_a} in {unit_to.data_b}
+{quantity} {unit_from.data_b} in {unit_to.data_a}
+can you convert {quantity} {unit_from.data_a} to {unit_to.data_b}
+can you convert {quantity} {unit_from.data_b} to {unit_to.data_a}
+how many {unit_to.data_b} are in {quantity} {unit_from.data_a}
+how many {unit_to.data_a} are in {quantity} {unit_from.data_b}
+convert {quantity} {unit_from.energy_a} to {unit_to.energy_b}
+convert {quantity} {unit_from.energy_b} to {unit_to.energy_a}
+how many {unit_to.energy_b} is {quantity} {unit_from.energy_a}
+how many {unit_to.energy_a} is {quantity} {unit_from.energy_b}
+what's {quantity} {unit_from.energy_a} in {unit_to.energy_b}
+what's {quantity} {unit_from.energy_b} in {unit_to.energy_a}
+{quantity} {unit_from.energy_a} in {unit_to.energy_b}
+{quantity} {unit_from.energy_b} in {unit_to.energy_a}
+can you convert {quantity} {unit_from.energy_a} to {unit_to.energy_b}
+can you convert {quantity} {unit_from.energy_b} to {unit_to.energy_a}
+how many {unit_to.energy_b} are in {quantity} {unit_from.energy_a}
+how many {unit_to.energy_a} are in {quantity} {unit_from.energy_b}
+convert {quantity} {unit_from.pressure_a} to {unit_to.pressure_b}
+convert {quantity} {unit_from.pressure_b} to {unit_to.pressure_a}
+how many {unit_to.pressure_b} is {quantity} {unit_from.pressure_a}
+how many {unit_to.pressure_a} is {quantity} {unit_from.pressure_b}
+what's {quantity} {unit_from.pressure_a} in {unit_to.pressure_b}
+what's {quantity} {unit_from.pressure_b} in {unit_to.pressure_a}
+{quantity} {unit_from.pressure_a} in {unit_to.pressure_b}
+{quantity} {unit_from.pressure_b} in {unit_to.pressure_a}
+can you convert {quantity} {unit_from.pressure_a} to {unit_to.pressure_b}
+can you convert {quantity} {unit_from.pressure_b} to {unit_to.pressure_a}
+how many {unit_to.pressure_b} are in {quantity} {unit_from.pressure_a}
+how many {unit_to.pressure_a} are in {quantity} {unit_from.pressure_b}
+how many {unit_to.length_b} in {quantity.a} {unit_from.s_len_a}
+how many {unit_to.length_a} in {quantity.a} {unit_from.s_len_b}
+how many {unit_to.length_a} in {quantity.an} {unit_from.s_len_an_b}
+how many {unit_to.length_b} are in {quantity.a} {unit_from.s_len_a}
+how many {unit_to.length_a} are in {quantity.a} {unit_from.s_len_b}
+how many {unit_to.length_a} are in {quantity.an} {unit_from.s_len_an_b}
+how many {unit_to.length_b} is {quantity.a} {unit_from.s_len_a}
+how many {unit_to.length_a} is {quantity.a} {unit_from.s_len_b}
+how many {unit_to.length_a} is {quantity.an} {unit_from.s_len_an_b}
+convert {quantity.a} {unit_from.s_len_a} to {unit_to.length_b}
+convert {quantity.a} {unit_from.s_len_b} to {unit_to.length_a}
+convert {quantity.an} {unit_from.s_len_an_b} to {unit_to.length_a}
+what's {quantity.a} {unit_from.s_len_a} in {unit_to.length_b}
+what's {quantity.a} {unit_from.s_len_b} in {unit_to.length_a}
+what's {quantity.an} {unit_from.s_len_an_b} in {unit_to.length_a}
+how many {unit_to.mass_b} in {quantity.a} {unit_from.s_mass_a}
+how many {unit_to.mass_a} in {quantity.a} {unit_from.s_mass_b}
+how many {unit_to.mass_a} in {quantity.an} {unit_from.s_mass_an_b}
+how many {unit_to.mass_b} are in {quantity.a} {unit_from.s_mass_a}
+how many {unit_to.mass_a} are in {quantity.a} {unit_from.s_mass_b}
+how many {unit_to.mass_a} are in {quantity.an} {unit_from.s_mass_an_b}
+how many {unit_to.mass_b} is {quantity.a} {unit_from.s_mass_a}
+how many {unit_to.mass_a} is {quantity.a} {unit_from.s_mass_b}
+how many {unit_to.mass_a} is {quantity.an} {unit_from.s_mass_an_b}
+convert {quantity.a} {unit_from.s_mass_a} to {unit_to.mass_b}
+convert {quantity.a} {unit_from.s_mass_b} to {unit_to.mass_a}
+convert {quantity.an} {unit_from.s_mass_an_b} to {unit_to.mass_a}
+what's {quantity.a} {unit_from.s_mass_a} in {unit_to.mass_b}
+what's {quantity.a} {unit_from.s_mass_b} in {unit_to.mass_a}
+what's {quantity.an} {unit_from.s_mass_an_b} in {unit_to.mass_a}
+how many {unit_to.volume_b} in {quantity.a} {unit_from.s_vol_a}
+how many {unit_to.volume_a} in {quantity.a} {unit_from.s_vol_b}
+how many {unit_to.volume_b} are in {quantity.a} {unit_from.s_vol_a}
+how many {unit_to.volume_a} are in {quantity.a} {unit_from.s_vol_b}
+how many {unit_to.volume_b} is {quantity.a} {unit_from.s_vol_a}
+how many {unit_to.volume_a} is {quantity.a} {unit_from.s_vol_b}
+convert {quantity.a} {unit_from.s_vol_a} to {unit_to.volume_b}
+convert {quantity.a} {unit_from.s_vol_b} to {unit_to.volume_a}
+what's {quantity.a} {unit_from.s_vol_a} in {unit_to.volume_b}
+what's {quantity.a} {unit_from.s_vol_b} in {unit_to.volume_a}
+how many {unit_to.time_b} in {quantity.a} {unit_from.s_time_a}
+how many {unit_to.time_a} in {quantity.a} {unit_from.s_time_b}
+how many {unit_to.time_b} in {quantity.an} {unit_from.s_time_an_a}
+how many {unit_to.time_b} are in {quantity.a} {unit_from.s_time_a}
+how many {unit_to.time_a} are in {quantity.a} {unit_from.s_time_b}
+how many {unit_to.time_b} are in {quantity.an} {unit_from.s_time_an_a}
+how many {unit_to.time_b} is {quantity.a} {unit_from.s_time_a}
+how many {unit_to.time_a} is {quantity.a} {unit_from.s_time_b}
+how many {unit_to.time_b} is {quantity.an} {unit_from.s_time_an_a}
+convert {quantity.a} {unit_from.s_time_a} to {unit_to.time_b}
+convert {quantity.a} {unit_from.s_time_b} to {unit_to.time_a}
+convert {quantity.an} {unit_from.s_time_an_a} to {unit_to.time_b}
+what's {quantity.a} {unit_from.s_time_a} in {unit_to.time_b}
+what's {quantity.a} {unit_from.s_time_b} in {unit_to.time_a}
+what's {quantity.an} {unit_from.s_time_an_a} in {unit_to.time_b}
+how many {unit_to.area_b} in {quantity.a} {unit_from.s_area_a}
+how many {unit_to.area_a} in {quantity.a} {unit_from.s_area_b}
+how many {unit_to.area_a} in {quantity.an} {unit_from.s_area_an_b}
+how many {unit_to.area_b} are in {quantity.a} {unit_from.s_area_a}
+how many {unit_to.area_a} are in {quantity.a} {unit_from.s_area_b}
+how many {unit_to.area_a} are in {quantity.an} {unit_from.s_area_an_b}
+how many {unit_to.area_b} is {quantity.a} {unit_from.s_area_a}
+how many {unit_to.area_a} is {quantity.a} {unit_from.s_area_b}
+how many {unit_to.area_a} is {quantity.an} {unit_from.s_area_an_b}
+convert {quantity.a} {unit_from.s_area_a} to {unit_to.area_b}
+convert {quantity.a} {unit_from.s_area_b} to {unit_to.area_a}
+convert {quantity.an} {unit_from.s_area_an_b} to {unit_to.area_a}
+what's {quantity.a} {unit_from.s_area_a} in {unit_to.area_b}
+what's {quantity.a} {unit_from.s_area_b} in {unit_to.area_a}
+what's {quantity.an} {unit_from.s_area_an_b} in {unit_to.area_a}
+how many {unit_to.data_b} in {quantity.a} {unit_from.s_data_a}
+how many {unit_to.data_a} in {quantity.a} {unit_from.s_data_b}
+how many {unit_to.data_b} are in {quantity.a} {unit_from.s_data_a}
+how many {unit_to.data_a} are in {quantity.a} {unit_from.s_data_b}
+how many {unit_to.data_b} is {quantity.a} {unit_from.s_data_a}
+how many {unit_to.data_a} is {quantity.a} {unit_from.s_data_b}
+convert {quantity.a} {unit_from.s_data_a} to {unit_to.data_b}
+convert {quantity.a} {unit_from.s_data_b} to {unit_to.data_a}
+what's {quantity.a} {unit_from.s_data_a} in {unit_to.data_b}
+what's {quantity.a} {unit_from.s_data_b} in {unit_to.data_a}
+convert {quantity.one} {unit_from.o_len_a} to {unit_to.length_b}
+convert {quantity.one} {unit_from.o_len_b} to {unit_to.length_a}
+how many {unit_to.length_b} in {quantity.one} {unit_from.o_len_a}
+how many {unit_to.length_a} in {quantity.one} {unit_from.o_len_b}
+convert {quantity.one} {unit_from.o_mass_a} to {unit_to.mass_b}
+convert {quantity.one} {unit_from.o_mass_b} to {unit_to.mass_a}
+how many {unit_to.mass_b} in {quantity.one} {unit_from.o_mass_a}
+how many {unit_to.mass_a} in {quantity.one} {unit_from.o_mass_b}
+convert {quantity.one} {unit_from.o_vol_a} to {unit_to.volume_b}
+convert {quantity.one} {unit_from.o_vol_b} to {unit_to.volume_a}
+how many {unit_to.volume_b} in {quantity.one} {unit_from.o_vol_a}
+how many {unit_to.volume_a} in {quantity.one} {unit_from.o_vol_b}
+convert {quantity.one} {unit_from.o_time_a} to {unit_to.time_b}
+convert {quantity.one} {unit_from.o_time_b} to {unit_to.time_a}
+how many {unit_to.time_b} in {quantity.one} {unit_from.o_time_a}
+how many {unit_to.time_a} in {quantity.one} {unit_from.o_time_b}
+convert {quantity.fused_length_a} to {unit_to.length_b}
+convert {quantity.fused_length_b} to {unit_to.length_a}
+how many {unit_to.length_b} is {quantity.fused_length_a}
+how many {unit_to.length_a} is {quantity.fused_length_b}
+what's {quantity.fused_length_a} in {unit_to.length_b}
+what's {quantity.fused_length_b} in {unit_to.length_a}
+{quantity.fused_length_a} in {unit_to.length_b}
+{quantity.fused_length_b} in {unit_to.length_a}
+how many {unit_to.length_b} are in {quantity.fused_length_a}
+how many {unit_to.length_a} are in {quantity.fused_length_b}
+convert {quantity.fused_mass_a} to {unit_to.mass_b}
+convert {quantity.fused_mass_b} to {unit_to.mass_a}
+how many {unit_to.mass_b} is {quantity.fused_mass_a}
+how many {unit_to.mass_a} is {quantity.fused_mass_b}
+what's {quantity.fused_mass_a} in {unit_to.mass_b}
+what's {quantity.fused_mass_b} in {unit_to.mass_a}
+{quantity.fused_mass_a} in {unit_to.mass_b}
+{quantity.fused_mass_b} in {unit_to.mass_a}
+how many {unit_to.mass_b} are in {quantity.fused_mass_a}
+how many {unit_to.mass_a} are in {quantity.fused_mass_b}
+convert {quantity.fused_speed_a} to {unit_to.speed_b}
+convert {quantity.fused_speed_b} to {unit_to.speed_a}
+how many {unit_to.speed_b} is {quantity.fused_speed_a}
+how many {unit_to.speed_a} is {quantity.fused_speed_b}
+what's {quantity.fused_speed_a} in {unit_to.speed_b}
+what's {quantity.fused_speed_b} in {unit_to.speed_a}
+{quantity.fused_speed_a} in {unit_to.speed_b}
+{quantity.fused_speed_b} in {unit_to.speed_a}
+how many {unit_to.speed_b} are in {quantity.fused_speed_a}
+how many {unit_to.speed_a} are in {quantity.fused_speed_b}
+convert {quantity.fused_volume_a} to {unit_to.volume_b}
+convert {quantity.fused_volume_b} to {unit_to.volume_a}
+how many {unit_to.volume_b} is {quantity.fused_volume_a}
+how many {unit_to.volume_a} is {quantity.fused_volume_b}
+what's {quantity.fused_volume_a} in {unit_to.volume_b}
+what's {quantity.fused_volume_b} in {unit_to.volume_a}
+{quantity.fused_volume_a} in {unit_to.volume_b}
+{quantity.fused_volume_b} in {unit_to.volume_a}
+how many {unit_to.volume_b} are in {quantity.fused_volume_a}
+how many {unit_to.volume_a} are in {quantity.fused_volume_b}
+convert {quantity.fused_temp_a} to {unit_to.temp_b}
+convert {quantity.fused_temp_b} to {unit_to.temp_a}
+how many {unit_to.temp_b} is {quantity.fused_temp_a}
+how many {unit_to.temp_a} is {quantity.fused_temp_b}
+what's {quantity.fused_temp_a} in {unit_to.temp_b}
+what's {quantity.fused_temp_b} in {unit_to.temp_a}
+{quantity.fused_temp_a} in {unit_to.temp_b}
+{quantity.fused_temp_b} in {unit_to.temp_a}
+how many {unit_to.temp_b} are in {quantity.fused_temp_a}
+how many {unit_to.temp_a} are in {quantity.fused_temp_b}
+convert {quantity.fused_data_a} to {unit_to.data_b}
+convert {quantity.fused_data_b} to {unit_to.data_a}
+how many {unit_to.data_b} is {quantity.fused_data_a}
+how many {unit_to.data_a} is {quantity.fused_data_b}
+what's {quantity.fused_data_a} in {unit_to.data_b}
+what's {quantity.fused_data_b} in {unit_to.data_a}
+{quantity.fused_data_a} in {unit_to.data_b}
+{quantity.fused_data_b} in {unit_to.data_a}
+how many {unit_to.data_b} are in {quantity.fused_data_a}
+how many {unit_to.data_a} are in {quantity.fused_data_b}
+convert {quantity} {unit_from.speed_a} a {unit_to.speed_b}
+convert {quantity} {unit_from.speed_b} a {unit_to.speed_a}
+convert {quantity} {unit_from.data_a} a {unit_to.data_b}
+convert {quantity} {unit_from.data_b} a {unit_to.data_a}
+convert {quantity} {unit_from.length_a} a {unit_to.length_b}
+convert {quantity} {unit_from.length_b} a {unit_to.length_a}
+what is {quantity} degrees in {unit_to.temp_a}
+what is {quantity} degrees in {unit_to.temp_b}
+it's {quantity} {unit_from.temp_a} outside what's that in {unit_to.temp_b}
+it's {quantity} {unit_from.temp_b} outside what's that in {unit_to.temp_a}
+oven is at {quantity} {unit_from.temp_a} what is that in {unit_to.temp_b}
+oven is at {quantity} {unit_from.temp_b} what is that in {unit_to.temp_a}
+I weigh {quantity} {unit_from.mass_a} how much is that in {unit_to.mass_b}
+I weigh {quantity} {unit_from.mass_b} how much is that in {unit_to.mass_a}
+I'm {quantity} {unit_from.length_a} tall what's that in {unit_to.length_b}
+I'm {quantity} {unit_from.length_b} tall what's that in {unit_to.length_a}
+the speed limit is {quantity} {unit_from.speed_a} what's that in {unit_to.speed_b}
+the speed limit is {quantity} {unit_from.speed_b} what's that in {unit_to.speed_a}
+the recipe needs {quantity} {unit_from.volume_a} how many {unit_to.volume_b} is that
+the recipe needs {quantity} {unit_from.volume_b} how many {unit_to.volume_a} is that
+my run was {quantity} {unit_from.length_a} how many {unit_to.length_b} is that
+my run was {quantity} {unit_from.length_b} how many {unit_to.length_a} is that
+the file is {quantity} {unit_from.data_a} how many {unit_to.data_b} is that
+the file is {quantity} {unit_from.data_b} how many {unit_to.data_a} is that
+the room is {quantity} {unit_from.area_a} how many {unit_to.area_b} is that
+the room is {quantity} {unit_from.area_b} how many {unit_to.area_a} is that
+give me {quantity} {unit_from.data_a} in {unit_to.data_b}
+give me {quantity} {unit_from.data_b} in {unit_to.data_a}
+give me {quantity} {unit_from.length_a} in {unit_to.length_b}
+give me {quantity} {unit_from.length_b} in {unit_to.length_a}
+give me {quantity} {unit_from.volume_a} in {unit_to.volume_b}
+give me {quantity} {unit_from.volume_b} in {unit_to.volume_a}
+show me {quantity} {unit_from.area_a} in {unit_to.area_b}
+show me {quantity} {unit_from.area_b} in {unit_to.area_a}
+show me {quantity} {unit_from.mass_a} in {unit_to.mass_b}
+show me {quantity} {unit_from.mass_b} in {unit_to.mass_a}
+show me {quantity} {unit_from.temp_a} in {unit_to.temp_b}
+show me {quantity} {unit_from.temp_b} in {unit_to.temp_a}
+tell me what {quantity} {unit_from.length_a} is in {unit_to.length_b}
+tell me what {quantity} {unit_from.length_b} is in {unit_to.length_a}
+tell me what {quantity} {unit_from.volume_a} is in {unit_to.volume_b}
+tell me what {quantity} {unit_from.volume_b} is in {unit_to.volume_a}
+tell me what {quantity} {unit_from.speed_a} is in {unit_to.speed_b}
+tell me what {quantity} {unit_from.speed_b} is in {unit_to.speed_a}
+convert {quantity} {unit_from.mass_a} to {unit_to.mass_b} please
+convert {quantity} {unit_from.mass_b} to {unit_to.mass_a} please
+convert {quantity} {unit_from.temp_a} to {unit_to.temp_b} please
+convert {quantity} {unit_from.temp_b} to {unit_to.temp_a} please
+convert {quantity} {unit_from.time_a} to {unit_to.time_b} please
+convert {quantity} {unit_from.time_b} to {unit_to.time_a} please
+change {quantity.money} {unit_from.cur} in {unit_to.cur}
+convert {quantity.money} {unit_from.cur} to {unit_to.cur}
+change {quantity.money} {unit_from.cur} to {unit_to.cur}
+change {quantity.money} {unit_from.cur} into {unit_to.cur}
+convert {quantity.money} {unit_from.cur} in {unit_to.cur}
+exchange {quantity.money} {unit_from.cur} to {unit_to.cur}
+exchange {quantity.money} {unit_from.cur} into {unit_to.cur}
+convert {quantity.money} {unit_from.cur} into {unit_to.cur}
+exchange {quantity.money} {unit_from.cur} in {unit_to.cur}
+what's {quantity.money} {unit_from.cur} in {unit_to.cur}
+what is {quantity.money} {unit_from.cur} in {unit_to.cur}
+how much is {quantity.money} {unit_from.cur} in {unit_to.cur}
+how much are {quantity.money} {unit_from.cur} in {unit_to.cur}
+how many {unit_to.cur} is {quantity.money} {unit_from.cur}
+how many {unit_to.cur} are there in {quantity.money} {unit_from.cur}
+how many {unit_to.cur} do I get for {quantity.money} {unit_from.cur}
+how many {unit_to.cur} for {quantity.money} {unit_from.cur}
+how many {unit_to.cur} are {quantity.money} {unit_from.cur}
+{quantity.money} {unit_from.cur} to {unit_to.cur}
+{quantity.money} {unit_from.cur} in {unit_to.cur} please
+{quantity.money} {unit_from.cur} into {unit_to.cur}
+{quantity.money} {unit_from.cur} into {unit_to.cur} please
+{quantity.money} {unit_from.cur} to {unit_to.cur} please
+{quantity.money} {unit_from.cur} in {unit_to.cur}
+how much is {quantity.one} {unit_from.cur1} in {unit_to.cur}
+how much is {quantity.one} {unit_from.cur1} worth in {unit_to.cur}
+how many {unit_to.cur} in {quantity.one} {unit_from.cur1}
+how many {unit_to.cur} to {quantity.one} {unit_from.cur1}
+how many {unit_to.cur} is {quantity.one} {unit_from.cur1}
+what is the {unit_from.cur1} to {unit_to.cur1} exchange rate
+check the {unit_from.cur1} to {unit_to.cur1} exchange rate
+check the {unit_from.cur1} to {unit_to.cur1} rate
+show me the {unit_from.cur1} to {unit_to.cur1} exchange rate
+what's the {unit_from.cur1} to {unit_to.cur1} conversion
+what's the {unit_from.cur1} to {unit_to.cur1} rate
+tell me the {unit_from.cur1} to {unit_to.cur1} conversion rate
+show me the {unit_from.cur1} to {unit_to.cur1} conversion rate
+what's the {unit_from.cur1} to {unit_to.cur1} conversion rate
+check the {unit_from.cur1} to {unit_to.cur1} conversion rate
+what is the {unit_from.cur1} to {unit_to.cur1} rate
+what's the {unit_from.cur1} to {unit_to.cur1} exchange rate
+tell me the {unit_from.cur1} to {unit_to.cur1} exchange rate
+tell me the {unit_from.cur1} to {unit_to.cur1} conversion
+what's the exchange rate of the {unit_from.cur1}
+tell me the exchange rate of the {unit_from.cur1}
+what is the exchange rate for the {unit_from.cur1}
+check the exchange rate for the {unit_from.cur1}
+what is the exchange rate of the {unit_from.cur1}
+check the exchange rate of the {unit_from.cur1}
+what's the exchange rate for the {unit_from.cur1}
+tell me the exchange rate for the {unit_from.cur1}
+what's the exchange rate between {unit_from.cur1} and the {unit_to.cur1}
+what's the exchange rate between the {unit_from.cur1} and the {unit_to.cur1}
+what's the exchange rate from {unit_from.cur1} to the {unit_to.cur1}
+what's the exchange rate from the {unit_from.cur1} to the {unit_to.cur1}
+what's the exchange rate between {unit_from.cur1} to the {unit_to.cur1}
+what is the exchange rate from {unit_from.cur1} to the {unit_to.cur1}
+what's the exchange rate between the {unit_from.cur1} to the {unit_to.cur1}
+what is the exchange rate from the {unit_from.cur1} to the {unit_to.cur1}
+what's the {unit_from.cur1} today
+how's the {unit_from.cur1} doing against the {unit_to.cur1}
+how is the {unit_from.cur1} at today
+how is the {unit_from.cur1} worth in {unit_to.cur}
+what's the {unit_from.cur1} trading at
+how's the {unit_from.cur1} at today
+where's the {unit_from.cur1} at today
+how's the {unit_from.cur1} today
+how much is the {unit_from.cur1} against the {unit_to.cur1}
+how much is the {unit_from.cur1} right now
+how much is the {unit_from.cur1} worth
+how much is the {unit_from.cur1} worth today
+how much is the {unit_from.cur1} today
+{unit_from.cur1} exchange rate
+exchange rate {unit_from.cur1} to {unit_to.cur1}
+is the {unit_from.cur1} up against the {unit_to.cur1}
+{unit_from.cur1} to {unit_to.cur1} rate
+please convert {quantity.money} {unit_from.cur} into {unit_to.cur}
+can you convert {quantity.money} {unit_from.cur} into {unit_to.cur}
+can you convert {quantity.money} {unit_from.cur} to {unit_to.cur}
+please convert {quantity.money} {unit_from.cur} to {unit_to.cur}
+could you convert {quantity.money} {unit_from.cur} to {unit_to.cur}
+um how much is {quantity.money} {unit_from.cur} in {unit_to.cur}
+how many {unit_to=hours} are there in {quantity=a} {unit_from=month}
+how many {unit_to=minutes} are in {quantity=a} {unit_from=month}
+how many {unit_to=days} are there in {quantity=a} {unit_from=week}
+how many {unit_to=seconds} are in {quantity=a} {unit_from=year}
+how many {unit_to=minutes} in {quantity=a} {unit_from=year}
+how many {unit_to=days} in {quantity=a} {unit_from=year}
+how many {unit_to=seconds} in {quantity=a} {unit_from=month}
+how many {unit_to=days} are there in {quantity=a} {unit_from=month}
+how many {unit_to=days} in {quantity=a} {unit_from=week}
+how many {unit_to=minutes} are there in {quantity=a} {unit_from=week}
+how many {unit_to=days} in {quantity=a} {unit_from=month}
+how many {unit_to=seconds} are in {quantity=a} {unit_from=month}
+how many {unit_to=hours} in {quantity=a} {unit_from=month}
+how many {unit_to=hours} are in {quantity=a} {unit_from=week}
+how many {unit_to=days} are in {quantity=a} {unit_from=week}
+how many {unit_to=seconds} are in {quantity=a} {unit_from=week}
+how many {unit_to=hours} are in {quantity=a} {unit_from=month}
+how many {unit_to=minutes} are in {quantity=a} {unit_from=week}
+how many {unit_to=hours} in {quantity=a} {unit_from=year}
+how many {unit_to=hours} are there in {quantity=a} {unit_from=year}
+how many {unit_to=minutes} are there in {quantity=a} {unit_from=month}
+how many {unit_to=days} are there in {quantity=a} {unit_from=year}
+how many {unit_to=seconds} in {quantity=a} {unit_from=year}
+how many {unit_to=minutes} are in {quantity=a} {unit_from=year}
+how many {unit_to=seconds} in {quantity=a} {unit_from=week}
+how many {unit_to=minutes} are there in {quantity=a} {unit_from=year}
+how many {unit_to=seconds} are there in {quantity=a} {unit_from=week}
+how many {unit_to=seconds} are there in {quantity=a} {unit_from=month}
+how many {unit_to=days} are in {quantity=a} {unit_from=year}
+how many {unit_to=days} are in {quantity=a} {unit_from=month}
+how many {unit_to=seconds} are in {quantity=two} {unit_from=months}
+how many {unit_to=hours} are there in {quantity=ten} {unit_from=years}
+how many {unit_to=seconds} are there in {quantity=two} {unit_from=months}
+how many {unit_to=minutes} in {quantity=two} {unit_from=days}
+how many {unit_to=minutes} are there in {quantity=two} {unit_from=months}
+how many {unit_to=days} in {quantity=two} {unit_from=months}
+how many {unit_to=minutes} are in {quantity=ten} {unit_from=years}
+how many {unit_to=hours} in {quantity=two} {unit_from=weeks}
+how many {unit_to=hours} in {quantity=ten} {unit_from=months}
+how many {unit_to=hours} are in {quantity=three} {unit_from=weeks}
+how many {unit_to=hours} are in {quantity=two} {unit_from=years}
+how many {unit_to=days} are in {quantity=ten} {unit_from=days}
+how many {unit_to=seconds} in {quantity=two} {unit_from=weeks}
+how many {unit_to=minutes} in {quantity=two} {unit_from=months}
+how many {unit_to=hours} are in {quantity=ten} {unit_from=days}
+how many {unit_to=days} are in {quantity=three} {unit_from=years}
+how many {unit_to=minutes} are there in {quantity=two} {unit_from=weeks}
+how many {unit_to=seconds} in {quantity=two} {unit_from=days}
+how many {unit_to=hours} are there in {quantity=two} {unit_from=weeks}
+how many {unit_to=minutes} are in {quantity=three} {unit_from=months}
+how many {unit_to=days} are there in {quantity=two} {unit_from=days}
+how many {unit_to=minutes} in {quantity=three} {unit_from=months}
+how many {unit_to=seconds} are in {quantity=three} {unit_from=weeks}
+how many {unit_to=hours} in {quantity=three} {unit_from=years}
+how many {unit_to=days} are there in {quantity=ten} {unit_from=months}
+how many {unit_to=minutes} are there in {quantity=ten} {unit_from=weeks}
+how many {unit_to=hours} are in {quantity=two} {unit_from=weeks}
+how many {unit_to=minutes} are in {quantity=three} {unit_from=days}
+how many {unit_to=days} are there in {quantity=three} {unit_from=days}
+how many {unit_to=days} are there in {quantity=two} {unit_from=weeks}

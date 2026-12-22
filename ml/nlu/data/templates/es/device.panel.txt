@@ -1,0 +1,151 @@
+{on_off.verb} el {setting.m}
+{on_off.verb} el {setting.m} por favor
+por favor {on_off.verb} el {setting.m}
+¿puedes {on_off.inf} el {setting.m}?
+¿me puedes {on_off.inf} el {setting.m}?
+¿podrías {on_off.inf} el {setting.m}?
+quiero {on_off.inf} el {setting.m}
+necesito {on_off.inf} el {setting.m}
+tengo que {on_off.inf} el {setting.m}
+oye {on_off.verb} el {setting.m}
+vale {on_off.verb} el {setting.m}
+bueno {on_off.verb} el {setting.m}
+este {on_off.verb} el {setting.m}
+pues {on_off.verb} el {setting.m}
+a ver {on_off.verb} el {setting.m}
+venga {on_off.verb} el {setting.m}
+{on_off.verb} el {setting.m} porfa
+{on_off.verb} el {setting.m} en el móvil
+{on_off.verb} el {setting.m} del celular
+el {setting.m} {on_off.part_m}
+deja el {setting.m} {on_off.part_m}
+el {setting.m}, {on_off.clitic_m}
+quiero el {setting.m} {on_off.part_m}
+{on_off.verb} la {setting.f}
+{on_off.verb} la {setting.f} por favor
+por favor {on_off.verb} la {setting.f}
+¿puedes {on_off.inf} la {setting.f}?
+¿me puedes {on_off.inf} la {setting.f}?
+¿podrías {on_off.inf} la {setting.f}?
+quiero {on_off.inf} la {setting.f}
+necesito {on_off.inf} la {setting.f}
+tengo que {on_off.inf} la {setting.f}
+oye {on_off.verb} la {setting.f}
+vale {on_off.verb} la {setting.f}
+bueno {on_off.verb} la {setting.f}
+este {on_off.verb} la {setting.f}
+pues {on_off.verb} la {setting.f}
+a ver {on_off.verb} la {setting.f}
+venga {on_off.verb} la {setting.f}
+{on_off.verb} la {setting.f} porfa
+{on_off.verb} la {setting.f} en el móvil
+{on_off.verb} la {setting.f} del celular
+la {setting.f} {on_off.part_f}
+deja la {setting.f} {on_off.part_f}
+la {setting.f}, {on_off.clitic_f}
+quiero la {setting.f} {on_off.part_f}
+abre los ajustes de la {setting.f}
+ajustes de la {setting.f}
+{on_off.verb} los {setting.pl}
+{on_off.verb} los {setting.pl} por favor
+por favor {on_off.verb} los {setting.pl}
+¿puedes {on_off.inf} los {setting.pl}?
+¿me puedes {on_off.inf} los {setting.pl}?
+¿podrías {on_off.inf} los {setting.pl}?
+quiero {on_off.inf} los {setting.pl}
+necesito {on_off.inf} los {setting.pl}
+tengo que {on_off.inf} los {setting.pl}
+oye {on_off.verb} los {setting.pl}
+vale {on_off.verb} los {setting.pl}
+bueno {on_off.verb} los {setting.pl}
+este {on_off.verb} los {setting.pl}
+pues {on_off.verb} los {setting.pl}
+a ver {on_off.verb} los {setting.pl}
+venga {on_off.verb} los {setting.pl}
+{on_off.verb} los {setting.pl} porfa
+{on_off.verb} los {setting.pl} en el móvil
+{on_off.verb} los {setting.pl} del celular
+los {setting.pl} {on_off.part_m}
+deja los {setting.pl} {on_off.part_m}
+quiero los {setting.pl} {on_off.part_m}
+abre los ajustes de los {setting.pl}
+ajustes de los {setting.pl}
+{on_off.verb} {setting}
+{on_off.verb} {setting} por favor
+por favor {on_off.verb} {setting}
+{on_off.verb} {setting} porfa
+oye {on_off.verb} {setting}
+¿puedes {on_off.inf} {setting}?
+quiero {on_off.inf} {setting}
+abre los ajustes de {setting}
+abre ajustes de {setting}
+abre la configuración de {setting}
+ajustes de {setting}
+configuración de {setting}
+ve a los ajustes de {setting}
+ve a la configuración de {setting}
+llévame a los ajustes de {setting}
+muéstrame los ajustes de {setting}
+muéstrame la configuración de {setting}
+abre el panel de {setting}
+abre {setting}
+¿puedes abrir los ajustes de {setting}?
+¿me abres la configuración de {setting}?
+necesito los ajustes de {setting}
+quiero cambiar los ajustes de {setting}
+quiero ver los ajustes de {setting}
+ábreme los ajustes de {setting}
+ábreme ajustes de {setting}
+enséñame los ajustes de {setting}
+{setting}
+{setting} por favor
+los ajustes de {setting}
+la configuración de {setting}
+necesito {setting}
+quiero {setting}
+los ajustes de {setting} por favor
+ábreme la configuración de {setting}
+{on_off.pon} el {setting.m}
+{on_off.pon} el {setting.m} por favor
+{on_off.quita} el {setting.m}
+{on_off.quita} el {setting.m} por favor
+oye {on_off.pon} el {setting.m}
+oye {on_off.quita} el {setting.m}
+¿me puedes {on_off.inf} el {setting.m} por favor?
+ya puedes {on_off.inf} el {setting.m}
+{on_off.verb} el {setting.m} otra vez
+{on_off.verb} el {setting.m} ahora
+{on_off.verb} el {setting.m} ya
+{on_off.pon} la {setting.f}
+{on_off.pon} la {setting.f} por favor
+{on_off.quita} la {setting.f}
+{on_off.quita} la {setting.f} por favor
+oye {on_off.pon} la {setting.f}
+oye {on_off.quita} la {setting.f}
+¿me puedes {on_off.inf} la {setting.f} por favor?
+ya puedes {on_off.inf} la {setting.f}
+{on_off.verb} la {setting.f} otra vez
+{on_off.verb} la {setting.f} ahora
+{on_off.verb} la {setting.f} ya
+{on_off.pon} los {setting.pl}
+{on_off.pon} los {setting.pl} por favor
+{on_off.quita} los {setting.pl}
+{on_off.quita} los {setting.pl} por favor
+oye {on_off.pon} los {setting.pl}
+oye {on_off.quita} los {setting.pl}
+¿me puedes {on_off.inf} los {setting.pl} por favor?
+ya puedes {on_off.inf} los {setting.pl}
+{on_off.verb} los {setting.pl} otra vez
+{on_off.verb} los {setting.pl} ahora
+{on_off.verb} los {setting.pl} ya
+{on_off.pon} {setting}
+{on_off.quita} {setting}
+{on_off.verb} {setting} ya
+{on_off.verb} {setting} ahora
+{on_off.verb} {setting} otra vez
+¿puedes {on_off.inf} {setting} por favor?
+¿podrías {on_off.inf} {setting}?
+necesito {on_off.inf} {setting}
+tengo que {on_off.inf} {setting}
+me gustaría {on_off.inf} {setting}
+me gustaría {on_off.inf} el {setting.m}

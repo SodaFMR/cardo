@@ -1,0 +1,105 @@
+# media.now (ES)
+qué música está puesta
+qué música está sonando
+qué grupo es esta
+qué canción está sonando
+qué música suena ahora
+qué canción es este
+qué tema es
+qué canción estoy escuchando
+qué grupo es
+qué disco es esta
+qué tema estoy escuchando
+qué disco es la que suena
+qué disco es este
+qué música es esta
+qué tema suena
+qué disco suena
+qué grupo es este
+qué grupo está puesta
+qué disco es
+qué canción está puesta
+cómo se titula esto que suena
+cómo se titula esta música
+dime cómo se llama esta canción
+cuál es el título de esta canción
+dime cómo se llama lo que está sonando
+cuál es el título de esta música
+cómo se llama este tema
+cómo se titula este tema
+cuál es el título de la canción
+dime cómo se llama este tema
+cuál es el título de este grupo
+cómo se titula la canción que suena
+cuál es el nombre de lo que está sonando
+cuál es el nombre de este grupo
+cómo se llama esta música
+dime cómo se llama la canción que suena
+cuál es el título de la canción que suena
+dime cómo se llama este grupo
+cómo se llama esta canción
+cómo se llama la canción que suena
+quién canta esta canción
+quién es la cantante
+quién es el cantante
+quién es el que canta
+quién canta
+quién canta esto
+quién está cantando
+quién toca esto
+quién toca
+quién es la que canta
+quién canta este tema
+quién es este grupo
+de quién es este tema
+de quién es esto
+de quién es la canción
+de quién es la voz que suena
+de quién es esta música
+de quién es esta canción
+de quién es lo que suena
+qué está puesto
+qué estamos escuchando
+qué es esto que estoy escuchando
+qué estoy escuchando
+qué es lo que suena
+qué está sonando
+qué es esto que suena
+qué hay puesto
+qué suena
+qué se está reproduciendo
+dime qué canción es esta
+dime qué suena
+nombre de la canción
+canción actual
+identifica esta canción
+título de la canción
+dime el nombre de la canción
+averigua qué canción es esta
+enséñame lo que suena
+dime quién canta
+reconoce esta canción
+me gusta esta canción, cómo se llama
+esta me suena, cuál es
+me encanta este tema, quién lo canta
+qué buena canción, de quién es
+conozco esta canción, cómo se titulaba
+qué lista es esta
+qué pódcast es este
+quién toca la guitarra aquí
+de qué año es esta canción
+cómo se llama este pódcast
+de qué disco es esta canción
+de qué álbum es esto
+me dices quién canta esto
+sabes qué canción es esta
+puedes decirme cómo se llama esta canción
+sabes qué está sonando
+me dices qué canción es esta
+puedes decirme quién canta esto
+oye qué suena
+oye quién canta
+oye qué canción es esta
+eh qué está sonando
+eh cómo se llama esta canción
+pues dime quién canta esto

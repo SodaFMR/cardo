@@ -1,0 +1,64 @@
+# search_query.thing_a (EN)
+black hole
+supernova
+comet
+volcano
+tsunami
+hurricane
+tornado
+solar panel
+heat pump
+jet engine
+diesel engine
+nuclear reactor
+wind turbine
+battery
+transistor
+computer chip
+microwave
+telescope
+microscope
+compass
+fridge
+vacuum cleaner
+pressure cooker
+3D printer
+drone
+satellite
+QR code
+VPN
+router
+search engine
+podcast
+meme
+mortgage
+pension plan
+tax bracket
+credit score
+stock option
+hedge fund
+startup
+constitution
+coup
+referendum
+sonnet
+haiku
+metaphor
+symphony
+fugue
+virus
+bacterium
+protein
+vitamin
+hormone
+neuron
+pacemaker
+gluten allergy
+virtual machine
+light year
+leap year
+solar eclipse
+quasar
+glacier
+fjord
+geyser

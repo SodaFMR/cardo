@@ -1,0 +1,38 @@
+# location.la (ES): feminine places used after "la"; article written in the template
+oficina
+biblioteca
+universidad
+playa
+cafetería
+sala de reuniones
+sala de juntas
+entrada principal
+recepción
+clínica
+consulta del dentista
+consulta del médico
+estación
+estación de tren
+estación de autobuses
+plaza
+terraza
+azotea
+piscina
+cocina
+panadería
+farmacia
+iglesia
+cantina
+sala de conferencias
+tienda
+cervecería
+pastelería
+casa de cultura
+oficina de correos
+Plaza Mayor
+trattoria
+cafetería de la esquina
+tercera planta
+casa del lago
+consulta de la doctora Lee
+plaza del pueblo

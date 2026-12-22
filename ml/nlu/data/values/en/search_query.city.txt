@@ -1,0 +1,58 @@
+# search_query.city (EN)
+Paris
+London
+Rome
+Madrid
+Barcelona
+Lisbon
+Berlin
+Vienna
+Prague
+Athens
+Dublin
+Amsterdam
+Brussels
+Oslo
+Stockholm
+Copenhagen
+Warsaw
+Budapest
+Istanbul
+Moscow
+Cairo
+Lagos
+Nairobi
+Cape Town
+Dubai
+Tel Aviv
+Mumbai
+Delhi
+Beijing
+Shanghai
+Tokyo
+Kyoto
+Seoul
+Bangkok
+Singapore
+Sydney
+Melbourne
+New York
+Los Angeles
+Chicago
+Boston
+Miami
+San Francisco
+Toronto
+Vancouver
+Mexico City
+Bogotá
+Lima
+Santiago
+Buenos Aires
+Rio de Janeiro
+Seville
+Valencia
+Edinburgh
+Manchester
+Venice
+Florence

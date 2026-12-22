@@ -1,0 +1,31 @@
+# datetime.caldel (ES)
+lunes
+martes
+miércoles
+jueves
+viernes
+sábado
+domingo
+15
+20 de mayo
+3 de marzo
+viernes por la tarde
+martes por la mañana
+próximo martes
+lunes a las cuatro
+fin de semana
+lunes que viene
+jueves a las 10
+miércoles a las cinco
+sábado por la noche
+mediodía
+día 8
+uno de junio
+próximo viernes
+lunes
+martes
+miércoles
+jueves
+viernes
+domingo a mediodía
+jueves a primera hora

@@ -1,0 +1,40 @@
+# location (EN): no article
+home
+work
+starbucks
+central park
+city hall
+marta's place
+john's house
+dad's house
+grandma's house
+mom's place
+123 main street
+45 oak avenue
+221 baker street
+fifth avenue
+times square
+hotel miramar
+terminal 2
+heathrow
+jfk
+union station
+king's cross
+luigi's
+joe's pizza
+trattoria
+mcdonald's
+pizza hut
+chipotle
+zoom
+google meet
+teams
+room 204
+room 12b
+conference room b
+meeting room 3
+san francisco
+brooklyn
+dr lee's office
+st mary's hospital
+wembley

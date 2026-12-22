@@ -1,0 +1,7 @@
+# unit_from.speed_a (EN): unit_from.speed values on side A of the speed split; the from/to sides of a template never share a unit.
+km/h
+kilometers per hour
+meters per second
+m/s
+kph
+kilometres per hour

@@ -1,0 +1,4 @@
+# unit_from.s_time_a (EN): unit_from.s_time values on side A of the time split; the from/to sides of a template never share a unit.
+week
+second
+year

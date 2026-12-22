@@ -1,0 +1,4 @@
+# unit_from.sf_mass_b (ES): unit_from.sf_mass values on side B of the mass split; the from/to sides of a template never share a unit.
+libra
+onza
+tonelada

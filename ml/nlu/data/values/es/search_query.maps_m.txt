@@ -1,0 +1,69 @@
+supermercado
+banco
+cajero automático
+cajero
+hospital
+centro de salud
+dentista
+veterinario
+restaurante italiano
+restaurante mexicano
+restaurante chino
+restaurante japonés
+restaurante vegano
+restaurante vegetariano
+restaurante barato
+bar
+bar de tapas
+café
+mercado
+mercado de abastos
+estanco
+kiosco
+quiosco
+locutorio
+cajero de banco
+parking
+aparcamiento
+estacionamiento
+garaje
+taller mecánico
+lavadero de coches
+autolavado
+supermercado 24 horas
+centro comercial
+cine
+museo
+teatro
+parque
+parque infantil
+gimnasio
+polideportivo
+hotel
+hostal
+albergue
+aeropuerto
+autobús
+paradero de autobús
+cajero automático de santander
+zapatero
+tinte
+peluquero
+barbero
+centro de estética
+centro de salud 24 horas
+punto de carga eléctrica
+punto de recarga para coches eléctricos
+mercadillo
+supermercado ecológico
+taxi
+puesto de taxis
+banco de sangre
+ayuntamiento
+consulado
+puesto de periódicos
+restaurante de comida rápida
+local de comida para llevar
+restaurante con terraza
+bar con wifi
+café con wifi

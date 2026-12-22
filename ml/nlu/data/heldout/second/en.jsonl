@@ -1,0 +1,217 @@
+{"text": "call rosie please", "intent": "call.contact", "slots": [{"type": "contact", "text": "rosie"}]}
+{"text": "can you get uncle frank on the phone", "intent": "call.contact", "slots": [{"type": "contact", "text": "uncle frank"}]}
+{"text": "i need to speak to doctor hughes", "intent": "call.contact", "slots": [{"type": "contact", "text": "doctor hughes"}]}
+{"text": "phone the plumber", "intent": "call.contact", "slots": [{"type": "contact", "text": "plumber"}]}
+{"text": "try nadia on her work number", "intent": "call.contact", "slots": [{"type": "contact", "text": "nadia"}, {"type": "number_label", "text": "work"}]}
+{"text": "give my landlord a ring", "intent": "call.contact", "slots": [{"type": "contact", "text": "landlord"}]}
+{"text": "call 020 7946 0018", "intent": "call.number", "slots": [{"type": "phone_number", "text": "020 7946 0018"}]}
+{"text": "ring 0800 555 111", "intent": "call.number", "slots": [{"type": "phone_number", "text": "0800 555 111"}]}
+{"text": "call that number back", "intent": "call.last", "slots": []}
+{"text": "ring back whoever just called", "intent": "call.last", "slots": []}
+{"text": "dial the last person again", "intent": "call.last", "slots": []}
+{"text": "who tried to call me while i was asleep", "intent": "call.history", "slots": []}
+{"text": "has greg rung me today", "intent": "call.history", "slots": [{"type": "contact", "text": "greg"}]}
+{"text": "how many calls did i miss", "intent": "call.history", "slots": []}
+{"text": "get the phone would you", "intent": "call.control", "slots": []}
+{"text": "tell them i'm busy and hang up", "intent": "call.control", "slots": []}
+{"text": "i can't talk now, reject the call", "intent": "call.control", "slots": []}
+{"text": "text olivia i'm outside", "intent": "message.send", "slots": [{"type": "contact", "text": "olivia"}, {"type": "message_body", "text": "i'm outside"}]}
+{"text": "let tom know that the keys are under the mat", "intent": "message.send", "slots": [{"type": "contact", "text": "tom"}, {"type": "message_body", "text": "the keys are under the mat"}]}
+{"text": "send my mum a whatsapp saying we landed safely", "intent": "message.send", "slots": [{"type": "contact", "text": "mum"}, {"type": "messaging_app", "text": "whatsapp"}, {"type": "message_body", "text": "we landed safely"}]}
+{"text": "ask ben if he still needs a lift", "intent": "message.send", "slots": [{"type": "contact", "text": "ben"}, {"type": "message_body", "text": "if he still needs a lift"}]}
+{"text": "drop hannah a line and tell her the meeting's been moved", "intent": "message.send", "slots": [{"type": "contact", "text": "hannah"}, {"type": "message_body", "text": "the meeting's been moved"}]}
+{"text": "message the babysitter to say we'll be half an hour late", "intent": "message.send", "slots": [{"type": "contact", "text": "babysitter"}, {"type": "message_body", "text": "we'll be half an hour late"}]}
+{"text": "send a telegram to viktor see you at the gate", "intent": "message.send", "slots": [{"type": "messaging_app", "text": "telegram"}, {"type": "contact", "text": "viktor"}, {"type": "message_body", "text": "see you at the gate"}]}
+{"text": "tell grandma thank you for the socks", "intent": "message.send", "slots": [{"type": "contact", "text": "grandma"}, {"type": "message_body", "text": "thank you for the socks"}]}
+{"text": "what did steve write back", "intent": "message.read", "slots": [{"type": "contact", "text": "steve"}]}
+{"text": "did i get any texts", "intent": "message.read", "slots": []}
+{"text": "read out my latest emails", "intent": "message.read", "slots": [{"type": "messaging_app", "text": "emails"}]}
+{"text": "has chloe messaged me yet", "intent": "message.read", "slots": [{"type": "contact", "text": "chloe"}]}
+{"text": "write back on my way", "intent": "message.reply", "slots": [{"type": "message_body", "text": "on my way"}]}
+{"text": "reply that i'll call them tonight", "intent": "message.reply", "slots": [{"type": "message_body", "text": "i'll call them tonight"}]}
+{"text": "answer him no worries", "intent": "message.reply", "slots": [{"type": "message_body", "text": "no worries"}]}
+{"text": "respond with sounds perfect", "intent": "message.reply", "slots": [{"type": "message_body", "text": "sounds perfect"}]}
+{"text": "write the bank an email about my new address", "intent": "email.compose", "slots": [{"type": "contact", "text": "bank"}, {"type": "email_subject", "text": "new address"}]}
+{"text": "send mr patel an email with the subject boiler repair", "intent": "email.compose", "slots": [{"type": "contact", "text": "mr patel"}, {"type": "email_subject", "text": "boiler repair"}]}
+{"text": "email accounts and tell them the invoice was paid on friday", "intent": "email.compose", "slots": [{"type": "contact", "text": "accounts"}, {"type": "message_body", "text": "the invoice was paid on friday"}]}
+{"text": "i want to send an email", "intent": "email.compose", "slots": []}
+{"text": "get me up at quarter to six", "intent": "alarm.set", "slots": [{"type": "datetime", "text": "quarter to six"}]}
+{"text": "alarm tomorrow at eight please", "intent": "alarm.set", "slots": [{"type": "datetime", "text": "tomorrow at eight"}]}
+{"text": "i need an alarm for 5:50 every weekday", "intent": "alarm.set", "slots": [{"type": "datetime", "text": "5:50"}, {"type": "recurrence", "text": "every weekday"}]}
+{"text": "set my alarm to ten past seven", "intent": "alarm.set", "slots": [{"type": "datetime", "text": "ten past seven"}]}
+{"text": "wake me at nine on sundays", "intent": "alarm.set", "slots": [{"type": "datetime", "text": "at nine"}, {"type": "recurrence", "text": "sundays"}]}
+{"text": "which alarms have i got", "intent": "alarm.show", "slots": []}
+{"text": "go through my alarms", "intent": "alarm.show", "slots": []}
+{"text": "when will my alarm ring", "intent": "alarm.next", "slots": []}
+{"text": "am i getting woken up tomorrow", "intent": "alarm.next", "slots": []}
+{"text": "is there an alarm on for the morning", "intent": "alarm.next", "slots": []}
+{"text": "kill the six o'clock alarm", "intent": "alarm.control", "slots": [{"type": "datetime", "text": "six o'clock"}]}
+{"text": "make my morning alarm half an hour earlier", "intent": "alarm.control", "slots": [{"type": "datetime", "text": "morning"}, {"type": "new_datetime", "text": "half an hour earlier"}]}
+{"text": "ten more minutes please", "intent": "alarm.control", "slots": []}
+{"text": "i don't need the gym alarm any more, get rid of it", "intent": "alarm.control", "slots": [{"type": "label", "text": "gym"}]}
+{"text": "shut the alarm up", "intent": "alarm.control", "slots": []}
+{"text": "eight minutes for the rice", "intent": "timer.set", "slots": [{"type": "duration", "text": "eight minutes"}, {"type": "label", "text": "rice"}]}
+{"text": "count down ninety seconds", "intent": "timer.set", "slots": [{"type": "duration", "text": "ninety seconds"}]}
+{"text": "set the timer to a quarter of an hour", "intent": "timer.set", "slots": [{"type": "duration", "text": "a quarter of an hour"}]}
+{"text": "start a five minute timer", "intent": "timer.set", "slots": [{"type": "duration", "text": "five minute"}]}
+{"text": "how's the cake timer doing", "intent": "timer.show", "slots": [{"type": "label", "text": "cake"}]}
+{"text": "is there much time left on the timer", "intent": "timer.show", "slots": []}
+{"text": "give the timer three more minutes", "intent": "timer.control", "slots": [{"type": "duration", "text": "three more minutes"}]}
+{"text": "scrap the egg timer", "intent": "timer.control", "slots": [{"type": "label", "text": "egg"}]}
+{"text": "pause it, the timer i mean", "intent": "timer.control", "slots": []}
+{"text": "time me", "intent": "stopwatch.start", "slots": []}
+{"text": "stop timing", "intent": "stopwatch.stop", "slots": []}
+{"text": "end the stopwatch now", "intent": "stopwatch.stop", "slots": []}
+{"text": "remind me on friday to take the bins out", "intent": "reminder.create", "slots": [{"type": "datetime", "text": "on friday"}, {"type": "task", "text": "take the bins out"}]}
+{"text": "don't let me forget the parking permit", "intent": "reminder.create", "slots": [{"type": "task", "text": "the parking permit"}]}
+{"text": "remind me to ask about the refund when i get to the shop", "intent": "reminder.create", "slots": [{"type": "task", "text": "ask about the refund"}, {"type": "trigger", "text": "i get to the shop"}]}
+{"text": "add batteries to my shopping list would you", "intent": "reminder.create", "slots": [{"type": "task", "text": "batteries"}, {"type": "list_name", "text": "shopping"}]}
+{"text": "every month remind me to check the tyres", "intent": "reminder.create", "slots": [{"type": "recurrence", "text": "every month"}, {"type": "task", "text": "check the tyres"}]}
+{"text": "i need reminding to ring the vet at noon", "intent": "reminder.create", "slots": [{"type": "task", "text": "ring the vet"}, {"type": "datetime", "text": "at noon"}]}
+{"text": "what am i supposed to do today", "intent": "reminder.list", "slots": [{"type": "datetime", "text": "today"}]}
+{"text": "what's on the groceries list", "intent": "reminder.list", "slots": [{"type": "list_name", "text": "groceries"}]}
+{"text": "do i have reminders for the weekend", "intent": "reminder.list", "slots": [{"type": "datetime", "text": "the weekend"}]}
+{"text": "forget the reminder about the bins", "intent": "reminder.cancel", "slots": [{"type": "task", "text": "the bins"}]}
+{"text": "i already did the laundry, tick it off", "intent": "reminder.cancel", "slots": [{"type": "task", "text": "the laundry"}]}
+{"text": "take eggs off the shopping list", "intent": "reminder.cancel", "slots": [{"type": "task", "text": "eggs"}, {"type": "list_name", "text": "shopping"}]}
+{"text": "write this down, locker number is 212", "intent": "note.create", "slots": [{"type": "note_text", "text": "locker number is 212"}]}
+{"text": "make a note blue paint for the hallway", "intent": "note.create", "slots": [{"type": "note_text", "text": "blue paint for the hallway"}]}
+{"text": "new note ideas for ellie's birthday", "intent": "note.create", "slots": [{"type": "note_text", "text": "ideas for ellie's birthday"}]}
+{"text": "what did i write about the hallway", "intent": "note.show", "slots": [{"type": "search_query", "text": "the hallway"}]}
+{"text": "let me see my notes", "intent": "note.show", "slots": []}
+{"text": "put lunch with sam in my diary for wednesday at one", "intent": "calendar.create", "slots": [{"type": "event_title", "text": "lunch with sam"}, {"type": "datetime", "text": "wednesday at one"}]}
+{"text": "book a haircut on the 14th at 3", "intent": "calendar.create", "slots": [{"type": "event_title", "text": "haircut"}, {"type": "datetime", "text": "on the 14th at 3"}]}
+{"text": "i've got parents' evening next tuesday at six, add it", "intent": "calendar.create", "slots": [{"type": "event_title", "text": "parents' evening"}, {"type": "datetime", "text": "next tuesday at six"}]}
+{"text": "schedule a call with the lawyer tomorrow morning for half an hour", "intent": "calendar.create", "slots": [{"type": "event_title", "text": "call with the lawyer"}, {"type": "datetime", "text": "tomorrow morning"}, {"type": "duration", "text": "half an hour"}]}
+{"text": "am i free on saturday", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "on saturday"}]}
+{"text": "when's my physio appointment", "intent": "calendar.query", "slots": [{"type": "event_title", "text": "physio"}]}
+{"text": "what does thursday look like", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "thursday"}]}
+{"text": "the haircut is now on friday, change it", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "haircut"}, {"type": "new_datetime", "text": "on friday"}]}
+{"text": "cancel friday's piano lesson", "intent": "calendar.control", "slots": [{"type": "datetime", "text": "friday's"}, {"type": "event_title", "text": "piano lesson"}]}
+{"text": "push the budget meeting back an hour", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "budget"}, {"type": "new_datetime", "text": "an hour"}]}
+{"text": "what's ella's address", "intent": "contact.query", "slots": [{"type": "contact", "text": "ella's"}]}
+{"text": "do you have the dentist's number", "intent": "contact.query", "slots": [{"type": "contact", "text": "dentist's"}]}
+{"text": "when's dad's birthday", "intent": "contact.query", "slots": [{"type": "contact", "text": "dad's"}]}
+{"text": "start duolingo", "intent": "app.open", "slots": [{"type": "app_name", "text": "duolingo"}]}
+{"text": "i want to look at instagram", "intent": "app.open", "slots": [{"type": "app_name", "text": "instagram"}]}
+{"text": "get google photos up", "intent": "app.open", "slots": [{"type": "app_name", "text": "google photos"}]}
+{"text": "i can't see, put the torch on", "intent": "device.flashlight", "slots": [{"type": "on_off", "text": "on"}]}
+{"text": "it's too quiet, turn it up", "intent": "device.volume", "slots": []}
+{"text": "set the alarm volume to seventy percent", "intent": "device.volume", "slots": [{"type": "volume_stream", "text": "alarm"}, {"type": "level", "text": "seventy percent"}]}
+{"text": "put my phone on vibrate", "intent": "device.ringer", "slots": [{"type": "ringer_mode", "text": "vibrate"}]}
+{"text": "no more silent mode please", "intent": "device.ringer", "slots": [{"type": "ringer_mode", "text": "silent"}]}
+{"text": "i don't want to be disturbed for an hour", "intent": "device.dnd", "slots": [{"type": "duration", "text": "an hour"}]}
+{"text": "the screen is too bright", "intent": "device.brightness", "slots": []}
+{"text": "brightness to forty", "intent": "device.brightness", "slots": [{"type": "level", "text": "forty"}]}
+{"text": "connect to the wifi", "intent": "device.panel", "slots": [{"type": "setting", "text": "wifi"}]}
+{"text": "switch airplane mode on", "intent": "device.panel", "slots": [{"type": "setting", "text": "airplane mode"}, {"type": "on_off", "text": "on"}]}
+{"text": "will my phone last until tonight", "intent": "device.battery", "slots": []}
+{"text": "go to the next one", "intent": "media.control", "slots": [{"type": "media_action", "text": "next"}]}
+{"text": "jump ahead two minutes", "intent": "media.control", "slots": [{"type": "media_action", "text": "jump"}, {"type": "duration", "text": "two minutes"}]}
+{"text": "put some jazz on", "intent": "media.play", "slots": [{"type": "media_query", "text": "jazz"}]}
+{"text": "i want to hear fleetwood mac", "intent": "media.play", "slots": [{"type": "media_query", "text": "fleetwood mac"}]}
+{"text": "play the daily on spotify", "intent": "media.play", "slots": [{"type": "media_query", "text": "the daily"}, {"type": "app_name", "text": "spotify"}]}
+{"text": "who is this singing", "intent": "media.now", "slots": []}
+{"text": "what's this tune called", "intent": "media.now", "slots": []}
+{"text": "have you got the time", "intent": "info.time", "slots": []}
+{"text": "what time is it over in sydney", "intent": "info.time", "slots": [{"type": "place", "text": "sydney"}]}
+{"text": "how long till easter", "intent": "info.date", "slots": [{"type": "datetime", "text": "easter"}]}
+{"text": "give me my morning rundown", "intent": "info.briefing", "slots": []}
+{"text": "what's forty five times twelve", "intent": "calc.evaluate", "slots": [{"type": "expression", "text": "forty five times twelve"}]}
+{"text": "18 percent of 260", "intent": "calc.evaluate", "slots": [{"type": "expression", "text": "18 percent of 260"}]}
+{"text": "how many grams in three ounces", "intent": "convert.units", "slots": [{"type": "unit_to", "text": "grams"}, {"type": "quantity", "text": "three"}, {"type": "unit_from", "text": "ounces"}]}
+{"text": "seventy miles in kilometres", "intent": "convert.units", "slots": [{"type": "quantity", "text": "seventy"}, {"type": "unit_from", "text": "miles"}, {"type": "unit_to", "text": "kilometres"}]}
+{"text": "look up train strikes this week", "intent": "web.search", "slots": [{"type": "search_query", "text": "train strikes this week"}]}
+{"text": "how do you get wine out of a carpet", "intent": "web.search", "slots": [{"type": "search_query", "text": "how do you get wine out of a carpet"}]}
+{"text": "is it safe to eat raw mushrooms", "intent": "web.search", "slots": [{"type": "search_query", "text": "is it safe to eat raw mushrooms"}]}
+{"text": "how much does a passport cost", "intent": "web.search", "slots": [{"type": "search_query", "text": "how much does a passport cost"}]}
+{"text": "who wrote the great gatsby", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "the great gatsby"}]}
+{"text": "what is a black hole", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "black hole"}]}
+{"text": "did arsenal win last night", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "arsenal"}]}
+{"text": "who is the king of norway", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "king of norway"}]}
+{"text": "how do i say where's the toilet in polish", "intent": "translate.text", "slots": [{"type": "search_query", "text": "where's the toilet"}, {"type": "language", "text": "polish"}]}
+{"text": "what's the german for butterfly", "intent": "translate.text", "slots": [{"type": "language", "text": "german"}, {"type": "search_query", "text": "butterfly"}]}
+{"text": "do i need a coat today", "intent": "weather.query", "slots": [{"type": "datetime", "text": "today"}]}
+{"text": "is it going to snow this week in aspen", "intent": "weather.query", "slots": [{"type": "datetime", "text": "this week"}, {"type": "place", "text": "aspen"}]}
+{"text": "how cold will it get tonight", "intent": "weather.query", "slots": [{"type": "datetime", "text": "tonight"}]}
+{"text": "is there a petrol station near here", "intent": "maps.search", "slots": [{"type": "search_query", "text": "petrol station"}]}
+{"text": "where can i get a coffee around here", "intent": "maps.search", "slots": [{"type": "search_query", "text": "coffee"}]}
+{"text": "where did i leave the car", "intent": "maps.parking", "slots": []}
+{"text": "what sort of things can i ask you", "intent": "cardo.help", "slots": []}
+{"text": "i don't know how this works", "intent": "cardo.help", "slots": []}
+{"text": "no stop, forget about it", "intent": "cardo.cancel", "slots": []}
+{"text": "undo what you just did", "intent": "cardo.cancel", "slots": []}
+{"text": "yep go for it", "intent": "cardo.yes", "slots": []}
+{"text": "sorry, what was that", "intent": "cardo.repeat", "slots": []}
+{"text": "change your language to spanish", "intent": "cardo.settings", "slots": []}
+{"text": "only listen to my voice", "intent": "cardo.settings", "slots": []}
+{"text": "good evening cardo", "intent": "chitchat.greeting", "slots": []}
+{"text": "give me a number between one and fifty", "intent": "chitchat.random", "slots": []}
+{"text": "my alarm didn't go off this morning", "intent": "out_of_scope", "slots": []}
+{"text": "the fire alarm went off at school today", "intent": "out_of_scope", "slots": []}
+{"text": "my sister never answers her phone", "intent": "out_of_scope", "slots": []}
+{"text": "i told him to call me but he forgot", "intent": "out_of_scope", "slots": []}
+{"text": "he deleted my number", "intent": "out_of_scope", "slots": []}
+{"text": "they cancelled our flight", "intent": "out_of_scope", "slots": []}
+{"text": "someone keeps calling me from abroad", "intent": "out_of_scope", "slots": []}
+{"text": "i hate leaving voicemails", "intent": "out_of_scope", "slots": []}
+{"text": "she hung up on me", "intent": "out_of_scope", "slots": []}
+{"text": "block this caller", "intent": "out_of_scope", "slots": []}
+{"text": "record this call", "intent": "out_of_scope", "slots": []}
+{"text": "put us on a conference call", "intent": "out_of_scope", "slots": []}
+{"text": "mute the microphone in my call", "intent": "out_of_scope", "slots": []}
+{"text": "i sent her a text and she didn't answer", "intent": "out_of_scope", "slots": []}
+{"text": "i got a weird message from the bank", "intent": "out_of_scope", "slots": []}
+{"text": "delete all my photos", "intent": "out_of_scope", "slots": []}
+{"text": "delete my account", "intent": "out_of_scope", "slots": []}
+{"text": "cancel my netflix subscription", "intent": "out_of_scope", "slots": []}
+{"text": "cancel the pizza", "intent": "out_of_scope", "slots": []}
+{"text": "cancel my order", "intent": "out_of_scope", "slots": []}
+{"text": "remove the stain from my shirt", "intent": "out_of_scope", "slots": []}
+{"text": "clear my browsing history", "intent": "out_of_scope", "slots": []}
+{"text": "set the house alarm", "intent": "out_of_scope", "slots": []}
+{"text": "is the car alarm still going", "intent": "out_of_scope", "slots": []}
+{"text": "unlock the front door", "intent": "out_of_scope", "slots": []}
+{"text": "turn the living room lights off", "intent": "out_of_scope", "slots": []}
+{"text": "turn the oven off", "intent": "out_of_scope", "slots": []}
+{"text": "lower the blinds", "intent": "out_of_scope", "slots": []}
+{"text": "turn the thermostat down to 19", "intent": "out_of_scope", "slots": []}
+{"text": "vacuum the kitchen", "intent": "out_of_scope", "slots": []}
+{"text": "call me a cab", "intent": "out_of_scope", "slots": []}
+{"text": "call me captain", "intent": "out_of_scope", "slots": []}
+{"text": "call it a day", "intent": "out_of_scope", "slots": []}
+{"text": "order more dog food", "intent": "out_of_scope", "slots": []}
+{"text": "buy tickets for the match", "intent": "out_of_scope", "slots": []}
+{"text": "transfer fifty pounds to emma", "intent": "out_of_scope", "slots": []}
+{"text": "pay the electricity bill", "intent": "out_of_scope", "slots": []}
+{"text": "post this photo on instagram", "intent": "out_of_scope", "slots": []}
+{"text": "like the last picture", "intent": "out_of_scope", "slots": []}
+{"text": "write me a poem about the sea", "intent": "out_of_scope", "slots": []}
+{"text": "tell me a bedtime story", "intent": "out_of_scope", "slots": []}
+{"text": "give me a riddle", "intent": "out_of_scope", "slots": []}
+{"text": "do you think she likes me", "intent": "out_of_scope", "slots": []}
+{"text": "what am i thinking", "intent": "out_of_scope", "slots": []}
+{"text": "i'm so tired", "intent": "out_of_scope", "slots": []}
+{"text": "i'm hungry", "intent": "out_of_scope", "slots": []}
+{"text": "my head hurts", "intent": "out_of_scope", "slots": []}
+{"text": "that's a lovely colour", "intent": "out_of_scope", "slots": []}
+{"text": "the meeting went really well", "intent": "out_of_scope", "slots": []}
+{"text": "we went to the beach yesterday", "intent": "out_of_scope", "slots": []}
+{"text": "the timer in the kitchen beeps too loud", "intent": "out_of_scope", "slots": []}
+{"text": "the reminder never came", "intent": "out_of_scope", "slots": []}
+{"text": "i lost my notes at university", "intent": "out_of_scope", "slots": []}
+{"text": "i remember when we were kids", "intent": "out_of_scope", "slots": []}
+{"text": "the music at the wedding was awful", "intent": "out_of_scope", "slots": []}
+{"text": "turn left here", "intent": "out_of_scope", "slots": []}
+{"text": "get in the car", "intent": "out_of_scope", "slots": []}
+{"text": "don't touch that", "intent": "out_of_scope", "slots": []}
+{"text": "where are my keys", "intent": "out_of_scope", "slots": []}
+{"text": "who ate my sandwich", "intent": "out_of_scope", "slots": []}
+{"text": "what did i do last summer", "intent": "out_of_scope", "slots": []}
+{"text": "how much money do i have", "intent": "out_of_scope", "slots": []}
+{"text": "when is my parcel arriving", "intent": "out_of_scope", "slots": []}
+{"text": "scan this receipt", "intent": "out_of_scope", "slots": []}
+{"text": "turn up the heating", "intent": "out_of_scope", "slots": []}
+{"text": "is dinner ready", "intent": "out_of_scope", "slots": []}
+{"text": "you're not listening", "intent": "out_of_scope", "slots": []}
+{"text": "what's your favourite film", "intent": "out_of_scope", "slots": []}

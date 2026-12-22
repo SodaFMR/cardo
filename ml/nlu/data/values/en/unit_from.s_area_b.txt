@@ -1,0 +1,4 @@
+# unit_from.s_area_b (EN): unit_from.s_area values on side B of the area split; the from/to sides of a template never share a unit.
+square foot
+square mile
+square yard

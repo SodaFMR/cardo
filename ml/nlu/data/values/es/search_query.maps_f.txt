@@ -1,0 +1,68 @@
+farmacia
+farmacia de guardia
+farmacia 24 horas
+gasolinera
+gasolinera barata
+cafetería
+panadería
+carnicería
+pescadería
+frutería
+pastelería
+heladería
+librería
+biblioteca
+papelería
+ferretería
+tintorería
+lavandería
+peluquería
+barbería
+óptica
+clínica
+clínica dental
+clínica veterinaria
+tienda de comida para mascotas
+tienda de ropa
+tienda de zapatos
+tienda de móviles
+tienda de electrónica
+tienda de conveniencia
+tienda de comestibles
+tienda de bicicletas
+oficina de correos
+oficina de turismo
+oficina de cambio
+sucursal bancaria
+comisaría
+estación de tren
+estación de metro
+estación de autobuses
+estación de servicio
+parada de autobús
+parada de taxis
+parada de metro
+playa
+piscina
+iglesia
+mezquita
+sala de cine
+discoteca
+cervecería
+taquería
+pizzería
+hamburguesería
+churrería
+taberna
+marisquería
+parrillada
+zona de aparcamiento
+zona de picnic
+zona de acampada
+estación de carga eléctrica
+gasolinera 24 horas
+heladería artesanal
+carnicería halal
+cerrajería
+sastrería
+floristería

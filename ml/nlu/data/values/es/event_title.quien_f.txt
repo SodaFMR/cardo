@@ -1,0 +1,31 @@
+# event_title.quien_f (ES)
+dentista
+dentista
+médica
+doctora
+doctora Ruiz
+dermatóloga
+veterinaria
+peluquera
+fisio
+fisioterapeuta
+psicóloga
+abogada
+gestora
+notaria
+cardióloga
+pediatra
+podóloga
+nutricionista
+ginecóloga
+esteticista
+tutora
+directora
+asesora
+oculista
+matrona
+logopeda
+traumatóloga
+jefa
+profesora
+terapeuta

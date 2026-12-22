@@ -1,0 +1,52 @@
+gimnasio
+horno
+entrenamiento
+arroz
+café
+té
+estudio
+trabajo
+colegio
+autobús
+tren
+vuelo
+examen
+médico
+dentista
+ejercicio
+pollo
+pastel
+bizcocho
+jugo
+caldo
+descanso
+baño
+partido
+curso
+ensayo
+desayuno
+almuerzo
+yoga
+recreo
+paseo
+pan
+pavo
+asado
+guiso
+filete
+biberón
+secador
+lavavajillas
+lavaplatos
+coche
+carro
+taxi
+cole
+turno
+tupper
+cumpleaños
+ensayo del coro
+partido de fútbol
+entrenamiento de fútbol
+repaso
+turno de noche

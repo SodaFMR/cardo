@@ -1,0 +1,46 @@
+# search_query.film (EN)
+Titanic
+Avatar
+Jaws
+Alien
+The Godfather
+Pulp Fiction
+Psycho
+Casablanca
+Star Wars
+The Matrix
+Inception
+Interstellar
+Gladiator
+Forrest Gump
+The Lion King
+Frozen
+Toy Story
+Jurassic Park
+E.T.
+Back to the Future
+Home Alone
+Goodfellas
+Fight Club
+The Shining
+Blade Runner
+Parasite
+La La Land
+Oppenheimer
+Barbie
+Joker
+The Dark Knight
+Top Gun
+Rocky
+Grease
+Dirty Dancing
+Breaking Bad
+Game of Thrones
+Stranger Things
+The Crown
+Friends
+The Office
+Succession
+The Sopranos
+Amélie
+Life Is Beautiful

@@ -1,0 +1,101 @@
+# new_datetime.a (ES)
+a las 5
+a las 6
+a las 7
+a las 8
+a las 9
+a las 10
+a las cinco
+a las seis
+a las siete
+a las ocho
+a las nueve
+a las seis y media
+a las siete y media
+a las ocho y media
+a las siete menos cuarto
+a las ocho menos cuarto
+a las seis y cuarto
+a las 7:30
+a las 6:45
+a las 8:15
+a las 5:30
+a las 9 de la mañana
+a las siete de la mañana
+a las ocho de la tarde
+a las 10 de la noche
+a la una
+a la una y media
+a las doce
+a las 11
+a las cuatro y media
+a mañana
+a mañana a las 8
+a mañana a las siete
+a las seis y diez
+a las 7 y 20
+a las ocho y cinco
+a pasado mañana
+a las nueve menos diez
+a las 6 am
+a mediodía
+a mañana a las 9
+a mañana a las siete y media
+a pasado mañana a las 8
+al lunes
+al lunes a las siete
+al viernes a las 6
+al sábado a las diez
+al domingo por la mañana
+a la semana que viene
+a mañana por la tarde
+a hoy a las cinco
+a esta noche a las diez
+al martes a las 7:15
+al jueves
+al miércoles a las ocho
+al 15 a las nueve
+al día siguiente
+al lunes que viene
+a las 7 del viernes
+a mañana temprano
+al próximo martes
+a las ocho de mañana
+al fin de semana
+a la mañana del sábado
+al jueves a las ocho menos cuarto
+a la una de la tarde
+a las cuatro
+a las cuatro de la tarde
+a las 20:30
+a las 18:00
+a las 12:15
+a las doce y media
+a las tres
+a las 3 y cuarto
+a las dos menos diez
+al martes
+al miércoles
+al jueves a las cinco
+al viernes por la tarde
+al sábado por la mañana
+al 3 de abril
+al 12 de mayo a las diez
+al uno de junio
+al mes que viene
+al próximo viernes
+al próximo lunes a las nueve
+a la semana siguiente
+al lunes 14
+a esta tarde
+a esta tarde a las siete
+a esta noche
+al 28
+a finales de mes
+al domingo a mediodía
+a mañana al mediodía
+a pasado mañana por la tarde
+al viernes a la misma hora
+a las once de la mañana
+a las siete de la tarde del jueves
+al miércoles que viene a las 4

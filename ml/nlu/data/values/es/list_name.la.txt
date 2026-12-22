@@ -1,0 +1,36 @@
+# list_name.la (ES)
+compra
+compra
+compra
+compra
+compra
+compra
+compra
+compra
+compra
+compra
+farmacia
+ferretería
+boda
+casa
+fiesta
+semana
+maleta
+playa
+oficina
+barbacoa
+limpieza
+mudanza
+cena
+excursión
+acampada
+frutería
+carnicería
+compra
+compra
+compra
+compra semanal
+compra de navidad
+compra del mes
+universidad
+piscina

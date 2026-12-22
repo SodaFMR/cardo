@@ -1,0 +1,187 @@
+# message.read (ES): leer mensajes nuevos o sin leer
+lee mis mensajes
+léeme mis mensajes
+léeme los mensajes nuevos
+léeme los mensajes sin leer
+lee mis mensajes nuevos
+lee mis mensajes sin leer
+lee mis mensajes de texto
+léeme mis mensajes de texto
+léeme los mensajes en voz alta
+léeme mis sms
+¿tengo mensajes nuevos?
+¿tengo algún mensaje?
+¿tengo mensajes?
+¿tengo algún mensaje nuevo?
+¿tengo mensajes sin leer?
+¿tengo algún mensaje sin leer?
+¿hay mensajes nuevos?
+¿mensajes nuevos?
+¿he recibido algún mensaje?
+¿me ha escrito alguien?
+¿me escribió alguien?
+revisa mis mensajes
+revisa mis mensajes nuevos
+comprueba mis mensajes
+mira si tengo mensajes
+mira si tengo mensajes nuevos
+dime si tengo mensajes
+dime mis mensajes nuevos
+dime mis mensajes
+¿puedes leerme los mensajes?
+quiero oír mis mensajes
+quiero escuchar mis mensajes
+oye lee mis mensajes
+por favor lee mis mensajes
+este lee mis mensajes
+léeme mis {messaging_app.plural}
+léeme los {messaging_app.plural} nuevos
+lee mis {messaging_app.plural}
+léeme los mensajes de {messaging_app}
+lee mis mensajes de {messaging_app}
+lee los mensajes nuevos de {messaging_app}
+¿tengo mensajes de {messaging_app}?
+¿tengo mensajes nuevos en {messaging_app}?
+¿tengo {messaging_app.plural} nuevos?
+revisa {messaging_app}
+revisa mis mensajes de {messaging_app}
+mira el {messaging_app}
+¿qué dijo {contact}?
+¿qué ha dicho {contact}?
+¿qué me dijo {contact}?
+¿qué me escribió {contact}?
+¿qué me ha escrito {contact}?
+¿qué me mandó {contact}?
+¿qué dijo mi {contact.relation}?
+¿qué me escribió mi {contact.relation}?
+¿qué dijo {contact} por {messaging_app}?
+léeme los mensajes de {contact}
+léeme el mensaje de {contact}
+léeme el último mensaje de {contact}
+lee los mensajes de {contact}
+lee el último mensaje de {contact}
+lee el mensaje de mi {contact.relation}
+léeme los mensajes de mi {contact.relation}
+léeme los {messaging_app.plural} de {contact}
+léeme los mensajes de {contact} en {messaging_app}
+lee los {messaging_app.plural} de mi {contact.relation}
+¿tengo mensajes de {contact}?
+¿tengo algún mensaje de {contact}?
+¿tengo mensajes de mi {contact.relation}?
+¿me ha escrito {contact}?
+¿me escribió {contact}?
+¿me ha mandado algo {contact}?
+¿ha escrito {contact}?
+¿me ha enviado algún mensaje {contact}?
+¿hay algún mensaje de {contact}?
+¿hay mensajes de mi {contact.relation}?
+mira si {contact} me ha escrito
+mira si me ha escrito {contact}
+mira si me escribió mi {contact.relation}
+¿cuál es el último mensaje de {contact}?
+dime qué dijo {contact}
+dime qué me escribió mi {contact.relation}
+revisa los mensajes de {contact}
+¿qué dice el mensaje de {contact}?
+¿puedes leerme los mensajes de {contact}?
+# qué ha dicho/escrito X (en el grupo/chat)
+¿qué ha escrito {contact} en el grupo?
+¿qué ha dicho {contact} en el chat?
+¿qué me dice {contact}?
+¿qué cuenta {contact} en el grupo de la familia?
+lee lo que ha puesto {contact} en el grupo
+¿qué han dicho en el grupo?
+¿qué hay nuevo en el grupo?
+léeme los mensajes del grupo
+¿qué pone {contact} en {messaging_app}?
+¿qué ha mandado {contact} al grupo?
+¿qué escribió {contact} en el chat del trabajo?
+comprueba los {messaging_app.mail} nuevos
+muéstrame los {messaging_app.mail}
+abre mis {messaging_app.mail} de hoy
+enséñame los {messaging_app.mail} sin leer
+abre mis {messaging_app.mail}
+abre los {messaging_app.mail} de hoy
+mira los {messaging_app.mail} sin leer
+muéstrame mis {messaging_app.mail} sin leer
+léeme los {messaging_app.mail} nuevos
+léeme los {messaging_app.mail}
+muéstrame mis {messaging_app.mail} nuevos
+mira los {messaging_app.mail} de hoy
+comprueba mis {messaging_app.mail}
+enséñame los {messaging_app.mail}
+lee los {messaging_app.mail} sin leer
+enséñame los {messaging_app.mail} de hoy
+revisa mis {messaging_app.mail}
+mira mis {messaging_app.mail}
+comprueba los {messaging_app.mail} de hoy
+ver los {messaging_app.mail} sin leer
+revisa mi {messaging_app.mailone}
+léeme mi {messaging_app.mailone}
+lee el {messaging_app.mailone}
+revisa el {messaging_app.mailone}
+mira el {messaging_app.mailone}
+mira mi {messaging_app.mailone}
+comprueba el {messaging_app.mailone}
+comprueba mi {messaging_app.mailone}
+he recibido {messaging_app.mail}
+me ha llegado algún {messaging_app.mail} nuevos
+he recibido {messaging_app.mail} nuevos
+tengo {messaging_app.mail}
+tengo algún {messaging_app.mail} sin leer
+me han llegado {messaging_app.mail}
+tengo {messaging_app.mail} nuevos
+tengo algún {messaging_app.mail} nuevos
+hay {messaging_app.mail} nuevos
+hay {messaging_app.mail}
+tengo algún {messaging_app.mail}
+he recibido {messaging_app.mail} sin leer
+tengo {messaging_app.mail} sin leer
+me han llegado {messaging_app.mail} sin leer
+me ha llegado algún {messaging_app.mail}
+hay {messaging_app.mail} sin leer
+lee la {messaging_app=bandeja de entrada}
+comprueba mi {messaging_app=bandeja de entrada}
+abre mi {messaging_app=bandeja de entrada}
+enséñame la {messaging_app=bandeja de entrada}
+mira la {messaging_app=bandeja de entrada}
+enséñame mi {messaging_app=bandeja de entrada}
+abre la {messaging_app=bandeja de entrada}
+revisa mi {messaging_app=bandeja de entrada}
+lee mi {messaging_app=bandeja de entrada}
+comprueba la {messaging_app=bandeja de entrada}
+revisa la {messaging_app=bandeja de entrada}
+mira mi {messaging_app=bandeja de entrada}
+qué hay en mi {messaging_app=bandeja de entrada}
+hay algo en la {messaging_app=bandeja de entrada}
+hay algo nuevo en mi {messaging_app=bandeja de entrada}
+qué tengo en la {messaging_app=bandeja de entrada}
+hay {messaging_app.mail} de {contact}
+lee los {messaging_app.mail} de {contact}
+enséñame los {messaging_app.mail} de {contact}
+léeme los {messaging_app.mail} de {contact}
+tengo {messaging_app.mail} de {contact}
+lee el último {messaging_app.mailone} de {contact}
+lee el {messaging_app.mailone} de {contact}
+abre el último {messaging_app.mailone} de {contact}
+léeme el último {messaging_app.mailone} de {contact}
+léeme el {messaging_app.mailone} de {contact}
+abre el {messaging_app.mailone} de {contact}
+me ha escrito un {messaging_app.mailone} {contact}
+me ha mandado un {messaging_app.mailone} {contact}
+me ha enviado un {messaging_app.mailone} {contact}
+me ha mandado {contact} un {messaging_app.mailone}
+me ha enviado {contact} un {messaging_app.mailone}
+cuántos {messaging_app.mail} nuevos tengo
+cuántos {messaging_app.mail} tengo
+cuántos {messaging_app.mail} sin leer tengo
+cuántos {messaging_app.mail} tengo sin leer
+lee mi último {messaging_app.mailone}
+léeme mi último {messaging_app.mailone}
+qué dice el {messaging_app.mailone} de {contact}
+puedes revisar los {messaging_app.mail}
+podrías mirar los {messaging_app.mail}
+podrías mirar mis {messaging_app.mail}
+puedes mirar los {messaging_app.mail}
+hay {messaging_app.mail} de mi {contact.relation}
+tengo {messaging_app.mail} de mi {contact.relation}

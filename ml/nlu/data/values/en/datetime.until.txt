@@ -1,0 +1,47 @@
+# datetime.until (EN)
+christmas
+Christmas
+Christmas day
+christmas eve
+new year
+New Year
+new year's eve
+Halloween
+easter
+Easter
+valentine's day
+thanksgiving
+summer
+the weekend
+friday
+monday
+saturday
+next friday
+the end of the month
+the end of the year
+my birthday
+the 1st of may
+may 5th
+july 4th
+june 20th
+december 31st
+august
+january
+march 15th
+black friday
+mother's day
+father's day
+st patrick's day
+the holidays
+the 24th
+september
+spring
+winter
+october 12th
+the summer
+the 10th of november
+new year's day
+the end of the week
+boxing day
+pancake day
+ramadan

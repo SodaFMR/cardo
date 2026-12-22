@@ -1,0 +1,49 @@
+# search_query.yesno (ES)
+pueden comer uvas los perros
+pueden beber leche los gatos
+pueden comer jamón los perros
+pueden comer miel los bebés
+pueden comer sushi las embarazadas
+se puede congelar el arroz
+se puede congelar la tortilla
+se puede meter aluminio en el microondas
+se puede reciclar el tetrabrik
+se puede tomar ibuprofeno con alcohol
+se puede beber agua del grifo en marruecos
+se puede fumar en una terraza
+se puede entrar con perro en la playa
+se puede aparcar en línea amarilla
+se puede pagar en euros en inglaterra
+puedo llevar líquidos en el avión
+puedo comer huevos caducados
+puedo conducir con el carnet caducado
+puedo tomar café si tengo la tensión alta
+puedo correr con agujetas
+es malo dormir con el pelo mojado
+es malo cenar tarde
+es malo crujirse los dedos
+es bueno correr todos los días
+es bueno beber agua con limón
+es bueno ducharse con agua fría
+es peligroso cargar el móvil toda la noche
+es obligatorio llevar casco en bici
+es legal grabar una conversación
+es verdad que usamos el diez por ciento del cerebro
+es verdad que las zanahorias son buenas para la vista
+engorda el pan
+engorda la fruta por la noche
+caduca la miel
+caducan los huevos
+hace falta visado para ir a turquía
+necesito visado para estados unidos
+necesito pasaporte para ir a londres
+merece la pena comprar un coche eléctrico
+merece la pena ir a cuenca
+vale la pena poner placas solares
+cuántas horas hay que dormir
+cuánta agua hay que beber al día
+cuántos huevos se pueden comer a la semana
+cuánto tiempo dura el pollo en la nevera
+cuánto tardan en cocerse las lentejas
+a qué temperatura se hornea un bizcocho
+a cuántos grados se lava la ropa blanca

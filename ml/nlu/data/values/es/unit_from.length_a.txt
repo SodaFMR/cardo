@@ -1,0 +1,7 @@
+# unit_from.length_a (ES): unit_from.length values on side A of the length split; the from/to sides of a template never share a unit.
+kilómetros
+km
+metros
+centímetros
+cm
+milímetros

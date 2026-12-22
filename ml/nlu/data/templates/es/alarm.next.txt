@@ -1,0 +1,90 @@
+# alarm.next (ES)
+cuándo suena la próxima alarma
+cuándo suena mi alarma
+cuándo suena mi próxima alarma
+cuándo es mi próxima alarma
+a qué hora suena mi alarma
+a qué hora suena la alarma
+a qué hora suena el despertador
+a qué hora es mi alarma
+a qué hora está puesta la alarma
+a qué hora es mi próxima alarma
+a qué hora tengo la alarma
+cuál es mi próxima alarma
+cuál es la próxima alarma
+cuál es la hora de mi alarma
+próxima alarma
+tengo alguna alarma puesta
+tengo una alarma puesta
+tengo alguna alarma
+tengo puesta alguna alarma
+tengo alarma para mañana
+tengo alguna alarma para mañana
+tengo puesta la alarma
+está puesta la alarma
+está activada la alarma
+está activa mi alarma
+está puesta la alarma para mañana
+puse la alarma
+he puesto la alarma
+programé la alarma
+comprueba si tengo una alarma
+mira si tengo alguna alarma puesta
+cuánto falta para mi alarma
+cuánto falta para que suene la alarma
+cuánto tiempo falta para mi alarma
+cuánto falta para mi próxima alarma
+a qué hora me despierto mañana
+a qué hora me tengo que levantar mañana
+a qué hora me voy a despertar
+cuándo me despierta la alarma
+a qué hora me despierta la alarma
+dime la hora de mi alarma
+dime cuándo es mi próxima alarma
+hay alguna alarma programada
+hay alguna alarma activa
+hay una alarma para mañana
+¿sonará mañana la alarma?
+# preguntas de alarma que mencionan una hora (sin slots)
+¿está puesta la alarma de las 7?
+¿tengo alarma a las seis y media?
+¿tengo una alarma a las 8 mañana?
+¿tengo puesta la alarma de mañana?
+¿la alarma de mañana está puesta?
+¿la alarma de las seis está activada?
+¿está activa la alarma de las siete y cuarto?
+¿me va a sonar la alarma a las 6?
+¿me sonará la alarma mañana temprano?
+¿me vas a despertar mañana?
+¿me despiertas mañana a las 7?
+¿a qué hora me vas a despertar?
+¿a qué hora me despiertas?
+¿cuándo me despiertas?
+¿me despertará la alarma a las cinco?
+¿puse la alarma para mañana?
+¿me acordé de poner la alarma?
+¿tengo alarmas el sábado?
+¿hay alguna alarma el lunes?
+¿hay alarmas para mañana?
+¿alguna alarma para esta noche?
+¿tengo alarma para el fin de semana?
+¿está puesta mi alarma de la mañana?
+¿tengo el despertador puesto?
+¿está puesto el despertador para mañana?
+¿a qué hora está el despertador?
+¿sonará la alarma de las 5:30?
+estaba mi alarma activada
+está la alarma activada para por la mañana
+está la alarma puesta ahora
+estaba la alarma puesta para mañana
+estaba mi alarma puesta
+estaba la alarma puesta para por la mañana
+está mi alarma lista
+está mi alarma lista ahora
+estaba la alarma activada para mañana
+está la alarma lista ahora
+estaba la alarma lista ahora
+está mi alarma lista para mañana
+está mi alarma lista para por la mañana
+está la alarma lista para por la mañana
+está mi alarma puesta para mañana

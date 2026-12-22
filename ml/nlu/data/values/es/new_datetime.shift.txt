@@ -1,0 +1,31 @@
+# new_datetime.shift (ES)
+una hora
+media hora
+15 minutos
+diez minutos
+un cuarto de hora
+dos horas
+20 minutos
+treinta minutos
+cinco minutos
+una hora y media
+media horita
+45 minutos
+un rato
+1 hora
+2 horas
+media hora más tarde
+una hora más tarde
+una hora antes
+media hora antes
+diez minutos antes
+quince minutos
+tres cuartos de hora
+unos minutos
+10 minutos
+dos horas más tarde
+40 minutos
+veinte minutos
+un poco
+una horita
+5 minutos

@@ -1,0 +1,201 @@
+# cardo.help (es)
+ayuda
+ayúdame
+ayuda por favor
+por favor ayúdame
+necesito ayuda
+necesito un poco de ayuda
+me puedes ayudar
+¿puedes ayudarme?
+¿podrías ayudarme?
+¿me ayudas?
+¿qué puedes hacer?
+¿qué puedes hacer por mí?
+¿qué sabes hacer?
+¿qué haces?
+¿qué cosas puedes hacer?
+¿qué cosas sabes hacer?
+¿qué tipo de cosas puedes hacer?
+¿qué puedo pedirte?
+¿qué te puedo pedir?
+¿qué puedo decirte?
+¿qué te puedo decir?
+¿qué puedo preguntarte?
+¿qué te puedo preguntar?
+¿qué puedo decir?
+¿qué puedo hacer contigo?
+¿para qué sirves?
+¿para qué sirve esto?
+¿en qué me puedes ayudar?
+¿en qué puedes ayudarme?
+¿con qué me puedes ayudar?
+¿cómo me puedes ayudar?
+¿cómo puedes ayudarme?
+¿cuáles son tus funciones?
+¿cuáles son tus comandos?
+¿qué comandos entiendes?
+¿qué comandos conoces?
+¿qué comandos puedo usar?
+¿qué comandos hay?
+¿cuáles son tus capacidades?
+¿cuáles son tus características?
+¿qué funciones tienes?
+¿de qué eres capaz?
+¿qué eres capaz de hacer?
+¿cómo te uso?
+¿cómo te utilizo?
+¿cómo se usa esto?
+¿cómo funciona esto?
+¿cómo funcionas?
+¿cómo funciona Cardo?
+¿cómo se usa Cardo?
+¿cómo te hablo?
+¿cómo te doy órdenes?
+¿cómo te pido las cosas?
+¿cómo empiezo?
+¿por dónde empiezo?
+no sé cómo usarte
+no sé cómo funciona esto
+no sé qué decir
+no sé qué pedirte
+no sé qué puedo preguntarte
+no sé qué hacer
+estoy perdido
+estoy perdida
+estoy confundido
+estoy confundida
+no entiendo cómo funciona esto
+muéstrame qué puedes hacer
+muéstrame lo que sabes hacer
+dime qué puedes hacer
+dime lo que puedes hacer
+dime qué sabes hacer
+dime qué puedo decirte
+dime tus comandos
+dime tus funciones
+lista de comandos
+lista tus comandos
+lista tus funciones
+enséñame qué puedes hacer
+enséñame a usarte
+enséñame cómo funcionas
+dame ejemplos
+dame un ejemplo
+dame algunos ejemplos
+dame ejemplos de comandos
+dame ejemplos de lo que puedo decir
+muéstrame ejemplos
+ejemplos
+ejemplos por favor
+menú de ayuda
+abre la ayuda
+muestra la ayuda
+instrucciones
+cómo se usa
+modo de uso
+¿qué le digo ahora?
+¿qué digo ahora?
+¿qué puedo hacer aquí?
+¿qué puedes hacer sin conexión?
+¿puedes decirme qué sabes hacer?
+¿me puedes decir qué sabes hacer?
+# peticiones de ayuda en más marcos
+échame una mano
+¿me echas una mano?
+necesito que me ayudes
+ayúdame un poco
+¿qué más puedes hacer?
+¿qué otras cosas sabes hacer?
+¿sabes hacer algo más?
+¿qué se te da bien?
+¿para qué te puedo usar?
+¿para qué me sirves?
+¿en qué me ayudas?
+¿cómo funciona esta app?
+¿cómo se usa esta aplicación?
+¿cómo funciona este asistente?
+¿cómo te pido cosas?
+¿qué comandos de voz hay?
+¿qué órdenes entiendes?
+¿qué órdenes te puedo dar?
+comandos
+lista de órdenes
+muéstrame el tutorial
+guíame
+explícame cómo funcionas
+explícame cómo usarte
+explícame qué puedes hacer
+¿qué opciones tengo?
+¿cuáles son las opciones?
+opciones
+manual de usuario
+guía de uso
+estoy atascado
+estoy atascada
+no sé usar esto
+no sé por dónde empezar
+¿qué tengo que decir?
+¿qué se supone que tengo que decir?
+¿cómo te hablo para que me entiendas?
+qué más sabes hacer
+qué más puedes hacer sin conexión
+qué más puedes hacer por mí
+qué más eres capaz de hacer sin conexión
+qué eres capaz de hacer sin conexión
+qué más eres capaz de hacer cuando no hay internet
+qué puedes hacer por mí en este móvil
+qué eres capaz de hacer en este móvil
+qué más puedes hacer por mí sin conexión
+qué puedes hacer cuando no hay internet
+qué más sabes hacer cuando no hay internet
+qué más eres capaz de hacer
+qué más se te da bien en este móvil
+qué más sabes hacer en este móvil
+qué más puedes hacer por mí en este móvil
+qué eres capaz de hacer cuando no hay internet
+qué más puedes hacer por mí cuando no hay internet
+qué más puedes hacer cuando no hay internet
+qué sabes hacer sin conexión
+qué puedes hacer por mí cuando no hay internet
+qué puedes hacer en este móvil
+qué más se te da bien sin conexión
+qué puedes hacer por mí sin conexión
+qué se te da bien en este móvil
+qué más eres capaz de hacer en este móvil
+no se me ocurre qué preguntarte
+no sé qué preguntarte
+no tengo ni idea de cómo usarte
+no se me ocurre qué sabes hacer
+no se me ocurre qué decirte
+no tengo ni idea de qué decirte
+no tengo ni idea de qué sabes hacer
+no sé qué sabes hacer
+no se me ocurre cómo usarte
+no tengo ni idea de qué preguntarte
+no sé qué decirte
+enséñame lo que sabes hacer
+dime cómo se te usa
+explícame lo que sabes hacer
+explícame ejemplos de lo que puedo decir
+dime cómo funcionas
+enséñame ejemplos de lo que puedo decir
+enséñame cómo se te usa
+explícame tus funciones
+explícame cómo se te usa
+dime lo que sabes hacer
+dime ejemplos de lo que puedo decir
+enséñame tus funciones
+qué cosas admites
+qué preguntas funcionan sin conexión
+qué órdenes funcionan sin conexión
+qué funciones puedo usar
+qué cosas funcionan sin conexión
+qué funciones funcionan sin conexión
+qué funciones admites
+qué preguntas puedo usar
+qué órdenes admites
+qué cosas entiendes
+qué órdenes puedo usar
+qué preguntas admites
+qué funciones entiendes
+qué cosas puedo usar

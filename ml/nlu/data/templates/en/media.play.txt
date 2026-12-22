@@ -1,0 +1,212 @@
+play music
+play some music
+play me some music
+play a song
+play some songs
+play songs
+play something
+play anything
+play whatever
+play some tunes
+play tunes
+play my music
+play my songs
+put on some music
+put some music on
+put music on
+put on a song
+put on some tunes
+put something on
+turn on some music
+turn on the music
+start the music
+start some music
+start playing music
+start playing something
+start playing some music
+music
+music please
+some music
+some music please
+i want to listen to music
+i want to hear some music
+i wanna listen to some music
+i wanna hear a song
+i feel like listening to music
+i feel like some music
+i'd like some music
+i'd like to listen to music
+i'd like to hear some music
+i need some music
+i need music
+can you play some music
+can you play music
+can you play me a song
+can you play something
+can you put on some music
+could you play some music
+could you play some music please
+could you play me something
+could you put some music on
+could you put on a song
+would you play some music
+will you play me a song
+please play music
+please play some music
+please play something
+hey play some music
+okay play music
+um play some music
+uh play something
+just play some music
+let's have some music
+let's listen to some music
+let's hear some music
+let me hear some music
+give me some music
+get some music going
+get the music going
+how about some music
+how about a song
+surprise me with a song
+play {media_query}
+play {media_query} please
+please play {media_query}
+play me {media_query}
+play some {media_query.genre}
+play me some {media_query.genre}
+play a bit of {media_query.genre}
+play some {media_query.artist}
+play me some {media_query.artist}
+play a bit of {media_query.artist}
+play {media_query.artist}
+play {media_query.artist} please
+play my {media_query.playlist}
+play the {media_query.playlist}
+play {media_query.playlist}
+put on {media_query}
+put on some {media_query.genre}
+put on some {media_query.artist}
+put on {media_query.artist}
+put on my {media_query.playlist}
+put on the {media_query.playlist}
+put {media_query} on
+put some {media_query.genre} on
+start playing {media_query}
+start playing some {media_query.genre}
+start my {media_query.playlist}
+turn on some {media_query.genre}
+i want to listen to {media_query}
+i want to hear {media_query}
+i wanna hear {media_query}
+i wanna listen to {media_query}
+i wanna listen to some {media_query.genre}
+i want to listen to some {media_query.genre}
+i feel like listening to {media_query}
+i feel like listening to some {media_query.genre}
+i feel like hearing some {media_query.artist}
+i'd like to hear {media_query}
+i'd like to listen to {media_query}
+i'm in the mood for some {media_query.genre}
+i'm in the mood for {media_query.artist}
+i'm in the mood for {media_query}
+can you play {media_query}
+can you play {media_query.artist}
+can you play some {media_query.genre}
+can you play some {media_query.artist}
+can you play my {media_query.playlist}
+can you put on {media_query}
+can you put on some {media_query.genre}
+could you play {media_query}
+could you play {media_query.artist} please
+could you play some {media_query.genre} please
+could you put on some {media_query.artist}
+could you play my {media_query.playlist}
+would you play {media_query}
+would you play some {media_query.genre}
+will you play {media_query} please
+hey play {media_query}
+hey play some {media_query.genre}
+okay play {media_query}
+ok play some {media_query.artist}
+um play {media_query}
+uh play some {media_query.genre}
+so play {media_query}
+just play {media_query}
+let's listen to {media_query}
+let's hear some {media_query.genre}
+let's put on {media_query}
+let me hear {media_query}
+let me hear some {media_query.genre}
+give me some {media_query.genre}
+give me {media_query}
+how about some {media_query.genre}
+how about {media_query.artist}
+how about playing {media_query}
+shuffle {media_query.artist}
+shuffle {media_query.playlist}
+shuffle my {media_query.playlist}
+play {media_query} on {app_name.music}
+play {media_query} on {app_name.music} please
+play some {media_query.genre} on {app_name.music}
+play some {media_query.artist} on {app_name.music}
+play my {media_query.playlist} on {app_name.music}
+play {media_query.artist} on {app_name.music}
+play {media_query.playlist} on {app_name.music}
+put on some {media_query.genre} on {app_name.music}
+play {media_query} in {app_name.music}
+play {media_query} using {app_name.music}
+play {media_query} with {app_name.music}
+play {media_query} from {app_name.music}
+play some {media_query.genre} from {app_name.music}
+play my {media_query.playlist} from {app_name.music}
+on {app_name.music} play {media_query}
+on {app_name.music} play some {media_query.genre}
+in {app_name.music} play {media_query}
+can you play {media_query} on {app_name.music}
+can you play some {media_query.genre} on {app_name.music}
+could you play {media_query} on {app_name.music}
+could you play some {media_query.artist} on {app_name.music} please
+please play {media_query} on {app_name.music}
+hey play {media_query} on {app_name.music}
+i want to listen to {media_query} on {app_name.music}
+i want to hear {media_query} on {app_name.music}
+i wanna listen to some {media_query.genre} on {app_name.music}
+play music on {app_name.music}
+play some music on {app_name.music}
+play something on {app_name.music}
+play songs on {app_name.music}
+play music in {app_name.music}
+play music from {app_name.music}
+play music with {app_name.music}
+play music using {app_name.music}
+put on some music on {app_name.music}
+put some music on {app_name.music}
+start the music on {app_name.music}
+start some music on {app_name.music}
+turn on the music on {app_name.music}
+can you play music on {app_name.music}
+could you play some music on {app_name.music}
+could you play something on {app_name.music} please
+please play music on {app_name.music}
+play {app_name.music}
+play {app_name.music} please
+please play {app_name.music}
+start playing {app_name.music}
+put on {app_name.music}
+play something from {app_name.music}
+play music through {app_name.music}
+play on {app_name.music}
+{app_name.music} play some music
+{app_name.music} play {media_query}
+can you play {app_name.music}
+could you play {app_name.music}
+hey play {app_name.music}
+# date ranges, self-corrections, regional
+stick on some {media_query.genre}
+chuck on some {media_query.genre}
+# long preambles
+okay so I've got a really busy week and I keep forgetting things so can you play {app_name.music}
+so I was just talking to a friend of mine and she said I should ask you to play some songs
+ok so I was thinking about it and honestly I just need you to play {media_query} on {app_name.music} please
+hey so um I know this is probably a silly thing to ask but could you please play a bit of {media_query.artist}

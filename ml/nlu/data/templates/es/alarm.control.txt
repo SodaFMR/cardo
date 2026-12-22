@@ -1,0 +1,326 @@
+# alarm.control (ES)
+anula mi alarma
+anula mis alarmas
+desactiva la alarma
+desactiva todas las alarmas
+quita las alarmas
+borra la alarma
+silencia esa alarma
+detén el despertador
+detén todas mis alarmas
+para esta alarma
+silencia mis alarmas
+anula la alarma
+borra mi alarma
+descarta las alarmas
+silencia las alarmas
+elimina todas mis alarmas
+quita todas las alarmas
+detén la alarma
+desactiva esta alarma
+para esa alarma
+apaga la alarma
+elimina mis alarmas
+para el despertador
+borra mis alarmas
+enciende la alarma de {datetime.alarm}
+desactiva mi alarma
+reactiva la alarma de {datetime.alarm}
+vuelve a poner mi alarma
+reactiva el despertador
+activa la alarma de {datetime.alarm}
+enciende mi alarma
+desactiva la alarma de {datetime.alarm}
+enciende la alarma
+vuelve a poner la alarma de {datetime.alarm}
+sáltate la alarma de {datetime.alarm}
+quita la alarma de {datetime.alarm}
+para la alarma de {datetime.alarm}
+salta la alarma de {datetime.alarm}
+apaga la alarma de {datetime.alarm}
+anula la alarma de {datetime.alarm}
+elimina la alarma de {datetime.alarm}
+cancela la alarma de {datetime.alarm}
+borra la alarma de {datetime.alarm}
+apaga la alarma del {datetime.alarmdel}
+quita la alarma del {datetime.alarmdel}
+borra la alarma del {datetime.alarmdel}
+desactiva la alarma del {datetime.alarmdel}
+cancela la alarma del {datetime.alarmdel}
+quita la alarma para {datetime.bare}
+cancela mi alarma para {datetime.bare}
+cancela la alarma para {datetime.bare}
+borra la alarma para {datetime.bare}
+elimina mi alarma para {datetime.bare}
+desactiva la alarma para {datetime.bare}
+borra mi alarma para {datetime.bare}
+quita mi alarma para {datetime.bare}
+cancela la alarma de {label.alarm}
+cancela la alarma para {label.alarm}
+apaga la alarma de {label.alarm}
+borra la alarma de {label.alarm}
+elimina la alarma para {label.alarm}
+apaga la alarma para {label.alarm}
+sáltate la alarma de {label.alarm}
+activa la alarma para {label.alarm}
+quita la alarma para {label.alarm}
+elimina la alarma de {label.alarm}
+borra la alarma para {label.alarm}
+sáltate la alarma para {label.alarm}
+activa la alarma de {label.alarm}
+desactiva la alarma para {label.alarm}
+borra la alarma del {label.alarm_m}
+activa la alarma del {label.alarm_m}
+apaga la alarma del {label.alarm_m}
+cancela la alarma del {label.alarm_m}
+desactiva la alarma del {label.alarm_m}
+quita la alarma del {label.alarm_m}
+cancela la alarma llamada {label.alarm}
+quita la alarma llamada {label.alarm}
+borra la alarma llamada {label.alarm}
+adelanta mi alarma {new_datetime.a}
+mueve la alarma para {new_datetime.para}
+mueve mi alarma para {new_datetime.para}
+atrasa mi alarma {new_datetime.a}
+pon mi alarma {new_datetime.a}
+retrasa mi alarma para {new_datetime.para}
+mueve mi alarma {new_datetime.a}
+pon la alarma {new_datetime.a}
+adelanta mi alarma para {new_datetime.para}
+retrasa la alarma {new_datetime.a}
+retrasa la alarma para {new_datetime.para}
+cambia mi alarma para {new_datetime.para}
+pasa mi alarma {new_datetime.a}
+retrasa mi alarma {new_datetime.a}
+adelanta la alarma {new_datetime.a}
+pasa la alarma para {new_datetime.para}
+cambia la alarma {new_datetime.a}
+cambia la alarma para {new_datetime.para}
+pasa la alarma {new_datetime.a}
+mueve la alarma {new_datetime.a}
+cambia la alarma de {datetime.alarm} {new_datetime.a}
+adelanta la alarma de {datetime.alarm} para {new_datetime.para}
+mueve la alarma de {datetime.alarm} {new_datetime.a}
+pasa la alarma de {datetime.alarm} {new_datetime.a}
+retrasa la alarma de {datetime.alarm} para {new_datetime.para}
+mueve la alarma de {datetime.alarm} para {new_datetime.para}
+retrasa la alarma de {datetime.alarm} {new_datetime.a}
+adelanta la alarma de {datetime.alarm} {new_datetime.a}
+cambia la alarma de {datetime.alarm} para {new_datetime.para}
+pasa la alarma de {datetime.alarm} para {new_datetime.para}
+mueve la alarma de {label.alarm} para {new_datetime.para}
+cambia la alarma de {label.alarm} para {new_datetime.para}
+pasa la alarma de {label.alarm} {new_datetime.a}
+cambia la alarma de {label.alarm} {new_datetime.a}
+pasa la alarma de {label.alarm} para {new_datetime.para}
+mueve la alarma de {label.alarm} {new_datetime.a}
+pospón la alarma de {datetime.alarm} {new_datetime.shift}
+retrasa mi alarma {new_datetime.shift}
+retrasa la alarma {new_datetime.shift}
+retrasa el despertador {new_datetime.shift}
+mueve la alarma {new_datetime.shift}
+pospón el despertador {new_datetime.shift}
+atrasa mi alarma {new_datetime.shift}
+adelanta la alarma {new_datetime.shift}
+mueve el despertador {new_datetime.shift}
+atrasa la alarma de {datetime.alarm} {new_datetime.shift}
+atrasa el despertador {new_datetime.shift}
+adelanta mi alarma {new_datetime.shift}
+mueve mi alarma {new_datetime.shift}
+mueve la alarma de {datetime.alarm} {new_datetime.shift}
+pon la alarma {new_datetime.shiftlater}
+ponme la alarma {new_datetime.shiftlater}
+me gustaría pasar la alarma para {new_datetime.para}
+puedes mover la alarma {new_datetime.a}
+me gustaría mover la alarma {new_datetime.a}
+me gustaría cambiar la alarma para {new_datetime.para}
+puedes cambiar la alarma para {new_datetime.para}
+me gustaría mover la alarma para {new_datetime.para}
+necesito pasar la alarma {new_datetime.a}
+necesito mover la alarma para {new_datetime.para}
+podrías desactivar la alarma de {label.alarm}
+quiero cancelar la alarma de {label.alarm}
+puedes desactivar mi alarma
+podrías apagar la alarma de {datetime.alarm}
+podrías apagar mi alarma
+necesito cancelar la alarma de {label.alarm}
+podrías cancelar la alarma de {label.alarm}
+podrías cancelar la alarma
+podrías borrar la alarma de {label.alarm}
+necesito cancelar la alarma
+puedes cancelar la alarma de {datetime.alarm}
+quiero quitar la alarma de {datetime.alarm}
+puedes cancelar la alarma de {label.alarm}
+quiero desactivar la alarma
+mueve la alarma
+cambia la hora de la alarma
+cambia la alarma
+modifica la alarma
+cambia la hora del despertador
+quiero mover la alarma
+quiero cambiar la alarma
+cambia mi alarma
+pospón la alarma
+pospón
+pospón el despertador
+pospónla
+aplaza la alarma
+pospón eso
+repite la alarma luego
+posponer
+aplázala un poco
+posponer alarma
+pospón la alarma quince minutos
+pospón dos minutos
+aplaza la alarma cinco minutos más
+pospón 5 minutos
+pospón el despertador unos minutos más
+pospón el despertador dos minutos
+pospón la alarma diez minutos
+pospón el despertador quince minutos
+pospón unos minutos
+pospón el despertador quince minutos más
+5 minutitos más por favor
+10 minutitos más por favor
+unos minutitos más por favor
+diez minutitos más
+quince minutitos más
+dos minutitos más
+quince minutitos más por favor
+unos minutitos más
+10 minutitos más
+un par de minutitos más
+cinco minutitos más
+diez minutitos más por favor
+cinco minutos más por favor
+10 minutos más por favor
+5 minutos más
+dos minutos más por favor
+5 minutos más por favor
+unos minutos más
+quince minutos más por favor
+dos minutos más
+diez minutos más por favor
+unos minutos más por favor
+quince minutos más
+cinco minutos más
+déjame dormir otros cinco minutos
+todavía no, déjame dormir
+déjame un rato más en la cama
+no me quiero levantar todavía
+déjame dormir más
+quiero dormir un poco más
+déjame dormir un poco más
+un ratito más
+déjame dormir diez minutos más
+despiértame más tarde
+ya estoy despierto, apaga la alarma
+estoy levantado, quita la alarma
+ya estoy despierto, quita la alarma
+ya estoy despierta, quita la alarma
+ya me levanto, para la alarma
+ya estoy despierta
+ya estoy despierto
+vale vale, ya me levanto
+ya voy, ya me levanto
+haz que pare la alarma
+la alarma está sonando, apágala
+calla el despertador
+que pare la alarma
+que se calle la alarma
+calla la alarma
+ya no necesito la alarma de {label.alarm}
+ya no necesito la alarma de {datetime.alarm}
+ya no necesito la alarma
+no hace falta la alarma de {datetime.alarm}
+no hace falta la alarma
+no hace falta la alarma de {label.alarm}
+no me despiertes {datetime}
+ya no me despiertes
+no me despiertes
+ninguna alarma {datetime}
+sin alarma {datetime}
+{datetime} no me levanto pronto, quita la alarma
+{datetime} no me levanto pronto, cancela la alarma
+{datetime} no tengo que madrugar, cancela la alarma
+{datetime} no tengo que madrugar, quita la alarma
+{datetime} no trabajo, cancela la alarma
+{datetime} no trabajo, quita la alarma
+cancela la siguiente alarma
+quita la siguiente alarma
+borra la próxima alarma
+cancela la próxima alarma
+oye cancela la alarma de {datetime.alarm}
+oye quita la alarma de {datetime.alarm}
+oye apaga la alarma de {datetime.alarm}
+eh quita la alarma
+eh apaga la alarma
+pues quita la alarma de {label.alarm}
+pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que quita la alarma de {datetime.alarm}
+oye mira estaba pensando una cosa y la verdad es que necesito que cambies la alarma {new_datetime.a}
+cancelá la alarma de {datetime.alarm}
+cancela la alarma que ya voy
+calla mi alarma ya por favor
+apaga mi alarma que ya voy
+quita mi alarma que ya me he levantado
+calla la alarma que ya me he levantado
+calla esa alarma que ya voy
+para mi alarma que estoy en pie
+cancela mi alarma ya por favor
+apaga mi alarma que hoy no trabajo
+quita esa alarma que ya voy
+calla mi alarma que hoy no trabajo
+quita esa alarma que no la necesito
+calla esa alarma que no la necesito
+cancela mi alarma que estoy en pie
+para esa alarma que estoy en pie
+apaga esa alarma que ya me he levantado
+apaga esa alarma que ya voy
+cancela esa alarma que no la necesito
+para esa alarma que hoy no trabajo
+cancela mi alarma que ya me he levantado
+cancela mi alarma que hoy no trabajo
+apaga esa alarma ya por favor
+calla la alarma que ya voy
+quita mi alarma ya por favor
+para esa alarma que ya voy
+apaga la alarma ya por favor
+cancela la alarma ya por favor
+cancela la alarma que ya me he levantado
+para esa alarma que ya me he levantado
+calla la alarma que estoy en pie
+apaga mis alarmas
+quita las otras alarmas
+quita mis alarmas
+cancela estas alarmas
+cancela las otras alarmas
+borra estas alarmas
+quita estas alarmas
+quita las tres alarmas
+apaga las tres alarmas
+cancela las tres alarmas
+apaga estas alarmas
+apaga las otras alarmas
+cancela mis alarmas
+borra las otras alarmas
+borra las tres alarmas
+hoy libro quita la alarma
+hoy libro cancela la alarma
+hoy no hay cole apaga la alarma
+hoy libro apaga la alarma
+hoy no hay cole cancela la alarma
+mañana no trabajo quita la alarma
+el lunes es fiesta apaga la alarma
+el lunes es fiesta quita la alarma
+mañana no trabajo cancela la alarma
+mañana no trabajo apaga la alarma
+hoy no hay cole quita la alarma
+el lunes es fiesta cancela la alarma
+la del {label.noun} no la quiero quítala
+la de {label.noun} no la quiero bórrala
+la alarma de {label.noun} ya no me hace falta quítala
+la de {label.noun} ya no me hace falta bórrala
+la del {label.noun} sobra bórrala
+la de {label.noun} ya no me hace falta quítala
+la de {label.noun} sobra bórrala
+la alarma de {label.noun} sobra bórrala

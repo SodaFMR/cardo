@@ -1,0 +1,53 @@
+# search_query.thing_m (ES)
+agujero negro
+cometa
+volcán
+tsunami
+huracán
+tornado
+panel solar
+motor diésel
+reactor nuclear
+aerogenerador
+transistor
+chip
+microondas
+telescopio
+microscopio
+frigorífico
+dron
+satélite
+código QR
+router
+buscador
+pódcast
+meme
+átomo
+electrón
+algoritmo
+eclipse
+terremoto
+asteroide
+antibiótico
+coche eléctrico
+ascensor
+fondo indexado
+iceberg
+oasis
+verbo
+adjetivo
+sustantivo
+mamífero
+anfibio
+glaciar
+imán
+semiconductor
+soneto
+termostato
+fideicomiso
+aval
+haiku
+notario
+monzón
+NFT
+cortafuegos

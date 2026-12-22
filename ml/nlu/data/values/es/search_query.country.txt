@@ -1,0 +1,79 @@
+# search_query.country (ES)
+España
+Francia
+Alemania
+Italia
+Portugal
+Grecia
+Irlanda
+Islandia
+Noruega
+Suecia
+Finlandia
+Dinamarca
+Polonia
+Austria
+Suiza
+Bélgica
+Países Bajos
+Holanda
+Hungría
+Rumanía
+Bulgaria
+Croacia
+Ucrania
+Rusia
+Turquía
+Egipto
+Marruecos
+Argelia
+Nigeria
+Kenia
+Etiopía
+Sudáfrica
+Senegal
+Israel
+Arabia Saudí
+Irán
+Irak
+India
+Pakistán
+China
+Japón
+Corea del Sur
+Corea del Norte
+Vietnam
+Tailandia
+Filipinas
+Indonesia
+Australia
+Nueva Zelanda
+Canadá
+México
+Estados Unidos
+Cuba
+Guatemala
+Costa Rica
+Panamá
+Colombia
+Venezuela
+Ecuador
+Perú
+Bolivia
+Chile
+Argentina
+Uruguay
+Paraguay
+Brasil
+Escocia
+Gales
+Inglaterra
+Reino Unido
+Andorra
+Malta
+Honduras
+Nicaragua
+El Salvador
+República Dominicana
+Mongolia
+Nepal

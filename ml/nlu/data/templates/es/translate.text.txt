@@ -1,0 +1,65 @@
+# translate.text (ES)
+podrías traducir {search_query.phrase} al {language}
+necesito traducir {search_query.phrase} al {language}
+puedes traducir {search_query.phrase} al {language}
+traduce {search_query.phrase} al {language}
+tradúceme {search_query.phrase} al {language}
+traduzca {search_query.phrase} al {language}
+cómo dicen {search_query.phrase} en {language}
+cómo se diría {search_query.phrase} en {language}
+me dices cómo se dice {search_query.phrase} en {language}
+cómo se dice {search_query.phrase} en {language}
+cómo digo {search_query.phrase} en {language}
+cómo dice uno {search_query.phrase} en {language}
+cómo es {search_query.phrase} en {language}
+cómo dirías {search_query.phrase} en {language}
+dime cómo se dice {search_query.phrase} en {language}
+sabes cómo se dice {search_query.phrase} en {language}
+cómo puedo decir {search_query.phrase} en {language}
+cómo se diría en {language} {search_query.phrase}
+cómo digo en {language} {search_query.phrase}
+cómo se dice en {language} {search_query.phrase}
+dime la traducción de {search_query.word} al {language}
+cuál es la traducción de {search_query.word} al {language}
+dame la traducción {language.fem} para {search_query.word}
+dame la palabra de {search_query.word} al {language}
+dame la palabra en {language} para {search_query.word}
+dame la traducción de {search_query.word} en {language}
+dime la traducción {language.fem} para {search_query.word}
+dime la palabra de {search_query.word} en {language}
+cómo se escribe {search_query.word} en {language}
+cómo se llama {search_query.word} en {language}
+qué significa {search_query.foreign} en {language.esp}
+qué es {search_query.foreign} en {language.esp}
+qué quiere decir {search_query.foreign} en {language.esp}
+dime {search_query.phrase} en {language}
+escribe {search_query.phrase} en {language}
+di {search_query.phrase} en {language}
+pon {search_query.phrase} en {language}
+ayúdame a decir {search_query.phrase} en {language}
+cómo se pregunta {search_query.phrase} en {language}
+quiero decir {search_query.phrase} en {language}
+cómo pido {search_query.phrase} en {language}
+necesito decir {search_query.phrase} en {language}
+cómo pregunto {search_query.phrase} en {language}
+traduce al {language} {search_query.phrase}
+traduce esta frase {search_query.phrase} al {language}
+traduce la palabra {search_query.phrase} al {language}
+traduce la frase {search_query.phrase} al {language}
+traduce lo que digo al {language}
+traduce esto al {language}
+tradúcelo al {language}
+traduce al {language}
+traduce el texto al {language}
+traduce lo siguiente al {language}
+puedes traducir esto al {language}
+traduce del español al {language} {search_query.phrase}
+pásame {search_query.phrase} al {language}
+pasa al {language} {search_query.phrase}
+{search_query.phrase} en {language}
+en {language} cómo se dice {search_query.phrase}
+{search_query.word} en {language}
+oye cómo se dice {search_query.phrase} en {language}
+eh traduce {search_query.phrase} al {language}
+pues cómo se dice {search_query.word} en {language}
+oye mira estaba pensando una cosa y la verdad es que necesito que me digas cómo se dice {search_query.phrase} en {language}

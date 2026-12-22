@@ -1,0 +1,51 @@
+# search_query.team (ES)
+Real Madrid
+Barcelona
+Barça
+Atlético de Madrid
+Atleti
+Athletic
+Athletic de Bilbao
+Betis
+Sevilla
+Valencia
+Villarreal
+Osasuna
+Celta
+Espanyol
+Getafe
+Rayo Vallecano
+Mallorca
+Cádiz
+Zaragoza
+Sporting
+Oviedo
+Deportivo
+Málaga
+Granada
+Levante
+Manchester City
+Manchester United
+Liverpool
+Chelsea
+Arsenal
+Juventus
+Inter de Milán
+Milan
+Nápoles
+Bayern
+PSG
+Benfica
+Oporto
+Boca
+River Plate
+Baskonia
+Unicaja
+Madrid
+Leganés
+Eibar
+Alavés
+Joventut
+América
+Cruz Azul
+Inter Miami

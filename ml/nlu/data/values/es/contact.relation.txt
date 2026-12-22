@@ -1,0 +1,61 @@
+madre
+padre
+mamá
+papá
+hermana
+hermano
+esposa
+esposo
+mujer
+marido
+novia
+novio
+pareja
+hijo
+hija
+abuela
+abuelo
+tía
+tío
+prima
+primo
+jefe
+jefa
+suegra
+suegro
+cuñado
+cuñada
+nieta
+nieto
+amigo
+amiga
+vecino
+vecina
+profesor
+profesora
+dentista
+médico
+compañero
+compañera
+madrina
+padrino
+mejor amigo
+mejor amiga
+tía Carmen
+tío Paco
+hermana Lucía
+primo Pablo
+amigo Luis
+jefe Ramón
+abuela Rosa
+hermano Javier
+tía Marisa
+cuñado Alberto
+suegra Pilar
+vecina Marta
+prima Elena
+amiga Ana
+compañero Sergio
+madre de Pedro
+mamá Lupita
+papá Juan

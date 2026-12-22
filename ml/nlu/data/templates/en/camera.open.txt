@@ -1,0 +1,105 @@
+open the camera
+open camera
+camera
+camera please
+the camera
+camera open
+open my camera
+open the camera app
+launch the camera
+launch camera
+start the camera
+start camera
+turn on the camera
+fire up the camera
+pull up the camera
+bring up the camera
+go to the camera
+switch to the camera
+can you open the camera
+could you open the camera
+could you open the camera please
+can you open the camera for me
+can you launch the camera
+will you open the camera
+open the camera for me
+open the camera real quick
+open the camera quickly
+open the camera now
+please open the camera
+hey open the camera
+okay open the camera
+um open the camera
+i want to take a {camera_mode.shot}
+i wanna take a {camera_mode.shot}
+let me take a {camera_mode.shot}
+let's take a {camera_mode.shot}
+take a {camera_mode.shot}
+take a {camera_mode.shot} please
+take a {camera_mode.shot} for me
+take me a {camera_mode.shot}
+snap a {camera_mode.shot}
+snap a {camera_mode.shot} please
+shoot a {camera_mode.shot}
+grab a {camera_mode.shot}
+make a {camera_mode.shot}
+do a {camera_mode.shot}
+can you take a {camera_mode.shot}
+could you take a {camera_mode.shot}
+could you take a {camera_mode.shot} please
+can you take a {camera_mode.shot} for me
+can you snap a {camera_mode.shot}
+would you take a {camera_mode.shot}
+record a {camera_mode.shot}
+record a {camera_mode.shot} please
+can you record a {camera_mode.shot}
+could you record a {camera_mode.shot}
+start recording a {camera_mode.shot}
+start a {camera_mode.shot}
+i want to record a {camera_mode.shot}
+i wanna record a {camera_mode.shot}
+film a {camera_mode.shot}
+{camera_mode.shot}
+{camera_mode.shot} please
+{camera_mode.shot} mode
+a {camera_mode.shot}
+new {camera_mode.shot}
+quick {camera_mode.shot}
+open the camera in {camera_mode.mode} mode
+open the camera in {camera_mode.mode} mode please
+open camera {camera_mode.mode} mode
+switch the camera to {camera_mode.mode} mode
+switch to {camera_mode.mode} mode
+switch camera to {camera_mode.mode}
+camera {camera_mode.mode} mode
+camera in {camera_mode.mode} mode
+camera {camera_mode.mode}
+open the {camera_mode.lens} camera
+open {camera_mode.lens} camera
+open the camera {camera_mode.lens}
+open camera {camera_mode.lens}
+launch the {camera_mode.lens} camera
+start the {camera_mode.lens} camera
+use the {camera_mode.lens} camera
+switch to the {camera_mode.lens} camera
+turn on the {camera_mode.lens} camera
+{camera_mode.lens} camera
+{camera_mode.lens} camera please
+the {camera_mode.lens} camera
+can you open the {camera_mode.lens} camera
+could you open the {camera_mode.lens} camera
+camera {camera_mode.lens}
+i want to use the {camera_mode.lens} camera
+open camera and take a {camera_mode.shot}
+get a {camera_mode=video} of us
+get a {camera_mode=photo} of this
+get a {camera_mode=video} of the baby
+snap a {camera_mode=picture} of us
+shoot a {camera_mode=video}
+capture a {camera_mode=picture} of us
+shoot a {camera_mode=photo} of this
+get a {camera_mode=video} now
+snap a {camera_mode=selfie}
+shoot a {camera_mode=photo}
+capture a {camera_mode=video} of us
+shoot a {camera_mode=selfie} of this

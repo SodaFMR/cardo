@@ -1,0 +1,46 @@
+from 3 to 5
+from 9 to 11
+from 2 to 4 pm
+from 10 am to noon
+from 8 to 9
+from 1 to 2
+from 12 to 1
+from 5 to 7 pm
+from 9 am to 5 pm
+from nine to eleven
+from two to four
+from three to five pm
+between 2 and 4
+between 9 and 10 am
+between 1 and 3 pm
+between two and four pm
+between 10 and 12
+between 8 and 9 am
+between 5 and 6 pm
+between three and five
+between noon and 2
+between 11 am and 1 pm
+from monday to friday
+from monday to wednesday
+from friday to sunday
+from tuesday to thursday
+between monday and wednesday
+between tuesday and friday
+between friday and sunday
+between thursday and saturday
+from tomorrow to friday
+from today to sunday
+between tomorrow and sunday
+from the 10th to the 15th
+between the 3rd and the 5th
+from the 1st to the 7th
+between the 20th and the 25th
+from november 3rd to november 5th
+between december 20th and december 31st
+from tomorrow until friday
+from this friday to sunday
+from next monday to wednesday
+between next monday and thursday
+from 3 to 5 tomorrow
+from 9 to 11 on friday
+between 2 and 4 on monday

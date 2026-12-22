@@ -1,0 +1,251 @@
+# note_text.fact (EN): full statements usable after 'note that'
+aunt linda is allergic to shellfish
+aunt linda's flight lands at 9:05
+aunt linda's phone number is 612 345 678
+carlos's favorite flower is roses
+carlos's favorite wine is malbec
+carlos's phone number is 91 555 22 10
+dad is allergic to shellfish
+dad prefers the window seat
+dad's medication is one pill after dinner
+dad's phone number is 91 555 22 10
+dad's shoe size is seven and a half
+dinner party menu starter is the burrata salad then the main is roast chicken with potatoes and dessert is lemon tart
+dr patel's flight lands at 9:05
+dr patel's favorite flower is roses
+dr patel's shoe size is 38
+emma is allergic to cats
+emma's favorite wine is prosecco
+emma's phone number is 07700 900123
+for the trip we still need to book the rental car and the hotel in the second city and then buy the train tickets between the two
+grandma's flight lands at 9:05
+grandma's favorite wine is a dry rioja
+grandma's shoe size is 9
+i left my umbrella at the office
+i parked the car on level three near the elevator
+i talked to the landlord and he said that the heating will be fixed this week but the window in the bathroom needs a separate visit from a different contractor
+john is allergic to cats
+john's favorite wine is prosecco
+john's shoe size is 9
+lucy's flight lands at 6:40 pm
+lucy's birthday is on january 21
+lucy's favorite flower is lilies
+marta is allergic to penicillin
+marta's birthday is on may 5th
+marta's favorite wine is a dry rioja
+mom wants the lasagna recipe from grandma
+mom's favorite wine is a dry rioja
+mom's new address is 8 rue de rivoli
+mom's shoe size is seven and a half
+my blood type is o positive
+my budget for the trip is 800 euros
+my doctor wants me to get blood work done
+my gym locker code is 18
+my gym locker code is 1983
+my gym locker code is 3318
+my gym locker code is 9934
+my gym locker code is row 5
+my ideas for the presentation start with the customer story then show the numbers and finish with the roadmap for next year
+my library card number is 1357
+my library card number is 2207
+my library card number is 4471
+my library card number is 4602
+my library card number is 7781
+my locker number is 2580
+my locker number is 3318
+my locker number is 4602
+my locker number is blue sky 88
+my locker number is hunter2024
+my new boss is called helen
+my shirt size is medium and my pants are 32
+my sister is allergic to shellfish
+my sister's birthday is on september 17
+my sister's favorite flower is sunflowers
+my wedding ring size is seven
+pedro's flight lands at 6:40 pm
+pedro's phone number is 612 345 678
+pedro's shoe size is 10
+recipe for mom's lasagna layer the pasta with the meat sauce then the white sauce and cheese and bake for forty five minutes at 180
+sara is vegetarian and tom doesn't eat gluten
+sarah is allergic to shellfish
+sarah's favorite flower is lilies
+sarah's shoe size is 9
+the airbnb has no elevator
+the alarm code is 4471
+the alarm code is 5069
+the alarm code is 8841
+the alarm code is B12
+the alarm code is spot 112
+the appointment is with doctor garcia on the second floor
+the baby's next vaccine is at six months
+the babysitter is allergic to cats
+the best pizza in town is at luigi's
+the best route to work avoids the highway
+the best time to call the bank is before ten
+the boiler is serviced every autumn
+the book dan recommended is called the long way home
+the booking reference is 2207
+the booking reference is 9934
+the booking reference is A47
+the booking reference is B12
+the booking reference is abc123
+the building entry code is 3318
+the building entry code is 4471
+the building entry code is 5069
+the building entry code is PR778
+the building entry code is hunter2024
+the bus to the airport leaves from platform 4
+the cake needs to be in the oven for forty minutes
+the car needs an oil change in about two weeks
+the car registration expires in june
+the case number is 1357
+the case number is 18
+the case number is 2207
+the case number is 2580
+the case number is abc123
+the ceiling height in the living room is 2.7 meters
+the checkout time at the hotel is eleven
+the cleaner comes every second tuesday
+the cleaning lady is paid on fridays
+the code for the mailbox is 3318
+the code for the mailbox is 5069
+the code for the mailbox is 88213
+the code for the mailbox is PR778
+the code for the mailbox is row 5
+the concert tickets are in the blue folder in the desk
+the conference starts at nine with registration at eight
+the confirmation number is 0912
+the confirmation number is 2580
+the confirmation number is 3318
+the confirmation number is 6150
+the confirmation number is XJ5521
+the contractor wants a deposit of 500
+the delivery is expected between noon and four
+the dentist said to floss more
+the dishwasher is making a strange noise again
+the doctor said to take the medicine twice a day with food and to come back in two weeks if the pain is still there
+the dog's vet is open until six on weekdays
+the door code is 1357
+the door code is 18
+the door code is 3318
+the door code is 7724
+the door code is 88213
+the extension for hr is 5521
+the extra key is under the green flower pot
+the fence is 1.8 meters tall
+the fish tank needs cleaning this weekend
+the garage code is 1983
+the garage code is 8841
+the garage code is C9
+the garage code is PR778
+the garage code is hunter2024
+the garage door opener needs new batteries
+the gate code is 3025
+the gate code is 42
+the gate code is 4471
+the gate code is XJ5521
+the gate code is abc123
+the gift for the teacher is in the hall closet
+the gift receipt is in the green envelope
+the guest bedroom needs fresh sheets before they arrive
+the guest wifi password is 5069
+the guest wifi password is 7
+the guest wifi password is 88213
+the guest wifi password is C9
+the guest wifi password is level 3
+the hike starts at the trailhead near the old mill
+the hotel in lisbon is called casa do largo
+the interview is with the head of marketing
+the keys are with the doorman
+the keys to the shed are in the kitchen drawer
+the kids have a half day at school next friday
+the kids need new school shoes a winter jacket for emma and a backpack for jake before the term starts
+the landlord agreed to fix the heating by the weekend
+the landlord's favorite flower is sunflowers
+the landlord's new address is 221 oak avenue
+the landlord's phone number is 612 345 678
+the lawyer's number is on the back of his card
+the list for the move change the address at the bank cancel the old internet book the movers and pick up the keys from the agent
+the locker combination is 4602
+the locker combination is 7
+the locker combination is 7724
+the locker combination is 8841
+the locker combination is K7Q2ZP
+the meeting room has been moved to the third floor
+the meeting with the client went well and they want a revised proposal by the end of next week with the updated pricing and the new timeline
+the movers are bringing 20 boxes
+the movie we want to watch is called the last bridge
+the museum is closed on mondays
+the neighbor's name is mr alvarez
+the netflix pin is 2207
+the netflix pin is 3318
+the netflix pin is 9934
+the netflix pin is K7Q2ZP
+the netflix pin is PR778
+the new coffee place on main street has great pastries
+the new gym opens on monday and the first week is free
+the new neighbors are called the thompsons
+the new project deadline is the end of the quarter
+the office closes early on fridays
+the paint color for the bedroom is soft grey number 4471
+the parking spot number is 3318
+the parking spot number is 6150
+the parking spot number is 7781
+the parking spot number is K7Q2ZP
+the parking spot number is XJ5521
+the pass code for the conference room is 1234
+the password for the router is on the sticker behind it
+the pharmacy on elm street is open all night
+the plants need watering every three days
+the plumber is coming between nine and noon so someone needs to be home and the kitchen cupboard has to be emptied first
+the plumber said he would come on thursday
+the plumber's favorite wine is prosecco
+the plumber's new address is 8 rue de rivoli
+the plumber's phone number is 415 555 0132
+the printer needs a new black cartridge
+the recipe needs two cups of flour and one cup of sugar
+the rent is due on the first of every month
+the restaurant we liked was called the blue door
+the safe combination is 0912
+the safe combination is 3025
+the safe combination is 4471
+the safe combination is A47
+the safe combination is K7Q2ZP
+the school play is in the main hall
+the shop on the corner takes cash only
+the sizes for the kids are 6 for emma and 9 for jake
+the sofa measures 2.2 meters
+the sprinklers run at six every morning
+the team is meeting in the cafeteria
+the team lunch is at the italian place on fifth
+the thermostat should stay at 20 degrees
+the tire pressure should be 32 in the front and 34 in the back
+the tracking number is 4471
+the tracking number is 9934
+the tracking number is A47
+the tracking number is level 3
+the tracking number is row 5
+the train to edinburgh takes about four and a half hours
+the vet said the cat should lose half a kilo
+the wedding is at the lakeside chapel
+the wifi at the cafe is free with a purchase
+the wifi at the new apartment is called casa blanca and the password is written on the back of the router
+the wifi code is C9
+the wifi code is PR778
+the wifi code is abc123
+the wifi code is row 5
+the wifi code is spot 112
+the wifi password is 1357
+the wifi password is 6150
+the wifi password is A47
+the wifi password is blue sky 88
+the wifi password is spot 112
+the wine we had at dinner was a 2018 rioja
+the zoom link for the class is in my email
+things to remember for the school trip pack a lunch bring a water bottle and a hat and sign the permission slip before friday
+uncle mike's birthday is on march 12
+uncle mike's favorite wine is malbec
+uncle mike's shoe size is 9
+we agreed to split the bill 60 40
+we are out of olive oil and rice
+we need to talk to the neighbors about the noise

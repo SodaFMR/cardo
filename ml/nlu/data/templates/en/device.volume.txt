@@ -1,0 +1,253 @@
+volume up
+volume down
+volume
+louder
+quieter
+softer
+lower
+higher
+mute
+unmute
+max volume
+maximum volume
+full volume
+min volume
+minimum volume
+volume max
+volume to max
+volume to maximum
+volume to minimum
+volume to the max
+set the volume to max
+set the volume to maximum
+set the volume to minimum
+set the volume to half
+half volume
+volume to half
+put the volume at half
+turn up the volume
+turn the volume up
+turn down the volume
+turn the volume down
+turn it up
+turn it down
+turn it up a bit
+turn it down a bit
+turn it up a little
+turn it down a little
+turn up the volume a bit
+turn down the volume a bit
+turn the volume up a little
+turn the volume down a little
+raise the volume
+lower the volume
+increase the volume
+decrease the volume
+bump up the volume
+bring the volume down
+bring the volume up
+crank up the volume
+crank it up
+pump up the volume
+make it louder
+make it quieter
+make it softer
+make it a bit louder
+make it a bit quieter
+make it a little louder
+make it a little quieter
+a bit louder
+a bit quieter
+a little louder
+a little quieter
+louder please
+quieter please
+please turn up the volume
+please turn down the volume
+please make it louder
+can you turn up the volume
+can you turn down the volume
+can you turn the volume up
+can you turn the volume down
+could you turn up the volume
+could you turn down the volume
+could you turn the volume down please
+could you make it louder
+could you make it quieter
+can you make it louder please
+can you lower the volume
+can you raise the volume
+can you increase the volume
+could you lower the volume please
+hey turn up the volume
+hey turn it down
+okay turn it up
+um turn the volume down
+uh make it louder
+it's too loud
+it's too quiet
+it's too low
+it's way too loud
+that's too loud
+that's too quiet
+i can't hear it
+i can't hear you
+i can't hear anything
+i can barely hear it
+i can barely hear anything
+too loud
+too quiet
+too low
+too much volume
+not loud enough
+a bit too loud
+a little too quiet
+mute it
+unmute it
+mute the sound
+unmute the sound
+mute sound
+unmute sound
+turn the sound off
+turn off the sound
+turn the sound on
+turn on the sound
+mute the {volume_stream.media}
+unmute the {volume_stream.media}
+mute {volume_stream.media}
+unmute {volume_stream.media}
+mute the {volume_stream.media} please
+can you mute the {volume_stream.media}
+could you unmute the {volume_stream.media}
+please mute the {volume_stream.media}
+turn off the {volume_stream.media}
+turn the {volume_stream.media} off
+turn up the {volume_stream.media}
+turn down the {volume_stream.media}
+turn the {volume_stream.media} up
+turn the {volume_stream.media} down
+turn the {volume_stream.media} up a bit
+turn the {volume_stream.media} down a bit
+turn up the {volume_stream.media} a little
+turn down the {volume_stream.media} a little
+make the {volume_stream.media} louder
+make the {volume_stream.media} quieter
+{volume_stream.media} louder
+{volume_stream.media} quieter
+{volume_stream.media} up
+{volume_stream.media} down
+raise the {volume_stream.media}
+lower the {volume_stream.media}
+can you turn up the {volume_stream.media}
+can you turn down the {volume_stream.media}
+could you turn the {volume_stream.media} down
+set the volume to {level}
+set volume to {level}
+set the volume at {level}
+set the volume to {level} please
+set it to {level}
+volume to {level}
+volume at {level}
+volume {level}
+turn the volume to {level}
+turn the volume up to {level}
+turn the volume down to {level}
+turn up the volume to {level}
+turn down the volume to {level}
+turn it up to {level}
+turn it down to {level}
+put the volume at {level}
+put the volume to {level}
+put the volume on {level}
+make the volume {level}
+change the volume to {level}
+adjust the volume to {level}
+raise the volume to {level}
+lower the volume to {level}
+bring the volume to {level}
+bring the volume down to {level}
+bring the volume up to {level}
+can you set the volume to {level}
+could you set the volume to {level}
+could you set the volume to {level} please
+can you put the volume at {level}
+can you turn the volume to {level}
+please set the volume to {level}
+hey set the volume to {level}
+okay volume to {level}
+um set the volume to {level}
+i want the volume at {level}
+i want the volume to be {level}
+i'd like the volume at {level}
+i want volume {level}
+{level} volume
+{level} volume please
+volume {level} please
+the volume at {level}
+the volume to {level}
+set the {volume_stream} volume to {level}
+set {volume_stream} volume to {level}
+set the volume of the {volume_stream} to {level}
+set the volume for {volume_stream} to {level}
+{volume_stream} volume to {level}
+{volume_stream} volume at {level}
+{volume_stream} volume {level}
+put the {volume_stream} volume at {level}
+make the {volume_stream} volume {level}
+change the {volume_stream} volume to {level}
+turn the {volume_stream} volume to {level}
+can you set the {volume_stream} volume to {level}
+could you set the {volume_stream} volume to {level} please
+turn up the {volume_stream} volume
+turn down the {volume_stream} volume
+turn the {volume_stream} volume up
+turn the {volume_stream} volume down
+turn up the volume of the {volume_stream}
+turn down the volume of the {volume_stream}
+raise the {volume_stream} volume
+lower the {volume_stream} volume
+increase the {volume_stream} volume
+decrease the {volume_stream} volume
+{volume_stream} volume up
+{volume_stream} volume down
+{volume_stream} volume to max
+{volume_stream} volume to minimum
+max {volume_stream} volume
+min {volume_stream} volume
+make the {volume_stream} volume louder
+make the {volume_stream} volume quieter
+make the {volume_stream} louder
+make the {volume_stream} quieter
+{volume_stream} louder
+{volume_stream} quieter
+the {volume_stream} volume is too loud
+the {volume_stream} volume is too low
+the {volume_stream} volume is too quiet
+mute the {volume_stream} volume
+unmute the {volume_stream} volume
+can you turn up the {volume_stream} volume
+can you turn down the {volume_stream} volume
+could you turn the {volume_stream} volume down please
+please turn up the {volume_stream} volume
+please turn down the {volume_stream} volume
+hey turn up the {volume_stream} volume
+turn up the volume for {volume_stream}
+turn down the volume for {volume_stream}
+volume for {volume_stream} up
+volume for {volume_stream} down
+volume up on {volume_stream}
+lower the volume on {volume_stream}
+turn the {volume_stream} up
+turn the {volume_stream} down
+turn up the {volume_stream}
+turn down the {volume_stream}
+the {volume_stream} is too loud
+the {volume_stream} is too quiet
+# date ranges, self-corrections, regional
+set the volume to <level> no wait {level}
+whack the volume up a bit
+# long preambles
+hey so um I know this is probably a silly thing to ask but could you please turn up the volume a bit
+right so I'm about to head out the door and I just remembered, so please turn down the volume a bit
+sorry to bother you but it's been one of those days and I really need you to turn up the {volume_stream} volume
+okay so I've got a really busy week and I keep forgetting things so can you turn down the volume for {volume_stream}

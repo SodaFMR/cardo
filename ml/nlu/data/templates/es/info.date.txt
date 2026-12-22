@@ -1,0 +1,114 @@
+# info.date (ES); {datetime.infodate} = date-like spans
+¿qué fecha es hoy?
+¿a qué fecha estamos?
+¿a qué día estamos?
+¿en qué día estamos?
+¿qué día es hoy?
+¿qué día es?
+¿qué día de la semana es hoy?
+¿qué día de la semana es?
+¿cuál es la fecha de hoy?
+¿cuál es la fecha?
+¿cuál es la fecha actual?
+dime la fecha
+dime la fecha de hoy
+dime qué día es
+dime qué día es hoy
+la fecha por favor
+fecha de hoy
+fecha actual
+¿me dices la fecha?
+¿me puedes decir qué día es hoy?
+¿sabes qué día es hoy?
+¿sabes a qué día estamos?
+¿podrías decirme la fecha?
+oye qué día es hoy
+a ver qué día es hoy
+este qué día es hoy
+necesito saber la fecha
+quiero saber qué día es
+¿qué día es {datetime.infodate}?
+¿qué día cae {datetime.infodate}?
+¿qué día cae {datetime.infodate} este año?
+¿qué día de la semana es {datetime.infodate}?
+¿qué día de la semana cae {datetime.infodate}?
+¿en qué día de la semana cae {datetime.infodate}?
+¿en qué día cae {datetime.infodate}?
+¿a qué día cae {datetime.infodate}?
+¿qué día será {datetime.infodate}?
+¿qué día fue {datetime.infodate}?
+¿qué día de la semana será {datetime.infodate}?
+¿qué día de la semana fue {datetime.infodate}?
+dime qué día cae {datetime.infodate}
+dime qué día es {datetime.infodate}
+dime en qué día de la semana cae {datetime.infodate}
+¿me dices qué día es {datetime.infodate}?
+¿me puedes decir qué día cae {datetime.infodate}?
+¿sabes qué día cae {datetime.infodate}?
+¿sabes en qué día cae {datetime.infodate}?
+quiero saber qué día cae {datetime.infodate}
+necesito saber qué día de la semana es {datetime.infodate}
+oye qué día es {datetime.infodate}
+a ver qué día cae {datetime.infodate}
+pues qué día de la semana es {datetime.infodate}
+¿qué día de la semana caerá {datetime.infodate}?
+{datetime.infodate} ¿qué día de la semana es?
+¿qué día va a ser {datetime.infodate}?
+¿qué fecha es {datetime}?
+¿a qué fecha estamos {datetime}?
+¿qué día va a ser {datetime}?
+¿qué día es {datetime}?
+¿es laborable {datetime.infodate}?
+¿qué día de la semana tenemos hoy?
+¿qué día tenemos hoy?
+cuántas semanas quedan para {datetime.until}
+cuántos días quedan para {datetime.until}
+cuántas semanas faltan para {datetime.until}
+cuánto tiempo falta para {datetime.until}
+cuánto queda para {datetime.until}
+cuánto tiempo queda para {datetime.until}
+cuántos días faltan para {datetime.until}
+cuántos meses faltan para {datetime.until}
+cuánto falta para {datetime.until}
+cuánto falta hasta {datetime.until}
+cuántos días quedan hasta {datetime.until}
+cuánto queda hasta {datetime.until}
+cuántos días hay hasta {datetime.until}
+en qué fecha cae {datetime.holiday} este año
+qué fecha es {datetime.holiday} este año
+cuándo es {datetime.holiday} este año
+en qué fecha cae {datetime.holiday}
+qué día es {datetime.holiday} este año
+cuándo es {datetime.holiday}
+en qué fecha es {datetime.holiday} este año
+qué día es {datetime.holiday}
+qué día cae {datetime.holiday}
+qué fecha es {datetime.holiday}
+en qué fecha es {datetime.holiday}
+cuándo cae {datetime.holiday}
+cuándo cae {datetime.holiday} este año
+qué día cae {datetime.holiday} este año
+cuánto tiempo ha pasado desde {datetime.past}
+cuántos días han pasado desde {datetime.past}
+cuánto ha pasado desde {datetime.past}
+cuánto hace desde {datetime.past}
+faltan muchos días para {datetime.until}
+queda mucho para {datetime.until}
+falta mucho para {datetime.until}
+sabes cuántos días faltan para {datetime.until}
+dime cuántos días quedan para {datetime.until}
+me dices cuántos días quedan para {datetime.until}
+me dices cuántos días faltan para {datetime.until}
+dime cuántos días faltan para {datetime.until}
+oye cuánto falta para {datetime.until}
+oye cuántos días faltan para {datetime.until}
+eh cuándo es {datetime.holiday}
+cuenta atrás para {datetime.until} en días
+qué mes es
+este año es bisiesto
+es año bisiesto
+qué año es
+en qué mes estamos
+en qué semana estamos
+qué número de semana es
+en qué año estamos

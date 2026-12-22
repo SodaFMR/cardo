@@ -1,0 +1,51 @@
+de 3 a 5
+de 9 a 11
+de 2 a 4 de la tarde
+de 10 a 12
+de 8 a 9
+de 1 a 2
+de 12 a 1
+de 5 a 7
+de 9 a 5
+de nueve a once
+de dos a cuatro
+de tres a cinco de la tarde
+entre las 2 y las 4
+entre las 9 y las 10
+entre la 1 y las 3
+entre las dos y las cuatro
+entre las 10 y las 12
+entre las 8 y las 9 de la mañana
+entre las 5 y las 6
+entre las tres y las cinco
+entre las doce y las dos
+entre las 11 y la 1
+de las 9 a las 11
+de las 3 a las 5
+de las nueve a las once
+de las 10 a las 12 de la mañana
+de las 4 a las 6 de la tarde
+de lunes a viernes
+de lunes a miércoles
+de viernes a domingo
+de martes a jueves
+entre el lunes y el miércoles
+entre el martes y el viernes
+entre el viernes y el domingo
+entre el jueves y el sábado
+de mañana a viernes
+de hoy a domingo
+entre mañana y el domingo
+del 10 al 15
+entre el 3 y el 5
+del 1 al 7
+entre el 20 y el 25
+del 3 al 5 de noviembre
+entre el 20 y el 31 de diciembre
+del viernes al domingo
+del lunes al miércoles
+del martes al jueves
+de 3 a 5 mañana
+de 9 a 11 el viernes
+entre las 2 y las 4 el lunes
+del 15 al 20 de diciembre

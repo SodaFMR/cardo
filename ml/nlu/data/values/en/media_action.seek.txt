@@ -1,0 +1,31 @@
+# media_action.seek (EN)
+skip
+skip
+skip forward
+skip ahead
+skip back
+fast forward
+fast forward
+rewind
+rewind
+jump back
+jump forward
+jump ahead
+back
+forward
+skip
+rewind
+fast forward
+skip back
+skip ahead
+rewind
+skip forward
+rewind
+skip back
+jump forward
+fast forward
+rewind
+skip
+jump back
+rewind
+skip ahead

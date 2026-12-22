@@ -1,0 +1,123 @@
+do not disturb
+do not disturb please
+turn do not disturb {on_off.particle}
+turn {on_off.particle} do not disturb
+switch do not disturb {on_off.particle}
+switch {on_off.particle} do not disturb
+set do not disturb {on_off.particle}
+put do not disturb {on_off.particle}
+{on_off.verb} do not disturb
+{on_off.verb} do not disturb please
+can you {on_off.verb} do not disturb
+could you turn {on_off.particle} do not disturb
+can you turn do not disturb {on_off.particle}
+please turn {on_off.particle} do not disturb
+please {on_off.verb} do not disturb
+hey turn {on_off.particle} do not disturb
+turn {on_off.particle} do not disturb for {duration}
+turn {on_off.particle} do not disturb until {datetime.bare}
+do not disturb for {duration}
+do not disturb until {datetime.bare}
+do not disturb {on_off.particle}
+do not disturb {on_off.particle} for {duration}
+do not disturb {on_off.particle} until {datetime.bare}
+{on_off.verb} do not disturb for {duration}
+{on_off.verb} do not disturb until {datetime.bare}
+don't disturb
+don't disturb please
+turn don't disturb {on_off.particle}
+turn {on_off.particle} don't disturb
+switch don't disturb {on_off.particle}
+switch {on_off.particle} don't disturb
+set don't disturb {on_off.particle}
+put don't disturb {on_off.particle}
+{on_off.verb} don't disturb
+{on_off.verb} don't disturb please
+can you {on_off.verb} don't disturb
+could you turn {on_off.particle} don't disturb
+can you turn don't disturb {on_off.particle}
+please turn {on_off.particle} don't disturb
+please {on_off.verb} don't disturb
+hey turn {on_off.particle} don't disturb
+turn {on_off.particle} don't disturb for {duration}
+turn {on_off.particle} don't disturb until {datetime.bare}
+don't disturb for {duration}
+don't disturb until {datetime.bare}
+don't disturb {on_off.particle}
+don't disturb {on_off.particle} for {duration}
+don't disturb {on_off.particle} until {datetime.bare}
+{on_off.verb} don't disturb for {duration}
+{on_off.verb} don't disturb until {datetime.bare}
+dnd
+dnd please
+turn dnd {on_off.particle}
+turn {on_off.particle} dnd
+switch dnd {on_off.particle}
+switch {on_off.particle} dnd
+set dnd {on_off.particle}
+put dnd {on_off.particle}
+{on_off.verb} dnd
+{on_off.verb} dnd please
+can you {on_off.verb} dnd
+could you turn {on_off.particle} dnd
+can you turn dnd {on_off.particle}
+please turn {on_off.particle} dnd
+please {on_off.verb} dnd
+hey turn {on_off.particle} dnd
+turn {on_off.particle} dnd for {duration}
+turn {on_off.particle} dnd until {datetime.bare}
+dnd for {duration}
+dnd until {datetime.bare}
+dnd {on_off.particle}
+dnd {on_off.particle} for {duration}
+dnd {on_off.particle} until {datetime.bare}
+{on_off.verb} dnd for {duration}
+{on_off.verb} dnd until {datetime.bare}
+i don't want to be disturbed
+i don't want to be disturbed for {duration}
+i don't want to be disturbed until {datetime.bare}
+don't disturb me for {duration}
+don't disturb me until {datetime.bare}
+do not disturb me for {duration}
+do not disturb me until {datetime.bare}
+i'm going to sleep turn {on_off.particle} do not disturb
+i'm in a meeting turn {on_off.particle} do not disturb for {duration}
+i'm in a meeting do not disturb until {datetime.bare}
+no interruptions for {duration}
+no interruptions until {datetime.bare}
+i need some quiet turn {on_off.particle} do not disturb
+i need to focus do not disturb for {duration}
+i need to focus put the phone on do not disturb for {duration}
+put my phone on do not disturb
+put my phone on do not disturb for {duration}
+put my phone on do not disturb until {datetime.bare}
+put the phone in do not disturb mode
+put the phone in do not disturb mode for {duration}
+set my phone to do not disturb
+set my phone to do not disturb until {datetime.bare}
+switch my phone to do not disturb
+go into do not disturb mode
+go into do not disturb for {duration}
+go to do not disturb until {datetime.bare}
+do not disturb mode {on_off.particle}
+dnd mode {on_off.particle}
+dnd mode for {duration}
+do not disturb mode for {duration}
+do not disturb mode until {datetime.bare}
+{on_off.verb} do not disturb mode
+{on_off.verb} do not disturb mode for {duration}
+turn {on_off.particle} do not disturb mode
+turn {on_off.particle} do not disturb mode until {datetime.bare}
+can you turn {on_off.particle} do not disturb mode
+could you {on_off.verb} do not disturb mode please
+for {duration} do not disturb
+until {datetime.bare} do not disturb
+do not disturb {on_off.particle} please
+# date ranges, self-corrections, regional
+do not disturb {datetime.range}
+{on_off.verb} do not disturb {datetime.range}
+turn {on_off.particle} do not disturb {datetime.range}
+# long preambles
+okay so I've got a really busy week and I keep forgetting things so can you turn {on_off.particle} do not disturb {datetime.range}
+ok so I was thinking about it and honestly I just need you to turn {on_off.particle} do not disturb mode
+hey so um I know this is probably a silly thing to ask but could you please turn {on_off.particle} don't disturb until {datetime.bare}

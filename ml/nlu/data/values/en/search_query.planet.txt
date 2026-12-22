@@ -1,0 +1,23 @@
+# search_query.planet (EN)
+Mars
+Jupiter
+Saturn
+Venus
+Mercury
+Neptune
+Uranus
+Pluto
+Mars
+Jupiter
+Saturn
+Venus
+Europa
+Titan
+Andromeda
+Halley's comet
+Proxima Centauri
+Betelgeuse
+Sirius
+Io
+Ganymede
+Ceres

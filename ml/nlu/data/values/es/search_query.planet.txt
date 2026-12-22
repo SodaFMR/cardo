@@ -1,0 +1,31 @@
+# search_query.planet (ES)
+Marte
+Júpiter
+Saturno
+Venus
+Mercurio
+Neptuno
+Urano
+Plutón
+Marte
+Júpiter
+Saturno
+Venus
+Titán
+Europa
+Marte
+Neptuno
+Mercurio
+Urano
+Ceres
+Ganímedes
+Ío
+Encélado
+Próxima Centauri
+Andrómeda
+Betelgeuse
+Sirio
+Marte
+Saturno
+Júpiter
+Plutón

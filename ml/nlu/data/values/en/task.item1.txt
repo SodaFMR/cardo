@@ -1,0 +1,31 @@
+# task.item1 (EN)
+butter
+cheese
+salt
+pasta
+rice
+onions
+tomatoes
+bananas
+sugar
+coffee
+tea
+honey
+yogurt
+ham
+chicken
+flour
+olive oil
+garlic
+lemons
+soap
+shampoo
+batteries
+cereal
+jam
+orange juice
+napkins
+tuna
+beans
+carrots
+water

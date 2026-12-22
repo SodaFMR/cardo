@@ -1,0 +1,91 @@
+hoy
+mañana
+pasado mañana
+esta noche
+este fin de semana
+el fin de semana
+la semana que viene
+la próxima semana
+esta semana
+el próximo mes
+el mes que viene
+la semana próxima
+el lunes
+el martes
+el miércoles
+el jueves
+el viernes
+el sábado
+el domingo
+este lunes
+este martes
+este miércoles
+este jueves
+este viernes
+este sábado
+este domingo
+el próximo lunes
+el próximo martes
+el próximo miércoles
+el próximo jueves
+el próximo viernes
+el próximo sábado
+el próximo domingo
+el lunes que viene
+el martes que viene
+el miércoles que viene
+el jueves que viene
+el viernes que viene
+el sábado que viene
+el domingo que viene
+el día 1
+el día 2
+el día 3
+el día 5
+el día 8
+el día 10
+el día 12
+el día 15
+el día 18
+el día 20
+el día 25
+el día 28
+el día 30
+el 3
+el 5
+el 10
+el 15
+el 20
+el 22
+el 25
+el 28
+el 3 de noviembre
+el 15 de noviembre
+el 20 de noviembre
+el 1 de diciembre
+el 15 de diciembre
+el 24 de diciembre
+el 31 de diciembre
+el 5 de enero
+el 14 de febrero
+el 8 de marzo
+el 2 de abril
+el 10 de mayo
+el 21 de junio
+el 4 de julio
+el 19 de agosto
+el 30 de septiembre
+el 12 de octubre
+el 30 de noviembre
+el quince de noviembre
+el tres de diciembre
+el veinticuatro de diciembre
+el veinte de enero
+el ocho de marzo
+el diez de mayo
+el doce de octubre
+el catorce de febrero
+el día 15 de noviembre
+el día 3 de diciembre
+el primero de diciembre
+el día de navidad

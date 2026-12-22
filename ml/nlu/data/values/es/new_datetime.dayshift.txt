@@ -1,0 +1,31 @@
+# new_datetime.dayshift (ES)
+un día
+dos días
+una semana
+un mes
+una hora
+media hora
+dos horas
+15 minutos
+quince días
+un día más tarde
+una semana más tarde
+dos días más tarde
+un día antes
+una hora antes
+una hora más tarde
+media hora más tarde
+dos semanas
+unos días
+tres días
+un cuarto de hora
+10 minutos
+una semana antes
+una hora después
+media hora antes
+45 minutos
+un par de días
+un par de horas
+diez minutos más tarde
+dos horas antes
+un mes más tarde

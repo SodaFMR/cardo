@@ -1,0 +1,251 @@
+# cardo.cancel (es)
+cancela
+cancela eso
+cancelar
+cancélalo
+cancela todo
+cancela la petición
+cancela la orden
+cancela, por favor
+por favor cancela
+cancela eso por favor
+déjalo
+déjalo así
+déjalo, no importa
+déjalo, gracias
+déjalo estar
+déjalo ya
+dejalo
+dejalo así
+olvídalo
+olvídalo, no importa
+olvídalo, gracias
+olvida eso
+olvídate
+olvídate de eso
+olvida lo que dije
+olvida lo que te pedí
+olvídate del asunto
+olvidalo
+no, olvídalo
+no, déjalo
+no, cancela
+no, cancela eso
+no, déjalo, gracias
+no importa
+no pasa nada
+no te preocupes
+no te molestes
+no hace falta
+no hace falta, gracias
+no es nada
+nada
+nada, gracias
+nada, déjalo
+nada, olvídalo
+nada, no importa
+nada, olvida
+nada más
+nada más, gracias
+eso es todo
+eso es todo, gracias
+eso es todo por ahora
+es todo
+es todo, gracias
+ya está
+ya está, gracias
+ya está, déjalo
+nada, ya está
+ya no
+ya no quiero
+ya no hace falta
+ya no es necesario
+ya no importa
+ya no, olvídalo
+cambié de opinión
+he cambiado de opinión
+he cambiado de idea
+me lo pensé mejor
+mejor déjalo
+mejor olvídalo
+mejor cancela
+mejor cancélalo
+mejor no hagas nada
+en realidad, déjalo
+en realidad, olvídalo
+en realidad, cancela
+bueno, déjalo
+bueno, olvídalo
+pues déjalo
+pues olvídalo
+pues nada
+da igual
+da igual, déjalo
+da igual, olvídalo
+tira eso
+anula eso
+anula
+anúlalo
+aborta
+abortar
+aborta eso
+borra eso
+borra lo que dije
+ignora eso
+ignóralo
+haz como que no dije nada
+haz como si no hubiera dicho nada
+no he dicho nada
+no dije nada
+espera, cancela
+espera, déjalo
+espera, olvídalo
+espera, no
+perdona, déjalo
+perdona, olvídalo
+perdón, cancela
+perdón, olvídalo
+huy, cancela
+uy, olvídalo
+para
+para ya
+para eso
+para, por favor
+para, gracias
+por favor para
+basta
+basta ya
+ya basta
+suficiente
+es suficiente
+detente
+detente ya
+alto
+cállate
+cállate ya
+cállate, por favor
+chitón
+chist
+# date ranges, self-corrections, regional
+olvidate
+# parar/callar/cancelar coloquial (párale, calla, frena)
+párale
+pará
+pará ya
+detente ahí
+frena
+frena, frena
+quieto
+quieta
+alto ahí
+para, para
+para de hablar
+deja de hablar
+calla
+calla ya
+calla, por favor
+cállese
+cállate un rato
+ya, ya
+ya vale
+vale ya
+vale, para
+venga, para
+no sigas
+corta
+corta ya
+corta el rollo
+basta, por favor
+ya está bien
+ya es suficiente
+suficiente, gracias
+olvida todo
+cancela todo eso
+no, para
+vuelve a dejarlo como antes
+deshaz la última acción
+por favor deshazlo
+déjalo como estaba
+revierte el cambio
+deshaz lo último que has hecho
+puedes deshacer eso
+espera, deshaz eso
+uy, deshazlo
+deshazlo
+deshaz lo que has hecho
+revierte eso
+deshaz lo anterior
+deshaz
+deshacer
+no era eso, deshazlo
+deshaz eso
+vuelve atrás lo que has hecho
+deshaz los cambios
+ponlo como estaba
+deshaz el cambio
+puedes deshacerlo
+sáltate esto
+para todo eso ya
+cancela lo que he dicho da igual
+cancela todo da igual
+cancela lo que he dicho por favor
+olvida esto da igual
+olvida todo eso por favor
+olvida esto
+deja lo que he dicho ya
+para todo ya
+para eso da igual
+cancela lo que he dicho ya
+deja esto ya
+cancela todo eso da igual
+cancela eso ya
+sáltate lo que he dicho da igual
+deja todo por favor
+deja lo que he dicho por favor
+olvida lo que he dicho da igual
+para lo que he dicho da igual
+para lo que he dicho
+deja todo eso ya
+para esto por favor
+sáltate todo ya
+sáltate lo que he dicho
+para lo que he dicho por favor
+deja eso por favor
+deja eso da igual
+deja todo eso por favor
+sáltate lo que he dicho por favor
+olvídalo he cambiado de opinión
+olvídalo no me hace falta
+vale ya no importa
+ya basta ya lo hago yo
+vale ya gracias
+es igual no me hace falta
+ya basta no me hace falta
+ya basta no importa
+ya basta gracias
+vale ya no me hace falta
+es igual ya lo hago yo
+olvídalo ya lo hago yo
+da igual gracias
+da igual ya lo hago yo
+da igual he cambiado de opinión
+es igual gracias
+da igual no me hace falta
+es igual he cambiado de opinión
+estate callado ahora
+chitón por favor
+no hables más cardo
+deja de hablar ahora
+estate callado cardo
+deja de hablar por favor
+calla ya cardo
+chitón cardo
+no hables más
+deja de hablar cardo
+silencio cardo
+silencio ahora
+no quiero nada más
+no hace falta nada
+no necesito nada
+retiro lo dicho
+ya no te necesito

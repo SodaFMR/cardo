@@ -1,0 +1,110 @@
+# stopwatch.start (ES)
+inicia el cronómetro
+inicia cronómetro
+inicia un cronómetro
+empieza el cronómetro
+empieza un cronómetro
+empieza a cronometrar
+empieza a cronometrar ya
+comienza a cronometrar
+comienza el cronómetro
+arranca el cronómetro
+arranca un cronómetro
+pon el cronómetro
+pon un cronómetro
+pon en marcha el cronómetro
+pon a andar el cronómetro
+activa el cronómetro
+enciende el cronómetro
+lanza el cronómetro
+inicia el crono
+pon el crono
+pon un crono
+cronómetro
+cronómetro en marcha
+nuevo cronómetro
+quiero un cronómetro
+necesito un cronómetro
+necesito el cronómetro
+quiero cronometrar
+vamos a cronometrar
+¿puedes iniciar el cronómetro?
+¿puedes poner el cronómetro?
+¿me pones el cronómetro?
+por favor inicia el cronómetro
+inicia el cronómetro por favor
+inicia el cronómetro ya
+inicia el cronómetro ahora
+vuelve a iniciar el cronómetro
+inicia otra vez el cronómetro
+inicia de nuevo el cronómetro
+eh inicia el cronómetro
+oye pon el cronómetro
+pues arranca el cronómetro
+poné el cronómetro
+iniciá el cronómetro
+# iniciar/reanudar el cronómetro en más marcos
+reanuda el cronómetro
+continúa el cronómetro
+sigue con el cronómetro
+quita la pausa del cronómetro
+vuelve a empezar el cronómetro
+empieza el cronómetro de nuevo
+arranca el cronómetro otra vez
+pon en marcha un cronómetro
+echa a andar el cronómetro
+dale al cronómetro
+dale a iniciar en el cronómetro
+inicia el cronómetro desde cero
+cronómetro, empieza
+cronómetro, ya
+abre el cronómetro y empieza
+quiero cronometrarme
+cronométrame
+cronometra esto
+cronometra mi carrera
+cronometra la vuelta
+empieza a cronometrarme
+ponme el cronómetro
+ponme un cronómetro
+activa un cronómetro
+inicia un crono
+arranca el crono
+dale al crono
+reanuda un cronómetro ya
+reinicia mi cronómetro
+reanuda el cronómetro por favor
+empieza un cronómetro ya
+lanza el cronómetro ya
+pon mi cronómetro por favor
+reinicia mi cronómetro ya
+inicia mi cronómetro por favor
+empieza mi cronómetro por favor
+empieza un cronómetro por favor
+lanza el cronómetro desde cero
+lanza un cronómetro por favor
+reinicia el cronómetro desde cero
+arranca mi cronómetro desde cero
+arranca un cronómetro por favor
+cronómetro adelante
+cronómetro venga
+que empiece el cronómetro por favor
+que corra el cronómetro ahora
+haz correr el cronómetro por favor
+que empiece el cronómetro desde cero
+que arranque el cronómetro desde cero
+que corra el cronómetro ya
+que empiece el cronómetro ya
+que arranque el cronómetro ahora
+que corra el cronómetro desde cero
+que corra el cronómetro por favor
+haz correr el cronómetro desde cero
+haz correr el cronómetro ya
+que arranque el cronómetro ya
+que empiece el cronómetro ahora
+que arranque el cronómetro por favor
+haz correr el cronómetro ahora
+vuelve a poner el cronómetro
+mide lo que tardo
+cronométrame la vuelta
+empieza a contar con el cronómetro

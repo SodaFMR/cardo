@@ -1,0 +1,106 @@
+# alarm.next (EN)
+when is my next alarm
+when's my next alarm
+when is the next alarm
+what time is my next alarm
+what's my next alarm
+what is my next alarm
+what time is my alarm
+what time is my alarm set for
+what time is the alarm set for
+what time's my alarm
+what time is the next alarm set
+what time is my first alarm
+when does my alarm go off
+when will my alarm go off
+when is the alarm going off
+when does the alarm ring
+when is the alarm
+next alarm
+next alarm time
+tell me my next alarm
+tell me when my alarm is
+is there an alarm set
+do I have an alarm set
+do I have an alarm
+do I have an alarm on
+do I have any alarms set
+do I have any alarms
+do I have an alarm for tomorrow
+do I have an alarm set for tomorrow morning
+is my alarm on
+is my alarm set
+is my alarm set for tomorrow
+is there an alarm for tomorrow
+did I set an alarm
+did I set my alarm
+have I set an alarm
+have I set an alarm for tomorrow
+check if I have an alarm
+check whether my alarm is on
+how long until my alarm
+how long until my next alarm
+how long until the alarm goes off
+how much time until my alarm
+how many hours until my alarm
+what time do I wake up tomorrow
+what time am I waking up
+what time do I have to get up tomorrow
+when am I waking up tomorrow
+when do I need to get up
+will my alarm go off tomorrow
+what time will the alarm wake me up
+# alarm questions that mention a time (no slots)
+is my alarm set for 6 am
+is my alarm set for seven tomorrow
+is there an alarm at 7:15
+do I have an alarm at 6:45 tomorrow
+do I have an alarm for 5 in the morning
+is the 8 am alarm on
+is my 6 o'clock alarm on
+is my seven thirty alarm still set
+is my alarm for tomorrow set
+is tomorrow's alarm set
+is tomorrow's alarm on
+have I got an alarm for tomorrow morning
+have I got an alarm set for the morning
+is the alarm set for tomorrow morning
+am I set to wake up at 6
+am I going to be woken up at seven
+will I be woken up tomorrow
+will you wake me up tomorrow
+are you waking me up tomorrow
+are you going to wake me at 7
+will the alarm wake me at six fifteen
+what time are you waking me up
+what time will you wake me
+when will you wake me up
+did I set an alarm for 9
+did I remember to set an alarm
+did I remember to set my alarm
+is an alarm set for the weekend
+do I have an alarm on saturday
+do I have alarms on weekdays
+is there an alarm on monday
+any alarms tomorrow
+any alarms set for tonight
+is my early alarm on
+is my wake up alarm set
+is my morning alarm set
+will my 5:30 alarm go off
+is the alarm on for 4 am
+is an alarm set for tomorrow
+was my alarm ready for the morning
+is the alarm active for the morning
+was the alarm active for tomorrow
+is the alarm active for tomorrow
+was the alarm set
+is an alarm on
+is my alarm on for the morning
+was an alarm set for the morning
+was an alarm set for tomorrow
+is my alarm on for tomorrow
+was my alarm active right now
+was the alarm active right now
+is my alarm set for the morning
+was an alarm ready for the morning

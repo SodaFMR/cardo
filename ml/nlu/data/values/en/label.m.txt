@@ -1,0 +1,50 @@
+pasta
+eggs
+tea
+laundry
+gym
+workout
+meeting
+medication
+pills
+oven
+cookies
+bread
+pizza
+rice
+coffee
+nap
+power nap
+study session
+homework
+yoga
+meditation
+school run
+stretching
+lunch
+dinner
+standup
+interview
+flight
+train
+bus
+dryer
+steak
+chicken
+potatoes
+soup
+brownies
+cake
+french press
+tea bags
+parking meter
+car wash
+dentist
+doctor
+class
+practice
+piano practice
+reading
+running
+jog
+walk

@@ -1,0 +1,8 @@
+# quantity.fused_data_b (ES): quantity.fused_data values on side B of the data split; the from/to sides of a template never share a unit.
+2gb
+16gb
+64gb
+256gb
+100kb
+8gb
+1.5gb

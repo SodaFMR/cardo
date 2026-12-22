@@ -1,0 +1,94 @@
+5
+10
+3
+12
+100
+2
+7
+20
+50
+1000
+15
+30
+8
+25
+60
+200
+45
+90
+6
+150
+500
+75
+1
+4
+9
+16
+35
+42
+250
+2.5
+3.5
+0.5
+1.5
+12.5
+7.25
+100.5
+0.75
+18.6
+5.5
+33.3
+six
+five
+ten
+two
+twelve
+fifteen
+twenty
+thirty
+forty
+fifty
+a hundred
+one hundred
+two hundred
+three hundred
+a thousand
+one thousand
+two thousand
+seventy
+eighty
+ninety
+eleven
+nine
+eight
+seven
+four
+three
+twenty five
+thirty five
+forty five
+sixty five
+one hundred and fifty
+two and a half
+three and a half
+one and a half
+five and a half
+ten and a half
+two point five
+three point five
+one point five
+three quarters
+seven point two
+nine point eight
+zero point five
+twenty point five
+half
+a quarter
+a third
+one half
+a half
+1/2
+1/4
+3/4
+3 1/2
+2 1/4

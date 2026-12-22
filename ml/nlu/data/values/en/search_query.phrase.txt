@@ -1,0 +1,100 @@
+# search_query.phrase (EN)
+hello
+good morning
+good night
+good evening
+thank you
+thank you very much
+please
+goodbye
+see you later
+see you tomorrow
+I love you
+I miss you
+excuse me
+sorry
+I'm sorry
+happy birthday
+merry christmas
+happy new year
+good luck
+cheers
+congratulations
+where is the bathroom
+where is the hotel
+where's the nearest hospital
+how much does it cost
+how much is this
+I don't speak english
+do you speak english
+I don't understand
+can you help me
+I need a doctor
+call an ambulance
+I'm lost
+a table for two please
+the check please
+can I have the menu
+I'm vegetarian
+I'm allergic to peanuts
+I have a reservation
+what time does it close
+what time is breakfast
+is it far
+turn left
+go straight ahead
+I would like a coffee
+a beer please
+two tickets please
+one way or return
+what's your name
+my name is Laura
+nice to meet you
+how are you
+I'm fine thanks
+I'm from Spain
+where are you from
+I'm hungry
+I'm thirsty
+I'm tired
+it's delicious
+it's too expensive
+can I pay by card
+do you have wifi
+what's the wifi password
+I've lost my passport
+my luggage hasn't arrived
+the room is dirty
+the air conditioning doesn't work
+I'll be there in ten minutes
+I'm running late
+wait for me
+call me tomorrow
+remind me later
+turn off the alarm
+set a timer
+send me a message
+play some music
+open the door
+close the window
+cat
+dog
+water
+bread
+beautiful
+friend
+love
+train station
+butterfly
+the weather is nice today
+I have a headache
+it hurts here
+I'm looking for a pharmacy
+can you take a photo of us
+when does the next train leave
+is this seat taken
+keep the change
+have a nice day
+get well soon
+I'm just looking
+do you have this in a smaller size

@@ -1,0 +1,38 @@
+# duration.amount (EN)
+5 minutes
+10 minutes
+2 minutes
+one minute
+two minutes
+five minutes
+ten minutes
+3 minutes
+three minutes
+15 minutes
+fifteen minutes
+20 minutes
+30 seconds
+thirty seconds
+a minute
+an hour
+half an hour
+1 minute
+twenty minutes
+45 seconds
+a couple of minutes
+1 hour
+two hours
+30 minutes
+8 minutes
+12 minutes
+five more minutes
+10 more minutes
+two more minutes
+20 seconds
+10 seconds
+a few minutes
+quarter of an hour
+25 minutes
+4 minutes
+90 seconds
+an extra minute

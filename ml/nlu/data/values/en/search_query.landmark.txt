@@ -1,0 +1,37 @@
+# search_query.landmark (EN)
+Eiffel Tower
+Statue of Liberty
+Empire State Building
+Great Wall of China
+Colosseum
+Taj Mahal
+Sagrada Familia
+Big Ben
+Golden Gate Bridge
+Burj Khalifa
+Leaning Tower of Pisa
+Parthenon
+Great Pyramid
+pyramids of Giza
+Sphinx
+Louvre
+Alhambra
+White House
+Buckingham Palace
+Tower Bridge
+Sydney Opera House
+Christ the Redeemer
+Notre Dame cathedral
+Berlin Wall
+Panama Canal
+Channel Tunnel
+Hoover Dam
+Kremlin
+Vatican
+Acropolis
+Brooklyn Bridge
+Stonehenge
+Machu Picchu
+Brandenburg Gate
+Petronas Towers
+Space Needle
