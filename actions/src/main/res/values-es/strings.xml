@@ -3,7 +3,7 @@
     <string name="alarm">Alarma</string>
     <string name="alarm_missed">Alarma perdida a las %1$s</string>
     <string name="timer">Temporizador</string>
-    <string name="timer_done">Tiempo terminado</string>
+    <string name="timer_done">Se acabó el tiempo</string>
     <string name="timer_missed">Un temporizador terminó a las %1$s</string>
     <string name="paused">En pausa, quedan %1$s</string>
     <string name="stopwatch">Cronómetro</string>

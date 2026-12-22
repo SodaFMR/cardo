@@ -1,0 +1,47 @@
+{
+  "_doc": "Bundled third-party components, shown on Settings > About > Open-source licences. Append an object to \"components\" for every new bundled component (libraries, speech and language models). Fields: name (shown as the title), license (SPDX identifier, shown as the subtitle), url (project home page, shown as text), file (name of the full licence text in this folder, read by the licences screen), copyright (optional, one line shown above the text). Several components may share one licence file.",
+  "components": [
+    {
+      "name": "Figtree",
+      "license": "OFL-1.1",
+      "url": "https://github.com/erikdkennedy/figtree",
+      "file": "figtree-OFL.txt",
+      "copyright": "Copyright 2022 The Figtree Project Authors"
+    },
+    {
+      "name": "sherpa-onnx",
+      "license": "Apache-2.0",
+      "url": "https://github.com/k2-fsa/sherpa-onnx",
+      "file": "apache-2.0.txt",
+      "copyright": "Copyright the k2-fsa authors"
+    },
+    {
+      "name": "ONNX Runtime",
+      "license": "MIT",
+      "url": "https://github.com/microsoft/onnxruntime",
+      "file": "mit-onnxruntime.txt",
+      "copyright": "Copyright (c) Microsoft Corporation"
+    },
+    {
+      "name": "AndroidX and Jetpack Compose",
+      "license": "Apache-2.0",
+      "url": "https://developer.android.com/jetpack",
+      "file": "apache-2.0.txt",
+      "copyright": "Copyright The Android Open Source Project"
+    },
+    {
+      "name": "Kotlin standard library and coroutines",
+      "license": "Apache-2.0",
+      "url": "https://kotlinlang.org",
+      "file": "apache-2.0.txt",
+      "copyright": "Copyright JetBrains s.r.o. and Kotlin Programming Language contributors"
+    },
+    {
+      "name": "Material Icons",
+      "license": "Apache-2.0",
+      "url": "https://fonts.google.com/icons",
+      "file": "apache-2.0.txt",
+      "copyright": "Copyright Google LLC (icon shapes copied into the app)"
+    }
+  ]
+}

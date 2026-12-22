@@ -3,7 +3,7 @@
     <string name="alarm">Alarm</string>
     <string name="alarm_missed">Missed alarm at %1$s</string>
     <string name="timer">Timer</string>
-    <string name="timer_done">Time\'s up</string>
+    <string name="timer_done">Time’s up</string>
     <string name="timer_missed">A timer ended at %1$s</string>
     <string name="paused">Paused, %1$s left</string>
     <string name="stopwatch">Stopwatch</string>

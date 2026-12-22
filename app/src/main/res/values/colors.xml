@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- CardoColors.Night, for the launcher icon. -->
+    <color name="night">#0E0B14</color>
+    <!-- The starting window has the background of the first screen: CardoColors.PetalWhite, and Night in the dark. -->
+    <color name="starting_window">#F6F2FB</color>
+</resources>

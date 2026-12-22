@@ -1,0 +1,597 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cardo</string>
+
+    <!-- Assistant panel: controls -->
+    <string name="panel_type_to_cardo">Type to Cardo</string>
+    <string name="panel_close">Close</string>
+    <string name="panel_dismiss">Dismiss Cardo</string>
+    <string name="panel_type_hint">Ask Cardo…</string>
+    <string name="panel_send_typed">Send to Cardo</string>
+
+    <!-- Assistant panel: status lines shown when there is nothing else to read -->
+    <string name="panel_listening">Listening…</string>
+    <string name="panel_thinking">Thinking…</string>
+    <string name="panel_error">Something went wrong. Try again?</string>
+
+    <!-- Assistant panel: action buttons -->
+    <string name="action_yes">Yes</string>
+    <string name="action_send">Send</string>
+    <string name="action_call">Call</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_allow_in_settings">Allow in Settings</string>
+    <string name="action_unlock">Unlock</string>
+    <string name="action_type">Type</string>
+
+    <!-- Cards: titles -->
+    <string name="card_timer">Timer</string>
+    <string name="card_alarm">Alarm</string>
+    <string name="card_messages">Messages</string>
+    <string name="card_reminders">Reminders</string>
+    <string name="card_reminder">Reminder</string>
+    <string name="card_calls">Recent calls</string>
+    <string name="card_note">Note</string>
+    <string name="card_note_saved">Saved</string>
+    <string name="card_calculator">Calculator</string>
+    <string name="card_choose">Choose one</string>
+    <string name="card_timers">Timers</string>
+    <string name="card_alarms">Alarms</string>
+    <string name="card_currency">Currency</string>
+
+    <!-- Cards: content -->
+    <string name="card_more">+%1$d more</string>
+    <string name="card_timer_ends">Ends at %1$s</string>
+    <string name="card_timer_description">Timer, %1$s left</string>
+    <string name="card_timer_done">Time’s up</string>
+    <string name="card_every_day">Every day</string>
+    <string name="card_weekdays">Weekdays</string>
+    <string name="card_weekends">Weekends</string>
+    <string name="card_no_number">No number saved</string>
+    <string name="card_message_to">To %1$s</string>
+    <string name="card_show_more">Show more</string>
+    <string name="card_show_less">Show less</string>
+    <string name="card_show_more_description">Show the whole message</string>
+    <string name="card_show_less_description">Collapse the message</string>
+    <string name="card_no_messages">No new messages</string>
+    <string name="card_no_events">Nothing on your calendar</string>
+    <string name="card_no_reminders">No reminders</string>
+    <string name="card_no_calls">No recent calls</string>
+    <string name="card_all_day">All day</string>
+    <string name="card_missed">Missed</string>
+    <string name="card_repeats">Repeats</string>
+    <string name="card_opening">Opening %1$s…</string>
+    <string name="card_option_description">Option %1$d: %2$s</string>
+    <string name="card_no_timers">No timers running</string>
+    <string name="card_timer_paused">Paused</string>
+    <string name="card_timer_row_description">%1$s, %2$s left</string>
+    <string name="card_no_alarms">No alarms set</string>
+    <string name="card_alarm_off">Off</string>
+    <string name="card_message_code">A verification code. Cardo does not show it.</string>
+    <string name="card_reminder_no_time">No time set</string>
+    <string name="card_weather_rain">%1$d%% rain</string>
+    <string name="card_weather_range">%1$s to %2$s</string>
+    <string name="degrees">%1$d°</string>
+    <string name="sky_clear">Clear</string>
+    <string name="sky_partly_cloudy">Partly cloudy</string>
+    <string name="sky_cloudy">Cloudy</string>
+    <string name="sky_fog">Fog</string>
+    <string name="sky_drizzle">Drizzle</string>
+    <string name="sky_rain">Rain</string>
+    <string name="sky_snow">Snow</string>
+    <string name="sky_thunder">Thunderstorm</string>
+
+    <!-- Cards: where an online answer comes from. The names are not translated. -->
+    <string name="credit_weather">Weather data by Open-Meteo</string>
+    <string name="credit_fact">From Wikipedia and Wikidata</string>
+    <string name="credit_rates">European Central Bank rates, %1$s</string>
+    <string name="credit_open">Open the source</string>
+
+    <!-- Messaging apps without a brand name of their own -->
+    <string name="app_sms">SMS</string>
+    <string name="app_any">Messages</string>
+    <string name="app_email">Email</string>
+
+    <!-- Phone number labels -->
+    <string name="number_mobile">Mobile</string>
+    <string name="number_home">Home</string>
+    <string name="number_work">Work</string>
+    <string name="number_other">Other</string>
+
+    <!-- Dates and durations -->
+    <string name="day_today">Today</string>
+    <string name="day_tomorrow">Tomorrow</string>
+    <string name="day_yesterday">Yesterday</string>
+    <string name="day_time">%1$s, %2$s</string>
+    <string name="time_range">%1$s – %2$s</string>
+    <string name="relative_in">in %1$s</string>
+    <string name="relative_ago">%1$s ago</string>
+    <string name="relative_now">now</string>
+    <string name="duration_s">%1$d s</string>
+    <string name="duration_min">%1$d min</string>
+    <string name="duration_h">%1$d h</string>
+    <string name="duration_h_min">%1$d h %2$d min</string>
+    <string name="list_separator">", "</string>
+
+    <!-- The wake phrase and the two languages, each written in its own language in both files -->
+    <string name="quoted">“%1$s”</string>
+    <string name="wake_phrase">Hey Cardo</string>
+    <string name="wake_word_bare">Cardo</string>
+    <string name="language_en">English</string>
+    <string name="language_es">Español</string>
+
+    <!-- What may leave the phone, as a badge on Home, Settings and Privacy -->
+    <string name="badge_no_internet">No internet permission</string>
+    <string name="badge_offline">Offline</string>
+    <string name="badge_online">Online answers</string>
+    <string name="badge_your_ai">Your AI</string>
+    <string name="badge_open">See what Cardo sends</string>
+
+    <!-- Onboarding: chrome -->
+    <string name="onboarding_step_of">Step %1$d of %2$d</string>
+
+    <!-- Home: what listening is really doing (the row is a switch) -->
+    <string name="home_talk">Talk to Cardo</string>
+    <string name="home_listening_title">Listening for “%1$s”</string>
+    <string name="home_listening_always">The audio stays on this phone</string>
+    <string name="home_listening_screen_on_or_charging">While the screen is on or the phone is charging</string>
+    <string name="home_listening_charging_only">Only while the phone is charging</string>
+    <string name="home_paused_title">Listening paused</string>
+    <string name="home_paused_charger">Cardo listens again when the phone is charging</string>
+    <string name="home_paused_screen">Cardo listens again with the screen on or the phone charging</string>
+    <string name="home_paused_battery">Battery below 10%. Cardo listens again when you charge the phone.</string>
+    <string name="home_paused_call">During the call</string>
+    <string name="home_paused_busy">Another app is using the microphone</string>
+    <string name="home_off_title">Listening is off</string>
+    <string name="home_off_body">Turn it on to wake Cardo with your voice</string>
+    <string name="home_needs_mic_title">Cardo can’t hear you</string>
+    <string name="home_needs_mic_body">Allow the microphone to wake it with your voice</string>
+    <string name="home_needs_mic_action">Allow the microphone</string>
+    <string name="home_not_running_title">Not listening</string>
+    <string name="home_not_running_body">Voice wake is not running. Hold the assistant button or type instead.</string>
+    <string name="onboarding_back">Back</string>
+    <string name="onboarding_continue">Continue</string>
+    <string name="onboarding_get_started">Get started</string>
+
+    <!-- Onboarding 1: welcome -->
+    <string name="onboarding_welcome_title">Meet Cardo</string>
+    <string name="onboarding_welcome_body">A voice assistant that hears, thinks and answers on this phone.</string>
+    <string name="onboarding_welcome_note">Setup takes about two minutes.</string>
+    <string name="onboarding_abilities_title">What Cardo can do</string>
+    <string name="ability_calls">Calls and messages</string>
+    <string name="ability_calls_example">Call Ana on speaker</string>
+    <string name="ability_clock">Alarms and timers</string>
+    <string name="ability_clock_example">Set a timer for ten minutes</string>
+    <string name="ability_reminders">Reminders and notes</string>
+    <string name="ability_reminders_example">Remind me to call the dentist at nine</string>
+    <string name="ability_calendar">Calendar</string>
+    <string name="ability_calendar_example">What do I have today?</string>
+    <string name="ability_phone">The phone and its apps</string>
+    <string name="ability_phone_example">Turn on the torch</string>
+    <string name="ability_answers">Answers</string>
+    <string name="ability_answers_example">What’s the weather in Madrid?</string>
+    <string name="ability_sums">Sums and conversions</string>
+    <string name="ability_sums_example">What’s 15% of 84.50?</string>
+    <string name="onboarding_mode_title">Choose what leaves the phone</string>
+    <string name="onboarding_mode_body">You can change it at any time in Settings.</string>
+    <string name="onboarding_mode_later">Decide later</string>
+    <string name="mode_offline">Offline</string>
+    <string name="mode_offline_body">Cardo does not use the internet.</string>
+    <string name="mode_offline_detail">Calls, messages, alarms, reminders, notes and the phone’s own settings work without it.</string>
+    <string name="mode_online">Online answers</string>
+    <string name="mode_online_body">Weather, facts and exchange rates.</string>
+    <string name="mode_online_detail">Cardo sends the city or the topic you ask about to Open-Meteo, Wikipedia, Wikidata and the European Central Bank. It does not send your voice, your contacts or your messages.</string>
+    <string name="mode_your_ai">Your AI</string>
+    <string name="mode_your_ai_body">Online answers, and your AI for the rest.</string>
+    <string name="mode_your_ai_detail">When Cardo has no answer of its own, it sends the text of your question to the AI service you connect with your own key.</string>
+    <string name="onboarding_offline_title">This is Cardo Offline</string>
+    <string name="onboarding_offline_body">This version has no internet permission, so Android stops it from sending anything. Calls, messages, alarms, reminders and notes work the same.</string>
+
+    <!-- Onboarding 2: privacy -->
+
+    <!-- Onboarding 3: microphone -->
+    <string name="onboarding_mic_title">Let Cardo hear you</string>
+    <string name="onboarding_mic_body">Cardo listens for its name on this phone. It does not save the audio.</string>
+    <string name="onboarding_mic_card">Microphone</string>
+    <string name="onboarding_mic_needed">Needed to hear you</string>
+    <string name="onboarding_mic_allowed">Allowed</string>
+    <string name="onboarding_mic_allow">Allow microphone</string>
+    <string name="onboarding_mic_denied">Not allowed. You can still type to Cardo.</string>
+
+    <!-- Onboarding 4: digital assistant -->
+    <string name="onboarding_assistant_title">Make Cardo your assistant</string>
+    <string name="onboarding_assistant_body">Then the phone’s assistant shortcut, such as holding the power or home button, opens Cardo.</string>
+    <string name="onboarding_wake_title">Wake Cardo with your voice</string>
+    <string name="onboarding_wake_body">Say “%1$s”, then what you need. To hear you with the screen off, Android has to let Cardo run in the background.</string>
+    <string name="onboarding_assistant_path">Settings › Default apps › Digital assistant app</string>
+    <string name="onboarding_assistant_choose">Choose Cardo here</string>
+    <string name="onboarding_assistant_selected">Selected</string>
+    <string name="onboarding_assistant_open">Open Settings</string>
+
+    <!-- Onboarding 5: battery -->
+    <string name="onboarding_battery_card">Battery use</string>
+    <string name="onboarding_battery_restricted">May pause in the background</string>
+    <string name="onboarding_battery_unrestricted">Unrestricted</string>
+    <string name="onboarding_battery_open">Open battery settings</string>
+    <string name="onboarding_battery_guide">On your %1$s</string>
+    <string name="onboarding_battery_guide_other">On most phones</string>
+    <string name="onboarding_battery_pixel">Pixel</string>
+    <string name="brand_xiaomi">Xiaomi</string>
+    <string name="brand_redmi">Redmi</string>
+    <string name="brand_poco">POCO</string>
+    <string name="brand_samsung">Samsung</string>
+    <string name="onboarding_battery_step">Step %1$d</string>
+    <string name="onboarding_battery_xiaomi_autostart">Turn on Autostart</string>
+    <string name="onboarding_battery_xiaomi_autostart_path">Settings › Apps › Manage apps › Cardo › Autostart</string>
+    <string name="onboarding_battery_xiaomi_saver">Set Battery saver to No restrictions</string>
+    <string name="onboarding_battery_xiaomi_saver_path">Settings › Apps › Manage apps › Cardo › Battery saver</string>
+    <string name="onboarding_battery_samsung_unrestricted">Set battery to Unrestricted</string>
+    <string name="onboarding_battery_samsung_unrestricted_path">Settings › Apps › Cardo › Battery</string>
+    <string name="onboarding_battery_samsung_never_sleeping">Add Cardo to Never sleeping apps</string>
+    <string name="onboarding_battery_samsung_never_sleeping_path">Settings › Battery › Background usage limits</string>
+    <string name="onboarding_battery_pixel_unrestricted">Set app battery usage to Unrestricted</string>
+    <string name="onboarding_battery_pixel_unrestricted_path">Settings › Apps › Cardo › App battery usage</string>
+    <string name="onboarding_battery_other_unrestricted">Set battery to Unrestricted</string>
+    <string name="onboarding_battery_other_unrestricted_path">Settings › Apps › Cardo › Battery</string>
+    <string name="onboarding_battery_other_autostart">Let Cardo start on its own</string>
+    <string name="onboarding_battery_other_autostart_path">If there is an Autostart or App launch setting, turn it on too</string>
+
+    <!-- Onboarding: optional permissions and the last step -->
+    <string name="onboarding_permissions_title">A few permissions</string>
+    <string name="onboarding_permissions_body">Each one is optional. Cardo asks for the others the first time they are needed.</string>
+    <string name="onboarding_permission_allow">Allow</string>
+    <string name="onboarding_permission_allowed">Allowed</string>
+    <string name="onboarding_permission_allow_description">Allow %1$s</string>
+    <string name="onboarding_done_title">Cardo is ready</string>
+    <string name="onboarding_done_body">Try it now. Say:</string>
+    <string name="onboarding_done_example">%1$s, set a timer for ten minutes</string>
+    <string name="onboarding_done_no_mic">Open Cardo and type, or hold the phone’s assistant button.</string>
+    <string name="onboarding_done_typed">Set a timer for ten minutes</string>
+    <string name="onboarding_done_finish">Start using Cardo</string>
+
+    <!-- Voice step: five phrases that teach Cardo the owner’s voice -->
+    <string name="voice_title">Teach Cardo your voice</string>
+    <string name="voice_intro_body">Say five short phrases. After that, Cardo answers “%1$s” when it recognises your voice.</string>
+    <string name="voice_intro_privacy">The audio is not kept. The voiceprint stays encrypted on this phone, and you can delete it in Settings.</string>
+    <string name="voice_start">Start</string>
+    <string name="voice_not_now">Not now</string>
+    <string name="voice_try_again">Try again</string>
+    <string name="voice_progress">Phrase %1$d of %2$d</string>
+    <string name="voice_listening">Listening</string>
+    <string name="voice_accepted">Got it</string>
+    <string name="voice_saving">Saving your voiceprint</string>
+    <string name="voice_problem_quiet">Too quiet</string>
+    <string name="voice_hint_quiet">Speak a little louder, or hold the phone closer.</string>
+    <string name="voice_problem_noisy">Too much noise</string>
+    <string name="voice_hint_noisy">Try again somewhere quieter.</string>
+    <string name="voice_problem_loud">Too loud</string>
+    <string name="voice_hint_loud">Move the phone a little further away.</string>
+    <string name="voice_problem_short">Too short</string>
+    <string name="voice_hint_short">Say the whole phrase.</string>
+    <string name="voice_problem_phrase">That was a different phrase</string>
+    <string name="voice_hint_phrase">Say it as it is written.</string>
+    <string name="voice_problem_voice">That sounded different</string>
+    <string name="voice_hint_voice">Say it again in your usual voice.</string>
+    <string name="voice_problem_mic">The microphone is not available</string>
+    <string name="voice_hint_mic">Close the app that is using it, or allow the microphone for Cardo.</string>
+    <string name="voice_skip_hint">You can leave it for later and set it up in Settings.</string>
+    <string name="voice_done_title">Cardo knows your voice</string>
+    <string name="voice_done_body">It answers “%1$s” when it recognises you. You can repeat or delete this in Settings.</string>
+    <string name="voice_failed_title">The voiceprint was not saved</string>
+    <string name="voice_failed_body">Nothing was kept. Try again, or set it up later in Settings.</string>
+    <string name="voice_done">Done</string>
+    <string-array name="voice_phrases">
+        <item>Hey Cardo</item>
+        <item>Hey Cardo</item>
+        <item>Hey Cardo, what time is it?</item>
+        <item>Hey Cardo, set a timer for ten minutes</item>
+        <item>Hey Cardo, call home</item>
+    </string-array>
+
+    <!-- Onboarding 6: try it -->
+
+    <!-- Home: listening status (the row is a switch) -->
+
+    <!-- Home: shown while Cardo is not the default digital assistant -->
+    <string name="home_assistant_banner_title">Make Cardo your assistant</string>
+    <string name="home_assistant_banner_body">The phone’s assistant shortcut does not open Cardo yet.</string>
+    <string name="home_assistant_banner_action">Set up</string>
+
+    <!-- Home: “Try saying…” examples (the list itself is in try_saying.xml) -->
+    <string name="home_try_saying">Try saying</string>
+    <string name="home_try_next">Show another example</string>
+
+    <!-- Home: shortcuts -->
+    <string name="home_reminders">Reminders</string>
+    <plurals name="home_reminders_upcoming">
+        <item quantity="one">%d upcoming</item>
+        <item quantity="other">%d upcoming</item>
+    </plurals>
+    <string name="home_reminders_none">Nothing coming up</string>
+    <string name="home_clock">Alarms and timers</string>
+    <string name="home_clock_none">Nothing set</string>
+    <string name="home_clock_next">Next alarm %1$s</string>
+    <plurals name="home_clock_timers">
+        <item quantity="one">%d timer running</item>
+        <item quantity="other">%d timers running</item>
+    </plurals>
+    <string name="home_notes_body">What you asked Cardo to write down</string>
+    <string name="home_settings_body">Language, voice, mode and privacy</string>
+    <string name="home_notes">Notes</string>
+    <string name="home_settings">Settings</string>
+
+    <!-- App screens: shared -->
+    <string name="nav_back">Back</string>
+    <string name="action_undo">Undo</string>
+
+    <!-- Settings: sections -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_group_talking">Talking to Cardo</string>
+    <string name="settings_group_answers">Answers</string>
+    <string name="settings_group_phone">On this phone</string>
+    <string name="settings_wake_title">Wake phrase</string>
+    <string name="settings_my_voice_title">My voice</string>
+    <string name="settings_speech_title">Voice and sounds</string>
+    <string name="settings_mode_title">Mode</string>
+    <string name="settings_places_title">Places</string>
+    <string name="settings_places_body">Home city, home and work</string>
+    <string name="settings_services_title">Apps and services</string>
+    <string name="settings_services_body">Search, music and calendar</string>
+    <string name="settings_messages_body">Reading aloud and sending</string>
+    <string name="settings_lock_summary">What Cardo may do while the phone is locked</string>
+    <string name="settings_data_title">History and data</string>
+    <string name="settings_data_body">What Cardo keeps, and how to erase it</string>
+    <string name="settings_privacy_body">What Cardo can access and what it sends</string>
+    <string name="settings_not_set">Not set up</string>
+    <string name="settings_language_title">Language</string>
+    <string name="settings_language_note">The wake phrase, Cardo’s voice and the voice step change with the language.</string>
+    <string name="settings_language_dialog_title">Change to English?</string>
+    <string name="settings_language_dialog_body">Cardo will listen for “Hey Cardo” and speak English. If you taught it your voice, it will ask you to say the phrases again.</string>
+    <string name="settings_language_dialog_confirm">Change</string>
+    <string name="settings_lock_title">Lock screen</string>
+    <string name="settings_messages_title">Messages</string>
+    <string name="settings_privacy_title">Privacy</string>
+    <string name="settings_about_title">About</string>
+
+    <!-- Settings: wake word -->
+    <string name="settings_listening_mode">When to listen</string>
+    <string name="settings_bare_wake">Also wake with “Cardo”</string>
+    <string name="settings_bare_wake_body">It is shorter to say, and Cardo may wake by mistake more often.</string>
+    <string name="settings_only_my_voice">Only answer my voice</string>
+    <string name="settings_only_my_voice_body">Cardo opens when it recognises the voice it learned.</string>
+    <string name="settings_only_my_voice_needs">Teach Cardo your voice first</string>
+    <string name="settings_voice_known">Cardo knows your voice</string>
+    <string name="settings_voice_teach">Teach my voice</string>
+    <string name="settings_voice_teach_body">Five short phrases</string>
+    <string name="settings_voice_repeat">Repeat the voice step</string>
+    <string name="settings_voice_repeat_body">Replaces the voiceprint with a new one</string>
+    <string name="settings_voice_delete">Delete my voiceprint</string>
+    <string name="settings_voice_delete_body">Cardo then answers any voice</string>
+    <string name="settings_voice_delete_dialog_title">Delete your voiceprint?</string>
+    <string name="settings_voice_delete_dialog_body">Cardo will answer “%1$s” from any voice until you teach it yours again.</string>
+    <string name="settings_voice_delete_dialog_confirm">Delete</string>
+    <string name="settings_voice_note">The voiceprint is stored encrypted on this phone and the audio is not kept. A recording or a very similar voice can still pass, so the lock screen rules still apply.</string>
+    <string name="settings_voice">Voice</string>
+    <string name="settings_mode_always">Always</string>
+    <string name="settings_mode_screen_on_or_charging">Screen on or charging</string>
+    <string name="settings_mode_charging_only">Charging only</string>
+    <string name="settings_mode_off">Off</string>
+    <string name="settings_mode_off_body">Open Cardo from the app or the assistant shortcut</string>
+    <string name="settings_sensitivity">Sensitivity</string>
+    <string name="settings_sensitivity_body">Higher hears you from farther away, and may wake by mistake.</string>
+    <string name="settings_sensitivity_low">Low</string>
+    <string name="settings_sensitivity_normal">Normal</string>
+    <string name="settings_sensitivity_high">High</string>
+
+    <!-- Settings: language (the language names are written in their own language in every locale) -->
+
+    <!-- Settings: voice -->
+    <string name="settings_voice_default">Default</string>
+    <string name="settings_speech_rate">Speaking speed</string>
+    <string name="settings_speech_rate_value">%1$s×</string>
+    <string name="settings_speech_slower">Slower</string>
+    <string name="settings_speech_faster">Faster</string>
+    <string name="settings_feedback">Spoken answers</string>
+    <string name="settings_feedback_body">Automatic speaks the answer when you asked by voice.</string>
+    <string name="settings_feedback_automatic">Automatic</string>
+    <string name="settings_feedback_always">Always</string>
+    <string name="settings_feedback_never">Never</string>
+
+    <!-- Settings: lock screen -->
+    <string name="settings_lock_body">What Cardo may do while the phone is locked. Allow does it. Confirm asks first. Unlock waits for your fingerprint or PIN.</string>
+    <string name="settings_lock_calls">Calls</string>
+    <string name="settings_lock_messages">Messages</string>
+    <string name="settings_lock_calendar">Calendar</string>
+    <string name="settings_lock_reminders_notes">Reminders and notes</string>
+    <string name="settings_lock_apps">Apps</string>
+    <string name="settings_lock_allow">Allow</string>
+    <string name="settings_lock_confirm">Confirm</string>
+    <string name="settings_lock_unlock">Unlock</string>
+
+    <!-- Settings: messages and calendar -->
+    <string name="settings_notification_access">Notification access</string>
+    <string name="settings_notification_access_body">Lets Cardo read new messages to you and reply. They stay in memory only.</string>
+    <string name="settings_access_allowed">Allowed</string>
+    <string name="settings_access_not_allowed">Not allowed</string>
+    <string name="settings_access_allow">Allow</string>
+    <string name="settings_read_messages">Read messages aloud</string>
+    <string name="settings_read_messages_body">Cardo reads new messages when you ask.</string>
+    <string name="settings_read_messages_needs_access">Allow notification access first</string>
+    <string name="settings_calendar_access">Calendar access</string>
+    <string name="settings_calendar_access_body">Needed to add and read your events</string>
+    <string name="settings_calendar_target">Add events to</string>
+    <string name="settings_calendar_choose">Choose a calendar</string>
+    <string name="settings_calendar_none">No calendars on this phone</string>
+    <string name="settings_home_city">Home city</string>
+    <string name="settings_home_city_body">For the weather</string>
+    <string name="settings_home_address">Home address</string>
+    <string name="settings_home_address_body">For directions home</string>
+    <string name="settings_work_address">Work address</string>
+    <string name="settings_work_address_body">For directions to work</string>
+    <string name="settings_places_note">They stay on this phone. To look up the weather Cardo sends the city and not the addresses. When you ask for directions, it passes the address to your maps app.</string>
+    <string name="settings_place_remove">Remove</string>
+    <string name="settings_place_too_long">At most %1$d characters</string>
+    <string name="settings_search_engine">Search engine</string>
+    <string name="settings_music_app">Music app</string>
+    <string name="settings_music_app_ask">Ask me the first time</string>
+    <string name="settings_send_without_confirming">Send without confirming</string>
+    <string name="settings_send_without_confirming_body">Cardo sends a dictated message without reading it back first.</string>
+    <string name="settings_mode_your_ai">Connect your AI</string>
+    <string name="settings_mode_your_ai_body">The service and your key</string>
+
+    <!-- Settings: sounds and haptics -->
+    <string name="settings_earcons">Sounds</string>
+    <string name="settings_earcons_body">A soft chime when Cardo wakes and when it is done</string>
+    <string name="settings_haptics">Haptics</string>
+    <string name="settings_haptics_body">A light tap when Cardo wakes or confirms</string>
+
+    <!-- Settings: privacy -->
+    <string name="settings_history">Keep a history</string>
+    <string name="settings_history_body">Remember what you ask, on this phone only. Off by default.</string>
+    <string name="settings_low_battery">Pause below 10% battery</string>
+    <string name="settings_low_battery_body">Saves power. Cardo is back as soon as you charge.</string>
+    <string name="settings_clear_data">Clear Cardo’s data</string>
+    <string name="settings_clear_data_body">Erase history, reminders and notes from this phone</string>
+    <string name="settings_clear_dialog_title">Clear all data?</string>
+    <string name="settings_clear_dialog_body">This erases history, reminders and notes on this phone. It can’t be undone.</string>
+    <string name="settings_clear_dialog_confirm">Clear data</string>
+
+    <!-- Settings: about -->
+    <string name="settings_about_cardo">About Cardo</string>
+    <string name="settings_about_cardo_body">Version, open source and credits</string>
+    <string name="settings_licenses">Licenses and credits</string>
+    <string name="settings_licenses_body">What Cardo is built with</string>
+
+    <!-- Reminders -->
+    <string name="reminders_title">Reminders</string>
+    <string name="reminders_later">Later</string>
+    <string name="reminders_no_date">No date</string>
+    <string name="reminders_mark_done">Mark done</string>
+    <string name="reminders_delete">Delete</string>
+    <string name="reminders_done_message">Reminder done</string>
+    <string name="reminders_deleted_message">Reminder deleted</string>
+    <string name="reminders_empty_title">No reminders yet</string>
+    <string name="reminders_empty_body">Ask Cardo and it will remind you at the right time.</string>
+    <string name="reminders_empty_example">“Hey Cardo, remind me to call Alex at 6”</string>
+
+    <!-- Notes -->
+    <string name="notes_title">Notes</string>
+    <string name="notes_search">Search notes</string>
+    <string name="notes_search_clear">Clear search</string>
+    <string name="notes_new">New note</string>
+    <string name="notes_edit">Edit note</string>
+    <string name="notes_hint">Write a note…</string>
+    <string name="notes_save">Save</string>
+    <string name="notes_delete">Delete note</string>
+    <string name="notes_deleted_message">Note deleted</string>
+    <string name="notes_empty_title">No notes yet</string>
+    <string name="notes_empty_body">Say what you want to remember and Cardo keeps it here.</string>
+    <string name="notes_empty_example">“Hey Cardo, take a note: buy oat milk”</string>
+    <string name="notes_no_match">No notes match “%1$s”</string>
+
+    <!-- Alarms and timers screen -->
+    <string name="clock_no_timers">No timer is running.</string>
+    <string name="clock_no_alarms">No alarms yet.</string>
+    <string name="clock_timer_start_description">Start a %1$s timer</string>
+    <string name="clock_timer_other">Other</string>
+    <string name="clock_timer_new">New timer</string>
+    <string name="clock_timer_length">Hours and minutes</string>
+    <string name="clock_timer_start">Start</string>
+    <string name="clock_timer_empty">Set a length longer than zero.</string>
+    <string name="clock_timer_pause">Pause</string>
+    <string name="clock_timer_resume">Resume</string>
+    <string name="clock_timer_add_minute">+1 min</string>
+    <string name="clock_timer_add_minute_description">Add one minute</string>
+    <string name="clock_timer_cancel">Cancel timer</string>
+    <string name="clock_timer_stop">Stop</string>
+    <string name="clock_alarm_new">New alarm</string>
+    <string name="clock_alarm_edit">Edit alarm</string>
+    <string name="clock_alarm_delete">Delete alarm</string>
+    <string name="clock_alarm_switch">Alarm at %1$s</string>
+    <string name="clock_alarm_repeat">Repeat</string>
+    <string name="clock_alarm_once">Rings once</string>
+    <string name="clock_name">Name</string>
+    <string name="clock_name_hint">Optional</string>
+    <string name="clock_needs_exact">Cardo needs the “Alarms and reminders” permission to ring at the right time.</string>
+    <string name="clock_needs_notifications">Cardo needs notifications to show an alarm and sound it.</string>
+
+    <!-- Privacy screen -->
+    <string name="privacy_title">Privacy</string>
+    <string name="privacy_local_title">On this phone</string>
+    <string name="privacy_local_voice">Cardo listens, understands and speaks on this phone. The audio is not kept.</string>
+    <string name="privacy_local_voiceprint">The voiceprint of your voice is stored encrypted on this phone.</string>
+    <string name="privacy_local_history">History is off until you turn it on, and it stays on this phone.</string>
+    <string name="privacy_sends_title">What Cardo sends</string>
+    <string name="privacy_sends_none_app">This app has no internet permission, so Android stops it from sending anything.</string>
+    <string name="privacy_sends_undecided">You have not chosen a mode yet, so nothing leaves the phone.</string>
+    <string name="privacy_sends_chosen">Chosen</string>
+    <string name="privacy_offline_search">When it has no answer, Cardo can open your browser with a search. The browser then sends the search to the search engine chosen in Settings.</string>
+    <string name="privacy_online_weather_title">Weather</string>
+    <string name="privacy_online_weather">Open-Meteo receives the city you ask about, as its name or as its centre rounded to about one kilometre. Cardo does not use the phone’s position.</string>
+    <string name="privacy_online_facts_title">Facts</string>
+    <string name="privacy_online_facts">Wikipedia and Wikidata receive the topic you ask about, a few words, and the language.</string>
+    <string name="privacy_online_rates_title">Exchange rates</string>
+    <string name="privacy_online_rates">Cardo downloads the whole table of the day from the European Central Bank, which does not learn which currencies you asked about.</string>
+    <string name="privacy_online_address">Each of these services sees the phone’s internet address, as any website does.</string>
+    <string name="privacy_online_never">Cardo does not send your voice, the sentence you said, your contacts, your messages or your position.</string>
+    <string name="privacy_your_ai">When Cardo has no answer of its own, it sends the text of your question to the AI service you connected with your own key. Weather, facts and exchange rates work as in Online answers.</string>
+    <string name="privacy_change_mode">Change mode</string>
+    <string name="privacy_permissions_title">What Cardo can access</string>
+    <string name="privacy_permissions_body">Cardo asks for each one only when a feature needs it. Tap one that isn’t granted to allow it.</string>
+    <string name="privacy_granted">Granted</string>
+    <string name="privacy_not_granted">Not granted</string>
+    <string name="privacy_grant_action">Allow</string>
+    <string name="permission_microphone">Microphone</string>
+    <string name="permission_microphone_why">To hear the wake phrase and what you say. The audio is not kept.</string>
+    <string name="permission_contacts">Contacts</string>
+    <string name="permission_contacts_why">To find who to call or message by name.</string>
+    <string name="permission_call_phone">Phone calls</string>
+    <string name="permission_call_phone_why">To place a call when you ask.</string>
+    <string name="permission_call_log">Call history</string>
+    <string name="permission_call_log_why">To tell you about missed and recent calls.</string>
+    <string name="permission_sms">Text messages</string>
+    <string name="permission_sms_why">To send a text you dictated, after you confirm.</string>
+    <string name="permission_calendar">Calendar</string>
+    <string name="permission_calendar_why">To read your events and add new ones.</string>
+    <string name="permission_notifications">Notifications</string>
+    <string name="permission_notifications_why">To ring reminders and show that Cardo is listening.</string>
+    <string name="permission_notification_access">Notification access</string>
+    <string name="permission_notification_access_why">To read new messages to you and reply. Kept in memory only.</string>
+    <string name="permission_dnd">Do Not Disturb</string>
+    <string name="permission_dnd_why">To turn Do Not Disturb on or off when you ask.</string>
+    <string name="permission_write_settings">System settings</string>
+    <string name="permission_write_settings_why">To change the screen brightness when you ask.</string>
+    <string name="permission_exact_alarms">Exact alarms</string>
+    <string name="permission_exact_alarms_why">To ring reminders on the minute instead of a little late.</string>
+    <string name="permission_answer_calls">Answer calls</string>
+    <string name="permission_answer_calls_why">To pick up or hang up a call when you ask.</string>
+    <string name="permission_full_screen">Full-screen alarms</string>
+    <string name="permission_full_screen_why">To show an alarm over the lock screen while it rings.</string>
+    <string name="permission_online">Online answers</string>
+    <string name="permission_online_why">To look up the weather, facts and exchange rates.</string>
+
+    <!-- About and licenses -->
+    <string name="about_title">About</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_tagline">A private voice assistant that lives on your phone.</string>
+    <string name="about_open_title">Free and open source</string>
+    <string name="about_open_body">Cardo is licensed under Apache-2.0. Read the code, build it yourself and check every promise it makes.</string>
+    <string name="about_license_badge">Apache-2.0</string>
+    <string name="about_source_code">Source code</string>
+    <string name="about_source_url">github.com/SodaFMR/cardo</string>
+    <string name="licenses_title">Licenses and credits</string>
+    <string name="licenses_intro">Cardo is built on the work of others.</string>
+    <string name="licenses_error">The licenses could not be read.</string>
+    <string name="licenses_show_text">Show the license text</string>
+    <string name="licenses_hide_text">Hide the license text</string>
+    <string name="licenses_data_title">Data</string>
+    <string name="licenses_software_title">Software</string>
+    <string name="licenses_software_note">Tap one to read its license.</string>
+    <string name="source_ecb">European Central Bank</string>
+    <string name="credit_geonames_use">The names and coordinates of the cities Cardo knows. They come with the app.</string>
+    <string name="credit_open_meteo_use">The weather and the forecast.</string>
+    <string name="credit_wikipedia_use">The short texts Cardo reads when you ask about a topic.</string>
+    <string name="credit_wikidata_use">Facts such as dates, places and figures.</string>
+    <string name="credit_ecb_use">The euro reference rates of the day, for converting currencies.</string>
+    <string name="credit_ecb_terms">Free to use with the source named</string>
+    <string name="credit_online_note">Cardo only contacts the online sources when you have chosen a mode that uses the internet.</string>
+</resources>
