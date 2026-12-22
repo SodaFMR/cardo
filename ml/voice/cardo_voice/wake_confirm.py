@@ -64,17 +64,15 @@ def table(lang: str, output: int, pairs: list[tuple[float, float]]) -> None:
     said = json.loads((OUT / f"confirm-{lang}-{output}.json").read_text())
     text = PHRASE[lang] if output == 0 else "Cardo"
     far = lambda path, row: min(closest(t, lang, output == 1)[0] for t in said[f"{path}@{row}"])  # noqa: E731
-    print(f"\n{lang} {text}\n| possible | certain | clean | 20 dB | 10 dB | 5 dB | one breath clean | 10 dB | near miss % | "
-          "panel /10 h | accepted /10 h | hours |\n|" + "---|" * 12)
+    print(f"\n{lang} {text}\n| possible | certain | clean | 20 dB | 10 dB | 5 dB | one breath clean | 10 dB | near miss % | name alone % | "
+          "panel /10 h | accepted /10 h | hours |\n|" + "---|" * 13)
     data = scores(lang)
     for low, high in pairs:
         hits: dict[tuple, list[bool]] = {}
-        near, panel, accepted, hours = [], 0, 0, 0.0
+        near, alone, panel, accepted, hours = [], [], 0, 0, 0.0
         for name, r, p in data:
             p = p[output]
             if name == "pos":
-                if r["wake_text"] != text:
-                    continue
                 a = max(0, int((r["wake_start_s"] + 1.0) * SR - SPAN) // STEP)
                 b = int(np.ceil(((r["wake_end_s"] + 2.0) * SR - SPAN) / STEP))
             elif name == "breath":
@@ -86,7 +84,11 @@ def table(lang: str, output: int, pairs: list[tuple[float, float]]) -> None:
             top = {n: float(p[n:n + 12].max()) for n in rows}
             words = {n: far(r["path"], n) <= (SURE if top[n] >= high else UNSURE) for n in rows if top[n] >= low}
             if name in ("pos", "breath"):
-                hits.setdefault((name, r["snr"]), []).append(any(words[n] for n in words if a <= n <= b))
+                found = any(words[n] for n in words if a <= n <= b)
+                if name == "pos" and r["wake_text"] != text:
+                    alone.append(found)
+                else:
+                    hits.setdefault((name, r["snr"]), []).append(found)
             elif name == "hard":
                 if r["lang"] == lang and "cardo" not in r["text"].lower().split():
                     near.append(any(words.values()))
@@ -96,7 +98,8 @@ def table(lang: str, output: int, pairs: list[tuple[float, float]]) -> None:
                 accepted += sum(words.values())
         rate = lambda *k: f"{100 * np.mean(hits[k]):.1f}" if k in hits else "-"  # noqa: E731
         print(f"| {low} | {high} | " + " | ".join(rate("pos", s) for s in (None, 20, 10, 5))
-              + f" | {rate('breath', None)} | {rate('breath', 10)} | {100 * np.mean(near):.1f} | {10 * panel / hours:.2f} | "
+              + f" | {rate('breath', None)} | {rate('breath', 10)} | {100 * np.mean(near):.1f} | "
+              f"{100 * np.mean(alone):.1f} | {10 * panel / hours:.2f} | "
               f"{10 * accepted / hours:.2f} | {hours:.1f} |")
 
 
