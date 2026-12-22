@@ -1,0 +1,115 @@
+{ringer_mode.state}
+{ringer_mode.state} mode
+{ringer_mode.noun} mode
+{ringer_mode.noun} mode please
+the {ringer_mode.noun} mode
+go {ringer_mode.state}
+switch to {ringer_mode.state}
+switch to {ringer_mode.noun} mode
+go to {ringer_mode.noun} mode
+go into {ringer_mode.noun} mode
+change to {ringer_mode.noun} mode
+turn on {ringer_mode.noun} mode
+turn {ringer_mode.noun} mode on
+turn off {ringer_mode.noun} mode
+turn {ringer_mode.noun} mode off
+enable {ringer_mode.noun} mode
+disable {ringer_mode.noun} mode
+activate {ringer_mode.noun} mode
+deactivate {ringer_mode.noun} mode
+set {ringer_mode.noun} mode
+set it to {ringer_mode.state}
+set the phone to {ringer_mode.state}
+set my phone to {ringer_mode.state}
+set the ringer to {ringer_mode.state}
+set the ringer to {ringer_mode.noun}
+set the phone to {ringer_mode.noun} mode
+set my phone to {ringer_mode.noun} mode
+set the phone on {ringer_mode.state}
+put the phone on {ringer_mode.state}
+put my phone on {ringer_mode.state}
+put the phone in {ringer_mode.noun} mode
+put my phone in {ringer_mode.noun} mode
+put the ringer on {ringer_mode.state}
+put it on {ringer_mode.state}
+put the phone to {ringer_mode.state}
+make the phone {ringer_mode.state}
+make my phone {ringer_mode.state}
+switch the phone to {ringer_mode.state}
+switch my phone to {ringer_mode.noun} mode
+switch the ringer to {ringer_mode.state}
+change the ringer to {ringer_mode.state}
+change the phone to {ringer_mode.noun} mode
+turn the ringer to {ringer_mode.state}
+phone on {ringer_mode.state}
+phone to {ringer_mode.state}
+ringer {ringer_mode.state}
+ringer to {ringer_mode.state}
+ringer on {ringer_mode.state}
+{ringer_mode.verb} the phone
+{ringer_mode.verb} my phone
+{ringer_mode.verb} the ringer
+{ringer_mode.verb} my ringer
+{ringer_mode.verb} the phone please
+{ringer_mode.verb} the ringtone
+{ringer_mode.verb} the ringer please
+can you {ringer_mode.verb} the phone
+can you {ringer_mode.verb} my phone
+could you {ringer_mode.verb} the phone
+could you {ringer_mode.verb} the phone please
+could you {ringer_mode.verb} the ringer
+can you {ringer_mode.verb} the ringer
+would you {ringer_mode.verb} my phone
+please {ringer_mode.verb} the phone
+please {ringer_mode.verb} my phone
+hey {ringer_mode.verb} the phone
+um {ringer_mode.verb} the phone
+i need you to {ringer_mode.verb} the phone
+i want to {ringer_mode.verb} my phone
+i need to {ringer_mode.verb} my phone
+i have to {ringer_mode.verb} my phone
+i'm in a meeting {ringer_mode.verb} my phone
+can you put the phone on {ringer_mode.state}
+can you put my phone on {ringer_mode.state}
+could you put the phone on {ringer_mode.state}
+could you put my phone on {ringer_mode.state} please
+can you set the phone to {ringer_mode.state}
+could you set the ringer to {ringer_mode.state}
+can you switch to {ringer_mode.noun} mode
+could you turn on {ringer_mode.noun} mode
+can you turn off {ringer_mode.noun} mode
+could you turn off {ringer_mode.noun} mode please
+please put the phone on {ringer_mode.state}
+please put my phone on {ringer_mode.state}
+please switch to {ringer_mode.noun} mode
+please turn on {ringer_mode.noun} mode
+please turn off {ringer_mode.noun} mode
+hey put the phone on {ringer_mode.state}
+okay put my phone on {ringer_mode.state}
+uh set the phone to {ringer_mode.state}
+i want my phone on {ringer_mode.state}
+i want the phone on {ringer_mode.state}
+i want my phone in {ringer_mode.noun} mode
+i need my phone on {ringer_mode.state}
+i need the phone on {ringer_mode.state}
+i'd like my phone on {ringer_mode.state}
+i'm going into a meeting put my phone on {ringer_mode.state}
+i'm going to sleep put the phone on {ringer_mode.state}
+i'm in the cinema put the phone on {ringer_mode.state}
+phone {ringer_mode.noun} mode
+phone in {ringer_mode.noun} mode
+turn the ringer on
+turn the ringer off
+turn on the ringer
+turn off the ringer
+ringer on
+ringer off
+unmute the phone
+unmute my phone
+unmute the ringer
+turn the ringer back on
+turn the phone's ringer on
+turn my ringer back on
+put the ringer back on
+ring mode
+back to ring mode

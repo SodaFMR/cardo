@@ -1,0 +1,169 @@
+{media_action.bare}
+{media_action.bare} please
+please {media_action.bare}
+{media_action.bare} now
+okay {media_action.bare}
+hey {media_action.bare}
+um {media_action.bare}
+{media_action.hold} the music
+{media_action.hold} the music please
+{media_action.hold} music
+{media_action.hold} the playback
+{media_action.hold} playback
+{media_action.hold} playing
+{media_action.hold} the song
+{media_action.hold} this song
+{media_action.hold} the track
+{media_action.hold} this track
+{media_action.hold} the audio
+{media_action.hold} the podcast
+{media_action.hold} the video
+{media_action.hold} the player
+{media_action.hold} the media
+{media_action.hold} what's playing
+{media_action.hold} what is playing
+{media_action.hold} that
+{media_action.hold} it
+{media_action.hold} this
+{media_action.hold} the music for a second
+{media_action.hold} the music for a moment
+can you {media_action.hold} the music
+can you {media_action.hold} the music please
+could you {media_action.hold} the music
+could you {media_action.hold} the song
+could you {media_action.hold} the music please
+would you {media_action.hold} the music
+can you {media_action.hold} the song
+can you {media_action.hold} that
+can you {media_action.hold} the playback
+please {media_action.hold} the music
+please {media_action.hold} the song
+please {media_action.hold} playback
+hey {media_action.hold} the music
+okay {media_action.hold} the music
+um {media_action.hold} the music
+uh {media_action.hold} the song
+just {media_action.hold} the music
+i want to {media_action.hold} the music
+i need to {media_action.hold} the music
+i wanna {media_action.hold} the song
+let's {media_action.hold} the music
+{media_action.skip} this song
+{media_action.skip} the song
+{media_action.skip} this track
+{media_action.skip} the track
+{media_action.skip} this one
+{media_action.skip} that song
+{media_action.skip} this
+{media_action.skip} this song please
+please {media_action.skip} this song
+can you {media_action.skip} this song
+can you {media_action.skip} this one
+could you {media_action.skip} this song
+could you {media_action.skip} the song please
+could you {media_action.skip} this track
+hey {media_action.skip} this song
+okay {media_action.skip} this song
+um {media_action.skip} this one
+i want to {media_action.skip} this song
+i wanna {media_action.skip} this song
+i don't like this song {media_action.skip} it
+i don't like this one {media_action.skip} it
+i hate this song {media_action.skip} it
+{media_action.adj} song
+{media_action.adj} track
+{media_action.adj} one
+{media_action.adj} please
+{media_action.adj} song please
+{media_action.adj} track please
+the {media_action.adj} song
+the {media_action.adj} track
+the {media_action.adj} one
+play the {media_action.adj} song
+play the {media_action.adj} track
+play the {media_action.adj} one
+play {media_action.adj} song
+play {media_action.adj} track
+go to the {media_action.adj} song
+go to the {media_action.adj} track
+go to {media_action.adj} song
+go to the {media_action.adj} one
+go {media_action.dir}
+go {media_action.dir} a song
+go {media_action.dir} a track
+go {media_action.dir} one song
+go {media_action.dir} one track
+put on the {media_action.adj} song
+put on the {media_action.adj} track
+change to the {media_action.adj} song
+change to the {media_action.adj} track
+change the song to the {media_action.adj} one
+switch to the {media_action.adj} song
+switch to the {media_action.adj} track
+jump to the {media_action.adj} song
+jump to the {media_action.adj} track
+can you play the {media_action.adj} song
+can you play the {media_action.adj} track
+can you go to the {media_action.adj} song
+could you play the {media_action.adj} song
+could you play the {media_action.adj} track please
+could you go to the {media_action.adj} track
+could you put on the {media_action.adj} song
+can you put on the {media_action.adj} song
+can you switch to the {media_action.adj} song
+please play the {media_action.adj} song
+please play the {media_action.adj} track
+please go to the {media_action.adj} song
+please {media_action.adj} song
+hey {media_action.adj} song
+hey play the {media_action.adj} song
+okay {media_action.adj} track
+um play the {media_action.adj} song
+i want the {media_action.adj} song
+i want the {media_action.adj} track
+i want to hear the {media_action.adj} song
+i wanna hear the {media_action.adj} song
+i want to listen to the {media_action.adj} song
+i want to go {media_action.dir}
+i want to go {media_action.dir} a song
+i want to go {media_action.dir} one song
+go {media_action.dir} to the song before
+{media_action.seek} {duration.seek}
+{media_action.seek} {duration.seek} in the song
+{media_action.seek} {duration.seek} in the podcast
+{media_action.seek} {duration.seek} please
+could you {media_action.seek} {duration.seek}
+please {media_action.seek} {duration.seek}
+can you {media_action.seek} {duration.seek}
+{media_action.seekbare} this
+{media_action.seekbare} please
+{media_action.seekbare} a little
+{media_action.seekbare} the video
+{media_action.seekbare} the track
+{media_action.seekbare} the podcast
+{media_action.seekbare} the song
+{media_action.seekbare} a bit
+{media_action.seekbare}
+move {media_action.dirseek} {duration.seek}
+go {media_action.dirseek} {duration.seek}
+go {media_action.dirseek} a little
+go {media_action.dirseek} a bit
+move {media_action.dirseek} a little
+move {media_action.dirseek} a bit
+{media_action.seekphr} a little
+{media_action.seekphr} a bit
+{media_action.seekphr}
+{media_action.loop} this song
+{media_action.loop} this track
+{media_action.loop} this
+{media_action.loop} the song
+um {media_action.seek} {duration.seek}
+hey {media_action.seek} {duration.seek}
+start {media_action.over} the track
+start {media_action.over} the song
+start {media_action.over} this song
+start {media_action.over}
+start the track {media_action.over}
+start the song {media_action.over}
+start this song {media_action.over}
+start the podcast {media_action.over}

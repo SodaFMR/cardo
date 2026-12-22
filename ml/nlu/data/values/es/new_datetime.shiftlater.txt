@@ -1,0 +1,31 @@
+# new_datetime.shiftlater (ES)
+una hora más tarde
+media hora más tarde
+una hora antes
+media hora antes
+diez minutos más tarde
+diez minutos antes
+15 minutos más tarde
+quince minutos antes
+un cuarto de hora antes
+un cuarto de hora más tarde
+dos horas más tarde
+dos horas antes
+un poco más tarde
+un poco antes
+20 minutos más tarde
+veinte minutos antes
+una hora después
+media hora después
+más tarde
+más temprano
+cinco minutos antes
+5 minutos después
+45 minutos antes
+una hora y media más tarde
+1 hora antes
+1 hora más tarde
+treinta minutos antes
+30 minutos más tarde
+un ratito más tarde
+dos horas después

@@ -1,0 +1,4 @@
+# unit_from.o_time_b (EN): unit_from.o_time values on side B of the time split; the from/to sides of a template never share a unit.
+day
+minute
+month

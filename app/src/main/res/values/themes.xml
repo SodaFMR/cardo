@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The starting window shows the bloom of the launcher icon on the background of the first screen. -->
+    <style name="Theme.Cardo" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowSplashScreenBackground">@color/starting_window</item>
+        <item name="android:windowBackground">@color/starting_window</item>
+    </style>
+</resources>

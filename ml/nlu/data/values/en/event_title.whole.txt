@@ -1,0 +1,78 @@
+# event_title.whole (EN)
+meeting with Ana
+meeting with the boss
+meeting with my manager
+meeting with Tom
+meeting with John Smith
+meeting with the client
+meeting with the bank
+dinner with Ana
+dinner with my parents
+dinner
+dinner with Mike and Laura
+lunch
+lunch with Sarah
+lunch with my sister
+coffee with Emma
+coffee with David
+breakfast with Paul
+drinks with the team
+haircut
+job interview
+interview
+interview with Google
+team meeting
+standup
+daily standup
+yoga class
+dance class
+exam
+math exam
+driving test
+parent teacher conference
+birthday party
+Lily's birthday party
+wedding
+barbecue
+concert
+movie night
+game night
+football match
+tennis match
+gym session
+workout
+flight
+flight to Paris
+trip to London
+train to Madrid
+conference call
+call with the client
+zoom call
+webinar
+workshop
+training session
+one on one
+one on one with Rachel
+performance review
+project review
+kickoff
+book club
+doctor's visit
+checkup
+blood test
+graduation
+school play
+house viewing
+car inspection
+surgery
+anniversary dinner
+christmas party
+holiday
+appointment with Dr. Patel
+appointment with the lawyer
+date with Chris
+night out
+picnic
+poker night
+rehearsal
+choir practice

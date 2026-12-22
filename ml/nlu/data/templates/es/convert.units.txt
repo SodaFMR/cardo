@@ -1,0 +1,630 @@
+convierte {quantity} {unit_from.length_a} a {unit_to.length_b}
+convierte {quantity} {unit_from.length_b} a {unit_to.length_a}
+convierte {quantity} {unit_from.volume_a} a {unit_to.volume_b}
+convierte {quantity} {unit_from.volume_b} a {unit_to.volume_a}
+convierte {quantity} {unit_from.speed_a} a {unit_to.speed_b}
+convierte {quantity} {unit_from.speed_b} a {unit_to.speed_a}
+convierte {quantity} {unit_from.mass_a} en {unit_to.mass_b}
+convierte {quantity} {unit_from.mass_b} en {unit_to.mass_a}
+convierte {quantity} {unit_from.temp_a} en {unit_to.temp_b}
+convierte {quantity} {unit_from.temp_b} en {unit_to.temp_a}
+convierte {quantity} {unit_from.time_a} en {unit_to.time_b}
+convierte {quantity} {unit_from.time_b} en {unit_to.time_a}
+convertir {quantity} {unit_from.volume_a} a {unit_to.volume_b}
+convertir {quantity} {unit_from.volume_b} a {unit_to.volume_a}
+convertir {quantity} {unit_from.speed_a} a {unit_to.speed_b}
+convertir {quantity} {unit_from.speed_b} a {unit_to.speed_a}
+convertir {quantity} {unit_from.data_a} a {unit_to.data_b}
+convertir {quantity} {unit_from.data_b} a {unit_to.data_a}
+pasa {quantity} {unit_from.temp_a} a {unit_to.temp_b}
+pasa {quantity} {unit_from.temp_b} a {unit_to.temp_a}
+pasa {quantity} {unit_from.time_a} a {unit_to.time_b}
+pasa {quantity} {unit_from.time_b} a {unit_to.time_a}
+pasa {quantity} {unit_from.area_a} a {unit_to.area_b}
+pasa {quantity} {unit_from.area_b} a {unit_to.area_a}
+pásame {quantity} {unit_from.speed_a} a {unit_to.speed_b}
+pásame {quantity} {unit_from.speed_b} a {unit_to.speed_a}
+pásame {quantity} {unit_from.data_a} a {unit_to.data_b}
+pásame {quantity} {unit_from.data_b} a {unit_to.data_a}
+pásame {quantity} {unit_from.length_a} a {unit_to.length_b}
+pásame {quantity} {unit_from.length_b} a {unit_to.length_a}
+cambia {quantity} {unit_from.time_a} a {unit_to.time_b}
+cambia {quantity} {unit_from.time_b} a {unit_to.time_a}
+cambia {quantity} {unit_from.area_a} a {unit_to.area_b}
+cambia {quantity} {unit_from.area_b} a {unit_to.area_a}
+cambia {quantity} {unit_from.mass_a} a {unit_to.mass_b}
+cambia {quantity} {unit_from.mass_b} a {unit_to.mass_a}
+¿cuánto son {quantity} {unit_from.data_a} en {unit_to.data_b}?
+¿cuánto son {quantity} {unit_from.data_b} en {unit_to.data_a}?
+¿cuánto son {quantity} {unit_from.length_a} en {unit_to.length_b}?
+¿cuánto son {quantity} {unit_from.length_b} en {unit_to.length_a}?
+¿cuánto son {quantity} {unit_from.volume_a} en {unit_to.volume_b}?
+¿cuánto son {quantity} {unit_from.volume_b} en {unit_to.volume_a}?
+¿cuánto es {quantity} {unit_from.area_a} en {unit_to.area_b}?
+¿cuánto es {quantity} {unit_from.area_b} en {unit_to.area_a}?
+¿cuánto es {quantity} {unit_from.mass_a} en {unit_to.mass_b}?
+¿cuánto es {quantity} {unit_from.mass_b} en {unit_to.mass_a}?
+¿cuánto es {quantity} {unit_from.temp_a} en {unit_to.temp_b}?
+¿cuánto es {quantity} {unit_from.temp_b} en {unit_to.temp_a}?
+¿a cuánto equivalen {quantity} {unit_from.length_a} en {unit_to.length_b}?
+¿a cuánto equivalen {quantity} {unit_from.length_b} en {unit_to.length_a}?
+¿a cuánto equivalen {quantity} {unit_from.volume_a} en {unit_to.volume_b}?
+¿a cuánto equivalen {quantity} {unit_from.volume_b} en {unit_to.volume_a}?
+¿a cuánto equivalen {quantity} {unit_from.speed_a} en {unit_to.speed_b}?
+¿a cuánto equivalen {quantity} {unit_from.speed_b} en {unit_to.speed_a}?
+¿cuántos son {quantity} {unit_from.mass_a} en {unit_to.mass_b}?
+¿cuántos son {quantity} {unit_from.mass_b} en {unit_to.mass_a}?
+¿cuántos son {quantity} {unit_from.temp_a} en {unit_to.temp_b}?
+¿cuántos son {quantity} {unit_from.temp_b} en {unit_to.temp_a}?
+¿cuántos son {quantity} {unit_from.time_a} en {unit_to.time_b}?
+¿cuántos son {quantity} {unit_from.time_b} en {unit_to.time_a}?
+{quantity} {unit_from.volume_a} en {unit_to.volume_b}
+{quantity} {unit_from.volume_b} en {unit_to.volume_a}
+{quantity} {unit_from.speed_a} en {unit_to.speed_b}
+{quantity} {unit_from.speed_b} en {unit_to.speed_a}
+{quantity} {unit_from.data_a} en {unit_to.data_b}
+{quantity} {unit_from.data_b} en {unit_to.data_a}
+{quantity} {unit_from.temp_a} a {unit_to.temp_b}
+{quantity} {unit_from.temp_b} a {unit_to.temp_a}
+{quantity} {unit_from.time_a} a {unit_to.time_b}
+{quantity} {unit_from.time_b} a {unit_to.time_a}
+{quantity} {unit_from.area_a} a {unit_to.area_b}
+{quantity} {unit_from.area_b} a {unit_to.area_a}
+{quantity} {unit_from.speed_a} a {unit_to.speed_b} por favor
+{quantity} {unit_from.speed_b} a {unit_to.speed_a} por favor
+{quantity} {unit_from.data_a} a {unit_to.data_b} por favor
+{quantity} {unit_from.data_b} a {unit_to.data_a} por favor
+{quantity} {unit_from.length_a} a {unit_to.length_b} por favor
+{quantity} {unit_from.length_b} a {unit_to.length_a} por favor
+dime cuánto son {quantity} {unit_from.time_a} en {unit_to.time_b}
+dime cuánto son {quantity} {unit_from.time_b} en {unit_to.time_a}
+dime cuánto son {quantity} {unit_from.area_a} en {unit_to.area_b}
+dime cuánto son {quantity} {unit_from.area_b} en {unit_to.area_a}
+dime cuánto son {quantity} {unit_from.mass_a} en {unit_to.mass_b}
+dime cuánto son {quantity} {unit_from.mass_b} en {unit_to.mass_a}
+dime a cuánto equivalen {quantity} {unit_from.data_a} en {unit_to.data_b}
+dime a cuánto equivalen {quantity} {unit_from.data_b} en {unit_to.data_a}
+dime a cuánto equivalen {quantity} {unit_from.length_a} en {unit_to.length_b}
+dime a cuánto equivalen {quantity} {unit_from.length_b} en {unit_to.length_a}
+dime a cuánto equivalen {quantity} {unit_from.volume_a} en {unit_to.volume_b}
+dime a cuánto equivalen {quantity} {unit_from.volume_b} en {unit_to.volume_a}
+¿me puedes convertir {quantity} {unit_from.area_a} a {unit_to.area_b}?
+¿me puedes convertir {quantity} {unit_from.area_b} a {unit_to.area_a}?
+¿me puedes convertir {quantity} {unit_from.mass_a} a {unit_to.mass_b}?
+¿me puedes convertir {quantity} {unit_from.mass_b} a {unit_to.mass_a}?
+¿me puedes convertir {quantity} {unit_from.temp_a} a {unit_to.temp_b}?
+¿me puedes convertir {quantity} {unit_from.temp_b} a {unit_to.temp_a}?
+¿puedes convertir {quantity} {unit_from.length_a} en {unit_to.length_b}?
+¿puedes convertir {quantity} {unit_from.length_b} en {unit_to.length_a}?
+¿puedes convertir {quantity} {unit_from.volume_a} en {unit_to.volume_b}?
+¿puedes convertir {quantity} {unit_from.volume_b} en {unit_to.volume_a}?
+¿puedes convertir {quantity} {unit_from.speed_a} en {unit_to.speed_b}?
+¿puedes convertir {quantity} {unit_from.speed_b} en {unit_to.speed_a}?
+necesito convertir {quantity} {unit_from.mass_a} a {unit_to.mass_b}
+necesito convertir {quantity} {unit_from.mass_b} a {unit_to.mass_a}
+necesito convertir {quantity} {unit_from.temp_a} a {unit_to.temp_b}
+necesito convertir {quantity} {unit_from.temp_b} a {unit_to.temp_a}
+necesito convertir {quantity} {unit_from.time_a} a {unit_to.time_b}
+necesito convertir {quantity} {unit_from.time_b} a {unit_to.time_a}
+quiero saber cuánto son {quantity} {unit_from.volume_a} en {unit_to.volume_b}
+quiero saber cuánto son {quantity} {unit_from.volume_b} en {unit_to.volume_a}
+quiero saber cuánto son {quantity} {unit_from.speed_a} en {unit_to.speed_b}
+quiero saber cuánto son {quantity} {unit_from.speed_b} en {unit_to.speed_a}
+quiero saber cuánto son {quantity} {unit_from.data_a} en {unit_to.data_b}
+quiero saber cuánto son {quantity} {unit_from.data_b} en {unit_to.data_a}
+¿cuál es la equivalencia de {quantity} {unit_from.temp_a} en {unit_to.temp_b}?
+¿cuál es la equivalencia de {quantity} {unit_from.temp_b} en {unit_to.temp_a}?
+¿cuál es la equivalencia de {quantity} {unit_from.time_a} en {unit_to.time_b}?
+¿cuál es la equivalencia de {quantity} {unit_from.time_b} en {unit_to.time_a}?
+¿cuál es la equivalencia de {quantity} {unit_from.area_a} en {unit_to.area_b}?
+¿cuál es la equivalencia de {quantity} {unit_from.area_b} en {unit_to.area_a}?
+oye convierte {quantity} {unit_from.speed_a} a {unit_to.speed_b}
+oye convierte {quantity} {unit_from.speed_b} a {unit_to.speed_a}
+oye convierte {quantity} {unit_from.data_a} a {unit_to.data_b}
+oye convierte {quantity} {unit_from.data_b} a {unit_to.data_a}
+oye convierte {quantity} {unit_from.length_a} a {unit_to.length_b}
+oye convierte {quantity} {unit_from.length_b} a {unit_to.length_a}
+a ver cuánto son {quantity} {unit_from.time_a} en {unit_to.time_b}
+a ver cuánto son {quantity} {unit_from.time_b} en {unit_to.time_a}
+a ver cuánto son {quantity} {unit_from.area_a} en {unit_to.area_b}
+a ver cuánto son {quantity} {unit_from.area_b} en {unit_to.area_a}
+a ver cuánto son {quantity} {unit_from.mass_a} en {unit_to.mass_b}
+a ver cuánto son {quantity} {unit_from.mass_b} en {unit_to.mass_a}
+¿cuánto equivalen {quantity} {unit_from.data_a} en {unit_to.data_b}?
+¿cuánto equivalen {quantity} {unit_from.data_b} en {unit_to.data_a}?
+¿cuánto equivalen {quantity} {unit_from.length_a} en {unit_to.length_b}?
+¿cuánto equivalen {quantity} {unit_from.length_b} en {unit_to.length_a}?
+¿cuánto equivalen {quantity} {unit_from.volume_a} en {unit_to.volume_b}?
+¿cuánto equivalen {quantity} {unit_from.volume_b} en {unit_to.volume_a}?
+{unit_from.area_a} a {unit_to.area_b} {quantity}
+{unit_from.area_b} a {unit_to.area_a} {quantity}
+{unit_from.mass_a} a {unit_to.mass_b} {quantity}
+{unit_from.mass_b} a {unit_to.mass_a} {quantity}
+{unit_from.temp_a} a {unit_to.temp_b} {quantity}
+{unit_from.temp_b} a {unit_to.temp_a} {quantity}
+pon {quantity} {unit_from.length_a} en {unit_to.length_b}
+pon {quantity} {unit_from.length_b} en {unit_to.length_a}
+pon {quantity} {unit_from.volume_a} en {unit_to.volume_b}
+pon {quantity} {unit_from.volume_b} en {unit_to.volume_a}
+pon {quantity} {unit_from.speed_a} en {unit_to.speed_b}
+pon {quantity} {unit_from.speed_b} en {unit_to.speed_a}
+pasa {quantity} {unit_from.length_a} a {unit_to.length_b}
+pasa {quantity} {unit_from.length_b} a {unit_to.length_a}
+{quantity} {unit_from.length_a} en {unit_to.length_b}
+{quantity} {unit_from.length_b} en {unit_to.length_a}
+¿me puedes convertir {quantity} {unit_from.length_a} a {unit_to.length_b}?
+¿me puedes convertir {quantity} {unit_from.length_b} a {unit_to.length_a}?
+convierte {quantity} {unit_from.mass_a} a {unit_to.mass_b}
+convierte {quantity} {unit_from.mass_b} a {unit_to.mass_a}
+¿cuánto son {quantity} {unit_from.mass_a} en {unit_to.mass_b}?
+¿cuánto son {quantity} {unit_from.mass_b} en {unit_to.mass_a}?
+pasa {quantity} {unit_from.mass_a} a {unit_to.mass_b}
+pasa {quantity} {unit_from.mass_b} a {unit_to.mass_a}
+{quantity} {unit_from.mass_a} en {unit_to.mass_b}
+{quantity} {unit_from.mass_b} en {unit_to.mass_a}
+¿a cuánto equivalen {quantity} {unit_from.mass_a} en {unit_to.mass_b}?
+¿a cuánto equivalen {quantity} {unit_from.mass_b} en {unit_to.mass_a}?
+pasa {quantity} {unit_from.volume_a} a {unit_to.volume_b}
+pasa {quantity} {unit_from.volume_b} a {unit_to.volume_a}
+¿me puedes convertir {quantity} {unit_from.volume_a} a {unit_to.volume_b}?
+¿me puedes convertir {quantity} {unit_from.volume_b} a {unit_to.volume_a}?
+convierte {quantity} {unit_from.temp_a} a {unit_to.temp_b}
+convierte {quantity} {unit_from.temp_b} a {unit_to.temp_a}
+¿cuánto son {quantity} {unit_from.temp_a} en {unit_to.temp_b}?
+¿cuánto son {quantity} {unit_from.temp_b} en {unit_to.temp_a}?
+{quantity} {unit_from.temp_a} en {unit_to.temp_b}
+{quantity} {unit_from.temp_b} en {unit_to.temp_a}
+¿a cuánto equivalen {quantity} {unit_from.temp_a} en {unit_to.temp_b}?
+¿a cuánto equivalen {quantity} {unit_from.temp_b} en {unit_to.temp_a}?
+¿cuánto son {quantity} {unit_from.speed_a} en {unit_to.speed_b}?
+¿cuánto son {quantity} {unit_from.speed_b} en {unit_to.speed_a}?
+pasa {quantity} {unit_from.speed_a} a {unit_to.speed_b}
+pasa {quantity} {unit_from.speed_b} a {unit_to.speed_a}
+¿me puedes convertir {quantity} {unit_from.speed_a} a {unit_to.speed_b}?
+¿me puedes convertir {quantity} {unit_from.speed_b} a {unit_to.speed_a}?
+convierte {quantity} {unit_from.area_a} a {unit_to.area_b}
+convierte {quantity} {unit_from.area_b} a {unit_to.area_a}
+¿cuánto son {quantity} {unit_from.area_a} en {unit_to.area_b}?
+¿cuánto son {quantity} {unit_from.area_b} en {unit_to.area_a}?
+{quantity} {unit_from.area_a} en {unit_to.area_b}
+{quantity} {unit_from.area_b} en {unit_to.area_a}
+¿a cuánto equivalen {quantity} {unit_from.area_a} en {unit_to.area_b}?
+¿a cuánto equivalen {quantity} {unit_from.area_b} en {unit_to.area_a}?
+convierte {quantity} {unit_from.time_a} a {unit_to.time_b}
+convierte {quantity} {unit_from.time_b} a {unit_to.time_a}
+¿cuánto son {quantity} {unit_from.time_a} en {unit_to.time_b}?
+¿cuánto son {quantity} {unit_from.time_b} en {unit_to.time_a}?
+{quantity} {unit_from.time_a} en {unit_to.time_b}
+{quantity} {unit_from.time_b} en {unit_to.time_a}
+¿me puedes convertir {quantity} {unit_from.time_a} a {unit_to.time_b}?
+¿me puedes convertir {quantity} {unit_from.time_b} a {unit_to.time_a}?
+¿a cuánto equivalen {quantity} {unit_from.time_a} en {unit_to.time_b}?
+¿a cuánto equivalen {quantity} {unit_from.time_b} en {unit_to.time_a}?
+convierte {quantity} {unit_from.data_a} a {unit_to.data_b}
+convierte {quantity} {unit_from.data_b} a {unit_to.data_a}
+pasa {quantity} {unit_from.data_a} a {unit_to.data_b}
+pasa {quantity} {unit_from.data_b} a {unit_to.data_a}
+¿me puedes convertir {quantity} {unit_from.data_a} a {unit_to.data_b}?
+¿me puedes convertir {quantity} {unit_from.data_b} a {unit_to.data_a}?
+¿a cuánto equivalen {quantity} {unit_from.data_a} en {unit_to.data_b}?
+¿a cuánto equivalen {quantity} {unit_from.data_b} en {unit_to.data_a}?
+convierte {quantity} {unit_from.energy_a} a {unit_to.energy_b}
+convierte {quantity} {unit_from.energy_b} a {unit_to.energy_a}
+¿cuánto son {quantity} {unit_from.energy_a} en {unit_to.energy_b}?
+¿cuánto son {quantity} {unit_from.energy_b} en {unit_to.energy_a}?
+pasa {quantity} {unit_from.energy_a} a {unit_to.energy_b}
+pasa {quantity} {unit_from.energy_b} a {unit_to.energy_a}
+{quantity} {unit_from.energy_a} en {unit_to.energy_b}
+{quantity} {unit_from.energy_b} en {unit_to.energy_a}
+¿me puedes convertir {quantity} {unit_from.energy_a} a {unit_to.energy_b}?
+¿me puedes convertir {quantity} {unit_from.energy_b} a {unit_to.energy_a}?
+¿a cuánto equivalen {quantity} {unit_from.energy_a} en {unit_to.energy_b}?
+¿a cuánto equivalen {quantity} {unit_from.energy_b} en {unit_to.energy_a}?
+convierte {quantity} {unit_from.pressure_a} a {unit_to.pressure_b}
+convierte {quantity} {unit_from.pressure_b} a {unit_to.pressure_a}
+¿cuánto son {quantity} {unit_from.pressure_a} en {unit_to.pressure_b}?
+¿cuánto son {quantity} {unit_from.pressure_b} en {unit_to.pressure_a}?
+pasa {quantity} {unit_from.pressure_a} a {unit_to.pressure_b}
+pasa {quantity} {unit_from.pressure_b} a {unit_to.pressure_a}
+{quantity} {unit_from.pressure_a} en {unit_to.pressure_b}
+{quantity} {unit_from.pressure_b} en {unit_to.pressure_a}
+¿me puedes convertir {quantity} {unit_from.pressure_a} a {unit_to.pressure_b}?
+¿me puedes convertir {quantity} {unit_from.pressure_b} a {unit_to.pressure_a}?
+¿a cuánto equivalen {quantity} {unit_from.pressure_a} en {unit_to.pressure_b}?
+¿a cuánto equivalen {quantity} {unit_from.pressure_b} en {unit_to.pressure_a}?
+¿cuántos {unit_to.mass_a_m} son {quantity} {unit_from.mass_b}?
+¿cuántos {unit_to.temp_b_m} son {quantity} {unit_from.temp_a}?
+¿cuántos {unit_to.temp_a_m} son {quantity} {unit_from.temp_b}?
+¿cuántos {unit_to.time_b_m} son {quantity} {unit_from.time_a}?
+¿cuántos {unit_to.time_a_m} son {quantity} {unit_from.time_b}?
+¿cuántos {unit_to.volume_b_m} hay en {quantity} {unit_from.volume_a}?
+¿cuántos {unit_to.volume_a_m} hay en {quantity} {unit_from.volume_b}?
+¿cuántos {unit_to.speed_b_m} hay en {quantity} {unit_from.speed_a}?
+¿cuántos {unit_to.speed_a_m} hay en {quantity} {unit_from.speed_b}?
+¿cuántos {unit_to.data_b_m} hay en {quantity} {unit_from.data_a}?
+¿cuántos {unit_to.data_a_m} hay en {quantity} {unit_from.data_b}?
+¿cuántos {unit_to.temp_b_m} tiene {quantity} {unit_from.temp_a}?
+¿cuántos {unit_to.temp_a_m} tiene {quantity} {unit_from.temp_b}?
+¿cuántos {unit_to.time_b_m} tiene {quantity} {unit_from.time_a}?
+¿cuántos {unit_to.time_a_m} tiene {quantity} {unit_from.time_b}?
+¿cuántos {unit_to.area_b_m} tiene {quantity} {unit_from.area_a}?
+¿cuántos {unit_to.area_a_m} tiene {quantity} {unit_from.area_b}?
+dime cuántos {unit_to.speed_b_m} son {quantity} {unit_from.speed_a}
+dime cuántos {unit_to.speed_a_m} son {quantity} {unit_from.speed_b}
+dime cuántos {unit_to.data_b_m} son {quantity} {unit_from.data_a}
+dime cuántos {unit_to.data_a_m} son {quantity} {unit_from.data_b}
+dime cuántos {unit_to.length_b_m} son {quantity} {unit_from.length_a}
+dime cuántos {unit_to.length_a_m} son {quantity} {unit_from.length_b}
+¿cuántos {unit_to.time_b_m} son {quantity} {unit_from.time_a} por favor?
+¿cuántos {unit_to.time_a_m} son {quantity} {unit_from.time_b} por favor?
+¿cuántos {unit_to.area_b_m} son {quantity} {unit_from.area_a} por favor?
+¿cuántos {unit_to.area_a_m} son {quantity} {unit_from.area_b} por favor?
+¿cuántos {unit_to.mass_a_m} son {quantity} {unit_from.mass_b} por favor?
+¿cuántos {unit_to.data_b_m} caben en {quantity} {unit_from.data_a}?
+¿cuántos {unit_to.data_a_m} caben en {quantity} {unit_from.data_b}?
+¿cuántos {unit_to.length_b_m} caben en {quantity} {unit_from.length_a}?
+¿cuántos {unit_to.length_a_m} caben en {quantity} {unit_from.length_b}?
+¿cuántos {unit_to.volume_b_m} caben en {quantity} {unit_from.volume_a}?
+¿cuántos {unit_to.volume_a_m} caben en {quantity} {unit_from.volume_b}?
+¿cuántas {unit_to.area_b_f} son {quantity} {unit_from.area_a}?
+¿cuántas {unit_to.area_a_f} son {quantity} {unit_from.area_b}?
+¿cuántas {unit_to.mass_b_f} son {quantity} {unit_from.mass_a}?
+¿cuántas {unit_to.length_b_f} hay en {quantity} {unit_from.length_a}?
+¿cuántas {unit_to.volume_b_f} hay en {quantity} {unit_from.volume_a}?
+¿cuántas {unit_to.speed_b_f} hay en {quantity} {unit_from.speed_a}?
+dime cuántas {unit_to.mass_b_f} son {quantity} {unit_from.mass_a}
+dime cuántas {unit_to.time_a_f} son {quantity} {unit_from.time_b}
+¿cuántas {unit_to.volume_b_f} equivalen a {quantity} {unit_from.volume_a}?
+¿cuántas {unit_to.speed_b_f} equivalen a {quantity} {unit_from.speed_a}?
+¿cuántos {unit_to.length_b_m} son {quantity.un} {unit_from.sm_len_a}?
+¿cuántos {unit_to.length_a_m} son {quantity.un} {unit_from.sm_len_b}?
+¿cuántos {unit_to.length_a_m} son {quantity.una} {unit_from.sf_len_b}?
+¿cuántos {unit_to.length_b_m} hay en {quantity.un} {unit_from.sm_len_a}?
+¿cuántos {unit_to.length_a_m} hay en {quantity.un} {unit_from.sm_len_b}?
+¿cuántos {unit_to.length_a_m} hay en {quantity.una} {unit_from.sf_len_b}?
+convierte {quantity.un} {unit_from.sm_len_a} a {unit_to.length_b}
+convierte {quantity.un} {unit_from.sm_len_b} a {unit_to.length_a}
+convierte {quantity.una} {unit_from.sf_len_b} a {unit_to.length_a}
+¿cuánto es {quantity.un} {unit_from.sm_len_a} en {unit_to.length_b}?
+¿cuánto es {quantity.un} {unit_from.sm_len_b} en {unit_to.length_a}?
+¿cuánto es {quantity.una} {unit_from.sf_len_b} en {unit_to.length_a}?
+¿cuántos {unit_to.mass_a_m} son {quantity.una} {unit_from.sf_mass_b}?
+¿cuántos {unit_to.mass_a_m} hay en {quantity.una} {unit_from.sf_mass_b}?
+convierte {quantity.un} {unit_from.sm_mass_a} a {unit_to.mass_b}
+convierte {quantity.una} {unit_from.sf_mass_b} a {unit_to.mass_a}
+¿cuánto es {quantity.un} {unit_from.sm_mass_a} en {unit_to.mass_b}?
+¿cuánto es {quantity.una} {unit_from.sf_mass_b} en {unit_to.mass_a}?
+¿cuántos {unit_to.volume_b_m} son {quantity.un} {unit_from.sm_vol_a}?
+¿cuántos {unit_to.volume_a_m} son {quantity.un} {unit_from.sm_vol_b}?
+¿cuántos {unit_to.volume_a_m} son {quantity.una} {unit_from.sf_vol_b}?
+¿cuántos {unit_to.volume_b_m} hay en {quantity.un} {unit_from.sm_vol_a}?
+¿cuántos {unit_to.volume_a_m} hay en {quantity.un} {unit_from.sm_vol_b}?
+¿cuántos {unit_to.volume_a_m} hay en {quantity.una} {unit_from.sf_vol_b}?
+convierte {quantity.un} {unit_from.sm_vol_a} a {unit_to.volume_b}
+convierte {quantity.un} {unit_from.sm_vol_b} a {unit_to.volume_a}
+convierte {quantity.una} {unit_from.sf_vol_b} a {unit_to.volume_a}
+¿cuánto es {quantity.un} {unit_from.sm_vol_a} en {unit_to.volume_b}?
+¿cuánto es {quantity.un} {unit_from.sm_vol_b} en {unit_to.volume_a}?
+¿cuánto es {quantity.una} {unit_from.sf_vol_b} en {unit_to.volume_a}?
+¿cuántos {unit_to.time_b_m} son {quantity.un} {unit_from.sm_time_a}?
+¿cuántos {unit_to.time_a_m} son {quantity.un} {unit_from.sm_time_b}?
+¿cuántos {unit_to.time_b_m} son {quantity.una} {unit_from.sf_time_a}?
+¿cuántos {unit_to.time_b_m} hay en {quantity.un} {unit_from.sm_time_a}?
+¿cuántos {unit_to.time_a_m} hay en {quantity.un} {unit_from.sm_time_b}?
+¿cuántos {unit_to.time_b_m} hay en {quantity.una} {unit_from.sf_time_a}?
+convierte {quantity.un} {unit_from.sm_time_a} a {unit_to.time_b}
+convierte {quantity.un} {unit_from.sm_time_b} a {unit_to.time_a}
+convierte {quantity.una} {unit_from.sf_time_a} a {unit_to.time_b}
+¿cuánto es {quantity.un} {unit_from.sm_time_a} en {unit_to.time_b}?
+¿cuánto es {quantity.un} {unit_from.sm_time_b} en {unit_to.time_a}?
+¿cuánto es {quantity.una} {unit_from.sf_time_a} en {unit_to.time_b}?
+¿cuántos {unit_to.area_b_m} son {quantity.un} {unit_from.sm_area_a}?
+¿cuántos {unit_to.area_a_m} son {quantity.un} {unit_from.sm_area_b}?
+¿cuántos {unit_to.area_b_m} son {quantity.una} {unit_from.sf_area_a}?
+¿cuántos {unit_to.area_a_m} son {quantity.una} {unit_from.sf_area_b}?
+¿cuántos {unit_to.area_b_m} hay en {quantity.un} {unit_from.sm_area_a}?
+¿cuántos {unit_to.area_a_m} hay en {quantity.un} {unit_from.sm_area_b}?
+¿cuántos {unit_to.area_b_m} hay en {quantity.una} {unit_from.sf_area_a}?
+¿cuántos {unit_to.area_a_m} hay en {quantity.una} {unit_from.sf_area_b}?
+convierte {quantity.un} {unit_from.sm_area_a} a {unit_to.area_b}
+convierte {quantity.un} {unit_from.sm_area_b} a {unit_to.area_a}
+convierte {quantity.una} {unit_from.sf_area_a} a {unit_to.area_b}
+convierte {quantity.una} {unit_from.sf_area_b} a {unit_to.area_a}
+¿cuánto es {quantity.un} {unit_from.sm_area_a} en {unit_to.area_b}?
+¿cuánto es {quantity.un} {unit_from.sm_area_b} en {unit_to.area_a}?
+¿cuánto es {quantity.una} {unit_from.sf_area_a} en {unit_to.area_b}?
+¿cuánto es {quantity.una} {unit_from.sf_area_b} en {unit_to.area_a}?
+¿cuántos {unit_to.data_b_m} son {quantity.un} {unit_from.sm_data_a}?
+¿cuántos {unit_to.data_a_m} son {quantity.un} {unit_from.sm_data_b}?
+¿cuántos {unit_to.data_b_m} hay en {quantity.un} {unit_from.sm_data_a}?
+¿cuántos {unit_to.data_a_m} hay en {quantity.un} {unit_from.sm_data_b}?
+convierte {quantity.un} {unit_from.sm_data_a} a {unit_to.data_b}
+convierte {quantity.un} {unit_from.sm_data_b} a {unit_to.data_a}
+¿cuánto es {quantity.un} {unit_from.sm_data_a} en {unit_to.data_b}?
+¿cuánto es {quantity.un} {unit_from.sm_data_b} en {unit_to.data_a}?
+¿cuántas {unit_to.area_b_f} hay en {quantity.una} {unit_from.sf_area_a}?
+¿cuántas {unit_to.area_a_f} hay en {quantity.una} {unit_from.sf_area_b}?
+¿cuántas {unit_to.length_b_f} hay en {quantity.un} {unit_from.sm_len_a}?
+¿cuántas {unit_to.volume_b_f} hay en {quantity.un} {unit_from.sm_vol_a}?
+¿cuántas {unit_to.area_b_f} son {quantity.una} {unit_from.sf_area_a}?
+¿cuántas {unit_to.area_a_f} son {quantity.una} {unit_from.sf_area_b}?
+¿cuántas {unit_to.volume_b_f} son {quantity.un} {unit_from.sm_vol_a}?
+¿cuántas {unit_to.length_b_f} son {quantity.un} {unit_from.sm_len_a}?
+convierte {quantity.fused_length_a} a {unit_to.length_b}
+convierte {quantity.fused_length_b} a {unit_to.length_a}
+¿cuánto son {quantity.fused_length_a} en {unit_to.length_b}?
+¿cuánto son {quantity.fused_length_b} en {unit_to.length_a}?
+{quantity.fused_length_a} en {unit_to.length_b}
+{quantity.fused_length_b} en {unit_to.length_a}
+pasa {quantity.fused_length_a} a {unit_to.length_b}
+pasa {quantity.fused_length_b} a {unit_to.length_a}
+¿a cuánto equivalen {quantity.fused_length_a} en {unit_to.length_b}?
+¿a cuánto equivalen {quantity.fused_length_b} en {unit_to.length_a}?
+convierte {quantity.fused_mass_a} a {unit_to.mass_b}
+convierte {quantity.fused_mass_b} a {unit_to.mass_a}
+¿cuánto son {quantity.fused_mass_a} en {unit_to.mass_b}?
+¿cuánto son {quantity.fused_mass_b} en {unit_to.mass_a}?
+{quantity.fused_mass_a} en {unit_to.mass_b}
+{quantity.fused_mass_b} en {unit_to.mass_a}
+pasa {quantity.fused_mass_a} a {unit_to.mass_b}
+pasa {quantity.fused_mass_b} a {unit_to.mass_a}
+¿a cuánto equivalen {quantity.fused_mass_a} en {unit_to.mass_b}?
+¿a cuánto equivalen {quantity.fused_mass_b} en {unit_to.mass_a}?
+convierte {quantity.fused_speed_a} a {unit_to.speed_b}
+convierte {quantity.fused_speed_b} a {unit_to.speed_a}
+¿cuánto son {quantity.fused_speed_a} en {unit_to.speed_b}?
+¿cuánto son {quantity.fused_speed_b} en {unit_to.speed_a}?
+{quantity.fused_speed_a} en {unit_to.speed_b}
+{quantity.fused_speed_b} en {unit_to.speed_a}
+pasa {quantity.fused_speed_a} a {unit_to.speed_b}
+pasa {quantity.fused_speed_b} a {unit_to.speed_a}
+¿a cuánto equivalen {quantity.fused_speed_a} en {unit_to.speed_b}?
+¿a cuánto equivalen {quantity.fused_speed_b} en {unit_to.speed_a}?
+convierte {quantity.fused_volume_a} a {unit_to.volume_b}
+convierte {quantity.fused_volume_b} a {unit_to.volume_a}
+¿cuánto son {quantity.fused_volume_a} en {unit_to.volume_b}?
+¿cuánto son {quantity.fused_volume_b} en {unit_to.volume_a}?
+{quantity.fused_volume_a} en {unit_to.volume_b}
+{quantity.fused_volume_b} en {unit_to.volume_a}
+pasa {quantity.fused_volume_a} a {unit_to.volume_b}
+pasa {quantity.fused_volume_b} a {unit_to.volume_a}
+¿a cuánto equivalen {quantity.fused_volume_a} en {unit_to.volume_b}?
+¿a cuánto equivalen {quantity.fused_volume_b} en {unit_to.volume_a}?
+convierte {quantity.fused_temp_a} a {unit_to.temp_b}
+convierte {quantity.fused_temp_b} a {unit_to.temp_a}
+¿cuánto son {quantity.fused_temp_a} en {unit_to.temp_b}?
+¿cuánto son {quantity.fused_temp_b} en {unit_to.temp_a}?
+{quantity.fused_temp_a} en {unit_to.temp_b}
+{quantity.fused_temp_b} en {unit_to.temp_a}
+pasa {quantity.fused_temp_a} a {unit_to.temp_b}
+pasa {quantity.fused_temp_b} a {unit_to.temp_a}
+¿a cuánto equivalen {quantity.fused_temp_a} en {unit_to.temp_b}?
+¿a cuánto equivalen {quantity.fused_temp_b} en {unit_to.temp_a}?
+convierte {quantity.fused_data_a} a {unit_to.data_b}
+convierte {quantity.fused_data_b} a {unit_to.data_a}
+¿cuánto son {quantity.fused_data_a} en {unit_to.data_b}?
+¿cuánto son {quantity.fused_data_b} en {unit_to.data_a}?
+{quantity.fused_data_a} en {unit_to.data_b}
+{quantity.fused_data_b} en {unit_to.data_a}
+pasa {quantity.fused_data_a} a {unit_to.data_b}
+pasa {quantity.fused_data_b} a {unit_to.data_a}
+¿a cuánto equivalen {quantity.fused_data_a} en {unit_to.data_b}?
+¿a cuánto equivalen {quantity.fused_data_b} en {unit_to.data_a}?
+hoy hacen {quantity} {unit_from.temp_a} ¿cuánto es eso en {unit_to.temp_b}?
+hoy hacen {quantity} {unit_from.temp_b} ¿cuánto es eso en {unit_to.temp_a}?
+el horno está a {quantity} {unit_from.temp_a} ¿cuánto es en {unit_to.temp_b}?
+el horno está a {quantity} {unit_from.temp_b} ¿cuánto es en {unit_to.temp_a}?
+peso {quantity} {unit_from.mass_a} ¿cuánto es eso en {unit_to.mass_b}?
+peso {quantity} {unit_from.mass_b} ¿cuánto es eso en {unit_to.mass_a}?
+mido {quantity} {unit_from.length_a} ¿cuánto es eso en {unit_to.length_b}?
+mido {quantity} {unit_from.length_b} ¿cuánto es eso en {unit_to.length_a}?
+el límite de velocidad es {quantity} {unit_from.speed_a} ¿cuánto es en {unit_to.speed_b}?
+el límite de velocidad es {quantity} {unit_from.speed_b} ¿cuánto es en {unit_to.speed_a}?
+la receta pide {quantity} {unit_from.volume_a} ¿a cuántas {unit_to.volume_b_f} equivale?
+corrí {quantity} {unit_from.length_a} ¿cuánto es en {unit_to.length_b}?
+corrí {quantity} {unit_from.length_b} ¿cuánto es en {unit_to.length_a}?
+el archivo pesa {quantity} {unit_from.data_a} ¿cuánto es en {unit_to.data_b}?
+el archivo pesa {quantity} {unit_from.data_b} ¿cuánto es en {unit_to.data_a}?
+dame {quantity} {unit_from.speed_a} en {unit_to.speed_b}
+dame {quantity} {unit_from.speed_b} en {unit_to.speed_a}
+dame {quantity} {unit_from.data_a} en {unit_to.data_b}
+dame {quantity} {unit_from.data_b} en {unit_to.data_a}
+dame {quantity} {unit_from.length_a} en {unit_to.length_b}
+dame {quantity} {unit_from.length_b} en {unit_to.length_a}
+muéstrame {quantity} {unit_from.time_a} en {unit_to.time_b}
+muéstrame {quantity} {unit_from.time_b} en {unit_to.time_a}
+muéstrame {quantity} {unit_from.area_a} en {unit_to.area_b}
+muéstrame {quantity} {unit_from.area_b} en {unit_to.area_a}
+muéstrame {quantity} {unit_from.mass_a} en {unit_to.mass_b}
+muéstrame {quantity} {unit_from.mass_b} en {unit_to.mass_a}
+pásame {quantity.money} {unit_from.cur} en {unit_to.cur}
+cámbiame {quantity.money} {unit_from.cur} en {unit_to.cur}
+cambia {quantity.money} {unit_from.cur} en {unit_to.cur}
+pásame {quantity.money} {unit_from.cur} a {unit_to.cur}
+convierte {quantity.money} {unit_from.cur} a {unit_to.cur}
+cambia {quantity.money} {unit_from.cur} a {unit_to.cur}
+conviérteme {quantity.money} {unit_from.cur} a {unit_to.cur}
+cámbiame {quantity.money} {unit_from.cur} a {unit_to.cur}
+pasa {quantity.money} {unit_from.cur} en {unit_to.cur}
+convierte {quantity.money} {unit_from.cur} en {unit_to.cur}
+pasa {quantity.money} {unit_from.cur} a {unit_to.cur}
+conviérteme {quantity.money} {unit_from.cur} en {unit_to.cur}
+cuánto son {quantity.money} {unit_from.cur} en {unit_to.cur}
+cuántos son {quantity.money} {unit_from.cur} en {unit_to.cur}
+cuánto es {quantity.money} {unit_from.cur} en {unit_to.cur}
+a cuánto equivalen {quantity.money} {unit_from.cur} en {unit_to.cur}
+cuántos {unit_to.curm} me dan por {quantity.money} {unit_from.cur}
+cuántos {unit_to.curm} equivalen a {quantity.money} {unit_from.cur}
+cuántos {unit_to.curm} son {quantity.money} {unit_from.cur}
+cuántos {unit_to.curm} hay en {quantity.money} {unit_from.cur}
+cuántas {unit_to.curf} me dan por {quantity.money} {unit_from.cur}
+cuántas {unit_to.curf} son {quantity.money} {unit_from.cur}
+{quantity.money} {unit_from.cur} en {unit_to.cur}
+{quantity.money} {unit_from.cur} a {unit_to.cur}
+cuánto es {quantity.un1} {unit_from.curm1} en {unit_to.cur}
+cuánto vale {quantity.un1} {unit_from.curm1} en {unit_to.cur}
+cuánto es {quantity.una1} {unit_from.curf1} en {unit_to.cur}
+cuánto vale {quantity.una1} {unit_from.curf1} en {unit_to.cur}
+cuántos {unit_to.curm} vale {quantity.un1} {unit_from.curm1}
+cuántos {unit_to.curm} hay en {quantity.un1} {unit_from.curm1}
+cuántos {unit_to.curm} es {quantity.un1} {unit_from.curm1}
+cuántos {unit_to.curm} son {quantity.un1} {unit_from.curm1}
+cuál es el cambio del {unit_from.curm1} al {unit_to.curm1}
+a cuánto está el tipo de cambio del {unit_from.curm1} al {unit_to.curm1}
+mira el cambio del {unit_from.curm1} al {unit_to.curm1}
+cuál es el tipo de cambio del {unit_from.curm1} al {unit_to.curm1}
+dime el tipo de cambio del {unit_from.curm1} al {unit_to.curm1}
+cómo está el cambio del {unit_from.curm1} al {unit_to.curm1}
+dime el cambio del {unit_from.curm1} al {unit_to.curm1}
+mira el tipo de cambio del {unit_from.curm1} al {unit_to.curm1}
+cómo está el tipo de cambio del {unit_from.curm1} al {unit_to.curm1}
+a cuánto está el cambio del {unit_from.curm1} al {unit_to.curm1}
+cómo está el cambio del {unit_from.curm1} a la {unit_to.curf1}
+cuál es el cambio del {unit_from.curm1} a la {unit_to.curf1}
+cómo está el tipo de cambio del {unit_from.curm1} a la {unit_to.curf1}
+dime el tipo de cambio del {unit_from.curm1} a la {unit_to.curf1}
+dime el cambio del {unit_from.curm1} a la {unit_to.curf1}
+cuál es el tipo de cambio del {unit_from.curm1} a la {unit_to.curf1}
+cuál es el tipo de cambio de la {unit_from.curf1} al {unit_to.curm1}
+dime el cambio de la {unit_from.curf1} al {unit_to.curm1}
+cuál es el cambio de la {unit_from.curf1} al {unit_to.curm1}
+cómo está el cambio de la {unit_from.curf1} al {unit_to.curm1}
+dime el tipo de cambio de la {unit_from.curf1} al {unit_to.curm1}
+cómo está el tipo de cambio de la {unit_from.curf1} al {unit_to.curm1}
+cómo está el tipo de cambio del {unit_from.curm1}
+dime la cotización del {unit_from.curm1} hoy
+cuál es el cambio del {unit_from.curm1}
+cuál es el tipo de cambio del {unit_from.curm1}
+dime el cambio del {unit_from.curm1}
+cuál es la cotización del {unit_from.curm1} hoy
+dime la cotización del {unit_from.curm1}
+cómo está el cambio del {unit_from.curm1} hoy
+cuánto está el {unit_from.curm1}
+cómo va el {unit_from.curm1}
+cómo va el {unit_from.curm1} hoy
+cuánto está el {unit_from.curm1} hoy
+cuánto vale el {unit_from.curm1}
+a cuánto está el {unit_from.curm1} hoy
+a cuánto está el {unit_from.curm1}
+a cómo está el {unit_from.curm1} hoy
+a cuánto está la {unit_from.curf1}
+cómo va la {unit_from.curf1}
+cuánto vale la {unit_from.curf1}
+cuánto vale la {unit_from.curf1} hoy
+cómo va la {unit_from.curf1} hoy
+cuánto vale el {unit_from.curm1} en {unit_to.curm1}
+cuánto vale el {unit_from.curm1} frente al {unit_to.curm1}
+a cuánto está el {unit_from.curm1} frente al {unit_to.curm1}
+a cuánto está el {unit_from.curm1} respecto al {unit_to.curm1}
+a cuánto está el {unit_from.curm1} en {unit_to.curm1}
+cuánto vale el {unit_from.curm1} contra el {unit_to.curm1}
+a cuánto está el {unit_from.curm1} contra el {unit_to.curm1}
+cuánto vale el {unit_from.curm1} respecto al {unit_to.curm1}
+cambio del {unit_from.curm1} al {unit_to.curm1}
+cambio {unit_from.curm1} a {unit_to.curm1}
+cambio {unit_from.curm1} al {unit_to.curm1}
+cambio del {unit_from.curm1} a {unit_to.curm1}
+cambio de {unit_from.curm1} al {unit_to.curm1}
+cambio de {unit_from.curm1} a {unit_to.curm1}
+tipo de cambio {unit_from.curm1} {unit_to.curm1}
+cotización {unit_from.curm1} {unit_to.curm1}
+podrías convertir {quantity.money} {unit_from.cur} a {unit_to.cur}
+quiero convertir {quantity.money} {unit_from.cur} a {unit_to.cur}
+podrías pasar {quantity.money} {unit_from.cur} a {unit_to.cur}
+podrías cambiar {quantity.money} {unit_from.cur} a {unit_to.cur}
+necesito pasar {quantity.money} {unit_from.cur} a {unit_to.cur}
+necesito convertir {quantity.money} {unit_from.cur} a {unit_to.cur}
+si cambio {quantity.money} {unit_from.cur} cuántos {unit_to.curm} me dan
+eh cuánto son {quantity.money} {unit_from.cur} en {unit_to.cur}
+oye pasa {quantity.money} {unit_from.cur} a {unit_to.cur}
+cuántos {unit_to=días} tiene {quantity=un} {unit_from=mes}
+cuántos {unit_to=segundos} hay en {quantity=un} {unit_from=año}
+cuántos {unit_to=minutos} hay en {quantity=un} {unit_from=mes}
+cuántos {unit_to=segundos} tiene {quantity=un} {unit_from=mes}
+cuántos {unit_to=días} hay en {quantity=un} {unit_from=mes}
+cuántos {unit_to=minutos} hay en {quantity=un} {unit_from=lustro}
+cuántos {unit_to=días} hay en {quantity=un} {unit_from=siglo}
+cuántos {unit_to=minutos} tiene {quantity=un} {unit_from=mes}
+cuántos {unit_to=meses} tiene {quantity=un} {unit_from=mes}
+cuántos {unit_to=segundos} tiene {quantity=un} {unit_from=año}
+cuántos {unit_to=segundos} hay en {quantity=un} {unit_from=lustro}
+cuántos {unit_to=segundos} hay en {quantity=un} {unit_from=mes}
+cuántos {unit_to=segundos} hay en {quantity=un} {unit_from=siglo}
+cuántos {unit_to=días} tiene {quantity=un} {unit_from=año}
+cuántos {unit_to=meses} hay en {quantity=un} {unit_from=siglo}
+cuántos {unit_to=días} tiene {quantity=un} {unit_from=lustro}
+cuántos {unit_to=días} tiene {quantity=un} {unit_from=siglo}
+cuántos {unit_to=meses} hay en {quantity=un} {unit_from=año}
+cuántos {unit_to=días} hay en {quantity=un} {unit_from=lustro}
+cuántos {unit_to=meses} tiene {quantity=un} {unit_from=siglo}
+cuántos {unit_to=meses} hay en {quantity=un} {unit_from=mes}
+cuántos {unit_to=segundos} tiene {quantity=un} {unit_from=siglo}
+cuántos {unit_to=minutos} tiene {quantity=un} {unit_from=lustro}
+cuántos {unit_to=minutos} hay en {quantity=un} {unit_from=año}
+cuántos {unit_to=meses} hay en {quantity=un} {unit_from=lustro}
+cuántos {unit_to=días} hay en {quantity=un} {unit_from=año}
+cuántos {unit_to=segundos} tiene {quantity=un} {unit_from=lustro}
+cuántos {unit_to=meses} tiene {quantity=un} {unit_from=año}
+cuántos {unit_to=minutos} tiene {quantity=un} {unit_from=año}
+cuántos {unit_to=minutos} hay en {quantity=un} {unit_from=siglo}
+cuántos {unit_to=meses} tiene {quantity=un} {unit_from=lustro}
+cuántos {unit_to=minutos} tiene {quantity=un} {unit_from=siglo}
+cuántas {unit_to=horas} hay en {quantity=un} {unit_from=siglo}
+cuántas {unit_to=semanas} hay en {quantity=un} {unit_from=siglo}
+cuántas {unit_to=semanas} tiene {quantity=un} {unit_from=año}
+cuántas {unit_to=horas} hay en {quantity=un} {unit_from=año}
+cuántas {unit_to=horas} hay en {quantity=un} {unit_from=mes}
+cuántas {unit_to=semanas} tiene {quantity=un} {unit_from=siglo}
+cuántas {unit_to=semanas} hay en {quantity=un} {unit_from=año}
+cuántas {unit_to=horas} tiene {quantity=un} {unit_from=año}
+cuántas {unit_to=semanas} hay en {quantity=un} {unit_from=mes}
+cuántas {unit_to=horas} tiene {quantity=un} {unit_from=siglo}
+cuántas {unit_to=semanas} tiene {quantity=un} {unit_from=mes}
+cuántas {unit_to=horas} tiene {quantity=un} {unit_from=mes}
+cuántas {unit_to=semanas} son {quantity=tres} {unit_from=años}
+cuántas {unit_to=semanas} hay en {quantity=cinco} {unit_from=años}
+cuántas {unit_to=semanas} son {quantity=cinco} {unit_from=meses}
+cuántas {unit_to=horas} son {quantity=tres} {unit_from=años}
+cuántas {unit_to=horas} son {quantity=cinco} {unit_from=años}
+cuántas {unit_to=horas} son {quantity=dos} {unit_from=años}
+cuántas {unit_to=semanas} son {quantity=dos} {unit_from=meses}
+cuántas {unit_to=semanas} hay en {quantity=tres} {unit_from=años}
+cuántas {unit_to=horas} hay en {quantity=dos} {unit_from=años}
+cuántas {unit_to=horas} hay en {quantity=cinco} {unit_from=años}
+cuántas {unit_to=semanas} hay en {quantity=cinco} {unit_from=meses}
+cuántas {unit_to=horas} son {quantity=cinco} {unit_from=meses}
+cuántas {unit_to=semanas} son {quantity=tres} {unit_from=meses}
+cuántas {unit_to=semanas} son {quantity=cinco} {unit_from=años}
+cuántas {unit_to=horas} hay en {quantity=tres} {unit_from=años}
+cuántas {unit_to=semanas} hay en {quantity=tres} {unit_from=meses}
+cuántas {unit_to=semanas} hay en {quantity=dos} {unit_from=meses}
+cuántas {unit_to=horas} hay en {quantity=cinco} {unit_from=meses}
+cuántas {unit_to=semanas} hay en {quantity=dos} {unit_from=años}
+cuántas {unit_to=horas} son {quantity=dos} {unit_from=meses}
+cuántos {unit_to=metros} son {quantity=una} {unit_from=yarda}
+cuántos {unit_to=centímetros} hay en {quantity=una} {unit_from=legua}
+cuántos {unit_to=centímetros} son {quantity=una} {unit_from=milla}
+cuántos {unit_to=metros} hay en {quantity=una} {unit_from=milla}
+cuántos {unit_to=milímetros} hay en {quantity=una} {unit_from=legua}
+cuántos {unit_to=metros} son {quantity=una} {unit_from=milla}
+cuántos {unit_to=metros} son {quantity=una} {unit_from=legua}
+cuántos {unit_to=centímetros} hay en {quantity=una} {unit_from=yarda}
+cuántos {unit_to=milímetros} hay en {quantity=una} {unit_from=milla}
+cuántos {unit_to=metros} tiene {quantity=una} {unit_from=legua}
+cuántos {unit_to=metros} hay en {quantity=una} {unit_from=legua}
+cuántos {unit_to=milímetros} son {quantity=una} {unit_from=yarda}
+cuántos {unit_to=milímetros} tiene {quantity=una} {unit_from=milla}
+cuántos {unit_to=metros} tiene {quantity=una} {unit_from=yarda}
+cuántos {unit_to=centímetros} tiene {quantity=una} {unit_from=milla}
+cuántos {unit_to=milímetros} son {quantity=una} {unit_from=milla}
+cuántos {unit_to=centímetros} tiene {quantity=una} {unit_from=yarda}
+cuántos {unit_to=centímetros} tiene {quantity=una} {unit_from=legua}
+cuántos {unit_to=milímetros} tiene {quantity=una} {unit_from=legua}
+cuántos {unit_to=centímetros} son {quantity=una} {unit_from=yarda}
+cuántos {unit_to=centímetros} hay en {quantity=una} {unit_from=milla}
+cuántos {unit_to=centímetros} son {quantity=una} {unit_from=legua}
+cuántos {unit_to=metros} hay en {quantity=una} {unit_from=yarda}
+cuántos {unit_to=metros} tiene {quantity=una} {unit_from=milla}
+cuántos {unit_to=milímetros} tiene {quantity=una} {unit_from=yarda}
+cuántos {unit_to=milímetros} son {quantity=una} {unit_from=legua}
+cuántos {unit_to=milímetros} hay en {quantity=una} {unit_from=yarda}

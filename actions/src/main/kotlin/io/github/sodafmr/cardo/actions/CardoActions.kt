@@ -5,6 +5,7 @@ import io.github.sodafmr.cardo.actions.apps.Apps
 import io.github.sodafmr.cardo.actions.calendar.CalendarActions
 import io.github.sodafmr.cardo.actions.clock.Alarms
 import io.github.sodafmr.cardo.actions.clock.ClockCore
+import io.github.sodafmr.cardo.actions.clock.ClockDesk
 import io.github.sodafmr.cardo.actions.clock.Reminders
 import io.github.sodafmr.cardo.actions.clock.Stopwatch
 import io.github.sodafmr.cardo.actions.clock.Timers
@@ -52,6 +53,7 @@ class CardoActions internal constructor(private val env: ActionEnv, online: Onli
 
     /** For the app's own screens. */
     val reminders = Reminders(env, core)
+    val clock = ClockDesk(env, core, alarms, timers)
     val notes = Notes(env)
     val calendar = CalendarActions(env)
 

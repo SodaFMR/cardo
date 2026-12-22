@@ -21,7 +21,7 @@ import kotlin.math.roundToInt
  * list and different answers. An answer says the result first and stops; long lists are cut when spoken and complete on
  * screen.
  */
-internal class Answers(private val w: ResponseWriter, private val clock: Clock, private val region: () -> String) {
+internal class Answers(private val w: ResponseWriter, private val clock: Clock, private val region: () -> String, private val unit: () -> TemperatureUnit) {
     private val today: LocalDate get() = LocalDate.now(clock)
 
     private fun t(key: String, lang: Lang, vararg args: String) = Phrasebook.get(key, lang, *args)
@@ -113,7 +113,8 @@ internal class Answers(private val w: ResponseWriter, private val clock: Clock, 
                 // Whatever the other app puts in its player.
                 val name = UntrustedText(outcome.title).shown
                 val artist = outcome.artist?.let { UntrustedText(it).shown }?.ifEmpty { null }
-                both(lang, Card.Info(name, listOfNotNull(artist, outcome.appLabel).joinToString(", "))) { spoken ->
+                // The card shows its value large, so that is the name of what plays; who plays it is the line above.
+                both(lang, Card.Info(listOfNotNull(artist, outcome.appLabel).joinToString(", "), name)) { spoken ->
                     val title = w.quote(name, lang, spoken)
                     if (artist == null) t("done.playing", lang, title, outcome.appLabel) else t("done.playing.by", lang, title, artist)
                 }
@@ -442,17 +443,17 @@ internal class Answers(private val w: ResponseWriter, private val clock: Clock, 
         val from = Formats.amount(o.value, lang) + " " + Currencies.name(o.from, o.value, lang)
         val to = Formats.amount(result, lang) + " " + Currencies.name(o.to, result, lang)
         val rate = if (o.asOf == today) t("rate.today", lang) else t("rate.day", lang, Formats.shortDate(o.asOf, today, lang))
-        return w.response(lang, t("done.money", lang, from, to, rate), card = Card.Calc(from, to))
+        return w.response(lang, t("done.money", lang, from, to, rate), card = Card.Calc(from, to, o.asOf))
     }
 
     // ---- weather ---------------------------------------------------------------------------------------------------
 
-    private fun degrees(celsius: Int) = if (region() in FAHRENHEIT) (celsius * 9 / 5.0 + 32).roundToInt() else celsius
+    private fun degrees(celsius: Int) = unit().from(celsius)
 
     private fun wet(d: DayForecast) = d.sky in WET || (d.rainPercent ?: 0) >= LIKELY
 
     private fun weather(o: Outcome.WeatherIs, lang: Lang): Response {
-        val card = Card.Weather(o.place, o.nowC, o.nowSky, o.days)
+        val card = Card.Weather(o.place, o.nowC, o.nowSky, o.days, unit())
         val day = o.days.first()
         val text =
             when {
@@ -606,7 +607,6 @@ internal class Answers(private val w: ResponseWriter, private val clock: Clock, 
         /** Degrees Celsius between the temperature and what it feels like that are worth saying. */
         const val NOTICEABLE = 3
         val WET = setOf(Sky.DRIZZLE, Sky.RAIN, Sky.SNOW, Sky.THUNDER)
-        val FAHRENHEIT = setOf("US", "LR", "BS", "BZ", "KY", "PW", "FM", "MH")
         val MILES = setOf("US", "GB", "LR")
         val BRACKETS = Regex("\\s*\\([^()]*\\)|\\s*\\[[^\\[\\]]*]")
     }

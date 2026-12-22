@@ -13,39 +13,43 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      # A tag can be moved to other code, a commit cannot.
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
 
-      - uses: gradle/actions/wrapper-validation@v4
+      - name: every action is pinned to a commit
+        run: |
+          if grep -nE '^\s*(- )?uses:' .github/workflows/*.yml | grep -vE '@[0-9a-f]{40}( |$)'; then exit 1; fi
+          test -f gradle/verification-metadata.xml
 
-      - uses: actions/setup-java@v4
+      - uses: gradle/actions/wrapper-validation@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
+
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
         with:
           distribution: temurin
           java-version: 17
 
-      # CI-only: local.properties is absent on the runner, so AGP locates the SDK through
-      # ANDROID_HOME, which setup-android exports. The platform and build-tools are not
-      # preinstalled at these versions, so install them explicitly.
-      - uses: android-actions/setup-android@v3
-        with:
-          packages: "platforms;android-37.0 build-tools;37.0.0"
+      # The runner image brings the SDK and exports ANDROID_HOME, without these two versions.
+      - run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;37.0.0" > /dev/null
 
       # settings.gradle.kts downloads the pinned sherpa-onnx AAR into this cache on first use.
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ~/.cache/cardo-artifacts
           key: cardo-artifacts-${{ hashFiles('artifacts.lock.json') }}
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
 
       # Both apps, debug and release, with their privacy checks and the proof that the check still bites.
       - run: ./gradlew build --stacktrace
 
       - run: for apk in app/build/outputs/apk/*/*/*.apk; do scripts/check-apk-libs.sh "$apk"; done
 
-      # No keystore on the runner, so the release APKs are unsigned: for testers, not for publishing.
-      - uses: actions/upload-artifact@v4
+      # Gradle never signs a release, so these cannot be installed as they are: for whoever wants to compare a build.
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: cardo-apks
-          path: app/build/outputs/apk/*/*/*.apk
+          path: app/build/outputs/apk/*/release/*.apk
           if-no-files-found: error
           retention-days: 14

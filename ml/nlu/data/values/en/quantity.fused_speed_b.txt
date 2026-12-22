@@ -1,0 +1,7 @@
+# quantity.fused_speed_b (EN): quantity.fused_speed values on side B of the speed split; the from/to sides of a template never share a unit.
+60mph
+30mph
+50mph
+70mph
+25mph
+10knots

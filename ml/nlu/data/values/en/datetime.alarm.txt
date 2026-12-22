@@ -1,0 +1,57 @@
+# datetime.alarm (EN)
+7 am
+6 am
+8 am
+5 am
+9 am
+10 am
+6:30
+7:30
+8:15
+5:45
+6:45
+7:15
+9:30
+six thirty
+seven thirty
+seven o'clock
+6 o'clock
+eight o'clock
+five o'clock
+6:30 am
+7:45 am
+10 pm
+11 pm
+noon
+half past six
+quarter to seven
+morning
+morning
+evening
+afternoon
+night
+early morning
+monday
+tuesday
+wednesday
+thursday
+friday
+saturday
+sunday
+monday morning
+friday morning
+sunday morning
+4 am
+five am
+six am
+seven am
+eight am
+nine am
+3 pm
+two pm
+5:30
+five fifteen
+6:10
+7:05
+8:20
+4:50

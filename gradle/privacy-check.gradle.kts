@@ -11,6 +11,11 @@
 //  verifyApkPrivacy<Variant>  reads the finished release APK: dex, resources and native libraries.
 //  provePrivacyCheck          runs the offline rules on the online variant and expects them to fail, so a check
 //                             that stopped finding anything does not pass unnoticed.
+//  provePrivacyRules          the same for each way around the rules in gradle/privacy/fixtures.
+//
+// It reads names: of classes, methods, native functions and the ones written in strings. Code that puts a name together
+// while it runs is out of reach of any such check. Against that, every library is pinned to a hash
+// (gradle/verification-metadata.xml), and "Cardo Offline" does not have the permission, whatever its code tries.
 
 import java.io.DataInputStream
 import java.nio.ByteBuffer
@@ -37,8 +42,12 @@ abstract class PrivacyRulesTask : DefaultTask() {
     @get:Internal
     val networkTypes = listOf(
         "java/net/HttpURLConnection", "java/net/URLConnection", "java/net/Socket", "java/net/DatagramSocket",
-        "java/net/ServerSocket", "java/nio/channels/SocketChannel", "java/nio/channels/DatagramChannel",
-        "javax/net/", "android/net/http/", "android/webkit/", "android/app/DownloadManager", "okhttp3/",
+        "java/net/ServerSocket", "java/net/MulticastSocket", "java/net/InetAddress", "java/net/Inet4Address",
+        "java/net/Inet6Address", "java/net/InetSocketAddress", "java/net/URLClassLoader", "java/net/http/",
+        "java/nio/channels/SocketChannel", "java/nio/channels/ServerSocketChannel", "java/nio/channels/DatagramChannel",
+        "java/nio/channels/AsynchronousSocketChannel", "java/nio/channels/AsynchronousServerSocketChannel",
+        "javax/net/", "android/net/http/", "android/net/Network", "android/net/SSLCertificateSocketFactory", "android/net/nsd/",
+        "android/net/wifi/p2p/", "android/webkit/", "android/widget/VideoView", "android/app/DownloadManager", "okhttp3/",
     )
 
     @get:Internal
@@ -46,10 +55,27 @@ abstract class PrivacyRulesTask : DefaultTask() {
 
     /** What `:net` itself uses. */
     @get:Internal
-    val typesOfNet = setOf("java/net/HttpURLConnection", "java/net/URLConnection", "javax/net/ssl/HttpsURLConnection")
+    val typesOfNet = setOf("java/net/HttpURLConnection", "java/net/URLConnection", "javax/net/ssl/HttpsURLConnection").let { types ->
+        // The compiler writes the name of a type into the message of a failed cast.
+        types + types.mapNotNull(::forbiddenName).map { "the name $it" }
+    }
 
     @get:Internal
-    val networkCalls = setOf("java/net/URL.openConnection", "java/net/URL.openStream")
+    val networkCalls = setOf("java/net/URL.openConnection", "java/net/URL.openStream", "java/net/URL.getContent")
+
+    /** Harmless with a file of the app, a connection with an address: only in the forms that take one. */
+    @get:Internal
+    val addressCalls = Regex(
+        "android/media/Media(Player|Extractor|MetadataRetriever)\\.(setDataSource|create)\\(.*(Ljava/lang/String;|Landroid/net/Uri;).*" +
+            "|kotlin/io/TextStreamsKt[^.]*\\.read(Bytes|Text)(\\\$default)?\\(Ljava/net/URL;.*",
+    )
+
+    /** Ways to reach a class without naming it in the code. Our own code has no use for them. */
+    @get:Internal
+    val reflection = Regex(
+        "java/lang/Class\\.forName|java/lang/ClassLoader\\.loadClass|java/lang/reflect/Method\\.invoke" +
+            "|java/lang/invoke/MethodHandles.*|dalvik/system/.*",
+    )
 
     @get:Internal
     val socketSymbols = setOf(
@@ -57,10 +83,31 @@ abstract class PrivacyRulesTask : DefaultTask() {
         "gethostbyname", "android_getaddrinfofornetwork",
     )
 
+    /** Functions that reach any other one, or another program. */
+    @get:Internal
+    val loaderSymbols = setOf(
+        "syscall", "dlopen", "dlsym", "android_dlopen_ext", "popen", "system", "fork", "vfork", "execve", "execv", "execl", "execvp",
+        "posix_spawn", "posix_spawnp",
+    )
+
+    /** `libname.so: symbol symbol`: the [loaderSymbols] each library we ship is known to import. */
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE) abstract val nativeAllowFile: RegularFileProperty
+
+    /** Library name to the loader symbols it may import. */
+    protected open fun nativeAllowed(): Map<String, Set<String>> = nativeAllowFile.get().asFile.readLines()
+        .filter { it.isNotBlank() && !it.startsWith("#") }
+        .associate { line -> line.substringBefore(':') to line.substringAfter(':').trim().split(' ').toSet() }
+
     fun isForbidden(type: String) = (networkTypes + handOffTypes).any { if (it.endsWith("/")) type.startsWith(it) else type == it }
 
-    /** Network functions an ELF library imports. Both ABIs we ship are 64-bit and little-endian. */
-    fun importedSockets(bytes: ByteArray): List<String> {
+    /** [call] is `owner.name(parameters)`. */
+    fun isForbiddenCall(call: String) = call.substringBefore('(') in networkCalls || addressCalls.matches(call)
+
+    /** A class we look for, written in a text, in either spelling: what `Class.forName` would need. */
+    fun forbiddenName(text: String): String? = text.replace('.', '/').let { t -> networkTypes.firstOrNull { it in t } }
+
+    /** The functions we look for that an ELF library imports. Both ABIs we ship are 64-bit and little-endian. */
+    fun imports(bytes: ByteArray): List<String> {
         val elf = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
         require(bytes.size > 64 && elf.getInt(0) == 0x464c457f && bytes[4].toInt() == 2) { "not a 64-bit ELF file" }
         val sections = elf.getLong(0x28).toInt()
@@ -79,7 +126,7 @@ abstract class PrivacyRulesTask : DefaultTask() {
                 val start = names + elf.getInt(symbol)
                 var end = start
                 while (bytes[end].toInt() != 0) end++
-                String(bytes, start, end - start, Charsets.US_ASCII).takeIf { it in socketSymbols }?.let(found::add)
+                String(bytes, start, end - start, Charsets.US_ASCII).takeIf { it in socketSymbols || it in loaderSymbols }?.let(found::add)
             }
         }
         require(symbolTables == 1) { "found $symbolTables dynamic symbol tables" }
@@ -87,7 +134,52 @@ abstract class PrivacyRulesTask : DefaultTask() {
     }
 
     fun nativeProblem(name: String, bytes: ByteArray): String? =
-        importedSockets(bytes).ifEmpty { null }?.let { "native: $name imports ${it.joinToString()}" }
+        (imports(bytes) - nativeAllowed()[name.substringAfterLast('/')].orEmpty()).ifEmpty { null }?.let { "native: $name imports ${it.joinToString()}" }
+
+    /** Classes, calls (`owner.name(parameters)`) and texts of a class file, read from its constant pool. */
+    class References(val types: Set<String>, val calls: Set<String>, val texts: Set<String>)
+
+    fun references(classFile: ByteArray): References {
+        val input = DataInputStream(classFile.inputStream())
+        require(input.readInt() == 0xCAFEBABE.toInt()) { "not a class file" }
+        input.skipBytes(4)
+        val size = input.readUnsignedShort()
+        val texts = arrayOfNulls<String>(size)
+        val classNames = IntArray(size)
+        val nameAndTypes = arrayOfNulls<Pair<Int, Int>>(size)
+        val members = mutableListOf<Pair<Int, Int>>()
+        val strings = mutableListOf<Int>()
+        var index = 1
+        while (index < size) {
+            when (val tag = input.readUnsignedByte()) {
+                1 -> texts[index] = input.readUTF()
+                3, 4, 17, 18 -> input.skipBytes(4)
+                5, 6 -> { input.skipBytes(8); index++ }
+                7 -> classNames[index] = input.readUnsignedShort()
+                8 -> strings += input.readUnsignedShort()
+                16, 19, 20 -> input.skipBytes(2)
+                9, 10, 11 -> members += input.readUnsignedShort() to input.readUnsignedShort()
+                12 -> nameAndTypes[index] = input.readUnsignedShort() to input.readUnsignedShort()
+                15 -> input.skipBytes(3)
+                else -> error("unknown constant $tag")
+            }
+            index++
+        }
+        val types = classNames.filter { it != 0 }.mapNotNull { texts[it]?.removePrefix("[L")?.removeSuffix(";") }.toSet()
+        val calls = members.map { (owner, member) ->
+            val (name, type) = nameAndTypes[member]!!
+            texts[classNames[owner]] + "." + texts[name] + texts[type]
+        }.toSet()
+        return References(types, calls, strings.mapNotNull { texts[it] }.toSet())
+    }
+
+    /** What a class file does that it must not. [ours] is for the app's own code, which has stricter rules. */
+    fun findings(classFile: ByteArray, ours: Boolean): List<String> {
+        val found = references(classFile)
+        return found.types.filter(::isForbidden) + found.calls.filter(::isForbiddenCall).map { it.substringBefore('(') } +
+            found.texts.mapNotNull(::forbiddenName).map { "the name $it" } +
+            if (ours) (found.types + found.calls.map { it.substringBefore('(') }).filter(reflection::matches) else emptyList()
+    }
 
     fun fail(problems: List<String>) {
         if (problems.isNotEmpty()) {
@@ -153,7 +245,7 @@ abstract class VerifyPrivacyTask : PrivacyRulesTask() {
             "ai/onnxruntime/telemetry/" to "telemetry client; it is never started",
         ),
         "org.jetbrains.kotlin:kotlin-stdlib" to mapOf(
-            "kotlin/io/" to "URL.readBytes and URL.readText; nobody calls them",
+            "kotlin/io/TextStreamsKt" to "URL.readBytes and URL.readText; calls to them are refused",
         ),
         "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm" to mapOf(
             "kotlinx/coroutines/internal/FastServiceLoader" to "reads service files packed in the app itself",
@@ -172,43 +264,10 @@ abstract class VerifyPrivacyTask : PrivacyRulesTask() {
         "com.github.kittinunf.fuel", "io.sentry", "com.microsoft.appcenter", "androidx.webkit", "androidx.browser",
     )
 
-    /** Classes and methods a class file refers to, read from its constant pool. */
-    fun references(classFile: ByteArray): Pair<Set<String>, Set<String>> {
-        val input = DataInputStream(classFile.inputStream())
-        require(input.readInt() == 0xCAFEBABE.toInt()) { "not a class file" }
-        input.skipBytes(4)
-        val size = input.readUnsignedShort()
-        val texts = arrayOfNulls<String>(size)
-        val classNames = IntArray(size)
-        val nameAndTypes = IntArray(size)
-        val members = mutableListOf<Pair<Int, Int>>()
-        var index = 1
-        while (index < size) {
-            when (val tag = input.readUnsignedByte()) {
-                1 -> texts[index] = input.readUTF()
-                3, 4, 17, 18 -> input.skipBytes(4)
-                5, 6 -> { input.skipBytes(8); index++ }
-                7 -> classNames[index] = input.readUnsignedShort()
-                8, 16, 19, 20 -> input.skipBytes(2)
-                9, 10, 11 -> members += input.readUnsignedShort() to input.readUnsignedShort()
-                12 -> { nameAndTypes[index] = input.readUnsignedShort(); input.skipBytes(2) }
-                15 -> input.skipBytes(3)
-                else -> error("unknown constant $tag")
-            }
-            index++
-        }
-        val types = classNames.filter { it != 0 }.mapNotNull { texts[it]?.removePrefix("[L")?.removeSuffix(";") }.toSet()
-        val calls = members.map { (owner, member) -> texts[classNames[owner]] + "." + texts[nameAndTypes[member]] }.toSet()
-        return types to calls
-    }
-
     private class Hit(val component: String, val className: String, val what: String)
 
-    private fun scan(component: String, name: String, bytes: ByteArray): List<Hit> {
-        val (types, calls) = references(bytes)
-        return (types.filter(::isForbidden) + calls.filter { it in networkCalls })
-            .map { Hit(component, name.removeSuffix(".class"), it) }
-    }
+    private fun scan(component: String, name: String, bytes: ByteArray): List<Hit> =
+        findings(bytes, ours = component == "app" || component.startsWith("project ")).map { Hit(component, name.removeSuffix(".class"), it) }
 
     private fun scanJar(component: String, jar: File): List<Hit> = ZipFile(jar).use { zip ->
         zip.entries().asSequence()
@@ -316,6 +375,9 @@ abstract class VerifyPrivacyTask : PrivacyRulesTask() {
         return problems
     }
 
+    /** The proof runs without the list, so the libraries we ship show that the check can read them. */
+    override fun nativeAllowed() = if (expectedFailures.get().isEmpty()) super.nativeAllowed() else emptyMap()
+
     private fun nativeProblems(): List<String> = nativeLibraries.get().asFile.walkTopDown()
         .filter { it.extension == "so" }.mapNotNull { nativeProblem("${it.parentFile.name}/${it.name}", it.readBytes()) }.toList()
 
@@ -370,11 +432,16 @@ abstract class VerifyApkPrivacyTask : PrivacyRulesTask() {
         }
         val types = List(file.getInt(0x40)) { string(file.getInt(file.getInt(0x44) + it * 4)) }
         val names = types.map { it.trimStart('[').removePrefix("L").removeSuffix(";") }
+        fun parameters(prototype: Int): String {
+            val list = file.getInt(file.getInt(0x4c) + prototype * 12 + 8)
+            return if (list == 0) "" else (0 until file.getInt(list)).joinToString("") { types[file.getShort(list + 4 + it * 2).toInt() and 0xffff] }
+        }
         val calls = List(file.getInt(0x58)) {
             val method = file.getInt(0x5c) + it * 8
-            names[file.getShort(method).toInt() and 0xffff] + "." + string(file.getInt(method + 4))
+            names[file.getShort(method).toInt() and 0xffff] + "." + string(file.getInt(method + 4)) + "(" + parameters(file.getShort(method + 2).toInt() and 0xffff) + ")"
         }
-        return (names.filter(::isForbidden) + calls.filter { it in networkCalls }).distinct()
+        val texts = (0 until file.getInt(0x38)).map(::string) - types.toSet()
+        return (names.filter(::isForbidden) + calls.filter(::isForbiddenCall).map { it.substringBefore('(') } + texts.mapNotNull(::forbiddenName).map { "the name $it" }).distinct()
     }
 
     private fun ByteArray.holds(text: ByteArray): Boolean =
@@ -406,6 +473,18 @@ abstract class VerifyApkPrivacyTask : PrivacyRulesTask() {
     }
 }
 
+/** Every class in gradle/privacy/fixtures is a way to the network that once passed, or could. Each must be found. */
+abstract class ProvePrivacyRulesTask : PrivacyRulesTask() {
+    @get:InputFiles @get:PathSensitive(PathSensitivity.RELATIVE) abstract val fixtures: ConfigurableFileCollection
+
+    @TaskAction
+    fun verify() {
+        val classes = fixtures.asFileTree.files.filter { it.extension == "class" }
+        require(classes.size >= 9) { "only ${classes.size} fixtures were compiled" }
+        fail(classes.filter { findings(it.readBytes(), ours = true).isEmpty() }.map { "proof: ${it.name} passed" })
+    }
+}
+
 /**
  * Registers the checks of one variant from the values app/build.gradle.kts collects, and returns the tasks that
  * still need the variant's own classes.
@@ -422,6 +501,7 @@ val registerPrivacyCheck: (Map<String, Any>) -> List<TaskProvider<out Task>> = {
         variantName.set(name)
         offline.set(asOffline)
         hostsFile.set(privacyLists.resolve("hosts.txt"))
+        nativeAllowFile.set(privacyLists.resolve("native-allow.txt"))
     }
     fun register(taskName: String, asOffline: Boolean, expected: Set<String>) =
         tasks.register(taskName, VerifyPrivacyTask::class.java) {
@@ -458,9 +538,21 @@ val registerPrivacyCheck: (Map<String, Any>) -> List<TaskProvider<out Task>> = {
     }
 
     if (name == "onlineDebug") {
-        val proof = register("provePrivacyCheck", true, setOf("id", "permission", "merger", "library", "class", "host"))
+        val proof = register("provePrivacyCheck", true, setOf("id", "permission", "merger", "library", "class", "native", "host"))
         proof.configure { description = "Runs the offline rules on $name and fails if they find nothing" }
-        tasks.named("check") { dependsOn(proof) }
+        val compiled = tasks.register("compilePrivacyFixtures", JavaCompile::class.java) {
+            source(privacyLists.resolve("fixtures"))
+            classpath = value<FileCollection>("fixtureClasspath")
+            destinationDirectory.set(layout.buildDirectory.dir("privacy-fixtures"))
+            sourceCompatibility = "17"
+            targetCompatibility = "17"
+        }
+        val rules = tasks.register("provePrivacyRules", ProvePrivacyRulesTask::class.java) {
+            rules(true)
+            description = "Runs the rules on known ways around them and fails if one passes"
+            fixtures.from(compiled)
+        }
+        tasks.named("check") { dependsOn(proof, rules) }
         listOf(verify, proof)
     } else {
         listOf(verify)

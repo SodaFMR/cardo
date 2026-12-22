@@ -1,0 +1,217 @@
+{"text": "llama a rocío por favor", "intent": "call.contact", "slots": [{"type": "contact", "text": "rocío"}]}
+{"text": "ponme con el doctor vega", "intent": "call.contact", "slots": [{"type": "contact", "text": "doctor vega"}]}
+{"text": "necesito hablar con mi tío paco", "intent": "call.contact", "slots": [{"type": "contact", "text": "tío paco"}]}
+{"text": "dale un toque a nuria", "intent": "call.contact", "slots": [{"type": "contact", "text": "nuria"}]}
+{"text": "llama al casero al fijo", "intent": "call.contact", "slots": [{"type": "contact", "text": "casero"}, {"type": "number_label", "text": "fijo"}]}
+{"text": "quiero hablar con inés", "intent": "call.contact", "slots": [{"type": "contact", "text": "inés"}]}
+{"text": "llama al 954 22 13 08", "intent": "call.number", "slots": [{"type": "phone_number", "text": "954 22 13 08"}]}
+{"text": "devuélvele la llamada al que acaba de llamar", "intent": "call.last", "slots": []}
+{"text": "llama otra vez al mismo", "intent": "call.last", "slots": []}
+{"text": "quién me ha llamado mientras dormía", "intent": "call.history", "slots": []}
+{"text": "me ha llamado hoy gonzalo", "intent": "call.history", "slots": [{"type": "contact", "text": "gonzalo"}]}
+{"text": "coge el teléfono anda", "intent": "call.control", "slots": []}
+{"text": "dile que no puedo y cuelga", "intent": "call.control", "slots": []}
+{"text": "que salte el buzón", "intent": "call.control", "slots": []}
+{"text": "ahora no puedo hablar, rechaza la llamada", "intent": "call.control", "slots": []}
+{"text": "escribe a olga que ya estoy abajo", "intent": "message.send", "slots": [{"type": "contact", "text": "olga"}, {"type": "message_body", "text": "ya estoy abajo"}]}
+{"text": "dile a tomás que las llaves están en el felpudo", "intent": "message.send", "slots": [{"type": "contact", "text": "tomás"}, {"type": "message_body", "text": "las llaves están en el felpudo"}]}
+{"text": "mándale un whatsapp a mi suegra diciendo que hemos llegado bien", "intent": "message.send", "slots": [{"type": "messaging_app", "text": "whatsapp"}, {"type": "contact", "text": "suegra"}, {"type": "message_body", "text": "hemos llegado bien"}]}
+{"text": "pregúntale a berta si le hace falta algo del súper", "intent": "message.send", "slots": [{"type": "contact", "text": "berta"}, {"type": "message_body", "text": "si le hace falta algo del súper"}]}
+{"text": "avisa a raúl de que la reunión se retrasa", "intent": "message.send", "slots": [{"type": "contact", "text": "raúl"}, {"type": "message_body", "text": "la reunión se retrasa"}]}
+{"text": "manda un mensaje a la canguro, llegamos media hora tarde", "intent": "message.send", "slots": [{"type": "contact", "text": "canguro"}, {"type": "message_body", "text": "llegamos media hora tarde"}]}
+{"text": "envía un telegram a víctor que diga nos vemos en la puerta", "intent": "message.send", "slots": [{"type": "messaging_app", "text": "telegram"}, {"type": "contact", "text": "víctor"}, {"type": "message_body", "text": "nos vemos en la puerta"}]}
+{"text": "dile a la abuela que gracias por los calcetines", "intent": "message.send", "slots": [{"type": "contact", "text": "abuela"}, {"type": "message_body", "text": "gracias por los calcetines"}]}
+{"text": "qué me ha contestado esteban", "intent": "message.read", "slots": [{"type": "contact", "text": "esteban"}]}
+{"text": "me ha llegado algún mensaje", "intent": "message.read", "slots": []}
+{"text": "léeme los últimos correos", "intent": "message.read", "slots": [{"type": "messaging_app", "text": "correos"}]}
+{"text": "me ha escrito ya clara", "intent": "message.read", "slots": [{"type": "contact", "text": "clara"}]}
+{"text": "contéstale que voy de camino", "intent": "message.reply", "slots": [{"type": "message_body", "text": "voy de camino"}]}
+{"text": "responde que los llamo esta noche", "intent": "message.reply", "slots": [{"type": "message_body", "text": "los llamo esta noche"}]}
+{"text": "respóndele no pasa nada", "intent": "message.reply", "slots": [{"type": "message_body", "text": "no pasa nada"}]}
+{"text": "contesta me parece perfecto", "intent": "message.reply", "slots": [{"type": "message_body", "text": "me parece perfecto"}]}
+{"text": "escribe un correo al banco sobre el cambio de domicilio", "intent": "email.compose", "slots": [{"type": "contact", "text": "banco"}, {"type": "email_subject", "text": "cambio de domicilio"}]}
+{"text": "manda un email a rosario con el asunto avería de la caldera", "intent": "email.compose", "slots": [{"type": "contact", "text": "rosario"}, {"type": "email_subject", "text": "avería de la caldera"}]}
+{"text": "escribe a contabilidad un correo diciendo que la factura se pagó el viernes", "intent": "email.compose", "slots": [{"type": "contact", "text": "contabilidad"}, {"type": "message_body", "text": "la factura se pagó el viernes"}]}
+{"text": "quiero mandar un correo", "intent": "email.compose", "slots": []}
+{"text": "levántame a las seis menos cuarto", "intent": "alarm.set", "slots": [{"type": "datetime", "text": "a las seis menos cuarto"}]}
+{"text": "alarma mañana a las ocho por favor", "intent": "alarm.set", "slots": [{"type": "datetime", "text": "mañana a las ocho"}]}
+{"text": "necesito una alarma a las 5:50 entre semana", "intent": "alarm.set", "slots": [{"type": "datetime", "text": "a las 5:50"}, {"type": "recurrence", "text": "entre semana"}]}
+{"text": "pon la alarma a las siete y diez", "intent": "alarm.set", "slots": [{"type": "datetime", "text": "a las siete y diez"}]}
+{"text": "despiértame los domingos a las nueve", "intent": "alarm.set", "slots": [{"type": "recurrence", "text": "los domingos"}, {"type": "datetime", "text": "a las nueve"}]}
+{"text": "dime todas mis alarmas", "intent": "alarm.show", "slots": []}
+{"text": "cuándo me va a sonar la alarma", "intent": "alarm.next", "slots": []}
+{"text": "me vas a despertar mañana", "intent": "alarm.next", "slots": []}
+{"text": "hay alguna alarma puesta para la mañana", "intent": "alarm.next", "slots": []}
+{"text": "fuera la alarma de las seis", "intent": "alarm.control", "slots": [{"type": "datetime", "text": "las seis"}]}
+{"text": "adelanta media hora la alarma de la mañana", "intent": "alarm.control", "slots": [{"type": "new_datetime", "text": "media hora"}, {"type": "datetime", "text": "la mañana"}]}
+{"text": "diez minutitos más por favor", "intent": "alarm.control", "slots": []}
+{"text": "ya no necesito la alarma del gimnasio, elimínala", "intent": "alarm.control", "slots": [{"type": "label", "text": "gimnasio"}]}
+{"text": "calla esa alarma", "intent": "alarm.control", "slots": []}
+{"text": "ocho minutos para el arroz", "intent": "timer.set", "slots": [{"type": "duration", "text": "ocho minutos"}, {"type": "label", "text": "arroz"}]}
+{"text": "cuenta atrás de noventa segundos", "intent": "timer.set", "slots": [{"type": "duration", "text": "noventa segundos"}]}
+{"text": "pon el temporizador en un cuarto de hora", "intent": "timer.set", "slots": [{"type": "duration", "text": "un cuarto de hora"}]}
+{"text": "cómo va el temporizador del bizcocho", "intent": "timer.show", "slots": [{"type": "label", "text": "bizcocho"}]}
+{"text": "dale tres minutos más al temporizador", "intent": "timer.control", "slots": [{"type": "duration", "text": "tres minutos"}]}
+{"text": "elimina el temporizador de los huevos", "intent": "timer.control", "slots": [{"type": "label", "text": "huevos"}]}
+{"text": "páusalo, el temporizador digo", "intent": "timer.control", "slots": []}
+{"text": "cronométrame", "intent": "stopwatch.start", "slots": []}
+{"text": "deja de cronometrar", "intent": "stopwatch.stop", "slots": []}
+{"text": "ya puedes parar el cronómetro", "intent": "stopwatch.stop", "slots": []}
+{"text": "recuérdame el viernes sacar la basura", "intent": "reminder.create", "slots": [{"type": "datetime", "text": "el viernes"}, {"type": "task", "text": "sacar la basura"}]}
+{"text": "que no se me olvide la tarjeta del aparcamiento", "intent": "reminder.create", "slots": [{"type": "task", "text": "la tarjeta del aparcamiento"}]}
+{"text": "recuérdame preguntar por la devolución cuando llegue a la tienda", "intent": "reminder.create", "slots": [{"type": "task", "text": "preguntar por la devolución"}, {"type": "trigger", "text": "llegue a la tienda"}]}
+{"text": "apunta pilas en la lista de la compra", "intent": "reminder.create", "slots": [{"type": "task", "text": "pilas"}, {"type": "list_name", "text": "compra"}]}
+{"text": "todos los meses recuérdame mirar las ruedas", "intent": "reminder.create", "slots": [{"type": "recurrence", "text": "todos los meses"}, {"type": "task", "text": "mirar las ruedas"}]}
+{"text": "tengo que llamar al veterinario al mediodía, recuérdamelo", "intent": "reminder.create", "slots": [{"type": "task", "text": "llamar al veterinario"}, {"type": "datetime", "text": "al mediodía"}]}
+{"text": "qué tenía que hacer hoy", "intent": "reminder.list", "slots": [{"type": "datetime", "text": "hoy"}]}
+{"text": "qué hay en la lista del súper", "intent": "reminder.list", "slots": [{"type": "list_name", "text": "súper"}]}
+{"text": "tengo recordatorios para el fin de semana", "intent": "reminder.list", "slots": [{"type": "datetime", "text": "el fin de semana"}]}
+{"text": "olvida el recordatorio de la basura", "intent": "reminder.cancel", "slots": [{"type": "task", "text": "la basura"}]}
+{"text": "ya he puesto la lavadora, táchalo", "intent": "reminder.cancel", "slots": [{"type": "task", "text": "la lavadora"}]}
+{"text": "quita huevos de la lista de la compra", "intent": "reminder.cancel", "slots": [{"type": "task", "text": "huevos"}, {"type": "list_name", "text": "compra"}]}
+{"text": "apunta esto, la taquilla es la 212", "intent": "note.create", "slots": [{"type": "note_text", "text": "la taquilla es la 212"}]}
+{"text": "haz una nota, pintura azul para el pasillo", "intent": "note.create", "slots": [{"type": "note_text", "text": "pintura azul para el pasillo"}]}
+{"text": "nota nueva ideas para el cumple de elena", "intent": "note.create", "slots": [{"type": "note_text", "text": "ideas para el cumple de elena"}]}
+{"text": "qué apunté sobre el pasillo", "intent": "note.show", "slots": [{"type": "search_query", "text": "pasillo"}]}
+{"text": "déjame ver mis notas", "intent": "note.show", "slots": []}
+{"text": "apúntame comida con samuel el miércoles a la una", "intent": "calendar.create", "slots": [{"type": "event_title", "text": "comida con samuel"}, {"type": "datetime", "text": "el miércoles a la una"}]}
+{"text": "pon en la agenda peluquería el 14 a las 3", "intent": "calendar.create", "slots": [{"type": "event_title", "text": "peluquería"}, {"type": "datetime", "text": "el 14 a las 3"}]}
+{"text": "tengo reunión de padres el martes que viene a las seis, añádela", "intent": "calendar.create", "slots": [{"type": "event_title", "text": "reunión de padres"}, {"type": "datetime", "text": "el martes que viene a las seis"}]}
+{"text": "agenda una llamada con la abogada mañana por la mañana de media hora", "intent": "calendar.create", "slots": [{"type": "event_title", "text": "llamada con la abogada"}, {"type": "datetime", "text": "mañana por la mañana"}, {"type": "duration", "text": "media hora"}]}
+{"text": "estoy libre el sábado", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "el sábado"}]}
+{"text": "cuándo tengo el fisio", "intent": "calendar.query", "slots": [{"type": "event_title", "text": "fisio"}]}
+{"text": "cómo tengo el jueves", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "el jueves"}]}
+{"text": "la peluquería pasa al viernes, cámbiala", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "peluquería"}, {"type": "new_datetime", "text": "al viernes"}]}
+{"text": "anula la clase de piano del viernes", "intent": "calendar.control", "slots": [{"type": "event_title", "text": "clase de piano"}, {"type": "datetime", "text": "viernes"}]}
+{"text": "retrasa una hora la reunión de presupuestos", "intent": "calendar.control", "slots": [{"type": "new_datetime", "text": "una hora"}, {"type": "event_title", "text": "presupuestos"}]}
+{"text": "cuál es la dirección de elvira", "intent": "contact.query", "slots": [{"type": "contact", "text": "elvira"}]}
+{"text": "tienes el número del dentista", "intent": "contact.query", "slots": [{"type": "contact", "text": "dentista"}]}
+{"text": "cuándo es el cumple de papá", "intent": "contact.query", "slots": [{"type": "contact", "text": "papá"}]}
+{"text": "abre duolingo", "intent": "app.open", "slots": [{"type": "app_name", "text": "duolingo"}]}
+{"text": "quiero ver instagram", "intent": "app.open", "slots": [{"type": "app_name", "text": "instagram"}]}
+{"text": "ponme el google fotos", "intent": "app.open", "slots": [{"type": "app_name", "text": "google fotos"}]}
+{"text": "hora de un selfi", "intent": "camera.open", "slots": [{"type": "camera_mode", "text": "selfi"}]}
+{"text": "no veo nada, pon la linterna", "intent": "device.flashlight", "slots": [{"type": "on_off", "text": "pon"}]}
+{"text": "linterna fuera", "intent": "device.flashlight", "slots": [{"type": "on_off", "text": "fuera"}]}
+{"text": "casi no se oye, súbelo", "intent": "device.volume", "slots": []}
+{"text": "pon el volumen de la alarma al setenta por ciento", "intent": "device.volume", "slots": [{"type": "volume_stream", "text": "alarma"}, {"type": "level", "text": "setenta por ciento"}]}
+{"text": "pon el móvil en vibración", "intent": "device.ringer", "slots": [{"type": "ringer_mode", "text": "vibración"}]}
+{"text": "quita el modo silencio por favor", "intent": "device.ringer", "slots": [{"type": "ringer_mode", "text": "silencio"}]}
+{"text": "que no me moleste nadie durante una hora", "intent": "device.dnd", "slots": [{"type": "duration", "text": "una hora"}]}
+{"text": "la pantalla me deslumbra", "intent": "device.brightness", "slots": []}
+{"text": "brillo al cuarenta", "intent": "device.brightness", "slots": [{"type": "level", "text": "cuarenta"}]}
+{"text": "conéctame al wifi", "intent": "device.panel", "slots": [{"type": "setting", "text": "wifi"}]}
+{"text": "me llega la batería hasta la noche", "intent": "device.battery", "slots": []}
+{"text": "pasa a la siguiente", "intent": "media.control", "slots": [{"type": "media_action", "text": "siguiente"}]}
+{"text": "pausa el pódcast", "intent": "media.control", "slots": [{"type": "media_action", "text": "pausa"}]}
+{"text": "quiero escuchar a mecano", "intent": "media.play", "slots": [{"type": "media_query", "text": "mecano"}]}
+{"text": "pon la cadena ser en spotify", "intent": "media.play", "slots": [{"type": "media_query", "text": "la cadena ser"}, {"type": "app_name", "text": "spotify"}]}
+{"text": "qué hora es ahora en sídney", "intent": "info.time", "slots": [{"type": "place", "text": "sídney"}]}
+{"text": "cuánto falta para semana santa", "intent": "info.date", "slots": [{"type": "datetime", "text": "semana santa"}]}
+{"text": "hazme el resumen de la mañana", "intent": "info.briefing", "slots": []}
+{"text": "ponme al día de lo que tengo hoy", "intent": "info.briefing", "slots": []}
+{"text": "cuánto son cuarenta y cinco por doce", "intent": "calc.evaluate", "slots": [{"type": "expression", "text": "cuarenta y cinco por doce"}]}
+{"text": "el 18 por ciento de 260", "intent": "calc.evaluate", "slots": [{"type": "expression", "text": "el 18 por ciento de 260"}]}
+{"text": "cuántos gramos son tres onzas", "intent": "convert.units", "slots": [{"type": "unit_to", "text": "gramos"}, {"type": "quantity", "text": "tres"}, {"type": "unit_from", "text": "onzas"}]}
+{"text": "setenta millas en kilómetros", "intent": "convert.units", "slots": [{"type": "quantity", "text": "setenta"}, {"type": "unit_from", "text": "millas"}, {"type": "unit_to", "text": "kilómetros"}]}
+{"text": "mira en internet huelga de trenes esta semana", "intent": "web.search", "slots": [{"type": "search_query", "text": "huelga de trenes esta semana"}]}
+{"text": "cómo se quita una mancha de vino de la alfombra", "intent": "web.search", "slots": [{"type": "search_query", "text": "cómo se quita una mancha de vino de la alfombra"}]}
+{"text": "se pueden comer las setas crudas", "intent": "web.search", "slots": [{"type": "search_query", "text": "se pueden comer las setas crudas"}]}
+{"text": "cuánto cuesta sacarse el pasaporte", "intent": "web.search", "slots": [{"type": "search_query", "text": "cuánto cuesta sacarse el pasaporte"}]}
+{"text": "quién escribió la colmena", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "la colmena"}]}
+{"text": "qué es un agujero negro", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "agujero negro"}]}
+{"text": "ganó anoche el sevilla", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "sevilla"}]}
+{"text": "quién es el rey de noruega", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "rey de noruega"}]}
+{"text": "cómo digo dónde está el baño en polaco", "intent": "translate.text", "slots": [{"type": "search_query", "text": "dónde está el baño"}, {"type": "language", "text": "polaco"}]}
+{"text": "cuál es la palabra en alemán para mariposa", "intent": "translate.text", "slots": [{"type": "language", "text": "alemán"}, {"type": "search_query", "text": "mariposa"}]}
+{"text": "me hace falta abrigo hoy", "intent": "weather.query", "slots": [{"type": "datetime", "text": "hoy"}]}
+{"text": "va a nevar esta semana en jaca", "intent": "weather.query", "slots": [{"type": "datetime", "text": "esta semana"}, {"type": "place", "text": "jaca"}]}
+{"text": "cuánto frío va a hacer esta noche", "intent": "weather.query", "slots": [{"type": "datetime", "text": "esta noche"}]}
+{"text": "hay alguna gasolinera cerca", "intent": "maps.search", "slots": [{"type": "search_query", "text": "gasolinera"}]}
+{"text": "dónde puedo tomar un café por aquí", "intent": "maps.search", "slots": [{"type": "search_query", "text": "café"}]}
+{"text": "cómo voy al aeropuerto en tren", "intent": "maps.directions", "slots": [{"type": "destination", "text": "aeropuerto"}, {"type": "travel_mode", "text": "tren"}]}
+{"text": "guarda dónde he aparcado", "intent": "maps.parking", "slots": []}
+{"text": "dónde dejé el coche", "intent": "maps.parking", "slots": []}
+{"text": "qué tipo de cosas te puedo pedir", "intent": "cardo.help", "slots": []}
+{"text": "no sé cómo funciona esto", "intent": "cardo.help", "slots": []}
+{"text": "no, para, olvídate", "intent": "cardo.cancel", "slots": []}
+{"text": "deshaz lo que acabas de hacer", "intent": "cardo.cancel", "slots": []}
+{"text": "venga, adelante", "intent": "cardo.yes", "slots": []}
+{"text": "perdona, qué has dicho", "intent": "cardo.repeat", "slots": []}
+{"text": "cambia tu idioma al inglés", "intent": "cardo.settings", "slots": []}
+{"text": "escucha solo mi voz", "intent": "cardo.settings", "slots": []}
+{"text": "quién te ha creado", "intent": "chitchat.identity", "slots": []}
+{"text": "eres una persona de verdad", "intent": "chitchat.identity", "slots": []}
+{"text": "dime un número entre el uno y el cincuenta", "intent": "chitchat.random", "slots": []}
+{"text": "esta mañana no me ha sonado la alarma", "intent": "out_of_scope", "slots": []}
+{"text": "hoy ha saltado la alarma de incendios en el cole", "intent": "out_of_scope", "slots": []}
+{"text": "mi hermana nunca coge el teléfono", "intent": "out_of_scope", "slots": []}
+{"text": "le dije que me llamara y se le olvidó", "intent": "out_of_scope", "slots": []}
+{"text": "ha borrado mi número", "intent": "out_of_scope", "slots": []}
+{"text": "nos han cancelado el vuelo", "intent": "out_of_scope", "slots": []}
+{"text": "no paran de llamarme desde el extranjero", "intent": "out_of_scope", "slots": []}
+{"text": "odio dejar mensajes en el contestador", "intent": "out_of_scope", "slots": []}
+{"text": "me ha colgado", "intent": "out_of_scope", "slots": []}
+{"text": "bloquea a este que llama", "intent": "out_of_scope", "slots": []}
+{"text": "graba esta llamada", "intent": "out_of_scope", "slots": []}
+{"text": "pon la llamada en conferencia", "intent": "out_of_scope", "slots": []}
+{"text": "silencia el micro de la llamada", "intent": "out_of_scope", "slots": []}
+{"text": "le mandé un mensaje y no contestó", "intent": "out_of_scope", "slots": []}
+{"text": "me ha llegado un mensaje raro del banco", "intent": "out_of_scope", "slots": []}
+{"text": "borra todas mis fotos", "intent": "out_of_scope", "slots": []}
+{"text": "borra mi cuenta", "intent": "out_of_scope", "slots": []}
+{"text": "cancela mi suscripción a netflix", "intent": "out_of_scope", "slots": []}
+{"text": "cancela la pizza", "intent": "out_of_scope", "slots": []}
+{"text": "cancela mi pedido", "intent": "out_of_scope", "slots": []}
+{"text": "quita la mancha de la camisa", "intent": "out_of_scope", "slots": []}
+{"text": "borra el historial de navegación", "intent": "out_of_scope", "slots": []}
+{"text": "conecta la alarma de la casa", "intent": "out_of_scope", "slots": []}
+{"text": "sigue sonando la alarma del coche", "intent": "out_of_scope", "slots": []}
+{"text": "abre la puerta de la calle", "intent": "out_of_scope", "slots": []}
+{"text": "apaga las luces del salón", "intent": "out_of_scope", "slots": []}
+{"text": "apaga el horno", "intent": "out_of_scope", "slots": []}
+{"text": "baja la persiana", "intent": "out_of_scope", "slots": []}
+{"text": "baja el termostato a 19", "intent": "out_of_scope", "slots": []}
+{"text": "aspira la cocina", "intent": "out_of_scope", "slots": []}
+{"text": "pídeme un taxi", "intent": "out_of_scope", "slots": []}
+{"text": "llámame capitán", "intent": "out_of_scope", "slots": []}
+{"text": "llamémoslo empate", "intent": "out_of_scope", "slots": []}
+{"text": "pide más pienso para el perro", "intent": "out_of_scope", "slots": []}
+{"text": "compra entradas para el partido", "intent": "out_of_scope", "slots": []}
+{"text": "hazle una transferencia de cincuenta euros a emma", "intent": "out_of_scope", "slots": []}
+{"text": "paga el recibo de la luz", "intent": "out_of_scope", "slots": []}
+{"text": "sube esta foto a instagram", "intent": "out_of_scope", "slots": []}
+{"text": "dale a me gusta a la última foto", "intent": "out_of_scope", "slots": []}
+{"text": "escríbeme un poema sobre el mar", "intent": "out_of_scope", "slots": []}
+{"text": "cuéntame un cuento para dormir", "intent": "out_of_scope", "slots": []}
+{"text": "ponme una adivinanza", "intent": "out_of_scope", "slots": []}
+{"text": "canta cumpleaños feliz", "intent": "out_of_scope", "slots": []}
+{"text": "le escribo a mi ex o no", "intent": "out_of_scope", "slots": []}
+{"text": "crees que le gusto", "intent": "out_of_scope", "slots": []}
+{"text": "qué estoy pensando", "intent": "out_of_scope", "slots": []}
+{"text": "estoy muy cansada", "intent": "out_of_scope", "slots": []}
+{"text": "me aburro", "intent": "out_of_scope", "slots": []}
+{"text": "me duele la cabeza", "intent": "out_of_scope", "slots": []}
+{"text": "qué color más bonito", "intent": "out_of_scope", "slots": []}
+{"text": "la reunión ha ido muy bien", "intent": "out_of_scope", "slots": []}
+{"text": "ayer fuimos a la playa", "intent": "out_of_scope", "slots": []}
+{"text": "el temporizador de la cocina pita muy fuerte", "intent": "out_of_scope", "slots": []}
+{"text": "el recordatorio no llegó nunca", "intent": "out_of_scope", "slots": []}
+{"text": "perdí los apuntes en la universidad", "intent": "out_of_scope", "slots": []}
+{"text": "recuerdo cuando éramos pequeños", "intent": "out_of_scope", "slots": []}
+{"text": "la música de la boda era horrible", "intent": "out_of_scope", "slots": []}
+{"text": "gira aquí a la izquierda", "intent": "out_of_scope", "slots": []}
+{"text": "métete en el coche", "intent": "out_of_scope", "slots": []}
+{"text": "no toques eso", "intent": "out_of_scope", "slots": []}
+{"text": "dónde están mis llaves", "intent": "out_of_scope", "slots": []}
+{"text": "quién se ha comido mi bocadillo", "intent": "out_of_scope", "slots": []}
+{"text": "qué hice el verano pasado", "intent": "out_of_scope", "slots": []}
+{"text": "cuánto dinero tengo", "intent": "out_of_scope", "slots": []}
+{"text": "cuándo llega mi paquete", "intent": "out_of_scope", "slots": []}
+{"text": "escanea este recibo", "intent": "out_of_scope", "slots": []}
+{"text": "reinicia el teléfono", "intent": "out_of_scope", "slots": []}
+{"text": "está lista la cena", "intent": "out_of_scope", "slots": []}
+{"text": "no me estás escuchando", "intent": "out_of_scope", "slots": []}
+{"text": "sueñas por las noches", "intent": "out_of_scope", "slots": []}
+{"text": "cuál es tu película favorita", "intent": "out_of_scope", "slots": []}
+{"text": "hemos llegado ya o qué", "intent": "out_of_scope", "slots": []}

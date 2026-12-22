@@ -1,0 +1,228 @@
+# chitchat.greeting (en)
+hello
+hello there
+hello Cardo
+hi
+hi there
+hi Cardo
+hey
+hey there
+hey Cardo
+hiya
+howdy
+yo
+yo yo
+heya
+hullo
+good morning
+good morning Cardo
+good morning to you
+morning
+morning Cardo
+good afternoon
+good afternoon Cardo
+afternoon
+good evening
+good evening Cardo
+evening
+good night
+good night Cardo
+night night
+nighty night
+hi, good morning
+hello, good morning
+hello, how are you
+hi, how are you
+hey, how are you
+hey there, how are you
+hello there, how are you doing
+how are you
+how are you doing
+how are you doing today
+how are you today
+how are you feeling
+how are you feeling today
+how's it going
+how's it going today
+how is it going
+how's everything
+how's everything going
+how's your day
+how's your day going
+how's your day been
+how has your day been
+how do you do
+how you doing
+how you doing today
+how ya doing
+what's up
+what's up Cardo
+wassup
+sup
+what's new
+what's going on
+what's happening
+what's good
+what's cracking
+what's shaking
+how have you been
+how've you been
+you alright
+nice to meet you
+pleased to meet you
+good to see you
+good to see you again
+good to hear you
+long time no see
+hello again
+hi again
+hey again
+greetings
+salutations
+good day
+top of the morning
+rise and shine
+good morning sunshine
+hello friend
+hi friend
+hey buddy
+hey pal
+hey you
+oi
+ahoy
+cheers
+hi, it's me
+hello, it's me
+# casual/slang greetings and how-are-you frames
+hey hey
+hi hi
+heyo
+heyy
+heyyy
+hii
+hiii
+hellooo
+helloo
+yo what's up
+yo Cardo
+ey up
+'ello
+hallo
+hey ho
+howdy partner
+howdy there
+g'day
+g'day mate
+good morning to ya
+morning all
+mornin'
+evening all
+afternoon all
+hey good morning
+hey good evening
+hi good afternoon
+hey what's up
+hi what's up
+hey how's it going
+hi how's it going
+hey how are things
+how are things
+how's things
+how's life
+how's life treating you
+how are you holding up
+how are you keeping
+how's tricks
+what's the word
+whaddup
+what up
+wazzup
+hello how are you today
+hi how have you been
+hey there how's it going
+hello there friend
+hello you
+hi you
+hey stranger
+hi stranger
+hey friend
+morning sunshine
+hello good evening
+hello good afternoon
+good evening how are you
+good morning how are you
+how are you this morning
+how are you this evening
+how's your morning
+how's your morning going
+how's your evening
+how was your day
+how was your weekend
+how's your week going
+are you doing well
+are you well
+you good
+you okay
+everything good
+everything okay with you
+alright mate
+alright there
+well hello
+well hello there
+oh hi
+oh hello
+oh hey
+hey, good to see you
+hi, nice to see you
+hello, nice to meet you
+good morning everyone
+hi everybody
+hello everybody
+hey everyone
+greetings cardo
+hiya how are you
+hello everyone
+greetings there
+hiya there
+yo how's it going
+greetings friend
+hiya how's it going
+hello good to see you
+hiya cardo
+greetings again
+yo again
+yo good to see you
+howdy friend
+greetings everyone
+hiya everyone
+howdy good to see you
+greetings good to see you
+hiya friend
+howdy again
+howdy cardo
+yo how are you
+howdy how are you
+good evening my friend
+morning my friend
+evening cardo
+good morning my friend
+good afternoon how are you today
+afternoon to you
+afternoon my friend
+afternoon how are you today
+morning to you
+afternoon cardo
+good evening how are you today
+good afternoon my friend
+good evening all
+what's new today
+what's new cardo
+how are you my friend
+what's new my friend
+how have you been cardo
+how have you been my friend
+how's life cardo
+how are you cardo
+how do you do cardo
+how's life today
+how do you do today

@@ -1,0 +1,44 @@
+# quantity.money (ES)
+20
+50
+100
+5
+10
+1000
+250
+15
+75
+30
+500
+200
+12
+35
+80
+2000
+1500
+99
+19,99
+2,50
+veinte
+cincuenta
+cien
+cien
+diez
+cinco
+treinta
+doscientos
+quinientos
+mil
+cuarenta
+sesenta
+setenta y cinco
+1,5 millones de
+25
+60
+120
+300
+45
+8
+dos mil
+quince
+ciento veinte

@@ -1,0 +1,31 @@
+# label.alarm_m (ES)
+gimnasio
+trabajo
+cole
+colegio
+perro
+antibiótico
+vuelo
+tren
+autobús
+bebé
+biberón
+entrenamiento
+examen
+mercado
+gimnasio
+trabajo
+cole
+partido
+curro
+gym
+fútbol
+instituto
+médico
+turno de noche
+turno de mañana
+pan
+horno
+fin de semana
+despertar
+desayuno

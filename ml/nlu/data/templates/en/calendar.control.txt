@@ -1,0 +1,267 @@
+# calendar.control (EN)
+drop the {event_title.appt} meeting
+cancel my {event_title.appt} meeting
+scrap the {event_title.appt} class
+call off the {event_title.appt} appointment
+drop the {event_title.appt} lesson
+cancel the {event_title.appt} meeting
+remove the {event_title.appt} lesson
+remove my {event_title.appt} appointment
+cancel my {event_title.appt} class
+drop the {event_title.appt} appointment
+delete my {event_title.appt} meeting
+remove the {event_title.appt} meeting
+delete my {event_title.appt} appointment
+scrap my {event_title.appt} meeting
+drop my {event_title.appt} lesson
+cancel the {event_title.appt} appointment
+call off the {event_title.appt} class
+delete the {event_title.appt} meeting
+call off the {event_title.appt} lesson
+call off my {event_title.appt} meeting
+delete the {event_title.whole}
+call off my {event_title.whole}
+drop my {event_title.whole}
+delete my {event_title.whole}
+call off the {event_title.whole}
+scrap the {event_title.whole}
+scrap my {event_title.whole}
+remove my {event_title.whole}
+cancel the {event_title.whole}
+cancel my {event_title.whole}
+remove the {event_title.whole}
+drop the {event_title.whole}
+cancel my {event_title.whole} {datetime}
+delete the {event_title.whole} {datetime}
+call off the {event_title.whole} {datetime}
+cancel the {event_title.whole} {datetime}
+call off my {event_title.whole} {datetime}
+remove the {event_title.whole} {datetime}
+delete my {event_title.whole} {datetime}
+remove my {event_title.whole} {datetime}
+delete the {event_title.appt} class {datetime}
+delete my {event_title.appt} appointment {datetime}
+cancel the {event_title.appt} meeting {datetime}
+cancel the {event_title.appt} class {datetime}
+call off the {event_title.appt} appointment {datetime}
+cancel my {event_title.appt} appointment {datetime}
+call off my {event_title.appt} meeting {datetime}
+remove the {event_title.appt} meeting {datetime}
+remove my {event_title.appt} class {datetime}
+delete the {event_title.appt} meeting {datetime}
+remove my {event_title.appt} meeting for {datetime.bare}
+delete the {event_title.appt} appointment for {datetime.bare}
+delete my {event_title.appt} meeting for {datetime.bare}
+cancel the {event_title.appt} meeting for {datetime.bare}
+delete the {event_title.appt} meeting for {datetime.bare}
+cancel my {event_title.appt} meeting for {datetime.bare}
+delete my {event_title.appt} appointment for {datetime.bare}
+remove the {event_title.appt} appointment for {datetime.bare}
+push back my {event_title.whole} to {new_datetime.day}
+push the {event_title.whole} to {new_datetime.day}
+push back the {event_title.whole} to {new_datetime.day}
+switch my {event_title.whole} to {new_datetime.day}
+bring forward the {event_title.whole} to {new_datetime.day}
+push my {event_title.whole} to {new_datetime.day}
+shift my {event_title.whole} to {new_datetime.day}
+move the {event_title.whole} to {new_datetime.day}
+reschedule the {event_title.whole} to {new_datetime.day}
+change my {event_title.whole} to {new_datetime.day}
+change the {event_title.whole} to {new_datetime.day}
+move my {event_title.whole} to {new_datetime.day}
+reschedule my {event_title.whole} to {new_datetime.day}
+switch the {event_title.whole} to {new_datetime.day}
+shift the {event_title.whole} to {new_datetime.day}
+bring forward my {event_title.whole} to {new_datetime.day}
+push the {event_title.appt} lesson to {new_datetime.day}
+shift the {event_title.appt} meeting to {new_datetime.day}
+move the {event_title.appt} meeting to {new_datetime.day}
+move the {event_title.appt} lesson to {new_datetime.day}
+change the {event_title.appt} meeting to {new_datetime.day}
+change my {event_title.appt} meeting to {new_datetime.day}
+change my {event_title.appt} appointment to {new_datetime.day}
+change my {event_title.appt} lesson to {new_datetime.day}
+push the {event_title.appt} class to {new_datetime.day}
+move my {event_title.appt} lesson to {new_datetime.day}
+move the {event_title.appt} appointment to {new_datetime.day}
+move my {event_title.appt} class to {new_datetime.day}
+shift my {event_title.appt} meeting to {new_datetime.day}
+shift my {event_title.appt} class to {new_datetime.day}
+switch the {event_title.appt} class to {new_datetime.day}
+push my {event_title.appt} class to {new_datetime.day}
+reschedule my {event_title.whole} for {new_datetime.day}
+rearrange the {event_title.whole} for {new_datetime.day}
+reschedule the {event_title.whole} for {new_datetime.day}
+rearrange my {event_title.whole} for {new_datetime.day}
+move the {event_title.whole} from {datetime.bare} to {new_datetime.day}
+reschedule the {event_title.whole} from {datetime.bare} to {new_datetime.day}
+shift my {event_title.whole} from {datetime.bare} to {new_datetime.day}
+reschedule my {event_title.whole} from {datetime.bare} to {new_datetime.day}
+change my {event_title.whole} from {datetime.bare} to {new_datetime.day}
+change the {event_title.whole} from {datetime.bare} to {new_datetime.day}
+move my {event_title.whole} from {datetime.bare} to {new_datetime.day}
+shift the {event_title.whole} from {datetime.bare} to {new_datetime.day}
+move my {event_title.appt} meeting from {datetime.bare} to {new_datetime.day}
+move my {event_title.appt} appointment from {datetime.bare} to {new_datetime.day}
+move the {event_title.appt} appointment from {datetime.bare} to {new_datetime.day}
+move the {event_title.appt} meeting from {datetime.bare} to {new_datetime.day}
+reschedule my {event_title.appt} meeting from {datetime.bare} to {new_datetime.day}
+reschedule the {event_title.appt} appointment from {datetime.bare} to {new_datetime.day}
+delay the {event_title.appt} appointment {new_datetime.dayshift}
+postpone the {event_title.appt} appointment {new_datetime.dayshift}
+push back my {event_title.whole} {new_datetime.dayshift}
+push the {event_title.whole} {new_datetime.dayshift}
+push my {event_title.whole} {new_datetime.dayshift}
+push back my {event_title.appt} appointment {new_datetime.dayshift}
+postpone my {event_title.whole} {new_datetime.dayshift}
+delay my {event_title.whole} {new_datetime.dayshift}
+delay the {event_title.whole} until {new_datetime.day}
+postpone the {event_title.whole} till {new_datetime.day}
+delay my {event_title.whole} until {new_datetime.day}
+postpone my {event_title.whole} until {new_datetime.day}
+postpone my {event_title.whole} till {new_datetime.day}
+postpone the {event_title.whole} until {new_datetime.day}
+remove my event {datetime}
+delete the appointment {datetime}
+remove the event {datetime}
+delete the meeting {datetime}
+cancel the meeting {datetime}
+cancel my appointment {datetime}
+remove my appointment {datetime}
+cancel my event {datetime}
+call off my appointment {datetime}
+call off my event {datetime}
+delete the event {datetime}
+cancel the event {datetime}
+remove the appointment {datetime}
+remove the meeting {datetime}
+remove the {datetime.alarm} appointment
+cancel my {datetime.alarm} event
+delete the {datetime.alarm} appointment
+cancel the {datetime.alarm} appointment
+cancel my {datetime.alarm} meeting
+remove my {datetime.alarm} meeting
+delete the {datetime.alarm} event
+cancel my {datetime.alarm} appointment
+change the {datetime.alarm} appointment to {new_datetime.day}
+change the {datetime.alarm} event to {new_datetime.day}
+push the {datetime.alarm} meeting to {new_datetime.day}
+move my {datetime.alarm} meeting to {new_datetime.day}
+change my {datetime.alarm} event to {new_datetime.day}
+push the {datetime.alarm} appointment to {new_datetime.day}
+push my {datetime.alarm} appointment to {new_datetime.day}
+change the {datetime.alarm} meeting to {new_datetime.day}
+move my {datetime.alarm} appointment to {new_datetime.day}
+push my {datetime.alarm} event to {new_datetime.day}
+reschedule the meeting to {new_datetime.day}
+move the meeting to {new_datetime.day}
+change my appointment to {new_datetime.day}
+change my event to {new_datetime.day}
+push my appointment to {new_datetime.day}
+change the appointment to {new_datetime.day}
+change my meeting to {new_datetime.day}
+push the event to {new_datetime.day}
+delete my event
+delete that meeting
+move my appointment
+move this event
+move my meeting
+reschedule the appointment
+cancel all my appointments {datetime}
+clear my whole calendar {datetime}
+cancel all my meetings {datetime}
+clear all my meetings {datetime}
+cancel all events {datetime}
+delete all events {datetime}
+clear all events {datetime}
+clear all my appointments {datetime}
+delete my next meeting
+reschedule my next meeting
+delete my next appointment
+cancel my next event
+cancel my next meeting
+I need to move my {event_title.whole}
+I need to reschedule my {event_title.appt} appointment
+can you cancel my {event_title.whole}
+I'd like to move the {event_title.appt} appointment
+I want to move my {event_title.whole}
+I need to move my {event_title.appt} appointment
+please move the {event_title.appt} appointment
+I have to move the {event_title.appt} appointment
+please move my {event_title.whole} to {new_datetime.day}
+can you move the {event_title.whole} to {new_datetime.day}
+I need to move the {event_title.whole} to {new_datetime.day}
+could you move the {event_title.whole} to {new_datetime.day}
+can you move my {event_title.whole} to {new_datetime.day}
+could you reschedule my {event_title.whole} to {new_datetime.day}
+remove {event_title.nodet} from the calendar
+remove {event_title.nodet} from my calendar
+remove {event_title.nodet} off the calendar
+delete {event_title.nodet} from my calendar
+delete {event_title.nodet} from the calendar
+delete {event_title.nodet} off my calendar
+take {event_title.nodet} off my calendar
+delete {event_title.nodet} off the calendar
+remove my {event_title.whole} from my calendar
+remove my {event_title.whole} from the calendar
+take my {event_title.whole} off my calendar
+take my {event_title.whole} from my calendar
+delete the {event_title.whole} from my calendar
+take the {event_title.whole} from my calendar
+I am not going to my {event_title.whole}, cancel it
+I won't make it to my {event_title.whole}, cancel it
+I can't make it to the {event_title.whole}, take it off my calendar
+I am not going to my {event_title.whole}, delete it
+I can't go to the {event_title.whole}, cancel it
+I can't make it to the {event_title.whole}, cancel it
+my {event_title.whole} got moved to {new_datetime.day}
+the {event_title.whole} is cancelled, remove it
+my {event_title.whole} got cancelled, remove it
+my {event_title.whole} was cancelled, remove it
+the {event_title.whole} has been moved to {new_datetime.day}
+make the {event_title.whole} {new_datetime.dayshift}
+make my {event_title.whole} {new_datetime.dayshift}
+um move my {event_title.whole}
+um move the {event_title.whole}
+um cancel my {event_title.whole}
+um cancel the {event_title.whole}
+hey cancel my {event_title.appt} appointment
+hey reschedule my {event_title.appt} appointment
+so I was just talking to a friend of mine and she said I should ask you to move my {event_title.whole} to {new_datetime.day}
+sorry to bother you but it's been one of those days and I really need you to cancel my {event_title.appt} appointment
+scratch the appointment {datetime.clock}
+scratch the meeting {datetime.clock}
+ditch the appointment {datetime.clock}
+drop the event {datetime.clock}
+bin the meeting {datetime.clock}
+scratch the event {datetime.clock}
+scrap the appointment {datetime.clock}
+scrap the event {datetime.clock}
+drop the appointment {datetime.clock}
+ditch the meeting {datetime.clock}
+ditch the event {datetime.clock}
+bin the appointment {datetime.clock}
+get rid of the {event_title} in my calendar
+bin the {event_title} from my calendar
+drop the {event_title} in my calendar
+scrap the {event_title} event
+drop the {event_title} event
+drop the {event_title} from my calendar
+bin the {event_title} event
+get rid of the {event_title} event
+bin the {event_title} in my calendar
+get rid of the {event_title} from my calendar
+scrap the {event_title} from my calendar
+scrap the {event_title} in my calendar
+remove the {event_title.appt} appointment off my calendar
+remove the {event_title.appt} meeting off my calendar
+drop the {event_title.appt} appointment from my calendar
+drop the {event_title.appt} meeting from my calendar
+drop the {event_title.appt} meeting off my calendar
+delete the {event_title.appt} appointment from my calendar
+remove the {event_title.appt} meeting from my calendar
+delete the {event_title.appt} meeting from my calendar
+take the {event_title.appt} meeting from my calendar
+delete the {event_title.appt} meeting off my calendar
+take the {event_title.appt} appointment from my calendar
+drop the {event_title.appt} appointment off my calendar

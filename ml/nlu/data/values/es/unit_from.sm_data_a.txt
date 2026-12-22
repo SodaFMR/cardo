@@ -1,0 +1,4 @@
+# unit_from.sm_data_a (ES): unit_from.sm_data values on side A of the data split; the from/to sides of a template never share a unit.
+byte
+megabyte
+terabyte

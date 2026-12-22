@@ -1,0 +1,61 @@
+farmacias
+farmacias de guardia
+gasolineras
+cafeterías
+supermercados
+bancos
+cajeros automáticos
+hospitales
+dentistas
+veterinarios
+restaurantes
+restaurantes italianos
+restaurantes mexicanos
+restaurantes chinos
+restaurantes japoneses
+restaurantes veganos
+restaurantes vegetarianos
+restaurantes baratos
+bares
+bares de tapas
+panaderías
+librerías
+bibliotecas
+lavanderías
+peluquerías
+gimnasios
+piscinas
+parques
+parques infantiles
+baños públicos
+aseos públicos
+aparcamientos
+puntos de carga para coches eléctricos
+tiendas de bicicletas
+talleres mecánicos
+paradas de autobús
+hoteles
+hostales
+cines
+museos
+galerías de arte
+discotecas
+heladerías
+tiendas de ropa
+tiendas de zapatos
+centros comerciales
+ferreterías
+tiendas de móviles
+comisarías
+iglesias
+playas
+campings
+sitios para comer
+lugares para desayunar
+sitios para aparcar
+taquerías
+pizzerías
+cervecerías
+tapas
+sitios de tapas
+bares con terraza

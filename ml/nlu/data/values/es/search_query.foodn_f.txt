@@ -1,0 +1,33 @@
+# search_query.foodn_f (ES)
+paella
+pizza
+tortilla de patatas
+fabada
+horchata
+mayonesa
+cerveza
+cerveza sin alcohol
+leche
+leche de avena
+nutella
+sidra
+pasta
+avena
+quinoa
+miel
+salsa de soja
+mozzarella
+coca cola
+coca cola zero
+sangría
+morcilla
+crema catalana
+mantequilla
+harina de avena
+carne de ternera
+sobrasada
+tarta de queso
+kombucha
+gelatina
+leche condensada
+cebada

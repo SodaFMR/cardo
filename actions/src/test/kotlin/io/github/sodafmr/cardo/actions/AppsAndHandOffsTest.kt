@@ -72,7 +72,7 @@ class AppsAndHandOffsTest : ActionsTest() {
     @Test
     fun `Cardo's own screens never go to the other Cardo`() {
         done<Outcome.Screen>(OpenCardoSettings(CardoPage.MODE))
-        assertEquals(listOf(AppScreens.SHOW_SETTINGS, context.packageName, "MODE"), started.single().let { listOf(it.action, it.`package`, it.getStringExtra(AppScreens.EXTRA_PAGE)) })
+        assertEquals(listOf(AppScreens.SHOW_SETTINGS, context.packageName, "MODE"), started.single().let { listOf(it.action, it.component?.packageName, it.getStringExtra(AppScreens.EXTRA_PAGE)) })
     }
 
     // ---- web, translation and maps ---------------------------------------------------------------------------------

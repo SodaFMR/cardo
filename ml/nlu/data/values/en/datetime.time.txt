@@ -1,0 +1,462 @@
+1
+1 pm
+1:00
+1:30
+1:30 pm
+1:15
+1:45 pm
+2
+2 pm
+2:00
+2:30
+2:30 pm
+2:15
+2:45 pm
+3
+3 pm
+3:00
+3:30
+3:30 pm
+3:15
+3:45 pm
+4
+4 am
+4:00
+4:30
+4:30 am
+4:15
+4:45 am
+5
+5 am
+5:00
+5:30
+5:30 am
+5:15
+5:45 am
+6
+6 am
+6:00
+6:30
+6:30 am
+6:15
+6:45 am
+7
+7 am
+7:00
+7:30
+7:30 am
+7:15
+7:45 am
+8
+8 am
+8:00
+8:30
+8:30 am
+8:15
+8:45 am
+9
+9 am
+9:00
+9:30
+9:30 am
+9:15
+9:45 am
+10
+10 am
+10:00
+10:30
+10:30 am
+10:15
+10:45 am
+11
+11 am
+11:00
+11:30
+11:30 am
+11:15
+11:45 am
+12
+12 pm
+12:00
+12:30
+12:30 pm
+12:15
+12:45 pm
+6:45
+7:15 am
+7:45
+8:20
+8:20 am
+9:05
+9:05 am
+5:50
+5:50 am
+6:10
+6:10 am
+7:10
+7:10 am
+8:40
+8:40 am
+10:25
+10:25 am
+11:55
+11:55 am
+4:15 am
+5:25
+5:25 am
+6:20
+6:20 am
+06:30
+05:45
+07:00
+06:00
+07:15
+08:30
+18:30
+21:00
+23:15
+22:30
+19:45
+14:00
+13:30
+17:00
+16:45
+6 30
+7 30
+7 45
+6 45
+8 15
+5 30 am
+6 30 am
+7 30 pm
+6 15
+9 30
+one
+one pm
+one o'clock
+1 o'clock
+two
+two pm
+two o'clock
+2 o'clock
+three
+three pm
+three o'clock
+3 o'clock
+four
+four am
+four o'clock
+4 o'clock
+five
+five am
+five o'clock
+5 o'clock
+six
+six am
+six o'clock
+6 o'clock
+seven
+seven am
+seven o'clock
+7 o'clock
+eight
+eight am
+eight o'clock
+8 o'clock
+nine
+nine am
+nine o'clock
+9 o'clock
+ten
+ten am
+ten o'clock
+10 o'clock
+eleven
+eleven am
+eleven o'clock
+11 o'clock
+twelve
+twelve pm
+twelve o'clock
+12 o'clock
+five fifteen
+five thirty
+five forty five
+five twenty
+five ten
+five forty
+five fifty
+five oh five
+five thirty am
+five fifteen pm
+six fifteen
+six thirty
+six forty five
+six twenty
+six ten
+six forty
+six fifty
+six oh five
+six thirty am
+six fifteen pm
+seven fifteen
+seven thirty
+seven forty five
+seven twenty
+seven ten
+seven forty
+seven fifty
+seven oh five
+seven thirty am
+seven fifteen pm
+eight fifteen
+eight thirty
+eight forty five
+eight twenty
+eight ten
+eight forty
+eight fifty
+eight oh five
+eight thirty am
+eight fifteen pm
+nine fifteen
+nine thirty
+nine forty five
+nine twenty
+nine ten
+nine forty
+nine fifty
+nine oh five
+nine thirty am
+nine fifteen pm
+ten fifteen
+ten thirty
+ten forty five
+ten twenty
+ten ten
+ten forty
+ten fifty
+ten oh five
+ten thirty am
+ten fifteen pm
+eleven thirty am
+five forty five am
+six forty five am
+seven forty five am
+eight forty five am
+half past one
+half past 1
+quarter past one
+quarter past 1
+a quarter past one
+quarter to two
+quarter to 2
+a quarter to two
+half past two
+half past 2
+quarter past two
+quarter past 2
+a quarter past two
+quarter to three
+quarter to 3
+a quarter to three
+half past three
+half past 3
+quarter past three
+quarter past 3
+a quarter past three
+quarter to four
+quarter to 4
+a quarter to four
+half past four
+half past 4
+quarter past four
+quarter past 4
+a quarter past four
+quarter to five
+quarter to 5
+a quarter to five
+half past five
+half past 5
+quarter past five
+quarter past 5
+a quarter past five
+quarter to six
+quarter to 6
+a quarter to six
+half past six
+half past 6
+quarter past six
+quarter past 6
+a quarter past six
+quarter to seven
+quarter to 7
+a quarter to seven
+half past seven
+half past 7
+quarter past seven
+quarter past 7
+a quarter past seven
+quarter to eight
+quarter to 8
+a quarter to eight
+half past eight
+half past 8
+quarter past eight
+quarter past 8
+a quarter past eight
+quarter to nine
+quarter to 9
+a quarter to nine
+half past nine
+half past 9
+quarter past nine
+quarter past 9
+a quarter past nine
+quarter to ten
+quarter to 10
+a quarter to ten
+half past ten
+half past 10
+quarter past ten
+quarter past 10
+a quarter past ten
+quarter to eleven
+quarter to 11
+a quarter to eleven
+half past eleven
+half past 11
+quarter past eleven
+quarter past 11
+a quarter past eleven
+quarter to twelve
+quarter to 12
+a quarter to twelve
+half past twelve
+half past 12
+quarter past twelve
+quarter past 12
+a quarter past twelve
+quarter to one
+quarter to 1
+a quarter to one
+twenty past five
+ten past five
+five past five
+twenty five past five
+ten to six
+five to six
+twenty to six
+twenty five to six
+ten past 5
+twenty to 6
+five to 6
+twenty past six
+ten past six
+five past six
+twenty five past six
+ten to seven
+five to seven
+twenty to seven
+twenty five to seven
+ten past 6
+twenty to 7
+five to 7
+twenty past seven
+ten past seven
+five past seven
+twenty five past seven
+ten to eight
+five to eight
+twenty to eight
+twenty five to eight
+ten past 7
+twenty to 8
+five to 8
+twenty past eight
+ten past eight
+five past eight
+twenty five past eight
+ten to nine
+five to nine
+twenty to nine
+twenty five to nine
+ten past 8
+twenty to 9
+five to 9
+twenty past nine
+ten past nine
+five past nine
+twenty five past nine
+ten to ten
+five to ten
+twenty to ten
+twenty five to ten
+ten past 9
+twenty to 10
+five to 10
+5 in the morning
+five in the morning
+5:30 in the morning
+5 sharp
+five sharp
+5 on the dot
+6 in the morning
+six in the morning
+6:30 in the morning
+6 sharp
+six sharp
+6 on the dot
+7 in the morning
+seven in the morning
+7:30 in the morning
+7 sharp
+seven sharp
+7 on the dot
+8 in the morning
+eight in the morning
+8:30 in the morning
+8 sharp
+eight sharp
+8 on the dot
+6 in the evening
+six in the evening
+6 at night
+6:30 at night
+6 in the afternoon
+7 in the evening
+seven in the evening
+7 at night
+7:30 at night
+8 in the evening
+eight in the evening
+8 at night
+8:30 at night
+9 in the evening
+nine in the evening
+9 at night
+9:30 at night
+10 in the evening
+ten in the evening
+10 at night
+10:30 at night
+11 in the evening
+eleven in the evening
+11 at night
+11:30 at night
+noon
+midnight
+12 noon
+twelve noon
+12 midnight
+twelve midnight
+12 am
+quarter past noon
+1 in the afternoon
+2 in the afternoon
+3 in the afternoon
+4 in the afternoon
+4 pm
+5 pm
+midday
+12:00 noon

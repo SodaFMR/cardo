@@ -1,0 +1,225 @@
+new york
+new york city
+los angeles
+chicago
+houston
+phoenix
+philadelphia
+san antonio
+san diego
+dallas
+san francisco
+seattle
+boston
+miami
+atlanta
+denver
+las vegas
+portland
+austin
+nashville
+washington dc
+orlando
+detroit
+minneapolis
+honolulu
+anchorage
+new orleans
+salt lake city
+san jose
+pittsburgh
+london
+manchester
+birmingham
+liverpool
+edinburgh
+glasgow
+cardiff
+belfast
+bristol
+leeds
+dublin
+paris
+lyon
+marseille
+berlin
+munich
+hamburg
+frankfurt
+madrid
+barcelona
+seville
+valencia
+lisbon
+porto
+rome
+milan
+naples
+venice
+florence
+amsterdam
+brussels
+zurich
+geneva
+vienna
+prague
+budapest
+warsaw
+krakow
+copenhagen
+stockholm
+oslo
+helsinki
+reykjavik
+athens
+istanbul
+moscow
+kyiv
+bucharest
+sofia
+belgrade
+zagreb
+tokyo
+osaka
+kyoto
+seoul
+beijing
+shanghai
+hong kong
+taipei
+bangkok
+hanoi
+ho chi minh city
+singapore
+kuala lumpur
+jakarta
+manila
+mumbai
+delhi
+new delhi
+bangalore
+kolkata
+karachi
+dhaka
+kathmandu
+colombo
+dubai
+abu dhabi
+doha
+riyadh
+tel aviv
+jerusalem
+tehran
+baghdad
+cairo
+casablanca
+marrakech
+lagos
+nairobi
+addis ababa
+accra
+johannesburg
+cape town
+sydney
+melbourne
+brisbane
+perth
+auckland
+wellington
+toronto
+vancouver
+montreal
+ottawa
+calgary
+mexico city
+guadalajara
+monterrey
+cancun
+havana
+san juan
+panama city
+bogota
+medellin
+lima
+quito
+caracas
+santiago
+buenos aires
+montevideo
+la paz
+sao paulo
+rio de janeiro
+brasilia
+california
+texas
+florida
+alaska
+hawaii
+scotland
+wales
+ireland
+england
+catalonia
+bavaria
+tuscany
+sicily
+alps
+usa
+uk
+united states
+united kingdom
+netherlands
+philippines
+czech republic
+uae
+canada
+mexico
+spain
+portugal
+france
+germany
+italy
+switzerland
+austria
+belgium
+sweden
+norway
+denmark
+finland
+iceland
+greece
+turkey
+russia
+ukraine
+poland
+japan
+china
+india
+south korea
+thailand
+vietnam
+indonesia
+australia
+new zealand
+brazil
+argentina
+chile
+colombia
+peru
+egypt
+morocco
+south africa
+kenya
+nigeria
+saudi arabia
+israel
+cuba
+jamaica
+costa rica
+nyc
+la
+sf
+vegas
+brooklyn
+manhattan
+silicon valley

@@ -1,0 +1,81 @@
+# task.noun (EN): noun phrases for 'remind me about {task.noun}'
+the dentist
+the dentist appointment
+my dentist appointment
+the doctor's appointment
+my doctor's appointment
+the meeting with sarah
+the team meeting
+the board meeting
+the parent teacher conference
+the school play
+the soccer game
+my flight
+the flight to chicago
+the train
+the bus
+the rent
+the electricity bill
+the internet bill
+the car insurance
+the oil change
+the car service
+mom's birthday
+dad's birthday
+emma's birthday party
+our anniversary
+the wedding
+the barbecue
+the dinner party
+the potluck
+the book club
+the yoga class
+the piano lesson
+my haircut
+the vet appointment
+the trash
+the garbage collection
+recycling day
+the laundry
+the groceries
+the package
+the delivery
+the parcel
+the prescription
+my medication
+my vitamins
+the passport renewal
+the tax deadline
+the tax return
+the job interview
+the interview
+the exam
+my driving test
+the presentation
+the project deadline
+the report
+the invoice
+the conference call
+the video call
+the zoom call
+the gym
+my workout
+the plumber
+the electrician
+the cleaner
+the landlord
+the babysitter
+the garden
+the plants
+the sprinklers
+the lawn
+the charity run
+the school pickup
+the kids' lunches
+the library books
+the dry cleaning
+the keys
+the umbrella
+the pills
+the concert
+the movie

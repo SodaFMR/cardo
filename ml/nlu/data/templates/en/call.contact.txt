@@ -1,0 +1,186 @@
+# call.contact (EN): phone call to a named person or relation
+call {contact}
+call {contact} please
+please call {contact}
+can you call {contact}
+can you call {contact} please?
+could you call {contact} for me?
+could you please call {contact}
+would you call {contact}
+will you call {contact}
+call up {contact}
+give {contact} a call
+give {contact} a ring
+give {contact} a buzz
+ring {contact}
+ring up {contact}
+phone {contact}
+dial {contact}
+make a call to {contact}
+make a phone call to {contact}
+place a call to {contact}
+I want to call {contact}
+I need to call {contact}
+I'd like to call {contact}
+I wanna call {contact}
+I need to phone {contact}
+I have to call {contact}
+let's call {contact}
+get {contact} on the phone
+get {contact} on the line
+try {contact}
+try calling {contact}
+call {contact} now
+call {contact} right now
+call back {contact}
+call {contact} back
+return {contact.possessive} call
+hey can you call {contact}
+hey call {contact} for me
+um call {contact}
+uh call {contact} please
+okay call {contact}
+so call {contact}
+I'd like to speak to {contact}
+I want to talk to {contact}
+can I talk to {contact}
+call my {contact.relation}
+call my {contact.relation} please
+can you call my {contact.relation}?
+give my {contact.relation} a call
+give my {contact.relation} a ring
+ring my {contact.relation}
+phone my {contact.relation}
+I need to call my {contact.relation}
+could you ring my {contact.relation}
+can you get my {contact.relation} on the phone
+call the {contact.role}
+phone the {contact.role}
+give the {contact.role} a ring
+call {contact} on speaker
+call {contact} on speakerphone
+call {contact} on {number_label.mobile}
+call {contact} {number_label.mobile}
+call {contact} at {number_label.at}
+call {contact} at the {number_label.office}
+call {contact} on the {number_label} number
+call {contact} {number_label} number
+call {contact.possessive} {number_label} number
+call {contact.possessive} {number_label.mobile}
+dial {contact.possessive} {number_label} number
+phone {contact.possessive} {number_label.mobile}
+ring {contact.possessive} {number_label} number
+call my {contact.relpos} {number_label} number
+call my {contact.relation} on {number_label.mobile}
+call my {contact.relation} at {number_label.at}
+can you call {contact} on {number_label.mobile} please
+could you ring {contact} on the {number_label} number
+# date ranges, self-corrections, regional
+give {contact} a bell
+ring my {contact.relation} on {number_label.mobile}
+# long preambles
+ok so I was thinking about it and honestly I just need you to call my {contact.relpos} {number_label} number
+hey so um I know this is probably a silly thing to ask but could you please call {contact} right now
+right so I'm about to head out the door and I just remembered, so please call {contact} please
+sorry to bother you but it's been one of those days and I really need you to ring {contact}
+phone {contact} with {messaging_app.call}
+dial {contact} through {messaging_app.call}
+call {contact} using {messaging_app.call}
+dial {contact} with {messaging_app.call}
+ring {contact} via {messaging_app.call}
+phone {contact} through {messaging_app.call}
+dial {contact} using {messaging_app.call}
+call {contact} over {messaging_app.call}
+dial {contact} over {messaging_app.call}
+dial {contact} via {messaging_app.call}
+phone {contact} over {messaging_app.call}
+call {contact} through {messaging_app.call}
+phone {contact} using {messaging_app.call}
+phone {contact} on {messaging_app.call}
+call {contact} on {messaging_app.call}
+call {contact} via {messaging_app.call}
+phone my {contact.relation} through {messaging_app.call}
+phone my {contact.relation} using {messaging_app.call}
+phone my {contact.relation} over {messaging_app.call}
+ring my {contact.relation} over {messaging_app.call}
+ring my {contact.relation} through {messaging_app.call}
+phone my {contact.relation} on {messaging_app.call}
+call my {contact.relation} via {messaging_app.call}
+call my {contact.relation} on {messaging_app.call}
+start a {messaging_app.call} call to {contact}
+place a {messaging_app.call} call with {contact}
+make a {messaging_app.call} call with {contact}
+start a {messaging_app.call} call with {contact}
+make a {messaging_app.call} call to {contact}
+place a {messaging_app.call} call to {contact}
+{messaging_app.call} call {contact}
+{messaging_app.callverb} {contact}
+{messaging_app.callverb} my {contact.relation}
+use {messaging_app.call} to call {contact}
+use {messaging_app.call} and call {contact}
+open {messaging_app.call} to call {contact}
+open {messaging_app.call} and call {contact}
+do a video call with {contact}
+make a video call to {contact}
+videocall {contact}
+video call {contact}
+start a video call with {contact}
+video chat with {contact}
+video chat with my {contact.relation}
+start a video call with my {contact.relation}
+make a video call to my {contact.relation}
+video call my {contact.relation}
+start a video call with {contact} on {messaging_app.call}
+video call {contact} using {messaging_app.call}
+video call {contact} over {messaging_app.call}
+video call {contact} on {messaging_app.call}
+start a video call with {contact} using {messaging_app.call}
+start a video call with {contact} over {messaging_app.call}
+please call {contact} on {messaging_app.call}
+can you video call {contact} on {messaging_app.call}
+can you call {contact} on {messaging_app.call}
+please video call {contact} on {messaging_app.call}
+could you video call {contact} on {messaging_app.call}
+could you call {contact} on {messaging_app.call}
+phone {contact} back
+dial up {contact}
+speed dial {contact}
+put me through to {contact}
+get me {contact} on the phone
+ring {contact} back
+connect me with {contact}
+call {contact} quickly
+call {contact} again
+call {contact} please, it's urgent
+call {contact} when you can
+get my {contact.relation} on the phone
+connect me with my {contact.relation} please
+get the {contact.relation} on the phone
+get hold of the {contact.relation} on the phone
+connect me with my {contact.relation} on the phone
+put me through to my {contact.relation} please
+get hold of the {contact.relation} please
+get the {contact.relation}
+get hold of the {contact.relation} for me
+get the {contact.relation} please
+put me through to my {contact.relation}
+get hold of the {contact.relation}
+get my {contact.relation}
+put me through to the {contact.relation} for me
+connect me with the {contact.relation} please
+get hold of my {contact.relation} please
+connect me with my {contact.relation}
+connect me with my {contact.relation} for me
+get hold of my {contact.relation}
+get the {contact.relation} for me
+call the {contact.role} on speaker
+call <contact> actually no {contact}
+phone <contact> no wait {contact}
+phone <contact> no actually {contact}
+call <contact> no actually {contact}
+phone <contact> sorry {contact}
+phone <contact> I mean {contact}
+call <contact> sorry {contact}
+phone <contact> actually no {contact}
+call <contact> I mean {contact}
+call <contact> no wait {contact}

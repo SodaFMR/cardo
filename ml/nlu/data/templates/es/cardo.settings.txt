@@ -1,0 +1,233 @@
+# cardo.settings (ES)
+cámbiame la frase de activación
+quiero cambiar tu idioma
+cámbiame el idioma
+cambia la palabra de activación
+cambia la frase de activación
+cambiar tu voz
+cámbiame tu voz
+quiero cambiar tus ajustes
+quiero cambiar la palabra de activación
+cámbiame de idioma
+cambiar el idioma
+quiero cambiar tu configuración
+puedes cambiar tu configuración
+cambiar tu configuración
+háblame al español
+contéstame en español
+pasa a castellano
+háblame al inglés
+habla a castellano
+pasa al español
+respóndeme al inglés
+habla al castellano
+contéstame a español
+quiero que me hables al español
+háblame al castellano
+habla en castellano
+pon el idioma en español
+pon en español
+cambia en español
+pon el idioma a inglés
+ponte el idioma a inglés
+cambia el idioma a español
+habla inglés
+habla español
+ajustes de idioma
+puedes hablar en inglés
+usa otro idioma
+configuración de voz
+quiero que hables inglés
+configuración de idioma
+entrena mi voz de nuevo
+configura mi voz otra vez
+aprende mi voz
+registra mi voz otra vez
+entrena mi voz
+vuelve a registrar mi voz
+vuelve a grabar mi voz
+entrena mi voz otra vez
+vuelve a aprender mi voz de nuevo
+graba mi voz
+vuelve a registrar mi voz de nuevo
+aprende mi voz otra vez
+configura mi voz de nuevo
+graba mi voz de nuevo
+vuelve a grabar mi voz otra vez
+vuelve a grabar mi voz de nuevo
+olvida mi huella de voz
+suprime lo que sabes de mi voz
+quita los datos de mi voz
+suprime los datos de mi voz
+elimina los datos de mi voz
+olvida lo que sabes de mi voz
+borra lo que sabes de mi voz
+suprime mi voz
+suprime la grabación de mi voz
+olvida mi perfil de voz
+quiero volver a grabar mi voz
+quiero que aprendas mi voz
+quiero enseñarte mi voz
+empieza el entrenamiento de voz
+repite el entrenamiento de voz
+entrenamiento de voz
+vuelve a hacer la prueba de voz
+deja de contestar a los demás
+contesta solo cuando hable yo
+obedece solo a mi voz
+responde solo a mi voz
+no respondas a otras personas
+escúchame solo a mí
+reconoce solo mi voz
+no reconoces mi voz, vuelve a aprenderla
+no me entiendes bien, vuelve a aprender mi voz
+me cuesta que me reconozcas, graba mi voz otra vez
+elige una voz de hombre
+usa una voz de hombre
+elige una voz de mujer
+usa otra palabra de activación
+quiero una palabra de activación nueva
+elige una palabra de activación nueva
+usa una voz distinta
+elige una voz distinta
+cambia la palabra con la que te llamo
+cambia tu nombre
+desactiva la palabra de activación
+activa el oye Cardo
+quiero llamarte de otra manera
+activa la palabra de activación
+deja de escuchar oye Cardo
+ya no busques en internet
+ya no usar la red
+no busques en internet
+no conectarte a internet
+deja de usar la red
+no salgas a internet
+no uses internet
+no usar internet
+deja de usar internet
+no usar la red
+ya no usar internet
+ya no salgas a internet
+funciona sin conexión
+quédate sin conexión
+usa el modo sin conexión
+modo sin conexión
+trabaja sin internet
+activa el modo sin conexión
+puedes usar internet
+activa las respuestas en línea
+activa las respuestas de internet
+permite que uses internet
+conéctate a internet cuando haga falta
+quita las respuestas en línea
+desactiva las respuestas de internet
+muéstrame tus preferencias
+llévame a los ajustes de Cardo
+entra en tus ajustes
+ve a tus ajustes
+entra en los ajustes del asistente
+entra en las opciones de Cardo
+abre tus preferencias
+muéstrame tu configuración
+llévame a los ajustes del asistente
+llévame a las opciones de Cardo
+abre los ajustes del asistente
+llévame a la configuración de Cardo
+tu configuración
+tus ajustes
+ajustes de Cardo
+opciones de Cardo
+ajustes del asistente
+configuración de Cardo
+preferencias de Cardo
+quiero ajustar tus opciones
+quiero configurarte
+déjame configurarte
+quiero cambiar cómo hablas
+quiero personalizarte
+conecta mi cuenta de chatgpt
+usa solo el móvil para responder
+cambia la inteligencia artificial que usas
+configura la inteligencia artificial
+conecta una inteligencia artificial
+habla más rápido
+pon una voz más grave
+habla más lento
+suena diferente
+habla más despacio
+oye cambia tu voz
+oye aprende mi voz
+oye cambia de idioma
+eh abre tus ajustes
+eh cambia la palabra de activación
+modifica tu acento
+cambia el volumen de tu voz
+modifica el volumen de tu voz
+baja tu voz
+cambia la velocidad a la que hablas
+modifica tu voz
+cambia tu voz
+ajusta el volumen de tu voz
+baja el volumen de tu voz
+cambia tu acento
+ajusta tu acento
+ajusta la velocidad a la que hablas
+baja tu forma de hablar
+ajusta tu forma de hablar
+modifica la velocidad a la que hablas
+cambia tu forma de hablar
+baja la velocidad a la que hablas
+modifica tu forma de hablar
+ajusta tu voz
+baja tu acento
+trabaja sin usar internet
+déjalo todo sin usar internet
+responde sin usar internet
+responde sin conectarte
+quédate sin usar internet
+responde en este móvil
+trabaja sin conexión
+trabaja sin conectarte
+responde sin conexión
+déjalo todo en este móvil
+quédate sin conectarte
+quédate en este móvil
+déjalo todo sin conexión
+trabaja en este móvil
+déjalo todo sin conectarte
+responde solo a mí
+contéstame solo a mí
+hazme caso solo si soy yo
+responde solo si soy yo
+escúchame solo cuando sea mi voz
+contéstame solo con mi voz
+hazme caso solo con mi voz
+escúchame solo si soy yo
+contéstame solo cuando sea mi voz
+hazme caso solo cuando sea mi voz
+hazme caso solo a mí
+responde solo cuando sea mi voz
+escúchame solo con mi voz
+contéstame solo si soy yo
+responde solo con mi voz
+qué voz tienes puesto por favor
+qué voz usas y cómo se cambia
+qué voz tienes puesto y cómo se cambia
+qué palabra de activación tienes puesto
+qué idioma usas y cómo se cambia
+qué idioma he elegido por favor
+qué idioma he elegido y cómo se cambia
+qué voz tienes puesto
+qué voz usas
+qué palabra de activación tienes puesto por favor
+qué idioma usas por favor
+qué voz usas por favor
+qué idioma tienes puesta y cómo se cambia
+qué palabra de activación tienes puesta y cómo se cambia
+qué voz tienes puesta
+qué palabra de activación usas por favor
+qué idioma usas
+qué palabra de activación he elegido
+qué palabra de activación usas y cómo se cambia
+qué palabra de activación tienes puesto y cómo se cambia

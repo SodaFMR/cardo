@@ -1,0 +1,40 @@
+# search_query.animal (EN)
+blue whale
+cheetah
+giraffe
+hippo
+rhino
+gorilla
+polar bear
+grizzly bear
+kangaroo
+koala
+panda
+sloth
+tortoise
+dog
+cat
+goldfish
+hamster
+parrot
+falcon
+hummingbird
+shark
+dolphin
+crocodile
+cobra
+python
+tarantula
+horse
+cow
+wolf
+lion
+tiger
+butterfly
+bee
+camel
+penguin
+squid
+platypus
+mammoth
+tyrannosaurus rex

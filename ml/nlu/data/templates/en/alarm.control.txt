@@ -1,0 +1,312 @@
+# alarm.control (EN)
+remove all the alarms
+cancel this alarms
+disable all the alarms
+kill all the alarm
+clear the alarm
+switch off this alarm
+turn off this alarm
+delete all the alarm
+kill my alarm
+disable that alarm
+kill all the alarms
+get rid of all my alarm
+delete all the alarms
+kill this alarm
+stop all the alarm
+clear all my alarms
+get rid of the alarms
+delete all my alarms
+dismiss all the alarm
+remove that alarm
+turn my alarm on
+turn the alarm on
+turn the alarm back on
+switch my alarm off
+turn the alarm off
+switch my alarm on
+turn my alarm back on
+switch the alarm off
+turn my alarm off
+switch the alarm on
+silence the {datetime.alarm} alarm
+skip the {datetime.alarm} alarm
+disable the {datetime.alarm} alarm
+disable my {datetime.alarm} alarm
+turn on the {datetime.alarm} alarm
+remove my {datetime.alarm} alarm
+silence my {datetime.alarm} alarm
+re-enable the {datetime.alarm} alarm
+switch off the {datetime.alarm} alarm
+cancel the {datetime.alarm} alarm
+enable my {datetime.alarm} alarm
+stop the {datetime.alarm} alarm
+turn on my {datetime.alarm} alarm
+remove the {datetime.alarm} alarm
+cancel my {datetime.alarm} alarm
+skip my {datetime.alarm} alarm
+cancel the alarm for {datetime.bare}
+delete my alarm for {datetime.bare}
+turn on the alarm for {datetime.bare}
+turn off the alarm for {datetime.bare}
+disable the alarm for {datetime.bare}
+switch off my alarm for {datetime.bare}
+turn on my alarm for {datetime.bare}
+disable my alarm for {datetime.bare}
+remove my alarm for {datetime.bare}
+delete the alarm for {datetime.bare}
+get rid of the alarm for {datetime.bare}
+cancel my alarm for {datetime.bare}
+turn off my alarm for {datetime.bare}
+remove the alarm for {datetime.bare}
+get rid of my alarm for {datetime.bare}
+switch off the alarm for {datetime.bare}
+remove the alarm {datetime}
+disable the alarm {datetime}
+turn off my alarm {datetime}
+cancel my alarm {datetime}
+turn off the alarm {datetime}
+disable my alarm {datetime}
+cancel the alarm {datetime}
+delete my alarm {datetime}
+remove {datetime.alarmposs} alarm
+skip {datetime.alarmposs} alarm
+turn off {datetime.alarmposs} alarm
+delete {datetime.alarmposs} alarm
+cancel {datetime.alarmposs} alarm
+disable {datetime.alarmposs} alarm
+disable my {label.alarm} alarm
+switch off my {label.alarm} alarm
+delete the {label.alarm} alarm
+remove my {label.alarm} alarm
+turn off the {label.alarm} alarm
+turn on the {label.alarm} alarm
+turn off my {label.alarm} alarm
+delete my {label.alarm} alarm
+disable the {label.alarm} alarm
+enable the {label.alarm} alarm
+switch off the {label.alarm} alarm
+get rid of my {label.alarm} alarm
+remove the {label.alarm} alarm
+cancel my {label.alarm} alarm
+turn the {label.alarm} alarm off
+turn my {label.alarm} alarm on
+turn the {label.alarm} alarm on
+turn my {label.alarm} alarm back on
+switch my {label.alarm} alarm off
+switch the {label.alarm} alarm back on
+switch my {datetime.alarm} alarm back on
+switch the {datetime.alarm} alarm back on
+turn the {datetime.alarm} alarm back on
+switch my {datetime.alarm} alarm off
+turn my {datetime.alarm} alarm on
+switch the {datetime.alarm} alarm on
+remove the alarm called {label.alarm}
+cancel the alarm called {label.alarm}
+delete the alarm called {label.alarm}
+move my alarm to {new_datetime.bare}
+reschedule my alarm to {new_datetime.bare}
+switch the alarm to {new_datetime.bare}
+push the alarm to {new_datetime.bare}
+reschedule the alarm to {new_datetime.bare}
+switch my alarm to {new_datetime.bare}
+push my alarm to {new_datetime.bare}
+shift my alarm to {new_datetime.bare}
+change the alarm to {new_datetime.bare}
+move the alarm to {new_datetime.bare}
+shift the alarm to {new_datetime.bare}
+change my alarm to {new_datetime.bare}
+change the {datetime.alarm} alarm to {new_datetime.bare}
+shift the {datetime.alarm} alarm to {new_datetime.bare}
+shift my {datetime.alarm} alarm to {new_datetime.bare}
+reschedule the {datetime.alarm} alarm to {new_datetime.bare}
+change my {datetime.alarm} alarm to {new_datetime.bare}
+move my {datetime.alarm} alarm to {new_datetime.bare}
+reschedule my {datetime.alarm} alarm to {new_datetime.bare}
+push the {datetime.alarm} alarm to {new_datetime.bare}
+move the {datetime.alarm} alarm to {new_datetime.bare}
+push my {datetime.alarm} alarm to {new_datetime.bare}
+move the {label.alarm} alarm to {new_datetime.bare}
+change my {label.alarm} alarm to {new_datetime.bare}
+change the {label.alarm} alarm to {new_datetime.bare}
+push back my {label.alarm} alarm to {new_datetime.bare}
+reschedule the {label.alarm} alarm to {new_datetime.bare}
+move my {label.alarm} alarm to {new_datetime.bare}
+push back the {label.alarm} alarm to {new_datetime.bare}
+reschedule my {label.alarm} alarm to {new_datetime.bare}
+move the alarm from {datetime.bare} to {new_datetime.bare}
+push my alarm from {datetime.bare} to {new_datetime.bare}
+push the alarm from {datetime.bare} to {new_datetime.bare}
+move my alarm from {datetime.bare} to {new_datetime.bare}
+move the alarm for {datetime.bare} to {new_datetime.bare}
+make my alarm {new_datetime.shift}
+set the alarm {new_datetime.shift}
+set my {datetime.alarm} alarm {new_datetime.shift}
+make the alarm {new_datetime.shift}
+set the {datetime.alarm} alarm {new_datetime.shift}
+set the {label.alarm} alarm {new_datetime.shift}
+make my {label.alarm} alarm {new_datetime.shift}
+make the {label.alarm} alarm {new_datetime.shift}
+move the alarm {new_datetime.shift}
+push my alarm {new_datetime.shift}
+bring my alarm {new_datetime.shift}
+bring the alarm {new_datetime.shift}
+push the alarm {new_datetime.shift}
+move my alarm {new_datetime.shift}
+please change my alarm to {new_datetime.bare}
+please move my alarm to {new_datetime.bare}
+I'd like to change my alarm to {new_datetime.bare}
+can you move my alarm to {new_datetime.bare}
+could you change my alarm to {new_datetime.bare}
+I want to move my alarm to {new_datetime.bare}
+could you move my alarm to {new_datetime.bare}
+can you change my alarm to {new_datetime.bare}
+I need to cancel my {label.alarm} alarm
+I want to cancel the {label.alarm} alarm
+can you cancel the {label.alarm} alarm
+please cancel the alarm
+can you cancel the alarm
+I want to cancel my {label.alarm} alarm
+I want to turn off the {label.alarm} alarm
+can you cancel my {datetime.alarm} alarm
+can you turn off my {datetime.alarm} alarm
+could you turn off my alarm
+change my alarm
+change the alarm
+adjust my alarm
+move the alarm
+modify the alarm
+move my alarm
+can you change my alarm
+I want to move the alarm
+I want to change my alarm
+I need to move my alarm
+I want to move my alarm
+can you move the alarm
+change the time of my alarm to {new_datetime.bare}
+change the time of my alarm
+snooze
+snooze again
+snooze please
+hit snooze
+snooze that
+press snooze
+snooze it
+snooze this
+snooze my alarm
+snooze the alarm
+snooze the alarm for fifteen minutes
+snooze the alarm for 5 minutes
+snooze for fifteen more minutes
+snooze for fifteen minutes
+snooze it for fifteen more minutes
+snooze it for 3 more minutes
+snooze it for 10 minutes
+snooze the alarm for 10 more minutes
+snooze the alarm for fifteen more minutes
+snooze for 15 more minutes
+ten more minutes please
+five more minutes
+10 more minutes
+ten more minutes
+just five more minutes please
+a few more minutes please
+three more minutes
+a couple more minutes please
+just five more minutes
+a couple more minutes
+a few more minutes
+two more minutes please
+two more minutes
+5 more minutes please
+I want to sleep a few more minutes
+give me ten more minutes
+let me have ten more minutes
+I want to sleep five more minutes
+give me 5 more minutes
+let me sleep five more minutes
+let me stay in bed a little longer
+let me sleep longer
+not yet, let me sleep
+let me sleep some more
+I'm not ready to get up
+wake me up later
+let me sleep in
+I'm up already, turn it off
+okay okay I'm awake, turn it off
+I'm awake, stop
+I'm up, stop the alarm
+I'm up already, stop the alarm
+silence this alarm
+silence that alarm sound
+quiet this alarm sound
+shut up that alarm
+silence this ringing alarm
+stop ringing
+make the alarm stop
+stop the alarm now
+the alarm is ringing, turn it off
+I don't need my {label.alarm} alarm
+I don't need my {label.alarm} alarm anymore
+I don't need my {datetime.alarm} alarm tomorrow
+I don't need my alarm
+I don't need the alarm
+I don't need an alarm {datetime}, delete the alarm
+I don't need to get up {datetime}, cancel it
+I don't need an alarm {datetime}, cancel the alarm
+I don't need to wake up {datetime}, cancel the alarm
+I don't need to wake up {datetime}, cancel it
+I don't need to get up {datetime}, delete the alarm
+don't wake me up {datetime}
+don't wake me {datetime}
+don't wake me up
+don't wake me up anymore
+no alarms {datetime} please
+no alarm {datetime}
+no alarms {datetime}
+no alarm {datetime} please
+cancel both alarms
+cancel the next alarm
+cancel every alarm
+cancel the last alarm
+cancel my next alarm
+cancel all of my alarms
+cancel the alarm I just set
+cancel all alarms
+delete both alarms
+delete all alarms
+delete every alarm
+disable the next alarm
+delete the next alarm
+um cancel my alarm
+um turn off my alarm
+um turn off the alarm
+um cancel the alarm
+um delete my alarm
+hey cancel the {datetime.alarm} alarm
+hey cancel my {datetime.alarm} alarm
+hey turn off the {datetime.alarm} alarm
+hey turn off my {datetime.alarm} alarm
+hey move my {datetime.alarm} alarm
+so I was just talking to a friend of mine and she said I should ask you to cancel my {datetime.alarm} alarm
+ok so I was thinking about it and honestly I just need you to turn off the {label.alarm} alarm
+sorry to bother you but it's been one of those days and I really need you to move my alarm to {new_datetime.bare}
+cancel my alarm for <datetime.bare> no wait for {datetime.bare}
+get my {datetime.alarm} alarm to ring {new_datetime}
+set my {datetime.alarm} alarm to go off {new_datetime}
+get my {datetime.alarm} alarm to go off {new_datetime}
+change my {datetime.alarm} alarm to ring {new_datetime}
+set my {datetime.alarm} alarm to ring {new_datetime}
+change my {datetime.alarm} alarm to go off {new_datetime}
+I'm not working tomorrow turn off the alarm
+I'm not working today switch off the alarm
+I'm off tomorrow switch off the alarm
+there's no school tomorrow switch off the alarm
+I'm not working on monday turn off the alarm
+I'm off today turn off the alarm
+I'm not working tomorrow switch off the alarm
+there's no school today cancel the alarm
+there's no school tomorrow cancel the alarm
+there's no school today switch off the alarm
+I'm not working on monday switch off the alarm
+I'm not working tomorrow cancel the alarm

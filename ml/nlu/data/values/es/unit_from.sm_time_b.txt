@@ -1,0 +1,4 @@
+# unit_from.sm_time_b (ES): unit_from.sm_time values on side B of the time split; the from/to sides of a template never share a unit.
+minuto
+día
+mes

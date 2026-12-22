@@ -1,0 +1,40 @@
+# location.el (ES): masculine places used after "el"; article written in the template
+gimnasio
+aeropuerto
+parque
+restaurante
+bar
+hotel
+hospital
+colegio
+ayuntamiento
+centro cívico
+estadio
+teatro
+cine
+museo
+estudio
+jardín
+patio
+comedor
+vestíbulo
+despacho
+centro comercial
+supermercado
+polideportivo
+auditorio
+local
+paseo marítimo
+puerto
+lago
+centro
+café de la esquina
+trabajo
+hotel Meliá
+italiano de la esquina
+bar de Paco
+restaurante de Luigi
+VIPS
+hospital de San Juan
+Bernabéu
+Camp Nou

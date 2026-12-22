@@ -1,0 +1,69 @@
+# info.time (EN)
+what time is it
+what's the time
+what time is it now
+what time is it right now
+tell me the time
+tell me what time it is
+do you have the time
+got the time?
+time please
+the time please
+current time
+what is the current time
+can you tell me the time
+could you tell me what time it is please
+do you know what time it is
+what's the time right now
+what time do I have
+check the time
+hey what time is it
+um what time is it
+what's the time please
+time check
+time?
+what time is it in {place}
+what's the time in {place}
+what is the time in {place} right now
+current time in {place}
+time in {place}
+{place} time
+what time is it over in {place}
+tell me the time in {place}
+can you tell me what time it is in {place}
+could you tell me the time in {place} please
+do you know what time it is in {place}
+what time is it now in {place}
+what's the local time in {place}
+local time in {place}
+what time is it right now in {place}
+I need to know the time in {place}
+how late is it in {place}
+what's the time over in {place}
+what time is it in {place} at the moment
+tell me what time it is in {place} please
+time in {place} now
+what time is it currently in {place}
+hey what's the time in {place}
+um what time is it in {place}
+is it late in {place}
+what's the hour in {place}
+what time is it in {place} right now please
+what's the clock say in {place}
+tell me the current time in {place}
+what time is it in {place} like now
+tell me the time over in {place} real quick
+whats the time in {place}
+what time is it down in {place}
+what time is it up in {place}
+what time is it out in {place}
+what time is it there in {place}
+# date ranges, self-corrections, regional
+what time is it in <place> no wait in {place}
+# search verb + time question (info.time wins)
+google the time in {place}
+look up the local time in {place}
+search for the time in {place}
+search the current time in {place}
+look up the current time in {place}
+check online what time it is in {place}

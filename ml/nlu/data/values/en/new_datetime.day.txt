@@ -1,0 +1,56 @@
+# new_datetime.day (EN)
+friday
+monday
+tuesday
+wednesday
+thursday
+saturday
+sunday
+tomorrow
+tomorrow
+next week
+next monday
+next tuesday
+next friday
+friday at 5
+monday at 10
+monday at ten
+tuesday at 3 pm
+thursday at four
+wednesday morning
+friday afternoon
+tomorrow at 9
+tomorrow morning
+tomorrow afternoon
+tomorrow evening
+tomorrow at noon
+5 pm
+3
+4
+four
+half past two
+2:30
+10 am
+11:15
+six in the evening
+noon
+the 15th
+the 3rd of march
+march 12th
+june 5th at 10
+the day after tomorrow
+next month
+later today
+this evening
+tonight at 8
+saturday morning
+sunday at eleven
+next thursday at 4:30
+9 o'clock
+quarter past ten
+the afternoon
+the morning
+the following week
+the 20th at noon
+september 1st
+monday the 4th

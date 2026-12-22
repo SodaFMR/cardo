@@ -1,0 +1,41 @@
+# search_query.event (EN)
+world cup
+super bowl
+champions league
+olympics
+winter olympics
+eurovision
+grammys
+oscars
+golden globes
+ballon d'or
+nobel peace prize
+tour de france
+masters
+wimbledon
+us open
+world series
+nba finals
+stanley cup
+euros
+copa américa
+ryder cup
+monaco grand prix
+formula one championship
+kentucky derby
+london marathon
+premier league
+la liga
+europa league
+copa del rey
+fa cup
+booker prize
+pulitzer prize
+cannes film festival
+elections
+2010 world cup
+1998 world cup
+2022 world cup
+2016 election
+2012 olympics
+women's world cup

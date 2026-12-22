@@ -1,0 +1,17 @@
+# search_query.team_the (EN)
+Lakers
+Celtics
+Warriors
+Bulls
+Yankees
+Red Sox
+Dodgers
+Mets
+Patriots
+Cowboys
+Chiefs
+Eagles
+All Blacks
+Knicks
+Heat
+Packers

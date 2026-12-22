@@ -1,0 +1,222 @@
+# cardo.help (en)
+help
+help me
+help please
+please help
+I need help
+I need some help
+need help
+can you help me
+can you help
+could you help me
+can you help me out
+what can you do
+what can you do for me
+what can I do with you
+what can I ask you
+what can I say
+what can I say to you
+what can I ask
+what do you do
+what do you know how to do
+what are you able to do
+what are you capable of
+what are your features
+what are your capabilities
+what are your commands
+what commands do you know
+what commands can I use
+what commands are there
+which commands do you understand
+what kind of things can you do
+what kind of stuff can you do
+what sort of things can I ask you
+what things can you help me with
+what can you help me with
+how can you help me
+how can you help
+how do I use you
+how do I use this
+how do I talk to you
+how do I use Cardo
+how does this work
+how does Cardo work
+how do you work
+how do I get started
+how should I talk to you
+how do I give you commands
+how do I ask you things
+show me what you can do
+show me what you can do please
+tell me what you can do
+tell me what you can do for me
+tell me what I can say
+tell me your commands
+list your commands
+list what you can do
+list your features
+give me some examples
+give me an example
+give me some examples of what to say
+give me a few examples of commands
+show me some examples
+show me examples
+example commands
+examples please
+help menu
+open help
+show help
+show me the help
+I'm lost
+I'm confused
+I don't know what to say
+I don't know what to ask
+I don't know how this works
+I don't know how to use you
+what are you good for
+what are you for
+what's this for
+what is this for
+what do I say now
+what can I do here
+how do I use voice commands
+what can you do offline
+can you tell me what you can do
+could you tell me what you can do
+what are the things you can do
+usage
+instructions
+# help/capability requests in more frames
+help me out
+help me out please
+help needed
+I could use some help
+I could use a hand
+give me a hand
+can you give me a hand
+what are you able to help with
+what do you help with
+what kinds of commands are there
+what should I say
+what should I ask you
+what am I supposed to say
+how does this thing work
+how does this app work
+how do I use this app
+how do I use this assistant
+how do you use this
+how am I supposed to use you
+how do I ask you for things
+what voice commands can I use
+what voice commands are there
+which commands can I use
+list the commands
+show me the commands
+show commands
+commands
+command list
+what are the options
+what are my options
+what options do I have
+tutorial
+show me a tutorial
+start the tutorial
+walk me through it
+walk me through how to use you
+guide me
+teach me how to use you
+teach me what to say
+what can I tell you to do
+what can you do exactly
+what else can you do
+what other things can you do
+anything else you can do
+can you do anything else
+what features do you have
+do you have a manual
+user guide
+help me with this app
+I need help using you
+I'm stuck
+I'm stuck, help
+help, I'm stuck
+please, I need help
+what could you help me with on this phone
+what can you do on this phone
+what else are you able to do without a connection
+what can you do when there's no internet
+what can you do without a connection
+what else could you help me with on this phone
+what else can you do when there's no internet
+what else are you good at without a connection
+what could you help me with
+what else could you help me with
+what else can you do without a connection
+what are you good at for me
+what else are you good at on this phone
+what else do you know how to do
+what are you good at
+what could you help me with without a connection
+what do you know how to do when there's no internet
+what are you good at without a connection
+what do you know how to do on this phone
+what else could you help me with without a connection
+what else could you help me with when there's no internet
+what else are you good at
+what else do you know how to do without a connection
+what do you know how to do without a connection
+what else could you help me with for me
+what else can you do for me
+what else can you do on this phone
+what else are you able to do when there's no internet
+we am not sure what you can do
+I am not sure what to say to you
+we can't think of what I can ask
+I can't think of what you can do
+I am not sure how to use you
+we don't know how to use you
+we don't know what you can do
+I can't think of what to say to you
+I don't know what I can ask
+we can't think of what you can do
+I don't know what to say to you
+I have no idea what you can do
+we don't know what to say to you
+we have no idea what you can do
+we am not sure how to use you
+I don't know what you can do
+I am not sure what you can do
+we have no idea what I can ask
+I can't think of what I can ask
+teach me some examples of what to say
+show me how to use you
+tell me your features
+explain to me what you can do
+tell me how you work
+show me how you work
+show me your features
+explain to me your features
+explain to me some examples of what to say
+show me some examples of what to say
+explain to me how to use you
+teach me what you can do
+teach me your features
+tell me some examples of what to say
+explain to me how you work
+tell me how to use you
+teach me how you work
+what questions do you understand
+which features work offline
+what questions do you support
+what commands work offline
+what questions work offline
+which questions do you understand
+what things do you support
+which things work offline
+which things do you understand
+what features do you understand
+which questions do you support
+which features can I use
+which things can I use
+which features do you understand
+which features do you support

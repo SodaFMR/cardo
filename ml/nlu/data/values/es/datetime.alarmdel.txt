@@ -1,0 +1,31 @@
+# datetime.alarmdel (ES)
+lunes
+martes
+miércoles
+jueves
+viernes
+sábado
+domingo
+mediodía
+lunes por la mañana
+sábado por la mañana
+domingo por la mañana
+viernes por la tarde
+fin de semana
+lunes que viene
+día siguiente
+próximo lunes
+martes a las 7
+jueves a las seis
+viernes a las ocho
+sábado a las nueve
+15
+día 20
+lunes
+martes
+miércoles
+jueves
+viernes
+sábado
+domingo
+fin de semana

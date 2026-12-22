@@ -1,0 +1,45 @@
+# search_query.foreign (ES)
+hello
+good morning
+thank you
+bonjour
+merci
+danke
+ciao
+arigato
+obrigado
+guten tag
+good night
+auf wiedersehen
+see you tomorrow
+je t'aime
+I love you
+c'est la vie
+schadenfreude
+grazie mille
+buongiorno
+s'il vous plaît
+dog
+breakfast
+nice to meet you
+konnichiwa
+namaste
+sayonara
+à bientôt
+ich liebe dich
+the bill
+what's up
+saudade
+wanderlust
+dolce far niente
+voilà
+enchanté
+cat
+beer
+bitte
+prego
+break a leg
+piece of cake
+bon dia
+egun on
+moito obrigado

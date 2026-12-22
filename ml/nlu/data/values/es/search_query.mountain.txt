@@ -1,0 +1,32 @@
+# search_query.mountain (ES)
+Everest
+K2
+Kilimanjaro
+Fuji
+Mont Blanc
+Etna
+Vesubio
+Teide
+Aneto
+Mulhacén
+Aconcagua
+Monte Perdido
+Naranjo de Bulnes
+Popocatépetl
+Annapurna
+Cervino
+Elbrús
+monte Everest
+monte Fuji
+monte Olimpo
+volcán Teide
+volcán Etna
+Peñalara
+Moncayo
+Veleta
+Chimborazo
+Pico de Orizaba
+Krakatoa
+McKinley
+Nanga Parbat
+Almanzor

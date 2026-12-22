@@ -1,0 +1,7 @@
+# quantity.fused_mass_b (EN): quantity.fused_mass values on side B of the mass split; the from/to sides of a template never share a unit.
+150lbs
+10lbs
+12oz
+180lbs
+8oz
+16oz

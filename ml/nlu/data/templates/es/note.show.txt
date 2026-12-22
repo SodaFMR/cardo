@@ -1,0 +1,172 @@
+# note.show (ES) no slots. Cardo's own notes (never a named notes app)
+muéstrame mis notas
+muéstrame las notas
+muéstrame todas mis notas
+muéstrame mi última nota
+muéstrame las notas que guardé
+muéstrame lo que apunté
+enséñame mis notas
+enséñame las notas que guardé
+enséñame mi última nota
+abre mis notas
+abre las notas
+abre notas
+abre mis notas por favor
+abre mi última nota
+abre mis notas guardadas
+léeme mis notas
+léeme las notas
+léeme las notas que guardé
+léeme mi última nota
+léeme la última nota
+léeme la nota que acabo de guardar
+léeme lo que apunté
+léeme lo último que apunté
+léeme esa nota
+lee mis notas
+lee mis notas en voz alta
+lee mi última nota
+lee las notas
+dime mis notas
+dime qué notas tengo
+dime qué hay en mis notas
+dime qué apunté
+dime cuál fue mi última nota
+¿qué notas tengo?
+¿qué notas he guardado?
+¿qué hay en mis notas?
+¿qué apunté?
+¿qué anoté?
+¿qué guardé en mis notas?
+¿cuál fue mi última nota?
+¿cuál es mi última nota?
+¿cuál fue la última nota que guardé?
+¿tengo alguna nota?
+¿tengo notas guardadas?
+¿tengo alguna nota guardada?
+lista mis notas
+lista las notas que guardé
+muestra mis notas
+muestra las notas
+ver mis notas
+ver notas
+ver mis notas guardadas
+revisa mis notas
+revisa mis notas guardadas
+consulta mis notas
+ir a mis notas
+ve a mis notas
+mis notas
+notas
+las notas
+notas guardadas
+mis notas guardadas
+mis apuntes
+¿puedes mostrarme mis notas?
+¿puedes leerme mis notas?
+¿puedes abrir mis notas?
+¿me lees mis notas?
+¿me enseñas mis notas?
+¿me muestras mis notas?
+¿podrías leerme mi última nota?
+¿podrías mostrarme las notas que guardé?
+por favor muéstrame mis notas
+por favor léeme mis notas
+por favor abre mis notas
+oye léeme mis notas
+este muéstrame mis notas
+a ver mis notas
+a ver qué notas tengo
+quiero ver mis notas
+quiero leer mis notas
+quiero oír mis notas
+necesito ver mis notas
+déjame ver mis notas
+déjame oír mis notas
+quisiera ver mis notas
+encuentra mi nota de {search_query.note}
+lee la nota sobre {search_query.note}
+enséñame mi nota sobre {search_query.note}
+busca la nota de {search_query.note}
+abre mi nota sobre {search_query.note}
+búscame mi nota sobre {search_query.note}
+busca mi nota sobre {search_query.note}
+muéstrame la nota de {search_query.note}
+lee mi nota de {search_query.note}
+léeme la nota de {search_query.note}
+abre la nota de {search_query.note}
+enséñame la nota de {search_query.note}
+enséñame mi nota de {search_query.note}
+abre mi nota de {search_query.note}
+léeme mi nota sobre {search_query.note}
+búscame la nota de {search_query.note}
+lee la nota de {search_query.note}
+léeme la nota sobre {search_query.note}
+muéstrame mi nota de {search_query.note}
+muéstrame la nota sobre {search_query.note}
+léeme las notas del {search_query.note_m}
+enséñame la nota del {search_query.note_m}
+busca las notas del {search_query.note_m}
+busca mi nota sobre el {search_query.note_m}
+abre mi nota sobre el {search_query.note_m}
+abre las notas del {search_query.note_m}
+encuentra mi nota sobre el {search_query.note_m}
+muéstrame mi nota del {search_query.note_m}
+busca la nota de la {search_query.note_f}
+abre mi nota de la {search_query.note_f}
+busca las notas sobre la {search_query.note_f}
+abre las notas de la {search_query.note_f}
+enséñame mi nota sobre la {search_query.note_f}
+abre la nota sobre la {search_query.note_f}
+enséñame la nota de la {search_query.note_f}
+enséñame la nota sobre la {search_query.note_f}
+busca en mis notas {search_query.note}
+encuentra en mis notas {search_query.note}
+mira en mis notas {search_query.note}
+busca la {search_query.note_f} en mis notas
+busca el {search_query.note_m} en mis notas
+qué escribí de {search_query.note}
+qué apunté de {search_query.note}
+qué anoté de {search_query.note}
+qué anoté sobre {search_query.note}
+qué puse en mis notas de {search_query.note}
+qué escribí sobre {search_query.note}
+qué he apuntado sobre {search_query.note}
+qué tengo apuntado sobre {search_query.note}
+qué puse en mis notas sobre {search_query.note}
+qué tengo apuntado de {search_query.note}
+qué apunté de la {search_query.note_f}
+qué anoté del {search_query.note_m}
+qué tengo apuntado sobre el {search_query.note_m}
+qué tengo apuntado de la {search_query.note_f}
+qué escribí sobre el {search_query.note_m}
+qué escribí sobre la {search_query.note_f}
+qué apunté del {search_query.note_m}
+qué anoté sobre el {search_query.note_m}
+hay algo apuntado de {search_query.note}
+hay una nota de {search_query.note}
+hay algo apuntado sobre {search_query.note}
+tengo notas de {search_query.note}
+hay una nota sobre {search_query.note}
+tengo algo apuntado de {search_query.note}
+tengo alguna nota de {search_query.note}
+tengo una nota sobre {search_query.note}
+dónde está mi nota del {search_query.note_m}
+dónde tengo mi nota del {search_query.note_m}
+dónde tengo la nota del {search_query.note_m}
+dónde está mi nota de la {search_query.note_f}
+dónde está la nota del {search_query.note_m}
+dónde está la nota de la {search_query.note_f}
+qué dice mi nota de la {search_query.note_f}
+qué dice mi nota del {search_query.note_m}
+podrías buscar mi nota sobre {search_query.note}
+puedes buscar mi nota de la {search_query.note_f}
+podrías buscar mi nota de la {search_query.note_f}
+podrías buscar mi nota del {search_query.note_m}
+oye busca la nota de la {search_query.note_f}
+oye busca la nota del {search_query.note_m}
+buscar en las notas
+busca en mis notas
+busca una nota
+buscar notas
+encuentra una nota

@@ -7,7 +7,8 @@
 #
 # The signing key lives in ~/.cardo-keys (created on first run, never committed). Neither app has an in-app
 # updater: users update by installing the next signed APK over this one, which only works if it is signed with
-# the SAME key. BACK UP ~/.cardo-keys.
+# the SAME key. BACK UP ~/.cardo-keys. The fingerprint of that key is pinned in scripts/release-cert.sha256, so a
+# release can never go out signed with another one.
 #
 # RELEASE_ALLOW_ANY_BRANCH=1 lets a dry run (never --publish) work from a branch other than main.
 set -euo pipefail
@@ -32,6 +33,7 @@ major=${BASH_REMATCH[1]} minor=${BASH_REMATCH[2]} patch=${BASH_REMATCH[3]}
 version_code=$(( 10#$major * 10000 + 10#$minor * 100 + 10#$patch ))
 tag="v$version"
 notes="docs/release-notes/$version.md"
+pin=scripts/release-cert.sha256
 
 cd "$(dirname "$0")/.."
 
@@ -46,6 +48,9 @@ fi
 if (( publish )); then
     [[ -f $notes ]] || die "release notes missing: $notes (copy docs/release-notes/TEMPLATE.md)"
     git rev-parse -q --verify "refs/tags/$tag" >/dev/null && die "tag $tag already exists"
+    git fetch -q origin main
+    [[ $(git rev-parse HEAD) == $(git rev-parse FETCH_HEAD) ]] || die "HEAD is not what origin/main holds"
+    [[ -f $pin ]] || die "$pin is missing: run once without --publish, check the fingerprint and commit the file"
     gh auth status >/dev/null 2>&1 || die "gh is not authenticated"
 fi
 
@@ -71,6 +76,7 @@ keys_dir=$HOME/.cardo-keys
 keystore=$keys_dir/cardo-release.jks
 props=$keys_dir/keystore.properties
 if [[ ! -f $keystore ]]; then
+    [[ ! -f $pin ]] || die "$keystore is missing. Restore it from the backup: a new key could not update the apps already installed"
     [[ ! -f $props ]] || die "$props exists but $keystore does not; refusing to overwrite"
     echo "Creating release keystore in $keys_dir"
     mkdir -p "$keys_dir"
@@ -104,7 +110,7 @@ WARN
 fi
 [[ -f $props ]] || die "$props is missing"
 
-# 3-4. Build.
+# 3-4. Build, unsigned. Gradle and its plugins never see the key.
 echo "Building Cardo $version (versionCode $version_code)"
 # assembleRelease runs the privacy checks of both apps, before and after packaging.
 ./gradlew clean :app:assembleRelease \
@@ -122,11 +128,12 @@ for flavor in online offline; do
     else
         name=cardo-offline-$version.apk id=io.github.sodafmr.cardo.offline
     fi
-    built=app/build/outputs/apk/$flavor/release/app-$flavor-release.apk
-    [[ -f $built ]] || die "expected signed APK $built was not produced (is the release variant unsigned?)"
+    built=app/build/outputs/apk/$flavor/release/app-$flavor-release-unsigned.apk
+    [[ -f $built ]] || die "expected APK $built was not produced"
     apk=dist/$name
-    cp "$built" "$apk"
     echo "=== $name"
+    "$apksigner" sign --ks "$keystore" --ks-key-alias cardo --v4-signing-enabled false \
+        --ks-pass file:<(sed -n 's/^storePassword=//p' "$props") --out "$apk" "$built"
 
     echo "--- apksigner verify"
     certs=$("$apksigner" verify --print-certs "$apk")
@@ -149,6 +156,12 @@ for flavor in online offline; do
     fingerprints+=("$cert_sha256")
 done
 [[ ${fingerprints[0]} == "${fingerprints[1]}" ]] || die "the two APKs are signed with different keys"
+if [[ -f $pin ]]; then
+    [[ ${fingerprints[0]} == "$(<"$pin")" ]] || die "signed with ${fingerprints[0]}, and $pin says $(<"$pin")"
+else
+    echo "${fingerprints[0]}" > "$pin"
+    echo "First release: wrote the fingerprint to $pin. Commit it before publishing." >&2
+fi
 (cd dist && sha256sum "${apks[@]#dist/}" > SHA256SUMS)
 
 # 6. Fingerprint.

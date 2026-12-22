@@ -1,0 +1,130 @@
+# alarm.set (ES)
+pon una alarma {datetime}
+pon una alarma para {datetime.bare}
+pon la alarma para {datetime.bare}
+pon alarma {datetime}
+pon una alarma por favor
+pon una alarma {datetime} por favor
+pon una alarma
+ponme una alarma {datetime}
+ponme una alarma para {datetime.bare}
+ponme una alarma
+pon el despertador {datetime}
+pon el despertador para {datetime.bare}
+ponme el despertador {datetime}
+ponme el despertador para {datetime.bare}
+pon la alarma {datetime}
+programa una alarma {datetime}
+programa una alarma para {datetime.bare}
+programa la alarma para {datetime.bare}
+programa el despertador para {datetime.bare}
+programa una alarma
+crea una alarma {datetime}
+crea una alarma para {datetime.bare}
+crea una alarma
+añade una alarma para {datetime.bare}
+añade una alarma
+agrega una alarma para {datetime.bare}
+configura una alarma para {datetime.bare}
+configura una alarma {datetime}
+activa una alarma para {datetime.bare}
+establece una alarma {datetime}
+nueva alarma {datetime}
+nueva alarma para {datetime.bare}
+nueva alarma
+alarma {datetime}
+alarma para {datetime.bare}
+despertador para {datetime.bare}
+despiértame {datetime}
+despiértame
+despiértame {datetime} por favor
+despiértame {datetime} porfa
+despiérteme {datetime}
+puedes despertarme {datetime}
+¿me puedes despertar {datetime}?
+¿puedes poner una alarma {datetime}?
+¿puedes poner una alarma para {datetime.bare}?
+¿puedes ponerme una alarma para {datetime.bare}?
+¿me pones una alarma {datetime}?
+¿me pones una alarma?
+¿puedes poner una alarma?
+por favor pon una alarma {datetime}
+por favor despiértame {datetime}
+quiero una alarma para {datetime.bare}
+quiero poner una alarma
+quiero programar una alarma para {datetime.bare}
+quiero que me despiertes {datetime}
+necesito una alarma para {datetime.bare}
+necesito una alarma
+necesito despertarme {datetime}
+necesito levantarme {datetime}
+tengo que despertarme {datetime}
+tengo que levantarme {datetime}
+me tengo que levantar {datetime}
+tengo que madrugar {datetime}
+quiero despertarme {datetime}
+me gustaría despertarme {datetime}
+voy a necesitar una alarma para {datetime.bare}
+{datetime} despiértame
+{datetime} pon una alarma
+{datetime.bare} alarma
+poné una alarma {datetime}
+poneme una alarma para {datetime.bare}
+pon una alarma {datetime} para el {label.m}
+pon una alarma {datetime} para la {label.f}
+pon una alarma para {datetime.bare} llamada {label}
+pon una alarma llamada {label} para {datetime.bare}
+pon una alarma que se llame {label} {datetime}
+alarma {datetime} para {label}
+alarma para {label} {datetime}
+alarma de {label.noun} {datetime}
+pon la alarma del {label.m} {datetime}
+pon una alarma para la {label.f} {datetime}
+pon una alarma para el {label.m} {datetime}
+crea una alarma con la etiqueta {label} {datetime}
+despiértame {datetime} para el {label.m}
+programa una alarma para {datetime.bare} para la {label.f}
+pon una alarma {recurrence} {datetime.clock}
+pon la alarma {recurrence} {datetime.clock}
+pon una alarma {recurrence}
+despiértame {recurrence} {datetime.clock}
+alarma {recurrence} {datetime.clock}
+alarma {datetime.clock} {recurrence}
+pon una alarma repetida {recurrence} {datetime.clock}
+pon una alarma recurrente {recurrence} {datetime.clock}
+programa una alarma para {datetime.bare} {recurrence}
+{recurrence} despiértame {datetime.clock}
+tengo que despertarme {recurrence} {datetime.clock}
+necesito levantarme {recurrence} {datetime.clock}
+crea una alarma {recurrence} {datetime.clock} llamada {label}
+pon una alarma para {datetime.bare} {recurrence}
+eh pon una alarma {datetime}
+pues despiértame {datetime}
+oye pon una alarma para {datetime.bare}
+bueno pon una alarma {datetime}
+# date ranges, self-corrections, regional
+pon una alarma para <datetime.bare> no mejor para {datetime.bare}
+pon una alarma <datetime.clock> no perdón {datetime}
+poné una alarma para {datetime.bare}
+poneme una alarma {datetime}
+despertame {datetime}
+# long preambles
+mira a ver, hoy ha sido uno de esos días y de verdad necesito que pon una alarma para {datetime.bare} {recurrence}
+oye pues tengo una semana muy liada y siempre se me olvidan las cosas así que pon una alarma {recurrence}
+pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que pon una alarma por favor
+oye mira estaba pensando una cosa y la verdad es que necesito que despiértame {datetime} por favor
+pon la alarma {datetime.clock}
+ponme la alarma {datetime.clock}
+ponme la alarma para {datetime.bare}
+déjame la alarma puesta para {datetime.bare}
+podrías ponerme la alarma para {datetime.bare} por favor
+puedes poner la alarma para {datetime.bare} por favor
+podrías poner una alarma para {datetime.bare}
+puedes poner la alarma para {datetime.bare}
+podrías poner la alarma para {datetime.bare}
+podrías ponerme una alarma para {datetime.bare}
+podrías ponerme la alarma para {datetime.bare}
+quieres ponerme la alarma para {datetime.bare} por favor
+quieres poner la alarma para {datetime.bare} por favor
+podrías poner una alarma para {datetime.bare} por favor
+puedes ponerme la alarma para {datetime.bare}

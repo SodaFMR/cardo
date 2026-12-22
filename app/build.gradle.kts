@@ -1,5 +1,3 @@
-import java.util.Properties
-
 import com.android.build.api.artifact.ScopedArtifact
 import com.android.build.api.artifact.SingleArtifact
 import com.android.build.api.variant.ScopedArtifacts
@@ -7,6 +5,7 @@ import com.android.build.api.variant.ScopedArtifacts
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.roborazzi)
 }
 
 apply(from = rootProject.file("gradle/privacy-check.gradle.kts"))
@@ -42,6 +41,7 @@ androidComponents {
                     }.sorted()
                 },
                 "libraryFiles" to classJars.artifactFiles,
+                "fixtureClasspath" to files(sdkComponents.bootClasspath, classJars.artifactFiles),
             ),
         ).forEach { task ->
             variant.artifacts.forScope(ScopedArtifacts.Scope.PROJECT).use(task)
@@ -78,27 +78,12 @@ android {
         }
     }
 
-    // Release signing comes from ~/.cardo-keys/keystore.properties (created by scripts/release.sh, never
-    // committed). Without that file the release variant stays unsigned, which is what CI builds.
-    val keystoreProps = File(System.getProperty("user.home"), ".cardo-keys/keystore.properties")
-    val releaseSigning = if (keystoreProps.isFile) {
-        val props = Properties().apply { keystoreProps.inputStream().use { load(it) } }
-        signingConfigs.create("release") {
-            storeFile = file(props.getProperty("storeFile"))
-            storePassword = props.getProperty("storePassword")
-            keyAlias = props.getProperty("keyAlias")
-            keyPassword = props.getProperty("keyPassword")
-        }
-    } else {
-        null
-    }
-
     buildTypes {
         debug {
             ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
         }
         release {
-            signingConfig = releaseSigning
+            // Always unsigned: scripts/release.sh signs the finished APK, so no plugin ever runs next to the key.
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // Its rules keep the telemetry client. proguard-rules.pro keeps what the native code needs.
@@ -124,6 +109,18 @@ android {
     buildFeatures {
         compose = true
     }
+
+    testOptions {
+        unitTests {
+            // Roborazzi/Robolectric need merged resources, assets and the manifest on the unit-test classpath.
+            isIncludeAndroidResources = true
+        }
+    }
+}
+
+roborazzi {
+    // Committed, reviewable goldens: app/src/test/screenshots/<area>/<Name>.png (see ThemeScreenshotTest).
+    outputDir.set(layout.projectDirectory.dir("src/test/screenshots"))
 }
 
 kotlin {
@@ -142,4 +139,20 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.foundation)
+    implementation(libs.androidx.compose.animation)
+    implementation(libs.androidx.compose.ui.tooling.preview)
+    implementation(libs.androidx.navigation.compose)
+
+    debugImplementation(libs.androidx.compose.ui.tooling)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
+
+    testImplementation(libs.junit4)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.robolectric)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
+    testImplementation(libs.roborazzi.junit.rule)
 }

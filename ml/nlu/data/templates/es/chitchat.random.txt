@@ -1,0 +1,135 @@
+# chitchat.random (ES)
+tira la moneda por mí
+echa una moneda otra vez
+tira la moneda
+tira una moneda otra vez
+tira una moneda por mí
+tira una moneda al aire por mí
+echa una moneda al aire otra vez
+echa la moneda otra vez
+lanza una moneda
+echa una moneda al aire
+echa una moneda por mí
+lanza una moneda por favor
+lánzame unos dados otra vez
+lánzame dos dados otra vez
+tira tres dados por favor
+tírame el dado por favor
+lánzame los dados por favor
+tira un dado por favor
+tira tres dados
+lanza unos dados otra vez
+lanza un dado otra vez
+lánzame los dados otra vez
+tírame dos dados por favor
+tírame un dado de seis caras
+echa un par de dados otra vez
+tira los dados por favor
+elige un número cualquiera entre 1 y 10
+escoge un número al azar entre cinco y quince
+genera un número cualquiera del 1 al 1000
+piensa un número cualquiera entre 1 y 10
+saca un número al azar del uno al tres
+genera un número al azar entre uno y veinte
+dame un número al azar entre cinco y quince
+saca un número cualquiera del uno al diez
+dime un número al azar entre cinco y quince
+dame un número al azar del 1 al 100
+saca un número cualquiera del 1 al 6
+di un número al azar entre 1 y 10
+elige un número aleatorio entre diez y cincuenta
+piensa un número al azar entre diez y cincuenta
+escoge un número cualquiera entre cinco y quince
+dame un número del 1 al 1000
+di un número entre 1 y 10
+dime un número del uno al tres
+escoge un número al azar entre diez y cincuenta
+dime un número cualquiera entre 1 y 10
+dime un número aleatorio
+piensa un número al azar
+escoge un número cualquiera
+di un número
+elige un número al azar
+elige un número
+dame un número aleatorio
+genera un número al azar
+dado
+dados
+tirada de dado
+un número al azar por favor
+generar número aleatorio
+moneda al aire por favor
+número aleatorio del 1 al 10
+número al azar
+número aleatorio
+un cara o cruz
+cara o cruz, elige
+echemos una moneda al aire
+jugamos a cara o cruz
+cara o cruz, tira la moneda
+cara o sello
+échalo a cara o cruz
+cara o cruz
+águila o sol
+que lo decida una moneda
+decide a cara o cruz
+lo echamos a cara o cruz
+podrías tirar los dados
+puedes elegir un número
+podrías decir un número al azar
+me puedes tirar los dados
+podrías elegir un número
+me puedes elegir un número
+me puedes lanzar una moneda
+puedes tirar un dado
+necesitamos un número al azar
+necesitamos lanzar una moneda
+necesitamos un número aleatorio
+necesito un número entre 1 y 5
+necesito un número al azar
+necesitamos tirar un dado
+necesitamos un número entre 1 y 5
+necesito lanzar una moneda
+para decidir quién empieza, tira un dado
+vamos a decidirlo, echa una moneda
+no me decido, tira una moneda
+ayúdame a decidir, lanza una moneda
+tira otra vez el dado
+lanza otra vez la moneda
+otro número al azar
+otra tirada
+tira otra vez
+vuelve a lanzar la moneda
+oye lanza una moneda
+oye dime un número del 1 al 10
+oye tira un dado
+eh tira los dados
+eh cara o cruz
+dame seis números para la lotería
+sortea un número
+qué sale si tiras un dado
+haz un sorteo del 1 al 20
+saca un número para la rifa
+dime números para la primitiva
+echa una moneda
+lanza una moneda otra vez
+tira una moneda
+lanza una moneda al aire
+tira una moneda por favor
+echa una moneda por favor
+tira una moneda al aire
+lanza una moneda por mí
+lanza los dados
+echa un dado por mí
+tira dos dados por favor
+tira un dado
+tira dos dados otra vez
+lanza un dado por favor
+echa un dado por favor
+tira un dado por mí
+tira los dados
+tira dos dados
+echa dos dados por mí
+lanza dos dados
+lanza un dado por mí
+lanza dos dados por mí

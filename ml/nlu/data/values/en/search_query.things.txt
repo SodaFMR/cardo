@@ -1,0 +1,39 @@
+# search_query.things (EN)
+black holes
+volcanoes
+earthquakes
+tornadoes
+vitamins
+antibiotics
+vaccines
+proteins
+carbohydrates
+stem cells
+genes
+chromosomes
+tides
+rainbows
+clouds
+icebergs
+stars
+galaxies
+comets
+dinosaurs
+mammals
+reptiles
+migraines
+allergies
+dreams
+hiccups
+taxes
+interest rates
+electric cars
+airplanes
+submarines
+solar panels
+batteries
+magnets
+touch screens
+lasers
+cryptocurrencies
+tariffs

@@ -1,0 +1,7 @@
+# unit_from.data_b (EN): unit_from.data values on side B of the data split; the from/to sides of a template never share a unit.
+kilobytes
+gigabytes
+bits
+kb
+gb
+gigabits

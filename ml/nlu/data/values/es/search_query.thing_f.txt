@@ -1,0 +1,51 @@
+# search_query.thing_f (ES)
+supernova
+aurora boreal
+bomba de calor
+central nuclear
+batería
+impresora 3D
+hipoteca
+VPN
+tormenta tropical
+bacteria
+proteína
+vitamina
+vacuna
+célula
+célula madre
+enzima
+alergia
+resonancia magnética
+radiografía
+ecografía
+olla exprés
+aspiradora
+brújula
+lavadora
+marea
+metáfora
+hipérbole
+tilde
+acción de bolsa
+criptomoneda
+startup
+cooperativa
+placa solar
+estrella fugaz
+falla
+glaciación
+turbina
+nebulosa
+neurona
+hormona
+borrasca
+dana
+gota fría
+API
+red neuronal
+base de datos
+paradoja
+autopista
+cuenca hidrográfica
+comunidad autónoma

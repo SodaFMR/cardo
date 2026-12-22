@@ -1,0 +1,16 @@
+{
+ "base": "intfloat/multilingual-e5-small",
+ "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+ "licence": "MIT",
+ "layers": 4,
+ "train_examples": 190950,
+ "dev_examples": 10050,
+ "best_epoch": 6,
+ "dev_intent_acc": 0.9918407960199005,
+ "dev_slot_em": 0.9796019900497512,
+ "run": "run-final",
+ "quantization": "dynamic int8 (QInt8 weights, 7 bits per channel: MatMul + embedding Gather), onnxruntime quantize_dynamic",
+ "opset": 17,
+ "size_bytes": 16386742,
+ "dev_int8_float_intent_agreement": 0.9985749449410546
+}

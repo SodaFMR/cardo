@@ -5,4 +5,18 @@ plugins {
     alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.kotlin.compose) apply false
     alias(libs.plugins.ksp) apply false
+    alias(libs.plugins.roborazzi) apply false
+}
+
+// The Android the tests run on, resolved and checked like any other dependency. Robolectric itself stays offline.
+val robolectricAndroid = configurations.create("robolectricAndroid") { isTransitive = false }
+dependencies { robolectricAndroid(libs.robolectric.android) }
+subprojects {
+    tasks.withType<Test>().configureEach {
+        inputs.files(robolectricAndroid)
+        doFirst {
+            systemProperty("robolectric.offline", "true")
+            systemProperty("robolectric.dependency.dir", robolectricAndroid.singleFile.parent)
+        }
+    }
 }

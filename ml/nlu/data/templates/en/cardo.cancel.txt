@@ -1,0 +1,222 @@
+# cardo.cancel (en) - abort the current turn
+cancel
+cancel that
+cancel it
+cancel this
+cancel please
+please cancel
+please cancel that
+cancel the request
+cancel everything
+cancel all that
+never mind
+nevermind
+never mind that
+never mind, forget it
+never mind it
+oh never mind
+it's okay, never mind
+forget it
+forget that
+forget about it
+just forget it
+just forget about it
+no, forget it
+no, never mind
+no, cancel
+no, cancel that
+nope, forget it
+nope never mind
+nothing
+nothing, thanks
+nothing, forget it
+it's nothing
+that's all
+that's all, thanks
+that'll be all
+that is all
+that's it
+that's everything
+never mind, that's all
+I changed my mind
+changed my mind
+I've changed my mind
+actually, never mind
+actually, forget it
+actually, cancel
+actually cancel that
+scratch that
+scratch that, never mind
+disregard that
+disregard
+ignore that
+ignore it
+drop it
+let it go
+leave it
+leave it, it's fine
+leave it, never mind
+abort
+abort that
+abort it
+stop
+stop it
+stop that
+stop please
+please stop
+just stop
+enough
+that's enough
+okay stop
+ok, stop
+stop talking
+be quiet
+quiet
+shush
+shh
+shut up
+hush
+oops, cancel
+oops never mind
+sorry, never mind
+sorry, cancel that
+sorry, forget it
+wait, cancel
+wait, never mind
+wait no, stop
+hold on, cancel that
+hey, cancel that
+undo that
+don't bother
+don't worry about it
+don't worry, forget it
+no need
+no need, forget it
+it doesn't matter
+doesn't matter, forget it
+skip it
+# more cancel/abort/stop-talking variants
+abort mission
+abort abort
+abort the request
+cancel cancel
+stop stop
+halt
+hold it
+hold on, stop
+quit
+quit it
+exit
+end this
+terminate
+kill it
+shut it
+zip it
+pipe down
+enough already
+stop right there
+stop right now
+cut it out
+give it a rest
+stop it please
+nah, forget it
+no, stop
+I don't need it anymore
+don't need it anymore
+not needed anymore
+it's fine, never mind
+we're done
+that'll do
+that will do
+okay, that's enough
+forget I said anything
+forget what I said
+cancel the whole thing
+cancel all of it
+revert that
+I didn't mean that, undo it
+undo the last thing
+go back on that
+put it back how it was
+undo the last command
+undo what you did
+can you undo that
+undo that please
+oops, undo that
+please undo that
+undo please
+take that back
+no, undo that
+reverse that
+undo what you just did
+undo it
+undo the last action
+undo
+wait, undo that
+undo this
+forget the whole thing never mind
+stop it never mind
+forget that now
+cancel this one please
+skip that now
+leave all that
+stop that never mind
+skip the whole thing
+skip this one please
+skip this one never mind
+skip what I said never mind
+cancel this one never mind
+cancel the whole thing please
+forget the whole thing now
+leave the whole thing never mind
+cancel that please
+cancel this one
+skip that
+scratch all that
+cancel what I said please
+scratch it
+skip that never mind
+leave it please
+leave what I said never mind
+scratch the whole thing
+forget what I said never mind
+cancel that never mind
+forget the whole thing
+leave that never mind
+never mind I'll do it myself
+okay enough I don't need it
+that's enough it doesn't matter
+forget it I don't need it
+forget it it doesn't matter
+okay enough thanks
+never mind I don't need it
+forget it I'll do it myself
+that's enough I don't need it
+never mind I changed my mind
+forget it thanks
+that's enough I changed my mind
+forget it I changed my mind
+that's enough I'll do it myself
+okay enough I'll do it myself
+never mind it doesn't matter
+that's enough thanks
+never mind thanks
+okay enough I changed my mind
+okay enough it doesn't matter
+please be quiet cardo
+please be quiet please
+keep quiet cardo
+please be quiet
+keep quiet
+be quiet cardo
+please be quiet now
+be quiet now
+keep quiet please
+keep quiet now
+be quiet please
+(I) take that back
+(I) don't need you any more
+(I) don't need anything
+(I) don't want anything else
+enough talking
+quiet please

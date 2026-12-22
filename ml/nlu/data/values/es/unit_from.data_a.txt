@@ -1,0 +1,7 @@
+# unit_from.data_a (ES): unit_from.data values on side A of the data split; the from/to sides of a template never share a unit.
+bytes
+megabytes
+terabytes
+mb
+tb
+megabits

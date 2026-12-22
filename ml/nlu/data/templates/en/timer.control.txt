@@ -1,0 +1,213 @@
+# timer.control (EN)
+dismiss my timer
+resume the timer
+end the timer
+continue my timer
+turn off my timer
+continue the timer
+clear the timer
+delete my timer
+remove my timer
+reset the timer
+pause my timer
+unpause my timer
+clear my timer
+cancel the timer
+restart my timer
+cancel my timer
+pause the timer
+reset my timer
+end my timer
+stop the timer
+pause all my timers
+turn off the timer I just set
+stop this timer
+cancel my timers
+clear all my timers
+cancel this timer
+turn off both timers
+pause the timer I just set
+clear this timer
+delete all timers
+resume the {label.noun} timer
+cancel my {label.noun} timer
+resume my {label.noun} timer
+turn off the {label.noun} timer
+remove my {label.noun} timer
+cancel the {label.noun} timer
+end my {label.noun} timer
+turn off my {label.noun} timer
+stop my {label.noun} timer
+stop the {label.noun} timer
+pause my {label.noun} timer
+remove the {label.noun} timer
+kill my {label.noun} timer
+delete the {label.noun} timer
+clear my {label.noun} timer
+reset my {label.noun} timer
+clear the {label.noun} timer
+delete my {label.noun} timer
+pause the {label.noun} timer
+restart my {label.noun} timer
+stop the {duration.adj} timer
+stop my {duration.adj} timer
+remove the {duration.adj} timer
+delete the {duration.adj} timer
+restart the {duration.adj} timer
+resume my {duration.adj} timer
+restart my {duration.adj} timer
+kill my {duration.adj} timer
+resume the {duration.adj} timer
+kill the {duration.adj} timer
+reset the {duration.adj} timer
+cancel the {duration.adj} timer
+clear the {duration.adj} timer
+end the {duration.adj} timer
+pause my {duration.adj} timer
+end my {duration.adj} timer
+pause the {duration.adj} timer
+turn off the {duration.adj} timer
+reset my {duration.adj} timer
+cancel my {duration.adj} timer
+stop the timer for the {label.noun}
+cancel the timer for my {label.noun}
+pause the timer for my {label.noun}
+stop the timer for my {label.noun}
+pause the timer for the {label.noun}
+cancel the timer called {label.noun}
+delete the timer called {label.noun}
+stop the timer called {label.noun}
+pause the timer called {label.noun}
+resume the countdown
+stop the countdown
+reset the countdown
+cancel the countdown
+end the countdown
+pause the countdown
+switch my {label.noun} timer off
+turn the {duration.adj} timer off
+turn the timer off
+switch the {label.noun} timer off
+switch the {duration.adj} timer off
+turn the {label.noun} timer off
+turn my {label.noun} timer off
+switch the timer off
+add {duration.amount} on my timer
+add {duration.amount} to my timer
+add {duration.amount} to the {duration.adj} timer
+put {duration.amount} to the {duration.adj} timer
+put {duration.amount} to the {label.noun} timer
+put {duration.amount} to my timer
+put {duration.amount} to the timer
+add {duration.amount} on my {duration.adj} timer
+add {duration.amount} to my {label.noun} timer
+add {duration.amount} to the {label.noun} timer
+put {duration.amount} on my {label.noun} timer
+put {duration.amount} on my {duration.adj} timer
+put {duration.amount} to my {label.noun} timer
+add {duration.amount} on my {label.noun} timer
+add {duration.amount} on the timer
+add {duration.amount} on the {duration.adj} timer
+put on {duration.amount} to the timer
+add {duration.amount} to the timer
+give it {duration.amount} more on the timer
+give me {duration.amount} to the timer
+put on {duration.amount} more on the timer
+give it {duration.amount} to the timer
+put on {duration.amount} on the timer
+give me {duration.amount} on the timer
+add another {duration.num} to the timer
+add another {duration.num} to my timer
+add another {duration.num} to the {label.noun} timer
+add another {duration.num} on the timer
+extend my timer for {duration.amount}
+lengthen my {label.noun} timer for {duration.amount}
+lengthen the timer by {duration.amount}
+extend the {label.noun} timer for {duration.amount}
+increase the timer by {duration.amount}
+lengthen the {label.noun} timer by {duration.amount}
+increase my {label.noun} timer for {duration.amount}
+increase the {label.noun} timer by {duration.amount}
+lengthen the timer for {duration.amount}
+lengthen my {label.noun} timer by {duration.amount}
+remove {duration.amount} from the {label.noun} timer
+subtract {duration.amount} from my timer
+subtract {duration.amount} off the timer
+remove {duration.amount} from my {label.noun} timer
+subtract {duration.amount} from the timer
+remove {duration.amount} off the {label.noun} timer
+remove {duration.amount} off my timer
+remove {duration.amount} from my timer
+set my timer {duration.amount} shorter
+set my {label.noun} timer {duration.amount} longer
+make the timer {duration.amount} shorter
+make my timer {duration.amount} shorter
+set my {label.noun} timer {duration.amount} shorter
+change my {label.noun} timer to {duration.amount}
+change the timer to {duration.amount}
+reset my {label.noun} timer to {duration.amount}
+change my timer to {duration.amount}
+set my {label.noun} timer to {duration.amount}
+I need to stop the {duration.adj} timer
+please cancel my {label.noun} timer
+can you stop the {duration.adj} timer
+I need to cancel my timer
+could you pause my timer
+can you cancel my timer
+could you pause my {label.noun} timer
+could you stop my timer
+I don't need the timer anymore
+I don't need the timer any more
+I don't need the {label.noun} timer anymore
+I don't need the {duration.adj} timer anymore
+I don't need the {label.noun} timer any more
+um cancel the {label.noun} timer
+um pause the timer
+um stop the timer
+um stop the {label.noun} timer
+um pause the {label.noun} timer
+hey resume my timer
+hey stop my {duration.adj} timer
+hey resume the timer
+hey cancel the timer
+hey resume the {duration.adj} timer
+ok so I was thinking about it and honestly I just need you to cancel the {label.noun} timer
+right so I'm about to head out the door and I just remembered, so please stop the {duration.adj} timer
+start the timer over
+start the timer again
+the timer can stop now
+hold the timer
+stop the timer, it's done
+let the timer keep going
+carry on with the timer now
+restart the timer please
+un-pause the timer
+un-pause my timer
+carry on with the timer
+carry on with my timer
+unpause my timer please
+un-pause my timer now
+restart my timer now
+un-pause the timer now
+resume my timer
+carry on with my timer please
+un-pause my timer please
+carry on with my timer now
+restart the timer
+resume the timer now
+resume the timer please
+the <label.noun> is done, stop the timer
+turn that timer off, the <label.noun> is ready
+stop the timer, dinner is ready
+the oven's ready turn off the timer
+the food's ready turn off the timer
+dinner's cooked turn off the timer
+it's all done stop the timer
+the oven's ready stop the timer
+it's all ready stop the timer
+dinner's ready turn off the timer
+dinner's cooked stop the timer
+the food's cooked cancel the timer
+the oven's done turn off the timer
+it's all ready cancel the timer
+the oven's cooked cancel the timer

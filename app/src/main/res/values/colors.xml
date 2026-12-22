@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- CardoColors.Coal, for the launcher icon. -->
+    <color name="coal">#000000</color>
+    <!-- The starting window has the background of the first screen: CardoColors.Fog, and Coal in the dark. -->
+    <color name="starting_window">#ECEDEF</color>
+</resources>

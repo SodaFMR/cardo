@@ -1,0 +1,5 @@
+# unit_from.s_vol_a (EN): unit_from.s_vol values on side A of the volume split; the from/to sides of a template never share a unit.
+liter
+litre
+milliliter
+cubic meter

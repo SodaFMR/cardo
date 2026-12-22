@@ -1,0 +1,3099 @@
+# out_of_scope (es) - sin slots.
+# --- alarma / reloj ---
+odio los despertadores
+los despertadores son un rollo
+cuéntame un cuento para dormir
+cántame una canción de cuna
+ayúdame a dormir
+# --- temporizador / cronómetro / hora ---
+qué hora es en Tokio cuando son las tres en Madrid
+convierte las tres de la tarde de Madrid a hora de Tokio
+qué hora es allí cuando aquí son las cinco
+# --- llamadas / contactos / mensajes / correo ---
+de quién es este número de teléfono
+debería llamar a mi ex
+debería contestarle el mensaje
+qué le digo a mi jefe
+qué le escribo a mi novia
+cuál es el teléfono de información
+dame el número de teléfono de Messi
+cuántos contactos tengo
+llámame un taxi
+llámame un Uber
+pídeme un taxi
+llámame por mi apodo
+# --- música / medios ---
+qué canción tengo en la cabeza
+te gusta la música
+cuál es tu canción favorita
+cuál es tu grupo favorito
+qué tipo de música te gusta
+escuchas música
+sabes cantar
+cántame una canción
+canta cumpleaños feliz
+canta algo
+tararea una melodía
+rapea algo
+hazme un beatbox
+# --- mapas / lugares / geografía ---
+creo que voy por el camino equivocado
+# --- cosas que Cardo no puede hacer ---
+reserva una mesa en un restaurante
+reserva un taxi al aeropuerto
+reserva un hotel en París
+reserva un vuelo a Roma
+resérvame un vuelo a Londres
+reserva dos entradas para el concierto
+reserva una mesa para cuatro esta noche
+reserva una habitación en el Hilton
+cómprame un billete de tren
+pídeme una pizza
+pide una pizza
+pide algo de comer
+pídeme un café
+pide una hamburguesa
+pide la compra
+pídeme un coche
+compra leche
+compra esto en Amazon
+cómprame un móvil nuevo
+compra entradas para el partido
+compra dos entradas para el cine
+añade leche a mi carrito de Amazon
+paga mi factura del móvil
+paga el alquiler
+paga la luz
+manda dinero a mi hermano
+hazle una transferencia a Ana
+transfiere dinero a mis ahorros
+consulta el saldo de mi cuenta
+cuánto dinero tengo
+cuál es el saldo de mi cuenta
+hazme un Bizum
+hazle un Bizum a mi amigo
+paga mi café
+recarga mi móvil
+renueva mi pasaporte
+haz mi declaración de la renta
+suscríbeme al boletín
+apúntame al gimnasio
+apúntame a la maratón
+inscríbeme en el curso
+publica esto en Instagram
+sube una foto a Instagram
+publica un tuit
+tuitea esto
+pon un estado en WhatsApp
+sube esto a Facebook
+comparte esto en TikTok
+dale me gusta a esta foto
+sigue a Ana en Instagram
+manda un DM a mi amigo
+imprime este documento
+imprime mi tarjeta de embarque
+escanea este documento
+envía una invitación a todos
+invita a mi equipo a la reunión
+únete a mi llamada de Zoom
+entra en la reunión de Teams
+comparte mi pantalla
+# --- tiempo atmosférico (historia, curiosidades, cómo se hace) ---
+me encantan los días soleados
+odio la lluvia
+el invierno es mi estación favorita
+te gusta la lluvia
+te gusta la nieve
+cuál es tu estación favorita
+# --- notas / recordatorios / calendario / planificación ---
+las reuniones son aburridas
+odio las reuniones
+tengo demasiadas reuniones
+tengo muchísimo que hacer
+estoy muy liado hoy
+estoy muy ocupado hoy
+tengo mucho trabajo
+se me olvidó lo que iba a decir
+se me olvidaron las llaves
+se me olvidó la cartera
+no recuerdo dónde dejé el móvil
+dónde dejé las llaves
+dónde están mis gafas
+# --- móvil / dispositivo / ajustes ---
+activa la rotación automática
+desactiva la rotación automática
+activa el brillo automático
+desactiva el brillo adaptativo
+gira la pantalla
+bloquea la pantalla
+desbloquea mi móvil
+bloquea mi móvil
+reinicia el móvil
+reinicia mi teléfono
+apaga el móvil
+apaga mi teléfono
+actualiza el móvil
+actualiza el software
+busca actualizaciones
+actualiza todas mis apps
+instala esta app
+descarga esta aplicación
+descarga Spotify
+desinstala esta app
+borra esta aplicación
+borra la caché
+limpia la caché
+borra mi historial de navegación
+borra mi historial
+cuánto almacenamiento me queda
+cuánto espacio libre tengo
+cuánta memoria RAM tiene mi móvil
+qué móvil tengo
+cuál es el modelo de mi móvil
+cuál es mi dirección IP
+cuál es la contraseña del wifi
+cuál es mi número de teléfono
+cuál es mi correo electrónico
+cómo me llamo
+cuál es mi dirección
+estoy conectado a internet
+cuánta cobertura tengo
+cuántas barras tengo
+cuál es la potencia de mi señal
+haz un test de velocidad
+mide la velocidad de mi internet
+cuál es mi velocidad de descarga
+para qué sirve el modo avión
+cierra la puerta con llave
+enciende las luces del salón
+apaga las luces de la cocina
+enciende la tele
+apaga la tele
+cambia de canal
+enciende el aire acondicionado
+sube la calefacción
+pon el termostato a veintiún grados
+baja las persianas
+pon en marcha el robot aspirador
+pon la lavadora
+enciende la cafetera
+enciende el ventilador
+enciende la estufa
+# --- divisas / traducción / cálculo teórico / diccionario ---
+cuál es el sentido de la vida
+cuántos años tengo
+léeme los titulares
+# --- cultura general / ciencia / historia ---
+cómo le pongo nombre a mi perro
+qué hago este fin de semana
+qué hago hoy
+# --- opiniones / charla fuera de saludo, gracias e identidad ---
+cuéntame una adivinanza
+cuéntame un cuento
+cuéntame una historia
+cuéntame una historia de miedo
+cuéntame un dato curioso
+cuéntame una curiosidad
+cuéntame algo interesante
+cuéntame algo que no sepa
+cuéntame un secreto
+dime un trabalenguas
+dime un dato curioso
+cuál es tu color favorito
+cuál es tu comida favorita
+cuál es tu película favorita
+cuál es tu animal favorito
+cuál es tu número favorito
+cuál es tu libro favorito
+cuál es tu deporte favorito
+qué opinas de la piña en la pizza
+qué piensas de la piña en la pizza
+qué piensas de los gatos
+qué piensas de los perros
+qué opinas de Elon Musk
+qué opinas de la política
+qué piensas de mí
+qué opinas del tiempo que hace
+qué crees que debería hacer
+qué harías tú en mi lugar
+te gusta la pizza
+te gustan los gatos
+te gustan los perros
+te gusto
+te gusta tu trabajo
+te gusta hablar conmigo
+me quieres
+me odias
+crees que soy gracioso
+te cansas
+te aburres
+comes
+sueñas
+te sientes solo a veces
+crees en Dios
+crees en los extraterrestres
+crees en los fantasmas
+crees que los robots dominarán el mundo
+tienes hermanos
+tienes novia
+tienes amigos
+quieres ser mi amigo
+quieres jugar a algo
+vamos a jugar
+vamos a jugar a las veinte preguntas
+vamos a jugar a las adivinanzas
+vamos a jugar al ahorcado
+juguemos a piedra papel o tijera
+juega conmigo
+hazme un quiz
+hazme una pregunta
+pregúntame algo
+piedra papel o tijera
+elige una carta
+elige un nombre al azar
+elige por mí
+decide por mí
+te quiero
+te quiero Cardo
+me caes bien
+te odio
+te echo de menos
+eres tonto
+eres tonta
+eres un pesado
+eres un inútil
+eres gracioso
+eres lista
+eres listo
+eres genial
+eres el mejor
+eres una pasada
+estás equivocado
+estás equivocada
+eres muy lento
+eres aburrido
+vete
+déjame en paz
+lárgate
+buen trabajo
+buen trabajo, Cardo
+bien hecho
+lo hiciste muy bien
+qué gracioso
+eso no tiene gracia
+qué interesante
+qué guay
+qué increíble
+qué raro
+qué triste
+qué horror
+qué locura
+no es eso lo que te pedí
+no es lo que quise decir
+eso no es lo que pregunté
+me has entendido mal
+te has equivocado
+no me sirve eso
+estoy aburrido
+estoy aburrida
+estoy cansado
+estoy cansada
+tengo hambre
+tengo sed
+estoy triste
+estoy contento
+estoy contenta
+estoy enfadado
+estoy enfadada
+estoy estresado
+estoy estresada
+estoy nervioso
+estoy nerviosa
+estoy emocionado
+tengo miedo
+estoy enfermo
+estoy enferma
+me siento solo
+me siento sola
+tengo frío
+tengo calor
+me siento mal
+me siento genial
+me apetece pizza
+he tenido un mal día
+he tenido un día genial
+he tenido un día horrible
+he tenido un sueño raro
+me acaban de ascender
+me acabo de comprometer
+tengo un trabajo nuevo
+es mi cumpleaños
+hoy es mi cumpleaños
+es viernes
+otra vez lunes
+es tarde
+es temprano
+qué día más bonito
+qué día tan bonito
+la vida es dura
+la vida es bella
+la vida es corta
+no puedo dormir
+no me decido
+no me lo puedo creer
+necesito un consejo
+necesito un abrazo
+necesito un descanso
+necesito unas vacaciones
+necesito desahogarme
+necesito hablar con alguien
+quiero pizza
+quiero irme de vacaciones
+quiero aprender algo nuevo
+quiero ser millonario
+quiero dejar mi trabajo
+ojalá pudiera volar
+me pregunto qué hay para comer
+sabes bailar
+sabes cocinar
+sabes conducir
+me ves
+puedes verme
+puedes pensar
+puedes sentir
+sabes mentir
+sabes decir palabrotas
+sabes guardar un secreto
+hazme los deberes
+escríbeme el trabajo
+escríbeme un poema
+escríbeme una canción
+escríbeme un haiku
+escribe un poema sobre el mar
+escribe una canción de amor
+escribe un cuento corto
+escríbeme una historia de dragones
+escribe un ensayo sobre el cambio climático
+escríbeme una carta de presentación
+compón un poema
+rima algo
+di algo
+di algo bonito
+di algo malo
+di un trabalenguas
+di una palabrota
+di tu palabra favorita
+di patata
+dime mi nombre
+llámame jefe
+llámame señor
+llámame Álex de ahora en adelante
+habla como un pirata
+habla como un robot
+háblame
+hablemos
+vamos a hablar
+vamos a charlar
+hablemos de cine
+hablemos de comida
+hablemos del espacio
+podemos hablar
+puedo hacerte una pregunta
+puedo preguntarte algo
+tengo una pregunta
+tengo una pregunta para ti
+puedes responder una pregunta
+lo sabes todo
+eres inteligente
+eres más listo que yo
+eres mejor que Siri
+eres mejor que Alexa
+eres mejor que Google
+eres feliz
+estás triste
+estás enfadado
+estás cansado
+tienes hambre
+estás ocupado
+estás libre
+estás soltero
+estás casado
+eres malo
+eres bueno
+tienes miedo de algo
+tienes miedo a la oscuridad
+vas a dominar el mundo
+es esto un pájaro
+es esto un avión
+es un perrito caliente un sándwich
+qué fue primero, el huevo o la gallina
+cuál es el sentido de la vida, el universo y todo lo demás
+cuál es el secreto del universo
+cuál es el mejor consejo que tienes
+qué es lo más raro que sabes
+qué es lo más gracioso que sabes
+qué harías con un millón de euros
+qué harías si fueras humano
+y si te dijera que soy un robot
+y si la Tierra dejara de girar
+y si no existiera la electricidad
+y si me tocara la lotería
+preferirías volar o ser invisible
+preferirías ser rico o famoso
+preferirías tener un perro o un gato
+si pudieras tener un superpoder cuál sería
+si pudieras viajar a cualquier sitio adónde irías
+si fueras un color cuál serías
+si fueras un animal cuál serías
+si fueras una comida cuál serías
+quién es tu cantante favorito
+quién es tu actor favorito
+quién es tu mejor amigo
+quién es tu héroe
+quién soy yo
+quién soy yo en realidad
+quién quiere ser millonario
+a quién le importa
+quién sabe
+quién dijo eso
+quién es el jefe
+quién va a ganar
+quién se tiró un pedo
+# --- fragmentos, ruido, sinsentido ---
+em
+mmm
+hmm
+hum
+ah
+ay
+uy
+oh
+vaya
+anda
+caramba
+madre mía
+dios mío
+ostras
+hostia
+joder
+mierda
+qué barbaridad
+guau
+uf
+buf
+jo
+jolines
+ja ja
+jaja
+jajaja
+jeje
+xd
+lol
+ufff
+y
+y luego
+y entonces
+pero
+pero por qué
+pero cómo
+pero qué
+porque
+o
+o no
+o algo
+o quizá
+quizá
+quizás
+tal vez
+a lo mejor
+puede ser
+supongo
+no sé
+ni idea
+yo qué sé
+da lo mismo
+lo que tú digas
+me da igual
+como quieras
+tú decides
+interesante
+en efecto
+de verdad
+en serio
+no me digas
+anda ya
+no jodas
+sigue contándome
+cuéntame más
+y qué
+ahora qué
+y ahora qué
+qué sigue
+y qué más
+cómo así
+qué pasó aquí
+qué ocurre
+cuál es el problema
+qué quieres
+qué necesitas
+dónde
+dónde está
+dónde está él
+dónde está ella
+dónde están
+adónde fue
+dónde se fueron todos
+cuándo
+cuándo es
+cuándo fue eso
+quién
+quién es él
+quién es ella
+quién es ese
+quiénes son
+cuál
+cuál de ellos
+por dónde
+cuál es
+cómo es
+cuántos
+cuánto
+qué tal eso
+cómo es posible
+cómo lo supiste
+cómo lo sabes
+por qué
+por qué yo
+por qué es así
+por qué pasó eso
+por qué dices eso
+por qué preguntas
+por qué haces eso
+la
+el
+la cosa
+la cosa es que
+cosa
+el coso
+eso
+ese
+este
+el otro
+el primero
+el último
+el rojo
+el número uno
+número dos
+opción uno
+opción dos
+opción tres
+uno
+uno dos tres
+uno dos tres cuatro
+probando
+probando probando
+probando uno dos tres
+prueba
+prueba prueba
+un dos tres
+bla bla bla
+bla
+la la la
+na na na
+tra la la
+abracadabra
+alakazam
+ábrete sésamo
+supercalifragilístico
+asdf
+qwerty
+lorem ipsum
+tres tristes tigres tragaban trigo en un trigal
+erre con erre cigarro
+cumpleaños feliz
+estrellita dónde estás
+arroz con leche
+sí y no
+blanco o negro
+arriba y abajo
+izquierda y derecha
+helado
+perrito caliente
+pizza
+café
+gatos
+perros
+cerveza
+plátanos
+espaguetis
+fútbol
+¿cuál es la clave del wifi del hotel?
+¿cuál es la contraseña del wifi, por favor?
+# trampas de palabra clave: capturas, publicar fotos, consejos de debería
+haz un pantallazo
+captura la pantalla
+graba la pantalla
+haz una grabación de pantalla
+pantallazo
+sube las fotos a la nube
+edita esta foto
+borra la última foto
+comparte esta foto en Instagram
+sube un vídeo a TikTok
+haz un collage con mis fotos
+ponle un filtro a esta foto
+debería llamar a mi jefe
+crees que debería llamarla
+es buena idea escribirle a Pedro
+es muy tarde para llamar a mi madre
+debería contestar ese mensaje
+debería mandar ese correo
+el despertador despertó al bebé otra vez
+la alarma del móvil suena fatal otra vez
+el despertador despertó a toda la casa
+la alarma del móvil no sonó ayer
+la alarma está roto otra vez otra vez
+el despertador suena fatal esta mañana
+el despertador despertó al bebé esta mañana
+la alarma del móvil no sonó esta mañana
+la alarma sonó demasiado pronto esta mañana
+la alarma no sonó esta mañana
+la alarma del móvil despertó al bebé ayer
+la alarma despertó a toda la casa ayer
+el despertador está roto otra vez otra vez
+la alarma del móvil despertó a toda la casa hoy
+la alarma suena fatal hoy
+la alarma sonó demasiado pronto ayer
+la alarma está roto otra vez ayer
+la alarma del móvil asustó al gato ayer
+el despertador asustó al gato esta mañana
+la alarma del móvil no sonó otra vez
+la alarma despertó al bebé otra vez
+la alarma asustó al gato otra vez
+la alarma suena fatal
+la alarma despertó al bebé hoy
+la alarma suena fatal ayer
+la alarma del móvil asustó al gato hoy
+la alarma despertó al bebé
+el despertador sonó demasiado pronto hoy
+el despertador está roto otra vez
+el despertador despertó a toda la casa ayer
+el despertador está roto otra vez ayer
+la alarma del móvil asustó al gato
+la alarma del móvil no sonó hoy
+la alarma sonó demasiado pronto otra vez
+la alarma está roto otra vez
+la alarma del móvil despertó a toda la casa esta mañana
+la alarma está roto otra vez esta mañana
+la alarma del móvil suena fatal
+el despertador suena fatal hoy
+el despertador despertó a toda la casa hoy
+la alarma del móvil sonó demasiado pronto
+el despertador asustó al gato ayer
+la alarma suena fatal otra vez
+la alarma del móvil despertó al bebé
+el despertador no sonó hoy
+la alarma despertó al bebé esta mañana
+el despertador sonó demasiado pronto otra vez
+el despertador no sonó otra vez
+el despertador despertó a toda la casa otra vez
+el despertador despertó al bebé ayer
+mi compañera de piso no oyó el despertador otra vez
+mi hermano pospuso la alarma tres veces
+él apagó la alarma tres veces
+él se olvidó de poner la alarma tres veces
+mi hermano pospuso la alarma
+mi compañera de piso no oyó el despertador y llegó tarde
+el vecino apagó el despertador y llegó tarde
+el vecino apagó mi alarma y llegó tarde
+mi compañera de piso tiró a la basura la alarma
+mi compañera de piso apagó el despertador tres veces
+él apagó mi alarma y llegó tarde
+mi hermano se olvidó de poner la alarma tres veces
+él pospuso mi alarma y llegó tarde
+el vecino apagó mi alarma otra vez
+mi hermano apagó la alarma y llegó tarde
+mi hermano tiró a la basura el despertador y llegó tarde
+él tiró a la basura la alarma
+mi compañera de piso se olvidó de poner mi alarma y llegó tarde
+el vecino apagó el despertador tres veces
+él no oyó la alarma y llegó tarde
+él se olvidó de poner mi alarma otra vez
+ella no oyó mi alarma otra vez
+el vecino apagó mi alarma
+mi hermano tiró a la basura mi alarma y llegó tarde
+mi compañera de piso no oyó la alarma tres veces
+ella pospuso el despertador otra vez
+mi compañera de piso tiró a la basura el despertador otra vez
+el vecino apagó la alarma otra vez
+ella no oyó el despertador y llegó tarde
+él se olvidó de poner mi alarma
+ella no oyó la alarma y llegó tarde
+mi compañera de piso tiró a la basura la alarma y llegó tarde
+él pospuso mi alarma
+mi compañera de piso tiró a la basura el despertador tres veces
+mi hermano apagó mi alarma tres veces
+mi hermano no oyó el despertador otra vez
+ella se olvidó de poner mi alarma y llegó tarde
+mi compañera de piso no oyó el despertador tres veces
+mi hermano se olvidó de poner la alarma
+el vecino tiró a la basura el despertador otra vez
+una alarma de incendios necesita pilas
+la alarma de incendios estuvo pitando toda la noche
+una alarma del coche estuvo pitando toda la noche
+una alarma de la tienda nos despertó
+esa alarma del vecino estuvo pitando toda la noche
+esa alarma del vecino saltó sin motivo
+esa alarma del coche saltó sin motivo
+la alarma del coche necesita pilas
+esa alarma de humo necesita pilas
+una alarma del colegio estuvo pitando toda la noche
+la alarma del colegio necesita pilas
+esa alarma del coche estuvo pitando toda la noche
+esa alarma del vecino necesita pilas
+una alarma de la tienda necesita pilas
+esa alarma de la tienda nos despertó
+esa alarma de la tienda necesita pilas
+la alarma de la tienda no para
+la alarma de la tienda saltó sin motivo
+esa alarma del vecino nos despertó
+esa alarma de humo nos despertó
+esa alarma de humo no para
+una alarma de incendios estuvo pitando toda la noche
+la alarma del vecino saltó sin motivo
+esa alarma del vecino no para
+esa alarma de la tienda saltó sin motivo
+esa alarma de humo estuvo pitando toda la noche
+una alarma del colegio saltó sin motivo
+una alarma de incendios nos despertó
+una alarma de la tienda no para
+la alarma del colegio nos despertó
+conecta la alarma antirrobo
+activa la alarma del chalé
+activa la alarma del coche
+quita la alarma del chalé
+conecta la alarma del garaje
+desconecta la alarma del garaje
+activa la alarma de la tienda
+reinicia la alarma del chalé
+desconecta la alarma antirrobo
+conecta la alarma del chalé
+quita la alarma del garaje
+reinicia la alarma de la tienda
+activa la alarma antirrobo
+quita la alarma del coche
+desconecta la alarma del coche
+quita la alarma de la tienda
+reinicia la alarma del coche
+reinicia la alarma antirrobo
+reinicia la alarma del garaje
+conecta la alarma de la tienda
+siempre ignoro los temporizadores
+me encantan los despertadores
+siempre ignoro las alarmas
+me encantan los recordatorios
+no soporto las alarmas
+odio las alarmas
+me encantan las alarmas
+odio los temporizadores
+siempre ignoro los despertadores
+odio los recordatorios
+me encantan los temporizadores
+no soporto los temporizadores
+nunca uso los despertadores
+nunca uso las alarmas
+siempre ignoro los recordatorios
+no soporto los recordatorios
+nunca uso los recordatorios
+no soporto los despertadores
+nunca uso los temporizadores
+el temporizador de la lavadora pitó dos veces
+el temporizador del lavavajillas no funciona
+el temporizador del horno acaba de sonar
+el temporizador del horno pitó dos veces
+el temporizador de la lavadora acaba de sonar
+el temporizador del microondas pitó dos veces
+el temporizador de la lavadora se oye muy poco
+el temporizador del lavavajillas acaba de sonar
+el temporizador del horno no funciona
+el temporizador del horno se oye muy poco
+el temporizador de la lavadora está roto
+el temporizador del microondas no funciona
+el temporizador del microondas está roto
+el temporizador del lavavajillas está roto
+el temporizador del lavavajillas se oye muy poco
+el temporizador del horno está roto
+el temporizador del microondas se oye muy poco
+el temporizador de la lavadora no funciona
+el temporizador del lavavajillas pitó dos veces
+el temporizador del microondas acaba de sonar
+la notificación era de la semana pasada
+el aviso llegó tarde
+el aviso era de la semana pasada
+el aviso me asustó
+el recordatorio ese salió dos veces
+el recordatorio ese llegó tarde
+el recordatorio ese no salió
+la notificación salió dos veces
+el aviso salió dos veces
+la notificación no salió
+el recordatorio ese me asustó
+la notificación me asustó
+la notificación llegó tarde
+el recordatorio ese era de la semana pasada
+el aviso no salió
+siempre me recuerda que cerrara con llave
+siempre me recuerda toda la semana lo mismo
+me recordó a su padre
+nos recordó a su padre
+nos recordó que cerrara con llave
+me recordó que cerrara con llave
+me recordó toda la semana lo mismo
+nos recordó toda la semana lo mismo
+me recordó lo del alquiler
+nos recordó lo del alquiler
+siempre me recuerda a su padre
+siempre me recuerda lo del alquiler
+esto me recuerdas a mi pueblo
+esto me recuerda a mi infancia
+eso me recuerda a mi infancia
+esto me recuerda a una película
+tú me recuerda a una película
+esto me recuerda a aquel verano
+tú me recuerdas a mi abuelo
+esta canción me recuerdas a mi abuelo
+esto me recuerdas a una película
+eso me recuerda a mi pueblo
+esta canción me recuerda a una película
+eso me recuerda a mi abuelo
+eso me recuerdas a mi pueblo
+eso me recuerdas a mi infancia
+tú me recuerda a mi abuelo
+mi jefe no paró de llamar para nada
+mi jefe no lo cogió anoche
+laura me llamó dos veces
+el colegio me colgó para nada
+el colegio llamó al timbre esta mañana
+laura llamó al timbre dos veces
+el del seguro me llamó anoche
+papá intentó llamarme ayer
+mi madre me llamó para nada
+papá me llamó ayer
+papá no lo cogió anoche
+ella intentó llamarme para nada
+laura no paró de llamar por lo del coche
+ella llamó al timbre
+laura llamó al timbre
+mi madre no lo cogió ayer
+el colegio me colgó anoche
+mi jefe nunca devuelve las llamadas ayer
+mi madre nunca devuelve las llamadas ayer
+ella nunca devuelve las llamadas esta mañana
+mi madre no lo cogió esta mañana
+el colegio no lo cogió para nada
+ella intentó llamarme esta mañana
+el del seguro no paró de llamar
+el colegio me colgó esta mañana
+papá me llamó anoche
+mi madre nunca devuelve las llamadas esta mañana
+ella me colgó
+laura no lo cogió por lo del coche
+papá no paró de llamar anoche
+mi madre llamó al timbre dos veces
+mi madre intentó llamarme anoche
+papá llamó al timbre esta mañana
+mi madre me llamó ayer
+el del seguro me colgó anoche
+papá me colgó por lo del coche
+papá llamó al timbre dos veces
+el colegio no lo cogió anoche
+el colegio llamó al timbre
+papá no lo cogió
+el del seguro llamó al timbre por lo del coche
+papá me llamó por lo del coche
+laura intentó llamarme esta mañana
+ella no paró de llamar anoche
+ella nunca devuelve las llamadas ayer
+papá me colgó para nada
+el colegio no paró de llamar por lo del coche
+ella no lo cogió
+mi madre me colgó anoche
+papá intentó llamarme
+mi jefe nunca devuelve las llamadas por lo del coche
+mi jefe me llamó anoche
+mi madre nunca devuelve las llamadas por lo del coche
+laura nunca devuelve las llamadas por lo del coche
+ella me llamó dos veces
+mi jefe no lo cogió esta mañana
+papá no lo cogió por lo del coche
+mi jefe intentó llamarme esta mañana
+laura intentó llamarme por lo del coche
+ella no lo cogió por lo del coche
+dijeron que llamaría más tarde
+me prometió que nos llamaría más tarde
+dijo que llamaría
+me prometió que me avisaría en cuanto pudiera
+me prometió que llamaría hoy
+dijo que llamaría en cuanto pudiera
+dijo que llamarían hoy
+dijo que me avisaría en cuanto pudiera
+dijeron que me escribiría
+quedamos en que llamaría
+me prometió que nos llamaría
+dijo que llamarían en cuanto pudiera
+quedamos en que nos llamaría hoy
+quedamos en que me avisaría en cuanto pudiera
+quedamos en que nos llamaría en cuanto pudiera
+me prometió que llamarían
+dijo que me escribiría hoy
+dijo que llamaría hoy
+quedamos en que me avisaría
+quedamos en que llamaría en cuanto pudiera
+dijo que me avisaría hoy
+dijo que nos llamaría la semana que viene
+dijeron que me escribiría hoy
+dijo que me escribiría la semana que viene
+dijeron que llamarían hoy
+quedamos en que me escribiría la semana que viene
+dijeron que me escribiría más tarde
+dijeron que llamaría la semana que viene
+me prometió que llamaría
+dijo que llamarían la semana que viene
+dijo que llamarían más tarde
+dijeron que me avisaría
+dijeron que me avisaría en cuanto pudiera
+dijeron que llamarían la semana que viene
+me prometió que nos llamaría hoy
+me prometió que llamaría la semana que viene
+dijo que me escribiría en cuanto pudiera
+quedamos en que me escribiría en cuanto pudiera
+dijo que llamaría la semana que viene
+quedamos en que nos llamaría la semana que viene
+llamamos al ayuntamiento y nadie contestó
+avisé a todos
+le mandé un correo
+la llamé pero nada
+lo llamé y nadie contestó
+llamamos al ayuntamiento
+les escribí ayer
+llamamos al ayuntamiento pero nada
+les escribí
+lo llamé pero nada
+la llamé ayer
+avisé a todos pero nada
+le mandé un correo y nadie contestó
+les escribí tres veces
+llamé al casero ya
+la llamé tres veces
+avisé a todos ya
+llamé al casero ayer
+la llamé
+lo llamé ayer
+les escribí y nadie contestó
+llamé al casero pero nada
+avisé a todos ayer
+llamé al casero
+les escribí ya
+les escribí pero nada
+le mandé un correo pero nada
+avisé a todos y nadie contestó
+lo llamé tres veces
+llamamos al ayuntamiento ayer
+hubo un audio de un desconocido
+hubo un correo de publicidad
+hubo una llamada larguísimo
+tuvimos una llamada muy gracioso
+tuvimos una llamada de publicidad
+recibí un correo larguísimo
+recibí una llamada de un desconocido
+recibí un mensaje muy gracioso
+recibí un audio de publicidad
+recibí un correo de publicidad
+hubo un correo muy raro
+hubo un mensaje de publicidad
+recibí un audio larguísimo
+recibí un audio muy raro
+recibí un correo muy raro
+recibí una llamada larguísimo
+tuvimos un mensaje de madrugada
+hubo un mensaje muy raro
+hubo un mensaje de un desconocido
+tuvimos un mensaje de un desconocido
+hubo un mensaje muy gracioso
+hubo un audio larguísimo
+tuvimos un mensaje muy raro
+recibí un mensaje de un desconocido
+recibí un mensaje de publicidad
+nadie coge el teléfono últimamente
+nadie escucha los audios últimamente
+ella contesta a mis mensajes en el trabajo
+mi hijo responde al timbre nunca
+nadie contesta a mis mensajes nunca
+ella escucha los audios
+mi hijo responde al timbre últimamente
+ella responde al timbre
+nadie responde al timbre últimamente
+ella lee los correos en el trabajo
+ella responde al timbre últimamente
+mi hijo coge el teléfono últimamente
+ella escucha los audios últimamente
+nadie escucha los audios en el trabajo
+nadie contesta a mis mensajes en el trabajo
+nadie escucha los audios nunca
+mi hijo contesta a mis mensajes en el trabajo
+nadie coge el teléfono
+nadie contesta a mis mensajes últimamente
+nadie responde al timbre en el trabajo
+nadie lee los correos
+ella responde al timbre nunca
+ella contesta a mis mensajes nunca
+mi hijo lee los correos nunca
+nadie lee los correos en el trabajo
+fue el cartero
+fue mi ex
+fue un número equivocado
+era una llamada comercial
+fue una broma telefónica
+era el cartero
+era un número equivocado
+era una broma telefónica
+era mi ex
+fue una llamada comercial
+bloquea ese número oculto
+denuncia ese número oculto
+desbloquea este número oculto
+bloquea su número oculto
+bloquea ese número
+bloquea un contacto
+bloquea un número
+denuncia un número oculto
+desbloquea el último número oculto
+desbloquea su número oculto
+desbloquea ese número
+bloquea ese contacto
+denuncia ese contacto
+bloquea su número
+denuncia este contacto
+bloquea su contacto
+bloquea este contacto
+desbloquea un número
+desbloquea este contacto
+denuncia su número
+desbloquea un contacto
+denuncia un número
+denuncia este número
+desbloquea el último número
+desbloquea ese número oculto
+transfiere la llamada en curso
+silencia esta llamada en curso
+graba la llamada de ahora
+silencia mi llamada en curso
+graba esta llamada en curso
+traduce mi conversación
+silencia mi llamada de ahora
+transfiere mi llamada en curso
+graba la llamada en curso
+traduce la llamada de ahora
+transfiere esta llamada en curso
+transcribe esta conversación
+silencia la conversación
+traduce mi llamada de ahora
+silencia la llamada de ahora
+transcribe mi llamada de ahora
+silencia mi conversación
+graba la conversación
+transfiere la llamada de ahora
+transcribe mi llamada en curso
+monta la videoconferencia
+empieza una llamada de grupo
+empieza una reunión por zoom
+monta una llamada a tres
+monta la reunión por zoom
+empieza una llamada a tres
+monta la llamada a tres
+monta una llamada de grupo
+organiza la reunión por zoom
+únete a la videoconferencia
+empieza una videoconferencia
+únete a una reunión por zoom
+borra mi último mensaje
+recupera ese mensaje
+fija este chat
+archiva ese mensaje
+borra ese chat
+fija mi último audio
+borra ese audio
+reenvía ese correo
+fija ese audio
+fija ese chat
+fija este audio
+fija mi último correo
+reenvía este audio
+fija este correo
+borra ese mensaje
+borra mi último audio
+recupera mi último mensaje
+borra mi último correo
+recupera mi último correo
+archiva ese chat
+edita ese teléfono
+guarda este contacto nuevo
+añade ese teléfono
+guarda un teléfono en la agenda
+añade ese contacto en la agenda
+añade un contacto
+borra este teléfono nuevo
+borra un contacto
+edita ese teléfono en la agenda
+borra ese contacto del móvil
+añade este contacto nuevo
+borra este teléfono
+guarda este teléfono del móvil
+guarda un teléfono nuevo
+borra ese contacto en la agenda
+crea un grupo del trabajo
+abandona el grupo de la familia
+silencia el grupo del trabajo
+abandona un grupo de whatsapp
+abandona el grupo del trabajo
+silencia un grupo de whatsapp
+crea el grupo del trabajo
+silencia el grupo de la familia
+crea un grupo de la familia
+crea el grupo de whatsapp
+crea un grupo de whatsapp
+silencia un grupo de la familia
+llámame por mi apellido
+llámame jefa
+llámame majestad
+llámame loco
+llámame como quieras
+llámame de usted
+última llamada para los pasajeros de oslo
+primera llamada para pedir en la cocina
+primera llamada para el vuelo 208
+primera llamada para embarcar
+segunda llamada para pedir en la cocina
+última llamada para embarcar
+segunda llamada para embarcar
+segunda llamada para los pasajeros de oslo
+primera llamada para los pasajeros de oslo
+segunda llamada para el vuelo 208
+última llamada para pedir en la cocina
+última llamada para el vuelo 208
+una llamada de atención
+la llamada de lo salvaje
+estoy de guardia este finde
+la naturaleza me llama
+better call saul
+nos cancelaron el tren otra vez
+aplazaron las clases a última hora
+nos cancelaron las clases
+aplazaron la excursión
+nos cancelaron el concierto por la lluvia
+han movido las clases por la lluvia
+cambiaron el tren a última hora
+cambiaron la boda sin avisar
+aplazaron las clases sin avisar
+han movido la función por la lluvia
+nos cancelaron el tren por la lluvia
+suspendieron el tren por la lluvia
+cambiaron el partido por la lluvia
+cancelaron la función sin avisar
+han movido el tren
+han movido la función otra vez
+cancelaron el tren sin avisar
+cambiaron el tren por la lluvia
+cambiaron las clases otra vez
+cancelaron el concierto otra vez
+suspendieron el concierto
+cambiaron la función
+suspendieron el concierto sin avisar
+han movido la función sin avisar
+han movido la excursión
+cambiaron las clases
+han movido la función
+cambiaron la excursión otra vez
+cancelaron las clases a última hora
+nos cancelaron el concierto sin avisar
+nos cancelaron el partido
+aplazaron la boda
+cancelaron el partido por la lluvia
+aplazaron la función
+suspendieron la excursión por la lluvia
+nos cancelaron la función sin avisar
+suspendieron el tren sin avisar
+suspendieron la función por la lluvia
+cambiaron el tren sin avisar
+han movido la boda a última hora
+cancelaron la boda otra vez
+cambiaron la función sin avisar
+han movido el tren a última hora
+aplazaron la excursión sin avisar
+suspendieron la función otra vez
+suspendieron la función sin avisar
+nos cancelaron la función otra vez
+cancelaron el tren
+suspendieron las clases otra vez
+nos cancelaron la excursión otra vez
+aplazaron el tren sin avisar
+han movido la excursión sin avisar
+cambiaron las clases por la lluvia
+cambiaron el partido sin avisar
+nos cancelaron la boda sin avisar
+nos cancelaron las clases por la lluvia
+aplazaron el concierto
+cancelaron las clases por la lluvia
+cancelaron la excursión sin avisar
+cancelaron el concierto por la lluvia
+la fiesta salió fatal
+la cena salió genial
+la cena fue un desastre
+la entrevista fue fatal
+la cena salió bien
+la cena salió larguísima
+la cita salió genial
+la cita fue bien
+la fiesta fue genial
+la entrevista fue un desastre
+la fiesta salió genial
+el examen salió fatal
+la entrevista fue larguísima
+la cena fue genial
+la reunión fue bien
+la entrevista fue mejor de lo que esperaba
+el examen salió un desastre
+la fiesta salió bien
+la cita fue genial
+la cena fue mejor de lo que esperaba
+la entrevista salió un desastre
+la entrevista fue bien
+la fiesta fue un desastre
+la cita salió bien
+la reunión salió mejor de lo que esperaba
+el examen fue genial
+la reunión salió fatal
+la cita salió mejor de lo que esperaba
+la reunión salió un desastre
+el examen fue larguísima
+da de baja la cuota del club
+cancela mi tarifa de internet
+cancela la suscripción a amazon
+anula mi póliza del seguro
+da de baja mi tarifa de internet
+cancela la póliza del seguro
+anula mi línea del móvil
+da de baja mi suscripción a amazon
+anula nuestra cuota del club
+da de baja mi suscripción a spotify
+da de baja nuestra cuenta de la biblioteca
+anula nuestra línea del móvil
+anula la cuota del club
+cancela mi línea del móvil
+anula nuestra tarifa de internet
+anula la línea del móvil
+cancela mi suscripción a spotify
+da de baja la línea del móvil
+da de baja nuestra suscripción a amazon
+cancela mi suscripción a amazon
+anula la póliza del seguro
+cancela nuestra suscripción a spotify
+cancela mi cuota del club
+anula nuestra suscripción a amazon
+da de baja la revista
+da de baja mi póliza del seguro
+anula nuestra revista
+da de baja nuestra línea del móvil
+da de baja nuestra póliza del seguro
+cancela mi cuenta de la biblioteca
+anula mi tarifa de internet
+cancela la suscripción a spotify
+cancela nuestra cuota del club
+cancela nuestra póliza del seguro
+anula mi cuota del club
+da de baja mi línea del móvil
+cancela mi póliza del seguro
+cancela nuestra revista
+da de baja mi cuota del club
+da de baja la suscripción a amazon
+anula la revista
+cancela nuestra línea del móvil
+da de baja nuestra suscripción a spotify
+anula la suscripción a spotify
+anula mi cuenta de la biblioteca
+anula nuestra cuenta de la biblioteca
+da de baja nuestra tarifa de internet
+cancela la línea del móvil
+cancela la tarifa de internet
+anula mi suscripción a spotify
+devuelve mi bolso
+reclama ese bolso
+reclama el bolso
+cancela ese billete de avión
+sigue nuestro billete de avión
+reclama el pedido
+cancela mi paquete
+devuelve el envío
+reclama el paquete
+devuelve nuestro bolso
+reclama mi pedido
+cambia ese pedido
+sigue nuestro paquete
+sigue mi envío
+sigue nuestro bolso
+sigue ese bolso
+devuelve el taxi
+reclama mi envío
+devuelve mi billete de avión
+cancela nuestro paquete
+cancela el pedido
+cambia el billete de avión
+sigue ese billete de avión
+cancela mi envío
+cambia mi taxi
+cancela mi taxi
+cambia el bolso
+cambia mi envío
+sigue el billete de avión
+cancela nuestro pedido
+cambia el vestido que no me queda bien
+pide el reembolso de los auriculares hoy
+pide el reembolso de el portátil que no me queda bien
+cambia la lámpara de la semana pasada
+cambia los auriculares de la semana pasada
+descambia las cortinas que no me queda bien
+descambia los auriculares que no me queda bien
+pide el reembolso de el vestido que no me queda bien
+descambia las cortinas que se rompió
+pide el reembolso de la lámpara que se rompió
+pide el reembolso de los auriculares
+pide el reembolso de el portátil
+descambia la chaqueta
+pide el reembolso de la chaqueta que no me queda bien
+pide el reembolso de la lámpara
+descambia la lámpara hoy
+descambia el portátil de la semana pasada
+pide el reembolso de el portátil de la semana pasada
+descambia los auriculares
+pide el reembolso de las cortinas de la semana pasada
+descambia el vestido que se rompió
+descambia la lámpara de la semana pasada
+cambia la chaqueta de la semana pasada
+pide el reembolso de los auriculares que no me queda bien
+pide el reembolso de el vestido hoy
+descambia las cortinas
+pide el reembolso de la lámpara de la semana pasada
+pide el reembolso de el vestido de la semana pasada
+cambia los auriculares
+cambia las cortinas que no me queda bien
+perdí el último ferry
+casi pierdo el último autobús
+cogimos el último metro
+perdí el primer autobús
+cogimos el primer vuelo
+cogimos el último tren
+casi pierdo el primer tren
+casi pierdo el primer metro
+nos bajamos de el último autobús
+casi pierdo el último vuelo
+casi pierdo el primer vuelo
+perdí el último autobús
+perdí el último vuelo
+cogimos el último vuelo
+perdí el último tren
+casi pierdo el primer autobús
+nos bajamos de el primer metro
+perdí el primer metro
+casi pierdo el último metro
+casi pierdo el último tren
+mi agenda está lleno de garabatos
+la bolsa de la compra se perdió
+el calendario de la cocina está lleno de garabatos
+el calendario de la cocina es un desastre
+la libreta es un desastre
+el calendario de la cocina se perdió
+la bolsa de la compra se cayó a la bañera
+la libreta está lleno de garabatos
+el calendario de la cocina se cayó a la bañera
+mi agenda se perdió
+la libreta se perdió
+la libreta se cayó a la bañera
+mi agenda es un desastre
+mi agenda se cayó a la bañera
+la bolsa de la compra está lleno de garabatos
+no tengo tiempo últimamente
+no tengo nada que ponerme
+no tengo ganas de nada esta semana
+no tengo tiempo hoy
+no teníamos ganas de nada hoy
+no teníamos nada que ponerme
+no tenemos ganas de nada últimamente
+no teníamos nada que ponerme hoy
+no tenemos ningún plan
+no teníamos ganas de nada últimamente
+no tenemos nada que ponerme hoy
+no teníamos tiempo últimamente
+no tengo ningún plan hoy
+no tengo ganas de nada hoy
+no tengo tiempo esta semana
+limpia mi cuenta de facebook
+elimina las descargas
+vacía las descargas
+limpia los vídeos
+quita las aplicaciones que no uso
+elimina la caché
+vacía las aplicaciones que no uso
+limpia el historial del navegador
+quita la caché
+vacía los vídeos
+quita mis tuits
+quita los vídeos
+borra mis tuits
+borra las aplicaciones que no uso
+vacía las capturas
+elimina las capturas
+borra las descargas
+quita las descargas
+limpia mis tuits
+vacía el historial del navegador
+elimina mis fotos
+vacía las cookies
+elimina los vídeos
+vacía mis fotos
+limpia las copias antiguas
+borra las capturas
+borra mi cuenta de facebook
+borra las copias antiguas
+limpia las aplicaciones que no uso
+elimina las cookies
+quita las copias antiguas
+limpia las capturas
+borra las cookies
+limpia las cookies
+borra los vídeos
+quita el historial del navegador
+quita mi cuenta de facebook
+elimina mis tuits
+limpia mis fotos
+elimina las aplicaciones que no uso
+elimina el historial del navegador
+quita mis fotos
+vacía mis tuits
+elimina las copias antiguas
+borra el historial del navegador
+borra mis fotos
+quita las capturas
+vacía las copias antiguas
+elimina mi cuenta de facebook
+vacía la caché
+limpia las descargas
+vacía mi cuenta de facebook
+quita las cookies
+difumina la marca de agua
+borra la pegatina
+borra el arañazo
+difumina a la persona de atrás
+recorta el arañazo
+quita a la persona de atrás
+quita el virus
+quita el fondo
+recorta la marca de agua
+borra el virus
+difumina la última imagen
+borra el fondo
+recorta el fondo
+difumina el fondo
+borra la marca de agua
+borra la última imagen
+recorta la última imagen
+recorta la pegatina
+difumina la pegatina
+quita la última imagen
+borra a la persona de atrás
+recorta a la persona de atrás
+quita la marca de agua
+difumina el virus
+quita el arañazo
+difumina el arañazo
+quita la pegatina
+recorta el virus
+instala la actualización
+valora la aplicación
+valora la actualización
+actualiza el programa
+instala la aplicación
+desinstala un juego
+instala un juego
+valora ese tono
+actualiza la versión nueva
+desinstala ese tono
+desinstala la actualización
+valora el programa
+instala el programa
+compra ese tono
+descarga el programa
+descarga la actualización
+desinstala la aplicación
+instala la versión nueva
+actualiza ese tono
+actualiza un juego
+descarga la aplicación
+compra la versión nueva
+compra la aplicación
+descarga un juego
+actualiza la actualización
+desinstala la versión nueva
+desinstala el programa
+instala ese tono
+valora un juego
+actualiza la aplicación
+desbloquea el router
+reinicia la tableta
+carga el ordenador
+formatea el ordenador
+desbloquea el ordenador
+reinicia el portátil
+limpia la tele
+limpia el móvil
+limpia el router
+limpia el portátil
+desbloquea el móvil
+reinicia el ordenador
+apaga el portátil
+carga el router
+apaga el ordenador
+apaga el router
+formatea el móvil
+limpia el ordenador
+formatea la impresora
+limpia la impresora
+carga el portátil
+desbloquea la impresora
+desbloquea el portátil
+carga la tele
+limpia la tableta
+carga la tableta
+desbloquea la tele
+formatea el router
+edita la captura
+manda una captura de esta página
+guarda la grabación de pantalla
+edita una grabación de pantalla
+manda una grabación de pantalla
+haz la grabación de pantalla
+edita una captura
+haz la captura
+haz una captura
+haz la captura de esta página
+guarda una captura de esta página
+guarda la captura de esta página
+guarda una captura
+guarda la captura
+manda la grabación de pantalla
+manda una captura
+manda la captura de esta página
+edita una captura de esta página
+edita la captura de esta página
+fotocopia este papel
+imprime este código qr
+escanea este código qr
+escanea este recibo
+firma este papel
+traduce este contrato
+firma este documento
+escanea este papel
+fotocopia el código qr
+firma ese código qr
+escanea ese código qr
+traduce el contrato
+firma este código qr
+escanea este contrato
+imprime ese código qr
+traduce el recibo
+imprime este contrato
+imprime este papel
+escanea el código qr
+desactiva las notificaciones de instagram
+activa la vpn
+activa el bloqueo de pantalla
+desactiva la vpn
+desactiva la rotación de pantalla
+activa el control parental
+activa el modo desarrollador
+desactiva el modo desarrollador
+desactiva el bloqueo de pantalla
+activa la rotación de pantalla
+activa las notificaciones de instagram
+desactiva el control parental
+cambia el tono de llamada
+ponme el pin
+ponme el tono de llamada
+ponme el tamaño de letra
+cambia la contraseña
+cambia el teclado
+cambia el fondo de pantalla
+ponme el teclado
+cambia el tamaño de letra
+ponme la contraseña
+cambia el pin
+ponme la foto de perfil
+cambia la foto de perfil
+ponme el fondo de pantalla
+localiza mi otro móvil
+localiza mi reloj
+rastrea mi otro móvil
+haz sonar mis auriculares
+localiza mi tableta
+rastrea mis auriculares
+rastrea mi reloj
+rastrea al perro
+localiza mis auriculares
+haz sonar mi tableta
+haz sonar mi reloj
+haz sonar al perro
+sube la lámpara del salón
+enciende la luz de la mesilla
+apaga la lámpara de la mesilla
+enciende la luz de la cocina
+enciende la lámpara del porche
+sube las luces del piso de arriba
+atenúa las luces del dormitorio
+apaga la lámpara del jardín
+apaga las luces del piso de arriba
+apaga las luces del jardín
+sube la lámpara del porche
+enciende la lámpara de la cocina
+apaga las luces de la mesilla
+sube las luces del pasillo
+sube la luz del dormitorio
+sube las luces de la cocina
+sube las luces del porche
+enciende la lámpara del jardín
+apaga la luz del salón
+apaga las luces del porche
+apaga la lámpara del pasillo
+apaga la lámpara del salón
+enciende la lámpara del pasillo
+sube la lámpara de la cocina
+atenúa la luz de la mesilla
+atenúa las luces del piso de arriba
+sube las luces del jardín
+atenúa la lámpara del pasillo
+enciende la luz del salón
+atenúa las luces del pasillo
+atenúa las luces del jardín
+sube la luz del jardín
+atenúa las luces de la mesilla
+atenúa la lámpara del jardín
+enciende la luz del dormitorio
+atenúa la luz del dormitorio
+atenúa la luz del piso de arriba
+sube las luces del salón
+sube las luces del dormitorio
+apaga las luces del dormitorio
+sube la luz de la cocina
+enciende la luz del pasillo
+sube la lámpara del jardín
+sube la lámpara del piso de arriba
+enciende las luces de la cocina
+apaga la luz del jardín
+apaga la luz de la mesilla
+atenúa la luz del salón
+atenúa la luz del pasillo
+atenúa la lámpara de la mesilla
+atenúa la luz del porche
+sube la luz del piso de arriba
+apaga la lámpara del dormitorio
+enciende la lámpara del piso de arriba
+atenúa las luces de la cocina
+sube la luz del pasillo
+apaga la luz del pasillo
+atenúa la lámpara del porche
+sube la lámpara del dormitorio
+apaga la lámpara de la cocina
+apaga las luces del salón
+enciende las luces del dormitorio
+sube la luz del porche
+apaga la luz del dormitorio
+enciende las luces de la mesilla
+enciende la luz del piso de arriba
+enciende las luces del porche
+apaga la luz del piso de arriba
+enciende las luces del piso de arriba
+abre la puerta de atrás
+cierra el garaje
+cierra la nevera
+cierra la puerta principal
+abre la nevera
+abre las ventanas
+abre la puerta principal
+abre el garaje
+cierra las ventanas
+cierra el toldo
+abre las cortinas
+cierra las cortinas
+abre el maletero
+cierra la puerta de atrás
+cierra la verja
+abre el toldo
+abre la verja
+cierra el maletero
+levanta el toldo
+levanta las persianas
+baja las cortinas
+sube las cortinas
+baja la persiana del salón
+baja el toldo
+sube el toldo
+sube la persiana del salón
+levanta la persiana del salón
+sube las persianas
+levanta las cortinas
+para el aire acondicionado
+para el hervidor
+para el riego
+apaga el lavavajillas
+pon el aire acondicionado
+apaga la lavadora
+enciende el riego
+enciende la chimenea
+enciende la secadora
+para la secadora
+pon el ventilador
+apaga la secadora
+para el robot aspirador
+apaga la chimenea
+para la lavadora
+para el ventilador
+pon el lavavajillas
+enciende el radiador
+apaga el ventilador
+para el lavavajillas
+pon el hervidor
+apaga el hervidor
+enciende el hervidor
+enciende el robot aspirador
+para la chimenea
+para la tele
+pon el riego
+pon la chimenea
+pon el radiador
+apaga la cafetera
+para la cafetera
+enciende el lavavajillas
+pon la tele
+apaga el riego
+pon la secadora
+sube la calefacción a el mínimo
+pon el aire a 180 grados
+deja el termostato a 180 grados
+pon la calefacción a cuatro grados
+pon el termostato a 180 grados
+pon el aire a el mínimo
+sube el termostato a cuatro grados
+deja la calefacción a 21
+sube la calefacción a 21
+pon el termostato a cuatro grados
+sube el horno a 20
+sube el horno a 180 grados
+deja el aire a 21
+deja el aire a 18
+sube el aire a 20
+pon el termostato a 20
+deja el horno a 180 grados
+deja el termostato a el mínimo
+pon el horno a 180 grados
+pon el termostato a 21
+tráeme el desayuno
+tráeme un café
+tráeme un vaso de agua
+prepárame un vaso de agua
+prepárame un café
+hazme un vaso de agua
+hazme el desayuno
+tráeme un té
+hazme un té
+prepárame el desayuno
+hazme un bocadillo
+prepárame un té
+hazme una cerveza
+tráeme un bocadillo
+prepárame un bocadillo
+cepilla al gato
+dale de comer al bebé
+baña al bebé
+baña al caballo
+dale de comer al caballo
+dale de comer al gato
+dale de comer al perro
+cepilla al perro
+saca a pasear al caballo
+baña al gato
+cepilla al caballo
+cepilla al bebé
+saca a pasear al bebé
+saca a pasear al gato
+saca a pasear al perro
+limpia el dormitorio
+barre el dormitorio
+friega el salón
+ordena el coche
+barre la mesa
+ordena el dormitorio
+friega el dormitorio
+barre el coche
+ordena el baño
+limpia el coche
+pinta el dormitorio
+ordena el salón
+pinta el coche
+limpia la escalera
+limpia el salón
+hace un ruido horrible en el coche
+hace mucho calor aquí dentro
+hace mucho calor en el coche
+hace un ruido horrible aquí dentro
+hace mucho frío aquí dentro
+hace un ruido horrible en la oficina
+hace un ruido horrible en esta habitación
+hace mucho frío en la oficina
+hace mucho calor en la oficina
+hace mucho frío en esta habitación
+hace mucho calor en esta habitación
+hace mucho frío en el coche
+lava el coche por favor
+arranca mi coche por mí
+arranca mi coche por favor
+lava el coche
+aparca mi coche por favor
+conduce el coche por favor
+conduce mi coche por mí
+lava mi coche por mí
+conduce el coche por mí
+arranca el coche por mí
+arranca el coche
+lava el coche por mí
+pídeme papel higiénico
+pídeme pañales
+encarga pañales
+compra una pizza familiar
+compra papel higiénico
+encarga tinta de impresora
+pide unas zapatillas nuevas
+encarga unas zapatillas nuevas
+compra comida para el gato
+pide sushi para dos
+pide una tarta de cumpleaños
+pídeme dos hamburguesas
+compra dos hamburguesas
+encarga comida para el gato
+pide una pizza familiar
+pídeme comida para el gato
+pide papel higiénico
+pide dos hamburguesas
+encarga sushi para dos
+pídeme una pizza familiar
+pídeme unas zapatillas nuevas
+pide flores para mi mujer
+encarga una pizza familiar
+encarga una tarta de cumpleaños
+compra una tarta de cumpleaños
+compra unas zapatillas nuevas
+pide comida para el gato
+compra pañales
+encarga dos hamburguesas
+pídeme flores para mi mujer
+pídeme sushi para dos
+compra tinta de impresora
+pídeme tinta de impresora
+pídeme una tarta de cumpleaños
+encarga flores para mi mujer
+compra sushi para dos
+pide pañales
+encarga papel higiénico
+pide tinta de impresora
+compra flores para mi mujer
+reserva una habitación con vistas al mar
+reserva un coche de alquiler
+reserva hora en la peluquería
+resérvame hora en la peluquería
+reserva un vuelo a lisboa
+resérvame una pista de tenis
+búscame y reserva un hotel en roma
+reserva una pista de tenis
+búscame y reserva hora en la peluquería
+reserva mesa para cuatro
+reserva un hotel en roma
+resérvame mesa para cuatro
+búscame y reserva una pista de tenis
+búscame y reserva un coche de alquiler
+búscame y reserva un masaje
+reserva un masaje
+búscame y reserva mesa para cuatro
+resérvame un coche de alquiler
+resérvame un masaje
+resérvame un vuelo a lisboa
+resérvame una habitación con vistas al mar
+resérvame un hotel en roma
+búscame y reserva un vuelo a lisboa
+búscame y reserva una habitación con vistas al mar
+paga la factura del gas
+divide la cuenta de la cena
+divide el alquiler
+consulta la multa
+paga la cuenta de la cena
+paga el recibo del agua
+paga la tarjeta de crédito
+consulta la factura del gas
+divide la hipoteca
+consulta el recibo del agua
+paga la hipoteca
+consulta la tarjeta de crédito
+divide la multa
+divide la factura del gas
+consulta la hipoteca
+paga la multa
+consulta el alquiler
+divide el recibo del agua
+consulta la cuenta de la cena
+divide la tarjeta de crédito
+hazle un bizum a mi hijo cincuenta euros
+pásale al fontanero el alquiler
+préstale a mi hijo el alquiler
+préstale a bruno cincuenta euros
+hazle un bizum a mi hijo el alquiler
+pásale a bruno cincuenta euros
+préstale a ella de veinte euros
+hazle un bizum al fontanero de veinte euros
+hazle un bizum a ella cincuenta euros
+préstale a mi hijo cincuenta euros
+pásale a ella cincuenta euros
+pásale al fontanero cincuenta euros
+envíale a mi hijo de veinte euros
+envíale al fontanero de veinte euros
+préstale a ella cincuenta euros
+pásale a mi hijo el alquiler
+envíale a mi hijo cincuenta euros
+pásale a ella
+hazle un bizum a bruno mi parte
+préstale a ella
+hazle un bizum al fontanero el alquiler
+envíale a bruno
+pásale a bruno de veinte euros
+pásale al fontanero mi parte
+hazle un bizum a bruno el alquiler
+pásale al fontanero de veinte euros
+préstale a bruno
+préstale al fontanero cincuenta euros
+préstale a bruno el alquiler
+hazle un bizum a bruno de veinte euros
+tuitea esto en twitter
+sube que estoy de vacaciones en facebook
+sube esto en twitter
+tuitea esa foto en tiktok
+tuitea una historia en facebook
+publica esto en twitter
+sube que estoy de vacaciones en twitter
+sube algo gracioso
+comparte que estoy de vacaciones en instagram
+publica una historia en twitter
+comparte que estoy de vacaciones en tiktok
+publica una historia en tiktok
+tuitea una historia
+comparte una historia en twitter
+publica una historia
+publica una historia en facebook
+comparte esto en instagram
+sube esa foto en facebook
+tuitea algo gracioso en facebook
+comparte esto en facebook
+sube que estoy de vacaciones
+publica esa foto en tiktok
+comparte una historia en instagram
+comparte que estoy de vacaciones
+tuitea esa foto
+publica esa foto en instagram
+tuitea esa foto en twitter
+sube una historia
+comparte que estoy de vacaciones en twitter
+dale me gusta a su publicación
+dale me gusta a el último tuit
+comenta el vídeo
+denuncia el último tuit
+comparte esa foto
+comparte su publicación
+dale me gusta a esa foto
+comparte el vídeo
+comenta el último tuit
+denuncia esa foto
+comenta su publicación
+comparte el último tuit
+denuncia el vídeo
+dale me gusta a el vídeo
+denuncia su publicación
+búscame un taxi a casa
+llama a un cabify
+búscame un cabify a casa
+búscame un cabify al aeropuerto
+pídeme un cabify a casa
+llama a un cabify para ahora
+llama a un taxi al aeropuerto
+llama a un uber
+llama a un cabify al aeropuerto
+llama a un taxi al trabajo
+búscame un cabify para ahora
+llama a un taxi
+asegura mi bici
+vende mi piso
+asegura mi móvil viejo
+alquila mi sofá
+vende mi sofá
+alquila mi móvil viejo
+vende mi coche
+alquila mi bici
+asegura mi coche
+asegura mi piso
+asegura mi sofá
+vende mi bici
+escríbeme un discurso sobre el espacio
+invéntate una carta de presentación sobre el invierno
+escríbeme un poema de amor
+escríbeme una carta de amor de amor
+escríbeme un cuento sobre el espacio
+hazme una carta de presentación
+escríbeme un discurso
+escríbeme una carta de amor
+escríbeme un poema sobre el espacio
+hazme una carta de presentación sobre mi gato
+recítame una redacción
+escríbeme un cuento sobre el invierno
+hazme un rap sobre el invierno
+recítame un cuento
+hazme una carta de amor para mi jefe
+recítame un poema sobre mi gato
+recítame una carta de presentación sobre el invierno
+componme una carta de amor sobre el espacio
+escríbeme una carta de amor sobre mi gato
+recítame un rap sobre el invierno
+recítame una carta de amor sobre el invierno
+componme un poema sobre el invierno
+escríbeme una redacción sobre el espacio
+componme un cuento de amor
+hazme un rap para mi jefe
+recítame una carta de presentación de amor
+invéntate una redacción de amor
+invéntate un cuento sobre el invierno
+escríbeme un cuento
+invéntate una carta de amor
+escríbeme un discurso para mi jefe
+escríbeme una carta de presentación sobre el invierno
+escríbeme un cuento para la boda
+recítame un rap sobre mi gato
+recítame una redacción sobre el invierno
+escríbeme un discurso sobre mi gato
+recítame un haiku para la boda
+hazme un discurso para la boda
+escríbeme una carta de presentación sobre mi gato
+hazme un cuento
+componme un haiku sobre mi gato
+componme una redacción sobre mi gato
+invéntate una carta de amor para la boda
+hazme una carta de amor sobre el invierno
+invéntate una redacción para la boda
+invéntate un poema de amor
+componme una carta de presentación
+escríbeme una redacción sobre el invierno
+escríbeme una carta de amor sobre el espacio
+léeles a los niños una curiosidad
+léeles a los niños un cuento
+léeles a los niños un secreto
+cuéntame otra adivinanza
+léeles a los niños otra adivinanza
+cuéntanos un secreto
+cuéntame tu vida
+cuéntame un cuento de hadas
+cuéntanos un cuento
+léeles a los niños un cuento de hadas
+cuéntanos tu vida
+cuéntanos otra adivinanza
+léeles a los niños una adivinanza
+léeles a los niños tu vida
+cuéntanos una curiosidad
+cuéntanos un cuento de hadas
+léeles a los niños una historia
+cuéntanos una adivinanza
+cuéntanos una historia
+silba un villancico
+tararea un villancico
+cántame un villancico
+tararea algo
+tararea una nana
+cántame el himno
+silba algo
+tararea una canción
+cántame algo
+silba una nana
+cántame una nana
+tararea el himno
+silba el himno
+silba una canción
+jugamos a las veinte preguntas
+vamos a jugar a las cartas
+juega conmigo al trivial
+vamos a jugar al ajedrez
+jugamos al ajedrez
+vamos a jugar al tres en raya
+juega conmigo al ajedrez
+juega conmigo a las veinte preguntas
+juega conmigo al tres en raya
+vamos a jugar al trivial
+jugamos a algo
+jugamos al trivial
+juega conmigo a las cartas
+jugamos a las cartas
+juega conmigo a algo
+vamos a jugar a algo
+juega conmigo al escondite
+jugamos al tres en raya
+vamos a jugar al escondite
+créame una página web
+créame una lista de canciones para el gimnasio
+hazme una tabla de ejercicios
+genera una imagen de un dragón
+hazme un logo
+créame un meme
+genera una tabla de ejercicios
+hazme una presentación
+genera un logo
+hazme una lista de canciones para el gimnasio
+hazme una página web
+genera una presentación
+créame una tabla de ejercicios
+genera un meme
+créame una imagen de un dragón
+dibújame un tatuaje
+dibújame una felicitación
+dibújame un retrato
+píntame un tatuaje
+dibújame un caballo
+diséñame una casa
+diséñame una felicitación
+píntame una casa
+diséñame un tatuaje
+píntame una felicitación
+diséñame un retrato
+dibújame una casa
+resume mi artículo
+termina mis deberes
+corrige mi artículo
+reescribe mis deberes
+resume esta redacción
+corrige mis deberes
+reescribe esta redacción
+reescribe mi artículo
+corrige esta redacción
+resume el informe
+corrige la carta
+termina el informe
+estoy solo
+estoy bastante agobiada
+me siento muy harta
+estamos bastante harta
+estamos triste
+estamos bastante perdido
+estamos muy contenta
+me siento bastante ilusionada
+me siento un poco triste
+me siento muy solo
+me siento un poco orgullosa
+estoy un poco enfadado
+me siento bastante triste
+me siento ilusionada
+estoy un poco contenta
+estoy bastante solo
+estamos orgullosa
+estoy bastante enfadado
+estoy un poco harta
+estamos muy nervioso
+me siento muy ilusionada
+me siento bastante harta
+estoy un poco nervioso
+estamos bastante ilusionada
+me siento muy triste
+estamos bastante orgullosa
+me siento bastante enfadado
+estoy orgullosa
+estamos bastante nervioso
+estoy un poco orgullosa
+estamos muy enfadado
+me siento un poco solo
+me siento un poco ilusionada
+estamos un poco perdido
+estamos bastante triste
+me siento bastante nervioso
+estoy un poco agobiada
+estamos un poco nervioso
+me siento muy perdido
+estoy bastante orgullosa
+estoy un poco solo
+estamos muy perdido
+estoy un poco ilusionada
+me siento bastante agobiada
+me siento un poco perdido
+me siento un poco harta
+estoy bastante contenta
+estamos un poco agobiada
+estamos un poco contenta
+estamos contenta
+estoy muy nervioso
+me siento bastante orgullosa
+estamos muy harta
+estoy bastante triste
+me siento bastante perdido
+tengo mucho frío
+tengo bastante frío
+tengo bastante calor
+tengo bastante lío
+tengo un poco de miedo
+tengo bastante sueño
+tengo un poco de sueño
+tengo mucho calor
+tengo un poco de sed
+tengo un poco de calor
+tengo bastante miedo
+tengo mucho lío
+tengo mucho miedo
+tengo bastante sed
+tengo mucho sueño
+tengo un poco de lío
+tengo un poco de frío
+tengo mucho sed
+me molesta el estómago desde el lunes
+me duele la espalda hoy
+me molesta el cuello otra vez
+me molesta la muela
+me molesta el cuello mucho
+me duele la rodilla otra vez
+me duele el pie
+me duele la rodilla hoy
+me molesta la espalda mucho
+me molesta la garganta hoy
+me duele la rodilla desde el lunes
+me molesta el estómago mucho
+me duele la garganta mucho
+me duele la garganta hoy
+me molesta el pie mucho
+me duele el pie otra vez
+me molesta la espalda
+me molesta la rodilla hoy
+me duele la rodilla
+me molesta el cuello hoy
+me molesta la espalda otra vez
+me duele el estómago hoy
+me molesta el pie hoy
+me duele el pie desde el lunes
+me molesta la espalda desde el lunes
+me duele la garganta
+me molesta la muela hoy
+me molesta la muela mucho
+me duele el cuello desde el lunes
+me molesta la muela otra vez
+me duele la muela desde el lunes
+me duele la espalda mucho
+me duele la garganta desde el lunes
+me molesta la garganta
+me molesta la rodilla otra vez
+me duele la muela otra vez
+me molesta la rodilla
+me molesta el cuello
+me duele el estómago mucho
+me duele la muela hoy
+no podía entenderlo
+no puedo encontrar las gafas
+no podía acordarme de nada
+no podía creérmelo
+no puedo respirar bien
+no puedo entenderlo
+no consigo concentrarme
+no consigo comerme esto
+no consigo encontrar las gafas
+no consigo entenderlo
+no puedo concentrarme
+no podía concentrarme
+no podía respirar bien
+no puedo acordarme de nada
+no puedo comerme esto
+no podía comerme esto
+no podía encontrar las gafas
+no consigo respirar bien
+no consigo creérmelo
+no consigo acordarme de nada
+no puedo creérmelo
+nuestro profesor se hace mayor
+nuestro coche es muy gracioso
+mi bebé está dormido
+su bebé se hace mayor
+mi bebé me vuelve loco
+nuestro profesor está malo
+mi perro me vuelve loco
+nuestro gato está dormido
+su gato se hace mayor
+mi gato es muy gracioso
+nuestro bebé es el mejor
+mi coche es el mejor
+su coche es el mejor
+nuestro coche está dormido
+su coche está malo
+mi perro es muy gracioso
+nuestro gato me vuelve loco
+nuestro vecino está dormido
+mi profesor es muy gracioso
+su vecino está malo
+nuestro coche está malo
+nuestro coche se hace mayor
+nuestro coche me vuelve loco
+mi coche es muy gracioso
+mi profesor está malo
+su vecino es el mejor
+nuestro bebé me vuelve loco
+su profesor está dormido
+mi profesor me vuelve loco
+su coche está dormido
+fuimos al gimnasio esta mañana
+fueron a casa de mis padres con toda la lluvia
+fueron a la montaña la semana pasada
+fui al veterinario esta mañana
+fuimos de compras
+fueron al pueblo esta mañana
+iban al veterinario la semana pasada
+iban de compras
+fueron a la montaña andando
+iban al veterinario andando
+iban al pueblo andando
+iban a una boda con toda la lluvia
+fueron a la montaña
+fuimos de compras esta mañana
+fueron al pueblo andando
+iban a casa de mis padres esta mañana
+fuimos a la montaña esta mañana
+fui a la montaña con toda la lluvia
+fueron al gimnasio
+fui al veterinario
+iban a una boda la semana pasada
+fuimos al pueblo esta mañana
+fueron a la montaña con toda la lluvia
+iban al pueblo
+fui de compras con toda la lluvia
+fui a casa de mis padres
+fuimos al gimnasio andando
+fueron a una boda andando
+fuimos de compras la semana pasada
+fueron de compras con toda la lluvia
+fui al gimnasio
+fuimos a una boda con toda la lluvia
+fui de compras la semana pasada
+fui al veterinario la semana pasada
+iban a casa de mis padres
+iban a la montaña andando
+fueron a casa de mis padres andando
+fueron al gimnasio esta mañana
+fuimos al gimnasio con toda la lluvia
+fui a casa de mis padres la semana pasada
+pintamos una cartera ayer
+compré el reloj ayer
+rompí la valla por diez euros
+vendí lasaña
+cociné lasaña por diez euros
+perdió el coche el mes pasado
+encontré el reloj el mes pasado
+pintamos lasaña por diez euros
+encontré la valla por diez euros
+compré lasaña sin querer
+perdió un sofá el mes pasado
+vendí una cartera sin querer
+compré una bici por diez euros
+pintamos el reloj el mes pasado
+encontré una cartera
+encontré la valla el mes pasado
+encontré la ventana por diez euros
+vendí lasaña sin querer
+rompí una cartera por diez euros
+cociné una bici
+pintamos un sofá ayer
+cociné el reloj el mes pasado
+rompí una cartera
+pintamos el coche sin querer
+encontré una cartera el mes pasado
+cociné el reloj
+pintamos el reloj
+compré lasaña
+encontré una cartera por diez euros
+pintamos una cartera por diez euros
+hizo sol todo el viaje
+nevó y acabamos empapados
+cayó una buena el finde pasado
+cayó una buena en nuestra boda
+nevó todo el viaje
+nevó todo el día
+hizo un frío horrible el finde pasado
+cayó una buena y acabamos empapados
+nevó el finde pasado
+cayó una buena todo el viaje
+nevó en nuestra boda
+hizo sol y acabamos empapados
+hizo sol el finde pasado
+hizo un frío horrible todo el viaje
+hizo un frío horrible y acabamos empapados
+hizo sol en nuestra boda
+cayó una buena todo el día
+llovió y acabamos empapados
+llovió el finde pasado
+llovió en nuestra boda
+el libro se me hizo largo
+la obra era horrible
+la comida es aburridísima
+el hotel era horrible
+la comida se me hizo largo
+el hotel estuvo genial
+la película se me hizo largo
+el libro es aburridísima
+la comida era horrible
+la película era horrible
+la película no estaba mal
+la película estuvo genial
+la comida estuvo genial
+el hotel se me hizo largo
+la comida no estaba mal
+el libro era horrible
+el libro estuvo genial
+el hotel es aburridísima
+la obra no estaba mal
+el hotel no estaba mal
+esa banda está sobrevalorada
+esa canción está sobrevalorada
+esta banda me hace llorar
+esa banda ganó tres premios
+esa película me hace llorar
+esta canción es más vieja que yo
+esa película es más vieja que yo
+esta banda ganó tres premios
+esta banda sonaba en todas partes
+esa banda es más vieja que yo
+esta canción está sobrevalorada
+esa película sonaba en todas partes
+esa canción ganó tres premios
+esta canción me hace llorar
+esta canción ganó tres premios
+cuándo dejé los papeles
+cuándo compré los papeles
+dónde perdí ese vestido
+cuándo conocí a tu primo
+cuándo puse las gafas
+cuándo puse el cargador
+dónde dejé el mando
+cuándo dejé el cargador
+dónde vi el cargador
+dónde conocí las gafas
+cuándo perdí las gafas
+cuándo compré el cargador
+dónde dejé el cargador
+cuándo puse ese vestido
+cuándo perdí la cartera
+dónde puse el mando
+dónde conocí ese vestido
+dónde conocí la cartera
+cuándo conocí el mando
+dónde dejé los papeles
+dónde conocí el mando
+cuándo conocí el cargador
+cuándo compré el mando
+dónde perdí la cartera
+cuándo perdí los papeles
+cuándo conocí las gafas
+dónde conocí los papeles
+cuándo vi el cargador
+dónde compré las gafas
+dónde vi las gafas
+cuándo conocí la cartera
+dónde compré a tu primo
+cuándo compré a tu primo
+dónde puse el cargador
+dónde puse la cartera
+cuándo compré las gafas
+cuándo dejé las gafas
+dónde perdí las gafas
+cuándo compré la cartera
+dónde perdí los papeles
+dónde dejé ese vestido
+dónde vi los papeles
+dónde vi ese vestido
+cuándo dejé el mando
+cuándo vi las gafas
+cuándo vi los papeles
+cuándo puse los papeles
+dónde puse los papeles
+dónde compré la cartera
+dónde conocí el cargador
+podría tomarme otra copa
+debería tomarme otra copa
+tendría que dejar el trabajo
+tendría que romper con él
+debería irme al extranjero
+podría irme al extranjero
+podría romper con él
+podría decirle la verdad
+tendría que perdonarla
+debería cortarme el pelo
+podría tener un perro
+debería tener un perro
+podría cortarme el pelo
+debería romper con él
+podría perdonarla
+tendría que tener un perro
+debería comprarme una casa
+podría dejar el trabajo
+tendría que comprarme una casa
+podría comprarme una casa
+tendría que tomarme otra copa
+debería decirle la verdad
+tendría que decirle la verdad
+tendría que irme al extranjero
+debería dejar el trabajo
+debería perdonarla
+tendría que cortarme el pelo
+mi profesora me echa de menos
+mi gato me echa de menos o no
+mi jefe me echa de menos
+mi profesora me odia
+mi gato me echa de menos de verdad
+él me quiere o no
+mi gato me recuerda
+mi jefe me quiere
+mi gato me entiende de verdad
+mi jefe me entiende o no
+mi profesora me entiende
+mi gato me quiere
+mi gato me entiende
+mi gato me odia o no
+mi jefe me entiende
+ella me echa de menos
+mi gato me odia de verdad
+mi profesora me odia de verdad
+él me quiere
+mi gato me echa de menos
+mi profesora me odia o no
+él me odia o no
+mi profesora me recuerda o no
+él me odia
+ella me recuerda o no
+mi profesora me echa de menos o no
+mi profesora me entiende de verdad
+él me quiere de verdad
+ella me recuerda de verdad
+ella me quiere
+cuánto gano al mes
+cuántos amigos tengo
+cuánto gasté el mes pasado
+cuántos pasos he dado
+cuánto dinero me queda
+cuántos kilos he engordado
+cuánto he dormido
+cuántos días de vacaciones me quedan
+qué voy a ser de mayor
+qué hicimos el finde pasado
+qué cené anoche
+qué hago con mi vida
+qué le digo
+qué me van a regalar
+qué soñé
+qué huele tan mal
+qué llama a la puerta
+qué se ha acabado la leche
+qué me ha cogido el cargador
+quién ha dejado la luz encendida
+qué hay en la nevera
+quién hay en la nevera
+qué ha roto el jarrón
+quién me ha cogido el cargador
+quién huele tan mal
+quién ha roto el jarrón
+quién se ha acabado la leche
+qué hace ese ruido
+quién llama a la puerta
+qué ha dejado la luz encendida
+quién hace ese ruido
+dónde está mi pedido
+dónde está el mando
+dónde está el camarero
+dónde está mi marido
+dónde está el biberón
+dónde está mi otro zapato
+están dormidos los niños ya
+está hecho el arroz o no
+han llegado ya ya
+están dormidos los niños o no
+está seca la ropa
+está lista la comida ya
+están dormidos los niños
+hemos terminado o no
+está lista la comida
+han llegado ya
+hemos terminado ya
+está lista la comida o no
+parezco normal
+soy rico
+soy guapa
+soy demasiado mayor
+estoy guapa
+parezco guapa
+estoy lista
+parezco rico
+soy gorda
+estoy normal
+parezco muriéndome
+soy enamorado
+estoy gorda
+parezco gorda
+estoy demasiado mayor
+soy normal
+estoy enamorado
+soy muriéndome
+parezco demasiado mayor
+soy lista
+me va a tocar la lotería
+voy a aprobar
+voy a ser feliz
+me casaré algún día
+llegaremos a tiempo
+me van a dar el trabajo
+cuál es tu futbolista preferido
+cuál es tu grupo preferido
+cuál es tu equipo preferido
+cuál es tu libro preferido
+cuál es tu equipo favorito
+cuál es tu color preferido
+cuál es tu futbolista favorito
+cuál es tu animal preferido
+cuál es tu serie preferida
+cuál es tu comida preferida
+cuál es tu serie favorita
+cuál es tu canción preferida
+cuál es tu ciudad favorita
+cuál es tu estación preferida
+cuál es tu ciudad preferida
+sabes sentir dolor
+puedes tener amigos
+puedes sentir dolor
+puedes bailar
+sabes enfadarte
+puedes comer
+sabes tener amigos
+sabes cansarte
+puedes llorar
+puedes enfadarte
+puedes cansarte
+sabes llorar
+sabes comer
+tienes hijos
+tú me quieres
+tú crees en dios
+te enfadas
+tú te cansas
+tú tienes hijos
+tú me echas de menos
+tú tienes hambre
+tú te enfadas
+me echas de menos
+estás feliz
+estás aburrido
+estás del madrid
+eres del madrid
+estás contento
+estás cansada
+estás enfadado conmigo
+eres enfadado conmigo
+estás listo
+eres contento
+eres celoso
+eres soltero
+estás celoso
+eres cansada
+eres muy guapo
+eres muy graciosa
+eres bastante borde
+eres un poco inútil
+eres tan guapo
+eres bastante guapo
+eres un poco lento
+eres muy pesado
+eres un poco pesado
+eres un poco graciosa
+eres tan lento
+eres bastante lista
+eres bastante simpático
+eres un poco guapo
+eres tan lista
+eres muy simpático
+eres bastante pesado
+eres un poco simpático
+eres muy lista
+eres tan simpático
+eres muy borde
+eres un poco lista
+eres un poco borde
+eres tan pesado
+eres tan graciosa
+eres bastante inútil
+eres muy raro
+eres muy inútil
+eres bastante lento
+eres bastante graciosa
+te adoro de verdad
+te adoro mucho
+no me fío de ti mucho
+te quiero de verdad
+te quiero mucho
+te echo de menos mucho
+te odio mucho
+te necesito un montón
+te adoro
+te odio de verdad
+no me fío de ti un montón
+no me fío de ti
+te necesito
+te echo de menos un montón
+te adoro un montón
+te necesito mucho
+te necesito de verdad
+te echo de menos de verdad
+por qué suenas triste
+siempre te equivocas
+nunca me escuchas
+hablas demasiado
+para de hacer eso con la voz
+el desayuno vale la pena
+el desayuno es un asco
+el invierno está sobrevalorado
+el desayuno es mejor que el té
+el invierno es un asco
+el desayuno está sobrevalorado
+este vino está sobrevalorado
+el invierno vale la pena
+la tortilla con cebolla es mejor que el té
+este vino es mejor que el té
+la tortilla con cebolla está sobrevalorado
+este vino vale la pena
+el fútbol vale la pena
+el fútbol está sobrevalorado
+la tortilla con cebolla vale la pena
+pásame el azul
+acércame el mando
+acércame el azul
+acércame una servilleta
+tráeme tu plato
+tírame el mando
+pásame tu plato
+acércame esa toalla
+tírame el azul
+tírame el martillo
+dame las llaves
+pásame el mando
+tráeme el mando
+dame una servilleta
+tráeme esa toalla
+pásame las llaves
+pásame el aceite
+dame el martillo
+tírame una servilleta
+tráeme las llaves
+pásame el pan
+tírame las llaves
+dame el pan
+tráeme el pan
+pásame el martillo
+dame el aceite
+tráeme una servilleta
+pásame esa toalla
+tráeme el azul
+dame el azul
+dame tu plato
+tírame tu plato
+acércame el pan
+tírame el aceite
+acércame tu plato
+dame esa toalla
+tráeme el martillo
+pásame una servilleta
+tráeme el aceite
+tírame esa toalla
+tírame el pan
+dame el mando
+acércame las llaves
+acércame el martillo
+acércame el aceite
+sube aquí
+sube de la bañera niños
+baja de la bañera por favor
+sal al coche ahora mismo
+sube a la cama
+sube de ahí niños
+ven a la cama
+siéntate al coche
+sube a la cama por favor
+sube de ahí
+siéntate de ahí ahora mismo
+siéntate a la cama ahora mismo
+siéntate aquí por favor
+siéntate aquí ahora mismo
+siéntate a la cama por favor
+sal al coche ya
+sube a la cama ya
+sal aquí
+sal a la cama ahora mismo
+baja de la mesa
+sal a la cama ya
+ven al coche ahora mismo
+sube de la mesa ahora mismo
+sal de la mesa ya
+sube aquí ya
+sal a la cama por favor
+baja aquí por favor
+siéntate al coche por favor
+siéntate de ahí niños
+sal de la mesa
+sube al coche ahora mismo
+sal al coche por favor
+ven aquí por favor
+ven al coche niños
+sube aquí ahora mismo
+sal aquí ya
+siéntate de ahí por favor
+baja de la mesa ya
+sal al coche niños
+ven aquí ya
+no te preocupes por él
+no olvides el abrigo
+no te lo comas todo
+no empujes a tu hermana
+no seas tonto
+no grites
+no mires abajo
+no corras
+saca los platos
+ponte la basura
+deja el gato fuera
+deja los platos
+saca los zapatos
+deja eso ahí
+saca las manos de ahí
+recoge la basura
+recoge el abrigo
+quítate el gato fuera
+ponte eso ahí
+saca el gato fuera
+quítate las manos de ahí
+ponte el abrigo
+quítate el abrigo
+recoge eso ahí
+deja la basura
+ponte los platos
+recoge las manos de ahí
+deja las manos de ahí
+saca eso ahí
+recoge los zapatos
+saca el abrigo
+deja el abrigo
+ponte las manos de ahí
+quítate la basura
+ponte los zapatos
+quítate los platos
+recoge los platos
+quítate eso ahí
+tuerce todo recto
+gira un poco más atrás
+para en doble fila
+sigue todo recto
+métete en doble fila
+gira por ahí
+tuerce por la segunda
+para a la derecha en el semáforo
+sigue por la segunda
+sigue un poco más atrás
+métete todo recto
+gira por la segunda
+sigue por ahí
+métete un poco más atrás
+métete por ahí
+métete a la derecha en el semáforo
+sigue a la derecha en el semáforo
+para por ahí
+métete por la segunda
+gira a la derecha en el semáforo
+tuerce a la derecha en el semáforo
+para un poco más atrás
+gira en doble fila
+tuerce en doble fila
+tuerce un poco más atrás
+tuerce por ahí
+sigue en doble fila
+para por la segunda
+gira todo recto
+para todo recto
+bueno y no vino nadie
+porque me dijo que no
+así que se mudaron a francia
+y entonces no vino nadie
+total que nos perdimos
+porque no vino nadie
+bueno y me dijo que no
+y entonces me dijo que no
+y entonces me caí
+así que no vino nadie
+total que me caí
+así que se fue
+total que se averió el coche
+y entonces se mudaron a francia
+total que se fue
+bueno y se mudaron a francia
+total que se puso a diluviar
+porque se mudaron a francia
+porque nos perdimos
+bueno y se puso a diluviar
+así que me caí
+así que se puso a diluviar
+porque me caí
+porque se averió el coche
+bueno y nos perdimos
+total que no vino nadie
+porque se fue
+así que me dijo que no
+total que me dijo que no
+bueno y se fue
+medio trozo de tarta
+un billete de ida
+otro trozo de tarta
+otro billete de ida
+medio kilo de manzanas
+otro menú del día
+otro cortado por favor
+otro paquete de patatas
+un café para llevar
+un menú del día
+medio café para llevar
+un kilo de manzanas
+medio paquete de patatas
+otro café para llevar
+otro kilo de manzanas
+un cortado por favor
+medio billete de ida
+un trozo de tarta
+medio menú del día
+medio cortado por favor
+un paquete de patatas
+buen trabajo a todos
+buena parada
+menudo gol
+casi casi
+buena idea tío
+bonitos zapatos
+bonita casa
+has comido ya
+has dado de comer al gato
+ya has cepillado los dientes ya
+habéis comido o no
+habéis cepillado los dientes o no
+has hecho los deberes
+has cerrado el coche ya
+has lavado las manos
+habéis cerrado el coche ya
+has dado de comer al gato ya
+ya has dado de comer al gato
+habéis cerrado el coche o no
+habéis dado de comer al gato ya
+habéis cerrado el coche
+has visto mi móvil
+habéis comido ya
+has visto mi móvil ya
+habéis visto mi móvil o no
+habéis hecho los deberes ya
+ya has visto mi móvil o no
+has hecho los deberes ya
+has hecho los deberes o no
+habéis dado de comer al gato
+ya has cepillado los dientes
+has comido o no
+menuda pérdida de tiempo
+qué desastre
+qué perro más mono
+menuda perro más mono
+menudo perro más mono
+menuda desastre
+menuda pesadilla
+qué pena
+menudo pérdida de tiempo
+menudo pesadilla
+menuda vista
+qué pesadilla
+menudo día más bonito
+qué vista
+menuda pena
+qué golazo
+menuda día más bonito
+qué pérdida de tiempo
+menudo golazo
+cariño ya estoy en casa
+mamá la cena está lista
+chicos mira esto
+niños nos vamos
+chicos nos vamos
+papá dónde estás
+chicos ya estoy en casa
+mamá mira esto
+papá daos prisa
+cariño nos vamos
+mamá daos prisa
+niños dónde estás
+niños mira esto
+niños daos prisa
+papá nos vamos
+chicos daos prisa
+cariño daos prisa
+niños la cena está lista
+cariño ya basta
+cariño dónde estás
+la final de la calle
+el resto del grupo
+la resto del grupo
+un otro día
+la del sombrero
+la del fondo
+un del fondo
+la otro día
+un resto del grupo
+la cucharilla pequeña
+el otro día
+un final de la calle
+un cucharilla pequeña
+la rojo
+el cucharilla pequeña
+el del sombrero
+el del fondo
+un del sombrero
+un rojo
+<contact> me quiere de verdad
+<contact> me echa de menos de verdad
+<contact> me quiere o no
+<contact> me recuerda
+<contact> me recuerda o no
+<contact> me echa de menos o no
+<contact> me echa de menos
+<contact> me quiere
+<contact> me recuerda de verdad
+<contact> me odia
+<contact> me odia o no
+<contact> me odia de verdad
+<contact> es mi mejor amiga
+<contact> me puso verde
+<contact> me debe dinero
+<contact> nunca lo coge
+<contact> me escribió toda la noche

@@ -1,0 +1,5 @@
+# unit_to.time_b (EN): unit_to.time values on side B of the time split; the from/to sides of a template never share a unit.
+minutes
+days
+months
+milliseconds

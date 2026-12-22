@@ -1,0 +1,8 @@
+# unit_from.o_vol_b (EN): unit_from.o_vol values on side B of the volume split; the from/to sides of a template never share a unit.
+gallon
+quart
+pint
+cup
+tablespoon
+teaspoon
+fluid ounce

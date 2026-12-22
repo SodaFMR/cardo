@@ -1,0 +1,308 @@
+# cardo.yes (es) - respuestas afirmativas, muchas muy cortas
+sí
+si
+sí, claro
+sí por favor
+sí porfa
+claro
+claro que sí
+claro, adelante
+claro que si
+vale
+vale vale
+vale, perfecto
+vale, de acuerdo
+vale, hazlo
+vale, adelante
+dale
+dale, hazlo
+dale pues
+dale, sí
+ok
+okey
+okay
+oquei
+va
+va, sí
+órale
+órale, sí
+sale
+sale pues
+simón
+sip
+aja
+ajá
+ajá, sí
+mhm
+claro, hazlo
+hazlo
+házlo
+hazlo por favor
+hazlo ya
+adelante
+procede
+proceda
+de acuerdo
+muy bien
+está bien
+está bien, hazlo
+está bien, adelante
+bueno, sí
+bueno, vale
+bueno, dale
+perfecto
+perfecto, sí
+perfecto, adelante
+exacto
+eso es
+eso mismo
+correcto
+así es
+afirmativo
+por supuesto
+desde luego
+sin duda
+cómo no
+claro que sí, adelante
+obvio
+obvio que sí
+efectivamente
+confirmo
+confirmado
+sí, confirma
+sí, confirmo
+confírmalo
+sí, ese
+sí, ese mismo
+ese es
+ese mismo
+esa es
+sí, esa
+sí, llámalo
+sí, envíalo
+sí, mándalo
+sí, ábrelo
+sí, estoy seguro
+sí, estoy segura
+estoy seguro
+estoy segura
+seguro
+seguro que sí
+cuenta con ello
+me parece bien
+me parece perfecto
+suena bien
+suena perfecto
+por mí está bien
+por mí vale
+por mí sí
+que sí
+que sí, hombre
+anda, sí
+venga
+venga, sí
+venga, vale
+venga, dale
+venga, hazlo
+vamos
+vamos allá
+hecho
+trato hecho
+# afirmaciones cortas, coloquiales y regionales
+sí, sí
+sí, sí, claro
+sí, sí, hazlo
+sí, venga
+sí, vale
+sí, dale
+sí, hombre
+sí, mujer
+sí, mujer, claro
+pues sí
+pues claro
+pues vale
+pues venga
+claro, claro
+claro, venga
+claro que sí, hombre
+por supuesto, hazlo
+obvio, dale
+vale, sí
+vale, venga
+vale, de una
+de una
+de una, dale
+dale, de una
+dale, va
+va, dale
+va que va
+venga va
+ok, dale
+ok, vale
+ok, hazlo
+okey, dale
+okey, sí
+sip, dale
+sip, hazlo
+sipi
+sisi
+ajá, dale
+ajá, vale
+mhm, sí
+eso, sí
+eso, hazlo
+eso, eso
+eso mismo, sí
+justo eso
+exacto, ese
+exactamente
+exactamente eso
+correcto, hazlo
+sí, es correcto
+sí, correcto
+sí, así es
+sí, eso es
+sí, ese es
+es ese
+es esa
+sí, quiero
+sí, lo quiero
+sí, me interesa
+me vale
+me sirve
+me sirve, sí
+sí, me sirve
+me parece genial
+me parece estupendo
+me parece buena idea
+buena idea
+buena idea, hazlo
+genial, hazlo
+genial, sí
+estupendo, adelante
+perfecto, hazlo
+fenomenal
+sí, mándalo ya
+mándalo
+envíalo
+guárdalo
+sí, por supuesto
+sí, desde luego
+claro que sí, por favor
+simón, carnal
+órale pues
+ándale
+ándale pues
+sale y vale
+chévere
+listo
+listo, dale
+de acuerdo, hazlo
+conforme
+estoy de acuerdo
+de acuerdo, sí
+sí, señor
+sí, señora
+venga, por qué no
+sí, por qué no
+supongo que sí
+creo que sí
+eso creo
+sí, creo que sí
+seguro, sí
+segurísimo
+sí, totalmente
+totalmente
+sin problema
+hecho, dale
+vamos, dale
+adelante, hazlo
+adelante, sí
+sí, adelante
+eh, sí
+pues sí, hazlo
+bueno, venga
+bueno, hazlo
+sí, esa hora está bien
+esa hora me va bien
+me va bien
+sí, me va bien
+sí, ese es el bueno
+afirmativo sigue
+venga envíalo
+venga estoy seguro
+desde luego hazlo
+afirmativo adelante
+por supuesto estoy seguro
+de acuerdo sigue
+exacto sigue
+de acuerdo puedes hacerlo
+vale ese mismo
+desde luego estoy seguro
+exacto me parece bien
+afirmativo ese mismo
+desde luego puedes hacerlo
+correcto sigue
+por supuesto adelante
+venga adelante
+de acuerdo eso es
+efectivamente sigue
+correcto eso es
+claro sigue
+correcto estoy seguro
+de acuerdo estoy seguro
+claro puedes hacerlo
+por supuesto me parece bien
+efectivamente eso es
+desde luego ese mismo
+afirmativo estoy seguro
+sí sigue
+de acuerdo envíalo
+correcto puedes hacerlo
+efectivamente estoy seguro
+de acuerdo ese mismo
+por supuesto sigue
+exacto hazlo
+claro ese mismo
+de acuerdo adelante
+correcto adelante
+sí puedes hacerlo
+sí me parece bien
+claro me parece bien
+venga me parece bien
+claro envíalo
+afirmativo puedes hacerlo
+claro estoy seguro
+venga eso es
+claro eso es
+exacto estoy seguro
+afirmativo hazlo
+exacto ese mismo
+efectivamente envíalo
+por supuesto ese mismo
+por supuesto puedes hacerlo
+correcto ese mismo
+correcto me parece bien
+vale me parece bien
+eso está bien
+eso está genial
+así está genial
+así está perfecto
+eso está perfecto
+eso me vale
+así mismo
+así me vale
+así está bien
+eso quiero por favor
+lo confirmo por favor
+cómo no hazlo
+lo confirmo adelante
+sin duda hazlo
+estoy de acuerdo por favor
+lo confirmo hazlo
+ya lo creo adelante
+que sí por favor
+que sí hazlo
+eso quiero
+ya lo creo
+estoy de acuerdo hazlo

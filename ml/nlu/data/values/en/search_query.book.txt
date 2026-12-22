@@ -1,0 +1,43 @@
+# search_query.book (EN)
+Don Quixote
+Romeo and Juliet
+Macbeth
+1984
+Animal Farm
+The Great Gatsby
+Pride and Prejudice
+Moby Dick
+The Lord of the Rings
+The Hobbit
+Harry Potter
+The Da Vinci Code
+Crime and Punishment
+War and Peace
+Anna Karenina
+The Odyssey
+The Iliad
+Frankenstein
+Dracula
+The Little Prince
+To Kill a Mockingbird
+The Catcher in the Rye
+Brave New World
+Fahrenheit 451
+Dune
+The Handmaid's Tale
+The Hunger Games
+Twilight
+The Alchemist
+Les Misérables
+The Divine Comedy
+Alice in Wonderland
+Treasure Island
+Little Women
+The Old Man and the Sea
+Beloved
+The Metamorphosis
+It
+The Shining
+Gone Girl
+The Art of War
+Sapiens

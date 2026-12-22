@@ -1,0 +1,41 @@
+# event_title.f (ES): feminine nouns, used after "una"
+reunión con Juan
+reunión con Sara
+reunión de equipo
+reunión de proyecto
+reunión con el cliente
+reunión de presupuesto
+cena con los padres
+cena con amigos
+comida con Marta
+comida con el equipo
+cita con el dentista
+cita con el médico
+cita con el veterinario
+cita en la peluquería
+clase de yoga
+clase de piano
+clase de inglés
+fiesta de cumpleaños de Lucía
+cena de aniversario
+despedida de soltera
+entrevista de trabajo
+entrevista telefónica
+llamada con el cliente
+videollamada con Londres
+presentación al consejo
+revisión del coche
+visita del fontanero
+visita a la abuela
+visita al piso
+revisión de la vista
+formación
+excursión a la playa
+ruta de senderismo con el grupo
+barbacoa en casa
+noche de cine
+carrera solidaria
+tutoría del colegio
+función del colegio
+comida de empresa
+cena romántica

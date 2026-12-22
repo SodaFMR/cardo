@@ -1,0 +1,76 @@
+# note.create (EN) note_text.fact = statement usable after "note that"
+note that {note_text.fact}
+make a note that {note_text.fact}
+take a note that {note_text.fact}
+save a note that {note_text.fact}
+add a note that {note_text.fact}
+write a note that {note_text.fact}
+create a note saying {note_text.fact}
+make a note saying {note_text.fact}
+write down that {note_text.fact}
+jot down that {note_text.fact}
+note down that {note_text.fact}
+please note that {note_text.fact}
+can you note that {note_text.fact}
+can you make a note that {note_text.fact}
+could you write down that {note_text.fact}
+write down {note_text}
+write this down {note_text}
+jot down {note_text}
+jot this down {note_text}
+note down {note_text}
+note {note_text}
+take a note {note_text}
+take note of {note_text}
+make a note {note_text}
+make a note of {note_text}
+add a note {note_text}
+add a note saying {note_text}
+add to my notes {note_text}
+add this to my notes {note_text}
+put this in my notes {note_text}
+put in my notes {note_text}
+save a note {note_text}
+save this note {note_text}
+save a note saying {note_text}
+save this as a note {note_text}
+create a note {note_text}
+create a new note {note_text}
+create a note with {note_text}
+new note {note_text}
+start a note {note_text}
+start a new note saying {note_text}
+keep a note {note_text}
+keep a note that {note_text.fact}
+write a note {note_text}
+write it down {note_text}
+write down in my notes {note_text}
+type up a note {note_text}
+store a note {note_text}
+record a note {note_text}
+make a quick note {note_text}
+quick note {note_text}
+jot a note {note_text}
+jot a quick note {note_text}
+can you write down {note_text}
+can you take a note {note_text}
+could you jot down {note_text}
+could you save a note {note_text}
+could you make a note: {note_text}
+please take a note {note_text}
+please write down {note_text}
+please jot this down {note_text}
+{note_text}, write that down
+{note_text}, note that down
+{note_text}, save that as a note
+{note_text}, add that to my notes
+{note_text}, make a note of that
+um take a note {note_text}
+uh write down {note_text}
+hey jot down {note_text}
+okay note that {note_text.fact}
+so make a note that {note_text.fact}
+# long preambles
+so I was just talking to a friend of mine and she said I should ask you to save a note saying {note_text}
+ok so I was thinking about it and honestly I just need you to take a note that {note_text.fact}
+right so I'm about to head out the door and I just remembered, so please write down {note_text}

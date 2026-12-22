@@ -1,0 +1,184 @@
+# call.control (ES)
+coge el móvil
+acepta esa llamada
+atiende el teléfono
+contesta esta llamada
+atiende esta llamada
+responde la llamada
+atiende el móvil
+coge esta llamada
+acepta el móvil
+descuelga el móvil
+acepta esta llamada
+coge esa llamada
+responde el teléfono
+responde esta llamada
+coge el teléfono por favor
+cógelo
+descuélgalo
+acepta
+contéstala por mí
+di que sí a la llamada
+coge la llamada por favor
+contesta el teléfono por mí
+atiéndelo
+acéptala
+coge tú el teléfono
+cógela
+descuelga
+declina esa llamada
+corta la llamada
+rechaza esa llamada
+descarta esta llamada
+cuelga esa llamada
+rechaza la llamada
+rechaza esta llamada
+cuelga esta llamada
+declina la llamada
+descarta esa llamada
+ignora la llamada entrante
+declina la llamada entrante
+declina esta llamada
+ignora esta llamada
+puedes colgar
+recházala
+ya puedes colgar
+contestar llamada
+cuélgale
+aceptar llamada
+colgar
+cuelga el teléfono
+rechazar llamada
+rechazar
+cuelga por favor
+cuelga el móvil
+cuelga ya
+colgar llamada
+corta ya la llamada
+cuelga
+rechaza
+termina esta llamada
+finaliza la llamada
+corta la llamada ya
+acaba esta llamada
+termina la llamada ya
+corta esta llamada
+acaba la llamada ya
+pásala al buzón de voz
+desvía esta llamada al buzón
+envía la llamada al buzón de voz
+mándalo la llamada al buzón
+mándala esta llamada al contestador
+mándalo la llamada al contestador
+manda esta llamada al buzón
+envía esta llamada al buzón de voz
+desvía al buzón
+manda esta llamada al buzón de voz
+no cojas la llamada
+déjalo sonar
+no contestes
+que salte el contestador
+no la cojas
+no lo cojas
+no contestes la llamada
+no descuelgues
+no cojas el teléfono
+deja que suene
+que salte el buzón
+puedes coger la llamada
+necesito coger la llamada
+puedes cortar el teléfono
+podrías coger el teléfono
+quiero colgar la llamada
+quiero colgar el teléfono
+me gustaría colgar la llamada
+puedes contestar esta llamada
+podrías cortar esta llamada
+podrías coger la llamada
+podrías rechazar esta llamada
+necesito colgar la llamada
+no puedo cogerlo, recházala
+no quiero hablar, recházala
+no puedo cogerlo, rechaza la llamada
+ahora no puedo hablar, recházala
+no quiero contestar, rechaza la llamada
+ahora no puedo hablar, mándalo al buzón
+estoy conduciendo, cuelga
+no puedo cogerlo, cuelga
+sí, coge el teléfono
+no, rechaza la llamada
+vale, contesta la llamada
+sí, contesta la llamada
+no, cuelga
+venga, descuelga
+no lo cojas, cuelga
+sí, cógelo
+ya está, cuelga la llamada
+hemos acabado, corta la llamada
+ya he terminado de hablar, cuelga
+ya hemos terminado, cuelga
+oye rechaza la llamada
+oye coge la llamada
+oye contesta el teléfono
+oye cuelga
+eh coge el teléfono
+eh cuelga
+eh cógelo
+pásame la llamada
+silencia la llamada entrante
+silencia esta llamada
+contesta que voy
+rechaza a quien llama
+cuélgales
+cuelga a quien sea
+cógeme el teléfono
+atiende el teléfono por favor
+cortá la llamada
+atendé la llamada
+cógelo la llamada que es mi jefe
+descuelga la llamada que es mi jefe
+coge la llamada en altavoz
+coge el teléfono que es mi madre
+coge la llamada por mí
+cógelo la llamada que es mi madre
+cógelo la llamada por favor
+cógelo esa llamada en altavoz
+contesta la llamada ya voy
+atiende la llamada en altavoz
+cógelo esa llamada que es mi jefe
+atiende la llamada que es mi jefe
+descuelga esa llamada por favor
+contesta el teléfono que es mi madre
+contesta esa llamada por favor
+atiende esa llamada ya voy
+descuelga la llamada por favor
+atiende la llamada que es mi madre
+coge esa llamada ya voy
+contesta esa llamada que es mi jefe
+descuelga esa llamada que es mi jefe
+descuelga esa llamada por mí
+atiende esa llamada
+contesta esa llamada ya voy
+descuelga la llamada
+cógelo el teléfono ya voy
+atiende esa llamada por favor
+descuelga esa llamada ya voy
+descuelga la llamada que es mi madre
+deja que siga sonando
+deja que salte el buzón
+deja que salte el buzón de voz
+que siga sonando
+que salte el buzón de voz
+que suene
+pasa al que llama al buzón
+pasa la llamada al contestador
+manda esto al contestador
+envía al que llama al contestador
+envía la llamada al contestador
+manda al que llama al contestador
+manda la llamada al contestador
+envía al que llama al buzón
+manda al que llama al buzón
+manda la llamada al buzón de voz
+pasa la llamada al buzón
+pasa esto al contestador

@@ -1,0 +1,30 @@
+# task.b_fp (ES)
+patatas
+pilas
+entradas
+naranjas
+bombillas
+flores
+velas
+cebollas
+manzanas
+galletas
+zanahorias
+servilletas
+toallitas
+bolsas de basura
+fresas
+gambas
+aceitunas
+lentejas
+cervezas
+pastillas
+tiritas
+cuchillas
+uvas
+verduras
+espinacas
+tortillas
+cápsulas de café
+invitaciones
+peras
