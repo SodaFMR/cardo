@@ -119,11 +119,11 @@ class DateTimeParserTest {
     fun briefExamples() {
         val p = parserAt()
         assertEquals(
-            DateTimeValue(LocalDate.parse("2026-11-04"), LocalTime.of(22, 0), Recurrence(emptySet()), false, inferred = true),
+            DateTimeValue(LocalDate.parse("2026-11-04"), LocalTime.of(22, 0), Recurrence(emptySet()), false, inferred = true, assumedDate = true),
             p.parse("a las 10", Lang.ES, TimeContext.ALARM),
         )
         assertEquals(
-            DateTimeValue(LocalDate.parse("2026-11-05"), LocalTime.of(9, 0), Recurrence(emptySet()), false, inferred = true),
+            DateTimeValue(LocalDate.parse("2026-11-05"), LocalTime.of(9, 0), Recurrence(emptySet()), false, inferred = true, partOfDay = true),
             p.parse("mañana por la mañana", Lang.ES, TimeContext.REMINDER),
         )
         assertEquals(

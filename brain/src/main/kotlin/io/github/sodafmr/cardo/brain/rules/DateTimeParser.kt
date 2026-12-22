@@ -9,12 +9,13 @@ import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
+import java.time.MonthDay
 import java.time.YearMonth
 import java.time.temporal.ChronoUnit
 
 /**
  * Bilingual (EN/ES) date, time and recurrence parsing. The WHOLE input must be a date/time
- * expression (plus the fillers at/on/for/the, a las/a la/el/la/las/para/de/por); any other word makes
+ * expression (plus the fillers at/on/for/the, a las/a la/el/la/las/para/de/del/por); any other word makes
  * the result null. Input goes through [TextNormalizer][io.github.sodafmr.cardo.brain.text.TextNormalizer]
  * and is matched accent-insensitively. Nothing here throws. "Now" is `LocalDateTime.now(clock)`.
  *
@@ -37,6 +38,7 @@ import java.time.temporal.ChronoUnit
  *    occurrence strictly after today; "this friday"/"este viernes" counts today. A month-day already past
  *    rolls to next year, "the 12th"/"el dia 12" is this month if still ahead (today counts) else next month
  *    (months without that day are skipped). A date alone leaves `time` null.
+ *  - **Named days.** "christmas", "nochevieja" and the other fixed dates of the year count as that date.
  *  - **"manana"** is tomorrow, except after "por la"/"de la"/"en la"/"esta" where it is the morning.
  *  - **Relative.** "in/dentro de/en <duration>" is now + duration with `relative = true`, date and time filled.
  *    It cannot be combined with anything else.
@@ -84,7 +86,7 @@ class DateTimeParser(private val clock: Clock) {
     private class RangeWords(val thisWeek: Set<List<String>>, val nextWeek: Set<List<String>>, val thisWeekend: Set<List<String>>)
 
     private companion object {
-        val RANGE_FILLERS = setOf("at", "on", "for", "the", "a", "las", "la", "el", "para", "de", "por")
+        val RANGE_FILLERS = setOf("at", "on", "for", "the", "a", "las", "la", "el", "para", "de", "del", "por")
         val RANGE_WORDS = mapOf(
             Lang.EN to RangeWords(
                 thisWeek = setOf(listOf("this", "week")),
@@ -147,6 +149,7 @@ private class Words(
     val article: String,
     val dayWord: String?,
     val ofWord: String,
+    val namedDays: List<Pair<List<String>, MonthDay>>,
     val noon: List<List<String>>,
     val midnight: List<List<String>>,
     val fillers: List<List<String>>,
@@ -174,6 +177,10 @@ private fun recurrences(vararg entries: Pair<List<String>, Recur>): List<Pair<Li
 
 private fun phrase(text: String) = text.split(' ')
 
+/** Longest name first, so "christmas eve" wins over "christmas". */
+private fun namedDays(vararg days: Pair<String, MonthDay>): List<Pair<List<String>, MonthDay>> =
+    days.flatMap { (names, day) -> names.split(", ").map { phrase(it) to day } }.sortedByDescending { it.first.size }
+
 private val EN_WORDS = run {
     val names = DayOfWeek.entries.associateBy { it.name.lowercase() }
     val plurals = names.mapKeys { it.key + "s" }
@@ -189,6 +196,14 @@ private val EN_WORDS = run {
         article = "the",
         dayWord = null,
         ofWord = "of",
+        namedDays = namedDays(
+            "christmas, christmas day, xmas" to MonthDay.of(12, 25),
+            "christmas eve" to MonthDay.of(12, 24),
+            "new years eve, new year eve" to MonthDay.of(12, 31),
+            "new year, new years, new years day, new year day" to MonthDay.of(1, 1),
+            "valentines, valentines day, valentine day" to MonthDay.of(2, 14),
+            "halloween" to MonthDay.of(10, 31),
+        ),
         noon = byLengthDesc(listOf(phrase("noon"), phrase("midday"))),
         midnight = byLengthDesc(listOf(phrase("midnight"))),
         fillers = byLengthDesc(listOf(phrase("at the"), phrase("at"), phrase("on"), phrase("for"), phrase("the"))),
@@ -246,10 +261,20 @@ private val ES_WORDS = run {
         article = "el",
         dayWord = "dia",
         ofWord = "de",
+        namedDays = namedDays(
+            "navidad, navidades, dia de navidad" to MonthDay.of(12, 25),
+            "nochebuena" to MonthDay.of(12, 24),
+            "nochevieja, fin de ano" to MonthDay.of(12, 31),
+            "ano nuevo" to MonthDay.of(1, 1),
+            "reyes, dia de reyes, reyes magos" to MonthDay.of(1, 6),
+            "san valentin" to MonthDay.of(2, 14),
+            "san juan" to MonthDay.of(6, 24),
+            "halloween" to MonthDay.of(10, 31),
+        ),
         noon = byLengthDesc(listOf(phrase("mediodia"), phrase("a mediodia"), phrase("al mediodia"))),
         midnight = byLengthDesc(listOf(phrase("medianoche"), phrase("a medianoche"), phrase("a la medianoche"))),
         fillers = byLengthDesc(
-            listOf(phrase("a las"), phrase("a la"), phrase("el"), phrase("la"), phrase("las"), phrase("para"), phrase("de"), phrase("por")),
+            listOf(phrase("a las"), phrase("a la"), phrase("el"), phrase("la"), phrase("las"), phrase("para"), phrase("de"), phrase("del"), phrase("por")),
         ),
         partPrefixes = byLengthDesc(listOf(phrase("por la"), phrase("de la"), phrase("en la"), phrase("esta"), emptyList())),
         partWords = parts,
@@ -518,6 +543,10 @@ private class Scan(
         when (t[i]) {
             w.today -> { setDate(today); return i + 1 }
             w.tomorrow -> { setDate(today.plusDays(1)); return i + 1 }
+        }
+        w.namedDays.firstOrNull { startsWith(i, it.first) }?.let { (name, day) ->
+            setDate(monthDayDate(day.monthValue, day.dayOfMonth, null))
+            return i + name.size
         }
         return matchMonthDay(i)
     }
@@ -803,7 +832,8 @@ private class Scan(
         val recurrence = days
         val d = date
         val spec = timeSpec()
-        val inferred = spec is TimeSpec.Either || (spec is TimeSpec.Single && hour == null && !noon)
+        val partOfDay = spec is TimeSpec.Single && hour == null && !noon
+        val inferred = partOfDay || spec is TimeSpec.Either
         if (recurrence != null) {
             if (d != null) conflict()
             val time = when (spec) {
@@ -812,7 +842,7 @@ private class Scan(
                 is TimeSpec.Either -> contextReading(spec)
                 TimeSpec.Midnight -> LocalTime.MIDNIGHT
             }
-            return DateTimeValue(null, time, Recurrence(recurrence), relative = false, inferred = inferred)
+            return DateTimeValue(null, time, Recurrence(recurrence), relative = false, inferred = inferred, partOfDay = partOfDay)
         }
         if (spec == null) return d?.let { DateTimeValue(it, null, Recurrence(emptySet()), false) }
         val (resultDate, resultTime) = when (spec) {
@@ -827,7 +857,7 @@ private class Scan(
                 }
             }
         }
-        return DateTimeValue(resultDate, resultTime, Recurrence(emptySet()), relative = false, inferred = inferred)
+        return DateTimeValue(resultDate, resultTime, Recurrence(emptySet()), relative = false, inferred, partOfDay, assumedDate = d == null)
     }
 
     /**

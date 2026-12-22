@@ -10,6 +10,8 @@ import java.time.LocalTime
  * one-off. [relative] is true for "in 20 minutes" style phrases, where both [date] and [time] are
  * filled from the clock. [inferred] is true when the user did not fully state [time]: a part of the day got its
  * default hour ("tomorrow afternoon") or an hour without am/pm was given the likely reading ("tomorrow at 5").
+ * [partOfDay] is the first of those cases. [assumedDate] is true when only a time was said ("at 5") and [date] is the
+ * next day it comes round.
  */
 data class DateTimeValue(
     val date: LocalDate?,
@@ -17,6 +19,8 @@ data class DateTimeValue(
     val repeat: Recurrence,
     val relative: Boolean,
     val inferred: Boolean = false,
+    val partOfDay: Boolean = false,
+    val assumedDate: Boolean = false,
 )
 
 /**

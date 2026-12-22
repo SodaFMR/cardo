@@ -639,7 +639,7 @@ es	reminder	el 12 de noviembre a las 9	date=2026-11-12;time=09:00
 es	reminder	el día 15 a las 9	date=2026-11-15;time=09:00
 es	reminder	el 12 a las 7 de la tarde	date=2026-11-12;time=19:00
 es	reminder	a las 7 mañana	date=2026-11-05;time=07:00
-es	reminder	a las 7 de la tarde del viernes	null
+es	reminder	a las 7 de la tarde del viernes	date=2026-11-06;time=19:00
 es	event	hoy	date=2026-11-04
 es	event	mañana	date=2026-11-05
 es	event	para mañana	date=2026-11-05
@@ -1272,3 +1272,18 @@ en	query	today at 12	date=2026-11-04;time=12:00
 es	query	hoy a las 12	date=2026-11-04;time=12:00
 en	query	at 12	date=2026-11-04;time=12:00
 es	query	a las 12	date=2026-11-04;time=12:00
+en	query	christmas	date=2026-12-25
+en	query	christmas eve	date=2026-12-24
+en	query	new year's eve	date=2026-12-31
+en	query	new year	date=2027-01-01
+en	query	valentine's day	date=2027-02-14
+en	query	halloween	date=2027-10-31
+en	event	christmas eve at 8 pm	date=2026-12-24;time=20:00
+es	query	navidad	date=2026-12-25
+es	query	el día de navidad	date=2026-12-25
+es	query	nochebuena	date=2026-12-24
+es	query	fin de año	date=2026-12-31
+es	query	año nuevo	date=2027-01-01
+es	query	el día de reyes	date=2027-01-06
+es	query	san valentín	date=2027-02-14
+es	event	nochevieja a las 21:30	date=2026-12-31;time=21:30

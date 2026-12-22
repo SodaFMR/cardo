@@ -248,7 +248,7 @@ class CommandBuilderTest {
     @Test
     fun everyCatalogIntentBuildsWithoutSlotsOrIsNullByRule() {
         // Intents whose non-nullable field has no sensible default return null; every other one builds.
-        val nullWithoutSlots = setOf("device.ringer", "device.panel", "media.control", "device.volume", "device.brightness", "call.control")
+        val nullWithoutSlots = setOf("device.ringer", "device.panel", "media.control", "device.volume", "device.brightness", "call.control", "alarm.control", "timer.control", "calendar.control")
         for (intent in IntentCatalog.ids) {
             val command = builder.build(intent, emptyList(), Lang.EN, "xyzzy")
             if (intent in nullWithoutSlots) assertNull(command, intent) else assertEquals(intent, command?.intent, intent)

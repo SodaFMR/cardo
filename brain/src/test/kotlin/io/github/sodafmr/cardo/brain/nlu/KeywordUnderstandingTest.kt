@@ -2,6 +2,7 @@ package io.github.sodafmr.cardo.brain.nlu
 
 import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.brain.schema.CallContact
+import io.github.sodafmr.cardo.brain.schema.Command
 import io.github.sodafmr.cardo.brain.schema.CreateReminder
 import io.github.sodafmr.cardo.brain.schema.IntentCatalog
 import io.github.sodafmr.cardo.brain.schema.MessagingApp
@@ -21,18 +22,18 @@ import org.junit.jupiter.api.Assertions.assertTimeoutPreemptively
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
-private val WITHOUT_RULES_YET = setOf(
-    "call.control", "alarm.control", "timer.control", "calendar.control", "contact.query", "media.now", "info.briefing",
-    "knowledge.query", "translate.text", "maps.parking", "cardo.settings", "chitchat.joke", "chitchat.random",
-)
+private val EMPTY_FIELD = Regex("""\w+=(?:null|false|Recurrence\(days=\[]\))(?:, )?""")
 
 class KeywordUnderstandingTest {
     private val zone = ZoneId.of("Europe/Madrid")
     private val clock = Clock.fixed(LocalDateTime.of(2026, 11, 4, 10, 15).atZone(zone).toInstant(), zone)
-    private val understanding = KeywordUnderstanding(CommandBuilder(clock))
+    private val understanding = KeywordUnderstanding(CommandBuilder(clock) { "EUR" })
 
-    /** One `lang<TAB>text<TAB>intent<TAB>slots` row; slots is `type=value|type=value` or `-`. */
-    private data class Case(val lang: Lang, val text: String, val intent: String, val slots: List<String>)
+    /** One `lang<TAB>text<TAB>intent<TAB>slots[<TAB>command]` row; slots is `type=value|type=value` or `-`. */
+    private data class Case(val lang: Lang, val text: String, val intent: String, val slots: List<String>, val command: String?)
+
+    /** A command as the cases write it: without the fields that say nothing. */
+    private fun brief(command: Command?) = command.toString().replace(EMPTY_FIELD, "").replace(", )", ")")
 
     private val cases: List<Case> by lazy {
         val stream = checkNotNull(javaClass.getResourceAsStream("/nlu/keyword-cases.tsv")) { "keyword-cases.tsv missing" }
@@ -40,15 +41,15 @@ class KeywordUnderstandingTest {
             .filter { it.isNotBlank() && !it.startsWith("#") }
             .map { line ->
                 val parts = line.split('\t')
-                require(parts.size == 4) { "row needs 4 tab-separated columns: $line" }
+                require(parts.size in 4..5) { "row needs 4 or 5 tab-separated columns: $line" }
                 val slots = if (parts[3] == "-") emptyList() else parts[3].split('|').sorted()
-                Case(Lang.valueOf(parts[0].uppercase()), parts[1], parts[2], slots)
+                Case(Lang.valueOf(parts[0].uppercase()), parts[1], parts[2], slots, parts.getOrNull(4))
             }
     }
 
     @Test
     fun casesCoverEveryIntentSixTimesPerLanguage() {
-        for (intent in IntentCatalog.ids - WITHOUT_RULES_YET) for (lang in Lang.entries) {
+        for (intent in IntentCatalog.ids) for (lang in Lang.entries) {
             val n = cases.count { it.intent == intent && it.lang == lang }
             assertTrue(n >= 6, "$intent/$lang has only $n cases")
         }
@@ -62,6 +63,7 @@ class KeywordUnderstandingTest {
             val problems = buildList {
                 if (result.intent != case.intent) add("intent ${result.intent}")
                 if (result.slots.isNotEmpty() || case.slots.isNotEmpty()) if (slots != case.slots) add("slots $slots")
+                if (case.command != null && brief(result.command) != case.command) add("command ${brief(result.command)}")
                 if (case.intent == "out_of_scope") {
                     if (result.confidence >= 0.5f) add("confidence ${result.confidence}")
                 } else {
@@ -74,14 +76,14 @@ class KeywordUnderstandingTest {
         assertTrue(failures.isEmpty(), "${failures.size} of ${cases.size} cases fail:\n" + failures.joinToString("\n"))
     }
 
-    // ---- strings later tasks rely on -------------------------------------------------------------
+    // ---- sentences the rest of the app is built on --------------------------------------------------
 
     private fun sure(text: String, lang: Lang = Lang.EN) = understanding.interpret(text, lang).also {
         assertTrue(it.confidence >= 0.85f, "'$text' confidence ${it.confidence} (${it.intent})")
     }
 
     @Test
-    fun stringsLaterTasksRelyOn() {
+    fun theBasicSentencesNeverChange() {
         assertEquals(SetTimer(Duration.ofMinutes(10), null), sure("pon un temporizador de diez minutos", Lang.ES).command)
         assertEquals(SetTimer(Duration.ofMinutes(5), null), sure("set a timer for 5 minutes").command)
         assertEquals(CallContact("ana", null, false), sure("call ana").command)

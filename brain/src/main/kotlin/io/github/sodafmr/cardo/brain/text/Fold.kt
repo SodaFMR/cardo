@@ -11,8 +11,12 @@ import java.text.Normalizer
 object Fold {
     private val combiningMarks = Regex("\\p{Mn}+")
 
-    fun key(s: String): String {
-        val decomposed = Normalizer.normalize(TextNormalizer.normalize(s), Normalizer.Form.NFD)
+    fun key(s: String): String = ofNormalized(TextNormalizer.normalize(s))
+
+    /** [key] for text that is already normalized; plain ASCII words come back as they are. */
+    internal fun ofNormalized(normalized: String): String {
+        if (normalized.all { it in 'a'..'z' || it == ' ' || it in '0'..'9' }) return normalized
+        val decomposed = Normalizer.normalize(normalized, Normalizer.Form.NFD)
         val stripped = combiningMarks.replace(decomposed, "")
             .replace("'", "")
             .replace("-", "")
