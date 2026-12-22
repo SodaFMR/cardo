@@ -71,4 +71,15 @@ class BridgeTest {
         bridge.receive("save:1")
         assertEquals(Bridge.MAX_MESSAGES + 1, done.size)
     }
+
+    @Test
+    fun `what a page makes happen in the window is too much only when it comes all together`() {
+        val noise = Noise { clock }
+        repeat(100) {
+            repeat(Noise.MOST / 2) { assertEquals(false, noise.tooMuch()) }
+            clock += Noise.WINDOW_MS
+        }
+        repeat(Noise.MOST) { assertEquals(false, noise.tooMuch()) }
+        assertEquals(true, noise.tooMuch())
+    }
 }

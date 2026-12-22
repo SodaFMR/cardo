@@ -137,6 +137,17 @@ class CreationOnPhoneTest {
     }
 
     @Test
+    fun oneThatFloodsTheWindowStopsAndCanBeTakenBack() {
+        val id = keep("Flood", "<p>The good one</p>")
+        keep("Flood", "<script>addEventListener('load', () => { while (true) console.log('x') })</script>", id)
+        library.open(app, id)
+        see("has stopped")
+        press("Go back to version 1")
+        see("The good one")
+        press("Close")
+    }
+
+    @Test
     fun oneThatGrowsWithoutEndIsStoppedAndCardoGoesOn() {
         library.open(app, keep("Growing", "<script>setInterval(() => { for (let i = 0; i < 5000; i++) document.body.append(document.createElement('button')) })</script>"))
         val end = SystemClock.uptimeMillis() + 60_000

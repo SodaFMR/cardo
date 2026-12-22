@@ -196,6 +196,8 @@ class HostileTest {
             "endless reloads" to "location.reload()",
             "endless titles and logs" to "setInterval(() => { for (let i = 0; i < 1000; i++) { document.title = 'x'.repeat(1e5) + i; console.log('x'.repeat(1e4)); } })",
             "endless windows" to "setInterval(() => { for (let i = 0; i < 100; i++) open('about:blank') })",
+            "endless words" to "while (true) console.log('x')",
+            "endless mistakes" to "setInterval(() => { for (let i = 0; i < 1000; i++) Promise.reject(i) })",
             "endless requests" to "setInterval(() => { for (let i = 0; i < 300; i++) new Image().src = 'http://x.invalid/' + Math.random() })",
         )
         for ((name, script) in stuck) {
@@ -223,6 +225,22 @@ class HostileTest {
         slowest("<script>setInterval(() => { for (let i = 0; i < 2000; i++) { cardo.vibrate(1); cardo.share('x'); } })</script>", 4_000)
         assertEquals(1, pages.asked.count { it == "misused" })
         assertTrue(pages.asked.none { it.startsWith("share") })
+    }
+
+    /** Each of these fills the queue of the main thread faster than it empties, and the memory with it. */
+    @Test
+    fun aPageThatFloodsTheWindowIsStopped() {
+        val floods = listOf(
+            "setInterval(() => { for (let i = 0; i < 100; i++) open('about:blank') })",
+            "while (true) console.log('x')",
+            "setInterval(() => { for (let i = 0; i < 1000; i++) document.title = i })",
+            "setInterval(() => { for (let i = 0; i < 1000; i++) Promise.reject(i) })",
+        )
+        for (script in floods) {
+            pages.asked.clear()
+            slowest("<p>x</p><script>addEventListener('load', () => { $script })</script>", 5_000)
+            assertEquals(script, listOf("misused"), pages.asked.toList())
+        }
     }
 
     @Test

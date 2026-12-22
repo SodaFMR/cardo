@@ -44,6 +44,29 @@ internal class Taps(private val now: () -> Long) {
 }
 
 /**
+ * Counts what a page makes happen in the window around it: words for the console, new titles, questions, windows it may
+ * not open. None of it does anything, but each one takes a turn of the main thread.
+ */
+internal class Noise(private val now: () -> Long) {
+    private var windowStart = 0L
+    private var heard = 0
+
+    /** Counts one more, and says whether they are too many for the time in which they came. */
+    fun tooMuch(): Boolean {
+        if (now() - windowStart >= WINDOW_MS) {
+            windowStart = now()
+            heard = 0
+        }
+        return ++heard > MOST
+    }
+
+    companion object {
+        const val WINDOW_MS = 10_000L
+        const val MOST = 2_000
+    }
+}
+
+/**
  * Reads what a creation sends. The messages are plain text, `what:value`, and everything in them is distrusted: what is
  * not understood is ignored, what is too long is ignored, and a creation that never stops sending is stopped.
  */

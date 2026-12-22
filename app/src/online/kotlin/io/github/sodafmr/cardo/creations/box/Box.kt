@@ -69,25 +69,28 @@ internal enum class Wall {
 internal class Box(
     context: Context,
     private val page: BoxPage,
-    door: Door,
+    private val door: Door,
     private val onReady: () -> Unit,
     private val onGone: (forAnother: Boolean) -> Unit,
     private val walls: Set<Wall> = Wall.All,
     now: () -> Long = SystemClock::uptimeMillis,
 ) {
     private val taps = Taps(now)
-    private val bridge = Bridge(door, taps, now)
+    private val noise = Noise(now)
+    private val main = Handler(Looper.getMainLooper())
+    private val bridge = Bridge(object : Door by door { override fun misused() { main.post(::stop) } }, taps, now)
 
     // Off the main thread, so that a page that never stops sending cannot hold up the bar and its close button.
     private val reader = Reader { bridge.receive(null) }.apply { start() }
     private var port: WebMessagePort? = null
     private var closed = false
+    private var stopped = false
 
     val view: WebView = Page(context, taps).apply {
         close(settings)
         setBackgroundColor(Color.TRANSPARENT)
         webViewClient = Client()
-        webChromeClient = NothingElse
+        webChromeClient = NothingElse(::heard)
         // Neither passwords nor addresses are offered to a page, and what it shows is not searched for links to other apps.
         importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
         setTextClassifier(TextClassifier.NO_OP)
@@ -109,11 +112,26 @@ internal class Box(
         closed = true
         port?.close()
         reader.quitSafely()
-        if (stuck) {
-            endedAt = SystemClock.uptimeMillis()
-            view.webViewRenderProcess?.terminate()
-        }
+        if (stuck) end()
         view.destroy()
+    }
+
+    private fun end() {
+        endedAt = SystemClock.uptimeMillis()
+        view.webViewRenderProcess?.terminate()
+    }
+
+    /** The page made something happen here. The engine says it on the main thread, where a flood leaves no turn for the close button. */
+    private fun heard() {
+        if (noise.tooMuch()) stop()
+    }
+
+    /** Ends what the page does at once. The window is told a little later, since the view may not be destroyed in the middle of a call. */
+    private fun stop() {
+        if (closed || stopped) return
+        stopped = true
+        end()
+        main.post { if (!closed) door.misused() }
     }
 
     private fun connect() {
@@ -167,6 +185,10 @@ internal class Box(
         /** No other page, no other app. */
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean = Wall.ANSWERS in walls
 
+        override fun onPageStarted(view: WebView, url: String, favicon: Bitmap?) = heard()
+
+        override fun doUpdateVisitedHistory(view: WebView, url: String, isReload: Boolean) = heard()
+
         override fun onPageFinished(view: WebView, url: String) {
             if (url != page.address) return
             connect()
@@ -183,7 +205,7 @@ internal class Box(
         }
 
         override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
-            if (!closed) onGone(SystemClock.uptimeMillis() - endedAt < OF_THE_SAME_END_MS)
+            if (!closed && !stopped) onGone(SystemClock.uptimeMillis() - endedAt < OF_THE_SAME_END_MS)
             return true
         }
     }
@@ -204,13 +226,16 @@ internal class Box(
         }
     }
 
-    /** What a page can ask of the window around it: refused, and without a word in the log. */
-    private object NothingElse : WebChromeClient() {
+    /** What a page can ask of the window around it: refused, without a word in the log, and counted by [heard]. */
+    private class NothingElse(private val heard: () -> Unit) : WebChromeClient() {
         override fun onPermissionRequest(request: PermissionRequest) = request.deny()
 
         override fun onGeolocationPermissionsShowPrompt(origin: String, callback: GeolocationPermissions.Callback) = callback.invoke(origin, false, false)
 
-        override fun onCreateWindow(view: WebView, isDialog: Boolean, isUserGesture: Boolean, resultMsg: Message): Boolean = false
+        override fun onCreateWindow(view: WebView, isDialog: Boolean, isUserGesture: Boolean, resultMsg: Message): Boolean {
+            heard()
+            return false
+        }
 
         override fun onShowFileChooser(view: WebView, filePathCallback: ValueCallback<Array<Uri>>, fileChooserParams: FileChooserParams): Boolean {
             filePathCallback.onReceiveValue(null)
@@ -225,6 +250,7 @@ internal class Box(
 
         override fun onJsBeforeUnload(view: WebView, url: String, message: String, result: JsResult): Boolean {
             result.confirm()
+            heard()
             return true
         }
 
@@ -232,10 +258,16 @@ internal class Box(
 
         override fun getDefaultVideoPoster(): Bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ALPHA_8)
 
-        override fun onConsoleMessage(consoleMessage: ConsoleMessage): Boolean = true
+        override fun onConsoleMessage(consoleMessage: ConsoleMessage): Boolean {
+            heard()
+            return true
+        }
+
+        override fun onReceivedTitle(view: WebView, title: String?) = heard()
 
         private fun refuse(result: JsResult): Boolean {
             result.cancel()
+            heard()
             return true
         }
     }
