@@ -9,6 +9,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.HandlerThread
+import android.os.Looper
 import android.os.Message
 import android.view.KeyEvent
 import android.view.MotionEvent
@@ -36,7 +37,8 @@ import android.webkit.WebViewClient
 
 /**
  * The walls between a creation and the network that are inside the engine. Each one closes most ways out by itself, and
- * the tests open all but one to prove it. [SocketFilter] is outside of them and holds for the whole process.
+ * the tests open all but one to prove it. None of them closes everything. Two more are outside of the engine and hold for
+ * the whole process: [SocketFilter], which does, and [Box.leadNowhere].
  */
 internal enum class Wall {
     /** Cardo answers every request itself. */
@@ -75,7 +77,7 @@ internal class Box(
     private val bridge = Bridge(door, taps, now)
 
     // Off the main thread, so that a page that never stops sending cannot hold up the bar and its close button.
-    private val reader = HandlerThread("creation").apply { start() }
+    private val reader = Reader { bridge.receive(null) }.apply { start() }
     private var port: WebMessagePort? = null
     private var closed = false
 
@@ -172,6 +174,22 @@ internal class Box(
         }
     }
 
+    /**
+     * The engine reads each message on this thread before it hands it over, and throws there when a page sent bytes instead
+     * of text. That one counts as a message that says nothing, and the next one is read.
+     */
+    private class Reader(private val onUnreadable: () -> Unit) : HandlerThread("creation") {
+        override fun onLooperPrepared() {
+            while (true) {
+                try {
+                    return Looper.loop()
+                } catch (_: IllegalStateException) {
+                    onUnreadable()
+                }
+            }
+        }
+    }
+
     /** What a page can ask of the window around it: refused, and without a word in the log. */
     private object NothingElse : WebChromeClient() {
         override fun onPermissionRequest(request: PermissionRequest) = request.deny()
@@ -251,6 +269,20 @@ internal class Box(
             prepared = true
             WebView.setDataDirectorySuffix("creations")
             WebView.setWebContentsDebuggingEnabled(false)
+            leadNowhere()
+        }
+
+        /**
+         * The engine starts with the proxy it finds here, and at this one nobody can listen. It covers what the walls inside
+         * the engine do not: a page can ask for a connection to be opened early (`<link rel="preconnect">`), which is not a
+         * load and which no policy forbids. Android puts its own proxy back when the phone changes network, so this alone
+         * would not be enough.
+         */
+        internal fun leadNowhere() {
+            for (kind in listOf("http", "https")) {
+                System.setProperty("$kind.proxyHost", "127.0.0.1")
+                System.setProperty("$kind.proxyPort", "1")
+            }
         }
 
         private const val CLOSE_DIALOG = "(() => { const open = [...document.querySelectorAll('dialog[open]')].pop(); if (open) open.close(); return Boolean(open); })()"

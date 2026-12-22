@@ -72,7 +72,7 @@
     <string name="sample_workout">Workout</string>
     <string name="sample_workout_body">Sets, rest and history</string>
     <string name="sample_habits">Habits</string>
-    <string name="sample_habits_body">Your month, day by day</string>
+    <string name="sample_habits_body">Day by day</string>
     <string name="sample_quiz">Quiz</string>
     <string name="sample_quiz_body">Play, or write the questions</string>
 </resources>

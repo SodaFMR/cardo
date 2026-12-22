@@ -99,6 +99,9 @@ internal object Routes {
     const val REMINDERS = "reminders"
     const val CLOCK = "clock"
 
+    /** Only in the app that has creations. */
+    const val CREATIONS = "creations"
+
     fun settings(page: SettingsPage) = "$SETTINGS/${page.name.lowercase()}"
 
     /** The notes, with [query] already in the search field. */
@@ -261,6 +264,7 @@ private fun Screens(app: CardoApp, prefs: CardoPrefs, phone: PhoneState, doors: 
             )
         }
         composable(Routes.CLOCK) { Clock(app, phone, doors, nav) }
+        app.creations?.let { creationScreens(it, nav::back) }
     }
 }
 
@@ -298,6 +302,7 @@ private fun Home(app: CardoApp, prefs: CardoPrefs, phone: PhoneState, doors: Doo
         upcomingReminders = reminders.size,
         nextAlarm = nextAlarm,
         runningTimers = board.timers.count { it.endsAt != null },
+        creations = app.creations != null,
     )
     val callbacks = object : HomeCallbacks {
         override fun setListening(on: Boolean) = app.update { it.copy(listeningMode = if (on) lastOn else ListeningMode.OFF) }
@@ -312,6 +317,8 @@ private fun Home(app: CardoApp, prefs: CardoPrefs, phone: PhoneState, doors: Doo
         override fun openReminders() = nav.go(Routes.REMINDERS)
 
         override fun openNotes() = nav.go(Routes.NOTES)
+
+        override fun openCreations() = nav.go(Routes.CREATIONS)
 
         override fun openSettings() = nav.go(Routes.SETTINGS)
 

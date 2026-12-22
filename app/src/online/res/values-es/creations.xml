@@ -68,7 +68,7 @@
     <string name="sample_workout">Entrenamiento</string>
     <string name="sample_workout_body">Series, descansos e historial</string>
     <string name="sample_habits">Hábitos</string>
-    <string name="sample_habits_body">Tu mes, día a día</string>
+    <string name="sample_habits_body">Día a día</string>
     <string name="sample_quiz">Preguntas</string>
     <string name="sample_quiz_body">Juega o escribe las tuyas</string>
 </resources>

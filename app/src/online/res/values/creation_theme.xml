@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- CardoColors.Thistle, behind the sign of a creation on the home screen. -->
+    <color name="creation_pin">#7F2C8C</color>
+
+    <!-- Light or dark by its parent: that is where the engine looks to know which colours a page gets. -->
+    <style name="Theme.Cardo.Creation" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+        <item name="android:windowSplashScreenBackground">@color/starting_window</item>
+        <item name="android:windowBackground">@color/starting_window</item>
+    </style>
+</resources>

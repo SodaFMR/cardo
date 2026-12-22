@@ -326,6 +326,8 @@
     <string name="home_notes_body">What you have dictated</string>
     <string name="home_settings_body">Language and voice</string>
     <string name="home_notes">Notes</string>
+    <string name="home_creations">Creations</string>
+    <string name="home_creations_body">Small apps inside Cardo</string>
     <string name="home_settings">Settings</string>
 
     <!-- App screens: shared -->

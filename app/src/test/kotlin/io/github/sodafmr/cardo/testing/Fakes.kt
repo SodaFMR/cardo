@@ -33,6 +33,7 @@ internal class RecordingHome : HomeCallbacks {
     override fun openClock() { calls += "clock" }
     override fun openReminders() { calls += "reminders" }
     override fun openNotes() { calls += "notes" }
+    override fun openCreations() { calls += "creations" }
     override fun openSettings() { calls += "settings" }
     override fun openPrivacy() { calls += "privacy" }
     override fun fixAssistant() { calls += "assistant" }
