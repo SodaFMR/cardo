@@ -354,6 +354,13 @@ class Report:
                 f"| {lang}, second set | {m['n']} | {_pct(m['intent_acc'])} | {_pct(m['slot_em'])} "
                 f"| {_pct(m['acts'])} | {_pct(m['acts_acc'])} | {_pct(m['asks'])} |"
             )
+        if self.second:
+            lines += [
+                "",
+                "The errors of earlier models on the first set were read to find missing training sentences, so its figures "
+                "are optimistic. Nobody has read which sentences of the second set fail. A third of that set is everyday "
+                "talk that asks for nothing, chosen to be hard.",
+            ]
         lines += ["", "Targets: " + ", ".join(f"{k}: {'PASS' if v else 'FAIL'}" for k, v in self.passes().items()), ""]
         lines += ["## Questions: knowledge, web search or out of scope", ""]
         lines += ["| Lang | Gold | " + " | ".join(QUESTION_INTENTS) + " | other |", "|---|---|---|---|---|---|"]
