@@ -52,9 +52,9 @@ import java.time.Duration
  *   anything that opened a screen. Only a full match counts there, or a television would talk to Cardo: silence and
  *   everything unclear close without a word. "And tomorrow?" and "and in Cádiz?" repeat a weather, calendar or time
  *   question, "another one" a joke or a throw, and "undo that" deletes what was just created or puts back what was deleted.
- * - **The user's own AI.** When there is one ([SessionInfo.external]), it gets what surely is no command and the facts
- *   that nobody else knew; with a doubt the user is asked first. From then until the conversation closes everything
- *   that is not surely a command goes to it. Commands are never sent.
+ * - **The user's own AI.** When there is one ([SessionInfo.external]), it gets what surely is no command, the questions
+ *   that Cardo could only hand to a browser and the facts that nobody else knew; with a doubt the user is asked first.
+ *   From then until the conversation closes everything that is not surely a command goes to it. Commands are never sent.
  * - **Ringing.** A bare "stop" is about the ringing alarm, and "yes" or "no" about the ringing call.
  * - **Language.** The session's language, from start to end.
  * - **Faults.** Anything thrown inside is reported to [onFault] and the turn is [Turn.Close].
@@ -233,12 +233,30 @@ class CardoDialog(
             isForTheAi(u) -> ask(u.original)
             m.confidence >= ACT && m.intent == CANCEL && !ONLY_UNDO.containsMatchIn(Fold.key(u.text)) -> cancel()
             m.confidence >= ACT && m.intent == THANKS -> act(m, u.text)
-            u.isNewCommand && sure(m, u.text) -> act(m, u.text)
+            // "Who was she?" is about the talk, and an article would not know it.
+            u.isNewCommand && sure(m, u.text) && m.intent != FACT && !isQuestion(u) -> act(m, u.text)
             else -> ask(u.original)
         }
     }
 
     private fun isForTheAi(u: Utterance) = external?.invoke(u.original) == true
+
+    /**
+     * The understanding calls "why do cats purr" a web search and "how many bones has a shark" a fact, but a page of results
+     * or the start of an article does not answer them and the user's own AI does. What stays with Cardo is a search that
+     * was asked for and "what is a fjord", which an article does answer.
+     */
+    private fun isQuestion(u: Utterance): Boolean {
+        if (external == null) return false
+        val words = Fold.key(u.text)
+        val command = u.meaning.command
+        return when (u.meaning.intent) {
+            WEB_SEARCH -> !SEARCH.containsMatchIn(words)
+            FACT -> command is AskFact && command.aspect == FactAspect.SUMMARY &&
+                ABOUT.matchEntire(words)?.groupValues?.get(1).let { it == null || it != ARTICLE.replaceFirst(Fold.key(command.topic.orEmpty()), "") }
+            else -> false
+        }
+    }
 
     private fun ask(words: String): Turn {
         misses = 0
@@ -288,10 +306,10 @@ class CardoDialog(
         return when {
             isForTheAi(u) || (talking && !sure(m, u.text)) -> ask(u.original)
             external != null && m.intent == OUT_OF_SCOPE && m.confidence >= ACT -> ask(u.original)
-            m.intent == OUT_OF_SCOPE || m.intent !in IntentCatalog.ids || m.confidence < ASK -> if (external != null) {
-                state = DialogState.OfferingToAsk(u.original)
-                say(writer.offerToAsk(lang), listen = true)
-            } else {
+            isQuestion(u) && sure(m, u.text) -> ask(u.original)
+            isQuestion(u) && m.alternatives.none { (intent, score) -> intent !in QUESTIONS && score >= RIVAL } -> offerToAsk(u)
+            m.intent == OUT_OF_SCOPE || m.intent !in IntentCatalog.ids || m.confidence < ASK -> {
+                if (external != null) return offerToAsk(u)
                 state = DialogState.OfferingWebSearch(u.original)
                 say(writer.outOfScope(lang), listen = true)
             }
@@ -302,6 +320,11 @@ class CardoDialog(
             }
             else -> act(m, u.text)
         }
+    }
+
+    private fun offerToAsk(u: Utterance): Turn {
+        state = DialogState.OfferingToAsk(u.original)
+        return say(writer.offerToAsk(lang), listen = true)
     }
 
     private fun sure(m: Interpretation, text: String) = m.confidence >= ACT && builder.supported(m.intent, m.slots, text)
@@ -691,10 +714,15 @@ class CardoDialog(
     private companion object {
         const val ACT = 0.85f
         const val ASK = 0.50f
+
+        /** From here on another meaning is worth a question. */
+        const val RIVAL = 0.05f
         const val SURE_MATCH = 0.85f
         const val MAX_RETRIES = 1
 
         const val OUT_OF_SCOPE = "out_of_scope"
+        const val FACT = "knowledge.query"
+        const val WEB_SEARCH = "web.search"
         const val CANCEL = "cardo.cancel"
         const val REPEAT = "cardo.repeat"
         const val YES = "cardo.yes"
@@ -724,6 +752,11 @@ class CardoDialog(
             "999" to "nine nine nine, nine nine, nine ninety nine",
         ).flatMap { (digits, names) -> names.split(", ").map { it to digits } }.toMap()
         val PHONE_SETTINGS = Regex("""(?:open|abre|abreme|abrir)(?: the| los)? (settings|ajustes)""")
+        val QUESTIONS = setOf(FACT, WEB_SEARCH, OUT_OF_SCOPE)
+        val SEARCH = Regex("""\b(?:search|google|look up|look (?:it|this|that) up|find|web|internet|online|busca\w*|busques?|busqueda|googlea\w*|encuentra\w*|en linea)\b""")
+        private const val AN_ARTICLE = "(?:the|an|a|el|la|los|las|unos|unas|una|un) "
+        val ARTICLE = Regex("^$AN_ARTICLE")
+        val ABOUT = Regex("(?:(?:what|who) (?:is|are|was|were)|whats|whos|tell me about|define|(?:que|quien|quienes) (?:es|son|fue|fueron|era|eran)|hablame (?:del|de|sobre)) (?:$AN_ARTICLE)?(.+)")
         val DIALOG_WORDS = setOf(YES, NO, CANCEL, REPEAT)
         val SMALL_TALK = setOf(GREETING, THANKS, IDENTITY, HELP)
 

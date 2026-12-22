@@ -17,6 +17,15 @@ Only the user pays, with their own account. Cardo has no server, no shared key, 
 
 One account is connected at a time. The screen says who charges before the user connects it.
 
+## Which requests go to the AI
+
+- Commands stay on the phone, also in the middle of a conversation with the AI.
+- "What is a fjord", "the capital of France", the weather and exchange rates are answered as in "Online answers". If Wikipedia does not know, the question goes to the AI.
+- Other questions, such as "why do cats purr" or "what can I cook with eggs", go to the AI. Without an account Cardo would open them in the browser.
+- "Search the web for cheap flights" opens the browser, because it asks for a search.
+- When Cardo is not sure of having understood a question, it asks "Shall I ask your AI?" and sends nothing until the user says yes.
+- Once the AI has answered, the next questions of that conversation go to it too, until the panel closes.
+
 ## What is sent
 
 - The words of the request, as text. The audio stays on the phone.

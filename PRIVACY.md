@@ -36,7 +36,7 @@ This only happens in the mode "Your AI", after you connect an account of yours w
 
 Cardo sends:
 
-- the text of the request that it could not answer, and the conversation that is open in the panel
+- the text of the request that it could not answer, and the conversation that is open in the panel. That includes the questions that would otherwise open a search in your browser
 - its own instructions, your language, and the date and time of the phone
 - a picture of your screen, only when you ask about it, after you have seen the picture and tapped "Send it"
 - the source of a creation, when you ask to change it
