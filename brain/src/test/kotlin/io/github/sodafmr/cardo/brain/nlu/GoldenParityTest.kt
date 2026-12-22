@@ -17,13 +17,12 @@ import org.junit.jupiter.api.Test
 /**
  * Parity between this runtime and the Python training side, on the artifacts the training produces in `models/nlu/`
  * (found through the `cardo.models.nlu.dir` system property set in `brain/build.gradle.kts`, else
- * `../models/nlu`). Each test skips itself (`assumeTrue`) while its files are absent; P7 makes them present,
- * which makes the tests mandatory there. The golden formats are not fixed by P3 yet; this test reads:
+ * `../models/nlu`). Each test skips itself (`assumeTrue`) while its files are absent. It reads:
  *
  *  - `tokenizer-golden.tsv` (with `vocab.tsv`): one case per line, `normalized<TAB>space-separated ids`.
  *    The ids are the full 48 padded ids, or only the ids up to and including `</s>` (the rest must then be pads).
  *  - `model-golden.jsonl` (with `model.onnx`, `vocab.tsv`, `labels.json`): one JSON object per line,
- *    `{"text": "...", "intent": "call.contact", "confidence": 0.93}`; the text is interpreted exactly as given.
+ *    `{"normalized": "...", "intent": "call.contact", "confidence": 0.93}`; the text is interpreted exactly as given.
  *    Top-1 intent must be equal and the confidence within 1e-3. This also exercises [OrtIntentModel].
  */
 class GoldenParityTest {
@@ -69,7 +68,7 @@ class GoldenParityTest {
             assertTrue(cases.isNotEmpty(), "model-golden.jsonl has no cases")
             for ((n, line) in cases.withIndex()) {
                 val case = Json.parseToJsonElement(line).jsonObject
-                val text = case.getValue("text").jsonPrimitive.content
+                val text = case.getValue("normalized").jsonPrimitive.content
                 val r = understanding.interpret(text, Lang.EN)
                 assertEquals(case.getValue("intent").jsonPrimitive.content, r.intent, "line ${n + 1}: '$text'")
                 val confidence = case.getValue("confidence").jsonPrimitive.content.toFloat()
