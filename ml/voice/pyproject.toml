@@ -8,7 +8,9 @@ dependencies = [
     "numpy>=2.5.4",
     "phonemizer-fork>=3.3.2",
     "pyarrow>=26.0.0",
+    "pypinyin>=0.55.0",
     "scipy>=1.18.1",
+    "sentencepiece>=0.2.2",
     "sherpa-onnx==2.0.1",
     "soundfile>=0.14.0",
 ]

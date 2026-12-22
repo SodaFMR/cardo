@@ -18,7 +18,7 @@ Speakers. A "voice" is a TTS model/voice (`piper/<model>`, `kokoro/<name>`, `sup
 (voice, speaker id); a "speaker" in the manifests is a pair plus a fixed (pitch shift, base speed) variant:
 `<voice>[:<sid>]@p<pitch>s<speed>`. Where a language has fewer than `MIN_SPEAKERS` pairs (Spanish), several
 variants per pair make up the count; the true number of distinct pairs is recorded in `stats.json`.
-`HELD_BACK` voices are never used (the shipped voice is chosen from them in Task 5); drop clips of any other
+`HELD_BACK` voices are never used; drop clips of any other
 voice by `speaker` prefix, see `voice_of`.
 """
 from __future__ import annotations
@@ -57,12 +57,12 @@ NOISE_TYPES = ("babble", "tv", "pink", "brown", "cafe", "street", "car", "living
 PAUSES_MS = (0, 50, 100, 150, 200, 250, 300, 350, 400)
 CHUNK = 40
 
-# Pre-declared ship pool (ruling R2): the most natural-sounding single-speaker ship candidates per language
+# Pre-declared ship pool: the most natural-sounding single-speaker ship candidates per language
 # (judged from the voices' model cards and community listening notes, not from this bench). Fixtures never
-# use these. Task 5 picks the shipped voice; if it picks one outside this list, drop that voice's clips.
+# use these. If the shipped voice is outside this list, drop that voice's clips.
 HELD_BACK = (
     "kokoro/af_heart", "piper/en_GB-alba-medium", "piper/en_US-joe-medium",         # en
-    "kokoro/ef_dora", "piper/es_ES-davefx-medium", "piper/es_MX-voice-high",       # es
+    "kokoro/ef_dora", "piper/es_ES-davefx-medium",                                     # es
 )
 
 # Kokoro v1.0 (sherpa packaging) speaker ids; names from the model metadata. am_santa(19) is English.

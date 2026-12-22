@@ -332,17 +332,5 @@
     ],
     "size_bytes": 80318184,
     "note": "Piper es_ES, 2 speakers"
-  },
-  {
-    "name": "vits-piper-es_MX-voice-high",
-    "kind": "tts",
-    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-es_MX-voice-high.tar.bz2",
-    "sha256": "ec33fb689c248fe64810aab564cba97babf0f506672cfd404928d46e751a4721",
-    "license": "Apache-2.0",
-    "langs": [
-      "es"
-    ],
-    "size_bytes": 67207890,
-    "note": "Piper es_MX"
   }
 ]

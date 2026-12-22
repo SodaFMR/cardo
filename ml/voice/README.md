@@ -1,6 +1,6 @@
 # cardo-voice: voice bake-off bench
 
-Host-side Python tooling (not shipped) for P4: picking Cardo's wake word engine, speech recognizer and
+Host-side Python tooling (not shipped) for picking Cardo's wake word engine, speech recognizer and
 speech synthesizer, and generating the audio fixtures used to test `:voice`. CPU only.
 
 ```
@@ -21,7 +21,7 @@ computed from our own downloads; the three KWS ones also match the release's `ch
 
 - `cardo_voice/candidates.json`: every candidate `{name, kind, url, sha256, license, langs, size_bytes, note}`.
 - `data/commands/{en,es}.txt`: natural assistant commands, one per line, no wake word (later tasks prepend
-  "Cardo,", "Hey Cardo,", "Oye Cardo,"). They cover every domain of spec section 3 (calls, messages,
+  "Cardo,", "Hey Cardo,", "Oye Cardo,"). They cover every domain of the assistant (calls, messages,
   clock, reminders, notes, calendar, apps, device, settings panels, media, local answers, hand-offs,
   conversation). Spanish uses correct accents and the opening ¿ and ¡.
 - `data/hard_negatives.txt`: the spec's nine near-misses plus about 115 more phrases (EN and ES) that sound like
@@ -59,7 +59,6 @@ computed from our own downloads; the three KWS ones also match the release's `ch
 | `vits-piper-en_US-sam-medium` | tts | en | 67 MB | Apache-2.0 | Piper en_US |
 | `vits-piper-es_ES-davefx-medium` | tts | es | 67 MB | CC0-1.0 | Piper es_ES |
 | `vits-piper-es_ES-sharvard-medium` | tts | es | 80 MB | CC-BY-3.0 | Piper es_ES, 2 speakers |
-| `vits-piper-es_MX-voice-high` | tts | es | 67 MB | Apache-2.0 | Piper es_MX |
 
 Total download: 3.44 GB (28 candidates)
 
@@ -88,9 +87,9 @@ in `rhasspy/piper-voices`.
 | `vits-mimic3-es_ES-m-ailabs_low` | M-AILABS licence is not on the list; also a different, older stack |
 
 The public-domain ones (`es_MX-ald-medium`, `es_ES-carlfm-x_low`, the English public-domain voices) are the first
-to add back if the controller decides a public-domain dedication counts as eligible: it only needs a
+to add back if a public-domain dedication counts as eligible: it only needs a
 `candidates.json` entry. Eligible Spanish Piper voices in the sherpa release are therefore just
-`es_ES-davefx`, `es_ES-sharvard` (2 speakers) and `es_MX-voice`; that is only 4 distinct Spanish speakers.
+`es_ES-davefx` and `es_ES-sharvard` (2 speakers); that is only 3 distinct Spanish speakers.
 `rhasspy/piper-voices` also has `es_ES-mls_9972-low` and `es_ES-mls_10246-low` (CC BY 4.0, from MLS) which sherpa
 does not package; adding them needs a manual tokens.txt/metadata conversion (not done).
 
@@ -117,7 +116,7 @@ Also not included:
 2. Kokoro v1.0 in the sherpa packaging has only one Spanish voice.
 3. Whisper, Canary, Parakeet, FastConformer and KWS models load with 2.0.1; Whisper tiny int8 transcribed its sample wav.
 
-## Test fixtures (Task 2)
+## Test fixtures
 
 Everything lands in `out/fixtures/` (git-ignored; ~4.4 GB, plus ~0.13 GB noise in `out/noise/`). Fixed seeds, resumable.
 
@@ -182,12 +181,12 @@ Fixture-only voices (never in `candidates.json`; `cardo_voice/fixture_voices.jso
 | Piper es_MX-ald-medium (Unlicense) | fetched but **excluded**: Whisper-small mean WER 0.69 on four sentences (> 0.6 gate) |
 | rhasspy es_ES-mls_9972-low / mls_10246-low (CC BY 4.0) | tried and dropped: converted by hand for sherpa, mean WER about 1.9, unintelligible |
 
-Everything else used is a Task 1 candidate (Kokoro Apache-2.0, Piper libritts_r / vctk / aru CC BY 4.0, kathleen / reza_ibrahim
+Everything else used is a listed candidate (Kokoro Apache-2.0, Piper libritts_r / vctk / aru CC BY 4.0, kathleen / reza_ibrahim
 CC0, sam Apache-2.0, sharvard CC BY 3.0). libritts-high is skipped (same speakers as libritts_r).
 
 **Held-back ship pool** (`synth.HELD_BACK`; fixtures and noise never use these): EN `kokoro/af_heart`,
-`piper/en_GB-alba-medium`, `piper/en_US-joe-medium`; ES `kokoro/ef_dora`, `piper/es_ES-davefx-medium`,
-`piper/es_MX-voice-high`. Chosen from the model cards and community listening notes, not measured. If Task 5 ships a voice
+`piper/en_GB-alba-medium`, `piper/en_US-joe-medium`; ES `kokoro/ef_dora`, `piper/es_ES-davefx-medium`.
+Chosen from the model cards and community listening notes, not measured. If the shipped voice is
 outside this list, drop its clips with `voice_of(row["speaker"]) == <voice id>` (equivalently, the `speaker` string starts
 with the voice id: `kokoro/af_bella`, `piper/en_US-libritts_r-medium:`, ...).
 
@@ -200,3 +199,32 @@ mapped to Kokoro's set (`eɪ`->`A`, `aɪ`->`I`, `oʊ`->`O`, `aʊ`->`W`, `ɔɪ`->
 lexicon route silently skips unknown words. Supertonic takes plain text plus `extra={"lang": ...}`. `synth sanity` checks all of it:
 every EN voice scores mean WER <= 0.13 with Whisper small, ES voices 0.06-0.46.
 Whisper often hears a lone "Cardo" as "Carlos"/"Carto"; the wake phrase is a short, hard word for small TTS voices.
+
+## Wake-word bench
+
+Results and operating points: `docs/benchmarks/voice-bakeoff.md` (Wake section). Raw hits, transcripts and tables stay in
+`out/wake/` (git-ignored).
+
+```
+uv run python -m cardo_voice.bench_wake keywords                  # keyword files via sherpa-onnx text2token -> out/wake/kw/
+uv run python -m cardo_voice.bench_wake sweep --set posq --models giga-int8 es-int8 --kwsets K2 --boosts 1 \
+    --thresholds 0.05 0.15 0.3                                     # first stage; one cached hits file per config
+uv run python -m cardo_voice.bench_wake stage2 --asr whisper-small --set posq \
+    --configs 'giga-int8__K2__b1__t0.05+es-int8__K2__b1__t0.05'     # second stage (resumable transcript cache per ASR)
+uv run python -m cardo_voice.bench_wake report --pos-set posq --asr whisper-small --families 'giga-int8__K2__b1'
+uv run python -m cardo_voice.bench_wake analyze --pos-set posq --asr whisper-small --config <id>   # pre-roll, misspellings
+uv run python -m cardo_voice.bench_wake rtf --config <id>         # 1-thread RTF of KWS + silero VAD
+```
+
+- Config id `model__kwset__bBOOST__tTHRESHOLD`; `a+b` is two spotters side by side (union of hits). Keyword sets: `K1`
+  (`CARDO`), `K2` (+ `HEY CARDO`, `OYE CARDO`), `K3` (K2 + phonetic spellings), `S:<name>` (one spelling).
+- Sets: `pos` (positives minus degenerate wake renders < 0.25 s), `posq` / `pos16` (every 4th / 16th clip with all its SNR
+  copies), `corpus` (LibriSpeech + MLS), `synth` (hard negatives + wake-free commands).
+- `cardo_voice/normalize.py` and `wakecheck.py` mirror the Kotlin `TextNormalizer` and `WakeWord`; `tests/data/normalize.tsv`
+  is a verbatim copy of the `:brain` golden file. Add an ASR to `bench_wake.ASR_MODELS` and rerun `stage2` + `report`.
+- `es-int8` is the third-party Spanish KWS `jguerrisi/sherpa-onnx-kws-zipformer-es-3M-2026-08-08` (Hugging Face, Apache-2.0
+  on its card, trained on MLS Spanish train + Piper-synthesized keywords). It is loose files, so it is fetched by hand into
+  `out/models/sherpa-onnx-kws-zipformer-es-3M-2026-08-08/` (`curl -L .../resolve/main/<file>`) and checked against the sha256
+  values in `bench_wake.ESKWS_FILES`; it is not in `candidates.json`.
+- The separate `-mobile` gigaspeech archive does not run in sherpa-onnx 2.0.1 (static-shape Reshape error in
+  `/downsample`), so `giga-int8` (the int8 encoder + joiner shipped in the main archive) stands in for it.
