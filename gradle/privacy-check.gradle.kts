@@ -13,6 +13,9 @@
 //                             that stopped finding anything does not pass unnoticed.
 //  provePrivacyRules          the same for each way around the rules in gradle/privacy/fixtures.
 //
+// "Cardo" can show a page in one place: the box of the creations, package creations.box, which answers every request of
+// the page itself. Only that package may use the classes of the web engine, and only those in `typesOfBox`.
+//
 // It reads names: of classes, methods, native functions and the ones written in strings. Code that puts a name together
 // while it runs is out of reach of any such check. Against that, every library is pinned to a hash
 // (gradle/verification-metadata.xml), and "Cardo Offline" does not have the permission, whatever its code tries.
@@ -59,6 +62,27 @@ abstract class PrivacyRulesTask : DefaultTask() {
         // The compiler writes the name of a type into the message of a failed cast.
         types + types.mapNotNull(::forbiddenName).map { "the name $it" }
     }
+
+    /** The one package that may show a page, in the app that has the internet. The other app has no such package. */
+    @get:Internal
+    val boxPackage = "io/github/sodafmr/cardo/creations/box/"
+
+    /** What the box needs of the web engine, inner classes included. It holds nothing that downloads or keeps files. */
+    @get:Internal
+    val typesOfBox = listOf(
+        "ConsoleMessage", "CookieManager", "GeolocationPermissions", "JsPromptResult", "JsResult", "PermissionRequest",
+        "RenderProcessGoneDetail", "ServiceWorkerController", "ServiceWorkerWebSettings", "ValueCallback", "WebChromeClient", "WebMessage",
+        "WebMessagePort", "WebResourceRequest", "WebResourceResponse", "WebSettings", "WebView", "WebViewClient", "WebViewRenderProcess",
+    ).map { "android/webkit/$it" }.toSet()
+
+    /** Methods of the web engine that would open a second door between a page and Cardo, or let a page have an origin or a file. */
+    @get:Internal
+    val doorsOfPages = Regex(
+        "[^.]*\\.(addJavascriptInterface|loadData|loadDataWithBaseURL|postUrl|saveWebArchive|setDownloadListener|setAllowFileAccessFromFileURLs" +
+            "|setAllowUniversalAccessFromFileURLs)",
+    )
+
+    fun isForTheBox(className: String, what: String, offline: Boolean) = !offline && className.startsWith(boxPackage) && what.substringBefore('$') in typesOfBox
 
     @get:Internal
     val networkCalls = setOf("java/net/URL.openConnection", "java/net/URL.openStream", "java/net/URL.getContent")
@@ -178,7 +202,7 @@ abstract class PrivacyRulesTask : DefaultTask() {
         val found = references(classFile)
         return found.types.filter(::isForbidden) + found.calls.filter(::isForbiddenCall).map { it.substringBefore('(') } +
             found.texts.mapNotNull(::forbiddenName).map { "the name $it" } +
-            if (ours) (found.types + found.calls.map { it.substringBefore('(') }).filter(reflection::matches) else emptyList()
+            if (ours) (found.types + found.calls.map { it.substringBefore('(') }).filter { reflection.matches(it) || doorsOfPages.matches(it) } else emptyList()
     }
 
     fun fail(problems: List<String>) {
@@ -363,6 +387,7 @@ abstract class VerifyPrivacyTask : PrivacyRulesTask() {
             when {
                 allowed.any(hit.className::startsWith) -> true
                 hit.component == "project :net" && !offline.get() -> hit.what in typesOfNet || hit.what in networkCalls
+                hit.component == "app" -> isForTheBox(hit.className, hit.what, offline.get())
                 else -> false
             }
         }.map { "class: ${it.className} (${it.component}) uses ${it.what}" }.toMutableList()
@@ -421,6 +446,10 @@ abstract class VerifyPrivacyTask : PrivacyRulesTask() {
 abstract class VerifyApkPrivacyTask : PrivacyRulesTask() {
     @get:InputDirectory @get:PathSensitive(PathSensitivity.RELATIVE) abstract val apkDirectory: DirectoryProperty
 
+    /** Which class uses what is checked before packaging. In the finished app only the names are left, so this is the closed list of them. */
+    private fun isKnown(what: String) = !offline.get() &&
+        (what in typesOfNet || what == "java/net/URL.openConnection" || what.substringBefore('$') in typesOfBox || what == TABLE_OF_FILE_TYPES)
+
     private fun forbiddenInDex(dex: ByteArray): List<String> {
         val file = ByteBuffer.wrap(dex).order(ByteOrder.LITTLE_ENDIAN)
         fun string(index: Int): String {
@@ -460,8 +489,7 @@ abstract class VerifyApkPrivacyTask : PrivacyRulesTask() {
                 if (!dex && !library && !entry.name.startsWith("res/") && entry.name != "resources.arsc") continue
                 val bytes = zip.getInputStream(entry).readBytes()
                 if (dex) {
-                    forbiddenInDex(bytes).filterNot { !offline.get() && (it in typesOfNet || it == "java/net/URL.openConnection") }
-                        .forEach { problems += "dex: ${apk.name} uses $it" }
+                    forbiddenInDex(bytes).filterNot(::isKnown).forEach { problems += "dex: ${apk.name} uses $it" }
                 }
                 if (library) nativeProblem(entry.name, bytes)?.let(problems::add)
                 if (!library) foundHosts += hosts.filter { bytes.holds(it.toByteArray()) || bytes.holds(it.toByteArray(Charsets.UTF_16LE)) }
@@ -471,17 +499,38 @@ abstract class VerifyApkPrivacyTask : PrivacyRulesTask() {
         }
         fail(problems)
     }
+
+    private companion object {
+        /** androidx's FileProvider looks the type of a shared file up in it. */
+        const val TABLE_OF_FILE_TYPES = "android/webkit/MimeTypeMap"
+    }
 }
 
-/** Every class in gradle/privacy/fixtures is a way to the network that once passed, or could. Each must be found. */
+/**
+ * Every class in gradle/privacy/fixtures is a way to the network that once passed, or could. Each must be found, by the
+ * rules of both apps. The ones named `Allowed…` are what the box of the creations does: only the rules of the app that has
+ * creations let them pass, and only in that package.
+ */
 abstract class ProvePrivacyRulesTask : PrivacyRulesTask() {
     @get:InputFiles @get:PathSensitive(PathSensitivity.RELATIVE) abstract val fixtures: ConfigurableFileCollection
 
     @TaskAction
     fun verify() {
-        val classes = fixtures.asFileTree.files.filter { it.extension == "class" }
-        require(classes.size >= 9) { "only ${classes.size} fixtures were compiled" }
-        fail(classes.filter { findings(it.readBytes(), ours = true).isEmpty() }.map { "proof: ${it.name} passed" })
+        val classes = mutableMapOf<String, ByteArray>()
+        fixtures.asFileTree.visit { if (name.endsWith(".class")) classes[path.removeSuffix(".class")] = file.readBytes() }
+        require(classes.size >= 14) { "only ${classes.size} fixtures were compiled" }
+        val problems = mutableListOf<String>()
+        for ((name, bytes) in classes) {
+            val found = findings(bytes, ours = true)
+            val allowed = name.substringAfterLast('/').startsWith("Allowed")
+            if (found.isEmpty()) problems += "proof: $name passed"
+            val left = found.filterNot { isForTheBox(name, it, offline = false) }
+            if (allowed && left.isNotEmpty()) problems += "proof: $name is allowed and was refused for $left"
+            if (!allowed && left.isEmpty()) problems += "proof: $name passed with the rules of the box"
+            if (found.any { isForTheBox(name, it, offline = true) }) problems += "proof: $name passed in the app without creations"
+        }
+        require(classes.keys.any { it.substringAfterLast('/').startsWith("Allowed") }) { "no fixture shows what the box may do" }
+        fail(problems)
     }
 }
 
