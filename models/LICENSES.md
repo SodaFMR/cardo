@@ -6,7 +6,7 @@ show these credits, because most of the licences ask for it.
 | Files in `voice/src/main/assets/voice/` | What it is | Made by | Licence |
 |---|---|---|---|
 | `silero_vad.onnx` | Speech detection | [Silero](https://github.com/snakers4/silero-vad) | MIT |
-| `speaker.onnx` | Tells the enrolled voice from others: CAM++ trained on VoxCeleb | [3D-Speaker](https://github.com/modelscope/3D-Speaker) | Apache-2.0 |
+| `speaker.onnx` | Tells the enrolled voice from others: CAM++ trained on Mandarin and English speakers | [3D-Speaker](https://github.com/modelscope/3D-Speaker) | Apache-2.0 |
 | `en/words/` | English recognition: Parakeet TDT-CTC 110M, converted to int8 by sherpa-onnx | [NVIDIA](https://huggingface.co/nvidia/parakeet-tdt_ctc-110m) | CC BY 4.0 |
 | `es/words/` | Spanish recognition: FastConformer Hybrid Large, converted to int8 by sherpa-onnx | [NVIDIA](https://huggingface.co/nvidia/stt_es_fastconformer_hybrid_large_pc) | CC BY 4.0 |
 | `en/speech/` | English speech synthesis: Pocket TTS, [converted to ONNX](https://huggingface.co/rxdtech/pocket-tts-onnx) | [Kyutai](https://huggingface.co/kyutai/pocket-tts-without-voice-cloning) | CC BY 4.0 |

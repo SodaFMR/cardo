@@ -51,3 +51,30 @@ espeak-ng 1.52. Most of the others are foreign names, some of them changed on pu
 ### English
 
 Pending.
+
+## Owner voice
+
+100 people reading in English (LibriSpeech) and 72 in Spanish (Multilingual LibriSpeech). Each one enrols with five recordings, as in the
+app, and is compared with all the others. "Own voice rejected" is the share of the person's own trials that fail when one stranger in
+20, or one in 100, gets in.
+
+| Model | Licence | EN 1 s | EN 1 s, noise | EN 3 s | ES 1 s | ES 1 s, noise | ES 3 s | RTF |
+|---|---|---|---|---|---|---|---|---|
+| **CAM++ Mandarin and English (3D-Speaker)** | Apache-2.0 | 0.5 / 1.5 | 0.3 / 2.7 | 0.2 / 0.3 | 0.5 / 3.0 | 0.9 / 6.5 | 0.5 / 0.5 | 0.026 |
+| CAM++ VoxCeleb (3D-Speaker) | Apache-2.0 | 0.7 / 4.3 | 1.8 / 6.8 | 0.2 / 0.3 | 1.4 / 4.2 | 2.1 / 7.4 | 0.5 / 0.5 | 0.026 |
+| ResNet34-LM (WeSpeaker) | CC BY 4.0 | 0.7 / 3.2 | 1.2 / 5.7 | 0.5 / 1.2 | 1.2 / 4.2 | 1.6 / 7.4 | 0.5 / 0.5 | 0.061 |
+| CAM++-LM (WeSpeaker) | CC BY 4.0 | 2.2 / 5.3 | 2.3 / 8.7 | 0.2 / 1.2 | 1.4 / 5.8 | 1.6 / 8.8 | 0.5 / 1.4 | 0.022 |
+
+Each cell has the two rates in %, for one stranger in 20 and for one in 100. Noise is at 10 dB.
+
+Limits in the app, the same for both languages:
+
+| Setting | Speech | Limit | Strangers accepted, EN / ES | Own voice rejected, EN / ES | Own voice rejected with noise, EN / ES |
+|---|---|---|---|---|---|
+| Normal | Phrase only (1 s) | 0.27 | 1.8 % / 4.5 % | 1.0 % / 0.7 % | 2.2 % / 1.4 % |
+| Normal | Phrase and command (3 s) | 0.34 | 1.3 % / 4.7 % | 0.3 % / 0.5 % | 0.5 % / 0.5 % |
+| Strict | Phrase only (1 s) | 0.34 | 0.3 % / 0.7 % | 5.0 % / 4.2 % | 10.2 % / 8.1 % |
+| Strict | Phrase and command (3 s) | 0.42 | 0.2 % / 0.8 % | 1.3 % / 0.5 % | 1.8 % / 0.9 % |
+
+These are readings at home, and enrolment and test often share the microphone, so a phone across the room will do worse. The strangers
+are men and women mixed. A relative with a similar voice gets in more often than these numbers say.

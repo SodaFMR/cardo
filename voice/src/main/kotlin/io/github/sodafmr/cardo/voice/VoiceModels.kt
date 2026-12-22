@@ -79,7 +79,7 @@ class VoiceModels(context: Context, val language: VoiceLanguage) : ListeningEngi
         private const val ROOT = "voice"
 
         /** Changes with the file `speaker.onnx`, because a stored voice is only valid for the model that made it. */
-        const val SPEAKER_MODEL = "campplus-voxceleb-1"
+        const val SPEAKER_MODEL = "campplus-zh-en-1"
 
         private val PHRASE_LIMITS = mapOf(
             VoiceLanguage.EN to limits(low = 0.8f to 0.98f, normal = 0.5f to 0.95f, high = 0.3f to 0.9f),

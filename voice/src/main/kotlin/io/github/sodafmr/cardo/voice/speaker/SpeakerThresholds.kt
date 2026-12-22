@@ -10,11 +10,11 @@ internal class SpeakerThresholds private constructor(
     val sentence: Float,
 ) {
     companion object {
-        private val normal = SpeakerThresholds(wake = 0.25f, phrase = 0.40f, sentence = 0.45f)
-        private val strict = SpeakerThresholds(wake = 0.30f, phrase = 0.50f, sentence = 0.55f)
+        private val normal = SpeakerThresholds(wake = 0.20f, phrase = 0.27f, sentence = 0.34f)
+        private val strict = SpeakerThresholds(wake = 0.24f, phrase = 0.34f, sentence = 0.42f)
 
         /** Two phrases of one person during enrolment. */
-        const val enrollment = 0.45f
+        const val enrollment = 0.35f
 
         fun of(strictness: Strictness) = when (strictness) {
             Strictness.NORMAL -> normal
