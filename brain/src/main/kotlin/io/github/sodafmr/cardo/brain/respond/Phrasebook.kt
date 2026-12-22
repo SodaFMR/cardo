@@ -17,7 +17,7 @@ object Phrasebook {
         es[key] = spanish
     }
 
-    private val placeholder = Regex("""(?:\b(a|de) )?\{(\d)}""")
+    private val placeholder = Regex("""(?:\b(a|de) )?\{(\d)\}""")
 
     private fun table(lang: Lang) = if (lang == Lang.EN) en else es
 

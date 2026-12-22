@@ -48,7 +48,7 @@ class CardoDialogTest {
     private fun reply(response: io.github.sodafmr.cardo.brain.schema.Response, listen: Boolean) = Turn.Reply(response, listen)
 
     /** An answer that leaves the short listening window open. */
-    private fun followUp(response: io.github.sodafmr.cardo.brain.schema.Response) = Turn.Reply(response, listen = true, followUp = true)
+    private fun followUp(response: io.github.sodafmr.cardo.brain.schema.Response, canUndo: Boolean = false) = Turn.Reply(response, listen = true, followUp = true, canUndo = canUndo)
 
     private fun run(command: Command, chosen: Choice? = null, confirmed: Boolean = false) = Turn.Run(command, chosen, confirmed)
 
@@ -63,7 +63,7 @@ class CardoDialogTest {
         val d = dialog(lang = Lang.ES)
         assertEquals(run(SetTimer(minutes(10), null)), d.onUtterance("pon un temporizador de diez minutos"))
         val outcome = timerSet(minutes(10), null)
-        assertEquals(followUp(expect.done(outcome, Lang.ES)), d.onResult(ActionResult.Done(outcome)))
+        assertEquals(followUp(expect.done(outcome, Lang.ES), canUndo = true), d.onResult(ActionResult.Done(outcome)))
     }
 
     @Test
@@ -97,7 +97,7 @@ class CardoDialogTest {
         assertEquals(run(SetTimer(minutes(5), null)), d.onUtterance("set a timer for 5 minutes"))
         // The old question is gone: the timer's result is answered normally.
         val outcome = timerSet(minutes(5), null)
-        assertEquals(followUp(expect.done(outcome, Lang.EN)), d.onResult(ActionResult.Done(outcome)))
+        assertEquals(followUp(expect.done(outcome, Lang.EN), canUndo = true), d.onResult(ActionResult.Done(outcome)))
     }
 
     @Test

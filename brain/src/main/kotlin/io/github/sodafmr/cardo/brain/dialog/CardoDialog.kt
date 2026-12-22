@@ -89,6 +89,8 @@ class CardoDialog(
 
     override fun onUiAction(action: UiAction): Turn = guarded { uiAction(action) }
 
+    override fun onUndo(): Turn = guarded { (state as? DialogState.FollowUp)?.undo?.let(::undo) ?: Turn.Close }
+
     override fun onResult(result: ActionResult): Turn = guarded { result(result) }
 
     /**
@@ -191,7 +193,7 @@ class CardoDialog(
         return when {
             words in AGAIN_WORDS && same is Joke -> tellJoke()
             words in AGAIN_WORDS && same is PickRandom -> run(same)
-            u.says(CANCEL) && s.undo != null && UNDO.containsMatchIn(words) -> run(s.undo.command, s.undo.chosen, confirmed = true)
+            u.says(CANCEL) && s.undo != null && UNDO.containsMatchIn(words) -> undo(s.undo)
             u.says(CANCEL) && ONLY_UNDO.containsMatchIn(words) -> fresh(u)
             u.says(CANCEL, YES, NO) -> end()
             else -> next(same, u.text)?.let { run(it) } ?: if (u.meaning.confidence >= ACT && u.meaning.intent != OUT_OF_SCOPE) fresh(u) else end()
@@ -529,16 +531,18 @@ class CardoDialog(
         return Turn.Run(toRun, chosen, confirmed, consent)
     }
 
-    private fun say(response: Response, listen: Boolean, followUp: Boolean = false): Turn.Reply {
+    private fun say(response: Response, listen: Boolean, followUp: Boolean = false, canUndo: Boolean = false): Turn.Reply {
         misses = 0
-        return Turn.Reply(response, listen, followUp).also { lastReply = it }
+        return Turn.Reply(response, listen, followUp, canUndo).also { lastReply = it }
     }
 
     /** Says [response] to [command] and keeps listening for a moment. */
     private fun answer(response: Response, command: Command, undo: Turn.Run? = null): Turn {
         state = DialogState.FollowUp(command, undo)
-        return say(response, listen = true, followUp = true)
+        return say(response, listen = true, followUp = true, canUndo = undo != null)
     }
+
+    private fun undo(creation: Turn.Run) = run(creation.command, creation.chosen, confirmed = true)
 
     private fun tellJoke() = answer(writer.canned(Joke, lang), Joke)
 

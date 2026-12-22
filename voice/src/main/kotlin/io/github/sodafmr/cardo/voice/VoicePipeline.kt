@@ -1,6 +1,7 @@
 package io.github.sodafmr.cardo.voice
 
 import io.github.sodafmr.cardo.voice.audio.AudioSource
+import java.time.Duration
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -58,8 +59,11 @@ interface VoicePipeline {
      */
     fun start(source: AudioSource)
 
-    /** Hears a command without the wake phrase, for the assistant gesture, the car button and follow-up questions. */
-    fun captureNow()
+    /**
+     * Hears a command without the wake phrase, for the assistant gesture, the car button and follow-up questions. Without a
+     * word in [wait] it ends with [VoiceEvent.NoSpeech].
+     */
+    fun captureNow(wait: Duration = Duration.ofSeconds(4))
 
     /** Ignores the audio, for example while Cardo speaks. The recorder stays open; [stop] is the one that frees the microphone. */
     fun pause()

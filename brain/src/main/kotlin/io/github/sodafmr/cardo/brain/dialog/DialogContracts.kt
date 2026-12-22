@@ -28,8 +28,9 @@ sealed interface Turn {
     /**
      * [listen] = keep the microphone open for the next words, without a wake word. With [followUp] nothing was asked:
      * the window is short ([FOLLOW_UP_WINDOW]), has no prompt, and silence (an empty utterance) closes the session.
+     * [canUndo] = something was just created, and [DialogManager.onUndo] deletes it.
      */
-    data class Reply(val response: Response, val listen: Boolean, val followUp: Boolean = false) : Turn
+    data class Reply(val response: Response, val listen: Boolean, val followUp: Boolean = false, val canUndo: Boolean = false) : Turn
 
     data object Close : Turn
 }
@@ -43,6 +44,9 @@ interface DialogManager {
     fun onUtterance(text: String): Turn
 
     fun onUiAction(action: UiAction): Turn
+
+    /** The undo button of an answer with [Turn.Reply.canUndo]. */
+    fun onUndo(): Turn
 
     fun onResult(result: ActionResult): Turn
 }

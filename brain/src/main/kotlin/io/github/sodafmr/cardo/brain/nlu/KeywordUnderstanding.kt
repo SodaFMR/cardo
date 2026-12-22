@@ -160,7 +160,7 @@ internal class KeywordRule(val intent: String, val whole: Pattern, val word: Pat
 
 internal object KeywordRules {
     private val groupName = Regex("""\(\?<([a-zA-Z][a-zA-Z0-9]*)>""")
-    private val macroRef = Regex("""\{@([a-zA-Z0-9_]+)}""")
+    private val macroRef = Regex("""\{@([a-zA-Z0-9_]+)\}""")
     private val slotByGroup: Map<String, String> = IntentCatalog.slotTypes.associateBy { it.replace("_", "") }
 
     /** Loads and validates `keywords/<lang>.tsv`; a malformed file is a programming error and throws here. */

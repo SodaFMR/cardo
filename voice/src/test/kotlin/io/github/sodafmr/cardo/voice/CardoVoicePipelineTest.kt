@@ -9,6 +9,7 @@ import io.github.sodafmr.cardo.voice.engine.Sensitivity
 import io.github.sodafmr.cardo.voice.engine.SpeechRecognizer
 import io.github.sodafmr.cardo.voice.engine.WakeHit
 import io.github.sodafmr.cardo.voice.engine.WakeWordDetector
+import java.time.Duration
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
@@ -204,6 +205,18 @@ class CardoVoicePipelineTest {
         run.pipeline.captureNow()
         runCurrent()
         assertEquals(VoiceEvent.NoSpeech, run.results.single())
+    }
+
+    @Test
+    fun `it waits for the first word as long as it is told`() = runTest {
+        for ((wait, expected) in listOf(2L to VoiceEvent.NoSpeech, 7L to VoiceEvent.Transcribed::class)) {
+            val run = Run(this, Script(0f to 5.0, TIMER to 1.0, 0f to 1.0))
+            run.pipeline.start(run.script)
+            run.pipeline.captureNow(Duration.ofSeconds(wait))
+            runCurrent()
+            val result = run.results.single()
+            assertTrue("$wait: $result", result == expected || result::class == expected)
+        }
     }
 
     @Test

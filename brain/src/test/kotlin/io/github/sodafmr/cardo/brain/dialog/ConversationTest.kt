@@ -178,6 +178,13 @@ class ConversationTest {
         )
         for ((request, outcome, undo) in cases) for (words in listOf("undo that", "cancel that")) assertEquals(undo, answered(request, outcome).first.onUtterance(words), "$request, $words")
         assertEquals(cases[0].third, answered("pon una alarma a las 7", alarm, Lang.ES).first.onUtterance("deshazlo"))
+        // The button on the answer does the same.
+        for ((request, outcome, undo) in cases) {
+            val (d, reply) = answered(request, outcome)
+            assertTrue(reply.canUndo, request)
+            assertEquals(undo, d.onUndo(), request)
+        }
+        assertEquals(Turn.Close, dialog().onUndo())
     }
 
     @Test

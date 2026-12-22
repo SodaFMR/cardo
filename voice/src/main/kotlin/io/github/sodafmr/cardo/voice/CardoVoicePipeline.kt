@@ -9,6 +9,7 @@ import io.github.sodafmr.cardo.voice.audio.levelOf
 import io.github.sodafmr.cardo.voice.engine.EndpointDetector
 import io.github.sodafmr.cardo.voice.engine.SpeechRecognizer
 import io.github.sodafmr.cardo.voice.engine.WakeWordDetector
+import java.time.Duration
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.channels.Channel
@@ -71,7 +72,7 @@ class CardoVoicePipeline(
     private var capture: Capture? = null
 
     /** One utterance being heard. [shown] is false while a doubtful wake hit waits for its words. */
-    private class Capture(var words: SpeechRecognizer.Utterance, var expectsPhrase: Boolean, var shown: Boolean, val speech: SpeechLog?) {
+    private class Capture(var words: SpeechRecognizer.Utterance, var expectsPhrase: Boolean, var shown: Boolean, val speech: SpeechLog?, val wait: Int) {
         val afterWake = expectsPhrase
         var total = 0
         var silence = 0
@@ -116,10 +117,10 @@ class CardoVoicePipeline(
         forget()
     }
 
-    override fun captureNow() = post {
+    override fun captureNow(wait: Duration) = post {
         if (source == null || (broken && !open())) return@post
         dropCapture()
-        begin(expectsPhrase = false, shown = true, seed = null)
+        begin(expectsPhrase = false, shown = true, seed = null, wait = (wait.toMillis() * SAMPLE_RATE / 1000).toInt())
     }
 
     override fun pause() = post {
@@ -232,11 +233,11 @@ class CardoVoicePipeline(
         begin(expectsPhrase = true, shown = hit.certain, seed = ring.last(PRE_ROLL))
     }
 
-    private fun begin(expectsPhrase: Boolean, shown: Boolean, seed: FloatArray?) {
+    private fun begin(expectsPhrase: Boolean, shown: Boolean, seed: FloatArray?, wait: Int = SPEECH_WAIT) {
         engines.endpoint.reset()
         val words = engines.recognizer.open()
         if (seed != null) words.accept(seed, seed.size)
-        capture = Capture(words, expectsPhrase, shown = false, speech = seed?.takeIf { voiceCheck != null }?.let(::SpeechLog))
+        capture = Capture(words, expectsPhrase, shown = false, speech = seed?.takeIf { voiceCheck != null }?.let(::SpeechLog), wait)
             .also { if (shown) show(it) }
         ring.clear()
     }
@@ -269,7 +270,7 @@ class CardoVoicePipeline(
         val tooLong = c.total - (if (c.partial.isEmpty()) 0 else c.firstSpeech) >= LONGEST_COMMAND
         if (tooLong || (c.silence >= END_SILENCE && (c.firstSpeech >= 0 || c.afterWake && c.expectsPhrase))) {
             end(c, cut = tooLong)
-        } else if (c.silence >= SPEECH_WAIT) {
+        } else if (c.silence >= c.wait) {
             end(c, cut = true)
         }
     }
@@ -297,7 +298,7 @@ class CardoVoicePipeline(
             text == null -> conclude(VoiceEvent.Dismissed(Reason.NO_WAKE_PHRASE))
             c.speech != null && check != null && !check.atEnd(c.speech.audio()) -> conclude(VoiceEvent.Dismissed(Reason.OTHER_VOICE))
             text.isNotBlank() -> conclude(VoiceEvent.Transcribed(text, c.afterWake, c.total * 1000L / SAMPLE_RATE))
-            cut || c.silence >= SPEECH_WAIT -> conclude(VoiceEvent.NoSpeech)
+            cut || c.silence >= c.wait -> conclude(VoiceEvent.NoSpeech)
             else -> {
                 c.words.close()
                 c.words = engines.recognizer.open()

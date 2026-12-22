@@ -45,8 +45,19 @@ class SpeakingVoice(private val dispatcher: CoroutineDispatcher, private val loa
     private val busy = Mutex()
     private var model: VoiceModel? = null
 
+    @Volatile
+    private var unloading = false
+
     /** Loads the model, so that the first words come sooner. */
-    suspend fun prepare() = busy.withLock { withContext(dispatcher) { ready() } }
+    suspend fun prepare() = alone { withContext(dispatcher) { ready() } }
+
+    /** The model is used by one caller at a time. [unload] during [work] happens right after it. */
+    private suspend fun <T> alone(work: suspend () -> T): T =
+        try {
+            busy.withLock { work() }
+        } finally {
+            if (unloading) unload()
+        }
 
     private fun ready() = model ?: load().also { model = it }
 
@@ -56,8 +67,8 @@ class SpeakingVoice(private val dispatcher: CoroutineDispatcher, private val loa
             silence()
             ++turn
         }
-        busy.withLock {
-            if (mine != synchronized(turnLock) { turn }) return
+        alone {
+            if (mine != synchronized(turnLock) { turn }) return@alone
             try {
                 coroutineScope { play(text, mine) }
             } finally {
@@ -153,8 +164,10 @@ class SpeakingVoice(private val dispatcher: CoroutineDispatcher, private val loa
 
     override fun unload() {
         stop()
+        unloading = true
         if (busy.tryLock()) {
             try {
+                unloading = false
                 model?.close()
                 model = null
             } finally {
