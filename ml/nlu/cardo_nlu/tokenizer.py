@@ -38,13 +38,13 @@ spaces and no leading/trailing space; the trimmed model uses an *identity* norma
    ``cand > best[e]`` (strictly greater: on exact ties the earlier-found candidate stays).
    After the pieces starting at ``b``: if no piece equals the single code point ``s[b]``, an
    ``<unk>`` candidate ``best[b] + unkScore`` for ``e = b + 1`` follows the same rule.
-5. Backtrack from the end. Every unknown code point is its own ``<unk>`` (id 3) — sentencepiece
-   merges a run of unknowns into one ``<unk>``; ``encode`` splits it back per code point.
+5. Backtrack from the end. Consecutive ``<unk>`` pieces (id 3) of the chosen path merge into one, as
+   sentencepiece does.
 6. Output ids: ``<s>`` (1) + the first 46 pieces + ``</s>`` (2), padded with ``<pad>`` (0) to 48;
    ``mask`` is 1 for ``<s>``, the pieces and ``</s>``, 0 for padding.
 7. ``offsets`` (48 entries, aligned with ids): ``None`` for specials and padding; otherwise the
    half-open range ``(start, end)`` in ``normalized`` covered by the piece *without* its leading
-   ``▁`` (so ``normalized[start:end] == piece.lstrip("▁")``; ``<unk>`` covers its one code point;
+   ``▁`` (so ``normalized[start:end] == piece.lstrip("▁")``; ``<unk>`` covers its whole run;
    a lone ``▁`` piece is the empty range at the following character). Python indices are code
    points; Kotlin uses its own ``String`` indices (``IntRange`` is inclusive: ``start..end-1``).
 
@@ -244,9 +244,9 @@ class TrimmedTokenizer:
         pos = 0  # code-point position in the escaped string "▁" + normalized; normalized index = pos - 1
         for p in self.sp.encode(normalized, return_type="proto").pieces:
             if p.id == UNK_ID:
-                for _ in p.surface:  # sentencepiece merges a run of unknowns; one <unk> per code point
-                    out.append((UNK_ID, pos - 1, pos))
-                    pos += 1
+                end = pos + len(p.surface)  # one <unk> for a run of unknown characters
+                out.append((UNK_ID, pos - 1, end - 1))
+                pos = end
                 continue
             piece = self.pieces[p.id]
             lead = len(piece) - len(piece.lstrip(SPACE))

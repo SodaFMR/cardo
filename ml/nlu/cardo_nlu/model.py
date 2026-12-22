@@ -22,7 +22,7 @@ from torch import nn
 from transformers import BertConfig, BertModel
 
 from cardo_nlu.catalog import Catalog
-from cardo_nlu.tokenizer import BASE_MODELS, PAD_ID, SPACE, SPECIALS, TrimmedTokenizer
+from cardo_nlu.tokenizer import BASE_MODELS, BOS_ID, EOS_ID, PAD_ID, SPACE, TrimmedTokenizer
 
 SLOT_IGNORE = -100  # specials, padding, truncated pieces and all but the first piece of a word
 HEAD_DROPOUT = 0.1
@@ -30,8 +30,9 @@ NEVER = -1e4  # logit of a tag that cannot occur
 
 
 def starts_word(pieces: Sequence[str]) -> list[bool]:
-    """Per vocabulary id: whether the piece begins a word (the specials stand on their own)."""
-    return [i < len(SPECIALS) or p.startswith(SPACE) for i, p in enumerate(pieces)]
+    """Per vocabulary id: whether the piece begins a word. The specials stand on their own, except ``<unk>``: it
+    always follows the ``▁`` that opens its word."""
+    return [i in (PAD_ID, BOS_ID, EOS_ID) or p.startswith(SPACE) for i, p in enumerate(pieces)]
 
 
 @dataclass(frozen=True)
@@ -92,7 +93,7 @@ class NluModel(nn.Module):
         starts = [True] * config.vocab_size if word_start is None else list(word_start)
         begin = [i for i, tag in enumerate(labels.slots) if tag.startswith("B-")]
         inside = [labels.slots.index("I-" + labels.slots[i][2:]) for i in begin]
-        self.register_buffer("word_start", torch.tensor(starts, dtype=torch.long))
+        self.register_buffer("word_start", torch.tensor(starts, dtype=torch.long), persistent=False)
         self.register_buffer("begin_tags", torch.tensor(begin), persistent=False)
         self.register_buffer("inside_tags", torch.tensor(inside), persistent=False)
 

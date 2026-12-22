@@ -67,7 +67,8 @@ class ReferenceViterbi:
         e = n
         while e > 0:
             b, piece_id = back[e]
-            ids.append(piece_id)
+            if piece_id != UNK_ID or not ids or ids[-1] != UNK_ID:  # a run of unknowns is one <unk>
+                ids.append(piece_id)
             e = b
         return ids[::-1]
 
@@ -142,12 +143,10 @@ def test_empty_input_has_no_pieces(tiny):
     assert tiny.encode("").ids == [1, 2] + [0] * 46
 
 
-def test_each_unknown_code_point_is_its_own_unk(tiny):
-    # sentencepiece merges the run "你你𠀀" into one <unk>; encode splits it per code point.
-    assert tiny.sp.encode("你你𠀀").count(UNK_ID) == 1
+def test_a_run_of_unknown_characters_is_one_unk(tiny):
     pieces = tiny.tokenize("你你𠀀 hola")
-    assert [i for i, _, _ in pieces[:4]] == [tiny.pieces.index("▁"), UNK_ID, UNK_ID, UNK_ID]
-    assert [(s, e) for _, s, e in pieces[1:4]] == [(0, 1), (1, 2), (2, 3)]
+    assert [i for i, _, _ in pieces] == [tiny.pieces.index("▁"), UNK_ID, tiny.pieces.index("▁hola")]
+    assert [(s, e) for _, s, e in pieces[1:]] == [(0, 3), (4, 8)]
 
 
 @pytest.mark.parametrize("text", ["hola de la", "ñaña 12:12 1%", "你 hola", "ab ab", "s", "hola你a", "𠀀 dé"])
@@ -157,7 +156,7 @@ def test_offsets_slice_back_to_the_piece_text(tiny, text):
         if i < 4 and i != UNK_ID:
             assert off is None
         elif i == UNK_ID:
-            assert off[1] - off[0] == 1 and text[off[0]] not in "".join(tiny.pieces[4:])
+            assert off[1] > off[0] and not set(text[off[0] : off[1]]) & set("".join(tiny.pieces[4:]))
         else:
             assert text[off[0] : off[1]] == tiny.pieces[i].lstrip("▁")
 

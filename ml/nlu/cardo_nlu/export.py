@@ -28,7 +28,7 @@ import torch
 
 from cardo_nlu.catalog import find_repo_root, load_catalog
 from cardo_nlu.evaluate import INFO_FILE, INPUT_NAMES, OUTPUT_NAMES, OnnxNlu, make_session, read_vocab_tokenizer
-from cardo_nlu.model import Labels, NluModel
+from cardo_nlu.model import Labels, NluModel, starts_word
 from cardo_nlu.normalize import normalize
 from cardo_nlu.tokenizer import BASE_MODELS, MAX_TOKENS, TrimmedTokenizer, heldout_texts
 from cardo_nlu.train import MAX_THREADS
@@ -141,10 +141,11 @@ def load_run(run_dir: Path, checkpoint: str = "best.pt") -> tuple[NluModel, dict
     run_dir = Path(run_dir)
     meta = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
     labels = Labels.from_json((run_dir / "labels.json").read_text(encoding="utf-8"))
-    model = NluModel(meta["encoder_config"], labels)
+    tok = TrimmedTokenizer(run_dir / "tok")
+    model = NluModel(meta["encoder_config"], labels, starts_word(tok.pieces))
     state = torch.load(run_dir / checkpoint, map_location="cpu", weights_only=True)
     model.load_state_dict(state)
-    return model.eval(), meta, labels, TrimmedTokenizer(run_dir / "tok")
+    return model.eval(), meta, labels, tok
 
 
 def export_model(

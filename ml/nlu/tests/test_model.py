@@ -47,7 +47,7 @@ def test_padding_does_not_change_the_prediction(labels: Labels) -> None:
 
 def test_first_piece_labels_the_whole_word(labels: Labels) -> None:
     pieces = [*SPECIALS, "▁pon", "▁7", ":", "30", "▁", "x"]
-    assert starts_word(pieces) == [True] * 6 + [False, False, True, False]
+    assert starts_word(pieces) == [True] * 3 + [False] + [True] * 2 + [False, False, True, False]
     model = NluModel(tiny_encoder_config(vocab_size=len(pieces)), labels, starts_word(pieces)).eval()
     ids = torch.tensor([[1, 4, 5, 6, 7, 8, 9, 2, 0]])  # <s> ▁pon ▁7 : 30 ▁ x </s> <pad>
     sid = labels.slots.index
