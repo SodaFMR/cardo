@@ -39,10 +39,11 @@ PHRASE_SPELLINGS = {
 ACCENTED = "Jei Cardo"
 BARE_SPELLINGS = ["Cardo", "Cardo!", "Cardo?"]
 POCKET = {"en": "pocket-english_2026-10", "es": "pocket-spanish"}
+THREADS = 3
 LIBRITTS = "piper/en_US-libritts_r-medium"
 VCTK = "piper/en_GB-vctk-medium"
 COUNTS = {  # clips per voice: phrase, phrase + command, bare, bare + command, near misses
-    "pocket": (4, 3, 1, 1, 7), "piper": (3, 2, 1, 1, 4), "kokoro": (10, 8, 3, 3, 12), "heldout": (0, 1, 0, 0, 0),
+    "pocket": (3, 3, 1, 1, 4), "piper": (3, 2, 1, 1, 4), "kokoro": (10, 8, 3, 3, 12), "heldout": (0, 1, 0, 0, 0),
 }
 
 
@@ -103,13 +104,13 @@ def run(part: int, parts: int) -> None:
     todo = [j for i, j in enumerate(jobs()) if i % parts == part and not (SPEECH / f"{j[0]}.npz").exists()]
     todo.sort(key=lambda j: (j[1], j[2]))          # one model at a time
     voices = synth.build_voices()
-    classic, pocket, pocket_lang = synth.Synth(voices), None, None
+    classic, pocket, pocket_lang = synth.Synth(voices, threads=THREADS), None, None
     for n, (name, engine, lang, who) in enumerate(todo, 1):
         rng = np.random.default_rng(synth.seed_for("wake", name))
         lines = script(lang, COUNTS[engine], rng)
         if engine == "pocket":
             if pocket_lang != lang:
-                pocket, pocket_lang = PocketTts(OUT_DIR / "models" / POCKET[lang], seed=part), lang
+                pocket, pocket_lang = PocketTts(OUT_DIR / "models" / POCKET[lang], threads=THREADS, seed=part), lang
             state = pocket.voice(reference(who))
             clips = [synth.trim_silence(synth._resample(pocket.say(text, state), pocket.sample_rate, 0.0)) for _, text in lines]
         else:

@@ -62,52 +62,64 @@ def noise_track(kind: str, rng: np.random.Generator, n: int) -> np.ndarray:
     return np.resize(x[i:], n)
 
 
-def main(langs: list[str]) -> None:
-    rng = np.random.default_rng(7)
+def commands(lang: str, rng: np.random.Generator) -> dict:
     rows = [json.loads(x) for x in open(FIX / "negatives.jsonl", encoding="utf-8")]
+    rs = [r for r in rows if r["kind"] == "command" and r["lang"] == lang and r["snr"] is None]
+    clean = [sf.read(FIX / r["path"], dtype="float32")[0] for r in rs]
+    texts = [r["text"] for r in rs]
+    kinds = ("cafe", "street", "living", "babble", "tv")
+    return {"commands": (clean, texts),
+            "noisy": ([mix(c, noise_track(kinds[i % 5], rng, len(c)), 10) for i, c in enumerate(clean)], texts),
+            "car": ([hands_free(mix(c, noise_track("car", rng, len(c)), 10)) for c in clean], texts)}
+
+
+def names(lang: str, rng: np.random.Generator) -> dict:
     tts = synth.Synth(synth.build_voices())
+    lines = [x.split("|")[1] for x in synth.read_lines(synth.DATA / "names.txt") if x.startswith(lang + "|")]
+    spk = synth.make_variants(synth.pairs_for(lang, tts.voices))
+    who = [spk[i] for i in rng.permutation(len(spk))]
+    todo = sorted(enumerate((t, k) for t in lines for k in range(4)), key=lambda j: who[j[0] % len(who)].key)
+    done = [(i, t, np.pad(synth.set_level(tts.render(who[i % len(who)], t, who[i % len(who)].speed), rng), (SR // 4, SR // 4)))
+            for i, (t, _) in todo]
+    done.sort(key=lambda d: d[0])
+    return {"names": ([x for _, _, x in done], [t for _, t, _ in done])}
+
+
+def phone(lang: str, rng: np.random.Generator) -> dict:
+    import pyarrow.parquet as pq
+
+    recs = pq.read_table(DL / f"minds14-{MINDS[lang]}.parquet").to_pylist()
+    clips, said = [], []
+    for i in rng.permutation(len(recs)):
+        x, sr = sf.read(io.BytesIO(recs[i]["audio"]["bytes"]), dtype="float32")
+        if 1.5 <= len(x) / sr <= 10 and len(recs[i]["transcription"].split()) >= 3:
+            clips.append(resample_poly(x, SR // sr, 1).astype(np.float32))
+            said.append(recs[i]["transcription"])
+        if len(clips) == PHONE_CLIPS:
+            break
+    return {"phone": (clips, said)}
+
+
+def read(lang: str, rng: np.random.Generator) -> dict:
+    table = {c[1]: c[2] for c in (ln.split("\t") for ln in open(DL / f"fleurs-{FLEURS[lang]}-dev.tsv", encoding="utf-8"))}
+    clips, said = [], []
+    with tarfile.open(DL / f"fleurs-{FLEURS[lang]}-dev.tar.gz") as tf:
+        for m in tf:
+            key = m.name.rsplit("/", 1)[-1]
+            if key in table and len(clips) < READ_CLIPS:
+                x, _ = sf.read(io.BytesIO(tf.extractfile(m).read()), dtype="float32")
+                if len(x) / SR <= 15:
+                    clips.append(x)
+                    said.append(table[key])
+    return {"read": (clips, said)}
+
+
+def main(langs: list[str]) -> None:
     for lang in langs:
-        rs = [r for r in rows if r["kind"] == "command" and r["lang"] == lang and r["snr"] is None]
-        clean = [sf.read(FIX / r["path"], dtype="float32")[0] for r in rs]
-        texts = [r["text"] for r in rs]
-        save(f"{lang}-commands", clean, texts)
-        kinds = ("cafe", "street", "living", "babble", "tv")
-        save(f"{lang}-noisy", [mix(c, noise_track(kinds[i % 5], rng, len(c)), 10) for i, c in enumerate(clean)], texts)
-        save(f"{lang}-car", [hands_free(mix(c, noise_track("car", rng, len(c)), 10)) for c in clean], texts)
-
-        lines = [x.split("|")[1] for x in synth.read_lines(synth.DATA / "names.txt") if x.startswith(lang + "|")]
-        spk = synth.make_variants(synth.pairs_for(lang, tts.voices))
-        who = [spk[i] for i in rng.permutation(len(spk))]
-        clips, said = [], []
-        for i, (t, k) in enumerate((t, k) for t in lines for k in range(4)):
-            x = tts.render(who[i % len(who)], t, who[i % len(who)].speed)
-            clips.append(np.pad(synth.set_level(x, rng), (SR // 4, SR // 4)))
-            said.append(t)
-        save(f"{lang}-names", clips, said)
-
-        import pyarrow.parquet as pq
-        recs = pq.read_table(DL / f"minds14-{MINDS[lang]}.parquet").to_pylist()
-        clips, said = [], []
-        for i in rng.permutation(len(recs)):
-            x, sr = sf.read(io.BytesIO(recs[i]["audio"]["bytes"]), dtype="float32")
-            if 1.5 <= len(x) / sr <= 10 and len(recs[i]["transcription"].split()) >= 3:
-                clips.append(resample_poly(x, SR // sr, 1).astype(np.float32))
-                said.append(recs[i]["transcription"])
-            if len(clips) == PHONE_CLIPS:
-                break
-        save(f"{lang}-phone", clips, said)
-
-        table = {c[1]: c[2] for c in (ln.split("\t") for ln in open(DL / f"fleurs-{FLEURS[lang]}-dev.tsv", encoding="utf-8"))}
-        clips, said = [], []
-        with tarfile.open(DL / f"fleurs-{FLEURS[lang]}-dev.tar.gz") as tf:
-            for m in tf:
-                key = m.name.rsplit("/", 1)[-1]
-                if key in table and len(clips) < READ_CLIPS:
-                    x, _ = sf.read(io.BytesIO(tf.extractfile(m).read()), dtype="float32")
-                    if len(x) / SR <= 15:
-                        clips.append(x)
-                        said.append(table[key])
-        save(f"{lang}-read", clips, said)
+        for build in (commands, phone, read, names):
+            if not (OUT / f"{lang}-{build.__name__}.npz").exists():
+                for name, (clips, said) in build(lang, np.random.default_rng(7)).items():
+                    save(f"{lang}-{name}", clips, said)
 
 
 if __name__ == "__main__":
