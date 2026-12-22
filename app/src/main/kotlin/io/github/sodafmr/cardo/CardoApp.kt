@@ -30,6 +30,7 @@ import io.github.sodafmr.cardo.assistant.Voiceprint
 import io.github.sodafmr.cardo.assistant.WakeListener
 import io.github.sodafmr.cardo.assistant.loadUnderstanding
 import io.github.sodafmr.cardo.brain.schema.ActionExecutor
+import io.github.sodafmr.cardo.creations.CreationLibrary
 import io.github.sodafmr.cardo.net.OnlineServices
 import io.github.sodafmr.cardo.settings.CardoPrefs
 import io.github.sodafmr.cardo.settings.SettingsRepository
@@ -57,6 +58,9 @@ class CardoApp : Application() {
     val choices by lazy { OnlineChoices(this) }
     val permissions by lazy { AndroidPermissionGate(this) }
     val online: OnlineServices by lazy { createOnlineServices(choices, versionName) }
+
+    /** The small apps the user keeps in Cardo; null in Cardo Offline. */
+    val creations: CreationLibrary? by lazy { createCreationLibrary(this) }
 
     private val loaded = MutableStateFlow<CardoPrefs?>(null)
 
@@ -98,6 +102,8 @@ class CardoApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // The box of the creations is another process, which has nothing to ring, to read or to listen to.
+        if (getProcessName() != packageName) return
         RingingLook.typeface = resources.getFont(R.font.plus_jakarta_sans)
         RingingLook.bloom = { context -> RingingBloom(context) }
         scope.launch { ClockCore.get(this@CardoApp).restore() }
@@ -134,7 +140,7 @@ class CardoApp : Application() {
     /** Android needs memory for others: only the voice that speaks goes, because it comes back while Cardo thinks. */
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
-        if (level == TRIM_MEMORY_BACKGROUND) engine.voice.value?.speech?.unload()
+        if (getProcessName() == packageName && level == TRIM_MEMORY_BACKGROUND) engine.voice.value?.speech?.unload()
     }
 
     /** Changes the settings. What reads them next already sees the change, before it is on disk. */

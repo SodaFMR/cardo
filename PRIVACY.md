@@ -34,6 +34,21 @@ As with any connection, the service also sees your IP address. The request says 
 
 When you ask for it, Cardo opens another app with what you said: a web search in your browser, a route in your maps app, a draft in your mail app or a chat in your messaging app. From there that app's own policy applies.
 
+## Creations
+
+A creation is a small app that opens inside Cardo, such as a shopping list or a habit month. Cardo treats every one as if a stranger had written it, including the five samples it comes with and any file you add.
+
+- A creation runs in a process of its own that has no way to the internet. Android's kernel refuses that process any network connection. On top of that, Cardo answers every request the page makes and tells the engine that shows it to load nothing from outside.
+- It cannot read your files, your contacts, your location or another creation, and it cannot use the camera or the microphone.
+- It can keep up to 256 KB of its own data, which stays in Cardo's private storage. It is deleted with the creation.
+- It can make the phone vibrate while you are looking at it, once you have touched it. It can also ask to share a text right after a tap of yours, and Android then asks you where to send it.
+- When you leave it, its clock stops, and a minute later Cardo closes it. It opens again when you come back.
+- Android's web engine shows the page. Cardo turns off its Safe Browsing and its usage figures, so it does not send addresses or statistics to its maker.
+
+A creation only leaves the phone if you share it or save it to a file. That file has the page in it, and not what you wrote while using it. A file that you add from outside goes through the same checks, and Cardo warns you before it adds it.
+
+Cardo Offline has no creations and no web engine code.
+
 ## Backups
 
 Nothing of Cardo goes into Android's cloud backup or into the copy to a new phone. Your notes and reminders stay on the phone where you made them.

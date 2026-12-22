@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!-- The engine that shows a creation tells nobody what it shows, and sends no figures about its use. -->
+        <meta-data android:name="android.webkit.WebView.EnableSafeBrowsing" android:value="false" />
+        <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true" />
+
+        <!-- One creation, closed in a process of its own. No other app can open it. -->
+        <activity
+            android:name=".creations.box.CreationActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:process=":creation"
+            android:theme="@style/Theme.Cardo.Creation"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- To hand over the file of a creation when the user shares it. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.creations"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/creation_files" />
+        </provider>
+    </application>
+</manifest>

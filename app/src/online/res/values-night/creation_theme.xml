@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Cardo.Creation" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowSplashScreenBackground">@color/starting_window</item>
+        <item name="android:windowBackground">@color/starting_window</item>
+    </style>
+</resources>
