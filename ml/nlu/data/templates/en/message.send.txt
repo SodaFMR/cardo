@@ -116,3 +116,7 @@ message {contact} and tell her {message_body}
 message {contact} {message_body.imperative}
 text the {contact.role} {message_body}
 let the {contact.role} know {message_body}
+send something saying {message_body} to {contact}
+write a text saying {message_body} to {contact}
+write a message saying {message_body} to {contact}
+write something saying {message_body} to {contact}

@@ -202,3 +202,47 @@ cancel the {datetime.bare} reminder
 cancel my {datetime.bare} reminder
 remove the {datetime.bare} reminder
 remove my {datetime.bare} reminder
+delete the monthly reminder to {task}
+remove the old reminder about {task}
+stop my recurring reminder about {task}
+delete my repeating reminder about {task}
+stop my old reminder about {task}
+cancel the daily reminder about {task}
+remove my daily reminder about {task}
+delete the repeating reminder to {task}
+delete my old reminder about {task}
+cancel the weekly reminder to {task}
+cancel the daily reminder to {task}
+stop my repeating reminder to {task}
+remove the monthly reminder about {task}
+remove my recurring reminder about {task}
+delete the repeating reminder about {task}
+cancel the old reminder to {task}
+stop the old reminder about {task}
+delete my daily reminder to {task}
+delete my monthly reminder about {task}
+delete my weekly reminder to {task}
+cross my {task.item} off the {list_name.shop} list
+strike my {task.item} off the {list_name.shop} list
+tick my {task.item} off the {list_name.shop} list
+cross my {task.item} off my {list_name.shop} list
+strike the {task.item} off the {list_name.shop} list
+tick the {task.item} off the {list_name.shop} list
+tick the {task.item} off my {list_name.shop} list
+cross the {task.item} off my {list_name.shop} list
+strike the {task.item} off my {list_name.shop} list
+cross the {task.item} off the {list_name.shop} list
+strike my {task.item} off my {list_name.shop} list
+tick my {task.item} off my {list_name.shop} list
+cross the {task.item} off the list
+cross the {task.item} off my list
+tick the {task.item} off my list
+cross my {task.item} off my list
+take my {task.item} off my list
+take the {task.item} off the list
+cross my {task.item} off the list
+take my {task.item} off the list
+tick my {task.item} off my list
+take the {task.item} off my list
+tick the {task.item} off the list
+tick my {task.item} off the list

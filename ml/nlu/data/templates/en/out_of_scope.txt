@@ -2118,36 +2118,36 @@ pay my bill for dinner
 check the water bill
 split my bill for dinner
 split our mortgage
-transfer ana his half
-lend mike some money
-send mike 50 euros
-lend ana a hundred dollars
-send the plumber some money
+lend the plumber his half
+transfer the plumber 50 euros
 owe mike the rent
-owe my son the rent
-owe the plumber twenty pounds
-lend ana the rent
-send her some money
-transfer mike some money
-owe ana twenty pounds
-lend ana 50 euros
-owe ana the rent
-send my son a hundred dollars
-lend mike twenty pounds
-pay my son twenty pounds
-send the plumber the rent
-owe mike twenty pounds
-pay the plumber the rent
-owe her some money
-pay the plumber 50 euros
-transfer ana a hundred dollars
-send mike his half
-transfer mike twenty pounds
-pay ana 50 euros
-owe mike some money
+pay peter some money
 lend the plumber some money
-pay the plumber some money
+pay her the rent
+transfer her 50 euros
+owe my son 50 euros
+lend her a hundred dollars
+lend her 50 euros
+lend my son 50 euros
+send her some money
+transfer peter some money
+lend my son the rent
+pay the plumber his half
+send the plumber twenty pounds
+lend mike the rent
+pay the plumber a hundred dollars
+lend the plumber a hundred dollars
+transfer my son 50 euros
+transfer her some money
 transfer my son some money
+owe my son his half
+owe mike a hundred dollars
+owe the plumber the rent
+send mike a hundred dollars
+transfer the plumber a hundred dollars
+send mike his half
+lend the plumber 50 euros
+send peter the rent
 publish that I'm on holiday on tiktok
 publish a story on facebook
 upload a story online
@@ -2747,36 +2747,36 @@ should I quit my job
 would we break up with him
 could we have another drink
 would I break up with him
-does ana miss me
-did ana remember us
-did she hate us
-did she miss me
-does my cat hate me
-did my boss remember us
-does my boss love us
-does my cat miss us
-did he like us
-does my boss like us
-does he trust me
-did ana trust us
-did ana love me
-does ana like us
-does my cat remember us
-does she miss us
-did ana like us
-did my cat miss us
-did my boss miss us
-did my boss love me
-does he miss us
-does ana trust us
+did he trust us
+does she love us
 does she like us
-did she miss us
-does he remember me
-does my cat like me
-does he like us
-did my boss remember me
-does he love me
-does my cat trust me
+did my teacher trust us
+does my boss like us
+did my boss miss me
+did my cat miss us
+does she remember us
+does he hate me
+did my teacher love us
+did my cat like us
+does my cat trust us
+does my boss remember me
+did he hate me
+did my boss hate us
+does my boss remember us
+does she miss us
+did my teacher hate me
+did he like me
+does my teacher remember us
+does my cat remember us
+does my boss trust me
+did my boss hate me
+did my cat miss me
+did she like us
+did she trust us
+does she love me
+did my boss trust me
+does my teacher miss me
+did my cat hate us
 how many do I earn
 how much hours did I sleep
 how many money have I got
@@ -3328,3 +3328,83 @@ a little spoon
 the man with the hat
 my end of the road
 a rest of them
+does Sue hate me
+does Pat like me
+did Maya hate me
+does Asha like me
+does Sue love me
+does Emre hate me
+does Jo like me
+does Farah like me
+did Emre love me
+does Maya love me
+does Pam like me
+did Emre like me
+did Cody love me
+does Pat hate me
+did Sasha love me
+did Asha hate me
+did Farah remember me
+did Jo like me
+did Cleo love me
+does Pam love me
+does Cleo hate me
+did Cody hate me
+did Aisha hate me
+did Sasha hate me
+does Maya like me
+did Maya remember me
+did Aisha like me
+does Kofi hate me
+does Sasha hate me
+does Aaron hate me
+does Ross love me
+does Farah remember me
+did Nell like me
+did June hate me
+did Aisha love me
+did Aaron remember me
+did Edith remember me
+did June remember me
+did Zoe hate me
+does Cleo remember me
+Hope called me names
+Hope never picks up
+Beth is my best friend
+Chen owes me money
+Drew owes me money
+Beth texted me all night
+Kofi texted me all night
+Callum is my best friend
+Gemma called me names
+Drew called me names
+Rosa is my best friend
+Brooke owes me money
+Amy owes me money
+Robin never picks up
+Amy never picks up
+Darren never picks up
+Callum texted me all night
+Aisha never picks up
+Joan never picks up
+Beth never picks up
+Callum owes me money
+Amy is my best friend
+Joan is my best friend
+Darren called me names
+Callum never picks up
+Callum called me names
+Archie never picks up
+Kofi owes me money
+Farah called me names
+Gemma texted me all night
+Darren owes me money
+Ruth called me names
+Zack texted me all night
+Archie owes me money
+Rosa never picks up
+Beth called me names
+Amy called me names
+Hope texted me all night
+Tess called me names
+Darren texted me all night

@@ -99,3 +99,9 @@ ponle un {messaging_app} a {contact} {message_body.short}
 mándale a {contact} un {messaging_app} {message_body.question}
 dile a {contact} que {message_body} y nada más
 dile al {contact.role_m} que {message_body}
+escribe un mensaje que diga {message_body} a {contact}
+envía un mensaje que diga {message_body} a {contact}
+escribe un mensaje diciendo {message_body} a {contact}
+envía un mensaje diciendo {message_body} a {contact}
+manda un mensaje diciendo {message_body} a {contact}
+manda un mensaje que diga {message_body} a {contact}

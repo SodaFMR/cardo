@@ -254,3 +254,23 @@ eh mueve el {event_title.wm}
 eh anula el {event_title.wm}
 pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que cancela la cita con el {event_title.quien_m}
 oye mira estaba pensando una cosa y la verdad es que necesito que muevas la {event_title.wf} {new_datetime.a}
+suprime la cita {datetime.clock}
+suprime la reunión {datetime.clock}
+tacha la reunión {datetime.clock}
+borra la reunión {datetime.clock}
+quita la reunión {datetime.clock}
+borra la cita {datetime.clock}
+tacha la cita {datetime.clock}
+quita la cita {datetime.clock}
+borra {event_title} del calendario
+saca {event_title} de mi calendario
+suprime {event_title} de la agenda
+suprime {event_title} de mi calendario
+saca {event_title} del calendario
+quita {event_title} de mi calendario
+suprime {event_title} del calendario
+borra {event_title} de mi calendario
+quita {event_title} de la agenda
+borra {event_title} de la agenda
+quita {event_title} del calendario
+saca {event_title} de la agenda

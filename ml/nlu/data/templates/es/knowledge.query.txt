@@ -895,3 +895,22 @@ mi hija tiene deberes del {search_query.concept_m}
 háblame de {search_query.concept_n}
 mi hijo tiene deberes sobre {search_query.concept_n}
 tengo que hacer una exposición sobre {search_query.concept_n}
+el origen del {search_query.invention_m}
+la invención del {search_query.invention_m}
+origen del {search_query.invention_m}
+historia del {search_query.invention_m}
+historia de la {search_query.invention_f}
+origen de la {search_query.invention_f}
+la invención de la {search_query.invention_f}
+léeme las noticias de hoy
+ponme los titulares más importantes
+dime las noticias de esta mañana
+léeme los titulares ahora
+léeme los titulares más importantes
+ponme las noticias ahora
+ponme los titulares de hoy
+dime las noticias ahora
+léeme las noticias de esta mañana
+ponme los titulares de esta mañana
+ponme las noticias de hoy
+ponme los titulares ahora

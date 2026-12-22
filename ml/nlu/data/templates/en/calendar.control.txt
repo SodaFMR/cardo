@@ -229,3 +229,27 @@ hey cancel my {event_title.appt} appointment
 hey reschedule my {event_title.appt} appointment
 so I was just talking to a friend of mine and she said I should ask you to move my {event_title.whole} to {new_datetime.day}
 sorry to bother you but it's been one of those days and I really need you to cancel my {event_title.appt} appointment
+scratch the appointment {datetime.clock}
+scratch the meeting {datetime.clock}
+ditch the appointment {datetime.clock}
+drop the event {datetime.clock}
+bin the meeting {datetime.clock}
+scratch the event {datetime.clock}
+scrap the appointment {datetime.clock}
+scrap the event {datetime.clock}
+drop the appointment {datetime.clock}
+ditch the meeting {datetime.clock}
+ditch the event {datetime.clock}
+bin the appointment {datetime.clock}
+get rid of the {event_title} in my calendar
+bin the {event_title} from my calendar
+drop the {event_title} in my calendar
+scrap the {event_title} event
+drop the {event_title} event
+drop the {event_title} from my calendar
+bin the {event_title} event
+get rid of the {event_title} event
+bin the {event_title} in my calendar
+get rid of the {event_title} from my calendar
+scrap the {event_title} from my calendar
+scrap the {event_title} in my calendar

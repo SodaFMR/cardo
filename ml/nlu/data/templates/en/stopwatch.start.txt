@@ -121,3 +121,30 @@ launch my stopwatch
 launch a stopwatch now
 restart a stopwatch
 stopwatch running
+get my stopwatch running
+get the stopwatch rolling
+get my stopwatch going
+set my stopwatch running
+get the stopwatch running
+set my stopwatch rolling
+get my stopwatch rolling
+set the stopwatch rolling
+set my stopwatch going
+turn on a stopwatch right away
+turn on a stopwatch for me
+begin a stopwatch for me
+turn on the stopwatch right away
+turn on a stopwatch now
+kick off the stopwatch again
+turn on my stopwatch for me
+turn on my stopwatch again
+kick off the stopwatch now
+begin the stopwatch for me
+kick off a stopwatch now
+open and start the stopwatch for me
+switch on my stopwatch right away
+open and start a stopwatch right away
+begin my stopwatch now
+let the stopwatch run
+time how long I take
+time this lap

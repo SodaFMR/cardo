@@ -204,3 +204,13 @@ show all my meetings for {datetime.bare}
 list the meetings for {datetime.bare}
 read all my events for {datetime.bare}
 what do I have on {datetime.bare}
+let me see the diary for {datetime.date}
+show me my diary for {datetime.date}
+what's in my agenda for {datetime.date}
+show me my agenda for {datetime.date}
+let me see the agenda for {datetime.date}
+what's in my schedule for {datetime.date}
+what's in the schedule for {datetime.date}
+let me see my diary for {datetime.date}
+show me the schedule for {datetime.date}
+show me the diary for {datetime.date}

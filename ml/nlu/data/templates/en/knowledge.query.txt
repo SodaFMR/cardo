@@ -834,3 +834,8 @@ what's the difference between {search_query=affect and effect}
 what's the difference between {search_query=UK and Britain}
 my son has homework about {search_query.concept}
 I have to give a talk about {search_query.concept}
+story of the {search_query.invention}
+history of the {search_query.invention}
+origin of the {search_query.invention}
+invention of the {search_query.invention}
+history of {search_query.city}

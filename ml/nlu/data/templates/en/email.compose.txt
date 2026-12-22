@@ -184,3 +184,28 @@ new e-mail now
 begin an email
 start a email please
 new mail now
+write {contact=admissions} an email about {email_subject}
+send {contact=payroll} an email about {email_subject}
+write {contact=the finance team} an email about {email_subject}
+drop {contact=admissions} an email about {email_subject}
+send {contact=the finance team} an email about {email_subject}
+drop {contact=payroll} an email about {email_subject}
+send {contact=HR} an email about {email_subject}
+send {contact=admissions} an email about {email_subject}
+drop {contact=the finance team} an email about {email_subject}
+send {contact=legal} an email about {email_subject}
+send {contact=marketing} an email about {email_subject}
+drop {contact=HR} an email about {email_subject}
+write {contact=head office} an email about {email_subject}
+write {contact=legal} an email about {email_subject}
+write {contact=marketing} an email about {email_subject}
+drop {contact=student services} an email about {email_subject}
+drop {contact=legal} an email about {email_subject}
+drop {contact=head office} an email about {email_subject}
+write {contact=payroll} an email about {email_subject}
+write {contact=HR} an email about {email_subject}
+write {contact=student services} an email about {email_subject}
+drop {contact=marketing} an email about {email_subject}
+send {contact=student services} an email about {email_subject}
+send {contact=head office} an email about {email_subject}
+write my {contact.relation} an email about {email_subject}

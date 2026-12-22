@@ -38,7 +38,7 @@ FLOAT_FILE = "model-float.onnx"
 GOLDEN_FILE = "model-golden.jsonl"
 GOLDEN_N = 100
 GOLDEN_SEED = 11
-QUANTIZATION = "dynamic int8 (QInt8 weights: MatMul + embedding Gather), onnxruntime quantize_dynamic"
+QUANTIZATION = "dynamic int8 (QInt8 weights, 7 bits per channel: MatMul + embedding Gather), onnxruntime quantize_dynamic"
 
 
 def export_float(model: NluModel, path: Path) -> None:
@@ -64,7 +64,10 @@ def export_float(model: NluModel, path: Path) -> None:
 
 
 def quantize(float_path: Path, out_path: Path, embeddings: bool = True) -> None:
-    """Dynamic int8 weight quantization; ``embeddings=False`` keeps the Gather tables in float."""
+    """Dynamic int8 weight quantization; ``embeddings=False`` keeps the Gather tables in float.
+
+    Weights use 7 bits, with a scale per channel. With 8 bits an x86 processor without VNNI overflows and
+    saturates, which a phone does not, so the figures measured here would not be the phone's."""
     import onnx
     from onnxruntime.quantization import QuantType, quantize_dynamic
 
@@ -74,6 +77,8 @@ def quantize(float_path: Path, out_path: Path, embeddings: bool = True) -> None:
         str(float_path),
         str(out_path),
         weight_type=QuantType.QInt8,
+        per_channel=True,
+        reduce_range=True,
         op_types_to_quantize=op_types,
         extra_options={"DefaultTensorType": onnx.TensorProto.FLOAT},
     )
