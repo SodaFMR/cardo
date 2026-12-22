@@ -19,6 +19,7 @@ import json
 import re
 import zipfile
 from functools import cache
+from itertools import groupby
 from pathlib import Path
 
 import numpy as np
@@ -240,7 +241,9 @@ def run(part: int, parts: int, what: list[str], langs: list[str]) -> None:
     net = load()
     sink = Sink(net)
     if "voices" in what:
-        groups = [g[i:i + 40] for lang in langs for g in [sorted(SPEECH.glob(f"train-{lang}-*.npz"))] for i in range(0, len(g), 40)]
+        files = [f for lang in langs for f in sorted(SPEECH.glob(f"train-{lang}-*.npz"))]
+        sources = [list(g) for _, g in groupby(files, lambda f: f.stem.split("_")[0])]
+        groups = [g[i:i + 40] for g in sources for i in range(0, len(g), 40)]
         for g, group in enumerate(groups):
             name = f"voices-{group[0].stem}"
             if g % parts != part or (EMB / f"{name}.npz").exists():
