@@ -26,7 +26,7 @@ class EnrollmentTest {
         val loud: Float = 0.2f,
         val quiet: Float = 0.001f,
         val wakes: Boolean = true,
-        val voice: FloatArray = OWNER,
+        val voice: FloatArray = ENROLLED,
     ) : AudioSource {
         private val blocks = List(25) { quiet } + List((seconds * 50).toInt()) { loud } + List(200) { 0f }
         private var at = 0
@@ -99,7 +99,7 @@ class EnrollmentTest {
 
         val verifier = SpeakerVerifier(embedder, profile, Strictness.NORMAL)
         val speech = FloatArray(3 * SAMPLE_RATE) { 0.1f }
-        take = Take("", 1.0, voice = OWNER)
+        take = Take("", 1.0, voice = ENROLLED)
         assertTrue(verifier.atWake(speech) && verifier.atEnd(speech))
         take = Take("", 1.0, voice = STRANGER)
         assertFalse(verifier.atWake(speech) || verifier.atEnd(speech))
@@ -163,7 +163,7 @@ class EnrollmentTest {
     }
 
     private companion object {
-        val OWNER = floatArrayOf(1f, 0f)
+        val ENROLLED = floatArrayOf(1f, 0f)
         val STRANGER = floatArrayOf(0f, 1f)
     }
 }

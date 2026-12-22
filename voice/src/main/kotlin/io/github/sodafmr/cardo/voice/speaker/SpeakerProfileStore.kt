@@ -16,7 +16,7 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
-/** What is stored for the owner's voice. */
+/** What is stored of the enrolled voice. */
 sealed interface StoredProfile {
     data object None : StoredProfile
 

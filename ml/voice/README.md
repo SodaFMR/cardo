@@ -1,7 +1,7 @@
 # cardo-voice: voice bench and models
 
 Host-side Python tools, not shipped. They compare the candidates for Cardo's wake phrase, speech recognition, speech synthesis and
-owner's voice, train the wake phrase models and make the small model files that `:voice` has in its assets. CPU only.
+the user's voice, train the wake phrase models and make the small model files that `:voice` has in its assets. CPU only.
 Results: `docs/benchmarks/voice-bakeoff.md`. Licences of what ships: `models/LICENSES.md`.
 
 ```
@@ -21,11 +21,11 @@ computed from our own downloads; the three KWS ones also match the release's `ch
 ## Layout
 
 - `cardo_voice/candidates.json`: every candidate `{name, kind, url, sha256, license, langs, size_bytes, note}`.
-- `data/commands/{en,es}.txt`: natural assistant commands, one per line, no wake word (later tasks prepend
+- `data/commands/{en,es}.txt`: natural assistant commands, one per line, no wake word (the fixtures prepend
   "Cardo,", "Hey Cardo,", "Oye Cardo,"). They cover every domain of the assistant (calls, messages,
   clock, reminders, notes, calendar, apps, device, settings panels, media, local answers, hand-offs,
   conversation). Spanish uses correct accents and the opening ¿ and ¡.
-- `data/hard_negatives.txt`: the spec's nine near-misses plus about 115 more phrases (EN and ES) that sound like
+- `data/hard_negatives.txt`: about 125 phrases (EN and ES) that sound like
   "Cardo" without being the wake word.
 - `tests/`: pytest, offline.
 
@@ -106,7 +106,7 @@ Also not included:
   Apache-2.0, trained for distress phrases). It is a loose set of files, not an archive, and not part of the
   official release, so it is not a candidate; revisit if the English/zh-en KWS models do badly on Spanish "Oye Cardo".
 
-## Findings that affect later tasks
+## Findings
 
 1. **sherpa-onnx 2.0.x removed espeak-ng and piper-phonemize** (PR 4055, in v2.0.0). All Piper voices and Kokoro's
    Spanish voice (`em_santa`, speaker 53) need phonemes computed outside sherpa-onnx and passed in through
@@ -250,7 +250,7 @@ uv run python -m cardo_voice.wake_export en es                   # out/wake/expo
 
 Training and test never share a speaker or a noise recording. Every step skips what is already done.
 
-## Speech recognition, owner's voice and speech synthesis
+## Speech recognition, speaker verification and speech synthesis
 
 ```
 uv run python -m cardo_voice.asr_sets                            # commands, noisy, car, names, phone and read
