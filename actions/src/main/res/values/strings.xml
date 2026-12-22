@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alarm">Alarm</string>
+    <string name="alarm_missed">Missed alarm at %1$s</string>
+    <string name="timer">Timer</string>
+    <string name="timer_done">Time\'s up</string>
+    <string name="timer_missed">A timer ended at %1$s</string>
+    <string name="paused">Paused, %1$s left</string>
+    <string name="stopwatch">Stopwatch</string>
+    <string name="reminder">Reminder</string>
+    <string name="stop">Stop</string>
+    <string name="snooze">Snooze 10 minutes</string>
+    <string name="one_more_minute">1 more minute</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="cancel">Cancel</string>
+    <string name="done">Done</string>
+    <string name="channel_ringing">Alarms and timers ringing</string>
+    <string name="channel_ringing_aloud">Alarms and timers with their own sound</string>
+    <string name="channel_reminders">Reminders</string>
+    <string name="channel_running">Running timers and stopwatch</string>
+    <string name="channel_missed">Missed alarms</string>
+    <string name="listener_name">Cardo reads your messages to you</string>
+</resources>
