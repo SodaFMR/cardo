@@ -1,0 +1,88 @@
+flashlight
+the flashlight
+flashlight please
+torch
+the torch
+torch please
+light
+lights
+the light
+the lights
+lights please
+light please
+flash
+flashlight {on_off.particle}
+torch {on_off.particle}
+light {on_off.particle}
+lights {on_off.particle}
+the flashlight {on_off.particle}
+the torch {on_off.particle}
+the light {on_off.particle}
+turn {on_off.particle} the flashlight
+turn {on_off.particle} the torch
+turn {on_off.particle} the light
+turn {on_off.particle} flashlight
+turn {on_off.particle} my flashlight
+turn {on_off.particle} my torch
+turn the flashlight {on_off.particle}
+turn the torch {on_off.particle}
+turn the light {on_off.particle}
+turn my flashlight {on_off.particle}
+turn flashlight {on_off.particle}
+switch {on_off.particle} the flashlight
+switch {on_off.particle} the torch
+switch the flashlight {on_off.particle}
+switch the torch {on_off.particle}
+switch the light {on_off.particle}
+put the flashlight {on_off.particle}
+put the torch {on_off.particle}
+{on_off.verb} the flashlight
+{on_off.verb} the torch
+{on_off.verb} flashlight
+{on_off.verb} the light
+{on_off.verb} my flashlight
+can you turn {on_off.particle} the flashlight
+can you turn the flashlight {on_off.particle}
+could you turn {on_off.particle} the flashlight
+could you turn the flashlight {on_off.particle} please
+could you turn the torch {on_off.particle}
+can you turn {on_off.particle} the torch
+can you switch the flashlight {on_off.particle}
+can you {on_off.verb} the flashlight
+could you {on_off.verb} the flashlight
+please turn {on_off.particle} the flashlight
+please turn the flashlight {on_off.particle}
+please {on_off.verb} the flashlight
+hey turn {on_off.particle} the flashlight
+okay turn {on_off.particle} the flashlight
+um turn {on_off.particle} the flashlight
+uh turn the flashlight {on_off.particle}
+turn {on_off.particle} the flashlight please
+turn the flashlight {on_off.particle} please
+turn {on_off.particle} the flashlight for me
+turn {on_off.particle} the light please
+i need the flashlight
+i need a light
+i need some light
+i need the torch
+i need light
+i need the flashlight {on_off.particle}
+i want the flashlight
+give me some light
+give me light
+give me the flashlight
+use the flashlight
+use the torch
+use the phone as a flashlight
+flashlight mode
+torch mode
+{on_off.verb} the flashlight please
+{on_off.verb} the torch please
+can i have the flashlight
+can i get some light
+flash {on_off.particle}
+{on_off.verb} the lights
+turn {on_off.particle} the phone flashlight
+turn {on_off.particle} the phone's flashlight
+put {on_off.particle} the flashlight
+could you {on_off.verb} the torch

@@ -1,0 +1,45 @@
+5 min
+10 min
+15 min
+20 min
+30 min
+45 min
+90 min
+2 min
+3 mins
+10 mins
+15 mins
+25 mins
+40 secs
+90 sec
+30 sec
+45 s
+20 s
+1 hr
+2 hrs
+3 hrs
+1h
+2h
+1h30
+1h15
+2h30
+0h45
+45m
+10m
+1 h
+2 h
+30s
+90s
+60s
+5m
+15m
+20m
+1 hr 30
+1 hr 30 min
+2 hr
+1.5 hours
+2.5 hours
+0.5 hours
+1.5 hrs
+1.5 h
+half hr

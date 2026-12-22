@@ -1,0 +1,34 @@
+# location (ES): no article (or article part of the name)
+casa
+casa de Ana
+casa de mis padres
+casa de la abuela
+casa de Pedro
+casa de Marta
+Starbucks
+Plaza Mayor
+calle Mayor 14
+calle Toledo 8
+avenida del Sol 221
+paseo de la Castellana
+puerta del Sol
+hotel Miramar
+terminal 2
+Barajas
+estación de Atocha
+Sants
+Telepizza
+McDonald's
+Zoom
+Google Meet
+Teams
+sala 204
+sala 12b
+sala de reuniones B
+Ciudad de México
+Buenos Aires
+Madrid
+Barcelona
+Sevilla
+el Retiro
+el Prat

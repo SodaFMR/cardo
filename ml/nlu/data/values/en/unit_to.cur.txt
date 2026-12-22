@@ -1,0 +1,31 @@
+# unit_to.cur (EN)
+pounds
+pounds
+pounds
+yen
+yen
+pesos
+mexican pesos
+argentine pesos
+colombian pesos
+pounds sterling
+british pounds
+japanese yen
+korean won
+hong kong dollars
+singapore dollars
+new zealand dollars
+norwegian kroner
+czech koruna
+hungarian forints
+francs
+pounds
+yen
+pesos
+chilean pesos
+peruvian soles
+moroccan dirhams
+pounds
+yen
+pounds
+pesos

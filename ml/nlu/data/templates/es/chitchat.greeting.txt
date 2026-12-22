@@ -1,0 +1,239 @@
+# chitchat.greeting (es)
+hola
+hola Cardo
+hola, hola
+hola, buenas
+hola, qué tal
+hola, ¿cómo estás?
+hola, ¿cómo estás hoy?
+hola, buenos días
+hola, buenas tardes
+hola, buenas noches
+hola de nuevo
+hola otra vez
+hola a todos
+hola amigo
+hola, guapo
+hola, guapa
+hola, preciosa
+hola, ¿qué tal todo?
+hola, ¿qué tal estás?
+holas
+holi
+holaa
+buenas
+buenas Cardo
+buenas, ¿qué tal?
+buenas, ¿cómo estás?
+muy buenas
+muy buenas Cardo
+muy buenas a todos
+buenos días
+buenos días Cardo
+buenos días, ¿qué tal?
+buenos días, ¿cómo estás?
+muy buenos días
+buen día
+buen día Cardo
+buenas tardes
+buenas tardes Cardo
+buenas tardes, ¿cómo estás?
+muy buenas tardes
+buenas noches
+buenas noches Cardo
+muy buenas noches
+saludos
+un saludo
+un saludo, Cardo
+qué tal
+qué tal Cardo
+¿qué tal estás?
+¿qué tal estás hoy?
+¿qué tal todo?
+¿qué tal el día?
+¿qué tal tu día?
+¿qué tal tu día, Cardo?
+¿qué tal andas?
+¿qué tal vas?
+¿qué tal va todo?
+¿cómo estás?
+¿cómo estás hoy?
+¿cómo estás, Cardo?
+¿cómo te va?
+¿cómo te va hoy?
+¿cómo te va todo?
+¿cómo va todo?
+¿cómo andas?
+¿cómo andas hoy?
+¿cómo vas?
+¿cómo has estado?
+¿cómo te encuentras?
+¿cómo te encuentras hoy?
+¿cómo te sientes?
+¿cómo te sientes hoy?
+¿cómo amaneciste?
+¿cómo amaneciste hoy?
+¿cómo te ha ido hoy?
+¿cómo te ha ido el día?
+¿cómo va tu día?
+¿cómo está todo?
+¿cómo está usted?
+¿cómo estáis?
+¿qué hay?
+¿qué hay de nuevo?
+¿qué hubo?
+¿qué onda?
+¿qué onda, Cardo?
+¿qué pasa?
+¿qué pasa, Cardo?
+¿qué pasó?
+¿qué cuentas?
+¿qué cuentas de nuevo?
+¿qué me cuentas?
+¿qué tal, qué me cuentas?
+¿qué más?
+¿qué más, Cardo?
+¿quiubo?
+¿cómo andamos?
+¿todo bien?
+¿todo bien, Cardo?
+¿todo bien por ahí?
+¿todo bien contigo?
+¿estás bien?
+¿estás bien, Cardo?
+¿y tú qué tal?
+¿y tú cómo estás?
+¿cómo estás tú?
+¿tú qué tal?
+mucho gusto
+encantado de conocerte
+encantada de conocerte
+un placer saludarte
+qué gusto saludarte
+qué gusto verte
+me alegra verte
+buenas, ¿qué hay?
+epa
+eh, hola
+ey, hola
+hey
+hey, hola
+ey
+oye, hola
+buen día, ¿cómo estás?
+# saludos coloquiales y regionales (ey, epa, wenas, qué onda)
+eyy
+epa, qué tal
+épale
+quiubole
+qué pex
+qué onda, güey
+qué pasa, tío
+qué pasa, tronco
+qué hay, tío
+buenas buenas
+holita
+holaaa
+holis
+wenas
+güenas
+muy buenas, qué tal
+buen día, qué tal
+buenos días, qué tal estás
+buenas noches, cómo estás
+buenas tardes, qué tal
+hola, qué hay
+hola, qué pasa
+hola, qué onda
+hola, buenas, qué tal
+hola, buen día
+ey, qué pasa
+ey, qué hay
+ey, buenos días
+ey, qué tal todo
+oye, buenas
+oye, qué tal
+eh, qué tal
+eh, buenas
+qué tal, tío
+qué tal, colega
+qué tal, crack
+hola, crack
+hola, máquina
+hola, tío
+hola, colega
+hola, cariño
+qué rollo
+qué más pues
+quihubo
+qué lo que
+cómo vamos
+cómo va
+cómo va eso
+cómo lo llevas
+cómo te trata la vida
+qué es de tu vida
+qué tal te va
+qué tal la mañana
+qué tal la tarde
+qué tal la noche
+cómo ha ido el día
+cómo amaneces
+cómo sigues
+todo bien por aquí
+todo tranqui
+qué tal todo por ahí
+saludos, Cardo
+buenas, Cardo, qué tal
+hola, buenas tardes, Cardo
+hey de nuevo
+qué hay cómo estás
+buenas de nuevo
+holi de nuevo
+buenas a todos
+buenas cómo te va
+ey amigo
+hey cómo estás
+holi a todos
+hola me alegro de verte
+saludos a todos
+holi cómo te va
+saludos qué tal todo
+saludos de nuevo
+saludos cómo te va
+qué hay me alegro de verte
+buenas qué tal todo
+buenas amigo
+ey me alegro de verte
+qué hay cardo
+saludos me alegro de verte
+hey qué tal todo
+qué hay a todos
+holi me alegro de verte
+qué hay cómo te va
+holi amigo
+hey me alegro de verte
+buenas me alegro de verte
+ey cardo
+holi cómo estás
+saludos cómo estás
+buenos días a todos
+buenas tardes amigo
+buenas noches amigo
+buenas noches qué tal
+buenas tardes cómo estás hoy
+muy buenas amigo
+buenas noches cómo estás hoy
+buenos días amigo
+buenas tardes a todos
+buenas noches a todos
+muy buenas cómo estás hoy
+buenos días cómo estás hoy
+cómo te va cardo
+cómo andas cardo
+qué tal la vida hoy
+qué tal la vida amigo
+cómo estás amigo
+cómo va eso cardo
+qué tal estás amigo
+cómo va eso hoy

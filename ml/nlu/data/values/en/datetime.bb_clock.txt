@@ -1,0 +1,68 @@
+# datetime.bb_clock (EN): clock time or day-part after a recurrence ("every day at 8"). Variant owned by B2, spans follow LABELING section 4
+at 8
+at 8 am
+at 8 pm
+at 6:30
+at 6:45 am
+at 7
+at 7 am
+at 7:30
+at 7:30 pm
+at 9
+at 9 am
+at 9:15
+at 9:30 pm
+at 10
+at 10 pm
+at 10:30
+at 11 am
+at noon
+at midday
+at midnight
+at 12:30
+at 1 pm
+at 1:30 pm
+at 2
+at 2 pm
+at 3
+at 3:30 pm
+at 4
+at 4 pm
+at 5
+at 5 pm
+at 5:30
+at 6
+at 6 pm
+at eight
+at eight am
+at eight thirty
+at seven
+at seven thirty
+at nine
+at nine pm
+at ten thirty
+at five pm
+at six
+at six thirty
+at a quarter past eight
+at half past seven
+at quarter to nine
+at eight in the morning
+at nine in the morning
+at six in the evening
+at nine at night
+at 8 in the morning
+at 7 in the evening
+at 10 at night
+in the morning
+in the afternoon
+in the evening
+at night
+around 8
+around noon
+around 6 pm
+at about 7
+at 0800
+at 17:00
+at 20:30
+at 6.30

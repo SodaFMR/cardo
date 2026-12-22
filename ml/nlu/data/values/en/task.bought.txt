@@ -1,0 +1,36 @@
+# task.bought (EN)
+milk
+eggs
+bread
+butter
+cheese
+coffee
+milk
+eggs
+bread
+potatoes
+tomatoes
+toilet paper
+toilet paper
+detergent
+dog food
+wine
+present
+birthday cake
+batteries
+rice
+chicken
+tickets
+shampoo
+oranges
+lightbulbs
+medicine
+flowers
+candles
+olive oil
+onions
+paint
+nappies
+cereal
+apples
+shampoo

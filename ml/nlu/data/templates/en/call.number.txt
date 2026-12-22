@@ -1,0 +1,117 @@
+# call.number (EN): call a spoken phone number
+call {phone_number}
+call {phone_number} please
+please call {phone_number}
+can you call {phone_number}
+can you call {phone_number} please?
+could you dial {phone_number}
+could you please call {phone_number}
+would you call {phone_number}
+dial {phone_number}
+dial {phone_number} for me
+dial the number {phone_number}
+dial number {phone_number}
+phone {phone_number}
+ring {phone_number}
+ring up {phone_number}
+call up {phone_number}
+give {phone_number} a call
+give {phone_number} a ring
+make a call to {phone_number}
+make a phone call to {phone_number}
+place a call to {phone_number}
+call the number {phone_number}
+call the number {phone_number} for me
+call number {phone_number}
+call this number {phone_number}
+call this number {phone_number} please
+call the following number {phone_number}
+call the phone number {phone_number}
+call {phone_number} on speaker
+call {phone_number} now
+I want to call {phone_number}
+I need to call {phone_number}
+I need to phone {phone_number}
+I'd like to call {phone_number}
+let's call {phone_number}
+try {phone_number}
+try calling {phone_number}
+get {phone_number} on the phone
+hey can you call {phone_number}
+um call {phone_number}
+okay call {phone_number}
+uh dial {phone_number}
+so call {phone_number}
+can you ring {phone_number} for me?
+call the office at {phone_number}
+call back {phone_number}
+# date ranges, self-corrections, regional
+call <phone_number> no wait {phone_number}
+dial <phone_number> sorry I mean {phone_number}
+# long preambles
+so I was just talking to a friend of mine and she said I should ask you to call el {phone_number}
+right so I'm about to head out the door and I just remembered, so please call the number {phone_number} for me
+try <contact> at {phone_number}
+dial <contact> at {phone_number}
+call <contact> at {phone_number}
+phone <contact> on {phone_number}
+dial <contact> on {phone_number}
+ring <contact> on {phone_number}
+ring <contact> at {phone_number}
+call <contact> on {phone_number}
+try <contact> on {phone_number}
+phone <contact> at {phone_number}
+dial my <contact.relation> at {phone_number}
+phone my <contact.relation> at {phone_number}
+try my <contact.relation> at {phone_number}
+try my <contact.relation> on {phone_number}
+ring my <contact.relation> at {phone_number}
+call my <contact.relation> at {phone_number}
+ring my <contact.relation> on {phone_number}
+dial my <contact.relation> on {phone_number}
+call my <contact.relation> on {phone_number}
+phone my <contact.relation> on {phone_number}
+call the <contact.role> on {phone_number}
+dial the <contact.role> at {phone_number}
+ring the <contact.role> on {phone_number}
+ring the <contact.role> at {phone_number}
+try the <contact.role> at {phone_number}
+dial the <contact.role> on {phone_number}
+try the <contact.role> on {phone_number}
+call the <contact.role> at {phone_number}
+phone the <contact.role> on {phone_number}
+phone the <contact.role> at {phone_number}
+<contact> has changed number to {phone_number} so call it
+the <contact.role> has changed number to {phone_number} so call it
+my <contact.relation> has changed number to {phone_number} so call it
+the <contact.role> is on {phone_number} so call it
+<contact> is on {phone_number} so call it
+my <contact.relation> is on {phone_number} so call it
+dial the number {phone_number} for me
+ring the number {phone_number} please
+call the number {phone_number} now
+ring the number {phone_number} for me
+ring the number {phone_number} now
+ring the number {phone_number}
+dial the number {phone_number} please
+call the number {phone_number} please
+dial the number {phone_number} now
+ring {phone_number} right away
+phone {phone_number} now
+phone {phone_number} on speaker
+phone {phone_number} right away
+dial {phone_number} now
+ring {phone_number} please
+phone {phone_number} please
+ring {phone_number} for me
+dial {phone_number} please
+dial {phone_number} right away
+dial {phone_number} on speaker
+call {phone_number} for me
+ring {phone_number} now
+phone {phone_number} for me
+call {phone_number} right away
+ring {phone_number} on speaker
+call <phone_number> sorry {phone_number}
+call <phone_number> no {phone_number}
+call <phone_number> actually {phone_number}

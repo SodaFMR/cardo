@@ -1,0 +1,10 @@
+metro
+autobús
+bus
+tren
+coche
+carro
+auto
+tranvía
+metro
+autobús

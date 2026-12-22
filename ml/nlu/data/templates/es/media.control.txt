@@ -1,0 +1,206 @@
+{media_action.bare}
+{media_action.bare} por favor
+por favor {media_action.bare}
+oye {media_action.bare}
+vale {media_action.bare}
+eh {media_action.bare}
+pues {media_action.bare}
+venga {media_action.bare}
+{media_action.hold} la música
+{media_action.hold} la música por favor
+{media_action.hold} la música un momento
+{media_action.hold} la música un segundo
+{media_action.hold} música
+{media_action.hold} la canción
+{media_action.hold} esta canción
+{media_action.hold} el tema
+{media_action.hold} este tema
+{media_action.hold} la reproducción
+{media_action.hold} el audio
+{media_action.hold} el podcast
+{media_action.hold} el vídeo
+{media_action.hold} lo que suena
+{media_action.hold} lo que está sonando
+{media_action.hold} eso
+{media_action.hold} esto
+{media_action.hold} la canción por favor
+por favor {media_action.hold} la música
+por favor {media_action.hold} la canción
+oye {media_action.hold} la música
+oye {media_action.hold} la canción
+vale {media_action.hold} la música
+bueno {media_action.hold} la música
+este {media_action.hold} la música
+eh {media_action.hold} la canción
+pues {media_action.hold} la música
+a ver {media_action.hold} la música
+venga {media_action.hold} la música
+ándale {media_action.hold} la música
+¿puedes {media_action.hinf} la música?
+¿puedes {media_action.hinf} la música por favor?
+¿puedes {media_action.hinf} la canción?
+¿puedes {media_action.hinf} el podcast?
+¿puedes {media_action.hinf} eso?
+¿me puedes {media_action.hinf} la música?
+¿me puedes {media_action.hinf} la canción?
+¿podrías {media_action.hinf} la música?
+¿podrías {media_action.hinf} la canción por favor?
+quiero {media_action.hinf} la música
+quiero {media_action.hinf} la canción
+necesito {media_action.hinf} la música
+tengo que {media_action.hinf} la música
+{media_action.skip} esta canción
+{media_action.skip} la canción
+{media_action.skip} este tema
+{media_action.skip} el tema
+{media_action.skip} esta
+{media_action.skip} esta canción por favor
+{media_action.skip} de canción
+{media_action.skip} de tema
+{media_action.skip} adelante
+por favor {media_action.skip} esta canción
+oye {media_action.skip} esta canción
+oye {media_action.skip} de canción
+vale {media_action.skip} esta canción
+eh {media_action.skip} esta
+venga {media_action.skip} esta canción
+ándale {media_action.skip} de canción
+¿puedes {media_action.sinf} esta canción?
+¿puedes {media_action.sinf} de canción?
+¿puedes {media_action.sinf} esta?
+¿me puedes {media_action.sinf} esta canción?
+¿podrías {media_action.sinf} esta canción?
+quiero {media_action.sinf} esta canción
+quiero {media_action.sinf} de canción
+{media_action.sinf} esta canción
+{media_action.sinf} de canción
+no me gusta esta canción {media_action.skip} la
+esta canción no me gusta {media_action.skip} de canción
+{media_action.adj} canción
+canción {media_action.adj}
+{media_action.adj} tema
+tema {media_action.adj}
+{media_action.adj} por favor
+la {media_action.adj}
+la {media_action.adj} canción
+la canción {media_action.adj}
+el tema {media_action.adj}
+el {media_action.adj} tema
+la {media_action.adj} por favor
+pon la {media_action.adj}
+pon la {media_action.adj} canción
+pon la canción {media_action.adj}
+pon el tema {media_action.adj}
+pon el {media_action.adj} tema
+pon la {media_action.adj} por favor
+pon la {media_action.adj} canción por favor
+ponme la {media_action.adj}
+ponme la {media_action.adj} canción
+ponme la canción {media_action.adj}
+cambia a la {media_action.adj}
+cambia a la {media_action.adj} canción
+cambia a la canción {media_action.adj}
+cambia de canción a la {media_action.adj}
+ve a la {media_action.adj}
+ve a la {media_action.adj} canción
+ve a la canción {media_action.adj}
+vuelve a la {media_action.adj}
+vuelve a la canción {media_action.adj}
+vuelve a la {media_action.adj} canción
+reproduce la {media_action.adj}
+reproduce la {media_action.adj} canción
+reproduce la canción {media_action.adj}
+dale a la {media_action.adj}
+dale a la {media_action.adj} canción
+dale a la canción {media_action.adj}
+quiero la {media_action.adj}
+quiero la {media_action.adj} canción
+quiero la canción {media_action.adj}
+quiero escuchar la {media_action.adj}
+quiero escuchar la canción {media_action.adj}
+quiero que pongas la {media_action.adj}
+quiero que pongas la canción {media_action.adj}
+quiero volver a la canción {media_action.adj}
+quiero volver a la {media_action.adj}
+necesito la {media_action.adj}
+¿puedes poner la {media_action.adj}?
+¿puedes poner la {media_action.adj} canción?
+¿puedes poner la canción {media_action.adj}?
+¿puedes pasar a la {media_action.adj}?
+¿puedes pasar a la {media_action.adj} canción?
+¿puedes volver a la canción {media_action.adj}?
+¿me pones la {media_action.adj}?
+¿me pones la {media_action.adj} canción?
+¿me pones la canción {media_action.adj}?
+¿me puedes poner la {media_action.adj} canción?
+¿podrías poner la {media_action.adj}?
+¿podrías poner la canción {media_action.adj} por favor?
+por favor pon la {media_action.adj}
+por favor pon la {media_action.adj} canción
+por favor pon la canción {media_action.adj}
+oye pon la {media_action.adj}
+oye pon la {media_action.adj} canción
+oye pon la canción {media_action.adj}
+vale pon la {media_action.adj}
+bueno pon la {media_action.adj} canción
+este pon la {media_action.adj}
+eh pon la {media_action.adj}
+pues pon la {media_action.adj}
+a ver pon la {media_action.adj}
+venga pon la {media_action.adj}
+vuelve {media_action.dir}
+vuelve {media_action.dir} una canción
+vuelve {media_action.dir} un tema
+vuelve {media_action.dir} por favor
+ve {media_action.dir}
+ve {media_action.dir} una canción
+dale al {media_action.play}
+dale a {media_action.play}
+dale a {media_action.pause}
+dale al {media_action.play} por favor
+vale dale a {media_action.pause}
+oye dale al {media_action.play}
+¿puedes darle al {media_action.play}?
+dale a {media_action.pause} un momento
+{media_action.seek} {duration.seek}
+{media_action.vuelve} {duration.seek} para atrás
+{media_action.vuelve} {duration.seek}
+{media_action.vuelve} {duration.seek} atrás
+{media_action.vuelve} {duration.seek} hacia atrás
+{media_action.saltar} {duration.seek} hacia delante
+{media_action.saltar} {duration.seek} para adelante
+{media_action.saltar} {duration.seek} adelante
+{media_action.seek} {duration.seek} por favor
+{media_action.seek} {duration.seek} de la canción
+{media_action.seek} {duration.seek} del pódcast
+quiero {media_action.seekinf} {duration.seek}
+puedes {media_action.seekinf} {duration.seek}
+podrías {media_action.seekinf} {duration.seek}
+{media_action.dirseek} {duration.seek}
+{media_action.seek} un poco el pódcast
+{media_action.seek} un poquito la canción
+{media_action.seek} un trozo
+{media_action.seek} un trozo el pódcast
+{media_action.seek} un poco
+{media_action.seek} un trozo la canción
+dale {duration.seek} para {media_action.dirseek}
+mueve {duration.seek} para {media_action.dirseek}
+tira {duration.seek} hacia {media_action.dirseek}
+tira {duration.seek} para {media_action.dirseek}
+tira {duration.seek} {media_action.dirseek}
+ve {duration.seek} {media_action.dirseek}
+mueve {duration.seek} {media_action.dirseek}
+ve {duration.seek} para {media_action.dirseek}
+{media_action.loop} el tema
+{media_action.loop} este tema
+{media_action.loop} la última canción
+{media_action.loop} la canción
+{media_action.loop} esta canción
+pon la canción {media_action.over}
+pon esta canción {media_action.over}
+ponla {media_action.over}
+empieza la canción {media_action.over}
+oye {media_action.seek} {duration.seek}
+eh {media_action.seek} {duration.seek}
+dale {media_action.dirseek}
+tira {media_action.dirseek}

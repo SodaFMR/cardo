@@ -1,0 +1,98 @@
+# maps.search (EN). maps variants: .maps singular generic, .mapspl plural generic, .mapsname chains/landmarks, .mapsarea generic+area
+find a {search_query.maps}
+find a {search_query.maps} near me
+find the nearest {search_query.maps}
+find the closest {search_query.maps}
+find me a {search_query.maps}
+find me the nearest {search_query.maps}
+find {search_query.mapspl} near me
+find {search_query.mapspl} nearby
+find {search_query.mapspl} around here
+find {search_query.mapsname}
+find {search_query.mapsname} near me
+find the nearest {search_query.mapsname}
+find {search_query.mapsarea}
+find {search_query.mapsarea} on the map
+show me {search_query.mapspl} nearby
+show me {search_query.mapspl} near me
+show me the nearest {search_query.maps}
+show me {search_query.mapsarea}
+show me {search_query.mapsname} on the map
+show {search_query.mapspl} on the map
+where is the nearest {search_query.maps}
+where's the nearest {search_query.maps}
+where is the closest {search_query.maps}
+where's the closest {search_query.maps}
+where is the nearest {search_query.mapsname}
+where's the closest {search_query.mapsname}
+where is {search_query.mapsname}
+where's {search_query.mapsname}
+where can I find a {search_query.maps}
+where can I find a {search_query.maps} around here
+where can I find {search_query.mapspl} nearby
+is there a {search_query.maps} nearby
+is there a {search_query.maps} near here
+is there a {search_query.maps} around here
+is there a {search_query.maps} close by
+are there any {search_query.mapspl} nearby
+are there any {search_query.mapspl} near me
+are there any {search_query.mapspl} around here
+is there a {search_query.mapsname} nearby
+is there a {search_query.mapsname} near me
+I need a {search_query.maps}
+I need a {search_query.maps} nearby
+I need to find a {search_query.maps}
+I'm looking for a {search_query.maps}
+I'm looking for a {search_query.maps} nearby
+I'm looking for {search_query.mapspl} near me
+looking for {search_query.mapspl} around here
+I'm looking for {search_query.mapsname}
+I'm looking for {search_query.mapsarea}
+search for {search_query.mapspl} near me
+search for a {search_query.maps} nearby
+search for {search_query.mapsarea} on the map
+search the map for {search_query.mapspl}
+search maps for {search_query.mapsname}
+look for a {search_query.maps} nearby
+look for {search_query.mapspl} near me
+locate the nearest {search_query.maps}
+locate a {search_query.maps} near me
+locate {search_query.mapsname}
+{search_query.mapspl} near me
+{search_query.maps} near me
+{search_query.mapsname} near me
+{search_query.mapspl} nearby
+{search_query.maps} nearby
+nearest {search_query.maps}
+nearest {search_query.mapsname}
+closest {search_query.maps}
+closest {search_query.mapsname}
+{search_query.mapsarea}
+{search_query.mapsarea} near me
+closest {search_query.maps} to me
+nearest {search_query.maps} to here
+can you find a {search_query.maps} near me
+can you find me the nearest {search_query.maps}
+could you find {search_query.mapspl} nearby please
+could you find {search_query.mapsname} near me
+can you show me where the nearest {search_query.maps} is
+can you tell me where the closest {search_query.maps} is
+do you know where the nearest {search_query.maps} is
+do you know where I can find {search_query.mapspl} around here
+what's the nearest {search_query.maps}
+what's the closest {search_query.maps} to me
+what {search_query.mapspl} are nearby
+what {search_query.mapspl} are there near me
+which is the nearest {search_query.maps}
+is there {search_query.mapsname} around here
+how do I find a {search_query.maps} nearby
+hey find a {search_query.maps} near me
+um where's the nearest {search_query.maps}
+um find {search_query.mapspl} nearby
+open maps and find {search_query.mapspl} near me
+open maps and search for {search_query.mapsname}
+on the map find {search_query.mapspl} nearby
+map {search_query.mapspl} near me
+pin the nearest {search_query.maps}
+show me where {search_query.mapsname} is
+show me where the nearest {search_query.maps} is

@@ -1,0 +1,71 @@
+today
+tomorrow
+the day after tomorrow
+this weekend
+next week
+this week
+on monday
+on tuesday
+on wednesday
+on thursday
+on friday
+on saturday
+on sunday
+next monday
+next tuesday
+next wednesday
+next thursday
+next friday
+this friday
+this saturday
+this sunday
+this monday
+this thursday
+on the 1st
+on the 2nd
+on the 3rd
+on the 5th
+on the 8th
+on the 10th
+on the 12th
+on the 15th
+on the 18th
+on the 20th
+on the 22nd
+on the 25th
+on the 28th
+on the 30th
+on november 3rd
+on november 15th
+on november 20th
+on december 1st
+on december 15th
+on december 24th
+on december 31st
+on january 5th
+on february 14th
+on march 8th
+on april 2nd
+on may 10th
+on june 21st
+on july 4th
+on august 19th
+on september 30th
+on october 12th
+on november 30th
+on 3 december
+on 20 january
+on 8 november
+on 2 february
+on the 3rd of december
+on the 15th of november
+on the 8th of march
+on the 21st of june
+on november third
+on november fifth
+on november fifteenth
+on november twentieth
+on the third
+on the fifteenth
+on the twentieth
+on the first

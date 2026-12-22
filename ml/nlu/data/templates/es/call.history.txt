@@ -1,0 +1,227 @@
+# call.history (ES)
+lee mis llamadas
+mira el registro de llamadas
+quiero ver las últimas llamadas
+léeme el historial de llamadas
+abre las últimas llamadas
+léeme las últimas llamadas
+ver el registro de llamadas
+léeme mis llamadas
+abre mis llamadas recientes
+abre el historial de llamadas
+ver las últimas llamadas
+mira las últimas llamadas
+quiero ver mis llamadas recientes
+quiero ver mi historial de llamadas
+quiero ver el registro de llamadas
+muéstrame mis llamadas recientes
+ver las llamadas perdidas
+revisa mis llamadas perdidas
+enséñame las llamadas que me han hecho
+muestra mis llamadas perdidas
+lee las llamadas que me han hecho
+enséñame mis llamadas perdidas
+ver las llamadas que me han hecho
+muestra las llamadas perdidas
+quiero ver las llamadas que me han hecho
+revisa las llamadas perdidas
+lee mis llamadas perdidas
+dime las llamadas que me han hecho
+revisa las llamadas que me han hecho
+lee las llamadas que he perdido
+llamadas recientes
+llamadas salientes
+registro de llamadas
+últimas llamadas
+historial de llamadas
+llamadas entrantes
+mis llamadas perdidas
+llamadas perdidas
+quién ha llamado esta mañana
+quién me acaba de llamar hoy
+quién me ha llamado
+quién llamaba esta tarde
+quién llamaba
+quién me ha estado llamando antes
+quién me llamaba esta tarde
+quién me acaba de llamar anoche
+quién llamó antes
+quién llamó hoy
+quién ha llamado hoy
+quién me ha estado llamando esta tarde
+quién llamó
+quién llamó anoche
+quién me llamaba esta mañana
+quién era el que llamaba ayer
+quién llamaba esta mañana
+quién ha llamado antes
+quién ha intentado llamarme
+quién me ha llamado anoche
+quién fue la última persona que me llamó
+a quién he llamado antes
+quién ha sido el último en llamar
+de quién era la llamada
+quién era
+de quién era la última llamada
+de quién fue la llamada perdida
+a quién llamé por última vez
+he recibido llamadas esta mañana
+tengo alguna llamadas perdidas de hoy
+he tenido llamadas hoy
+tengo llamada perdida
+tengo llamada perdida hoy
+he tenido llamada perdida
+hay llamadas perdidas hoy
+he tenido llamadas perdidas de hoy
+tengo llamada perdida esta mañana
+tengo alguna llamadas perdidas
+hay alguna llamadas perdidas hoy
+he tenido llamadas esta mañana
+he tenido llamadas de hoy
+he recibido llamada perdida esta mañana
+hay alguna llamadas hoy
+hay llamadas perdidas
+me ha llamado alguien esta mañana
+me ha llamado alguien hoy
+me llamó alguien
+ha llamado alguien esta mañana
+me llamó alguien mientras no estaba
+ha llamado alguien mientras no estaba
+llamó alguien esta mañana
+ha llamado alguien ayer
+ha llamado alguien hoy
+me llamó alguien ayer
+cuánta gente me ha llamado
+cuántas llamadas perdidas tengo
+cuántas llamadas he perdido
+cuántas llamadas he tenido hoy
+cuántas veces me han llamado
+qué llamadas tengo
+qué llamadas tengo esta mañana
+qué llamadas he recibido esta mañana
+qué llamadas me han hecho esta mañana
+qué llamadas me han hecho
+qué llamadas he perdido esta mañana
+se me ha escapado alguna llamada
+me he perdido alguna llamada
+he perdido alguna llamada
+he perdido llamadas
+dime quién llamó
+dime de quién son las llamadas perdidas
+dime quién ha llamado
+dime quién me ha llamado
+me puedes leerme el historial de llamadas
+podrías enseñarme las llamadas perdidas
+puedes mostrarme las últimas llamadas
+me puedes mostrarme el historial de llamadas
+podrías enseñarme las últimas llamadas
+podrías leerme las últimas llamadas
+puedes leerme las llamadas perdidas
+me puedes enseñarme las llamadas perdidas
+me llamó {contact} esta mañana
+llamó {contact}
+me llamó {contact}
+me ha llamado {contact} esta mañana
+me ha llamado {contact} hoy
+me ha llamado {contact}
+llamó {contact} hoy
+llamó {contact} ayer
+me ha intentado llamar {contact} hoy
+me ha vuelto a llamar {contact} ayer
+llamó {contact} esta mañana
+me ha vuelto a llamar {contact} esta mañana
+me ha vuelto a llamar {contact} hoy
+ha llamado {contact} hoy
+me ha llamado {contact} ayer
+ha llamado {contact} esta mañana
+ha llamado {contact}
+me ha vuelto a llamar {contact}
+me llamó {contact} ayer
+me ha intentado llamar {contact} esta mañana
+me llamó mi {contact.relation} hoy
+ha llamado mi {contact.relation} esta mañana
+me ha llamado mi {contact.relation}
+me ha llamado mi {contact.relation} hoy
+me ha llamado mi {contact.relation} ayer
+me ha intentado llamar mi {contact.relation} hoy
+me llamó mi {contact.relation} esta mañana
+ha llamado mi {contact.relation} ayer
+ha llamado mi {contact.relation} hoy
+llamó mi {contact.relation} hoy
+llamó mi {contact.relation} ayer
+llamó mi {contact.relation}
+me ha intentado llamar mi {contact.relation}
+me llamó mi {contact.relation}
+ha llamado el {contact.role_m}
+llamó el {contact.role_m}
+me ha llamado el {contact.role_m}
+llamó la {contact.role_f}
+ha llamado la {contact.role_f}
+me ha llamado la {contact.role_f}
+{contact} me ha llamado
+{contact} me llamó
+{contact} ha intentado llamarme
+{contact} ha llamado
+mi {contact.relation} ha intentado llamarme
+mi {contact.relation} me llamó
+mi {contact.relation} ha llamado
+mi {contact.relation} me ha llamado
+he perdido llamada perdida de {contact}
+tengo alguna llamadas de {contact}
+hay llamada de {contact}
+tengo llamadas perdidas de {contact}
+hay llamada perdida de {contact}
+hay alguna llamadas de {contact}
+he perdido llamadas perdidas de {contact}
+tengo alguna llamada perdida de {contact}
+hay alguna llamadas perdidas de {contact}
+hay llamadas perdidas de {contact}
+he recibido llamadas perdidas de {contact}
+hay alguna llamada de {contact}
+tengo llamadas de {contact}
+tengo llamada de {contact}
+he perdido alguna llamada de mi {contact.relation}
+tengo alguna llamadas de mi {contact.relation}
+tengo llamadas de mi {contact.relation}
+hay llamada de mi {contact.relation}
+tengo alguna llamada de mi {contact.relation}
+he perdido alguna llamada perdida de mi {contact.relation}
+hay llamadas de mi {contact.relation}
+tengo llamada perdida de mi {contact.relation}
+cuándo me ha llamado {contact}
+cuándo llamó {contact}
+cuándo fue la última vez que me llamó {contact}
+cuándo me llamó {contact}
+cuándo llamó mi {contact.relation}
+cuándo me ha llamado mi {contact.relation}
+cuándo me llamó mi {contact.relation}
+cuántas veces ha llamado {contact}
+cuántas veces me ha llamado {contact}
+cuántas veces me llamó {contact}
+dime las llamadas perdidas de {contact}
+muéstrame las llamadas de {contact}
+enséñame las llamadas de {contact}
+enséñame las llamadas perdidas de {contact}
+muéstrame las llamadas perdidas de {contact}
+lee las llamadas perdidas de {contact}
+lee las llamadas de {contact}
+dime las llamadas de {contact}
+llamadas perdidas de {contact}
+llamadas de {contact}
+cuándo fue la última vez que llamé a {contact}
+cuándo llamé a {contact}
+cuándo hablé por última vez con {contact}
+era {contact} el que llamaba
+era {contact} quien llamaba
+era {contact} la que llamaba
+dime si me ha llamado {contact}
+mira si ha llamado {contact}
+mira si me ha llamado {contact}
+dime si ha llamado {contact}
+oye me ha llamado {contact}
+oye ha llamado {contact}
+me ha llamado alguien del banco
+me ha llamado alguien del trabajo
+me ha llamado alguien del colegio
+me ha llamado alguien de la oficina
+pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que dime quién me ha llamado

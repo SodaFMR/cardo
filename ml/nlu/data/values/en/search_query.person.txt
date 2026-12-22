@@ -1,0 +1,119 @@
+# search_query.person (EN)
+Albert Einstein
+Isaac Newton
+Nikola Tesla
+Charles Darwin
+Leonardo da Vinci
+Pablo Picasso
+Vincent van Gogh
+Frida Kahlo
+Salvador Dalí
+William Shakespeare
+Jane Austen
+Agatha Christie
+Stephen King
+J. K. Rowling
+Ernest Hemingway
+Miguel de Cervantes
+Gabriel García Márquez
+Napoleon
+Julius Caesar
+Alexander the Great
+Queen Victoria
+Winston Churchill
+Abraham Lincoln
+George Washington
+John F. Kennedy
+Barack Obama
+Nelson Mandela
+Gandhi
+Martin Luther King
+Mother Teresa
+Neil Armstrong
+Amelia Earhart
+Steve Jobs
+Bill Gates
+Elon Musk
+Jeff Bezos
+Mark Zuckerberg
+Taylor Swift
+Beyoncé
+Adele
+Ed Sheeran
+Freddie Mercury
+Elvis Presley
+Michael Jackson
+Madonna
+David Bowie
+Bob Dylan
+Bob Marley
+Mozart
+Bach
+Chopin
+Lady Gaga
+Rihanna
+Shakira
+Bad Bunny
+Drake
+Lionel Messi
+Cristiano Ronaldo
+LeBron James
+Michael Jordan
+Serena Williams
+Roger Federer
+Usain Bolt
+Muhammad Ali
+Lewis Hamilton
+Tom Hanks
+Brad Pitt
+Meryl Streep
+Leonardo DiCaprio
+Scarlett Johansson
+Keanu Reeves
+Emma Watson
+Marilyn Monroe
+Charlie Chaplin
+Alfred Hitchcock
+Steven Spielberg
+Quentin Tarantino
+Pedro Almodóvar
+Greta Gerwig
+King Charles
+Queen Elizabeth
+Princess Diana
+Emmanuel Macron
+Angela Merkel
+Greta Thunberg
+Malala
+Oprah Winfrey
+Gordon Ramsay
+Stephen Hawking
+Ada Lovelace
+Alan Turing
+Galileo
+Aristotle
+Plato
+Socrates
+Karl Marx
+Sigmund Freud
+Christopher Columbus
+Marco Polo
+Genghis Khan
+Joan of Arc
+Anne Frank
+Rosa Parks
+Che Guevara
+Antoni Gaudí
+Banksy
+Simone Biles
+Rosalind Franklin
+Confucius
+Bruce Lee
+Jackie Chan
+Zendaya
+Timothée Chalamet
+Billie Eilish
+Kanye West
+Dua Lipa
+Coco Chanel
+Walt Disney

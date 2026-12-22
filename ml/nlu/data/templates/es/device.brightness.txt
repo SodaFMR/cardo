@@ -1,0 +1,190 @@
+brillo
+más brillo
+menos brillo
+más brillo por favor
+menos brillo por favor
+un poco más de brillo
+un poco menos de brillo
+algo más de brillo
+algo menos de brillo
+mucho más brillo
+mucho menos brillo
+sube el brillo
+baja el brillo
+sube el brillo por favor
+baja el brillo por favor
+sube un poco el brillo
+baja un poco el brillo
+sube el brillo un poco
+baja el brillo un poco
+sube el brillo de la pantalla
+baja el brillo de la pantalla
+sube el brillo del móvil
+baja el brillo del móvil
+sube el brillo del celular
+baja el brillo del celular
+subir el brillo
+bajar el brillo
+subir brillo
+bajar brillo
+aumenta el brillo
+reduce el brillo
+disminuye el brillo
+aumenta el brillo de la pantalla
+reduce el brillo de la pantalla
+súbele al brillo
+bájale al brillo
+súbele al brillo un poco
+bájale al brillo un poco
+pon más brillo
+pon menos brillo
+pon el brillo más alto
+pon el brillo más bajo
+brillo máximo
+brillo mínimo
+brillo al máximo
+brillo al mínimo
+brillo a tope
+brillo a la mitad
+brillo a media
+pon el brillo al máximo
+pon el brillo al mínimo
+pon el brillo a tope
+pon el brillo a la mitad
+pon el brillo a media
+sube el brillo al máximo
+baja el brillo al mínimo
+sube el brillo a tope
+máximo brillo
+mínimo brillo
+pantalla más brillante
+pantalla más oscura
+pantalla más clara
+la pantalla más brillante
+la pantalla más oscura
+la pantalla más clara
+pon la pantalla más brillante
+pon la pantalla más oscura
+pon la pantalla más clara
+haz la pantalla más brillante
+haz la pantalla más oscura
+oscurece la pantalla
+aclara la pantalla
+ilumina la pantalla
+atenúa la pantalla
+oscurece un poco la pantalla
+aclara un poco la pantalla
+oscurece la pantalla un poco
+aclara la pantalla un poco
+la pantalla está muy oscura
+la pantalla está muy brillante
+la pantalla está muy clara
+la pantalla está demasiado oscura
+la pantalla está demasiado brillante
+la pantalla brilla demasiado
+la pantalla brilla mucho
+la pantalla brilla muy poco
+la pantalla se ve muy oscura
+la pantalla se ve muy clara
+demasiado brillo
+no veo la pantalla
+no veo bien la pantalla
+no veo nada en la pantalla
+me molesta el brillo
+me deslumbra la pantalla
+¿puedes subir el brillo?
+¿puedes bajar el brillo?
+¿puedes subir el brillo por favor?
+¿puedes bajar el brillo por favor?
+¿me puedes subir el brillo?
+¿me puedes bajar el brillo?
+¿me subes el brillo?
+¿me bajas el brillo?
+¿podrías subir el brillo?
+¿podrías bajar el brillo?
+¿podrías subirle al brillo?
+¿puedes oscurecer la pantalla?
+¿puedes aclarar la pantalla?
+¿puedes poner la pantalla más brillante?
+oye sube el brillo
+oye baja el brillo
+oye súbele al brillo
+oye bájale al brillo
+vale baja el brillo
+bueno sube el brillo
+este baja el brillo
+eh sube el brillo
+pues baja el brillo
+a ver sube el brillo
+venga baja el brillo
+ándale sube el brillo
+quiero más brillo
+quiero menos brillo
+quiero el brillo más alto
+quiero el brillo más bajo
+necesito más brillo
+necesito menos brillo
+necesito que suba el brillo
+necesito que baje el brillo
+pon el brillo al {level}
+pon el brillo a {level}
+pon el brillo en {level}
+pon el brillo al {level} por favor
+pon brillo al {level}
+pon brillo a {level}
+brillo al {level}
+brillo a {level}
+brillo en {level}
+brillo {level}
+brillo al {level} por favor
+el brillo al {level}
+el brillo a {level}
+sube el brillo al {level}
+sube el brillo a {level}
+baja el brillo al {level}
+baja el brillo a {level}
+sube el brillo hasta {level}
+baja el brillo hasta {level}
+súbele al brillo al {level}
+bájale al brillo al {level}
+ajusta el brillo al {level}
+ajusta el brillo a {level}
+ajusta el brillo en {level}
+cambia el brillo al {level}
+cambia el brillo a {level}
+configura el brillo al {level}
+fija el brillo al {level}
+deja el brillo al {level}
+deja el brillo en {level}
+mueve el brillo al {level}
+pon el brillo de la pantalla al {level}
+pon el brillo de la pantalla a {level}
+brillo de la pantalla al {level}
+brillo de la pantalla a {level}
+sube el brillo de la pantalla al {level}
+baja el brillo de la pantalla al {level}
+ajusta el brillo de la pantalla al {level}
+quiero el brillo al {level}
+quiero el brillo a {level}
+quiero el brillo en {level}
+quiero brillo al {level}
+necesito el brillo al {level}
+me gustaría el brillo al {level}
+¿puedes poner el brillo al {level}?
+¿puedes poner el brillo a {level}?
+¿puedes ajustar el brillo al {level}?
+¿puedes subir el brillo al {level}?
+¿puedes bajar el brillo al {level}?
+¿me pones el brillo al {level}?
+¿me pones el brillo a {level}?
+¿me puedes poner el brillo en {level}?
+¿podrías poner el brillo al {level}?
+¿podrías ajustar el brillo a {level}?
+oye pon el brillo al {level}
+oye brillo al {level}
+vale pon el brillo al {level}
+bueno pon el brillo al {level}
+este pon el brillo al {level}
+pues pon el brillo al {level}
+a ver pon el brillo al {level}
+venga pon el brillo al {level}

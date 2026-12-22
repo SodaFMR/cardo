@@ -1,0 +1,44 @@
+# datetime.until (ES)
+navidad
+Navidad
+nochebuena
+nochevieja
+año nuevo
+el año nuevo
+reyes
+Halloween
+semana santa
+Semana Santa
+san valentín
+el verano
+el fin de semana
+el viernes
+el lunes
+el sábado
+el próximo viernes
+fin de mes
+fin de año
+mi cumpleaños
+el 1 de mayo
+el 15 de agosto
+el 20 de junio
+el 31 de diciembre
+agosto
+enero
+el 9 de marzo
+el black friday
+el día de la madre
+el día del padre
+las vacaciones
+el puente de diciembre
+el 24
+septiembre
+la primavera
+el invierno
+el 12 de octubre
+la feria
+carnaval
+el puente de mayo
+las fallas
+el otoño
+san juan

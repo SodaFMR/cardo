@@ -1,0 +1,31 @@
+# unit_to.curm (ES)
+euros
+euros
+euros
+euros
+dólares
+dólares
+dólares
+dólares
+yenes
+yenes
+pesos
+pesos mexicanos
+pesos argentinos
+pesos colombianos
+pesos chilenos
+francos suizos
+francos
+soles
+dirhams
+reales
+yuanes
+dólares canadienses
+dólares australianos
+zlotys
+euros
+dólares
+yenes
+pesos
+bolívares
+florines

@@ -1,0 +1,198 @@
+abre la cámara
+abre cámara
+cámara
+la cámara
+cámara por favor
+abre la cámara por favor
+por favor abre la cámara
+abre la cámara porfa
+ábreme la cámara
+ábreme la cámara por favor
+abre la app de la cámara
+abre la aplicación de la cámara
+abre la cámara del móvil
+abre la cámara del celular
+abre la cámara del teléfono
+abrir la cámara
+abre la cámara ahora
+abre la cámara rápido
+abre la cámara ya
+enciende la cámara
+prende la cámara
+activa la cámara
+lanza la cámara
+inicia la cámara
+arranca la cámara
+pon en marcha la cámara
+ve a la cámara
+cambia a la cámara
+muéstrame la cámara
+quiero abrir la cámara
+quiero usar la cámara
+necesito abrir la cámara
+necesito la cámara
+tengo que usar la cámara
+¿puedes abrir la cámara?
+¿puedes abrir la cámara por favor?
+¿puedes abrirme la cámara?
+¿me puedes abrir la cámara?
+¿me abres la cámara?
+¿me abres la cámara por favor?
+¿podrías abrir la cámara?
+oye abre la cámara
+oye ábreme la cámara
+vale abre la cámara
+bueno abre la cámara
+este abre la cámara
+eh abre la cámara
+pues abre la cámara
+a ver abre la cámara
+venga abre la cámara
+ándale abre la cámara
+hazme una {camera_mode.fem}
+hazme una {camera_mode.fem} por favor
+hazme un {camera_mode.masc}
+hazme un {camera_mode.masc} por favor
+hazme una {camera_mode.fem} rápida
+hazme un {camera_mode.masc} rápido
+haz una {camera_mode.fem}
+haz un {camera_mode.masc}
+haz una {camera_mode.fem} por favor
+hacer una {camera_mode.fem}
+hacer un {camera_mode.masc}
+tómame una {camera_mode.fem}
+tómame un {camera_mode.masc}
+tómame una {camera_mode.fem} por favor
+toma una {camera_mode.fem}
+toma un {camera_mode.masc}
+toma una {camera_mode.fem} porfa
+tomar una {camera_mode.fem}
+tomar un {camera_mode.masc}
+sácame una {camera_mode.fem}
+sácame un {camera_mode.masc}
+saca una {camera_mode.fem}
+saca un {camera_mode.masc}
+saca una {camera_mode.fem} por favor
+sacar una {camera_mode.fem}
+tírame una {camera_mode.fem}
+échame una {camera_mode.fem}
+graba un {camera_mode.masc}
+graba un {camera_mode.masc} por favor
+grábame un {camera_mode.masc}
+grabar un {camera_mode.masc}
+filma un {camera_mode.masc}
+ponte a grabar un {camera_mode.masc}
+empieza a grabar un {camera_mode.masc}
+quiero hacer una {camera_mode.fem}
+quiero hacerme una {camera_mode.fem}
+quiero tomar una {camera_mode.fem}
+quiero sacar una {camera_mode.fem}
+quiero hacer un {camera_mode.masc}
+quiero grabar un {camera_mode.masc}
+quiero grabarme un {camera_mode.masc}
+necesito hacer una {camera_mode.fem}
+necesito tomar una {camera_mode.fem}
+necesito grabar un {camera_mode.masc}
+tengo que hacer una {camera_mode.fem}
+tengo que grabar un {camera_mode.masc}
+me gustaría tomar una {camera_mode.fem}
+vamos a hacer una {camera_mode.fem}
+vamos a grabar un {camera_mode.masc}
+¿puedes hacerme una {camera_mode.fem}?
+¿puedes hacerme una {camera_mode.fem} por favor?
+¿puedes hacer una {camera_mode.fem}?
+¿puedes tomar una {camera_mode.fem}?
+¿puedes sacarme una {camera_mode.fem}?
+¿puedes grabar un {camera_mode.masc}?
+¿puedes grabarme un {camera_mode.masc}?
+¿me haces una {camera_mode.fem}?
+¿me haces un {camera_mode.masc}?
+¿me tomas una {camera_mode.fem}?
+¿me sacas una {camera_mode.fem}?
+¿me grabas un {camera_mode.masc}?
+¿podrías hacerme una {camera_mode.fem}?
+¿podrías grabar un {camera_mode.masc}?
+oye hazme una {camera_mode.fem}
+oye tómame una {camera_mode.fem}
+oye graba un {camera_mode.masc}
+vale hazme una {camera_mode.fem}
+bueno hazme una {camera_mode.fem}
+este hazme una {camera_mode.fem}
+pues hazme una {camera_mode.fem}
+a ver tómame una {camera_mode.fem}
+venga graba un {camera_mode.masc}
+una {camera_mode.fem}
+un {camera_mode.masc}
+{camera_mode.fem}
+{camera_mode.masc}
+{camera_mode.fem} por favor
+{camera_mode.masc} por favor
+modo {camera_mode.mode}
+modo {camera_mode.mode} por favor
+cámara en modo {camera_mode.mode}
+cámara modo {camera_mode.mode}
+abre la cámara en modo {camera_mode.mode}
+abre la cámara en modo {camera_mode.mode} por favor
+abre la cámara modo {camera_mode.mode}
+pon la cámara en modo {camera_mode.mode}
+pon el modo {camera_mode.mode}
+cambia la cámara a modo {camera_mode.mode}
+cambia a modo {camera_mode.mode}
+activa el modo {camera_mode.mode}
+activa el modo {camera_mode.mode} de la cámara
+abre la cámara {camera_mode.lens}
+abre la cámara {camera_mode.lens} por favor
+abre cámara {camera_mode.lens}
+abre la cámara {camera_mode.lens} del móvil
+ábreme la cámara {camera_mode.lens}
+cámara {camera_mode.lens}
+la cámara {camera_mode.lens}
+cámara {camera_mode.lens} por favor
+enciende la cámara {camera_mode.lens}
+prende la cámara {camera_mode.lens}
+activa la cámara {camera_mode.lens}
+lanza la cámara {camera_mode.lens}
+usa la cámara {camera_mode.lens}
+pon la cámara {camera_mode.lens}
+cambia a la cámara {camera_mode.lens}
+pasa a la cámara {camera_mode.lens}
+quiero usar la cámara {camera_mode.lens}
+necesito la cámara {camera_mode.lens}
+¿puedes abrir la cámara {camera_mode.lens}?
+¿me abres la cámara {camera_mode.lens}?
+oye abre la cámara {camera_mode.lens}
+# date ranges, self-corrections, regional
+abrí la cámara
+sacame una {camera_mode.fem}
+tira una {camera_mode=foto} al bebé
+tira una {camera_mode=foto} a esto
+captura una {camera_mode=selfi} del grupo
+haz una {camera_mode=selfi} a esto
+captura una {camera_mode=foto} del grupo
+captura una {camera_mode=foto}
+haz una {camera_mode=selfi}
+saca una {camera_mode=foto} a esto
+haz una {camera_mode=foto} ya
+saca una {camera_mode=foto} ya
+échame una {camera_mode=foto} al bebé
+tira una {camera_mode=foto} ya
+captura una {camera_mode=selfi}
+tira una {camera_mode=selfi} a esto
+échame una {camera_mode=selfi} a esto
+haz una {camera_mode=selfi} al bebé
+saca una {camera_mode=selfi}
+haz una {camera_mode=foto}
+échame una {camera_mode=foto} del grupo
+captura una {camera_mode=foto} ya
+hazle otra {camera_mode=foto} al gato
+hazle una {camera_mode=foto} a la niña
+hazle otra {camera_mode=foto} a la niña
+sácale otra {camera_mode=foto} a esto
+sácale otra {camera_mode=foto} a la niña
+hazle una {camera_mode=foto} al paisaje
+hazle otra {camera_mode=foto} a esto
+hazle otra {camera_mode=foto} al paisaje
+sácale una {camera_mode=foto} a la niña
+sácale una {camera_mode=foto} al gato
+sácale otra {camera_mode=foto} al gato
+sácale una {camera_mode=foto} al paisaje

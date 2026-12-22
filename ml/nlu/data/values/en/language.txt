@@ -1,0 +1,60 @@
+# language (EN)
+spanish
+Spanish
+spanish
+french
+French
+french
+german
+German
+italian
+Italian
+portuguese
+Portuguese
+english
+English
+chinese
+mandarin
+japanese
+Japanese
+korean
+russian
+arabic
+dutch
+greek
+turkish
+polish
+swedish
+norwegian
+danish
+finnish
+czech
+hungarian
+romanian
+ukrainian
+hebrew
+hindi
+catalan
+basque
+galician
+irish
+welsh
+scottish gaelic
+icelandic
+croatian
+bulgarian
+thai
+vietnamese
+indonesian
+swahili
+latin
+cantonese
+brazilian portuguese
+mexican spanish
+mandarin chinese
+persian
+urdu
+serbian
+slovak
+afrikaans
+tagalog

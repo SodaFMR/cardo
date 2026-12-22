@@ -1,0 +1,36 @@
+# datetime.holiday (EN)
+christmas
+Christmas day
+christmas eve
+Halloween
+easter
+Easter Sunday
+thanksgiving
+valentine's day
+mother's day
+Mother's Day
+father's day
+new year's eve
+new year's day
+labor day
+memorial day
+good friday
+st patrick's day
+black friday
+the first day of summer
+the first day of spring
+independence day
+boxing day
+chinese new year
+ramadan
+hanukkah
+ash wednesday
+carnival
+pancake day
+earth day
+groundhog day
+the winter solstice
+martin luther king day
+columbus day
+bonfire night
+easter monday

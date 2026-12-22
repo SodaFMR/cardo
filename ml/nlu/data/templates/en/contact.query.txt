@@ -1,0 +1,142 @@
+# contact.query (EN)
+what's {contact.possessive} birthday
+what's {contact.possessive} address
+what is {contact.possessive} mobile number
+what is {contact.possessive} birthday
+what is {contact.possessive} cell number
+what is {contact.possessive} home address
+what's {contact.possessive} mobile number
+what's {contact.possessive} home address
+what is {contact.possessive} number
+what's {contact.possessive} email
+what is {contact.possessive} email
+what's {contact.possessive} number
+what's {contact.possessive} date of birth
+what is {contact.possessive} address
+what is {contact.possessive} work number
+what is {contact.possessive} phone number
+what's {contact.possessive} email address
+what's {contact.possessive} cell number
+what is {contact.possessive} date of birth
+what is {contact.possessive} email address
+what is my {contact.relpos} email
+what is my {contact.relpos} email address
+what is my {contact.relpos} address
+what's my {contact.relpos} phone number
+what's my {contact.relpos} birthday
+what's my {contact.relpos} email
+what is my {contact.relpos} home address
+what is my {contact.relpos} phone number
+what's my {contact.relpos} address
+what is my {contact.relpos} birthday
+what's my {contact.relpos} home address
+what is my {contact.relpos} mobile number
+what is my {contact.relpos} number
+what's my {contact.relpos} number
+what's my {contact.relpos} email address
+what's my {contact.relpos} mobile number
+find {contact.possessive} email
+do you have {contact.possessive} contact info
+tell me {contact.possessive} contact
+get me {contact.possessive} contact details
+give me {contact.possessive} birthday
+give me {contact.possessive} address
+I need {contact.possessive} phone number
+I need {contact.possessive} contact details
+get me {contact.possessive} contact info
+show me {contact.possessive} birthday
+give me {contact.possessive} number
+tell me {contact.possessive} contact info
+do you have {contact.possessive} phone number
+look up {contact.possessive} contact
+get me my {contact.relpos} birthday
+look up my {contact.relpos} birthday
+tell me my {contact.relpos} phone number
+tell me my {contact.relpos} birthday
+I need my {contact.relpos} number
+show me my {contact.relpos} birthday
+get me my {contact.relpos} number
+look up my {contact.relpos} address
+show me my {contact.relpos} number
+find my {contact.relpos} address
+when is {contact.possessive} birthday
+where does my {contact.relation} live
+how old is my {contact.relation}
+when's my {contact.relpos} birthday
+when's {contact.possessive} birthday
+where does {contact} live
+when was {contact} born
+look up the address of {contact}
+what's the contact for {contact}
+find the phone number of {contact}
+look up the address for {contact}
+what's the phone number of {contact}
+look up the contact for {contact}
+find the email of {contact}
+look up the email for {contact}
+what is the contact of {contact}
+show me the address for {contact}
+look up the address of my {contact.relation}
+show me the email for the {contact.role}
+show me the number of the {contact.role}
+find the address for the {contact.role}
+find the address of the {contact.role}
+look up the address for the {contact.role}
+what's the number of the {contact.role}
+show me the address for my {contact.relation}
+pull up {contact.possessive} contact
+look up {contact.possessive} profile
+look up {contact.possessive} details
+find {contact.possessive} details
+pull up {contact.possessive} contact card
+show me {contact.possessive} details
+see {contact.possessive} contact
+show me {contact.possessive} info
+find {contact} in my contacts
+look up {contact} in my contacts
+show {contact} in my contacts
+open {contact} in my contacts
+find my {contact.relation} in my contacts
+show my {contact.relation} in my contacts
+open my {contact.relation} in my contacts
+do I have {contact.possessive} email
+is there {contact.possessive} number saved
+do I have {contact.possessive} address
+have I got {contact.possessive} address saved
+do I have {contact.possessive} email saved
+have I got an address for {contact}
+have I got the number for {contact}
+have I got an email for {contact}
+do I have the email for {contact}
+do I have an address for {contact}
+is {contact} in my contacts
+what number do I have for {contact}
+what day is {contact.possessive} birthday
+how do I get hold of {contact}
+how do I get in touch with {contact}
+how do I contact {contact}
+please give me {contact.possessive} email
+can you give me {contact.possessive} email
+could you tell me {contact.possessive} email
+could you tell me {contact.possessive} number
+please look up {contact.possessive} number
+could you look up {contact.possessive} address
+{contact.possessive} phone number
+{contact.possessive} email
+{contact.possessive} birthday
+{contact.possessive} number
+{contact.possessive} address
+my {contact.relpos} birthday
+my {contact.relpos} address
+my {contact.relpos} phone number
+my {contact.relpos} number
+my {contact.relpos} email
+um what's {contact.possessive} address
+um what's {contact.possessive} number
+hey what's {contact.possessive} number
+hey find {contact.possessive} number
+hey find {contact.possessive} email
+hey what's {contact.possessive} email
+search contacts for {contact}
+search my address book for {contact}
+search my contacts for {contact}

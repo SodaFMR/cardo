@@ -1,0 +1,5 @@
+# unit_from.o_len_a (EN): unit_from.o_len values on side A of the length split; the from/to sides of a template never share a unit.
+kilometer
+meter
+centimeter
+millimeter

@@ -1,0 +1,3343 @@
+# out_of_scope (en) - no slots ever.
+# --- alarm / clock keyword traps (questions, how-to, history, opinions) ---
+my alarm didn't ring this morning
+I hate alarm clocks
+alarm clocks are annoying
+the alarm clock was invented by who
+is it bad to hit snooze
+is it healthy to wake up at 5
+tell me a bedtime story
+sing me a lullaby
+help me fall asleep
+# --- calls / contacts / messages / email traps ---
+who owns this phone number
+is it rude to text during dinner
+is it okay to call someone at midnight
+should I call my ex
+should I text her back
+what should I say to my boss
+what should I text my girlfriend
+what do I say when someone calls me by mistake
+what's the number for directory assistance
+how many contacts do I have
+how many missed calls can the phone store
+call me an Uber
+call me a taxi
+call me by my nickname
+call of duty
+call of the wild
+what's a call option
+# --- music / media traps ---
+what song is stuck in my head
+what are the lyrics of Despacito
+do you like music
+what's your favorite song
+what's your favorite band
+what kind of music do you like
+do you listen to music
+can you sing
+sing me a song
+sing happy birthday
+sing something
+hum me a tune
+rap for me
+beatbox for me
+turn the music into a ringtone
+# --- maps / places / navigation traps ---
+I think I'm going the wrong way
+are we there yet
+is it better to walk or take the bus
+is it faster to fly or take the train
+book me a table at a restaurant
+book a taxi to the airport
+book a hotel in Paris
+book a flight to Rome
+book me a flight to London
+book two tickets to the concert
+reserve a table for four tonight
+reserve a room at the Hilton
+buy me a train ticket
+order me a pizza
+order a pizza
+order some food
+order me a coffee
+order a burger from McDonald's
+order groceries
+order a cab
+buy some milk
+buy this on Amazon
+buy a new phone
+buy tickets for the game
+buy two tickets to the movies
+add milk to my Amazon cart
+pay my phone bill
+pay my rent
+pay the electricity bill
+send money to my brother
+transfer fifty dollars to Ana
+transfer money to my savings
+check my bank balance
+how much money do I have
+what's my account balance
+Venmo my friend ten dollars
+pay for my coffee
+top up my phone
+renew my passport
+file my taxes
+subscribe me to the newsletter
+sign me up for the gym
+sign me up for the marathon
+enroll me in the course
+# --- weather traps (history, trivia, how-to) ---
+is it always rainy in Seattle
+is it true that it never rains in Egypt
+can it rain fish
+I love sunny days
+I hate the rain
+winter is my favorite season
+do you like the rain
+do you like snow
+what's your favorite season
+# --- notes / reminders / calendar / planning traps ---
+meetings are boring
+I hate meetings
+I have too many meetings
+I have so much to do
+I'm so busy today
+I'm so tired of all this
+I have a lot on my plate
+I forgot what I was going to say
+I forgot my keys
+I forgot my wallet
+I can't remember where I put my phone
+where did I leave my keys
+where are my glasses
+send an invite to everyone
+invite my team to the meeting
+join my Zoom call
+join the Teams meeting
+share my screen
+print this document
+print my boarding pass
+scan this document
+# --- phone / device / settings traps ---
+turn on auto rotate
+turn off auto rotate
+turn on auto brightness
+turn off adaptive brightness
+rotate the screen
+lock the screen
+unlock my phone
+lock my phone
+restart my phone
+reboot the phone
+turn off my phone
+power off the phone
+shut down my phone
+shut down the phone
+update my phone
+update the software
+check for updates
+update all my apps
+install this app
+download this app
+download Spotify
+uninstall this app
+delete this app
+clear my cache
+clear the cache
+delete my browsing history
+clear my history
+how much storage do I have left
+how much storage is left
+how much free space do I have
+how much RAM does my phone have
+what phone do I have
+what's my phone's model number
+what's my IP address
+what's my Wi-Fi password
+what's the Wi-Fi password here
+what's my phone number
+what's my email address
+what's my name
+what's my address
+am I connected to the internet
+how strong is my signal
+how many bars do I have
+what's my signal strength
+test my internet speed
+run a speed test
+what's my download speed
+how many times can I charge my phone
+is it bad to charge overnight
+unlock the car
+lock the front door
+open the garage door
+turn on the lights in the living room
+turn off the kitchen lights
+turn on the TV
+turn off the TV
+change the channel
+turn on the air conditioning
+turn up the heating
+set the thermostat to twenty one degrees
+close the blinds
+start the vacuum
+start the washing machine
+switch on the coffee machine
+turn on the heater
+turn on the fan
+# --- calculator / units / currency / translate / time zone ---
+what time is it in Tokyo when it's 3 pm in London
+convert 3 pm London time to Tokyo time
+what's 9 am Pacific in Eastern time
+what's the meaning of life
+# --- general knowledge / science / history ---
+how old am I
+what should I name my dog
+what should I do this weekend
+what should I do today
+is it safe to eat raw eggs
+is it true that we only use ten percent of our brain
+can you freeze milk
+# --- opinions / chit-chat beyond greet/thanks/identity ---
+tell me a riddle
+tell me a story
+tell me a fun fact
+tell me a random fact
+tell me something interesting
+tell me something I don't know
+tell me a secret
+tell me a scary story
+tell me a tongue twister
+what's your favorite color
+what's your favorite food
+what's your favorite movie
+what's your favorite animal
+what's your favorite number
+what's your favorite book
+what's your favorite sport
+what's your opinion on pineapple on pizza
+what do you think about pineapple on pizza
+what do you think about cats
+what do you think of dogs
+what do you think of Elon Musk
+what do you think about politics
+what do you think about the weather
+what do you think about me
+what do you think I should do
+do you like pizza
+do you like cats
+do you like dogs
+do you like me
+do you like your job
+do you like talking to me
+do you love me
+do you hate me
+do you think I'm funny
+do you get tired
+do you get bored
+do you eat
+do you dream
+do you ever get lonely
+do you believe in God
+do you believe in aliens
+do you believe in ghosts
+do you think robots will take over the world
+do you have any siblings
+do you have a girlfriend
+do you have friends
+do you want to be my friend
+do you want to play a game
+let's play a game
+let's play twenty questions
+let's play trivia
+let's play hangman
+let's play rock paper scissors
+play truth or dare with me
+quiz me
+give me a quiz
+ask me a question
+ask me something
+rock paper scissors
+spin the wheel
+pick a card
+pick a random name
+choose for me
+decide for me
+I love you
+I love you Cardo
+I like you
+I hate you
+I miss you
+you're stupid
+you're dumb
+you're annoying
+you're useless
+you're funny
+you're smart
+you're cool
+you're the best
+you're awesome
+you're wrong
+you're so slow
+you're boring
+go away
+leave me alone
+get lost
+good job
+nice job
+well done
+you did great
+that was funny
+that's funny
+that's not funny
+that's interesting
+that's cool
+that's amazing
+that's weird
+that's sad
+that's terrible
+that's crazy
+that's not what I asked
+that was wrong
+you misunderstood me
+you got it wrong
+that's not helpful
+I'm bored
+I'm so bored
+I'm tired
+I'm hungry
+I'm thirsty
+I'm sad
+I'm happy
+I'm angry
+I'm stressed
+I'm nervous
+I'm excited
+I'm scared
+I'm sick
+I'm lonely
+I'm cold
+I'm hot
+I feel sick
+I feel sad
+I feel great
+I feel lonely
+I feel like pizza
+I had a bad day
+I had a great day
+I had a terrible day
+I had a weird dream
+I just got a promotion
+I just got engaged
+I got a new job
+it's my birthday
+it's my birthday today
+today is my birthday
+it's Friday
+it's Monday again
+it's late
+it's early
+it's a nice day
+what a day
+what a beautiful day
+life is hard
+life is good
+life is short
+I can't sleep
+I can't decide
+I can't believe it
+I need advice
+I need a hug
+I need a break
+I need a vacation
+I need to vent
+I need to talk to someone
+I want pizza
+I want to go on holiday
+I want to learn something new
+I want to be a millionaire
+I want to quit my job
+I wish I could fly
+I wonder what's for lunch
+can you dance
+can you cook
+can you drive
+can you see me
+can you think
+can you feel
+can you lie
+can you swear
+can you keep a secret
+can you do my homework
+can you write my essay
+can you write me a poem
+can you write a song for me
+can you write a haiku
+write me a poem
+write me a haiku
+write me a limerick
+write a poem about the sea
+write a song about love
+write a short story
+write me a story about a dragon
+write an essay on climate change
+write me a cover letter
+write a message for me
+compose a poem
+rhyme something
+say something
+say something nice
+say something mean
+say a tongue twister
+say a bad word
+say your favorite word
+say cheese
+say my name
+call me master
+call me boss
+call me sir
+call me Alex from now on
+speak like a pirate
+talk like a robot
+talk to me
+talk dirty
+talk about something else
+let's talk
+let's chat
+let's talk about movies
+let's talk about food
+let's talk about space
+can we talk
+can I ask you a question
+can I ask you something
+I have a question
+I have a question for you
+can you answer a question
+can you answer anything
+do you know everything
+are you smart
+are you smarter than me
+are you better than Siri
+are you better than Alexa
+are you better than Google
+are you stupid
+are you happy
+are you sad
+are you angry
+are you tired
+are you hungry
+are you busy
+are you free
+are you single
+are you married
+are you evil
+are you good
+are you scared of anything
+are you afraid of the dark
+are you going to take over the world
+is it a bird
+is it a plane
+is the cake a lie
+is a hot dog a sandwich
+is cereal a soup
+which came first the chicken or the egg
+what's the airspeed velocity of an unladen swallow
+what is the answer to life the universe and everything
+what's the secret of the universe
+what's the best advice you have
+what's the weirdest thing you know
+what's the funniest thing you know
+what would you do if you were me
+what would you do with a million dollars
+what would you do if you were human
+what if I told you I was a robot
+what if the earth stopped spinning
+what if we never had electricity
+what if I won the lottery
+would you rather fly or be invisible
+would you rather be rich or famous
+would you rather have a dog or a cat
+if you could have any superpower what would it be
+if you could travel anywhere where would you go
+if you were a color what would you be
+if you were an animal what would you be
+if you were a food what would you be
+who's your favorite singer
+who's your favorite actor
+who's your best friend
+who's the best president
+who's the smartest person alive
+who's the most beautiful woman
+who's the most handsome man
+who's your hero
+who let the dogs out
+who am I
+who am I really
+who is my favorite singer
+who wants to be a millionaire
+who cares
+who knows
+who said that
+who's there
+who's knocking
+who farted
+who's the boss
+who's your daddy
+who is going to win
+# --- fragments, noise, nonsense ---
+umm
+uh
+uhh
+um
+hmm
+hmmm
+er
+erm
+ah
+oh
+oh no
+oh well
+oh dear
+oh my god
+oh my gosh
+oh wow
+wow
+whoa
+ooh
+aha
+ha ha
+haha
+lol
+lmao
+omg
+ugh
+argh
+sigh
+yikes
+oops
+whoops
+damn
+shoot
+shit
+crap
+what the heck
+what the hell
+what on earth
+you know
+you know what
+you know what I mean
+like
+well
+well then
+well well well
+so
+so anyway
+anyway
+anyways
+and
+and then
+and so
+but
+but why
+but how
+but what
+because
+because of
+because I said so
+or
+or not
+or something
+or maybe
+maybe
+perhaps
+possibly
+probably
+I don't know
+I dunno
+I have no idea
+no idea
+beats me
+whatever
+whatever you say
+I don't care
+I don't mind
+it's up to you
+you decide
+interesting
+indeed
+really
+seriously
+is that so
+is that right
+is that true
+is that a fact
+is that possible
+for real
+no kidding
+get out
+you don't say
+tell me more
+now what
+what now
+what next
+what else
+what else is there
+what's next
+what's going on here
+what's wrong
+what's the matter
+what's the problem
+what do you want
+what do you need
+what am I doing
+what am I doing here
+where
+where to
+where is it
+where is he
+where is she
+where are they
+where did it go
+where did everyone go
+when
+when is it
+when was that
+when did that happen
+who
+who is it
+who is he
+who is she
+who is that
+who are they
+which one
+which way
+which is it
+how
+how come
+how many
+how much
+how long
+how far
+how about that
+how about it
+how is that possible
+how so
+how did that happen
+how did you know
+how do you know
+how should I know
+why
+why me
+why is that
+why is it
+why did that happen
+why would you say that
+why are you asking
+why are you doing that
+the
+the thing
+the thing is
+the thing with the thing
+thing
+the thingy
+that thing
+this thing
+that one
+this one
+the other one
+the first one
+the last one
+the red one
+number one
+number two
+option one
+option two
+option three
+item one
+item three
+one
+two
+three
+one two three
+one two three four
+testing
+testing testing
+testing one two three
+test
+test test
+mic check
+check one two
+blah blah blah
+blah
+bla bla
+la la la
+na na na
+doo doo doo
+tra la la
+abracadabra
+alakazam
+hocus pocus
+open sesame
+supercalifragilisticexpialidocious
+asdf
+qwerty
+lorem ipsum
+the quick brown fox jumps over the lazy dog
+how much wood would a woodchuck chuck
+peter piper picked a peck of pickled peppers
+she sells seashells by the seashore
+red lorry yellow lorry
+twinkle twinkle little star
+happy birthday to you
+row row row your boat
+jingle bells
+old macdonald had a farm
+mary had a little lamb
+a b c d
+alpha bravo charlie
+to be or not to be
+once upon a time
+black or white
+up and down
+left and right
+ice cream
+hot dog
+pizza
+coffee
+cats
+dogs
+beer
+bananas
+spaghetti
+football
+# keyword traps: screenshots/screen recording, posting photos, should-I advice
+take a screenshot
+screenshot this
+grab a screenshot
+capture the screen
+record my screen
+start screen recording
+post this picture on Instagram
+upload my photos to the cloud
+share this photo on Twitter
+edit this photo
+delete my last photo
+make a photo collage
+back up my photos
+put a filter on this picture
+should I call my boss back
+should I text him
+do you think I should call her
+is it too late to call my mom
+should I reply to that message
+should I send that email
+is it rude to text at midnight
+my alarm woke the baby
+the alarm rang too early today
+our alarm rang too early yesterday
+my phone alarm is really loud this morning
+his alarm is broken again
+our alarm clock is really loud
+his alarm never rang again
+the alarm woke the baby this morning
+his alarm kept ringing today
+her alarm rang too early today
+her alarm woke the whole house
+the phone alarm woke the whole house
+the phone alarm woke the baby today
+the phone alarm rang too early yesterday
+her alarm clock is really loud today
+her alarm is broken today
+our alarm rang too early today
+my alarm is really loud today
+our alarm is broken this morning
+the alarm kept ringing
+our alarm clock woke the baby again
+her phone alarm didn't ring today
+our phone alarm rang too early this morning
+our alarm clock woke the whole house again
+my phone alarm didn't ring this morning
+our alarm clock rang too early this morning
+her alarm clock is broken
+her alarm didn't ring yesterday
+our phone alarm is really loud today
+the alarm scared the cat this morning
+my alarm clock woke the whole house again
+our alarm never rang
+my phone alarm didn't ring
+our phone alarm didn't ring again
+the phone alarm rang too early
+my alarm clock rang too early
+her alarm scared the cat again
+his phone alarm is broken
+her alarm clock is really loud this morning
+my alarm woke the baby today
+our alarm clock never rang today
+his phone alarm didn't ring
+her alarm clock kept ringing this morning
+my alarm clock never rang yesterday
+her alarm woke the baby yesterday
+her phone alarm is broken yesterday
+our phone alarm kept ringing today
+her alarm clock never rang
+our alarm clock kept ringing again
+the alarm clock never rang this morning
+my phone alarm rang too early
+her alarm clock is really loud again
+the alarm clock didn't ring this morning
+my alarm clock kept ringing yesterday
+my alarm clock woke the whole house today
+our alarm scared the cat
+the alarm clock never rang again
+our alarm never rang again
+her alarm clock rang too early yesterday
+the alarm didn't ring again
+he forgot to set my alarm again
+the neighbour threw away his alarm three times
+my flatmate snoozed her alarm three times
+he turned off my alarm three times
+the neighbour threw away his alarm
+he slept through his alarm again
+the neighbour turned off my alarm
+the neighbour snoozed my alarm and was late
+my flatmate snoozed his alarm again
+my flatmate turned off the alarm and was late
+my flatmate slept through her alarm three times
+the neighbour threw away my alarm again
+she snoozed my alarm and was late
+she forgot to set her alarm and was late
+my brother turned off my alarm again
+the neighbour snoozed her alarm
+my brother snoozed the alarm three times
+she turned off the alarm three times
+she forgot to set his alarm and was late
+the neighbour snoozed her alarm three times
+she snoozed her alarm and was late
+she forgot to set the alarm three times
+my brother forgot to set her alarm and was late
+my brother turned off her alarm three times
+the neighbour slept through the alarm
+my flatmate threw away her alarm again
+he slept through her alarm again
+the neighbour threw away the alarm
+she switched off her alarm
+my brother forgot to set her alarm
+he threw away her alarm
+she slept through my alarm three times
+he snoozed the alarm three times
+she turned off her alarm and was late
+the neighbour turned off his alarm
+he slept through his alarm three times
+he turned off the alarm
+my brother turned off her alarm again
+she slept through her alarm three times
+he slept through my alarm again
+a car alarm was a false alarm
+that school alarm needs new batteries
+that smoke alarm went off all night
+that car alarm needs new batteries
+a school alarm won't stop
+the car alarm woke us up
+that school alarm was a false alarm
+that car alarm started for no reason
+that shop alarm started for no reason
+that car alarm won't stop
+a school alarm went off all night
+the house alarm woke us up
+the school alarm started for no reason
+a car alarm needs new batteries
+that smoke alarm woke us up
+the burglar alarm started for no reason
+that burglar alarm started for no reason
+a smoke alarm was a false alarm
+that house alarm woke us up
+a house alarm started for no reason
+a smoke alarm woke us up
+that burglar alarm woke us up
+the smoke alarm was a false alarm
+that school alarm went off all night
+the shop alarm started for no reason
+that school alarm won't stop
+the school alarm won't stop
+that car alarm went off all night
+the car alarm went off all night
+a car alarm started for no reason
+arm the garage alarm
+disarm the house alarm
+arm the burglar alarm
+turn on the burglar alarm
+switch off the house alarm
+disarm the burglar alarm
+reset the house alarm
+reset the garage alarm
+turn on the home alarm
+reset the home alarm
+turn on the car alarm
+disarm the garage alarm
+switch off the security alarm
+disarm the home alarm
+disarm the car alarm
+disarm the security alarm
+turn on the garage alarm
+reset the security alarm
+switch off the garage alarm
+arm the house alarm
+we hate reminders
+I never use alarm clocks
+I love timers
+we never use my alarm
+we always ignore my alarm
+we never use alarm clocks
+I hate timers
+I love alarms
+we love reminders
+we hate alarms
+I always ignore my alarm
+I can't stand timers
+we can't stand my alarm
+we can't stand alarm clocks
+we love my alarm
+I always ignore alarms
+we can't stand reminders
+I hate my alarm
+I can't stand reminders
+the dishwasher timer is too quiet
+the microwave timer is broken
+the dishwasher timer is broken
+the oven timer just rang
+the dishwasher timer just rang
+the egg timer never works
+the egg timer is broken
+the microwave timer is too quiet
+the microwave timer never works
+the washing machine timer is broken
+the oven timer beeped twice
+the microwave timer beeped twice
+the washing machine timer beeped twice
+the dishwasher timer never works
+the washing machine timer never works
+the microwave timer just rang
+the egg timer beeped twice
+the egg timer just rang
+the oven timer is too quiet
+the washing machine timer is too quiet
+the reminder was from last week
+the alert popped up twice
+the reminder scared me
+the reminder came too late
+the alert scared me
+the notification scared me
+the notification popped up twice
+the alert was from last week
+the notification never came up
+the reminder popped up twice
+the notification came too late
+the notification was from last week
+the reminder never came up
+the alert came too late
+the alert never came up
+he reminded us about the rent
+he kept reminding me of his father
+he kept reminding us all week
+he reminded me all week
+she kept reminding me about the rent
+she kept reminding us about the rent
+she kept reminding us to lock the door
+she reminded us all week
+he reminded me to lock the door
+he kept reminding us of his father
+she reminded us of his father
+he kept reminding us to lock the door
+he reminded me about the rent
+he kept reminding us about the rent
+he kept reminding me all week
+that reminds me of my school days
+this remind me of home
+you reminds me of my grandfather
+the song reminds me of home
+the song remind me of home
+the song remind me of my school days
+that reminds me of my grandfather
+this remind me of summer
+the song reminds me of a film
+the song remind me of my grandfather
+this reminds me of my school days
+you remind me of my grandfather
+that remind me of a film
+you remind me of summer
+that reminds me of summer
+the bank kept calling for nothing
+my boss rang me for nothing
+the school hung up on me last night
+the school didn't pick up this morning
+my mum called me for nothing
+dad rang me
+my boss didn't pick up twice
+my mum tried to call last night
+my mum kept calling this morning
+he rang me this morning
+she kept calling for nothing
+dad didn't pick up yesterday
+he didn't pick up twice
+laura called me for nothing
+dad didn't pick up
+she tried to call
+dad tried to call for nothing
+laura called back about the car
+the school kept calling
+she hung up on me this morning
+my mum kept calling about the car
+the school hung up on me this morning
+he hung up on me
+laura hung up on me twice
+the bank called me last night
+the school didn't pick up last night
+the school never calls back yesterday
+she tried to call about the car
+he called me last night
+my boss didn't pick up for nothing
+the bank rang me
+the bank rang me yesterday
+laura kept calling yesterday
+the bank tried to call
+my boss hung up on me about the car
+dad hung up on me last night
+he didn't pick up yesterday
+dad kept calling for nothing
+the school rang me yesterday
+she never calls back
+the school hung up on me about the car
+my boss kept calling this morning
+he called back last night
+laura never calls back about the car
+he never calls back this morning
+the bank kept calling about the car
+she hung up on me
+he rang me twice
+the school called me yesterday
+my mum tried to call about the car
+my boss rang me about the car
+the bank called back
+my mum called back yesterday
+he kept calling last night
+my boss called me yesterday
+dad called me
+the school called me for nothing
+laura didn't pick up
+my boss didn't pick up
+my mum hung up on me for nothing
+the doctor said he would call me later
+she said they would ring us later
+she said she would call me tomorrow
+she said he would write us
+she said they would text
+she said he would ring me later
+she said they would ring us
+he said she would text me tomorrow
+she said they would text me back
+he said they would call
+my cousin said they would ring us tomorrow
+they said he would ring us back
+the doctor said they would call us
+she said they would ring me later
+the doctor said he would ring today
+he said he would text today
+he said she would call us later
+they said they would text us later
+he said she would text me later
+my cousin said they would text tomorrow
+the doctor said they would call us later
+he said they would text me
+she said she would text us later
+the doctor said he would write
+they said she would ring us tomorrow
+my cousin said she would ring back
+the doctor said she would text today
+the doctor said he would write us
+the doctor said she would ring me
+he said he would call tomorrow
+my cousin said she would write tomorrow
+he said she would write me back
+they said they would call back
+they said he would call us today
+she said she would text me back
+the doctor said they would call back
+the doctor said they would write me later
+the doctor said she would text us today
+he said he would write us tomorrow
+he said she would text tomorrow
+we called her yesterday
+we wrote to them yesterday
+we wrote to them but got no reply
+I called the council three times
+we called her already
+I wrote to everyone but got no reply
+I wrote to her but got no reply
+I emailed the council but got no reply
+I messaged everyone yesterday
+we texted him three times
+we called the council but got no reply
+we emailed her
+I wrote to him yesterday
+we texted her three times
+I texted him
+I emailed the landlord three times
+I messaged him already
+I messaged the landlord yesterday
+I texted the council already
+we emailed them yesterday
+I called her already
+I texted the council yesterday
+I called the council yesterday
+I wrote to her and nobody answered
+we wrote to her but got no reply
+I called everyone already
+we messaged him but got no reply
+I texted her already
+we emailed him already
+we wrote to everyone but got no reply
+we had a rude message from the bank
+there was another rude message
+there was another strange email from the bank
+I got another long email yesterday
+we had a strange call from a stranger
+I got a scam text yesterday
+there was another strange call
+I got a long call yesterday
+we had a strange text from a stranger
+we had another funny message from the bank
+we had another long email at midnight
+there was a rude message from the bank
+I got another scam message at midnight
+we had another long voicemail from the bank
+there was another rude text at midnight
+there was a strange message yesterday
+I got a scam message from the bank
+I got a long message from a stranger
+there was another funny call yesterday
+there was a long call at midnight
+there was another strange call at midnight
+there was a scam message at midnight
+we had a funny voicemail yesterday
+there was another funny email at midnight
+there was a strange voicemail at midnight
+my son reads texts these days
+nobody reads the phone
+he picks up texts any more
+she replies to the phone at work
+he answers my messages at work
+nobody picks up their emails
+she replies to texts at work
+my son picks up my messages these days
+no one picks up the phone these days
+no one reads my messages any more
+he checks my messages at work
+my son reads their emails at work
+he reads their emails these days
+nobody answers my messages
+nobody picks up texts any more
+my son replies to texts at work
+she answers their emails any more
+my son replies to the phone any more
+she checks the phone any more
+my son replies to my messages these days
+nobody replies to texts any more
+my son picks up the phone these days
+no one answers the phone at work
+he replies to the phone at work
+he checks their emails these days
+it was the postman calling
+that was my ex calling
+it was a sales call
+it was a wrong number
+that was a wrong number
+that was a prank call
+that was a sales call
+it was a prank call
+it was my ex calling
+that was the postman calling
+report this number
+report the last contact
+unblock his caller
+unblock an unknown contact
+report an unknown number
+report that number
+report that caller
+block that contact
+block that number
+unblock this number
+block an unknown caller
+block the last contact
+unblock that number
+block the last number
+block this contact
+block an unknown contact
+report an unknown contact
+unblock an unknown number
+report an unknown caller
+report the last caller
+unblock that contact
+blacklist an unknown contact
+blacklist his caller
+report that contact
+unblock her caller
+record the phone call
+translate my call
+transcribe the call
+transfer this phone call
+translate the call
+mute this conversation
+transcribe my phone call
+translate the phone call
+translate the conversation
+mute the phone call
+transfer my call
+record the call
+mute my conversation
+transfer this conversation
+transfer my phone call
+transcribe my call
+transcribe this phone call
+transcribe the conversation
+transcribe my conversation
+merge my phone call
+set up a group call
+start the conference call
+join the group call
+join the video meeting
+join a conference call
+start a webinar
+set up my video meeting
+host a webinar
+set up the video meeting
+join the webinar
+host a group call
+host the group call
+pin the last chat
+unsend this text
+pin that voicemail
+delete that message
+archive that chat
+unsend this message
+pin my last voicemail
+unsend the last email
+pin this message
+pin my last message
+delete my last text
+forward the last text
+delete this voicemail
+pin that text
+pin this text
+pin my last text
+unsend the last chat
+pin this voicemail
+delete my last message
+archive my last voicemail
+delete a contact from my phone
+add this contact to my phone
+add this phone number to my phone
+delete a phone number to my phone
+add a contact to my phone
+add that phone number in my address book
+add this phone number from my phone
+merge a phone number from my phone
+delete this contact to my phone
+delete a phone number from my phone
+merge a contact to my phone
+merge the old contact in my address book
+delete a phone number in my address book
+merge the old phone number to my phone
+save this contact in my address book
+create our whatsapp group
+rename the family group
+make the work group
+leave a family group
+mute a family group
+leave the whatsapp group
+create a family group
+create the family group
+make our family group
+mute the work group
+create the whatsapp group
+rename our whatsapp group
+call me by my surname
+call me a genius
+call me crazy
+call me old fashioned
+call me your majesty
+first call for passengers to oslo
+last call for drinks
+first call for flight 208
+last call for boarding
+second call for boarding
+second call for drinks
+last call for passengers to oslo
+first call for drinks
+second call for flight 208
+first call for boarding
+last call for flight 208
+second call for passengers to oslo
+on call this weekend
+nature calls
+a call to action
+better call saul
+who you gonna call
+a close call
+call the midwife
+the club postponed our concert because of the rain
+the band postponed the series last minute
+they postponed my series without telling us
+the band moved my wedding again
+the club moved my train again
+they cancelled our class because of the rain
+the band postponed my train last minute
+netflix moved the trip last minute
+my dentist rescheduled our game
+my dentist postponed our series without telling us
+the school cancelled the class last minute
+the band moved my trip because of the rain
+the school rescheduled our trip again
+they rescheduled our train
+my dentist moved my game because of the rain
+they rescheduled our show because of the rain
+they rescheduled our concert because of the rain
+the club called off my concert because of the rain
+the school moved my game
+the airline moved my show again
+the band cancelled the wedding again
+my dentist cancelled the train again
+the band rescheduled my game without telling us
+the band called off my trip because of the rain
+the airline cancelled our class last minute
+netflix postponed our show
+netflix called off our trip because of the rain
+the club called off my concert again
+the airline rescheduled my train again
+netflix rescheduled the game again
+the airline called off my show without telling us
+the band cancelled my trip
+the school moved our series
+netflix postponed the show without telling us
+the band called off our class because of the rain
+they cancelled the train again
+they cancelled our trip again
+they moved my show because of the rain
+the club called off my trip without telling us
+they postponed my game
+netflix postponed the game last minute
+the airline rescheduled the series because of the rain
+netflix postponed my trip last minute
+my dentist called off the class again
+netflix rescheduled my game without telling us
+they rescheduled our series because of the rain
+netflix postponed my train last minute
+my dentist cancelled my class without telling us
+my dentist called off my wedding again
+the band called off our train without telling us
+the school postponed the train without telling us
+netflix rescheduled my show again
+netflix postponed our class without telling us
+the club cancelled our concert last minute
+netflix moved the game
+they called off our class last minute
+the airline called off my concert
+my dentist called off the trip without telling us
+netflix moved my concert because of the rain
+the school postponed our series again
+our dinner went fine
+my appointment went really long
+our interview was fine
+my meeting was fine
+the appointment went better than expected
+the party went great
+my party was a disaster
+the holiday went great
+my holiday went fine
+the exam went a disaster
+our interview was great
+our meeting was great
+the meeting went really long
+my meeting went awful
+my dinner was really long
+our exam went really long
+the exam went better than expected
+my exam was fine
+the dinner went a disaster
+my meeting went a disaster
+the dinner was awful
+our exam was great
+my appointment went fine
+my holiday was great
+the dinner went great
+my holiday was better than expected
+our meeting was a disaster
+the exam was better than expected
+my appointment was a disaster
+the exam was awful
+cancel our amazon contract
+cancel my netflix subscription
+cancel my netflix order
+cancel my internet account
+cancel the magazine contract
+cancel my spotify plan
+cancel the netflix contract
+cancel the netflix order
+cancel our insurance contract
+cancel the gym subscription
+cancel the internet plan
+cancel the insurance account
+cancel my spotify account
+cancel our spotify account
+cancel our netflix subscription
+cancel my netflix contract
+cancel our internet contract
+cancel our insurance subscription
+cancel our magazine account
+cancel the library contract
+cancel the insurance contract
+cancel the spotify plan
+cancel the internet membership
+cancel our gym contract
+cancel our library membership
+cancel our gym membership
+cancel the netflix plan
+cancel my amazon membership
+cancel our amazon subscription
+cancel our netflix membership
+cancel the gym plan
+cancel the gym account
+cancel the magazine account
+cancel my phone account
+cancel the gym membership
+cancel the spotify account
+cancel the amazon plan
+cancel our netflix contract
+cancel the amazon account
+cancel my insurance account
+cancel the phone account
+cancel my insurance membership
+cancel the amazon order
+cancel our spotify order
+cancel my gym membership
+cancel my magazine account
+cancel my amazon plan
+cancel the spotify subscription
+cancel the internet order
+cancel my spotify subscription
+cancel my pizza
+return my parcel
+change the hotel booking
+track our delivery
+change the pizza
+change the purchase
+return the taxi
+chase up that package
+chase up my table for two
+refund my parcel
+chase up that delivery
+chase up our pizza
+cancel the table for two
+return my delivery
+chase up the pizza
+change that table for two
+track our table for two
+return our delivery
+chase up the hotel booking
+track that order
+chase up that taxi
+cancel the hotel booking
+track the package
+track our pizza
+change our pizza
+return that package
+refund my pizza
+cancel the delivery
+chase up my parcel
+track my purchase
+exchange the laptop that broke
+exchange the dress
+exchange the headphones we got last week
+get a refund for the dress that broke
+exchange the headphones that broke
+send back the dress that doesn't fit
+send back the curtains that doesn't fit
+get a refund for the dress we got last week
+send back the jacket
+send back the lamp that doesn't fit
+get a refund for the headphones that doesn't fit
+send back the jacket that doesn't fit
+exchange the jacket that broke
+exchange the lamp that doesn't fit
+send back the laptop today
+get a refund for the laptop today
+send back the lamp we got last week
+send back the laptop that broke
+get a refund for the curtains we got last week
+send back the dress
+exchange the dress we got last week
+send back the headphones today
+get a refund for the lamp we got last week
+exchange the lamp we got last week
+send back the headphones
+get a refund for the lamp today
+send back the jacket that broke
+exchange the laptop we got last week
+exchange the curtains
+get a refund for the jacket that broke
+we missed the first connection
+I nearly missed our early connection
+I missed the last bus
+we got off the last flight
+I nearly missed the first ferry
+we got off our early train
+we caught our first train
+we got off our early flight
+we missed our first bus
+we caught the early bus
+I nearly missed our early ferry
+I caught our first ferry
+we missed the early connection
+I caught the early connection
+we caught the first ferry
+I got off our early ferry
+I got off our first bus
+we caught our early flight
+we nearly missed the early ferry
+we got off our first connection
+my notebook is a mess
+his calendar on the wall is full of doodles
+my shopping bag fell in the bath
+his shopping bag is a mess
+the notebook fell in the bath
+my calendar on the wall is a mess
+my to-do list fell in the bath
+his calendar on the wall got lost
+my calendar on the wall got lost
+my shopping bag got lost
+his to-do list is a mess
+his notebook is a mess
+the diary is a mess
+his to-do list got lost
+the notebook got lost
+I had nothing to wear today
+we have no plans at all this week
+we have nothing to wear today
+I have no plans at all this week
+I have no time this week
+we have no plans at all these days
+we had no time
+I had a lot of work this week
+we have a lot of work this week
+I had a lot of work these days
+I have a lot of work these days
+I had a lot of work today
+I had no plans at all this week
+we had too much on this week
+I have too much on this week
+clear those old backups
+clear my tweets
+delete my browser history
+get rid of my browser history
+erase these tweets
+wipe all my pictures
+delete these account
+clear all my photos
+clear these account
+clear all my account
+erase all my screenshots
+wipe my cache
+clear these cookies
+wipe the tweets
+get rid of these screenshots
+remove my account
+wipe these cache
+get rid of all my pictures
+clear the tweets
+get rid of the apps
+remove these videos
+remove all my old backups
+get rid of the cache
+wipe the cookies
+get rid of all my photos
+get rid of those pictures
+clear my photos
+remove those videos
+remove those cookies
+wipe these videos
+remove those downloads
+remove my videos
+wipe the old backups
+wipe those tweets
+remove the apps
+remove my screenshots
+get rid of these photos
+get rid of those browser history
+clear those tweets
+get rid of my screenshots
+remove my browser history
+erase my apps
+remove those account
+get rid of those files
+erase all my pictures
+remove these screenshots
+erase the apps
+delete all my photos
+erase my browser history
+get rid of all my downloads
+wipe all my tweets
+wipe the pictures
+get rid of my files
+wipe these cookies
+clear the browser history
+wipe these screenshots
+wipe my cookies
+remove those browser history
+delete my pictures
+erase these cookies
+blur the last picture
+crop the watermark
+blur the scratch
+take out the background
+delete the stain
+take out the person behind me
+remove the sticker
+take out the watermark
+blur the sticker
+blur the stain
+remove the person behind me
+crop the scratch
+crop the last picture
+delete the sticker
+delete the last photo
+delete the last picture
+take out the last photo
+blur the person behind me
+remove the watermark
+crop the virus
+crop the stain
+crop the last photo
+blur the virus
+blur the background
+take out the scratch
+blur the watermark
+remove the scratch
+blur the last photo
+delete the person behind me
+remove the last photo
+rate the printer driver
+uninstall that update
+install the game
+buy the ringtone
+update that new version
+review that new version
+review this software
+buy that new version
+rate this update
+update my app
+download a update
+buy the printer driver
+buy my new version
+install that ringtone
+update a printer driver
+install that software
+buy this game
+buy a software
+download that new version
+update the update
+update this update
+review the software
+install my ringtone
+uninstall this game
+buy my software
+update my new version
+rate my update
+buy this app
+uninstall a new version
+buy a app
+shut down this tv
+charge this computer
+unlock the tablet
+factory reset my laptop
+shut down this tablet
+reboot this printer
+reboot my tablet
+turn off my printer
+reboot my phone
+clean my printer
+power off my tablet
+turn off this tv
+power off my tv
+shut down the router
+charge my computer
+unlock this laptop
+reboot this laptop
+shut down my printer
+unlock the printer
+factory reset my computer
+reboot my printer
+shut down my computer
+clean this computer
+unlock the router
+clean my laptop
+clean the phone
+charge the tv
+edit the screen grab
+grab that scan of this page
+edit the scan of this page
+take that scan of this page
+send that screen grab
+grab the scan of this page
+grab the screen recording
+edit a screen grab
+send the scan of this page
+grab that screen recording
+grab that screenshot
+grab that screen grab
+grab a scan of this page
+send a screenshot
+grab a screen grab
+edit that screenshot
+send that screen recording
+edit a screenshot
+send the screenshot
+take that screen grab
+fax that receipt
+sign that page
+photocopy the receipt
+fax this contract
+translate this qr code
+photocopy that document
+photocopy this page
+photocopy this letter
+print that document
+scan the qr code
+sign that document
+sign the receipt
+fax this qr code
+sign that qr code
+fax the contract
+photocopy that page
+photocopy the contract
+sign this page
+translate this page
+scan the page
+disable developer mode
+disable auto rotate
+enable auto rotate
+turn on developer mode
+disable auto brightness
+turn on the vpn
+turn on notifications for instagram
+disable notifications for instagram
+turn on parental controls
+disable voice control
+turn off auto brightness
+turn off voice control
+enable auto brightness
+turn off developer mode
+turn on the screen lock
+set my wallpaper
+change my wallpaper
+set my email signature
+set my password
+change my password
+set my lock screen
+set my keyboard
+change my email signature
+set my pin
+change my font size
+change my profile picture
+change my keyboard
+set my font size
+change my pin
+change my ringtone
+locate my lost earbuds
+ring my tablet
+track my lost earbuds
+track my headphones
+track my other phone
+find my tablet
+locate my headphones
+track my tablet
+locate my dog
+find my other phone
+ring my dog
+locate my other phone
+turn on the light by the bed
+turn on the lights in the garden
+brighten the lights in the garden
+switch off the lamp on the porch
+brighten the lights by the bed
+dim the lights by the bed
+dim the lamp by the bed
+dim the light in the garden
+switch off the lamp by the bed
+turn on the lamp in the hallway
+brighten the lights on the porch
+turn off the lamp in the kitchen
+switch on the light upstairs
+turn on the lamp in the garden
+switch on the lights in the living room
+brighten the lights in the living room
+brighten the lights in the bedroom
+turn on the lamp by the bed
+turn on the lights in the kitchen
+turn on the light in the bedroom
+brighten the light in the living room
+switch on the light in the kitchen
+switch on the lights by the bed
+switch off the lamp in the bedroom
+brighten the light in the kitchen
+switch on the light in the garden
+turn off the light in the garden
+switch off the lights in the living room
+dim the lights in the living room
+brighten the lights upstairs
+dim the lights upstairs
+turn on the lamp in the kitchen
+switch off the lights in the bedroom
+dim the light in the hallway
+brighten the lamp in the kitchen
+turn on the lamp in the living room
+brighten the lamp on the porch
+turn off the lights on the porch
+turn off the lamp in the living room
+switch off the lamp in the garden
+switch on the lights in the bedroom
+switch on the lights on the porch
+switch off the light in the kitchen
+turn off the lights in the kitchen
+turn off the lights by the bed
+brighten the lamp in the garden
+turn on the lights on the porch
+switch off the lights in the garden
+turn off the lamp upstairs
+brighten the lamp upstairs
+switch on the light in the hallway
+switch on the light in the bedroom
+brighten the lamp in the living room
+switch off the light in the hallway
+switch off the lamp in the kitchen
+dim the lamp in the hallway
+dim the lamp in the garden
+brighten the light on the porch
+turn on the light in the kitchen
+switch on the lamp upstairs
+dim the lamp in the living room
+dim the light in the kitchen
+turn off the lamp in the hallway
+brighten the lamp in the bedroom
+turn on the lamp on the porch
+switch off the lamp in the hallway
+switch on the lamp in the kitchen
+brighten the light upstairs
+dim the light on the porch
+switch off the lamp upstairs
+unlock the blinds
+open the windows
+close the back door
+unlock the fridge
+close the fridge
+unlock the gate
+close the curtains
+unlock the curtains
+close the shutters
+close the gate
+lock the blinds
+shut the gate
+open the fridge
+open the curtains
+open the back door
+unlock the boot
+shut the windows
+lock the gate
+lock the shutters
+shut the back door
+shut the fridge
+unlock the back door
+close the front door
+shut the boot
+unlock the garage
+open the blinds
+open the garage
+open the shutters
+lock the boot
+lock the fridge
+shut the shutters
+lock the windows
+lock the garage
+open the gate
+unlock the shutters
+shut the blinds
+lock the back door
+shut the garage
+turn on the washing machine
+turn up the dryer
+turn up the kettle
+turn off the heating
+start the sprinklers
+stop the sprinklers
+start the kettle
+turn on the coffee machine
+stop the dishwasher
+turn off the air conditioning
+turn up the fireplace
+turn down the air conditioning
+turn down the sprinklers
+turn off the dishwasher
+turn on the dishwasher
+turn up the tv
+turn up the washing machine
+stop the fireplace
+turn on the heating
+stop the radiator
+turn up the robot vacuum
+turn down the coffee machine
+turn on the dryer
+start the tv
+turn down the washing machine
+turn off the oven
+turn up the fan
+start the air conditioning
+turn up the air conditioning
+stop the kettle
+turn down the dishwasher
+start the robot vacuum
+turn off the washing machine
+turn down the radiator
+turn up the oven
+start the fireplace
+set the air conditioning at its lowest
+set the air conditioning at 21
+put the fridge at 180 degrees
+put the fridge to 180 degrees
+set the heating to 21
+set the fridge at 18
+put the thermostat at 180 degrees
+set the fridge at its lowest
+set the oven at 21
+put the air conditioning at 180 degrees
+set the fridge at four degrees
+set the fridge to 180 degrees
+put the heating to four degrees
+put the oven to 21
+put the fridge at its lowest
+put the fridge to 20
+set the thermostat to 18
+set the heating to its lowest
+set the oven at 18
+put the thermostat to 18
+get me a coffee
+brew me a cup of tea
+bring me a cup of tea
+make me some water
+brew me a sandwich
+make me breakfast
+bring me a beer
+make me a sandwich
+bring me some water
+brew me a coffee
+get me a beer
+get me a cup of tea
+get me a sandwich
+brew me a beer
+bring me breakfast
+wash the horse
+brush the baby
+walk the baby
+wash the cat
+wash the baby
+walk the cat
+brush the cat
+walk the fish
+brush the horse
+feed the dog
+wash the dog
+feed the horse
+feed the baby
+walk the horse
+wash the fish
+tidy the bathroom
+clean the car
+hoover my bathroom
+mop the living room
+tidy my car
+mop the stairs
+mop my stairs
+tidy my bathroom
+mop my desk
+clean the stairs
+hoover my desk
+mop the bedroom
+tidy the car
+hoover my car
+hoover the stairs
+it's too hot in the car
+it's too dark in this room
+it's too noisy in this room
+it's too noisy in here
+it's too stuffy in this room
+it's too dark in the car
+it's too loud in the office
+it's too loud in the car
+it's too hot in the office
+it's too stuffy in here
+it's too stuffy in the car
+it's too cold in here
+start the car please
+wash my car please
+drive my car please
+drive the car for me
+drive the car please
+start my car please
+drive the car
+wash the car please
+wash the car
+wash my car
+start my car
+refuel the car please
+buy us some sushi
+order me toilet paper
+order us some sushi
+reorder dog food
+order me new trainers
+buy us a large pizza
+buy me toilet paper
+order us new trainers
+reorder us two burgers
+get me some sushi
+buy me printer ink
+reorder nappies
+reorder me toilet paper
+order me a birthday cake
+get us two burgers
+buy a large pizza
+order us a birthday cake
+reorder toilet paper
+get me nappies
+get us a birthday cake
+buy me flowers for my wife
+buy a birthday cake
+get toilet paper
+buy us printer ink
+buy us nappies
+reorder us nappies
+buy me some sushi
+get us nappies
+buy dog food
+reorder new trainers
+order me printer ink
+get a birthday cake
+reorder a birthday cake
+order some sushi
+reorder us a large pizza
+order me some sushi
+buy us a birthday cake
+reorder me new trainers
+reorder me a birthday cake
+reorder me dog food
+reorder us dog food
+order me flowers for my wife
+get me a birthday cake
+reorder me flowers for my wife
+order us nappies
+get me a large pizza
+reorder us flowers for my wife
+order a birthday cake
+order flowers for my wife
+reorder me two burgers
+find and book a flight to lisbon
+reserve us a table for four
+book me a table for four
+book us a rental car
+find and book us a flight to lisbon
+reserve us a flight to lisbon
+reserve us a massage
+reserve a massage
+book us two cinema tickets
+book us a tennis court
+book us a hotel in rome
+find and book a tennis court
+book a massage
+reserve a flight to lisbon
+reserve us two cinema tickets
+book a hotel in rome
+find and book a room by the sea
+reserve me a taxi for eight
+find and book me a massage
+find and book a hotel in rome
+find and book me two cinema tickets
+book us a flight to lisbon
+find and book us a massage
+book a taxi for eight
+reserve us a tennis court
+reserve me a massage
+book me two cinema tickets
+find and book us a rental car
+find and book us two cinema tickets
+find and book me a hotel in rome
+find and book me a flight to lisbon
+book us a taxi for eight
+find and book us a table for four
+find and book a massage
+book us a room by the sea
+reserve us a rental car
+find and book me a rental car
+book me a taxi for eight
+reserve me a table for four
+reserve two cinema tickets
+split my parking fine
+cancel the gas bill
+pay my gas bill
+cancel our parking fine
+cancel the parking fine
+check my credit card
+cancel the bill for dinner
+pay our credit card
+check the parking fine
+split our gas bill
+check the phone bill
+split my mortgage
+split the bill for dinner
+pay my mortgage
+check my rent
+split the gas bill
+pay the parking fine
+cancel my parking fine
+cancel the rent
+check my gas bill
+pay our gas bill
+cancel my credit card
+cancel our rent
+cancel my gas bill
+cancel my bill for dinner
+split my rent
+pay my bill for dinner
+check the water bill
+split my bill for dinner
+split our mortgage
+lend the plumber his half
+transfer the plumber 50 euros
+owe mike the rent
+pay peter some money
+lend the plumber some money
+pay her the rent
+transfer her 50 euros
+owe my son 50 euros
+lend her a hundred dollars
+lend her 50 euros
+lend my son 50 euros
+send her some money
+transfer peter some money
+lend my son the rent
+pay the plumber his half
+send the plumber twenty pounds
+lend mike the rent
+pay the plumber a hundred dollars
+lend the plumber a hundred dollars
+transfer my son 50 euros
+transfer her some money
+transfer my son some money
+owe my son his half
+owe mike a hundred dollars
+owe the plumber the rent
+send mike a hundred dollars
+transfer the plumber a hundred dollars
+send mike his half
+lend the plumber 50 euros
+send peter the rent
+publish that I'm on holiday on tiktok
+publish a story on facebook
+upload a story online
+tweet a story on instagram
+post that
+upload something funny on facebook
+tweet that on instagram
+share something funny on tiktok
+publish something funny on twitter
+tweet that I'm on holiday
+share that I'm on holiday
+publish that I'm on holiday
+tweet this on twitter
+post something funny on twitter
+share this
+tweet that I'm on holiday on instagram
+publish a story on tiktok
+post that I'm on holiday
+tweet this photo on facebook
+upload this on twitter
+share something funny
+upload a story on tiktok
+publish that I'm on holiday on instagram
+tweet a story on twitter
+share this on twitter
+share this on facebook
+publish this on tiktok
+upload that I'm on holiday on facebook
+share that
+share something funny online
+comment on his post
+comment on the last photo
+comment on her tweet
+share that photo
+like her post
+report the last tweet
+comment on his photo
+like that photo
+report his video
+report her photo
+share the last video
+report that tweet
+report the last post
+report her video
+comment on the last video
+call me an uber to the airport
+order me an uber home
+find me a taxi to work
+get me a cab to work
+find me an uber home
+get me a cab to the airport
+find me a lift home
+order me a lift
+call me an uber now
+get me a cab
+insure my car
+rent out my bike
+sell my bike
+return my sofa
+rent out my sofa
+return my car
+return my bike
+sell my old phone
+insure my old phone
+rent out my old phone
+sell my flat
+return my flat
+invent me a haiku
+compose a poem about my cat
+read me a love letter for the wedding
+recite us a rap
+invent us a haiku about love
+recite me an essay for the wedding
+recite us a love letter for my boss
+make up us a story for the wedding
+write us a limerick about my cat
+invent a cover letter for the wedding
+invent me a poem for my boss
+invent us a poem for my boss
+read me a haiku about winter
+read us a love letter about my cat
+make up me a limerick for my boss
+read a limerick about winter
+recite a haiku about winter
+read a speech about winter
+invent us a speech about my cat
+compose us an essay about winter
+recite us a limerick for my boss
+invent a love letter for the wedding
+compose me a limerick about space
+invent me a rap
+read us a love letter about winter
+compose me a haiku
+recite us a cover letter for the wedding
+write me a speech
+recite a cover letter for my boss
+recite a rap about love
+read me a speech for the wedding
+make up a haiku about space
+write me a limerick for my boss
+recite us an essay about my cat
+read us a poem for my boss
+compose us a love letter about space
+compose me a speech for the wedding
+compose us a cover letter
+invent me a poem about love
+invent us a limerick
+read us a story
+compose me an essay about love
+invent a rap about winter
+read me a speech about love
+read a rap for my boss
+read us a haiku about my cat
+write us a limerick for my boss
+write an essay for my boss
+compose me a speech about space
+read me a fairy tale
+read the kids a fairy tale
+read me your life story
+tell us your life story
+read the kids a bedtime story
+tell us a fairy tale
+tell us a scary story
+read me a scary story
+read the kids a story
+tell me your life story
+read me a story
+read us your life story
+read us a fairy tale
+tell us a fun fact
+read me a fun fact
+read the kids a fun fact
+tell the kids a secret
+tell us a riddle
+read us a scary story
+read me a bedtime story
+tell us a story
+tell us another riddle
+read the kids a riddle
+tell the kids your life story
+read us a bedtime story
+sing me a christmas carol
+hum the national anthem
+hum us something
+hum us a song
+rap me a christmas carol
+whistle me a song
+rap us a song
+rap me a lullaby
+rap a song
+hum a song
+rap a lullaby
+whistle a song
+whistle me the national anthem
+sing the national anthem
+rap the national anthem
+whistle us a lullaby
+whistle me a christmas carol
+rap us the national anthem
+whistle us a christmas carol
+play tic tac toe
+let's play a game with me
+start chess with me
+start tic tac toe
+let's play cards
+let's play chess with me
+play cards
+start trivia
+play hide and seek
+play charades
+start a game with me
+let's play tic tac toe
+let's play hide and seek
+play trivia
+start charades
+start hide and seek
+start twenty questions
+play a game with me
+generate me a logo
+make an image of a dragon
+generate a workout plan
+make a slideshow
+make a playlist for the gym
+create me a website
+generate me a workout plan
+build me a logo
+create a logo
+build me a website
+create a mixtape
+make a workout plan
+generate a logo
+generate me a slideshow
+make a logo
+design me a tattoo
+draw me a birthday card
+sketch a tattoo
+draw a horse
+draw me a horse
+design me a horse
+draw me my portrait
+design a tattoo
+sketch me a tattoo
+sketch a birthday card
+design my portrait
+paint me a house
+proofread this report
+rewrite my homework
+finish my essay
+finish my report
+summarise my report
+rewrite my article
+rewrite this article
+rewrite this essay
+proofread this article
+summarise this letter
+finish this letter
+proofread my report
+I am a bit happy
+we're very fed up
+I am very lonely
+I feel very thirsty
+I am really fed up
+we're so excited
+I am cold
+we're a bit sick
+I feel very happy
+I feel so angry
+we're very sick
+I'm really happy
+I feel so cold
+I am sick
+I feel fed up
+I'm a bit nervous
+I'm very fed up
+I'm very nervous
+I am so cold
+I feel really excited
+I am really proud
+I'm really proud
+I feel really sleepy
+I'm a bit fed up
+I'm very proud
+I feel a bit fed up
+we're really stressed
+I'm a bit stressed
+I am very happy
+I'm so cold
+I am so stressed
+we're very sleepy
+I'm a bit lonely
+we're a bit lost
+we're very thirsty
+we're excited
+I am a bit fed up
+I am really sad
+I am so angry
+I am a bit cold
+we're a bit fed up
+we're proud
+I'm really fed up
+I feel so nervous
+I feel a bit sick
+we're lost
+I am really tired
+I'm a bit happy
+I am lonely
+I am so sad
+I feel very sleepy
+I feel very sick
+I'm very angry
+we're very sad
+we're really excited
+I feel stressed
+I feel really tired
+I feel very lost
+I feel a bit nervous
+we're so cold
+I am really stressed
+we're so lonely
+I am really thirsty
+I feel really happy
+we're really proud
+I am angry
+I feel really thirsty
+we're so angry
+we're very happy
+my throat is sore since monday
+my knee is killing me since monday
+my throat is sore again
+my neck hurts since monday
+my head feels better
+my tooth is sore again
+my neck is killing me today
+my knee hurts
+my stomach is killing me
+my throat feels better again
+my back hurts again
+my throat hurts
+my knee is swollen since monday
+my neck feels better since monday
+my foot is swollen again
+my tooth is sore since monday
+my stomach is killing me today
+my head hurts today
+my foot is killing me since monday
+my tooth is swollen today
+my stomach feels better today
+my neck is sore today
+my knee feels better today
+my stomach feels better since monday
+my back is sore today
+my throat is sore today
+my neck hurts
+my knee hurts again
+my foot is swollen since monday
+my back feels better again
+my knee is killing me
+my neck is killing me
+my head is swollen since monday
+my stomach feels better
+my back is swollen again
+my tooth is swollen
+my throat is killing me
+my throat is killing me again
+my foot hurts since monday
+my back feels better since monday
+I can't understand him
+I couldn't remember anything
+I don't understand him
+I never understand him
+I can't breathe properly
+I never breathe properly
+I never remember anything
+I can't eat this
+I can't remember anything
+I couldn't breathe properly
+I couldn't sleep
+I never eat this
+I don't eat this
+I couldn't understand him
+I can't concentrate
+I never sleep
+I don't believe it
+I don't breathe properly
+I couldn't believe it
+I don't remember anything
+I couldn't find my glasses
+I couldn't eat this
+I couldn't concentrate
+I don't sleep
+I don't concentrate
+I never find my glasses
+I don't find my glasses
+I can't find my glasses
+my car is asleep
+my sister is driving me mad
+his neighbour is getting old
+his cat is getting old
+my dog is asleep
+our teacher is the best
+our cat is getting old
+his dog is asleep
+my baby is driving me mad
+my teacher is driving me mad
+my dog is out of control
+his sister is driving me mad
+our sister is out of control
+his cat is very ill
+my sister is asleep
+his teacher is the best
+my neighbour is asleep
+his cat is out of control
+our car is out of control
+our teacher is so funny
+his neighbour is very ill
+his neighbour is out of control
+his sister is out of control
+my car is driving me mad
+my cat is getting old
+our teacher is asleep
+our neighbour is out of control
+our baby is getting old
+my baby is the best
+my neighbour is driving me mad
+I drove to the mountains
+I drove to my parents' house in the rain
+I went to the shops
+I flew to the shops
+they walked to the beach this morning
+they flew to the shops last week
+we walked to the beach
+they ran to the vet this morning
+we went to the mountains last week
+we walked to my parents' house this morning
+we drove to the gym this morning
+they walked to the shops last week
+we flew to a wedding
+we went to the vet yesterday
+I flew to the gym on foot
+we walked to the gym on foot
+I walked to the vet last week
+they ran to the beach last week
+we flew to the shops
+they drove to a wedding on foot
+I walked to the shops this morning
+they went to the mountains yesterday
+we ran to the shops this morning
+I went to my parents' house yesterday
+we drove to the beach last week
+I ran to the gym yesterday
+they flew to the gym this morning
+I went to the gym in the rain
+they went to the beach
+we flew to the vet in the rain
+they ran to the gym last week
+I went to the gym yesterday
+they went to a wedding
+I flew to the vet in the rain
+we drove to my parents' house on foot
+we went to the mountains
+we ran to the beach last week
+we drove to the beach
+we went to the vet this morning
+I ran to the mountains in the rain
+we bought the car for ten pounds
+we bought the fence for ten pounds
+we sold the car
+I sold lasagne
+he bought my watch by accident
+he painted my watch by accident
+he found my watch for ten pounds
+he painted the car by accident
+she bought the car
+she found a bike yesterday
+we sold the fence for ten pounds
+she bought lasagne by accident
+we lost the car
+she painted the fence for ten pounds
+she found the car yesterday
+she cooked the fence for ten pounds
+she found my watch for ten pounds
+we bought a sofa
+she broke my watch by accident
+she bought a wallet
+she painted the fence
+he found the fence by accident
+I bought a bike
+we lost the window for ten pounds
+I found the window by accident
+she found a sofa for ten pounds
+I cooked a wallet
+I cooked the fence last month
+we lost a wallet by accident
+I bought the window for ten pounds
+it poured on our wedding
+it poured last weekend
+it rained last weekend
+it was sunny all day
+it was sunny and we got soaked
+it snowed last weekend
+it snowed the whole trip
+it was freezing the whole trip
+it was freezing all day
+it snowed on our wedding
+it snowed all day
+it was freezing last weekend
+it snowed and we got soaked
+it was sunny last weekend
+it poured the whole trip
+it rained the whole trip
+it rained all day
+it was freezing and we got soaked
+it poured all day
+it rained and we got soaked
+the weather there was awful
+the match was boring
+the film was awful
+the book was amazing
+the hotel was not bad
+the song was not bad
+the song was boring
+the film was too long
+the match was not bad
+the book was sold out
+the hotel was sold out
+the food was amazing
+the weather there was boring
+the food was boring
+the weather there was too long
+the hotel was too long
+the weather there was amazing
+the food was sold out
+the match was too long
+the match was awful
+this band won three awards
+that album is overrated
+that film makes me cry
+that song was number one all summer
+that album won three awards
+this band is overrated
+this album is overrated
+that film was number one all summer
+this album is older than me
+that album is older than me
+that song won three awards
+this song won three awards
+this band is older than me
+that band was number one all summer
+this film won three awards
+when did I lose the charger
+where did we meet the charger
+when did I put the charger
+where did we buy my wallet
+where did I put him
+where did I put my keys
+where did we lose the remote
+when did we lose the charger
+where did we lose the charger
+where did I meet that dress
+where did we meet my wallet
+when did we leave the remote
+when did we meet him
+where did we put my wallet
+where did I lose the remote
+where did we buy the charger
+when did I see the remote
+where did we put the charger
+where did I lose my wallet
+where did we leave my wallet
+where did we put my keys
+when did we put that dress
+where did we leave my glasses
+when did we buy my glasses
+when did we put him
+when did I put him
+where did I leave that dress
+when did I leave the charger
+where did I meet the remote
+where did we lose him
+where did I buy my glasses
+when did I lose the remote
+when did I put my keys
+where did we leave the remote
+where did I buy the remote
+where did I put my wallet
+where did I buy the charger
+when did we see the charger
+when did we meet that dress
+where did we leave my keys
+when did we put my glasses
+where did we lose my wallet
+where did I put the charger
+when did I put my glasses
+where did I see him
+where did I meet my glasses
+when did we lose my glasses
+when did I see the charger
+when did we buy my keys
+where did I buy him
+could I quit my job
+should I buy a house
+would we have another drink
+would we forgive her
+could I get a dog
+could we forgive her
+should we forgive her
+could we tell her the truth
+should I have another drink
+could I forgive her
+would we get a dog
+could we break up with him
+would I have another drink
+would I cut my hair
+should I cut my hair
+should we tell her the truth
+would we move abroad
+could I break up with him
+should we quit my job
+should I forgive her
+should I tell her the truth
+would I forgive her
+would I quit my job
+should we buy a house
+should we move abroad
+should I get a dog
+should we cut my hair
+would I buy a house
+should we have another drink
+could we cut my hair
+could I tell her the truth
+should we break up with him
+would we tell her the truth
+would I tell her the truth
+would we cut my hair
+could we quit my job
+should I quit my job
+would we break up with him
+could we have another drink
+would I break up with him
+did he trust us
+does she love us
+does she like us
+did my teacher trust us
+does my boss like us
+did my boss miss me
+did my cat miss us
+does she remember us
+does he hate me
+did my teacher love us
+did my cat like us
+does my cat trust us
+does my boss remember me
+did he hate me
+did my boss hate us
+does my boss remember us
+does she miss us
+did my teacher hate me
+did he like me
+does my teacher remember us
+does my cat remember us
+does my boss trust me
+did my boss hate me
+did my cat miss me
+did she like us
+did she trust us
+does she love me
+did my boss trust me
+does my teacher miss me
+did my cat hate us
+how many do I earn
+how much hours did I sleep
+how many money have I got
+how much do I earn
+how much steps did I take
+how much do I weigh
+how much money have I got
+how many do I weigh
+how many steps did I take
+how much calories have I eaten
+how much friends do I have
+how many friends do I have
+how many hours did I sleep
+how many did I spend last month
+how much did I spend last month
+how many calories have I eaten
+what am I going to become when I grow up
+what am I going to get for christmas
+what did we say to her
+what did I get for christmas
+what will I get for christmas
+what am I going to do with my life
+what will I eat last night
+what did I dream about
+what am I going to eat last night
+what did we dream about
+what did I become when I grow up
+what will I dream about
+what am I going to dream about
+what did we do with my life
+what did we become when I grow up
+what will I say to her
+what did we get for christmas
+what did I say to her
+what will I become when I grow up
+what did I do with my life
+what will I do last weekend
+what did we eat last night
+what did I eat last night
+what did I do last weekend
+what did we do last weekend
+what smells so bad
+what finished the milk
+what is in the fridge
+who is that noise
+what broke the vase
+what is at the door
+who left the door open
+who smells so bad
+who broke the vase
+who took my charger
+what left the door open
+what took my charger
+what is that noise
+who finished the milk
+who is in the fridge
+who is at the door
+when is my order
+where is the baby's bottle
+where is my other shoe
+when is the remote
+where is my husband
+when is my husband
+where is our waiter
+when is the baby's bottle
+when is our waiter
+when is my parcel
+when is my other shoe
+where is the remote
+where is my order
+where is my parcel
+is the kids nearly done
+are the washing asleep already
+is the kids ready already
+are the washing ready yet
+are the kids ready
+is dinner nearly done
+are dinner asleep already
+is lunch finished yet
+is lunch nearly done yet
+is they ready already
+are the kids nearly done yet
+are lunch late
+is they asleep
+are they nearly done yet
+are they finished already
+is you late
+is lunch asleep
+is they nearly done yet
+is we asleep
+are the washing nearly done
+are we pretty
+am I too old
+do I look clever
+is my sister rich
+do I look in love
+is my sister in love
+is my sister too old
+are we too old
+am I pretty
+are we fat
+is my sister fat
+am I in love
+do I look pretty
+am I dying
+are we normal
+do I look normal
+do I look rich
+is my sister normal
+am I normal
+do I look too old
+will she ever get married
+will she get the job
+will we be on time
+will we be happy
+will she be happy
+will we ever get married
+will I be happy
+will we pass the exam
+will I get the job
+will I pass the exam
+will we get the job
+will we win the lottery
+will she win the lottery
+will I ever get married
+will I win the lottery
+who's your favourite football player
+who's your favourite film
+what's your favourite film
+who's your favourite song
+what's your favourite food
+who's your favourite book
+what's your favourite animal
+who's your favourite colour
+what's your favourite colour
+what's your favourite team
+who's your favourite food
+who's your favourite animal
+what's your favourite song
+what's your favourite football player
+who's your favourite city
+who's your favourite season
+what's your favourite city
+who's your favourite team
+what's your favourite season
+what's your favourite book
+can you have friends
+can you like music
+are you able to get angry
+do you miss me
+are you able to like music
+can you like pizza
+are you able to cry
+can you love me
+are you able to get tired
+are you able to feel pain
+are you able to miss me
+can you cry
+do you get angry
+are you able to love me
+can you miss me
+are you able to believe in god
+are you able to like pizza
+do you feel pain
+are you able to have friends
+can you get tired
+do you cry
+can you believe in god
+can you get angry
+can you eat
+are you able to eat
+can you feel pain
+(are you) bored
+(are you) angry with me
+(are you) ticklish
+(are you) clever
+(are you) jealous
+(are you) scared of the dark
+you're really useless
+you are useless
+you are so beautiful
+you're rude
+you are so rude
+you're really clever
+you're really funny
+you're very clever
+you are really clever
+you're so annoying
+you are so clever
+you're so useless
+you are funny
+you're weird
+you're very sweet
+you are so useless
+you are so funny
+you're really weird
+you are so annoying
+you're very annoying
+you are annoying
+you're beautiful
+you are very rude
+you're really slow
+you are really slow
+you're very useless
+you are clever
+you're very slow
+(I) miss you cardo
+(I) adore you
+(I) adore you so much
+(I) don't trust you cardo
+(I) hate you so much
+(I) hate you cardo
+(I) love you so much
+(I) don't trust you a lot
+(I) hate you a lot
+(I) adore you a lot
+(I) need you so much
+(I) adore you cardo
+(I) love you a lot
+(I) don't trust you
+(I) miss you a lot
+(I) need you cardo
+(I) need you
+why do you talk so much
+why do you always get it wrong
+why do you keep doing that
+you say that
+you never listen
+why do you sound sad
+why do you never listen
+why did you never listen
+you talk so much
+why did you talk so much
+you keep doing that
+you always get it wrong
+why did you keep doing that
+why did you sound sad
+why did you always get it wrong
+is winter disgusting
+was breakfast disgusting
+was my singing any good
+was breakfast any good
+is my singing bad
+is winter bad
+was pineapple on pizza worth it
+is breakfast better than tea
+is breakfast bad
+was football any good
+was winter bad
+was pineapple on pizza disgusting
+was this wine worth it
+was this wine disgusting
+is pineapple on pizza bad
+give me a napkin
+give me the bread
+pass me the remote
+give me the salt
+hand me that towel
+bring me your plate
+hand me the remote
+pass me your plate
+give me that towel
+throw me the bread
+hand me a napkin
+hand me the hammer
+bring me the keys
+hand me your plate
+bring me the blue one
+bring me a napkin
+give me the hammer
+pass me a napkin
+throw me a napkin
+throw me the remote
+bring me the hammer
+pass me the salt
+throw me the salt
+throw me the blue one
+throw me the keys
+pass me that towel
+pass me the keys
+throw me your plate
+give me the keys
+give me the blue one
+hand me the salt
+bring me the bread
+hand me the keys
+pass me the hammer
+pass me the bread
+bring me the salt
+give me your plate
+bring me the remote
+hand me the bread
+bring me that towel
+throw me that towel
+hand me the blue one
+pass me the blue one
+give me the remote
+throw me the hammer
+climb away from there right now
+sit over here now
+come up
+climb into bed now
+sit out of the bath now
+climb in the car now
+climb out of the bath now
+get down kids
+get in the car kids
+get out of the bath
+sit over here
+get into bed right now
+sit away from there please
+get up please
+come in the car kids
+get out of the bath right now
+get in the car right now
+climb away from there now
+sit over here please
+sit down now
+come away from there please
+come off the table now
+come up please
+come over here please
+climb down
+get down please
+come over here kids
+sit into bed
+get away from there now
+get in the car now
+get over here
+come down
+come off the table kids
+come into bed please
+climb in the car right now
+get over here now
+climb up
+climb up kids
+sit up kids
+climb up now
+(don't) run
+(don't) touch that
+(don't) be silly
+(don't) push your sister
+(don't) worry about him
+(don't) forget your coat
+(don't) shout
+(don't) look down
+(don't) eat it all
+put the cat outside
+take the plates away
+put your hands up
+take it over there
+put the rubbish out
+put that down
+take that down
+take your coat off
+take the cat outside
+take the rubbish out
+put the plates away
+put your shoes on
+take your shoes on
+put it over there
+take your hands up
+put your coat off
+keep over please
+keep round the corner
+turn right at the lights
+keep right at the lights
+turn over please
+keep over there
+go left here
+pull left here
+turn left here
+pull right at the lights
+keep left here
+go back a bit
+go right at the lights
+go over there
+pull back a bit
+turn round the corner
+pull over there
+turn over there
+turn back a bit
+pull round the corner
+keep straight on
+go round the corner
+keep back a bit
+turn straight on
+pull straight on
+go straight on
+pull over please
+go over please
+well it started to pour
+so then it started to pour
+well we got lost
+because she just left
+well nobody came
+well I fell over
+well she just left
+because he told me
+so then she just left
+so anyway we got lost
+so anyway nobody came
+and then the car broke down
+because the car broke down
+because it started to pour
+and then it started to pour
+and then they moved to france
+and then nobody came
+because nobody came
+so then the car broke down
+and then he told me
+so anyway the car broke down
+so anyway he told me
+and then we got lost
+and then she just left
+because we got lost
+because I fell over
+so anyway I fell over
+and then I fell over
+because they moved to france
+so anyway they moved to france
+another pint please
+two slice of cake
+one slice of cake
+two bag of crisps
+half a slice of cake
+one coffee to go
+half a bag of crisps
+another tickets to town
+half a coffee to go
+another coffee to go
+another slice of cake
+two kilo of apples
+half a portion of chips
+another kilo of apples
+half a kilo of apples
+two tickets to town
+half a tickets to town
+one kilo of apples
+another portion of chips
+half a pint please
+one portion of chips
+two pint please
+one tickets to town
+another bag of crisps
+two portion of chips
+great weather for ducks
+good job everyone
+good shoes
+great idea mate
+lovely job everyone
+nice catch
+nice house
+great house
+great shoes
+great job everyone
+lovely try
+nice job everyone
+good catch
+lovely weather for ducks
+nice idea mate
+nice weather for ducks
+great try
+good try
+lovely house
+great catch
+good weather for ducks
+good idea mate
+nice try
+lovely catch
+nice shoes
+have you paid him yet
+did you paid him already
+haven't you seen my phone
+have you washed your hands
+haven't you seen my phone yet
+have you seen my phone yet
+haven't you done your homework already
+did you brushed your teeth
+have you locked the car
+haven't you washed your hands yet
+haven't you washed your hands already
+did you seen my phone already
+did you fed the cat
+haven't you locked the car
+did you done your homework yet
+haven't you done your homework
+have you fed the cat yet
+have you locked the car already
+have you brushed your teeth already
+haven't you brushed your teeth
+haven't you paid him yet
+have you brushed your teeth
+did you eaten
+did you seen my phone yet
+did you washed your hands already
+what a view
+what a shame
+such a mess
+such a lovely day
+what a nightmare
+such a nightmare
+such a waste of time
+what a cute dog
+such a cute dog
+what a mess
+such a view
+such a goal
+what a waste of time
+such a shame
+what a goal
+what a lovely day
+darling we're leaving
+kids look at this
+kids dinner's ready
+mum hurry up
+guys stop it
+darling I'm home
+guys hurry up
+honey dinner's ready
+honey stop it
+honey we're leaving
+mum stop it
+dad dinner's ready
+honey hurry up
+kids we're leaving
+darling look at this
+kids I'm home
+darling dinner's ready
+kids stop it
+guys look at this
+honey I'm home
+the big yellow bus
+the little spoon
+the other day
+the end of the road
+a man with the hat
+a end of the road
+my big yellow bus
+my rest of them
+a red one
+the rest of them
+my man with the hat
+my other day
+a other day
+my little spoon
+my red one
+a little spoon
+the man with the hat
+my end of the road
+a rest of them
+did <contact> remember me
+did <contact> love me
+does <contact> love me
+does <contact> hate me
+does <contact> like me
+did <contact> like me
+does <contact> remember me
+did <contact> hate me
+<contact> called me names
+<contact> texted me all night
+<contact> owes me money
+<contact> never picks up
+<contact> is my best friend

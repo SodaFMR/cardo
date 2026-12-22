@@ -1,0 +1,118 @@
+{setting}
+{setting} settings
+the {setting} settings
+{setting} panel
+{setting} menu
+{setting} options
+open {setting}
+open {setting} settings
+open the {setting} settings
+open the {setting} panel
+open the {setting} menu
+open {setting} options
+open my {setting} settings
+launch {setting} settings
+show {setting} settings
+show me the {setting} settings
+show me {setting}
+go to {setting} settings
+go to the {setting} settings
+take me to {setting} settings
+take me to the {setting} settings
+bring up {setting} settings
+pull up the {setting} settings
+can you open {setting} settings
+can you open the {setting} settings
+could you open the {setting} settings
+could you open the {setting} settings please
+can you show me the {setting} settings
+can you take me to the {setting} settings
+please open {setting} settings
+please open the {setting} settings
+hey open the {setting} settings
+{setting} {on_off.particle}
+{setting} {on_off.particle} please
+turn {on_off.particle} {setting}
+turn {on_off.particle} the {setting}
+turn {on_off.particle} my {setting}
+turn {on_off.particle} {setting} please
+turn {on_off.particle} {setting} for me
+turn {setting} {on_off.particle}
+turn the {setting} {on_off.particle}
+turn my {setting} {on_off.particle}
+turn {setting} {on_off.particle} please
+switch {on_off.particle} {setting}
+switch {on_off.particle} the {setting}
+switch {setting} {on_off.particle}
+switch the {setting} {on_off.particle}
+put {setting} {on_off.particle}
+put the {setting} {on_off.particle}
+set {setting} {on_off.particle}
+set the {setting} {on_off.particle}
+{on_off.verb} {setting}
+{on_off.verb} the {setting}
+{on_off.verb} my {setting}
+{on_off.verb} {setting} please
+{on_off.verb} the {setting} please
+{on_off.verb} {setting} for me
+can you turn {on_off.particle} {setting}
+can you turn {on_off.particle} the {setting}
+can you turn {setting} {on_off.particle}
+can you turn the {setting} {on_off.particle}
+can you {on_off.verb} {setting}
+can you {on_off.verb} the {setting}
+could you turn {on_off.particle} {setting}
+could you turn {on_off.particle} the {setting}
+could you turn the {setting} {on_off.particle}
+could you turn {on_off.particle} {setting} please
+could you {on_off.verb} {setting}
+could you {on_off.verb} the {setting} please
+would you turn {on_off.particle} {setting}
+will you turn {on_off.particle} {setting} please
+please turn {on_off.particle} {setting}
+please turn {on_off.particle} the {setting}
+please turn {setting} {on_off.particle}
+please {on_off.verb} {setting}
+please {on_off.verb} the {setting}
+hey turn {on_off.particle} {setting}
+hey turn {on_off.particle} the {setting}
+hey {on_off.verb} {setting}
+okay turn {on_off.particle} {setting}
+ok turn {on_off.particle} {setting}
+um turn {on_off.particle} {setting}
+uh turn {on_off.particle} the {setting}
+so turn {on_off.particle} {setting}
+just turn {on_off.particle} {setting}
+i want to turn {on_off.particle} {setting}
+i wanna turn {on_off.particle} {setting}
+i want to turn {on_off.particle} the {setting}
+i need to turn {on_off.particle} {setting}
+i need to turn {on_off.particle} the {setting}
+i need to turn {setting} {on_off.particle}
+i want to {on_off.verb} {setting}
+i want to {on_off.verb} the {setting}
+i need to {on_off.verb} {setting}
+i'd like to turn {on_off.particle} {setting}
+i'd like to {on_off.verb} {setting}
+i would like to turn {on_off.particle} {setting}
+let's turn {on_off.particle} {setting}
+let me turn {on_off.particle} {setting}
+i need {setting}
+i need {setting} {on_off.particle}
+i want {setting} {on_off.particle}
+i want to use {setting}
+i want to change the {setting}
+i want to check the {setting}
+check {setting}
+check my {setting}
+check the {setting}
+check my {setting} settings
+change {setting}
+change my {setting} settings
+change the {setting} settings
+adjust the {setting} settings
+manage the {setting} settings
+can you {on_off.verb} {setting} for me
+could you {on_off.verb} my {setting}
+I need you to turn {on_off.particle} {setting}
+could you please turn {on_off.particle} the {setting}

@@ -1,0 +1,7 @@
+# quantity.fused_temp_b (ES): quantity.fused_temp values on side B of the temp split; the from/to sides of a template never share a unit.
+72f
+350f
+98f
+32f
+425f
+68f

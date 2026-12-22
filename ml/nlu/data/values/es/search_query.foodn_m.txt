@@ -1,0 +1,33 @@
+# search_query.foodn_m (ES)
+arroz
+chocolate
+café
+té verde
+jamón serrano
+jamón ibérico
+gazpacho
+salmorejo
+queso
+pan
+aguacate
+hummus
+ketchup
+tofu
+sushi
+turrón
+aceite de oliva
+chorizo
+cuscús
+pollo
+atún
+salmón
+yogur griego
+tequila
+ron
+red bull
+colacao
+vino
+cava
+gofio
+queso manchego
+pan integral

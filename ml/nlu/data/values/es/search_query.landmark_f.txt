@@ -1,0 +1,33 @@
+# search_query.landmark_f (ES)
+Torre Eiffel
+Estatua de la Libertad
+Gran Muralla China
+Muralla China
+Sagrada Familia
+Alhambra
+Giralda
+Torre de Pisa
+Gran Pirámide
+Esfinge
+Casa Blanca
+Mezquita de Córdoba
+catedral de Santiago
+catedral de Burgos
+catedral de Sevilla
+Puerta de Alcalá
+Puerta del Sol
+Casa Batlló
+Torre de Londres
+Torre de Hércules
+Basílica de San Pedro
+Fontana de Trevi
+Plaza Mayor
+ópera de Sídney
+torre Agbar
+muralla de Ávila
+catedral de Notre Dame
+Puerta de Brandeburgo
+estación de Atocha
+Torre del Oro
+Pedrera
+Cibeles

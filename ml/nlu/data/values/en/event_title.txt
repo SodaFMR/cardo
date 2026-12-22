@@ -1,0 +1,96 @@
+# event_title (EN): works with no article
+meeting with john
+meeting with sarah
+team meeting
+team standup
+staff meeting
+project meeting
+client meeting
+board meeting
+budget meeting
+one on one with my manager
+lunch with marta
+lunch with the team
+lunch with dad
+coffee with emma
+coffee with an old friend
+dinner with the parents
+dinner with friends
+dinner with alex and priya
+drinks with the team
+brunch with sam
+breakfast with the client
+dentist appointment
+doctor's appointment
+eye exam
+vet appointment
+haircut
+physical therapy
+yoga class
+spin class
+gym session
+piano lesson
+guitar lesson
+spanish class
+swimming lesson
+soccer practice
+football game
+tennis with mike
+date night
+movie night
+game night
+book club
+poker night
+birthday party for lucy
+john's birthday party
+mom's birthday dinner
+anniversary dinner
+baby shower
+bridal shower
+wedding rehearsal
+graduation ceremony
+school play
+parent teacher conference
+job interview
+phone interview
+interview with acme
+call with the client
+conference call
+video call with london
+webinar
+presentation to the board
+car service
+oil change
+flight to chicago
+train to paris
+hotel check in
+airport pickup
+pickup at the airport
+plumber visit
+electrician visit
+cleaner
+delivery window
+house viewing
+apartment viewing
+tax appointment
+meeting with the accountant
+meeting with the lawyer
+visit to grandma
+trip to the beach
+hike with the group
+farmers market
+charity run
+marathon training
+concert
+dentist
+review with the boss
+performance review
+design review
+sprint planning
+sprint retrospective
+all hands
+training session
+workshop
+networking event
+company picnic
+holiday party

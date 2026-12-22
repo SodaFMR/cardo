@@ -1,0 +1,35 @@
+# search_query.natural_m (ES)
+Nilo
+Amazonas
+Ebro
+Tajo
+Duero
+Guadalquivir
+Guadiana
+Danubio
+Misisipi
+Sena
+Támesis
+océano Pacífico
+océano Atlántico
+océano Índico
+mar Mediterráneo
+mar Negro
+mar Muerto
+mar Rojo
+mar Cantábrico
+Gran Cañón
+desierto del Sáhara
+desierto de Gobi
+desierto de Atacama
+lago Titicaca
+lago Ness
+lago de Sanabria
+estrecho de Gibraltar
+canal de la Mancha
+golfo de México
+parque de Doñana
+cabo de Gata
+glaciar Perito Moreno
+Manzanares
+Júcar

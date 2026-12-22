@@ -1,0 +1,31 @@
+# new_datetime.shift (EN)
+an hour later
+an hour earlier
+half an hour later
+half an hour earlier
+15 minutes earlier
+15 minutes later
+ten minutes later
+ten minutes earlier
+20 minutes later
+two hours later
+two hours earlier
+30 minutes later
+30 minutes earlier
+5 minutes later
+an hour and a half later
+one hour later
+one hour earlier
+a quarter of an hour later
+45 minutes earlier
+three hours later
+forty minutes later
+fifteen minutes earlier
+a bit later
+a little earlier
+five minutes earlier
+a few minutes later
+25 minutes earlier
+twenty minutes earlier
+1 hour later
+2 hours earlier

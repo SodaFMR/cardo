@@ -1,0 +1,51 @@
+# search_query.book (ES)
+Don Quijote
+El Quijote
+Cien años de soledad
+La casa de los espíritus
+Romeo y Julieta
+Macbeth
+1984
+Rebelión en la granja
+El gran Gatsby
+Orgullo y prejuicio
+Moby Dick
+El señor de los anillos
+El hobbit
+Harry Potter
+El código Da Vinci
+Crimen y castigo
+Guerra y paz
+Ana Karenina
+La Odisea
+La Ilíada
+Frankenstein
+Drácula
+El principito
+Un mundo feliz
+La Regenta
+Fortunata y Jacinta
+La colmena
+Nada
+Platero y yo
+La sombra del viento
+Los pilares de la tierra
+El nombre de la rosa
+La casa de Bernarda Alba
+Bodas de sangre
+Campos de Castilla
+Rayuela
+Pedro Páramo
+Ficciones
+La Celestina
+El Lazarillo de Tormes
+La vida es sueño
+Patria
+Los miserables
+La metamorfosis
+El alquimista
+It
+Sapiens
+El conde de Montecristo
+La ciudad y los perros
+El amor en los tiempos del cólera

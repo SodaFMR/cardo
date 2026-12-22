@@ -1,0 +1,41 @@
+# quantity.money (EN)
+20
+50
+100
+5
+10
+1000
+250
+15
+75
+30
+500
+200
+12
+35
+80
+2000
+1500
+99
+19.99
+2.50
+twenty
+fifty
+a hundred
+one hundred
+ten
+five
+thirty
+two hundred
+five hundred
+a thousand
+forty
+sixty
+seventy five
+1.5 million
+25
+60
+120
+300
+45
+8

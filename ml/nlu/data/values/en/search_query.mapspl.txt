@@ -1,0 +1,74 @@
+pharmacies
+gas stations
+petrol stations
+coffee shops
+cafes
+supermarkets
+grocery stores
+convenience stores
+atms
+banks
+hospitals
+dentists
+vets
+restaurants
+italian restaurants
+mexican restaurants
+chinese restaurants
+indian restaurants
+thai restaurants
+sushi restaurants
+vegan restaurants
+vegetarian restaurants
+pizza places
+burger joints
+fast food places
+bakeries
+bookstores
+libraries
+laundromats
+hair salons
+barber shops
+gyms
+swimming pools
+parks
+playgrounds
+public toilets
+public restrooms
+parking garages
+ev charging stations
+bike shops
+car washes
+mechanics
+bus stops
+hotels
+hostels
+cinemas
+museums
+art galleries
+pubs
+bars
+ice cream shops
+food trucks
+liquor stores
+florists
+pet stores
+clothing stores
+shoe stores
+shopping malls
+hardware stores
+electronics stores
+phone repair shops
+police stations
+churches
+tourist attractions
+beaches
+campsites
+24 hour pharmacies
+late night restaurants
+cheap restaurants
+good restaurants
+open restaurants
+places to eat
+places to get coffee
+places to park

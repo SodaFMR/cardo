@@ -1,0 +1,108 @@
+# lugar genérico masculino o cadena tras 'al ... más cercano'
+supermercado
+banco
+cajero automático
+cajero
+hospital
+centro de salud
+dentista
+veterinario
+restaurante italiano
+restaurante mexicano
+restaurante chino
+restaurante japonés
+restaurante vegano
+restaurante vegetariano
+restaurante barato
+bar
+bar de tapas
+café
+mercado
+mercado de abastos
+estanco
+kiosco
+quiosco
+locutorio
+cajero de banco
+parking
+aparcamiento
+estacionamiento
+garaje
+taller mecánico
+lavadero de coches
+autolavado
+supermercado 24 horas
+centro comercial
+cine
+museo
+teatro
+parque
+parque infantil
+gimnasio
+polideportivo
+hotel
+hostal
+albergue
+aeropuerto
+paradero de autobús
+cajero automático de santander
+zapatero
+tinte
+peluquero
+barbero
+centro de estética
+centro de salud 24 horas
+punto de carga eléctrica
+punto de recarga para coches eléctricos
+mercadillo
+supermercado ecológico
+puesto de taxis
+banco de sangre
+ayuntamiento
+consulado
+puesto de periódicos
+restaurante de comida rápida
+local de comida para llevar
+restaurante con terraza
+bar con wifi
+café con wifi
+starbucks
+mcdonald's
+burger king
+telepizza
+domino's
+kfc
+subway
+taco bell
+carls jr
+oxxo
+seven eleven
+mercadona
+carrefour
+dia
+lidl
+aldi
+alcampo
+eroski
+liverpool
+walmart
+soriana
+chedraui
+costco
+ikea
+leroy merlin
+decathlon
+zara
+primark
+mediamarkt
+fnac
+apple store
+santander
+bbva
+caixabank
+banorte
+bancomer
+repsol
+cepsa
+shell
+pemex

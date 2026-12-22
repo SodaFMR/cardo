@@ -1,0 +1,36 @@
+# search_query.invention_f (ES)
+rueda
+bombilla
+imprenta
+televisión
+radio
+máquina de vapor
+bicicleta
+cámara de fotos
+lavadora
+cremallera
+brújula
+pólvora
+dinamita
+guitarra
+vacuna
+calculadora
+escalera mecánica
+fregona
+penicilina
+anestesia
+grapadora
+jeringuilla
+jeringuilla desechable
+aspirina
+cerveza
+pizza
+mayonesa
+bandera de España
+moneda
+escritura
+calefacción
+electricidad
+máquina de coser
+nevera
+máquina de escribir

@@ -1,0 +1,90 @@
+# calendar.create (EN) event_title.a = starts with consonant sound, .an = vowel sound, plain = no article needed
+schedule a {event_title.a} {datetime}
+schedule an {event_title.an} {datetime}
+schedule {event_title} {datetime}
+schedule a {event_title.a} {datetime} for {duration.event}
+schedule {event_title} {datetime} for {duration.event}
+schedule a {event_title.a} {datetime} at the {location.the}
+schedule {event_title} {datetime} at {location}
+schedule a {event_title.a} {datetime} at {location}
+schedule an {event_title.an} {datetime} at the {location.the}
+schedule a {event_title.a} for {datetime.bare}
+schedule {event_title} for {datetime.bare}
+add a {event_title.a} to my calendar {datetime}
+add an {event_title.an} to my calendar {datetime}
+add {event_title} to my calendar {datetime}
+add {event_title} to my calendar for {datetime.bare}
+add {event_title} to the calendar {datetime}
+add {event_title} to my calendar {datetime} at {location}
+add {event_title} to my calendar {datetime} for {duration.event}
+add a {event_title.a} {datetime} to my calendar
+add an {event_title.an} {datetime} to my calendar
+add {event_title} {datetime} to my calendar
+add an event {datetime}: {event_title}
+add an event called {event_title} {datetime}
+put {event_title} on my calendar {datetime}
+put {event_title} on my calendar for {datetime.bare}
+put a {event_title.a} on my calendar {datetime}
+put an {event_title.an} on the calendar {datetime}
+put {event_title} {datetime} on my calendar
+put {event_title} in my calendar {datetime} at the {location.the}
+create an event called {event_title} {datetime}
+create an event named {event_title} {datetime}
+create an event {datetime} called {event_title}
+create a calendar event called {event_title} {datetime}
+create a calendar event for {event_title} {datetime}
+create a new event called {event_title} {datetime} for {duration.event}
+create an event {event_title} {datetime} at {location}
+create a {event_title.a} event {datetime}
+create a calendar entry for {event_title} {datetime}
+new event {datetime}: {event_title}
+new event called {event_title} {datetime}
+new calendar event: {event_title} {datetime}
+make a calendar event for {event_title} {datetime}
+make an appointment {datetime}: {event_title}
+set up a {event_title.a} {datetime}
+set up an {event_title.an} {datetime}
+set up {event_title} {datetime} for {duration.event}
+set up a {event_title.a} {datetime} at {location}
+book a {event_title.a} {datetime} in my calendar
+block out {datetime} for {event_title}
+block {datetime} on my calendar for {event_title}
+mark my calendar {datetime} for {event_title}
+put it in my calendar: {event_title} {datetime}
+I have a {event_title.a} {datetime}, add it to my calendar
+I have an {event_title.an} {datetime}, put it on my calendar
+I have {event_title} {datetime}, can you add it to my calendar
+I've got a {event_title.a} {datetime}, schedule it
+I've got {event_title} {datetime} at {location}, put it in the calendar
+there's a {event_title.a} {datetime}, add it to my schedule
+{datetime} I have {event_title}, add it to my calendar
+{datetime} schedule {event_title}
+{datetime}, add {event_title} to my calendar
+{event_title} {datetime}, add it to my calendar
+{event_title} {datetime} at {location}, put that on my calendar
+can you schedule a {event_title.a} {datetime}
+can you add {event_title} to my calendar {datetime}
+could you put {event_title} on my calendar {datetime} for {duration.event}
+could you schedule {event_title} {datetime} at {location}
+could you create an event called {event_title} {datetime}
+please schedule a {event_title.a} {datetime}
+please add {event_title} to my calendar {datetime}
+um schedule {event_title} {datetime}
+hey add {event_title} to my calendar {datetime}
+so I need to schedule a {event_title.a} {datetime}
+I need to schedule a {event_title.a} {datetime}
+I want to add {event_title} to my calendar {datetime}
+I'd like to book an {event_title.an} {datetime}
+# date ranges, self-corrections, regional
+schedule {event_title} {datetime.range}
+add {event_title} to my calendar {datetime.range}
+put {event_title} on my calendar {datetime.range}
+create an event called {event_title} {datetime.range}
+# long preambles
+sorry to bother you but it's been one of those days and I really need you to schedule an {event_title.an} {datetime}
+okay so I've got a really busy week and I keep forgetting things so can you add a {event_title.a} to my calendar {datetime}
+so I was just talking to a friend of mine and she said I should ask you to schedule {event_title} {datetime} for {duration.event}
+ok so I was thinking about it and honestly I just need you to add {event_title} {datetime} to my calendar
+block out {datetime.range} for {event_title}
+block {datetime.range} for {event_title}
+make an appointment with the {event_title.appt} {datetime}

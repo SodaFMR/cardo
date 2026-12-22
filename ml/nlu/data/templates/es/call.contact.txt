@@ -1,0 +1,245 @@
+# call.contact (ES): llamada a una persona o parentesco
+llama a {contact}
+llama a {contact} por favor
+por favor llama a {contact}
+llámale a {contact}
+llámala a {contact}
+llamar a {contact}
+quiero llamar a {contact}
+necesito llamar a {contact}
+tengo que llamar a {contact}
+me gustaría llamar a {contact}
+¿puedes llamar a {contact}?
+¿me puedes llamar a {contact}?
+¿podrías llamar a {contact}?
+¿podrías llamar a {contact} por favor?
+¿puedes llamarle a {contact}?
+¿puedes hacer una llamada a {contact}?
+hazle una llamada a {contact}
+haz una llamada a {contact}
+haz una llamada a mi {contact.relation}
+ponme con {contact}
+ponme con mi {contact.relation}
+comunícame con {contact}
+telefonea a {contact}
+telefonea a mi {contact.relation}
+marca a {contact}
+márcale a {contact}
+marca el número de {contact}
+dale un toque a {contact}
+dale un telefonazo a {contact}
+pégale un telefonazo a {contact}
+échale una llamada a {contact}
+dale una llamada a {contact}
+llama a {contact} ahora
+llama a {contact} ahora mismo
+llama ya a {contact}
+llámale a {contact} ahorita
+oye llama a {contact}
+este llama a {contact}
+pues llama a {contact}
+a ver llama a {contact}
+eh llama a {contact} por favor
+devuelve la llamada a {contact}
+devuélvele la llamada a {contact}
+devuélvele la llamada a mi {contact.relation}
+regrésale la llamada a {contact}
+vuelve a llamar a {contact}
+quiero hablar con {contact}
+necesito hablar con {contact}
+hablar con {contact}
+llama a mi {contact.relation}
+llama a mi {contact.relation} por favor
+llámale a mi {contact.relation}
+¿puedes llamar a mi {contact.relation}?
+llama a mi {contact.relation} ahora
+llama al {contact.role_m}
+llama a la {contact.role_f}
+llama a mi {contact.relation} en altavoz
+llama a {contact} en altavoz
+llama a {contact} por altavoz
+llama a {contact} al {number_label.al}
+llama a {contact} al móvil
+llama a {contact} a su {number_label}
+llama a {contact} a {number_label.casa}
+llama a {contact} al número de {number_label.num}
+llama a {contact} {number_label}
+llama al {number_label.al} de {contact}
+llama al número de {number_label.num} de {contact}
+llámale al {number_label.al} de {contact}
+llama a mi {contact.relation} al {number_label.al}
+llama a mi {contact.relation} a su {number_label}
+¿puedes llamar a {contact} al {number_label.al}?
+dale un toque a {contact} al {number_label.al}
+marca el {number_label.al} de {contact}
+call a mi {contact.relation}
+# date ranges, self-corrections, regional
+llama a <contact> perdón {contact}
+llamá a {contact}
+llamale a {contact}
+llamá a mi {contact.relation}
+# long preambles
+oye mira estaba pensando una cosa y la verdad es que necesito que llámale al {number_label.al} de {contact}
+bueno perdona que te moleste, ya sé que es una tontería pero llama a {contact} al número de {number_label.num}
+mira a ver, hoy ha sido uno de esos días y de verdad necesito que llama a {contact} en altavoz
+llámale a {contact} en {messaging_app.call}
+llama a {contact} en {messaging_app.call}
+llámale a {contact} usando {messaging_app.call}
+marca a {contact} con {messaging_app.call}
+llámale a {contact} por {messaging_app.call}
+llámale a {contact} desde {messaging_app.call}
+marca a {contact} en {messaging_app.call}
+marca a {contact} por {messaging_app.call}
+llama a {contact} por {messaging_app.call}
+telefonea a {contact} por {messaging_app.call}
+telefonea a {contact} con {messaging_app.call}
+llámale a {contact} con {messaging_app.call}
+marca a {contact} desde {messaging_app.call}
+llama a {contact} usando {messaging_app.call}
+telefonea a {contact} usando {messaging_app.call}
+llama a {contact} con {messaging_app.call}
+llámale a mi {contact.relation} desde {messaging_app.call}
+llámale a mi {contact.relation} usando {messaging_app.call}
+llama a mi {contact.relation} desde {messaging_app.call}
+llama a mi {contact.relation} con {messaging_app.call}
+llámale a mi {contact.relation} por {messaging_app.call}
+llama a mi {contact.relation} por {messaging_app.call}
+llama a mi {contact.relation} usando {messaging_app.call}
+llámale a mi {contact.relation} con {messaging_app.call}
+inicia una llamada de {messaging_app.call} a {contact}
+empieza una llamada de {messaging_app.call} con {contact}
+haz una llamada de {messaging_app.call} con {contact}
+hazle una llamada de {messaging_app.call} con {contact}
+hazle una llamada de {messaging_app.call} a {contact}
+haz una llamada de {messaging_app.call} a {contact}
+empieza una llamada de {messaging_app.call} a {contact}
+inicia una llamada de {messaging_app.call} con {contact}
+haz una llamada por {messaging_app.call} a {contact}
+hazle una llamada por {messaging_app.call} a {contact}
+quiero hacer una videollamada a {contact}
+haz una videollamada a {contact}
+empieza una videollamada a {contact}
+quiero hacer una videollamada con {contact}
+hazme una videollamada con {contact}
+inicia una videollamada con {contact}
+ponme una videollamada con {contact}
+hazme una videollamada a {contact}
+empieza una videollamada con {contact}
+haz una videollamada con {contact}
+quiero una videollamada a {contact}
+quiero una videollamada con {contact}
+inicia una videollamada a {contact}
+ponme una videollamada a {contact}
+inicia una videollamada a mi {contact.relation}
+quiero hacer una videollamada a mi {contact.relation}
+hazme una videollamada con mi {contact.relation}
+quiero hacer una videollamada con mi {contact.relation}
+inicia una videollamada con mi {contact.relation}
+haz una videollamada a mi {contact.relation}
+haz una videollamada con mi {contact.relation}
+hazme una videollamada a mi {contact.relation}
+inicia una videollamada con {contact} por {messaging_app.call}
+hazme una videollamada a {contact} por {messaging_app.call}
+haz una videollamada con {contact} por {messaging_app.call}
+inicia una videollamada a {contact} por {messaging_app.call}
+hazme una videollamada con {contact} por {messaging_app.call}
+haz una videollamada a {contact} por {messaging_app.call}
+videollamada a {contact}
+videollamada con {contact}
+videollamada a mi {contact.relation}
+videollamada con mi {contact.relation}
+hazle un {messaging_app.callnoun} a {contact}
+haz un {messaging_app.callnoun} a {contact}
+videollama a {contact}
+podrías hacer una videollamada con {contact} por {messaging_app.call}
+podrías llamar a {contact} por {messaging_app.call}
+podrías hacer una videollamada a {contact} por {messaging_app.call}
+necesito hacer una videollamada con {contact} por {messaging_app.call}
+quiero llamar a {contact} por {messaging_app.call}
+puedes hacer una videollamada con {contact}
+llama de nuevo a {contact}
+llama otra vez a {contact}
+llama rápido a {contact}
+contacta por teléfono con {contact}
+haz una llamada a {contact} por {messaging_app.call}
+pásame con el {contact.role_m} al teléfono
+ponme con mi {contact.role_m} al teléfono
+conéctame con el {contact.role_m}
+ponme con mi {contact.role_m} por favor
+ponme con el {contact.role_m} al teléfono
+conéctame con mi {contact.role_m} al teléfono
+ponme con el {contact.role_m}
+ponme con mi {contact.role_m}
+pásame con mi {contact.role_m} por favor
+conéctame con el {contact.role_m} al teléfono
+pásame con el {contact.role_m}
+conéctame con el {contact.role_m} por favor
+pásame con mi {contact.role_m}
+pásame con mi {contact.role_m} al teléfono
+ponme con el {contact.role_m} por favor
+pásame con el {contact.role_m} por favor
+conéctame con mi {contact.role_m} por favor
+conéctame con mi {contact.role_m}
+llama a la {contact.role_f} en altavoz
+llama al {contact=profesor Ortega} al {number_label=móvil}
+llama al {contact=señor Soler} al {number_label=móvil}
+llama al {contact=doctor Blanco}
+llama al {contact=doctor Ruiz}
+llama al {contact=doctor Marín}
+llama al {contact=señor Ruiz}
+llama a la oficina del {contact=profesor Soler}
+llama al {contact=señor Marín}
+llama al {contact=profesor Prieto}
+llama a la oficina del {contact=señor Ortega}
+llama a la oficina del {contact=señor Soler}
+llama al {contact=profesor Marín}
+llama al {contact=profesor Blanco}
+llama al {contact=profesor Ortega}
+llama a la oficina del {contact=doctor Prieto}
+llama a la oficina del {contact=doctor Ortega}
+llama a la oficina del {contact=profesor Ortega}
+llama al {contact=doctor Ortega}
+llama a la oficina del {contact=señor Marín}
+llama a la oficina del {contact=doctor Marín}
+llama al {contact=señor Blanco}
+llama a la oficina del {contact=doctor Ruiz}
+llama a la oficina del {contact=profesor Ruiz}
+llama a la oficina del {contact=profesor Prieto}
+llama al {contact=profesor Soler}
+llama al {contact=señor Soler}
+llama a la oficina del {contact=doctor Blanco}
+llama al {contact=doctor Prieto}
+llama a la oficina del {contact=señor Blanco}
+llama al {contact=señor Prieto}
+llama a la oficina del {contact=señor Ruiz}
+llama a la oficina del {contact=profesor Marín}
+llama a la {contact=doctora Marín}
+llama a la {contact=doctora Ruiz} por favor
+llama a la {contact=doctora Soler} por favor
+llama a la {contact=doctora Ortega} por favor
+llama a la {contact=profesora Soler} por favor
+llama a la {contact=señora Soler}
+llama a la {contact=señora Blanco} por favor
+llama a la {contact=doctora Marín} al trabajo
+llama a la {contact=doctora Blanco} por favor
+llama a la {contact=profesora Marín} al trabajo
+llama a la {contact=doctora Soler} al trabajo
+llama a la {contact=profesora Marín}
+llama a la {contact=señora Marín} por favor
+llama a la {contact=señora Blanco}
+llama a la {contact=señora Ortega}
+llama a la {contact=profesora Ortega}
+llama a la {contact=doctora Ortega}
+llama a la {contact=profesora Blanco} por favor
+llama a la {contact=doctora Ortega} al trabajo
+llama a la {contact=señora Marín}
+llama a <contact> no no {contact}
+llama a <contact> no espera a {contact}
+llama a <contact> quiero decir {contact}
+llama a <contact> no no a {contact}
+llama a <contact> perdona a {contact}
+llama a <contact> no espera {contact}
+llama a <contact> digo a {contact}
+llama a <contact> quiero decir a {contact}
+llama a <contact> perdona {contact}
+llama a <contact> digo {contact}

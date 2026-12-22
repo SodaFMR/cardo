@@ -1,0 +1,35 @@
+# search_query.natural (EN)
+Nile
+Amazon
+Mississippi
+Danube
+Thames
+Seine
+Pacific Ocean
+Atlantic Ocean
+Indian Ocean
+Mediterranean Sea
+Black Sea
+Dead Sea
+Red Sea
+Mariana Trench
+Grand Canyon
+Sahara
+Gobi Desert
+Amazon rainforest
+Great Barrier Reef
+Niagara Falls
+Alps
+Andes
+Himalayas
+Rocky Mountains
+Pyrenees
+Caspian Sea
+Lake Superior
+English Channel
+Ganges
+Yangtze
+Rhine
+Ebro
+Arctic Ocean
+Congo River

@@ -1,0 +1,47 @@
+# datetime.alarm (ES)
+las 7
+las 6
+las 8
+las 5
+las 9
+las 10
+las siete
+las seis
+las ocho
+las seis y media
+las siete y media
+las ocho y cuarto
+las siete menos cuarto
+las seis y cuarto
+las 6:30
+las 7:30
+las 7:15
+las 8:45
+las 5:45
+las cinco
+las nueve
+las diez de la noche
+las siete de la mañana
+las 6 de la mañana
+las tres de la tarde
+las 7 am
+mañana
+mañana
+mañana por la mañana
+hoy
+esta noche
+esta tarde
+la mañana
+la mañana
+la tarde
+la noche
+la siesta
+pasado mañana
+las 4
+las cuatro de la madrugada
+las 22:00
+las ocho menos diez
+los lunes
+los viernes
+las siete y diez
+las once

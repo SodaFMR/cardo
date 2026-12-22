@@ -1,0 +1,33 @@
+# search_query.food_m (ES)
+plátano
+aguacate
+huevo cocido
+huevo frito
+trozo de pizza
+cruasán
+vaso de leche
+café con leche
+bocadillo de jamón
+yogur
+donut
+kiwi
+melocotón
+mango
+perrito caliente
+taco
+churro
+pincho de tortilla
+vaso de zumo
+vermut
+polvorón
+puñado de almendras
+plato de lentejas
+plato de paella
+flan
+helado
+bollo
+gazpacho
+pan con tomate
+polo de limón
+big mac
+filete de ternera

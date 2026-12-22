@@ -1,0 +1,235 @@
+abre {app_name}
+abre {app_name} por favor
+por favor abre {app_name}
+abre {app_name} porfa
+ábreme {app_name}
+ábreme {app_name} por favor
+abre la app de {app_name}
+abre la aplicación de {app_name}
+abre la aplicación {app_name}
+abre la app {app_name}
+abre el {app_name}
+abre mi {app_name}
+abre la app de {app_name} por favor
+ábreme la app de {app_name}
+ábreme la aplicación de {app_name}
+abrir {app_name}
+abrir la app de {app_name}
+abre {app_name} ahora
+abre {app_name} rápido
+abre {app_name} un momento
+abre {app_name} ya
+inicia {app_name}
+inicia la app de {app_name}
+lanza {app_name}
+lanza la aplicación de {app_name}
+arranca {app_name}
+ejecuta {app_name}
+pon en marcha {app_name}
+entra en {app_name}
+entra a {app_name}
+ve a {app_name}
+ir a {app_name}
+llévame a {app_name}
+muéstrame {app_name}
+enséñame {app_name}
+cambia a {app_name}
+abre {app_name} y déjame verlo
+quiero abrir {app_name}
+quiero abrir la app de {app_name}
+quiero usar {app_name}
+quiero usar la app de {app_name}
+quiero entrar en {app_name}
+quiero ver {app_name}
+quiero revisar {app_name}
+necesito abrir {app_name}
+necesito {app_name}
+necesito usar {app_name}
+necesito entrar en {app_name}
+tengo que abrir {app_name}
+tengo que abrir la app de {app_name}
+tengo que mirar {app_name}
+me gustaría abrir {app_name}
+me gustaría usar {app_name}
+¿puedes abrir {app_name}?
+¿puedes abrir {app_name} por favor?
+¿puedes abrirme {app_name}?
+¿puedes abrir la app de {app_name}?
+¿me puedes abrir {app_name}?
+¿me puedes abrir la app de {app_name}?
+¿me abres {app_name}?
+¿me abres {app_name} por favor?
+¿me abres la app de {app_name}?
+¿podrías abrir {app_name}?
+¿podrías abrirme {app_name} por favor?
+¿puedes lanzar {app_name}?
+¿puedes iniciar {app_name}?
+¿puedes entrar en {app_name}?
+oye abre {app_name}
+oye ábreme {app_name}
+vale abre {app_name}
+bueno abre {app_name}
+este abre {app_name}
+eh abre {app_name}
+pues abre {app_name}
+a ver abre {app_name}
+o sea abre {app_name}
+venga abre {app_name}
+dale abre {app_name}
+andale abre {app_name}
+ándale ábreme {app_name}
+{app_name} ábrelo
+abre {app_name} y ya
+abre la app {app_name} porfa
+abre {app_name} en el móvil
+abre {app_name} en el celular
+abre {app_name} en el teléfono
+abre la app de {app_name} en mi móvil
+# date ranges, self-corrections, regional
+abrí {app_name}
+abrime {app_name}
+# long preambles
+vale pues estoy a punto de salir de casa y no quiero olvidarme así que abre la aplicación de {app_name}
+mira a ver, hoy ha sido uno de esos días y de verdad necesito que abre mi {app_name}
+oye pues tengo una semana muy liada y siempre se me olvidan las cosas así que abre la app de {app_name}
+pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que abre la aplicación {app_name}
+llévame a la app de {app_name=calculadora}
+lanza la aplicación de {app_name=contactos}
+enséñame la app de {app_name=correo}
+ve a la app de {app_name=música}
+inicia la app de {app_name=navegador}
+lanza la app de {app_name=música}
+inicia la aplicación de {app_name=música}
+llévame a la aplicación de {app_name=música}
+inicia la aplicación de {app_name=calculadora}
+llévame a la app de {app_name=galería}
+abre la aplicación de {app_name=fotos}
+llévame a la app de {app_name=navegador}
+ve a la app de {app_name=calendario}
+enséñame la app de {app_name=calculadora}
+llévame a la app de {app_name=contactos}
+abre la aplicación de {app_name=galería}
+lanza la aplicación de {app_name=música}
+abre la app de {app_name=correo}
+ve a la app de {app_name=calculadora}
+ve a la app de {app_name=reloj}
+lanza la app de {app_name=mensajes}
+enséñame la aplicación de {app_name=navegador}
+enséñame la aplicación de {app_name=fotos}
+lanza la aplicación de {app_name=calculadora}
+llévame a la aplicación de {app_name=notas}
+llévame a la app de {app_name=correo}
+enséñame la aplicación de {app_name=galería}
+abre la aplicación de {app_name=música}
+abre la app de {app_name=navegador}
+ve a la aplicación de {app_name=teléfono}
+abre la aplicación de {app_name=teléfono}
+enséñame la aplicación de {app_name=teléfono}
+abre la app de {app_name=reloj}
+enséñame la app de {app_name=reloj}
+lanza la app de {app_name=teléfono}
+ve a la app de {app_name=fotos}
+abre la app de {app_name=contactos}
+inicia la aplicación de {app_name=calendario}
+inicia la aplicación de {app_name=fotos}
+ve a la aplicación de {app_name=reloj}
+enséñame la app de {app_name=notas}
+inicia la app de {app_name=música}
+inicia la app de {app_name=mensajes}
+ve a la aplicación de {app_name=fotos}
+abre la app de {app_name=música}
+abre la aplicación de {app_name=calendario}
+lanza la app de {app_name=calculadora}
+llévame a la aplicación de {app_name=teléfono}
+llévame a la aplicación de {app_name=mensajes}
+abre la aplicación de {app_name=correo}
+enséñame la app de {app_name=galería}
+enséñame la aplicación de {app_name=calendario}
+ve a la aplicación de {app_name=contactos}
+inicia la app de {app_name=correo}
+ve a la app de {app_name=navegador}
+abre la app de {app_name=mensajes}
+lanza la aplicación de {app_name=reloj}
+inicia la app de {app_name=galería}
+ve a la app de {app_name=correo}
+ve a la aplicación de {app_name=mensajes}
+muéstrame mi {app_name=navegador} un momento
+lanza el {app_name=navegador} ya
+abre el {app_name=calendario} un momento
+lanza mi {app_name=calendario} ya
+saca el {app_name=reloj} ya
+ábreme mi {app_name=reloj} un momento
+lanza mi {app_name=navegador}
+abre mi {app_name=navegador} un momento
+saca mi {app_name=navegador} por favor
+lanza mi {app_name=reloj} por favor
+ábreme mi {app_name=gestor de archivos} ya
+muéstrame mi {app_name=reloj} ya
+abre mi {app_name=reloj} un momento
+ábreme mi {app_name=navegador} un momento
+ábreme mi {app_name=reloj} ya
+abre el {app_name=calendario} por favor
+muéstrame el {app_name=gestor de archivos} ya
+muéstrame el {app_name=reloj} ya
+abre el {app_name=gestor de archivos} ya
+ábreme el {app_name=reloj}
+muéstrame el {app_name=gestor de archivos} un momento
+muéstrame mi {app_name=navegador} ya
+saca mi {app_name=reloj}
+lanza mi {app_name=gestor de archivos}
+abre mi {app_name=navegador}
+muéstrame mi {app_name=reloj}
+saca mi {app_name=calendario}
+abre mi {app_name=gestor de archivos} ya
+lanza mi {app_name=calendario} por favor
+lanza mi {app_name=navegador} ya
+abre mi {app_name=gestor de archivos} por favor
+ábreme mi {app_name=navegador} ya
+ábreme mi {app_name=gestor de archivos}
+muéstrame mi {app_name=gestor de archivos} ya
+muéstrame el {app_name=gestor de archivos}
+abre el {app_name=navegador} ya
+ábreme el {app_name=navegador}
+lanza mi {app_name=navegador} un momento
+lanza el {app_name=navegador} por favor
+lanza el {app_name=reloj} un momento
+déjame abrir el {app_name=reloj}
+quiero abrir el {app_name=calendario}
+necesito abrir el {app_name=reloj}
+déjame abrir mi {app_name=calendario}
+déjame abrir el {app_name=navegador}
+puedes abrir el {app_name=calendario}
+déjame abrir mi {app_name=reloj}
+quiero abrir mi {app_name=reloj}
+puedes abrir mi {app_name=navegador}
+necesito abrir el {app_name=navegador}
+necesito abrir mi {app_name=calendario}
+quiero abrir mi {app_name=calendario}
+necesito abrir mi {app_name=reloj}
+puedes abrir mi {app_name=calendario}
+puedes abrir el {app_name=reloj}
+necesito abrir el {app_name=calendario}
+déjame abrir el {app_name=calendario}
+quiero abrir mi {app_name=navegador}
+puedes abrir el {app_name=navegador}
+puedes abrir mi {app_name=reloj}
+ábreme la {app_name=tienda de aplicaciones} por favor
+saca la {app_name=agenda de contactos} ya
+lanza la {app_name=galería}
+saca la {app_name=galería} por favor
+ábreme la {app_name=tienda de aplicaciones}
+saca la {app_name=tienda de aplicaciones} ya
+lanza la {app_name=agenda de contactos} por favor
+ábreme la {app_name=calculadora} por favor
+ábreme la {app_name=galería}
+lanza la {app_name=tienda de aplicaciones} por favor
+ábreme la {app_name=agenda de contactos} ya
+saca la {app_name=agenda de contactos} por favor
+lanza la {app_name=calculadora}
+saca la {app_name=calculadora}
+ábreme la {app_name=tienda de aplicaciones} ya
+ábreme la {app_name=calculadora}
+ábreme la {app_name=calculadora} ya
+saca la {app_name=calculadora} por favor
+lanza la {app_name=galería} ya
+saca la {app_name=calculadora} ya

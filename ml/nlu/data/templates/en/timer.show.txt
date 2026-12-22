@@ -1,0 +1,171 @@
+# timer.show (EN)
+how many minutes is remaining on my timer
+how long do I have left on my timer
+how much time is remaining on the timer
+how much longer is left on my timer
+how long is remaining on my timer
+how much longer is remaining on my timer
+how many minutes is remaining on the timer
+how much time is there on my timer
+how much longer is remaining on the timer
+how much longer is there on the timer
+how much longer is there on my timer
+how much longer do I have left on the timer
+how long is there on the timer
+how much time is left on the timer
+how long is left on the timer
+how much longer do I have left on my timer
+how many minutes is there on my timer
+how much time do I have left on my timer
+how much time is left on my timer
+how much time is there on the timer
+how much is left on the {label.noun} timer
+how long is left on my {label.noun} timer
+how much time is left on the {label.noun} timer
+how much time is left on my {label.noun} timer
+how much is left on my {label.noun} timer
+how many minutes are left on my {label.noun} timer
+how many minutes are left on the {label.noun} timer
+how long is left on the {label.noun} timer
+how much time is left on the {duration.adj} timer
+how long is left on the {duration.adj} timer
+how long is left on my {duration.adj} timer
+how much is left on the {duration.adj} timer
+how much is left on my {duration.adj} timer
+how much time is left on my {duration.adj} timer
+how much time is left on the {label.noun}
+how much time is left for the {label.noun}
+how longer before the {label.noun} timer goes off
+how longer before my timer goes off
+how longer till my {duration.adj} timer finishes
+how longer before my {duration.adj} timer finishes
+how much longer till the {duration.adj} timer is done
+how longer until my timer finishes
+how much longer until my {label.noun} timer finishes
+how much longer before the {duration.adj} timer ends
+how much longer until the {duration.adj} timer ends
+how much longer before my {label.noun} timer ends
+how much longer before the {label.noun} timer finishes
+how much longer till the timer finishes
+how long is left
+time left
+how much longer
+how much time left
+how much time is left
+time remaining
+how many minutes are left
+how long until the timer goes off
+how long is left till the timer rings
+how much time is left till the timer goes off
+how much time is left until the timer is up
+how long until the timer rings
+minutes left on the {duration.adj} timer
+time remaining on my {duration.adj} timer
+what's left on the timer
+time remaining on the {label.noun} timer
+what's left on my timer
+time left on my {label.noun} timer
+time left on the timer
+time left on my {duration.adj} timer
+time left on the {label.noun} timer
+minutes left on my {label.noun} timer
+where's my timer
+where's the timer
+what's the timer
+what's the timer at
+what's my timer
+how's the {duration.adj} timer doing
+how's my {duration.adj} timer doing
+how's my {label.noun} timer doing
+how's the {label.noun} timer doing
+show my timers
+check on the timer
+check on my timer
+view the timers
+check on my timers
+check on the {duration.adj} timer
+show me my {label.noun} timer
+show my {label.noun} timer
+check my {label.noun} timer
+check the {duration.adj} timer
+show my {duration.adj} timer
+show me the {label.noun} timer
+check the {label.noun} timer
+read out my timers
+show me all the timers
+show me my timers
+list my timers
+which timers do I have
+what timers are running
+which timers are running
+what timers are active
+what timers are set
+do I have any timers going
+are there any timers on
+is there a timer running
+is there a timer going
+is there a timer set
+do I have any timers on
+are there any timers running
+is there a timer on
+is the {duration.adj} timer still running
+is my {label.noun} timer still running
+is my {duration.adj} timer done
+is the timer on
+is the {label.noun} timer on
+is my {duration.adj} timer finished
+is my {label.noun} timer still going
+is my {label.noun} timer done
+the timers
+timer status
+active timers
+my timers
+timers
+when does the timer end
+when will my timer go off
+when will my timer finish
+when's my timer ring
+when does the {label.noun} timer end
+could you tell me how long is left on the timer
+could you tell me how much time is left on the {label.noun} timer
+could you check how long is left on the timer
+can you check how long is left on the timer
+can you tell me how much time is left on the {label.noun} timer
+um how long is left on the timer
+um how long is left on the {label.noun} timer
+hey how much time is left on my {duration.adj} timer
+hey how much time do I have left on my {duration.adj} timer
+did my timer end already
+did the {label.noun} timer finish yet
+did the timer go off yet
+did my {label.noun} timer finish
+did my timer end yet
+how many timers do I have
+how many timers are running
+time is left on my timer
+how long is on the clock on my timer
+how long is on the clock
+time is left
+how long remaining on the timer
+how long to go on my timer
+how much longer is left
+how much longer to go
+how much time to go
+how much time is on the clock on my timer
+how much time is on the clock
+how long is left on my timer
+how much longer is on the clock
+how much longer is on the clock on my timer
+how much time remaining on my timer
+how much longer remaining on the timer
+what's the timer now
+where's the countdown up to
+where's the countdown
+check the timer now
+what's the countdown now
+check the timer
+where's the timer at
+what's the countdown at
+check the timer up to
+where's the timer now
+how much longer for the {label.noun}

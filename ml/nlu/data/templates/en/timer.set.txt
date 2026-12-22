@@ -1,0 +1,95 @@
+# timer.set (EN)
+set a timer for {duration}
+set a timer {duration}
+set a {duration.adj} timer
+set the timer for {duration}
+set timer for {duration}
+set me a timer for {duration}
+set a timer for me for {duration}
+set up a timer for {duration}
+set a timer {duration.short} please
+set me a {duration.short} timer
+start a timer for {duration}
+start a timer {duration}
+start a {duration.adj} timer
+start the timer for {duration}
+timer for {duration}
+timer {duration}
+timer {duration.short} thanks
+timer for {duration.short} please
+timer on for {duration}
+{duration} on the timer
+{duration.adj} timer
+{duration.short} timer now
+a {duration.adj} timer
+a {duration.adj} timer please
+{duration.adj} timer please
+{duration}
+new timer for {duration}
+new timer {duration}
+make a timer for {duration}
+create a timer for {duration}
+add a timer for {duration}
+put a timer on for {duration}
+put on a {duration.adj} timer
+pop a timer on for {duration}
+stick a timer on for {duration}
+can you set a timer for {duration}?
+could you set a timer for {duration} please?
+would you set a {duration.adj} timer
+please set a timer for {duration}
+please start a {duration.adj} timer
+I need a timer for {duration}
+I need a {duration.adj} timer
+I want a timer for {duration}
+I'd like a {duration.adj} timer
+give me a {duration.adj} timer
+get me a timer for {duration}
+countdown {duration}
+countdown timer for {duration}
+count down {duration}
+count down from {duration}
+start a countdown for {duration}
+set a countdown for {duration}
+set a countdown timer for {duration}
+set a timer for {duration} called {label}
+set a timer called {label} for {duration}
+set a {duration.adj} timer for the {label.noun}
+set a timer for the {label.noun} for {duration}
+set a {duration.adj} timer for {label}
+{label.noun} timer for {duration}
+{label.noun} timer {duration}
+set a {duration.adj} {label.noun} timer
+set a {label.noun} timer for {duration}
+start a {label.noun} timer for {duration}
+timer for {duration} for {label}
+timer called {label} for {duration}
+start a timer named {label} for {duration}
+create a timer labelled {label} for {duration}
+okay set a timer for {duration}
+hey set a timer for {duration}
+um set a timer for {duration}
+uh timer for {duration} please
+set a timer
+start a timer
+set the timer
+new timer
+create a timer
+I need a timer
+can you set a timer
+please set a timer
+set up a timer
+timer please
+start a countdown
+set a countdown
+countdown timer
+# date ranges, self-corrections, regional
+set a timer for <duration> no wait {duration}
+timer for <duration> I mean {duration}
+# long preambles
+sorry to bother you but it's been one of those days and I really need you to set a timer {duration.short} please
+so I was just talking to a friend of mine and she said I should ask you to set a timer for me for {duration}
+ok so I was thinking about it and honestly I just need you to start a {duration.adj} timer
+set the timer to {duration}
+set my timer to {duration}
+put the timer on for {duration}

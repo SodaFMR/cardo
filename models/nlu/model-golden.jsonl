@@ -1,0 +1,100 @@
+{"normalized": "perfect perfect cheers", "intent": "chitchat.thanks", "confidence": 0.954042}
+{"normalized": "what's the closest tube station me thanks", "intent": "maps.search", "confidence": 0.963089}
+{"normalized": "quick portrait", "intent": "camera.open", "confidence": 0.97813}
+{"normalized": "what's brave new world about", "intent": "knowledge.query", "confidence": 0.992521}
+{"normalized": "yeah that's it", "intent": "cardo.yes", "confidence": 0.978351}
+{"normalized": "um remind me do some cleaning when i get back from the gym", "intent": "reminder.create", "confidence": 0.981857}
+{"normalized": "play my relaxing playlist", "intent": "media.play", "confidence": 0.989466}
+{"normalized": "pay my rent", "intent": "out_of_scope", "confidence": 0.987022}
+{"normalized": "please read me the to do list", "intent": "reminder.list", "confidence": 0.982352}
+{"normalized": "what's 9.8 us gallons in ml thanks", "intent": "convert.units", "confidence": 0.984407}
+{"normalized": "reply with the well message talk to you later", "intent": "message.reply", "confidence": 0.979599}
+{"normalized": "draft an email to my insurance company regarding our quick question", "intent": "email.compose", "confidence": 0.969121}
+{"normalized": "does rebecca rossi like me thanks", "intent": "out_of_scope", "confidence": 0.920271}
+{"normalized": "well turn off battery saver for me", "intent": "device.panel", "confidence": 0.985489}
+{"normalized": "please respond saying are you at the store right now get bananas and yogurt and the cereal the kids like and if they have it the gluten free pasta no wait forget the bread we still have some from yesterday", "intent": "message.reply", "confidence": 0.97822}
+{"normalized": "please check the insulin timer", "intent": "timer.show", "confidence": 0.985318}
+{"normalized": "send jacob a telegram message saying see you tomorrow", "intent": "message.send", "confidence": 0.972904}
+{"normalized": "search for the capital of peru", "intent": "web.search", "confidence": 0.85254}
+{"normalized": "wait wait well never so mind thanks", "intent": "cardo.cancel", "confidence": 0.967316}
+{"normalized": "don't disturb me for 30 sec like", "intent": "device.dnd", "confidence": 0.981693}
+{"normalized": "check the weather in baghdad", "intent": "weather.query", "confidence": 0.980223}
+{"normalized": "open trello now", "intent": "app.open", "confidence": 0.977964}
+{"normalized": "how's the weather in ho chi minh city in 10 minutes", "intent": "weather.query", "confidence": 0.973385}
+{"normalized": "delay my barbecue a fortnight later", "intent": "calendar.control", "confidence": 0.95915}
+{"normalized": "check my homework timer", "intent": "timer.show", "confidence": 0.98369}
+{"normalized": "please who painted the las meninas", "intent": "knowledge.query", "confidence": 0.967955}
+{"normalized": "what day is my lunch with my sister", "intent": "calendar.query", "confidence": 0.983205}
+{"normalized": "where's the note on invoice", "intent": "note.show", "confidence": 0.977529}
+{"normalized": "stopwatch", "intent": "stopwatch.start", "confidence": 0.954661}
+{"normalized": "set a reminder for me to call back the realtor next time i get off the train", "intent": "reminder.create", "confidence": 0.963663}
+{"normalized": "calculator the sum of 3 8 and 11 thanks", "intent": "calc.evaluate", "confidence": 0.980086}
+{"normalized": "rewind five seconds", "intent": "media.control", "confidence": 0.987033}
+{"normalized": "make it softer", "intent": "device.volume", "confidence": 0.376509}
+{"normalized": "phone 3 6 7 0 8 1 0 0 8 6 now", "intent": "call.number", "confidence": 0.968668}
+{"normalized": "show holiday packing list list", "intent": "reminder.list", "confidence": 0.975863}
+{"normalized": "think of any number from 5 and 15", "intent": "chitchat.random", "confidence": 0.980562}
+{"normalized": "search maps for panera bread", "intent": "maps.search", "confidence": 0.96321}
+{"normalized": "set you know the weekend alarm twenty minutes earlier", "intent": "alarm.control", "confidence": 0.944649}
+{"normalized": "did my sister lucía phone", "intent": "call.history", "confidence": 0.970962}
+{"normalized": "send a signal to chinedu morgan", "intent": "message.send", "confidence": 0.948655}
+{"normalized": "add to my notes notes about the road trip pack the tent and the sleeping bags and the camping stove and don't forget the maps because there is no signal in the valley also remember to renew the insurance before we go", "intent": "note.create", "confidence": 0.973875}
+{"normalized": "what is shell's share price", "intent": "knowledge.query", "confidence": 0.94935}
+{"normalized": "please turn on don't disturb for six hours", "intent": "device.dnd", "confidence": 0.981603}
+{"normalized": "can you read my note about the car", "intent": "note.show", "confidence": 0.979098}
+{"normalized": "can you move the kickoff to tomorrow afternoon", "intent": "calendar.control", "confidence": 0.940732}
+{"normalized": "bring my alarm one hour later", "intent": "alarm.control", "confidence": 0.990969}
+{"normalized": "draft an email to our office regarding the feedback on the draft", "intent": "email.compose", "confidence": 0.953479}
+{"normalized": "when did tony ring ring", "intent": "call.history", "confidence": 0.976333}
+{"normalized": "has yusuf howard texted me", "intent": "message.read", "confidence": 0.97672}
+{"normalized": "ring the number like nine nine nine eight three five two eight nine six", "intent": "call.number", "confidence": 0.969705}
+{"normalized": "activa la cámara gran angular", "intent": "camera.open", "confidence": 0.976082}
+{"normalized": "quita no molestar durante cinco minutos y medio por favor", "intent": "device.dnd", "confidence": 0.973534}
+{"normalized": "me ha enviado un email fernando", "intent": "message.read", "confidence": 0.973447}
+{"normalized": "escribe a mi abuela rosa diciéndole que perdona que voy un poco retrasado y además me he dejado la cartera en casa así que tengo que volver a por ella así así que pedid vosotros y yo os alcanzo en cuanto pueda", "intent": "message.send", "confidence": 0.981555}
+{"normalized": "léeme los mensajes de profesor garrido en telegram", "intent": "message.read", "confidence": 0.977003}
+{"normalized": "podrías eliminar el recordatorio del electricista", "intent": "reminder.cancel", "confidence": 0.988773}
+{"normalized": "redacta un correo a mi casero sobre mi seguimiento", "intent": "email.compose", "confidence": 0.968036}
+{"normalized": "cuánto tiempo queda para que suene el temporizador de riego", "intent": "timer.show", "confidence": 0.970823}
+{"normalized": "necesito calcular 24 por 60", "intent": "calc.evaluate", "confidence": 0.965946}
+{"normalized": "desactiva el modo no molestar hasta las 12 menos 10 por favor", "intent": "device.dnd", "confidence": 0.975968}
+{"normalized": "por favor avanza quince segundos", "intent": "media.control", "confidence": 0.983624}
+{"normalized": "ella pospuso el despertador otra vez gracias", "intent": "out_of_scope", "confidence": 0.893701}
+{"normalized": "muchas gracias eres un un amor", "intent": "chitchat.thanks", "confidence": 0.976301}
+{"normalized": "a las 10:25 no trabajo quita la alarma", "intent": "alarm.control", "confidence": 0.976312}
+{"normalized": "por favor estoy buscando una marisquería", "intent": "maps.search", "confidence": 0.989181}
+{"normalized": "bueno perdona que te moleste ya sé que es una tontería pero anota esto la sopa de la abuela mezclar la salsa de soja con la miel y una cucharada de jengibre y dejar el pollo ahí al menos tres horas y duplicar las cantidades si viene más gente", "intent": "note.create", "confidence": 0.97098}
+{"normalized": "me dices qué día es el 31 de diciembre", "intent": "info.date", "confidence": 0.976444}
+{"normalized": "por favor devuelve mi última llamada", "intent": "call.last", "confidence": 0.983653}
+{"normalized": "eh manual de usuario", "intent": "cardo.help", "confidence": 0.970416}
+{"normalized": "la lista de alarmas gracias", "intent": "alarm.show", "confidence": 0.980651}
+{"normalized": "o sea busca empleos en energías renovables", "intent": "web.search", "confidence": 0.976471}
+{"normalized": "ve a chrome", "intent": "app.open", "confidence": 0.951091}
+{"normalized": "recuérdame revisar el saldo del banco los lunes y miércoles a las ocho de la mañana", "intent": "reminder.create", "confidence": 0.976744}
+{"normalized": "bueno enciende los los datos del móvil", "intent": "device.panel", "confidence": 0.976509}
+{"normalized": "programa una alarma las 2:05 para para la sesión de estudio", "intent": "alarm.set", "confidence": 0.956348}
+{"normalized": "dime la hora en o sea dublín", "intent": "info.time", "confidence": 0.97706}
+{"normalized": "envía un email a la equipo de ventas sobre el subida del alquiler", "intent": "email.compose", "confidence": 0.973461}
+{"normalized": "quiero conectar el modo no molestar", "intent": "device.dnd", "confidence": 0.980199}
+{"normalized": "deja el cronómetro cronómetro ahí", "intent": "stopwatch.stop", "confidence": 0.982633}
+{"normalized": "muéstrame pues tus preferencias a ver", "intent": "cardo.settings", "confidence": 0.964789}
+{"normalized": "el tiempo hacia las 11 y cuarto", "intent": "weather.query", "confidence": 0.970942}
+{"normalized": "activa el modo no molestar hasta las siete y media pm", "intent": "device.dnd", "confidence": 0.975557}
+{"normalized": "bajar o sea porfa volumen", "intent": "device.volume", "confidence": 0.971376}
+{"normalized": "oye omite esta canción", "intent": "media.control", "confidence": 0.993512}
+{"normalized": "quiero poner la luz", "intent": "device.flashlight", "confidence": 0.979081}
+{"normalized": "búsqueda en google de nike air max 90", "intent": "web.search", "confidence": 0.968341}
+{"normalized": "inicia cartera", "intent": "app.open", "confidence": 0.980844}
+{"normalized": "búscame y reserva una habitación con vistas al mar", "intent": "out_of_scope", "confidence": 0.946532}
+{"normalized": "rellama al último número a ver marcado", "intent": "call.last", "confidence": 0.98046}
+{"normalized": "elimina la alarma para trabajo gracias", "intent": "alarm.control", "confidence": 0.972753}
+{"normalized": "hazle una foto al paisaje", "intent": "camera.open", "confidence": 0.97808}
+{"normalized": "añade reunion con el abogado a mi calendario a las 2 en punto en terminal dos", "intent": "calendar.create", "confidence": 0.983436}
+{"normalized": "a ver pues desactiva la eh linterna", "intent": "device.flashlight", "confidence": 0.979895}
+{"normalized": "repite mi última llamada favor", "intent": "call.last", "confidence": 0.984256}
+{"normalized": "por favor puedes subir el brillo al setenta", "intent": "device.brightness", "confidence": 0.978251}
+{"normalized": "2 minutos", "intent": "timer.set", "confidence": 0.978257}
+{"normalized": "cómo se escribe exhausto", "intent": "web.search", "confidence": 0.979912}
+{"normalized": "cómo ha ha quedado la selección femenina", "intent": "knowledge.query", "confidence": 0.958086}
+{"normalized": "vale dime la batería gracias", "intent": "device.battery", "confidence": 0.979789}
+{"normalized": "todas las eh alarmas", "intent": "alarm.show", "confidence": 0.978835}

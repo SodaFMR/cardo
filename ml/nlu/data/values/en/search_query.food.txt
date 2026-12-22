@@ -1,0 +1,33 @@
+# search_query.food (EN)
+banana
+apple
+avocado
+boiled egg
+slice of pizza
+croissant
+hamburger
+glass of wine
+beer
+can of coke
+chocolate bar
+bagel
+donut
+slice of bread
+bowl of rice
+big mac
+orange
+mango
+glass of milk
+cookie
+burrito
+taco
+hot dog
+pancake
+muffin
+kiwi
+peach
+grapefruit
+potato
+sweet potato
+chicken breast
+scoop of ice cream

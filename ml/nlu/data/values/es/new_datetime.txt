@@ -1,0 +1,32 @@
+# new_datetime (ES)
+a las 5
+a las 6 de la tarde
+a las cuatro y media
+mañana
+mañana a las 3
+mañana por la mañana
+mañana por la tarde
+al viernes
+al lunes a las 10
+al viernes a las cinco
+a la semana que viene
+al lunes que viene
+al jueves
+al miércoles por la mañana
+al 15
+al 20
+al 3 de marzo
+a pasado mañana
+a esta tarde
+al mes que viene
+a la una
+a la una y media
+a las once y cuarto
+una hora más tarde
+una hora antes
+media hora
+15 minutos
+dos días más tarde
+una semana
+un día antes
+al día siguiente

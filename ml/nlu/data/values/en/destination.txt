@@ -1,0 +1,173 @@
+home
+work
+office
+airport
+hospital
+train station
+bus station
+central station
+union station
+grand central station
+king's cross
+heathrow airport
+jfk airport
+lax
+sfo
+o'hare airport
+gatwick airport
+charles de gaulle airport
+city hall
+town hall
+central park
+hyde park
+times square
+golden gate bridge
+eiffel tower
+big ben
+tower bridge
+buckingham palace
+statue of liberty
+brooklyn bridge
+disneyland
+universal studios
+walt disney world
+sea world
+national gallery
+british museum
+natural history museum
+metropolitan museum of art
+louvre
+colosseum
+sagrada familia
+stonehenge
+niagara falls
+grand canyon
+yosemite national park
+mount rushmore
+space needle
+fenway park
+wembley stadium
+madison square garden
+old trafford
+anfield
+camp nou
+yankee stadium
+university
+campus
+city center
+downtown
+old town
+harbor
+beach
+gym
+mom's house
+dad's house
+grandma's house
+sister's place
+john's house
+sarah's apartment
+parents' place
+friend's house
+girlfriend's place
+brother's house
+dentist
+doctor's office
+pharmacy
+supermarket
+mall
+library
+post office
+kid's school
+daughter's school
+kids' school
+church
+bank
+123 main street
+45 baker street
+221b baker street
+1600 pennsylvania avenue
+742 evergreen terrace
+10 downing street
+350 fifth avenue
+1 infinite loop
+500 oak avenue
+88 maple drive
+12 elm street
+twelve oak street
+two hundred park avenue
+seven seventh street
+1010 sunset boulevard
+99 high street
+36 church road
+17 station road
+new york
+boston
+chicago
+philadelphia
+washington dc
+san francisco
+los angeles
+las vegas
+seattle
+miami
+atlanta
+denver
+austin
+nashville
+orlando
+san diego
+portland
+london
+oxford
+cambridge
+brighton
+bath
+york
+manchester
+liverpool
+edinburgh
+glasgow
+cardiff
+dublin
+paris
+berlin
+amsterdam
+madrid
+barcelona
+rome
+lisbon
+prague
+vienna
+toronto
+vancouver
+montreal
+mexico city
+tokyo
+sydney
+starbucks
+mcdonald's
+walmart
+target
+costco
+ikea
+home depot
+whole foods
+trader joe's
+best buy
+cvs
+walgreens
+tesco
+sainsbury's
+apple store
+harvard
+mit
+stanford
+ucla
+nyu
+oxford university
+apple store
+home
+home
+home
+work
+work

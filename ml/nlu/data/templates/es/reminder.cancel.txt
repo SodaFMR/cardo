@@ -1,0 +1,306 @@
+# reminder.cancel (ES) also covers borrar / eliminar / marcar como hecho
+cancela el recordatorio de {task.inf}
+cancela mi recordatorio de {task.inf}
+cancela el recordatorio de {task.noun_nel}
+cancela el recordatorio del {task.noun_del}
+cancela mi recordatorio de {task.noun_nel}
+cancela mi recordatorio del {task.noun_del}
+cancela el recordatorio para {task.inf}
+cancela el recordatorio de {datetime.time}
+cancela el recordatorio para {datetime.bare}
+cancela mi recordatorio para {datetime.bare}
+cancela el recordatorio {datetime}
+cancela el recordatorio de {task.inf} para {datetime.bare}
+cancela ese recordatorio
+cancela el recordatorio
+cancela mi recordatorio
+cancela recordatorio
+cancela todos mis recordatorios
+borra el recordatorio de {task.inf}
+borra mi recordatorio de {task.inf}
+borra el recordatorio de {task.noun_nel}
+borra el recordatorio del {task.noun_del}
+borra el recordatorio de {datetime.time}
+borra el recordatorio para {datetime.bare}
+borra el recordatorio {datetime}
+borra el recordatorio de {task.inf} {datetime}
+borra el recordatorio
+borra mi último recordatorio
+borra ese recordatorio
+borra todos los recordatorios
+elimina el recordatorio de {task.inf}
+elimina mi recordatorio de {task.noun_nel}
+elimina mi recordatorio del {task.noun_del}
+elimina el recordatorio de {datetime.time}
+elimina el recordatorio {datetime}
+elimina ese recordatorio
+quita el recordatorio de {task.inf}
+quita mi recordatorio de {task.noun_nel}
+quita mi recordatorio del {task.noun_del}
+quita el recordatorio de {datetime.time}
+quita ese recordatorio
+quítame el recordatorio de {task.inf}
+quítame el recordatorio para {datetime.bare}
+anula el recordatorio de {task.inf}
+anula el recordatorio para {datetime.bare}
+desactiva el recordatorio de {task.inf}
+desactiva el recordatorio para {datetime.bare}
+suprime el recordatorio de {task.noun_nel}
+suprime el recordatorio del {task.noun_del}
+olvida el recordatorio de {task.inf}
+olvídate del recordatorio de {task.noun_nel}
+olvídate del recordatorio del {task.noun_del}
+olvida el recordatorio para {datetime.bare}
+deja de recordarme {task.inf}
+deja de recordarme lo de {task.noun_nel}
+deja de recordarme lo del {task.noun_del}
+deja de recordármelo
+ya no me recuerdes {task.inf}
+ya no me recuerdes lo de {task.noun_nel}
+ya no me recuerdes lo del {task.noun_del}
+no me recuerdes {task.inf} {datetime}
+no me recuerdes más {task.inf}
+ya no necesito el recordatorio de {task.inf}
+ya no necesito ese recordatorio
+no hace falta que me recuerdes {task.inf}
+marca como hecho el recordatorio de {task.inf}
+marca el recordatorio de {task.noun_nel} como hecho
+marca el recordatorio del {task.noun_del} como hecho
+marca el recordatorio para {datetime.bare} como hecho
+marca ese recordatorio como completado
+el recordatorio de {task.inf} ya está hecho
+ya lo hice, borra el recordatorio de {task.inf}
+ya lo hice, cancela el recordatorio de {task.inf}
+¿puedes cancelar el recordatorio de {task.inf}?
+¿puedes borrar mi recordatorio para {datetime.bare}?
+¿podrías eliminar el recordatorio de {task.noun_nel}?
+¿podrías eliminar el recordatorio del {task.noun_del}?
+¿me cancelas el recordatorio de {task.inf}?
+por favor cancela el recordatorio de {task.inf}
+por favor borra el recordatorio para {datetime.bare}
+cancela el recordatorio de {task.inf} por favor
+oye borra el recordatorio de {task.noun_nel}
+oye borra el recordatorio del {task.noun_del}
+este cancela el recordatorio para {datetime.bare}
+# date ranges, self-corrections, regional
+cancelá el recordatorio de {task.inf}
+# long preambles
+mira a ver, hoy ha sido uno de esos días y de verdad necesito que borra el recordatorio
+oye pues tengo una semana muy liada y siempre se me olvidan las cosas así que cancela el recordatorio de {task.inf} por favor
+oye mira estaba pensando una cosa y la verdad es que necesito que cancela mi recordatorio
+quita {task.item} de la lista de la {list_name.la}
+borra {task.item} de la lista de la {list_name.la}
+saca {task.item} de la lista de la {list_name.la}
+elimina {task.item} de la lista de la {list_name.la}
+tacha {task.item} de la lista de la {list_name.la}
+elimina {task.item} de la lista del {list_name.del}
+quita {task.item} de la lista del {list_name.del}
+borra {task.item} de la lista del {list_name.del}
+saca {task.item} de la lista del {list_name.del}
+tacha {task.item} de la lista del {list_name.del}
+elimina {task.item} de mi lista de {list_name.de}
+quita {task.item} de la lista de {list_name.de}
+quita {task.item} de mi lista de {list_name.de}
+borra {task.item} de la lista de {list_name.de}
+tacha {task.item} de la lista de {list_name.de}
+saca {task.item} de la lista de {list_name.de}
+elimina {task.item} de la lista de {list_name.de}
+saca {task.item} de mi lista de {list_name.de}
+tacha {task.item} de mi lista de {list_name.de}
+borra {task.item} de mi lista de {list_name.de}
+quita {task.item} de la lista
+elimina {task.item} de la lista
+elimina {task.item} de mi lista
+borra {task.item} de mi lista
+saca {task.item} de la lista
+tacha {task.item} de la lista
+borra {task.item} de la lista
+saca {task.item} de mi lista
+tacha {task.item} de mi lista
+quita {task.item} de mi lista
+he comprado {task.itembare}
+ya he comprado los {task.b_mp}
+he comprado las {task.b_fp}
+ya he cogido la {task.b_f}
+ya he cogido los {task.b_mp}
+ya compré {task.itembare}
+ya tengo el {task.b_m}
+ya he comprado {task.itembare}
+ya tenemos el {task.b_m}
+he comprado los {task.b_mp}
+ya tenemos la {task.b_f}
+ya compré el {task.b_m}
+ya compré la {task.b_f}
+he comprado la {task.b_f}
+he comprado los {task.b_mp}, táchalo
+ya he comprado las {task.b_fp}, quítalo de la lista
+ya tenemos los {task.b_mp}, bórralo
+ya tengo las {task.b_fp}, bórralo
+ya he comprado las {task.b_fp}, quítalo
+ya he comprado los {task.b_mp}, táchalo
+ya tenemos las {task.b_fp}, táchalo de la lista de la {list_name.compra}
+ya he comprado los {task.b_mp}, quítalo de la lista
+reinicia la lista de la {list_name.la}
+limpia toda la lista de la {list_name.la}
+elimina la lista de la {list_name.la}
+limpia la lista de la {list_name.la}
+vacía la lista de la {list_name.la}
+borra la lista de la {list_name.la}
+elimina toda la lista de la {list_name.la}
+vacía toda la lista de la {list_name.la}
+borra toda la lista de la {list_name.la}
+reinicia toda la lista de la {list_name.la}
+elimina la lista de {list_name.de}
+borra la lista de {list_name.de}
+vacía mi lista de {list_name.de}
+limpia la lista de {list_name.de}
+elimina mi lista de {list_name.de}
+vacía la lista de {list_name.de}
+borra la lista del {list_name.del}
+vacía la lista del {list_name.del}
+borra la lista
+elimina la lista
+limpia la lista del {list_name.del}
+elimina la lista del {list_name.del}
+quita todo de la lista de la {list_name.compra}
+borra todo lo de la lista de la {list_name.compra}
+quita todo lo de la lista de la {list_name.compra}
+borra todo de la lista de la {list_name.compra}
+tacha los {task.b_mp} como hecho
+tacha los {task.b_mp} como comprado
+pon la {task.b_f} como comprado
+tacha el {task.b_m} como comprado
+tacha la {task.b_f} como hecho
+pon el {task.b_m} como comprado
+marca los {task.b_mp} como hecho
+tacha los {task.b_mp} como completado
+pon la tarea de {task.inf} como completada
+marca la tarea de {task.inf} como completada
+marca la tarea de {task.inf} como hecha
+marca la tarea de {task.inf} como terminada
+pon la tarea de {task.inf} como hecha
+pon la tarea de {task.inf} como terminada
+ya no necesitamos {task.itembare}, quítalo de la lista
+ya no necesito el {task.b_m}, quítalo de la lista
+ya no necesitamos las {task.b_fp}, táchalo
+ya no necesitamos los {task.b_mp}, táchalo
+ya no necesito {task.itembare}, quítalo de la lista
+ya no hace falta el {task.b_m}, quítalo de la lista
+he acabado {task.chore}, táchalo
+ya he hecho {task.chore}, márcalo como hecho
+he acabado {task.chore}, márcalo como hecho
+ya he hecho {task.chore}, quítalo de la lista
+ya he terminado {task.chore}, táchalo
+puedes borrar {task.item} de la lista de la {list_name.compra}
+puedes quitar {task.item} de la lista de la {list_name.compra}
+quiero tachar {task.item} de la lista de la {list_name.compra}
+podrías borrar {task.item} de la lista de la {list_name.compra}
+quiero quitar {task.item} de la lista de la {list_name.compra}
+podrías quitar {task.item} de la lista de la {list_name.compra}
+oye quita {task.item} de la lista
+eh tacha {task.item} de la lista de la {list_name.compra}
+borra el recordatorio que acabo de crear
+quita el recordatorio que he puesto antes
+cancela el recordatorio que puse para {datetime.bare}
+borra el recordatorio que creé para {datetime.bare}
+borra mis recordatorios de {datetime.bare}
+cancela el recordatorio recurrente de {task.inf}
+quita el recordatorio semanal de {task.inf}
+elimina el recordatorio diario de {task.inf}
+cancela mi recordatorio diario de {task.inf}
+cancela mi recordatorio antiguo de {task.inf}
+quita mi recordatorio semanal de {task.inf}
+quita el recordatorio mensual de {task.inf}
+elimina el recordatorio mensual de {task.inf}
+cancela el recordatorio diario de {task.inf}
+elimina mi recordatorio mensual de {task.inf}
+borra el recordatorio recurrente de {task.inf}
+borra mi recordatorio antiguo de {task.inf}
+borra mi recordatorio diario de {task.inf}
+cancela mi recordatorio mensual de {task.inf}
+elimina mi recordatorio recurrente de {task.inf}
+elimina mi recordatorio antiguo de {task.inf}
+cancela el recordatorio mensual de {task.inf}
+quita mi recordatorio antiguo de {task.inf}
+elimina el recordatorio antiguo de {task.inf}
+quita mi recordatorio diario de {task.inf}
+quita las {task=servilletas} de la lista
+borra las {task=manzanas} de mi lista
+tacha las {task=servilletas} de mi lista
+tacha las {task=cebollas} de mi lista
+borra las {task=patatas} de mi lista
+tacha las {task=galletas} de la lista
+borra las {task=servilletas} de la lista
+tacha las {task=servilletas} de la lista
+quita las {task=manzanas} de mi lista
+tacha las {task=patatas} de la lista
+tacha las {task=naranjas} de mi lista
+borra las {task=velas} de mi lista
+borra las {task=cebollas} de la lista
+quita las {task=velas} de mi lista
+tacha las {task=velas} de la lista
+borra las {task=patatas} de la lista
+quita las {task=cebollas} de la lista
+tacha las {task=patatas} de mi lista
+tacha las {task=galletas} de mi lista
+borra las {task=naranjas} de mi lista
+quita los {task=tomates} de mi lista
+borra los {task=garbanzos} de mi lista
+borra los {task=pañales} de mi lista
+tacha los {task=huevos} de mi lista
+borra los {task=cereales} de la lista
+quita los {task=garbanzos} de mi lista
+borra los {task=yogures} de mi lista
+borra los {task=pañales} de la lista
+quita los {task=plátanos} de mi lista
+tacha los {task=tomates} de la lista
+quita los {task=garbanzos} de la lista
+borra los {task=huevos} de mi lista
+quita los {task=pañales} de mi lista
+borra los {task=plátanos} de la lista
+tacha los {task=huevos} de la lista
+borra los {task=plátanos} de mi lista
+tacha los {task=cereales} de la lista
+tacha los {task=garbanzos} de mi lista
+borra los {task=huevos} de la lista
+borra los {task=tomates} de la lista
+quita la {task=sal} de mi lista
+tacha la {task=harina} de la lista
+tacha la {task=fruta} de mi lista
+borra la {task=fruta} de mi lista
+borra la {task=leche} de mi lista
+quita la {task=carne} de mi lista
+tacha la {task=mantequilla} de mi lista
+quita la {task=lejía} de mi lista
+borra la {task=fruta} de la lista
+quita la {task=harina} de mi lista
+borra la {task=carne} de mi lista
+tacha la {task=carne} de mi lista
+tacha la {task=harina} de mi lista
+borra la {task=mantequilla} de la lista
+tacha la {task=sal} de la lista
+borra la {task=mantequilla} de mi lista
+tacha la {task=sal} de mi lista
+quita la {task=leche} de la lista
+borra la {task=sal} de mi lista
+borra la {task=lejía} de la lista
+tacha el {task=pan} de mi lista
+borra el {task=queso} de la lista
+tacha el {task=arroz} de la lista
+quita el {task=queso} de la lista
+borra el {task=detergente} de la lista
+borra el {task=arroz} de mi lista
+borra el {task=champú} de mi lista
+tacha el {task=aceite} de mi lista
+tacha el {task=queso} de mi lista
+borra el {task=pan} de la lista
+borra el {task=pan} de mi lista
+borra el {task=queso} de mi lista
+quita el {task=café} de mi lista
+tacha el {task=café} de mi lista
+tacha el {task=detergente} de la lista
+quita el {task=pan} de mi lista
+quita el {task=champú} de mi lista
+borra el {task=café} de mi lista
+tacha el {task=champú} de la lista
+borra el {task=detergente} de mi lista

@@ -1,0 +1,2 @@
+# unit_to.area_a_f (ES): feminine unit_to values of the area split, side A; for "cuántos/cuántas".
+hectáreas

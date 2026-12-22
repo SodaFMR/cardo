@@ -1,0 +1,66 @@
+today
+tomorrow
+yesterday
+christmas
+christmas day
+christmas eve
+new year's day
+new year's eve
+halloween
+valentine's day
+easter
+easter sunday
+thanksgiving
+independence day
+the fourth of july
+the 4th of july
+boxing day
+st patrick's day
+labor day
+memorial day
+mother's day
+father's day
+black friday
+cyber monday
+groundhog day
+march 3rd
+march 15th
+the fifteenth of march
+the 15th of march
+the third of march
+april 22nd
+the 22nd of april
+may 5th
+the fifth of may
+june 1st
+the first of june
+july 20th
+august 8th
+the eighth of august
+september 11th
+october 31st
+the thirty first of october
+november 5th
+december 25th
+the twenty fifth of december
+december 31st
+january 1st
+the first of january
+february 14th
+the 14th of february
+february 29th
+the 2nd of september
+the 30th of november
+next friday
+this friday
+next monday
+next tuesday
+next saturday
+this saturday
+the day after tomorrow
+the day before yesterday
+the 10th
+the 21st
+the 1st
+the 30th
+the first of next month

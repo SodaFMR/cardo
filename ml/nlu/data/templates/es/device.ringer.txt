@@ -1,0 +1,120 @@
+modo {ringer_mode.noun}
+modo {ringer_mode.noun} por favor
+el modo {ringer_mode.noun}
+en {ringer_mode.noun}
+pon el móvil en {ringer_mode.noun}
+pon el móvil en {ringer_mode.noun} por favor
+pon el teléfono en {ringer_mode.noun}
+pon el celular en {ringer_mode.noun}
+pon mi móvil en {ringer_mode.noun}
+pon mi celular en {ringer_mode.noun}
+pon el móvil en modo {ringer_mode.noun}
+pon el teléfono en modo {ringer_mode.noun}
+pon el celular en modo {ringer_mode.noun}
+pon el móvil a {ringer_mode.vib}
+pon el teléfono a {ringer_mode.vib}
+pon el celular a {ringer_mode.vib}
+pon el móvil a {ringer_mode.vib} por favor
+pon el timbre en {ringer_mode.noun}
+pon el tono en {ringer_mode.noun}
+pon modo {ringer_mode.noun}
+ponlo en {ringer_mode.noun}
+ponlo en modo {ringer_mode.noun}
+ponlo a {ringer_mode.vib}
+ponme el móvil en {ringer_mode.noun}
+ponme el teléfono en {ringer_mode.noun}
+ponme el celular en modo {ringer_mode.noun}
+deja el móvil en {ringer_mode.noun}
+deja el teléfono en {ringer_mode.noun}
+deja el celular en modo {ringer_mode.noun}
+cambia el móvil a modo {ringer_mode.noun}
+cambia el teléfono a {ringer_mode.noun}
+cambia a modo {ringer_mode.noun}
+cambia a {ringer_mode.noun}
+cambia el modo a {ringer_mode.noun}
+pasa el móvil a modo {ringer_mode.noun}
+pasa a modo {ringer_mode.noun}
+activa el modo {ringer_mode.noun}
+activa modo {ringer_mode.noun}
+activa el modo {ringer_mode.noun} por favor
+activa el modo {ringer_mode.noun} en el móvil
+desactiva el modo {ringer_mode.noun}
+desactiva modo {ringer_mode.noun}
+quita el modo {ringer_mode.noun}
+quita modo {ringer_mode.noun}
+quítale el modo {ringer_mode.noun}
+quita el modo {ringer_mode.noun} del móvil
+vuelve al modo {ringer_mode.state}
+vuelve a modo {ringer_mode.state}
+vuelve a {ringer_mode.state}
+{ringer_mode.verb} el móvil
+{ringer_mode.verb} el teléfono
+{ringer_mode.verb} el celular
+{ringer_mode.verb} mi móvil
+{ringer_mode.verb} mi celular
+{ringer_mode.verb} el timbre
+{ringer_mode.verb} el tono
+{ringer_mode.verb} el móvil por favor
+{ringer_mode.verb} el móvil porfa
+{ringer_mode.verb} el celular por favor
+{ringer_mode.verb} el teléfono por favor
+{ringer_mode.verb} el tono de llamada
+{ringer_mode.verb} las llamadas
+por favor {ringer_mode.verb} el móvil
+por favor {ringer_mode.verb} el celular
+oye {ringer_mode.verb} el móvil
+oye {ringer_mode.verb} el celular
+vale {ringer_mode.verb} el móvil
+bueno {ringer_mode.verb} el móvil
+este {ringer_mode.verb} el móvil
+eh {ringer_mode.verb} el móvil
+pues {ringer_mode.verb} el móvil
+a ver {ringer_mode.verb} el teléfono
+venga {ringer_mode.verb} el móvil
+ándale {ringer_mode.verb} el celular
+¿puedes {ringer_mode.vinf} el móvil?
+¿puedes {ringer_mode.vinf} el móvil por favor?
+¿puedes {ringer_mode.vinf} el celular?
+¿puedes {ringer_mode.vinf} el teléfono?
+¿me puedes {ringer_mode.vinf} el móvil?
+¿me puedes {ringer_mode.vinf} el celular?
+¿podrías {ringer_mode.vinf} el móvil?
+¿podrías {ringer_mode.vinf} el móvil por favor?
+quiero {ringer_mode.vinf} el móvil
+quiero {ringer_mode.vinf} el celular
+necesito {ringer_mode.vinf} el móvil
+necesito {ringer_mode.vinf} el celular
+tengo que {ringer_mode.vinf} el móvil
+tengo que {ringer_mode.vinf} el teléfono
+voy a entrar en una reunión {ringer_mode.verb} el móvil
+voy a entrar en una reunión pon el móvil en {ringer_mode.noun}
+estoy en clase pon el móvil en {ringer_mode.noun}
+estoy en el cine pon el móvil en {ringer_mode.noun}
+estoy en una reunión pon el móvil en {ringer_mode.noun}
+me voy a dormir pon el móvil en {ringer_mode.noun}
+¿puedes poner el móvil en {ringer_mode.noun}?
+¿puedes poner el móvil en modo {ringer_mode.noun}?
+¿puedes poner el teléfono en {ringer_mode.noun}?
+¿puedes poner el celular en {ringer_mode.noun}?
+¿puedes poner el móvil a {ringer_mode.vib}?
+¿me pones el móvil en {ringer_mode.noun}?
+¿me pones el celular en {ringer_mode.noun}?
+¿me pones el móvil a {ringer_mode.vib}?
+¿podrías poner el móvil en {ringer_mode.noun}?
+¿puedes activar el modo {ringer_mode.noun}?
+¿puedes quitar el modo {ringer_mode.noun}?
+¿puedes desactivar el modo {ringer_mode.noun}?
+¿me quitas el modo {ringer_mode.noun}?
+quiero poner el móvil en {ringer_mode.noun}
+quiero el móvil en {ringer_mode.noun}
+quiero el móvil en modo {ringer_mode.noun}
+necesito el móvil en {ringer_mode.noun}
+necesito poner el móvil en {ringer_mode.noun}
+tengo que poner el móvil en {ringer_mode.noun}
+que suene el móvil
+que suene el celular
+que vuelva a sonar el móvil
+activa el timbre
+pon el timbre
+activa el tono de llamada
+quiero que suene el teléfono

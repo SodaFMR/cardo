@@ -1,0 +1,31 @@
+# unit_from.cur (EN)
+euros
+euros
+euros
+euros
+dollars
+us dollars
+canadian dollars
+australian dollars
+bucks
+swiss francs
+yuan
+rupees
+zloty
+swedish kronor
+danish kroner
+pesos chilenos
+reais
+turkish lira
+dirhams
+bitcoins
+euros
+dollars
+euros
+dollars
+rubles
+shekels
+rand
+baht
+dollars
+euros

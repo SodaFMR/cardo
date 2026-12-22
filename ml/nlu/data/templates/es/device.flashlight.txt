@@ -1,0 +1,95 @@
+linterna
+la linterna
+linterna por favor
+la linterna por favor
+luz
+la luz
+luz por favor
+luces
+flash
+el flash
+linterna del móvil
+linterna del celular
+luz del móvil
+luz del celular
+la luz del móvil
+la luz del celular
+la linterna del móvil
+la linterna del celular
+la linterna del teléfono
+{on_off.verb} la linterna
+{on_off.verb} la linterna por favor
+{on_off.verb} la linterna porfa
+{on_off.verb} linterna
+{on_off.verb} la luz
+{on_off.verb} luz
+{on_off.verb} el flash
+{on_off.verb} la linterna del móvil
+{on_off.verb} la linterna del celular
+{on_off.verb} la luz del móvil
+{on_off.verb} la luz del celular
+{on_off.verb} la luz del teléfono
+{on_off.verb} las luces
+{on_off.verb} mi linterna
+por favor {on_off.verb} la linterna
+por favor {on_off.verb} la luz
+¿puedes {on_off.inf} la linterna?
+¿puedes {on_off.inf} la linterna por favor?
+¿puedes {on_off.inf} la luz?
+¿me puedes {on_off.inf} la linterna?
+¿me puedes {on_off.inf} la luz?
+¿podrías {on_off.inf} la linterna?
+¿podrías {on_off.inf} la linterna por favor?
+¿puedes {on_off.inf} la luz del móvil?
+quiero {on_off.inf} la linterna
+quiero {on_off.inf} la luz
+necesito {on_off.inf} la linterna
+tengo que {on_off.inf} la linterna
+me gustaría {on_off.inf} la linterna
+la linterna {on_off.part_f}
+la luz {on_off.part_f}
+deja la linterna {on_off.part_f}
+deja la luz {on_off.part_f}
+la linterna, {on_off.clitic_f}
+la luz, {on_off.clitic_f}
+la linterna {on_off.clitic_f} por favor
+oye {on_off.verb} la linterna
+oye {on_off.verb} la luz
+vale {on_off.verb} la linterna
+bueno {on_off.verb} la linterna
+este {on_off.verb} la linterna
+eh {on_off.verb} la linterna
+pues {on_off.verb} la linterna
+a ver {on_off.verb} la linterna
+venga {on_off.verb} la linterna
+dale {on_off.verb} la linterna
+ándale {on_off.verb} la linterna
+necesito la linterna
+necesito luz
+necesito la luz
+necesito algo de luz
+quiero la linterna
+quiero luz
+dame luz
+dame la linterna
+usa la linterna
+usa la linterna del móvil
+dame un poco de luz
+modo linterna
+no veo nada {on_off.verb} la linterna
+está muy oscuro {on_off.verb} la linterna
+# clítico femenino solo (la linterna implícita)
+{on_off.clitic_fl}
+{on_off.clitic_fl} ya
+{on_off.clitic_fl}, porfa
+{on_off.clitic_fl}, por favor
+venga, {on_off.clitic_fl}
+oye, {on_off.clitic_fl}
+{on_off.clitic_fl} otra vez
+{on_off.clitic_fl} un momento
+{on_off.clitic_fl}, que no veo
+{on_off.clitic_fl}, que no veo nada
+anda, {on_off.clitic_fl}
+{on_off.clitic_fl} rápido
+{on_off.clitic_fl} ahora
+{on_off.clitic_fl} ahora mismo

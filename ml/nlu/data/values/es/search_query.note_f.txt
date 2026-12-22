@@ -1,0 +1,32 @@
+# search_query.note_f (ES)
+contraseña
+contraseña del wifi
+clave del wifi
+receta
+receta de lasaña
+receta de croquetas
+alarma
+reunión
+boda
+mudanza
+medicación
+dosis
+dieta
+cita del médico
+matrícula
+matrícula del coche
+dirección de Luis
+talla de zapatos
+factura
+declaración de la renta
+caldera
+pintura
+cocina
+bici
+entrevista
+presentación
+clase de inglés
+lista de invitados
+garantía
+impresora
+casera

@@ -1,0 +1,131 @@
+# search_query.person (ES)
+Albert Einstein
+Isaac Newton
+Nikola Tesla
+Charles Darwin
+Marie Curie
+Leonardo da Vinci
+Pablo Picasso
+Vincent van Gogh
+Frida Kahlo
+Salvador Dalí
+Velázquez
+Goya
+William Shakespeare
+Agatha Christie
+Stephen King
+J. K. Rowling
+Ernest Hemingway
+Miguel de Cervantes
+Federico García Lorca
+Gabriel García Márquez
+Pablo Neruda
+Mario Vargas Llosa
+Isabel Allende
+Antonio Machado
+Napoleón
+Julio César
+Alejandro Magno
+Cleopatra
+Isabel la Católica
+Felipe II
+Hernán Cortés
+Simón Bolívar
+Winston Churchill
+Abraham Lincoln
+John F. Kennedy
+Barack Obama
+Nelson Mandela
+Gandhi
+Martin Luther King
+Teresa de Calcuta
+Neil Armstrong
+Steve Jobs
+Bill Gates
+Elon Musk
+Jeff Bezos
+Amancio Ortega
+Rosalía
+Shakira
+Bad Bunny
+Alejandro Sanz
+Joaquín Sabina
+Julio Iglesias
+Rocío Jurado
+Lola Flores
+Camarón de la Isla
+Paco de Lucía
+Taylor Swift
+Beyoncé
+Freddie Mercury
+Elvis Presley
+Michael Jackson
+Madonna
+Mozart
+Beethoven
+Bach
+Lionel Messi
+Cristiano Ronaldo
+Rafa Nadal
+Carlos Alcaraz
+Fernando Alonso
+Pau Gasol
+Andrés Iniesta
+Alexia Putellas
+Maradona
+Pelé
+Michael Jordan
+Usain Bolt
+Roger Federer
+Penélope Cruz
+Antonio Banderas
+Javier Bardem
+Pedro Almodóvar
+Ricardo Darín
+Brad Pitt
+Tom Hanks
+Leonardo DiCaprio
+Marilyn Monroe
+Charles Chaplin
+Alfred Hitchcock
+Steven Spielberg
+Quentin Tarantino
+Pedro Sánchez
+Felipe González
+Adolfo Suárez
+Franco
+Letizia Ortiz
+Lady Di
+Emmanuel Macron
+Angela Merkel
+Greta Thunberg
+Malala
+Stephen Hawking
+Ada Lovelace
+Alan Turing
+Galileo
+Aristóteles
+Platón
+Sócrates
+Karl Marx
+Sigmund Freud
+Santiago Ramón y Cajal
+Severo Ochoa
+Cristóbal Colón
+Marco Polo
+Gengis Kan
+Juana de Arco
+Ana Frank
+Che Guevara
+Evita Perón
+Antoni Gaudí
+Banksy
+Confucio
+Bruce Lee
+Ferran Adrià
+Jordi Hurtado
+Ibai Llanos
+Clara Campoamor
+Miguel de Unamuno
+Coco Chanel
+Walt Disney

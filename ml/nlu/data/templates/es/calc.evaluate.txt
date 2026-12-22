@@ -1,0 +1,67 @@
+# calc.evaluate (ES)
+¿cuánto es {expression}?
+¿cuánto son {expression}?
+¿cuánto da {expression}?
+¿cuánto sale {expression}?
+¿cuánto va a ser {expression}?
+¿cuánto serían {expression}?
+¿cuánto resulta {expression}?
+calcula {expression}
+calcula {expression} por favor
+calcúlame {expression}
+calcula cuánto es {expression}
+calcula cuánto son {expression}
+calcular {expression}
+dime {expression}
+dime cuánto es {expression}
+dime cuánto son {expression}
+dime cuánto da {expression}
+dime el resultado de {expression.nel}
+dime el resultado del {expression.del}
+dime el resultado de {expression.nel} porfa
+dime el resultado del {expression.del} porfa
+¿qué es {expression}?
+¿cuál es el resultado de {expression.nel}?
+¿cuál es el resultado del {expression.del}?
+¿cuál es la respuesta de {expression.nel}?
+¿cuál es la respuesta del {expression.del}?
+¿cuál es el total de {expression.nel}?
+¿cuál es el total del {expression.del}?
+¿cuál es el valor de {expression.nel}?
+¿cuál es el valor del {expression.del}?
+¿me puedes calcular {expression}?
+¿me puedes decir cuánto es {expression}?
+¿me calculas {expression}?
+¿puedes calcular {expression}?
+¿podrías calcular {expression} por favor?
+¿sabes cuánto es {expression}?
+{expression} ¿cuánto es?
+{expression} ¿cuánto da?
+{expression} igual a qué
+{expression} es igual a qué
+{expression} es igual a
+{expression}?
+resuelve {expression}
+resuélveme {expression}
+haz la cuenta {expression}
+haz la cuenta de {expression.nel}
+haz la cuenta del {expression.del}
+haz el cálculo de {expression.nel}
+haz el cálculo del {expression.del}
+hazme la cuenta de {expression.nel}
+hazme la cuenta del {expression.del}
+saca la cuenta de {expression.nel}
+saca la cuenta del {expression.del}
+sácame {expression}
+necesito saber cuánto es {expression}
+necesito calcular {expression}
+quiero saber cuánto son {expression}
+oye cuánto es {expression}
+a ver cuánto es {expression}
+este cuánto es {expression}
+pues cuánto son {expression}
+calculadora {expression}
+usa la calculadora para {expression}
+suma esto {expression}
+cálculo {expression}
+cuánto es {expression} más o menos

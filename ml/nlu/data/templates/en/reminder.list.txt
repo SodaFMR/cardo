@@ -1,0 +1,170 @@
+# reminder.list (EN)
+what are my reminders
+what are my reminders {datetime}
+what are my reminders for {datetime.bare}
+what reminders do I have
+what reminders do I have {datetime}
+what reminders do I have for {datetime.bare}
+show my reminders
+show me my reminders
+show me my reminders {datetime}
+show me my reminders for {datetime.bare}
+show all my reminders
+show me all reminders
+show the reminders I set
+list my reminders
+list my reminders {datetime}
+list all reminders
+list reminders for {datetime.bare}
+read my reminders
+read my reminders {datetime}
+read me my reminders
+read out my reminders for {datetime.bare}
+read me the reminders I have {datetime}
+tell me my reminders
+tell me my reminders for {datetime.bare}
+tell me what I have to remember {datetime}
+do I have any reminders
+do I have any reminders {datetime}
+do I have any reminders set for {datetime.bare}
+do I have reminders {datetime}
+any reminders
+any reminders {datetime}
+any reminders for {datetime.bare}
+reminders
+my reminders
+reminders {datetime}
+reminders for {datetime.bare}
+my reminders {datetime}
+open my reminders
+open reminders
+check my reminders
+check my reminders {datetime}
+check reminders for {datetime.bare}
+can you show me my reminders
+can you read me my reminders {datetime}
+could you list my reminders for {datetime.bare}
+could you tell me what reminders I have
+please show me my reminders
+please list my reminders {datetime}
+um what reminders do I have {datetime}
+hey what are my reminders {datetime}
+what did I ask you to remind me of
+what did I ask you to remind me about {datetime}
+what have I set reminders for
+what reminders have I set
+what reminders are set {datetime}
+which reminders do I have {datetime}
+how many reminders do I have
+how many reminders do I have {datetime}
+what's on my reminder list
+what's on my reminder list {datetime}
+what am I supposed to remember {datetime}
+what do I need to remember {datetime}
+what's coming up on my reminders {datetime}
+upcoming reminders
+upcoming reminders {datetime}
+pending reminders
+see my reminders
+view my reminders
+display my reminders
+# date ranges, self-corrections, regional
+what are my reminders {datetime.range}
+show my reminders {datetime.range}
+list my reminders {datetime.range}
+any reminders {datetime.range}
+what reminders do I have {datetime.range}
+what do I have on my {list_name} list
+what's left on my {list_name} list
+what do I have on the {list_name} list
+what else is on our {list_name} list
+what do I have on our {list_name} list
+what have I got on my {list_name} list
+what is on the {list_name} list
+what's on my {list_name} list
+what is on my {list_name} list
+what else is on the {list_name} list
+what's left on our {list_name} list
+what have I got on the {list_name} list
+what's on the {list_name} list
+what have I got on our {list_name} list
+what's on our {list_name} list
+what else is on my {list_name} list
+what's left on the {list_name} list
+what is on our {list_name} list
+show my {list_name} list
+check our {list_name} list
+view the {list_name} list
+bring up my {list_name} list
+see the {list_name} list
+show our {list_name} list
+let me see my {list_name} list
+open my {list_name} list
+tell me the {list_name} list
+show the {list_name} list
+open the {list_name} list
+read me the {list_name} list
+view my {list_name} list
+read my {list_name} list
+check the {list_name} list
+read our {list_name} list
+what do I have on the list
+what's on my list
+what do I have on my list
+what is on my list
+what is on the list
+what's on the list
+open the list
+show the list
+show me the list
+check the list
+read me my list
+show me my list
+check my list
+read my list
+can you read me my {list_name} list
+could you show me my {list_name} list
+can you read me the {list_name} list
+could you show me the {list_name} list
+please read me the {list_name} list
+can you show me my {list_name} list
+is toothpaste on my {list_name.shop} list
+is cheese on my {list_name.shop} list
+is milk on my {list_name.shop} list
+is bread on the {list_name.shop} list
+is cheese on the {list_name.shop} list
+is milk on the {list_name.shop} list
+the {list_name} list please
+the {list_name} list
+my {list_name} list please
+my {list_name} list
+show all my lists
+what lists have I got
+open my lists
+show me my lists
+what lists do I have
+my lists
+how many items are on my {list_name} list
+how many things are on my {list_name} list
+how many items are on the {list_name} list
+how many things are on the {list_name} list
+what do I need from the shop
+what do I need to get
+what do I have to buy
+what do I need to buy
+what do I need to buy on my {list_name.shop} list
+what do I need to get on my {list_name.shop} list
+what do I have on my {list_name.shop} list
+what tasks do I have
+what do I still have to do today
+show me my tasks today
+pending tasks
+what are my tasks
+my tasks today
+what tasks do I have today
+list my tasks
+what to-dos do I have {datetime}
+what tasks do I have {datetime}
+um what's on my {list_name} list
+um what's on the {list_name} list
+hey read me my {list_name} list

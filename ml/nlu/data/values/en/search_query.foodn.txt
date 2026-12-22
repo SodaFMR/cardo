@@ -1,0 +1,34 @@
+# search_query.foodn (EN)
+paella
+sushi
+pizza
+tiramisu
+guacamole
+hummus
+ketchup
+mayonnaise
+chocolate
+coffee
+green tea
+kombucha
+tofu
+parmesan cheese
+gazpacho
+falafel
+kimchi
+miso soup
+nutella
+champagne
+tequila
+rum
+pasta
+croissants
+french fries
+worcestershire sauce
+curry
+peanut butter
+oat milk
+soy sauce
+pesto
+gin
+red bull

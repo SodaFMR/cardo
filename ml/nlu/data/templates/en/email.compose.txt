@@ -1,0 +1,217 @@
+# email.compose (EN): start an email (handed off to the mail app)
+email {contact}
+email {contact} about {email_subject}
+email {contact} regarding {email_subject}
+email {contact} re {email_subject}
+email {contact} with the subject {email_subject}
+email {contact} subject {email_subject}
+email {contact} saying {message_body}
+email {contact} that {message_body}
+email {contact} about {email_subject} saying {message_body}
+email my {contact.relation}
+email my {contact.relation} about {email_subject}
+email my {contact.relation} saying {message_body}
+email the {contact.role} about {email_subject}
+email {contact.email}
+email {contact.email} about {email_subject}
+send an email to {contact}
+send an email to {contact} about {email_subject}
+send an email to {contact} regarding {email_subject}
+send an email to {contact} with the subject {email_subject}
+send an email to {contact} saying {message_body}
+send an email to {contact} that says {message_body}
+send an email to {contact} with the subject {email_subject} saying {message_body}
+send an email to {contact} about {email_subject} saying {message_body}
+send an email to my {contact.relation}
+send an email to my {contact.relation} about {email_subject}
+send an email to {contact.email}
+send an email to {contact.email} saying {message_body}
+send an email to {contact.email} about {email_subject}
+send {contact} an email
+send {contact} an email about {email_subject}
+send {contact} an email saying {message_body}
+send my {contact.relation} an email
+send my {contact.relation} an email about {email_subject}
+send an email about {email_subject}
+send an email with the subject {email_subject}
+send an email saying {message_body} to {contact}
+send a mail to {contact}
+send a mail to {contact} about {email_subject}
+write an email to {contact}
+write an email to {contact} about {email_subject}
+write an email to {contact} saying {message_body}
+write an email to {contact.email} about {email_subject}
+write {contact} an email
+write {contact} an email about {email_subject}
+write a mail to {contact}
+write an email
+write an email about {email_subject}
+compose an email to {contact}
+compose an email to {contact} about {email_subject}
+compose an email
+compose a new email
+compose an email about {email_subject}
+draft an email to {contact}
+draft an email to {contact} about {email_subject}
+draft an email about {email_subject}
+draft an email
+create an email to {contact}
+create a new email
+start an email to {contact}
+start a new email
+start an email about {email_subject}
+open a new email to {contact}
+open a new email
+new email
+new email to {contact}
+new email about {email_subject}
+new mail to {contact}
+mail {contact}
+mail {contact} about {email_subject}
+I need to email {contact}
+I need to send an email to {contact}
+I want to email {contact} about {email_subject}
+I want to send an email
+I'd like to write an email to {contact}
+can you email {contact}
+can you email {contact} saying {message_body}
+can you send an email to {contact} about {email_subject}?
+could you send an email to my {contact.relation}
+could you write an email to {contact}
+please email {contact} about {email_subject}
+please send an email to {contact}
+hey email {contact}
+um send an email to {contact} about {email_subject}
+okay write an email to {contact}
+# long preambles
+hey so um I know this is probably a silly thing to ask but could you please send an email about {email_subject}
+right so I'm about to head out the door and I just remembered, so please send {contact} an email
+sorry to bother you but it's been one of those days and I really need you to send an email with the subject {email_subject}
+okay so I've got a really busy week and I keep forgetting things so can you email {contact.email} about {email_subject}
+write an email to the {contact.role} about {email_subject}
+write an email to the {contact.role} about a {email_subject}
+send the {contact.role} an email about the {email_subject}
+draft an email to the {contact.role} about my {email_subject}
+send an email to my {contact=bank} about our {email_subject}
+send an email to our {contact=sales team} about my {email_subject}
+compose an email to the {contact=accountant} about {email_subject}
+draft an email to our {contact=council} about our {email_subject}
+write an email to the {contact=support team} regarding {email_subject}
+compose an email to the {contact=head teacher} about {email_subject}
+write an email to my {contact=human resources} regarding the {email_subject}
+write an email to the {contact=whole team} about my {email_subject}
+draft an email to the {contact=support team} regarding the {email_subject}
+compose an email to our {contact=support team} about {email_subject}
+send an email to our {contact=human resources} about our {email_subject}
+draft an email to my {contact=landlord} regarding our {email_subject}
+write an email to our {contact=council} about the {email_subject}
+send an email to our {contact=support team} regarding the {email_subject}
+compose an email to the {contact=insurance company} regarding my {email_subject}
+draft an email to our {contact=office} about {email_subject}
+send an email to the {contact=office} about the {email_subject}
+draft an email to my {contact=accounting} about our {email_subject}
+compose an email to the {contact=accounting} regarding my {email_subject}
+compose an email to my {contact=landlord} regarding our {email_subject}
+draft an email to my {contact=insurance company} regarding our {email_subject}
+write an email to my {contact=class} about our {email_subject}
+draft an email to my {contact=whole team} regarding my {email_subject}
+send an email to the {contact=bank} about our {email_subject}
+write an email to the {contact=accounting} regarding our {email_subject}
+compose an email to our {contact=accounting} regarding {email_subject}
+write an email to the {contact=landlord} about the {email_subject}
+write an email to my {contact=support team} about {email_subject}
+draft an email to my {contact=accounting} regarding my {email_subject}
+draft an email to our {contact=office} regarding the {email_subject}
+compose an email to the {contact=landlord} about {email_subject}
+compose an email to my {contact=office} regarding {email_subject}
+draft an email to the {contact=council} about {email_subject}
+write an email to my {contact=whole team} regarding my {email_subject}
+send an email to the {contact=bank} regarding the {email_subject}
+send an email to my {contact=office} regarding our {email_subject}
+write an email to our {contact=class} regarding my {email_subject}
+send an email to our {contact=insurance company} about our {email_subject}
+write an email to the {contact=sales team} regarding {email_subject}
+compose an email to our {contact=class} about our {email_subject}
+email the {contact=accounting} re my {email_subject}
+email the {contact=insurance company} about the {email_subject}
+email the {contact=council} about the {email_subject}
+email our {contact=customer service} re the {email_subject}
+email the {contact=accounting} about the {email_subject}
+email the {contact=accounting} about my {email_subject}
+email the {contact=insurance company} re {email_subject}
+email the {contact=bank} re my {email_subject}
+email our {contact=insurance company} about the {email_subject}
+email the {contact=council} about my {email_subject}
+email our {contact=sales team} re {email_subject}
+email our {contact=council} re my {email_subject}
+email the {contact=insurance company} about my {email_subject}
+email our {contact=support team} about my {email_subject}
+email our {contact=council} about {email_subject}
+email our {contact=bank} re {email_subject}
+email the {contact=sales team} re the {email_subject}
+email our {contact=sales team} about the {email_subject}
+email the {contact=support team} about the {email_subject}
+email the {contact=bank} re {email_subject}
+email {contact} about {email_subject=dad's homework}
+email {contact} about {email_subject=Tom's passport}
+email {contact} about {email_subject=Tom's operation}
+write to {contact} about {email_subject=Tom's party}
+write to {contact} about {email_subject=grandma's party}
+email {contact} about {email_subject=dad's present}
+email {contact} about {email_subject=grandma's operation}
+email {contact} about {email_subject=grandma's present}
+email {contact} about {email_subject=Ana's party}
+write to {contact} about {email_subject=dad's passport}
+email {contact} about {email_subject=Tom's present}
+write to {contact} about {email_subject=grandma's operation}
+email {contact} about {email_subject=the baby's present}
+write to {contact} about {email_subject=the baby's present}
+write to {contact} about {email_subject=Tom's present}
+write to {contact} about {email_subject=Tom's homework}
+email {contact} about {email_subject=the baby's operation}
+write to {contact} about {email_subject=grandma's present}
+email {contact} about {email_subject=grandma's homework}
+email {contact} about {email_subject=Ana's passport}
+email {contact.email} about a {email_subject}
+write to {contact.email} about the {email_subject}
+start a mail please
+begin an mail
+start a email
+new mail
+begin an e-mail please
+write a new email now
+new e-mail now
+begin an email
+start a email please
+new mail now
+write {contact=admissions} an email about {email_subject}
+send {contact=payroll} an email about {email_subject}
+write {contact=the finance team} an email about {email_subject}
+drop {contact=admissions} an email about {email_subject}
+send {contact=the finance team} an email about {email_subject}
+drop {contact=payroll} an email about {email_subject}
+send {contact=HR} an email about {email_subject}
+send {contact=admissions} an email about {email_subject}
+drop {contact=the finance team} an email about {email_subject}
+send {contact=legal} an email about {email_subject}
+send {contact=marketing} an email about {email_subject}
+drop {contact=HR} an email about {email_subject}
+write {contact=head office} an email about {email_subject}
+write {contact=legal} an email about {email_subject}
+write {contact=marketing} an email about {email_subject}
+drop {contact=student services} an email about {email_subject}
+drop {contact=legal} an email about {email_subject}
+drop {contact=head office} an email about {email_subject}
+write {contact=payroll} an email about {email_subject}
+write {contact=HR} an email about {email_subject}
+write {contact=student services} an email about {email_subject}
+drop {contact=marketing} an email about {email_subject}
+send {contact=student services} an email about {email_subject}
+send {contact=head office} an email about {email_subject}
+write my {contact.relation} an email about {email_subject}
+write an email to {contact} called {email_subject}
+write an email to {contact} titled {email_subject}
+send an email to {contact} titled {email_subject}
+send an email to {contact} headed {email_subject}
+write an email to {contact} headed {email_subject}
+send an email to {contact} called {email_subject}

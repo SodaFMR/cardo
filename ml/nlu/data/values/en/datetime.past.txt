@@ -1,0 +1,31 @@
+# datetime.past (EN)
+christmas
+new year
+new year's eve
+january 1st
+last summer
+easter
+halloween
+my birthday
+monday
+last friday
+march 3rd
+the 5th of april
+june 2020
+the 10th
+last month
+thanksgiving
+september 1st
+2019
+may 12th
+last sunday
+valentine's day
+july 4th
+the first of the month
+last year
+the start of the year
+october 31st
+august 15th
+2001
+february 2nd
+last tuesday

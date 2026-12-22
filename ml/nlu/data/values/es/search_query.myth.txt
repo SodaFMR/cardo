@@ -1,0 +1,33 @@
+# search_query.myth (ES)
+Zeus
+Thor
+Medusa
+Hércules
+Odín
+Poseidón
+Afrodita
+Atenea
+Bigfoot
+Papá Noel
+el Ratoncito Pérez
+Robin Hood
+Drácula
+Merlín
+Aquiles
+Apolo
+Anubis
+Osiris
+Loki
+Sherlock Holmes
+Darth Vader
+Batman
+Superman
+Spiderman
+Cupido
+Don Juan
+El Cid
+Ícaro
+Hades
+Ulises
+Pegaso
+James Bond

@@ -1,0 +1,6 @@
+# unit_to.area_b (ES): unit_to.area values on side B of the area split; the from/to sides of a template never share a unit.
+pies cuadrados
+acres
+millas cuadradas
+yardas cuadradas
+pulgadas cuadradas

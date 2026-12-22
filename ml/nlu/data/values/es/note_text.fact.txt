@@ -1,0 +1,263 @@
+# note_text.fact (ES): full statements usable after 'apunta que'
+Carlos calza el 37
+Emma tiene alergia al marisco
+Juan calza el 44
+Marta calza el 37
+Pedro tiene alergia a la penicilina
+Sara calza el 40
+Sara es vegetariana y Tomás no puede comer gluten
+a la señora de la limpieza se le paga los viernes
+cosas para la excursión del colegio llevar la comida una botella de agua y una gorra y firmar la autorización antes del viernes
+el alquiler se paga el día uno de cada mes
+el apartamento no tiene ascensor
+el autobús al aeropuerto sale del andén 4
+el bizcocho tiene que estar cuarenta minutos en el horno
+el casero calza el 44
+el casero se ha comprometido a arreglar la calefacción para el fin de semana
+el coche necesita cambio de aceite dentro de dos semanas
+el color de pintura del dormitorio es gris suave número 4471
+el congreso empieza a las nueve y el registro es a las ocho
+el contratista quiere una señal de 500
+el cumpleaños de Diego es el 12 de marzo
+el cumpleaños de Juan es el 5 de mayo
+el cumpleaños de Sara es el 30 de octubre
+el cumpleaños de Valentina es el 17 de septiembre
+el cumpleaños de el fontanero es el 30 de octubre
+el cumpleaños de la doctora Patel es el 14 de agosto
+el código de la alarma es 42
+el código de la alarma es 4471
+el código de la alarma es 6150
+el código de la alarma es 7781
+el código de la alarma es fila 5
+el código de la sala de conferencias es 1234
+el código de la taquilla del gimnasio es 1357
+el código de la taquilla del gimnasio es 7
+el código de la taquilla del gimnasio es 9934
+el código de la taquilla del gimnasio es PR778
+el código de la taquilla del gimnasio es fila 5
+el código del buzón es 0912
+el código del buzón es 2580
+el código del buzón es A47
+el código del buzón es B12
+el código del buzón es cielo azul 88
+el código del garaje es 18
+el código del garaje es 3025
+el código del garaje es 4471
+el código del garaje es 4602
+el código del garaje es C9
+el código del portal es 42
+el código del portal es 4602
+el código del portal es 5069
+el código del portal es 8841
+el código del portal es cielo azul 88
+el código del trastero es 18
+el código del trastero es 42
+el código del trastero es A47
+el código del trastero es C9
+el código del trastero es abc123
+el código del wifi es 0912
+el código del wifi es 1983
+el código del wifi es 2580
+el código del wifi es 5069
+el código del wifi es fila 5
+el dentista dijo que use más hilo dental
+el enlace de zoom de la clase está en mi correo
+el equipo se reúne en la cafetería
+el fontanero dijo que vendría el jueves
+el fontanero viene entre las nueve y las doce así que tiene que haber alguien en casa y hay que vaciar el armario de la cocina antes
+el gimnasio nuevo abre el lunes y la primera semana es gratis
+el hotel de Lisboa se llama casa do largo
+el lavavajillas vuelve a hacer un ruido raro
+el libro que recomendó Dani se llama el camino largo
+el mando del garaje necesita pilas nuevas
+el mejor camino al trabajo evita la autopista
+el museo cierra los lunes
+el médico dijo que tome la medicina dos veces al día con comida y que vuelva en dos semanas si sigue el dolor
+el médico quiere que me haga un análisis de sangre
+el número de confirmación es 0912
+el número de confirmación es 5069
+el número de confirmación es B12
+el número de confirmación es K7Q2ZP
+el número de confirmación es PR778
+el número de expediente es 0912
+el número de expediente es 3318
+el número de expediente es 7724
+el número de expediente es A47
+el número de expediente es hunter2024
+el número de la plaza de aparcamiento es 18
+el número de la plaza de aparcamiento es 4602
+el número de la plaza de aparcamiento es 88213
+el número de la plaza de aparcamiento es XJ5521
+el número de la plaza de aparcamiento es plaza 112
+el número de mi carné de la biblioteca es 18
+el número de mi carné de la biblioteca es 1983
+el número de mi carné de la biblioteca es 7
+el número de mi carné de la biblioteca es PR778
+el número de mi carné de la biblioteca es fila 5
+el número de mi taquilla es 2580
+el número de mi taquilla es 6150
+el número de mi taquilla es 7724
+el número de mi taquilla es abc123
+el número de mi taquilla es planta 3
+el número de seguimiento del pedido es 1357
+el número de seguimiento del pedido es 7
+el número de seguimiento del pedido es 7781
+el número de seguimiento del pedido es 88213
+el número de seguimiento del pedido es K7Q2ZP
+el pin de netflix es 1983
+el pin de netflix es 2580
+el pin de netflix es 8841
+el pin de netflix es 9934
+el pin de netflix es fila 5
+el regalo de la profesora está en el armario del pasillo
+el restaurante que nos gustó se llama la puerta azul
+el sofá mide 2,2 metros
+el teléfono de Carlos es el 699 123 456
+el teléfono de Javier es el 699 123 456
+el teléfono de Juan es el 699 123 456
+el teléfono de Marta es el 699 123 456
+el teléfono de Sara es el 699 123 456
+el teléfono de el fontanero es el 555 0143
+el teléfono de la abuela es el 612 345 678
+el teléfono de la tía Linda es el 612 345 678
+el teléfono de mi hermana es el 612 345 678
+el teléfono de papá es el 699 123 456
+el teléfono del abogado está detrás de su tarjeta
+el termostato tiene que estar a 20 grados
+el ticket regalo está en el sobre verde
+el tren a Sevilla tarda unas dos horas y media
+el tío Miguel calza el 42
+el vecino se llama el señor Álvarez
+el veterinario del perro abre hasta las seis entre semana
+el veterinario dijo que el gato tiene que perder medio kilo
+el vino de la cena era un rioja del 2018
+el vino favorito de Javier es el malbec
+el vino favorito de Lucía es el albariño
+el vino favorito de el casero es un rioja
+el vino favorito de el tío Miguel es un rioja
+el vino favorito de la abuela es el albariño
+el vino favorito de mi suegra es el malbec
+el vuelo de Emma aterriza a las 8 de la mañana
+el vuelo de Pedro aterriza a las 11:15 de la mañana
+el vuelo de el casero aterriza a las 11:15 de la mañana
+el vuelo de el fontanero aterriza a las 6:40 de la tarde
+el vuelo de la tía Linda aterriza a las 9:05
+el vuelo de mamá aterriza a las 9:05
+el vuelo de mi hermana aterriza a las 9:05
+el vuelo de papá aterriza a las 6:40 de la tarde
+el wifi de la cafetería es gratis si consumes algo
+el wifi del piso nuevo se llama casa blanca y la contraseña está escrita detrás del router
+hablé con el casero y dijo que la calefacción se arregla esta semana pero la ventana del baño necesita otra visita de un contratista distinto
+hay que limpiar la pecera este fin de semana
+he aparcado el coche en la planta tres cerca del ascensor
+la abuela calza el 42
+la altura del techo del salón es de 2,7 metros
+la boda es en la capilla del lago
+la cafetería nueva de la calle mayor tiene unos pasteles buenísimos
+la caldera se revisa cada otoño
+la canguro tiene alergia a los gatos
+la cita es con la doctora García en la segunda planta
+la clave de la puerta es 18
+la clave de la puerta es 5069
+la clave de la puerta es 88213
+la clave de la puerta es B12
+la clave de la puerta es abc123
+la clave del wifi de invitados es 18
+la clave del wifi de invitados es 42
+la clave del wifi de invitados es 5069
+la clave del wifi de invitados es 88213
+la clave del wifi de invitados es C9
+la combinación de la caja fuerte es 4602
+la combinación de la caja fuerte es 7724
+la combinación de la caja fuerte es A47
+la combinación de la caja fuerte es abc123
+la combinación de la caja fuerte es planta 3
+la combinación de la taquilla es 18
+la combinación de la taquilla es 2580
+la combinación de la taquilla es 4602
+la combinación de la taquilla es 8841
+la combinación de la taquilla es hunter2024
+la comida del equipo es en el italiano de la quinta
+la contraseña del router está en la pegatina de atrás
+la contraseña del wifi es 0912
+la contraseña del wifi es 1357
+la contraseña del wifi es 4602
+la contraseña del wifi es 8841
+la contraseña del wifi es PR778
+la doctora Patel tiene alergia al marisco
+la entrega llega entre las doce y las cuatro
+la entrevista es con la directora de marketing
+la extensión de recursos humanos es la 5521
+la farmacia de la calle olmo abre toda la noche
+la fecha límite del nuevo proyecto es a final de trimestre
+la flor favorita de Diego es los tulipanes
+la flor favorita de Emma es las peonías
+la flor favorita de Javier es las peonías
+la flor favorita de Lucía es los tulipanes
+la flor favorita de Marta es los girasoles
+la flor favorita de Pedro es las peonías
+la flor favorita de Valentina es los tulipanes
+la flor favorita de el tío Miguel es los tulipanes
+la flor favorita de mamá es las rosas
+la flor favorita de mi suegra es los lirios
+la flor favorita de papá es los tulipanes
+la función del colegio es en el salón de actos
+la habitación de invitados necesita sábanas limpias antes de que lleguen
+la impresora necesita un cartucho negro nuevo
+la lista de la mudanza cambiar la dirección en el banco dar de baja internet reservar los transportistas y recoger las llaves en la agencia
+la llave de repuesto está debajo de la maceta verde
+la matrícula del coche caduca en junio
+la medicina de papá es una pastilla después de cenar
+la mejor pizza de la ciudad es la de Luigi
+la nueva dirección de Carlos es calle mayor 14
+la nueva dirección de Diego es calle toledo 8
+la nueva dirección de Lucía es calle mayor 14
+la nueva dirección de Valentina es avenida del sol 221
+la nueva dirección de la doctora Patel es calle toledo 8
+la nueva dirección de la tía Linda es avenida del sol 221
+la oficina cierra pronto los viernes
+la película que queremos ver se llama el último puente
+la presión de los neumáticos debe ser 32 delante y 34 detrás
+la próxima vacuna del bebé es a los seis meses
+la receta lleva dos tazas de harina y una de azúcar
+la referencia de la reserva es 2207
+la referencia de la reserva es 3025
+la referencia de la reserva es 88213
+la referencia de la reserva es B12
+la referencia de la reserva es plaza 112
+la reunión con el cliente fue bien y quieren una propuesta revisada para finales de la próxima semana con los precios actualizados y el nuevo calendario
+la ruta de senderismo empieza en el aparcamiento del molino
+la sala de reuniones ha cambiado a la tercera planta
+la salida del hotel es a las once
+la señora de la limpieza viene cada dos martes
+la tienda de la esquina solo acepta efectivo
+la valla mide uno ochenta
+las entradas del concierto están en la carpeta azul del escritorio
+las llaves del trastero están en el cajón de la cocina
+las llaves están con el portero
+las plantas hay que regarlas cada tres días
+las tallas de los niños son 6 para Emma y 9 para Jorge
+lo mejor es llamar al banco antes de las diez
+los aspersores se encienden a las seis de la mañana
+los de la mudanza traen 20 cajas
+los niños necesitan zapatos nuevos para el cole un abrigo de invierno para Emma y una mochila para Jorge antes de que empiece el curso
+los niños tienen media jornada en el cole el próximo viernes
+los vecinos nuevos se llaman los Gómez
+mamá calza el 38
+mamá quiere la receta de la lasaña de la abuela
+me dejé el paraguas en la oficina
+menú de la cena de invitados de entrante ensalada de burrata de principal pollo asado con patatas y de postre tarta de limón
+mi anillo de boda es de la talla catorce
+mi grupo sanguíneo es o positivo
+mi hermana tiene alergia a los gatos
+mi nueva jefa se llama Elena
+mi presupuesto para el viaje es de 800 euros
+mi suegra tiene alergia al marisco
+mi talla de camisa es la m y de pantalón la 42
+mis ideas para la presentación empezar con la historia del cliente luego enseñar las cifras y terminar con el plan del año que viene
+papá prefiere el asiento de ventana
+para el viaje todavía falta reservar el coche de alquiler y el hotel de la segunda ciudad y luego comprar los billetes de tren entre las dos
+quedamos en dividir la cuenta 60 40
+receta de la lasaña de mamá capas de pasta con la carne y luego la bechamel y el queso y hornear cuarenta y cinco minutos a 180
+se nos ha acabado el aceite de oliva y el arroz
+tenemos que hablar con los vecinos por el ruido

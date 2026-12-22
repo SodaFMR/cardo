@@ -1,0 +1,33 @@
+# search_query.landmark_m (ES)
+Coliseo
+Taj Mahal
+Big Ben
+Burj Khalifa
+Partenón
+Louvre
+Museo del Prado
+acueducto de Segovia
+teatro romano de Mérida
+Empire State
+puente Golden Gate
+Palacio Real
+monasterio de El Escorial
+Santiago Bernabéu
+Camp Nou
+Museo Guggenheim
+Palacio de Versalles
+Muro de Berlín
+Cristo Redentor
+Panteón de Roma
+Valle de los Caídos
+puente de Triana
+canal de Suez
+canal de Panamá
+Kremlin
+Palacio de Buckingham
+Alcázar de Segovia
+templo de Debod
+castillo de Neuschwanstein
+Teatro Real
+faro de Alejandría
+Palau de la Música

@@ -1,0 +1,12 @@
+coche
+carro
+auto
+autobús
+metro
+transporte público
+bici
+pie
+andando
+caminando
+conduciendo
+tren

@@ -1,0 +1,159 @@
+# contact.query (ES)
+enséñame el email de {contact}
+busca el cumpleaños de {contact}
+dime el teléfono de {contact}
+me das el móvil de {contact}
+me das el email de {contact}
+cuál es el teléfono de {contact}
+dime el número de teléfono de {contact}
+muéstrame el teléfono de {contact}
+dime el número de {contact}
+necesito el móvil de {contact}
+dime el móvil de {contact}
+dame el número de teléfono de {contact}
+enséñame el número de {contact}
+enséñame el teléfono de {contact}
+dime el email de {contact}
+busca el teléfono de {contact}
+búscame el teléfono de {contact}
+búscame el correo de {contact}
+cuál es el número de {contact}
+sabes el número de {contact}
+enséñame la fecha de cumpleaños de {contact}
+dame la dirección de {contact}
+enséñame la dirección de {contact}
+búscame la dirección de correo de {contact}
+necesito la dirección de {contact}
+dime la dirección de correo de {contact}
+necesito la dirección de casa de {contact}
+cuál es la dirección de casa de {contact}
+dame la dirección de correo de {contact}
+búscame la fecha de cumpleaños de {contact}
+busca la fecha de cumpleaños de {contact}
+dame la fecha de cumpleaños de {contact}
+necesito la dirección de correo de {contact}
+enséñame la dirección de correo de {contact}
+busca el correo de mi {contact.relation}
+me das el teléfono de mi {contact.relation}
+dame el número de mi {contact.relation}
+me das el cumpleaños de mi {contact.relation}
+dime el teléfono de mi {contact.relation}
+cuál es el cumpleaños de mi {contact.relation}
+cuál es el teléfono de mi {contact.relation}
+dame el móvil de mi {contact.relation}
+necesito el correo de mi {contact.relation}
+cuál es el número de mi {contact.relation}
+busca el email de mi {contact.relation}
+enséñame el email de mi {contact.relation}
+dame el teléfono de mi {contact.relation}
+busca el teléfono de mi {contact.relation}
+necesito el móvil de mi {contact.relation}
+necesito el número de mi {contact.relation}
+busca la dirección de correo de mi {contact.relation}
+dime la dirección de correo de mi {contact.relation}
+busca la dirección de mi {contact.relation}
+dame la dirección de correo de mi {contact.relation}
+necesito la dirección de mi {contact.relation}
+dame la dirección de mi {contact.relation}
+cuál es la dirección de correo de mi {contact.relation}
+necesito la dirección de correo de mi {contact.relation}
+busca el teléfono de la {contact.role_f}
+dame el número de la {contact.role_f}
+dime el correo del {contact.role_m}
+dame el número del {contact.role_m}
+busca el teléfono del {contact.role_m}
+dame el correo de la {contact.role_f}
+busca el correo de la {contact.role_f}
+dame el teléfono de la {contact.role_f}
+cuándo es el cumpleaños de {contact}
+dónde vive {contact}
+qué teléfono tiene {contact}
+en qué calle vive {contact}
+qué número tiene {contact}
+qué correo tiene {contact}
+qué dirección tiene {contact}
+cuántos años cumple {contact}
+cuándo nació {contact}
+cuándo cumple años {contact}
+qué día cumple años mi {contact.relation}
+cuándo cumple años mi {contact.relation}
+qué correo tiene mi {contact.relation}
+qué número tiene mi {contact.relation}
+cuántos años tiene mi {contact.relation}
+cuándo es el cumpleaños de mi {contact.relation}
+dónde vive mi {contact.relation}
+ver el contacto de {contact}
+abre los datos de {contact}
+muéstrame la ficha de {contact}
+muéstrame la información de contacto de {contact}
+encuentra la ficha de {contact}
+ver la ficha de {contact}
+encuentra la información de contacto de {contact}
+muéstrame los datos de {contact}
+busca el contacto de {contact}
+muéstrame el contacto de {contact}
+enséñame los datos de {contact}
+enséñame la información de contacto de {contact}
+enséñame la ficha de {contact}
+busca la tarjeta de {contact}
+enséñame la ficha de mi {contact.relation}
+busca los datos de mi {contact.relation}
+enséñame los datos del {contact.role_m}
+enséñame el contacto de la {contact.role_f}
+enséñame los datos de mi {contact.relation}
+busca la ficha de mi {contact.relation}
+muéstrame los datos de mi {contact.relation}
+abre la ficha del {contact.role_m}
+mira a {contact} en mis contactos
+encuentra a {contact} en los contactos
+busca a {contact} en mis contactos
+mira a {contact} en los contactos
+mira a {contact} en la agenda
+busca a {contact} en los contactos
+encuentra a {contact} en mis contactos
+encuentra a {contact} en la agenda
+busca a mi {contact.relation} en los contactos
+busca a mi {contact.relation} en mis contactos
+tengo la dirección de {contact}
+tienes el teléfono de {contact}
+tengo el número de {contact} guardado
+tienes el móvil de {contact} guardado
+tienes el número de {contact} guardado
+tengo el teléfono de {contact}
+tengo el teléfono de {contact} guardado
+tienes el correo de {contact} guardado
+tengo el número de {contact}
+tengo el móvil de {contact}
+tengo a {contact} en mis contactos
+tengo guardado a {contact} en mis contactos
+está {contact} en mis contactos
+cómo localizo a {contact}
+cómo me pongo en contacto con {contact}
+cómo contacto con {contact}
+cumpleaños de {contact}
+email de {contact}
+número de {contact}
+teléfono de {contact}
+dirección de {contact}
+correo de {contact}
+cumpleaños de mi {contact.relation}
+correo de mi {contact.relation}
+dirección de mi {contact.relation}
+teléfono de mi {contact.relation}
+número de mi {contact.relation}
+puedes buscar el correo de {contact}
+podrías dar el correo de {contact}
+podrías decirme el teléfono de {contact}
+puedes dar el correo de {contact}
+puedes dar la dirección de {contact}
+me puedes dar el número de {contact}
+me puedes dar el teléfono de {contact}
+me puedes dar el correo de {contact}
+oye dónde vive de {contact}
+oye dame el teléfono de {contact}
+oye cuál es el número de {contact}
+eh dame el número de {contact}
+eh dame el correo de {contact}
+eh dame el teléfono de {contact}
+a qué número llamo a {contact}
+oye dónde vive {contact}

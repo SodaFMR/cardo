@@ -1,0 +1,33 @@
+# search_query.food_f (ES)
+manzana
+naranja
+pera
+hamburguesa
+copa de vino
+caña
+cerveza
+lata de coca cola
+tableta de chocolate
+galleta
+magdalena
+rebanada de pan
+tostada con aceite
+empanadilla
+croqueta
+patata
+ensaimada
+torrija
+ración de bravas
+pechuga de pollo
+loncha de jamón
+onza de chocolate
+cucharada de aceite
+mandarina
+sandía
+palmera de chocolate
+arepa
+napolitana
+tortita
+porción de tarta
+clara con limón
+ensalada césar

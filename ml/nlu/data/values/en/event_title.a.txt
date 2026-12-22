@@ -1,0 +1,51 @@
+# event_title.a (EN): consonant-sound count nouns, used after "a"
+meeting with john
+meeting with sarah
+team meeting
+project meeting
+client meeting
+budget meeting
+board meeting
+lunch with marta
+lunch with the team
+dinner with the parents
+dinner with friends
+coffee with emma
+call with the client
+conference call
+video call with london
+dentist appointment
+doctor's appointment
+vet appointment
+haircut
+yoga class
+piano lesson
+spanish class
+birthday party for lucy
+party for john
+dinner for mom's birthday
+date with sam
+game night
+movie night
+job interview
+phone interview
+presentation to the board
+car service
+plumber visit
+house viewing
+review with the boss
+performance review
+design review
+training session
+workshop
+walk with the dog
+doctor visit
+check up
+babysitter
+trip to the beach
+concert
+wedding rehearsal
+call with mom
+sync with the design team
+planning session
+standup

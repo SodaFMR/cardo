@@ -1,0 +1,232 @@
+madrid
+barcelona
+valencia
+sevilla
+zaragoza
+málaga
+murcia
+palma de mallorca
+las palmas
+bilbao
+alicante
+córdoba
+valladolid
+vigo
+gijón
+granada
+vitoria
+a coruña
+santander
+pamplona
+san sebastián
+salamanca
+toledo
+cádiz
+tarragona
+girona
+badajoz
+oviedo
+almería
+huelva
+ibiza
+tenerife
+mallorca
+cataluña
+andalucía
+galicia
+asturias
+castilla y león
+país vasco
+comunidad valenciana
+islas canarias
+ciudad de méxico
+guadalajara
+monterrey
+puebla
+tijuana
+cancún
+mérida
+oaxaca
+veracruz
+acapulco
+querétaro
+león
+chihuahua
+culiacán
+guanajuato
+la paz
+los cabos
+buenos aires
+rosario
+mendoza
+bariloche
+ushuaia
+montevideo
+punta del este
+santiago de chile
+valparaíso
+viña del mar
+bogotá
+medellín
+cali
+cartagena
+barranquilla
+lima
+cusco
+arequipa
+quito
+guayaquil
+caracas
+maracaibo
+la habana
+santo domingo
+san juan
+panamá
+san josé
+guatemala
+tegucigalpa
+managua
+san salvador
+asunción
+santa cruz de la sierra
+sucre
+brasilia
+río de janeiro
+são paulo
+lisboa
+oporto
+roma
+milán
+nápoles
+venecia
+florencia
+turín
+parís
+lyon
+marsella
+niza
+berlín
+múnich
+fráncfort
+hamburgo
+londres
+mánchester
+liverpool
+edimburgo
+dublín
+ámsterdam
+bruselas
+zúrich
+ginebra
+viena
+praga
+budapest
+varsovia
+estocolmo
+oslo
+copenhague
+helsinki
+atenas
+estambul
+moscú
+kiev
+nueva york
+los ángeles
+chicago
+miami
+houston
+las vegas
+san francisco
+seattle
+boston
+washington
+orlando
+dallas
+nueva orleans
+honolulu
+toronto
+vancouver
+montreal
+tokio
+kioto
+osaka
+seúl
+pekín
+shanghái
+hong kong
+bangkok
+singapur
+yakarta
+manila
+bombay
+nueva delhi
+dubái
+doha
+tel aviv
+jerusalén
+el cairo
+casablanca
+marrakech
+nairobi
+johannesburgo
+ciudad del cabo
+sídney
+melbourne
+auckland
+españa
+méxico
+argentina
+colombia
+chile
+perú
+ecuador
+venezuela
+bolivia
+uruguay
+paraguay
+cuba
+costa rica
+honduras
+nicaragua
+el salvador
+república dominicana
+puerto rico
+brasil
+portugal
+francia
+alemania
+italia
+reino unido
+irlanda
+países bajos
+bélgica
+suiza
+austria
+suecia
+noruega
+dinamarca
+finlandia
+grecia
+turquía
+rusia
+ucrania
+polonia
+estados unidos
+canadá
+japón
+china
+india
+corea del sur
+tailandia
+vietnam
+indonesia
+australia
+nueva zelanda
+egipto
+marruecos
+sudáfrica
+kenia
+nigeria
+arabia saudita
+israel
+emiratos árabes unidos
