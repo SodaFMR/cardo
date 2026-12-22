@@ -115,12 +115,10 @@ réstale {duration.amount} al temporizador
 quita {duration.amount} al temporizador
 quítale {duration.amount} al temporizador
 resta {duration.amount} al temporizador de {label.noun}
-pon el temporizador de {label.noun} a {duration.amount}
 cambia el temporizador a {duration.amount}
 pasa el temporizador a {duration.amount}
 pasa el temporizador de {label.noun} a {duration.amount}
 cambia el temporizador de {label.noun} a {duration.amount}
-ajusta el temporizador de {label.noun} a {duration.amount}
 necesito cancelar el temporizador de {label.noun}
 podrías pausar el temporizador de {label.noun}
 necesito borrar el temporizador
@@ -163,3 +161,25 @@ pausa el timer de {duration.adj}
 quita el timer de {label.noun}
 para el timer de {duration.adj}
 cancela el timer de {label.noun}
+continúa mi temporizador ya
+sigue con el temporizador por favor
+reanuda mi temporizador por favor
+sigue con el temporizador ya
+reanuda mi temporizador
+sigue con mi temporizador por favor
+sigue con mi temporizador ya
+reactiva el temporizador por favor
+sigue con mi temporizador
+reanuda el temporizador ya
+reactiva el temporizador ya
+reinicia el temporizador
+reanuda el temporizador por favor
+reactiva mi temporizador por favor
+reactiva mi temporizador ya
+reinicia el temporizador ya
+reinicia mi temporizador por favor
+continúa el temporizador por favor
+lo de {label.noun} ya está, para el temporizador
+apaga ese temporizador que ya está todo
+para el temporizador, ya está la comida
+cancela el temporizador que ya no hace falta

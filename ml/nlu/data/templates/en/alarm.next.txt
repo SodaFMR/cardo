@@ -89,3 +89,18 @@ is my wake up alarm set
 is my morning alarm set
 will my 5:30 alarm go off
 is the alarm on for 4 am
+is an alarm set for tomorrow
+was my alarm ready for the morning
+is the alarm active for the morning
+was the alarm active for tomorrow
+is the alarm active for tomorrow
+was the alarm set
+is an alarm on
+is my alarm on for the morning
+was an alarm set for the morning
+was an alarm set for tomorrow
+is my alarm on for tomorrow
+was my alarm active right now
+was the alarm active right now
+is my alarm set for the morning
+was an alarm ready for the morning

@@ -126,3 +126,26 @@ hey so um I know this is probably a silly thing to ask but could you please tell
 right so I'm about to head out the door and I just remembered, so please tell me the weather in {place}
 sorry to bother you but it's been one of those days and I really need you to what temperature is it in {place}
 okay so I've got a really busy week and I keep forgetting things so can you tell me the weather {datetime}
+how humid is it today
+how sunny is it today
+how humid is it out there
+how sunny is it out there
+how foggy is it outside
+how windy is it right now
+how sunny is it right now
+how sunny is it outside
+how foggy is it right now
+how hot is it
+how hot is it right now
+will it going to be hot
+do you think it stay dry later
+do you think it going to be hot tomorrow
+will it will rain
+will it going to be hot tomorrow
+is it will rain
+is it will snow later
+do you think it will rain
+will it stay dry tomorrow
+do you think it going to clear up tomorrow
+is it stay dry later
+is it will snow tomorrow

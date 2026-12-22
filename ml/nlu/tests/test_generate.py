@@ -18,7 +18,7 @@ from cardo_nlu.generate import (
     split_train_dev,
     template_weights,
 )
-from cardo_nlu.heldout import load_heldout
+from cardo_nlu.heldout import HELDOUT_DIR, SECOND_DIR, load_heldout
 from cardo_nlu.noise import NoiseRates, Tok
 from cardo_nlu.normalize import normalize
 
@@ -97,7 +97,8 @@ def test_intents_are_balanced(lang: str) -> None:
 
 
 def test_heldout_set_used_by_default_covers_both_languages() -> None:
-    expected = {" ".join(e.words) for lang in ("en", "es") for e in load_heldout(lang)}
+    files = [(lang, d / f"{lang}.jsonl") for lang in ("en", "es") for d in (HELDOUT_DIR, SECOND_DIR)]
+    expected = {" ".join(e.words) for lang, file in files for e in load_heldout(lang, file)}
     assert all_heldout_texts() == expected
 
 
@@ -162,7 +163,7 @@ def test_values_are_sampled_with_their_repeats(tmp_path: Path) -> None:
 def test_templates_are_sampled_uniformly_within_an_intent(tmp_path: Path) -> None:
     root = _mini_root(tmp_path, {"cardo.yes": ["yes", "sure"], "out_of_scope": [f"unrelated thing {i}" for i in range(200)]}, {})
     out = generate("en", 100, 4, data_root=root, rates=NO_NOISE, heldout=set())
-    assert Counter(ex.intent for ex in out) == {"cardo.yes": 100, "out_of_scope": 200}
+    assert Counter(ex.intent for ex in out) == {"cardo.yes": 100, "out_of_scope": 300}
     assert 25 < sum(ex.text == "yes" for ex in out if ex.intent == "cardo.yes") < 75
 
 

@@ -90,3 +90,6 @@ timer for 10 minutes I mean {duration}
 sorry to bother you but it's been one of those days and I really need you to set a timer {duration.short} please
 so I was just talking to a friend of mine and she said I should ask you to set a timer for me for {duration}
 ok so I was thinking about it and honestly I just need you to start a {duration.adj} timer
+set the timer to {duration}
+set my timer to {duration}
+put the timer on for {duration}

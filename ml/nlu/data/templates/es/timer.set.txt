@@ -80,3 +80,8 @@ mira a ver, hoy ha sido uno de esos días y de verdad necesito que programa un t
 oye pues tengo una semana muy liada y siempre se me olvidan las cosas así que pon temporizador de {duration}
 pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que pon una cuenta regresiva de {duration}
 oye mira estaba pensando una cosa y la verdad es que necesito que pon un temporizador de {duration.short} ya
+pon el temporizador a {duration}
+pon el temporizador en {duration}
+ponme el temporizador de {duration}
+ajusta el temporizador a {duration}
+temporizador {duration} {label.noun}

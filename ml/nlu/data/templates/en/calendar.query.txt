@@ -188,3 +188,19 @@ is my {event_title.appt} appointment {datetime}
 is my {event_title.whole} {datetime}
 is the {event_title.whole} {datetime}
 is the {event_title.appt} appointment {datetime}
+read my meetings for {datetime.bare}
+show my appointments for {datetime.bare}
+show the appointments for {datetime.bare}
+show all my events for {datetime.bare}
+show the meetings for {datetime.bare}
+show the events for {datetime.bare}
+list my appointments for {datetime.bare}
+show my meetings for {datetime.bare}
+list the appointments for {datetime.bare}
+read the meetings for {datetime.bare}
+read the events for {datetime.bare}
+list all my meetings for {datetime.bare}
+show all my meetings for {datetime.bare}
+list the meetings for {datetime.bare}
+read all my events for {datetime.bare}
+what do I have on {datetime.bare}

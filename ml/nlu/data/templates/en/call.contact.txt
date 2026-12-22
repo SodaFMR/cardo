@@ -157,3 +157,24 @@ call {contact} quickly
 call {contact} again
 call {contact} please, it's urgent
 call {contact} when you can
+get my {contact.relation} on the phone
+connect me with my {contact.relation} please
+get the {contact.relation} on the phone
+get hold of the {contact.relation} on the phone
+connect me with my {contact.relation} on the phone
+put me through to my {contact.relation} please
+get hold of the {contact.relation} please
+get the {contact.relation}
+get hold of the {contact.relation} for me
+get the {contact.relation} please
+put me through to my {contact.relation}
+get hold of the {contact.relation}
+get my {contact.relation}
+put me through to the {contact.relation} for me
+connect me with the {contact.relation} please
+get hold of my {contact.relation} please
+connect me with my {contact.relation}
+connect me with my {contact.relation} for me
+get hold of my {contact.relation}
+get the {contact.relation} for me
+call the {contact.role} on speaker

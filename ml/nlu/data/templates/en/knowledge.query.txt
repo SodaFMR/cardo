@@ -190,15 +190,14 @@ what does a {search_query.animal} eat
 how fast is a {search_query.animal}
 how big is a {search_query.animal}
 tell me about a {search_query.animal}
-what do you know about {search_query.concept}
-explain {search_query.concept}
-what's the meaning of {search_query.concept}
-define {search_query.concept}
-what's the definition of {search_query.concept}
-what's {search_query.concept}
-what does {search_query.concept}
 tell me about {search_query.concept}
 what is {search_query.concept}
+define {search_query.concept}
+what's {search_query.concept}
+what's the meaning of {search_query.concept}
+what's the definition of {search_query.concept}
+what do you know about {search_query.concept}
+explain {search_query.concept}
 explain how {search_query.concept} works
 what causes {search_query.concept}
 tell me how {search_query.concept} works
@@ -384,10 +383,9 @@ tell me about the {search_query.history}
 what caused the {search_query.history}
 when was the {search_query.history}
 how did the {search_query.history} start
-why did the {search_query.history} happen
-when did the {search_query.history} end
 when did the {search_query.history} begin
 how long did the {search_query.history} last
+when did the {search_query.history} end
 what year did the {search_query.history} end
 what year did the {search_query.history} start
 what year was the {search_query.history}
@@ -828,8 +826,11 @@ is there water on {search_query=Mars}
 are there {search_query=ghosts}
 are {search_query=dolphins} smart
 are {search_query=spiders} insects
-can {search_query=cats} see in the dark
-can {search_query=fish} sleep
-can {search_query=penguins} fly
 how do {search_query=read receipts} work
 how old is {search_query=Shakira}
+what's the difference between {search_query=cc and bcc}
+what's the difference between {search_query=SMS and WhatsApp}
+what's the difference between {search_query=affect and effect}
+what's the difference between {search_query=UK and Britain}
+my son has homework about {search_query.concept}
+I have to give a talk about {search_query.concept}

@@ -96,3 +96,23 @@ tell john I mean {contact} that {message_body}
 hey so um I know this is probably a silly thing to ask but could you please text my {contact.relation} {message_body.short}
 right so I'm about to head out the door and I just remembered, so please send a text to {contact} saying {message_body}
 sorry to bother you but it's been one of those days and I really need you to tell my {contact.relation} that {message_body}
+text {contact} {message_body.short} thanks
+write to {contact} letting her that {message_body}
+shoot a message to {contact} telling him that {message_body}
+write to {contact} telling them know {message_body}
+write to {contact} letting him that {message_body}
+drop a text to {contact} letting her know {message_body}
+send a note to {contact} telling them that {message_body}
+shoot a message to {contact} letting her know {message_body}
+drop a text to {contact} letting them that {message_body}
+send a note to {contact} letting her that {message_body}
+write to {contact} letting her know {message_body}
+send a note to {contact} letting him know {message_body}
+shoot a message to {contact} telling her that {message_body}
+text my {contact.relation} and say {message_body}
+message {contact} and tell them {message_body}
+message {contact} and tell him {message_body}
+message {contact} and tell her {message_body}
+message {contact} {message_body.imperative}
+text the {contact.role} {message_body}
+let the {contact.role} know {message_body}

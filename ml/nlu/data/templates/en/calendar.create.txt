@@ -85,3 +85,6 @@ sorry to bother you but it's been one of those days and I really need you to sch
 okay so I've got a really busy week and I keep forgetting things so can you add a {event_title.a} to my calendar {datetime}
 so I was just talking to a friend of mine and she said I should ask you to schedule {event_title} {datetime} for {duration.event}
 ok so I was thinking about it and honestly I just need you to add {event_title} {datetime} to my calendar
+block out {datetime.range} for {event_title}
+block {datetime.range} for {event_title}
+make an appointment with the {event_title.appt} {datetime}

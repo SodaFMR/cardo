@@ -1,6 +1,6 @@
 """Labelled training-data generator: templates + slot values + ASR-style noise.
 
-``generate(lang, n_per_intent, seed)`` returns exactly ``n_per_intent`` examples per intent, twice as many for
+``generate(lang, n_per_intent, seed)`` returns exactly ``n_per_intent`` examples per intent, two or three times as many for
 the open-ended ones (``OPEN_INTENTS``). The banks differ a lot in size, so the intent is chosen first, then a
 template: uniformly, except that a line that is nothing but a placeholder counts once per few values.
 Values are drawn uniformly from the value file's lines, repeats included: writers repeat lines as sampling
@@ -28,7 +28,7 @@ from itertools import accumulate
 from pathlib import Path
 
 from cardo_nlu.example import Example
-from cardo_nlu.heldout import load_heldout
+from cardo_nlu.heldout import HELDOUT_DIR, SECOND_DIR, load_heldout
 from cardo_nlu.noise import (
     EXTENDABLE_SLOTS,
     NOISE_NAMES,
@@ -46,7 +46,7 @@ from cardo_nlu.templates import LANGS, literal_value, load_templates, load_value
 
 DEV_FRACTION = 0.05
 DEDUPE_RETRIES = 20  # redraws of a repeated fill within an intent before accepting the repeat
-OPEN_INTENTS = {"knowledge.query": 2, "web.search": 2, "out_of_scope": 2}  # any topic, so more examples
+OPEN_INTENTS = {"knowledge.query": 2, "web.search": 2, "out_of_scope": 3}  # any topic, so more examples
 VALUES_PER_BARE_LINE = 4  # "{search_query.how}": the values are whole sentences, so they weigh like lines
 HELDOUT_RETRIES = 200  # attempts to avoid a held-out text; running out is an error, never a silent leak
 
@@ -144,7 +144,8 @@ def finish_example(
 def all_heldout_texts() -> set[str]:
     """Normalized held-out texts of every language: a Spanish template equal to an English held-out line
     ("nope", "help", "cancel") would leak just the same, since the model is joint and bilingual."""
-    return {" ".join(e.words) for lang in LANGS for e in load_heldout(lang)}
+    files = [(lang, d / f"{lang}.jsonl") for lang in LANGS for d in (HELDOUT_DIR, SECOND_DIR)]
+    return {" ".join(e.words) for lang, file in files for e in load_heldout(lang, file)}
 
 
 def generate_detailed(

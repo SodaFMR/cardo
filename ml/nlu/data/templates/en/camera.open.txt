@@ -91,3 +91,15 @@ could you open the {camera_mode.lens} camera
 camera {camera_mode.lens}
 i want to use the {camera_mode.lens} camera
 open camera and take a {camera_mode.shot}
+get a {camera_mode=video} of us
+get a {camera_mode=photo} of this
+get a {camera_mode=video} of the baby
+snap a {camera_mode=picture} of us
+shoot a {camera_mode=video}
+capture a {camera_mode=picture} of us
+shoot a {camera_mode=photo} of this
+get a {camera_mode=video} now
+snap a {camera_mode=selfie}
+shoot a {camera_mode=photo}
+capture a {camera_mode=video} of us
+shoot a {camera_mode=selfie} of this

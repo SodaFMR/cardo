@@ -198,7 +198,7 @@ def export_untrained(base_id: str, layers: int | None, tok_dir: Path, out_dir: P
     """Pretrained base + fresh heads at ``layers`` depth, through the exact export path (latency probe)."""
     labels = Labels.from_catalog(load_catalog(find_repo_root()))
     tok = TrimmedTokenizer(tok_dir)
-    model = NluModel.from_base(base_id, tok.new_to_old, labels, layers).eval()
+    model = NluModel.from_base(base_id, tok, labels, layers).eval()
     with tempfile.TemporaryDirectory() as tmp:
         export_model(model, labels, tok, Path(tmp) / FLOAT_FILE, out_dir, embeddings)
     return out_dir / "model.onnx"

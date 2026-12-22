@@ -86,3 +86,111 @@ bueno perdona que te moleste, ya sé que es una tontería pero manda un correo a
 vale pues estoy a punto de salir de casa y no quiero olvidarme así que manda un correo a {contact} sobre {email_subject} diciendo que {message_body}
 mira a ver, hoy ha sido uno de esos días y de verdad necesito que manda un correo a {contact} sobre {email_subject}
 oye pues tengo una semana muy liada y siempre se me olvidan las cosas así que escribe un correo a {contact}
+manda un email a la {contact=ayuntamiento} sobre {email_subject}
+manda un email a la {contact=clase} sobre mi {email_subject}
+redacta un correo a mi {contact=casero} sobre mi {email_subject}
+redacta un email a mi {contact=equipo entero} sobre mi {email_subject}
+escribe un correo al {contact=equipo entero} sobre la {email_subject}
+escribe un correo a mi {contact=ayuntamiento} acerca de mi {email_subject}
+envía un email a la {contact=equipo de ventas} sobre el {email_subject}
+manda un correo al {contact=casero} sobre mi {email_subject}
+escribe un email al {contact=aseguradora} sobre {email_subject}
+redacta un email a la {contact=directora} acerca de mi {email_subject}
+escribe un correo al {contact=aseguradora} sobre {email_subject}
+redacta un correo al {contact=clase} acerca de mi {email_subject}
+escribe un correo a mi {contact=asesor} sobre el {email_subject}
+manda un email al {contact=equipo de ventas} sobre {email_subject}
+envía un email a mi {contact=equipo de ventas} sobre el {email_subject}
+escribe un correo al {contact=equipo entero} acerca del {email_subject}
+escribe un correo al {contact=oficina} acerca de la {email_subject}
+manda un correo a mi {contact=oficina} acerca del {email_subject}
+redacta un correo al {contact=oficina} acerca de {email_subject}
+manda un email a la {contact=atención al cliente} sobre mi {email_subject}
+escribe un email al {contact=banco} acerca del {email_subject}
+escribe un correo a mi {contact=servicio técnico} sobre el {email_subject}
+redacta un email a mi {contact=aseguradora} sobre {email_subject}
+manda un correo a la {contact=casero} acerca del {email_subject}
+redacta un email a mi {contact=asesor} acerca de mi {email_subject}
+envía un email a mi {contact=servicio técnico} sobre {email_subject}
+manda un correo al {contact=banco} acerca de mi {email_subject}
+redacta un email al {contact=casero} acerca de {email_subject}
+redacta un correo al {contact=aseguradora} acerca de {email_subject}
+escribe un correo al {contact=servicio técnico} acerca del {email_subject}
+envía un correo a la {contact=oficina} acerca de la {email_subject}
+escribe un correo a la {contact=clase} sobre mi {email_subject}
+redacta un email a la {contact=oficina} acerca de {email_subject}
+envía un email a la {contact=asesor} acerca de mi {email_subject}
+envía un email a mi {contact=ayuntamiento} acerca de {email_subject}
+redacta un correo a mi {contact=equipo entero} acerca de mi {email_subject}
+manda un correo a la {contact=equipo de ventas} acerca de {email_subject}
+escribe un email a mi {contact=asesor} sobre {email_subject}
+manda un email al {contact=oficina} acerca de mi {email_subject}
+escribe un correo a la {contact=asesor} acerca del {email_subject}
+envía un correo al {contact=equipo entero} sobre la {email_subject}
+envía un email a la {contact=casero} sobre mi {email_subject}
+escribe un email a mi {contact=atención al cliente} acerca del {email_subject}
+escribe un correo a la {contact=casero} acerca de mi {email_subject}
+redacta un correo a la {contact=casero} acerca de mi {email_subject}
+escribe un correo a la {contact=contabilidad} sobre la {email_subject}
+redacta un email a mi {contact=equipo entero} acerca de {email_subject}
+escribe un email a mi {contact=contabilidad} acerca del {email_subject}
+escribe un correo a la {contact=oficina} acerca del {email_subject}
+manda un correo a mi {contact=casero} sobre {email_subject}
+escribe un correo a mi {contact=equipo de ventas} sobre el {email_subject}
+escribe un email a mi {contact=contabilidad} acerca de la {email_subject}
+escribe un email a la {contact=directora} acerca de mi {email_subject}
+manda un correo al {contact=oficina} sobre mi {email_subject}
+envía un correo a mi {contact=equipo de ventas} acerca de {email_subject}
+envía un correo al {contact=casero} acerca del {email_subject}
+escribe un email al {contact=oficina} sobre la {email_subject}
+redacta un email al {contact=banco} sobre el {email_subject}
+escribe un email a mi {contact=directora} acerca de la {email_subject}
+escribe un email a la {contact=atención al cliente} sobre {email_subject}
+escribe un email a {contact=dirección} sobre {email_subject}
+envía un correo a {contact=atención al cliente} sobre {email_subject}
+escribe un correo a {contact=contabilidad} sobre {email_subject}
+escribe un correo a {contact=soporte} con el asunto {email_subject}
+envía un correo a {contact=todo el equipo} con el asunto {email_subject}
+envía un email a {contact=dirección} con el asunto {email_subject}
+envía un email a {contact=dirección} sobre {email_subject}
+manda un correo a {contact=contabilidad} con el asunto {email_subject}
+manda un email a {contact=contabilidad} con el asunto {email_subject}
+envía un email a {contact=secretaría} con el asunto {email_subject}
+manda un correo a {contact=secretaría} sobre {email_subject}
+manda un correo a {contact=todo el equipo} sobre {email_subject}
+escribe un email a {contact=atención al cliente} sobre {email_subject}
+manda un email a {contact=soporte} sobre {email_subject}
+envía un correo a {contact=dirección} sobre {email_subject}
+escribe un correo a {contact=todo el equipo} sobre {email_subject}
+manda un email a {contact=secretaría} con el asunto {email_subject}
+manda un correo a {contact=atención al cliente} con el asunto {email_subject}
+escribe un email a {contact=soporte} con el asunto {email_subject}
+envía un email a {contact=administración} sobre {email_subject}
+manda un correo a {contact=contabilidad} sobre {email_subject}
+envía un email a {contact=todo el equipo} sobre {email_subject}
+manda un correo a {contact=todo el equipo} con el asunto {email_subject}
+envía un email a {contact=contabilidad} con el asunto {email_subject}
+manda un email a {contact=administración} sobre {email_subject}
+escribe un correo a {contact=dirección} con el asunto {email_subject}
+escribe un email a {contact=administración} sobre {email_subject}
+envía un email a {contact=contabilidad} sobre {email_subject}
+manda un email a {contact=todo el equipo} con el asunto {email_subject}
+escribe un email a {contact=contabilidad} con el asunto {email_subject}
+escribe un correo a {contact=contabilidad}
+escribe un correo a {contact=secretaría}
+escribe un correo a {contact=dirección}
+escribe un correo a {contact=soporte}
+manda un correo a {contact} y dile que {message_body}
+escribe un correo a {contact} y dile que {message_body}
+escribe un email a {contact} y dile que {message_body}
+manda un email a {contact} y dile que {message_body}
+escríbele un correo a mi {contact.relation} y dile que {message_body}
+escríbele un email a {contact} diciéndole que {message_body}
+escribe a {contact} un correo con asunto {email_subject}
+manda a {contact} un email con el asunto {email_subject}
+correo para {contact} asunto {email_subject}
+correo a mi {contact.relation} asunto {email_subject}
+quiero redactar un correo
+un email nuevo
+correo nuevo
+empieza un correo

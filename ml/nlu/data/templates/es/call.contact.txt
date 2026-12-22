@@ -164,3 +164,74 @@ llama otra vez a {contact}
 llama rápido a {contact}
 contacta por teléfono con {contact}
 haz una llamada a {contact} por {messaging_app.call}
+pásame con el {contact.role_m} al teléfono
+ponme con mi {contact.role_m} al teléfono
+conéctame con el {contact.role_m}
+ponme con mi {contact.role_m} por favor
+ponme con el {contact.role_m} al teléfono
+conéctame con mi {contact.role_m} al teléfono
+ponme con el {contact.role_m}
+ponme con mi {contact.role_m}
+pásame con mi {contact.role_m} por favor
+conéctame con el {contact.role_m} al teléfono
+pásame con el {contact.role_m}
+conéctame con el {contact.role_m} por favor
+pásame con mi {contact.role_m}
+pásame con mi {contact.role_m} al teléfono
+ponme con el {contact.role_m} por favor
+pásame con el {contact.role_m} por favor
+conéctame con mi {contact.role_m} por favor
+conéctame con mi {contact.role_m}
+llama a la {contact.role_f} en altavoz
+llama al {contact=profesor Ortega} al {number_label=móvil}
+llama al {contact=señor Soler} al {number_label=móvil}
+llama al {contact=doctor Blanco}
+llama al {contact=doctor Ruiz}
+llama al {contact=doctor Marín}
+llama al {contact=señor Ruiz}
+llama a la oficina del {contact=profesor Soler}
+llama al {contact=señor Marín}
+llama al {contact=profesor Prieto}
+llama a la oficina del {contact=señor Ortega}
+llama a la oficina del {contact=señor Soler}
+llama al {contact=profesor Marín}
+llama al {contact=profesor Blanco}
+llama al {contact=profesor Ortega}
+llama a la oficina del {contact=doctor Prieto}
+llama a la oficina del {contact=doctor Ortega}
+llama a la oficina del {contact=profesor Ortega}
+llama al {contact=doctor Ortega}
+llama a la oficina del {contact=señor Marín}
+llama a la oficina del {contact=doctor Marín}
+llama al {contact=señor Blanco}
+llama a la oficina del {contact=doctor Ruiz}
+llama a la oficina del {contact=profesor Ruiz}
+llama a la oficina del {contact=profesor Prieto}
+llama al {contact=profesor Soler}
+llama al {contact=señor Soler}
+llama a la oficina del {contact=doctor Blanco}
+llama al {contact=doctor Prieto}
+llama a la oficina del {contact=señor Blanco}
+llama al {contact=señor Prieto}
+llama a la oficina del {contact=señor Ruiz}
+llama a la oficina del {contact=profesor Marín}
+llama a la {contact=doctora Marín}
+llama a la {contact=doctora Ruiz} por favor
+llama a la {contact=doctora Soler} por favor
+llama a la {contact=doctora Ortega} por favor
+llama a la {contact=profesora Soler} por favor
+llama a la {contact=señora Soler}
+llama a la {contact=señora Blanco} por favor
+llama a la {contact=doctora Marín} al trabajo
+llama a la {contact=doctora Blanco} por favor
+llama a la {contact=profesora Marín} al trabajo
+llama a la {contact=doctora Soler} al trabajo
+llama a la {contact=profesora Marín}
+llama a la {contact=señora Marín} por favor
+llama a la {contact=señora Blanco}
+llama a la {contact=señora Ortega}
+llama a la {contact=profesora Ortega}
+llama a la {contact=doctora Ortega}
+llama a la {contact=profesora Blanco} por favor
+llama a la {contact=doctora Ortega} al trabajo
+llama a la {contact=señora Marín}

@@ -520,3 +520,63 @@ can you convert {quantity.money} {unit_from.cur} to {unit_to.cur}
 please convert {quantity.money} {unit_from.cur} to {unit_to.cur}
 could you convert {quantity.money} {unit_from.cur} to {unit_to.cur}
 um how much is {quantity.money} {unit_from.cur} in {unit_to.cur}
+how many {unit_to=hours} are there in {quantity=a} {unit_from=month}
+how many {unit_to=minutes} are in {quantity=a} {unit_from=month}
+how many {unit_to=days} are there in {quantity=a} {unit_from=week}
+how many {unit_to=seconds} are in {quantity=a} {unit_from=year}
+how many {unit_to=minutes} in {quantity=a} {unit_from=year}
+how many {unit_to=days} in {quantity=a} {unit_from=year}
+how many {unit_to=seconds} in {quantity=a} {unit_from=month}
+how many {unit_to=days} are there in {quantity=a} {unit_from=month}
+how many {unit_to=days} in {quantity=a} {unit_from=week}
+how many {unit_to=minutes} are there in {quantity=a} {unit_from=week}
+how many {unit_to=days} in {quantity=a} {unit_from=month}
+how many {unit_to=seconds} are in {quantity=a} {unit_from=month}
+how many {unit_to=hours} in {quantity=a} {unit_from=month}
+how many {unit_to=hours} are in {quantity=a} {unit_from=week}
+how many {unit_to=days} are in {quantity=a} {unit_from=week}
+how many {unit_to=seconds} are in {quantity=a} {unit_from=week}
+how many {unit_to=hours} are in {quantity=a} {unit_from=month}
+how many {unit_to=minutes} are in {quantity=a} {unit_from=week}
+how many {unit_to=hours} in {quantity=a} {unit_from=year}
+how many {unit_to=hours} are there in {quantity=a} {unit_from=year}
+how many {unit_to=minutes} are there in {quantity=a} {unit_from=month}
+how many {unit_to=days} are there in {quantity=a} {unit_from=year}
+how many {unit_to=seconds} in {quantity=a} {unit_from=year}
+how many {unit_to=minutes} are in {quantity=a} {unit_from=year}
+how many {unit_to=seconds} in {quantity=a} {unit_from=week}
+how many {unit_to=minutes} are there in {quantity=a} {unit_from=year}
+how many {unit_to=seconds} are there in {quantity=a} {unit_from=week}
+how many {unit_to=seconds} are there in {quantity=a} {unit_from=month}
+how many {unit_to=days} are in {quantity=a} {unit_from=year}
+how many {unit_to=days} are in {quantity=a} {unit_from=month}
+how many {unit_to=seconds} are in {quantity=two} {unit_from=months}
+how many {unit_to=hours} are there in {quantity=ten} {unit_from=years}
+how many {unit_to=seconds} are there in {quantity=two} {unit_from=months}
+how many {unit_to=minutes} in {quantity=two} {unit_from=days}
+how many {unit_to=minutes} are there in {quantity=two} {unit_from=months}
+how many {unit_to=days} in {quantity=two} {unit_from=months}
+how many {unit_to=minutes} are in {quantity=ten} {unit_from=years}
+how many {unit_to=hours} in {quantity=two} {unit_from=weeks}
+how many {unit_to=hours} in {quantity=ten} {unit_from=months}
+how many {unit_to=hours} are in {quantity=three} {unit_from=weeks}
+how many {unit_to=hours} are in {quantity=two} {unit_from=years}
+how many {unit_to=days} are in {quantity=ten} {unit_from=days}
+how many {unit_to=seconds} in {quantity=two} {unit_from=weeks}
+how many {unit_to=minutes} in {quantity=two} {unit_from=months}
+how many {unit_to=hours} are in {quantity=ten} {unit_from=days}
+how many {unit_to=days} are in {quantity=three} {unit_from=years}
+how many {unit_to=minutes} are there in {quantity=two} {unit_from=weeks}
+how many {unit_to=seconds} in {quantity=two} {unit_from=days}
+how many {unit_to=hours} are there in {quantity=two} {unit_from=weeks}
+how many {unit_to=minutes} are in {quantity=three} {unit_from=months}
+how many {unit_to=days} are there in {quantity=two} {unit_from=days}
+how many {unit_to=minutes} in {quantity=three} {unit_from=months}
+how many {unit_to=seconds} are in {quantity=three} {unit_from=weeks}
+how many {unit_to=hours} in {quantity=three} {unit_from=years}
+how many {unit_to=days} are there in {quantity=ten} {unit_from=months}
+how many {unit_to=minutes} are there in {quantity=ten} {unit_from=weeks}
+how many {unit_to=hours} are in {quantity=two} {unit_from=weeks}
+how many {unit_to=minutes} are in {quantity=three} {unit_from=days}
+how many {unit_to=days} are there in {quantity=three} {unit_from=days}
+how many {unit_to=days} are there in {quantity=two} {unit_from=weeks}

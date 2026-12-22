@@ -164,3 +164,35 @@ oye abre la cámara {camera_mode.lens}
 # date ranges, self-corrections, regional
 abrí la cámara
 sacame una {camera_mode.fem}
+tira una {camera_mode=foto} al bebé
+tira una {camera_mode=foto} a esto
+captura una {camera_mode=selfi} del grupo
+haz una {camera_mode=selfi} a esto
+captura una {camera_mode=foto} del grupo
+captura una {camera_mode=foto}
+haz una {camera_mode=selfi}
+saca una {camera_mode=foto} a esto
+haz una {camera_mode=foto} ya
+saca una {camera_mode=foto} ya
+échame una {camera_mode=foto} al bebé
+tira una {camera_mode=foto} ya
+captura una {camera_mode=selfi}
+tira una {camera_mode=selfi} a esto
+échame una {camera_mode=selfi} a esto
+haz una {camera_mode=selfi} al bebé
+saca una {camera_mode=selfi}
+haz una {camera_mode=foto}
+échame una {camera_mode=foto} del grupo
+captura una {camera_mode=foto} ya
+hazle otra {camera_mode=foto} al gato
+hazle una {camera_mode=foto} a la niña
+hazle otra {camera_mode=foto} a la niña
+sácale otra {camera_mode=foto} a esto
+sácale otra {camera_mode=foto} a la niña
+hazle una {camera_mode=foto} al paisaje
+hazle otra {camera_mode=foto} a esto
+hazle otra {camera_mode=foto} al paisaje
+sácale una {camera_mode=foto} a la niña
+sácale una {camera_mode=foto} al gato
+sácale otra {camera_mode=foto} al gato
+sácale una {camera_mode=foto} al paisaje

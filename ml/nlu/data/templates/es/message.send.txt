@@ -86,3 +86,16 @@ escribile a {contact} que {message_body}
 # long preambles
 oye mira estaba pensando una cosa y la verdad es que necesito que mándale un mensaje a {contact} diciendo {message_body}
 vale pues estoy a punto de salir de casa y no quiero olvidarme así que dile a mi {contact.relation} que {message_body}
+mándale un mensaje a {contact} diciéndole {message_body}
+mándale un mensaje a {contact} diciéndole que {message_body}
+escribe a mi {contact.relation} diciéndole que {message_body}
+envía un mensaje a {contact} que diga {message_body}
+manda un mensaje a {contact} que dice {message_body}
+escríbele a {contact} y dile que {message_body}
+escribe a mi {contact.relation} y dile que {message_body}
+manda un {messaging_app} a {contact} y ponle {message_body}
+manda un {messaging_app} a {contact} y dile que {message_body}
+ponle un {messaging_app} a {contact} {message_body.short}
+mándale a {contact} un {messaging_app} {message_body.question}
+dile a {contact} que {message_body} y nada más
+dile al {contact.role_m} que {message_body}

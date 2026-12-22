@@ -192,3 +192,13 @@ could you take {task.item} off the {list_name.shop} list
 can you take {task.item} from my {list_name.shop} list
 could you remove {task.item} from the {list_name.shop} list
 um take {task.item} off the {list_name.shop} list
+delete the reminder I made
+remove the reminder I just made
+cancel the reminder I set for {datetime.bare}
+delete the reminder I created for {datetime.bare}
+delete my {datetime.bare} reminder
+delete the {datetime.bare} reminder
+cancel the {datetime.bare} reminder
+cancel my {datetime.bare} reminder
+remove the {datetime.bare} reminder
+remove my {datetime.bare} reminder

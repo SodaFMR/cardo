@@ -111,3 +111,25 @@ qué sale si tiras un dado
 haz un sorteo del 1 al 20
 saca un número para la rifa
 dime números para la primitiva
+echa una moneda
+lanza una moneda otra vez
+tira una moneda
+lanza una moneda al aire
+tira una moneda por favor
+echa una moneda por favor
+tira una moneda al aire
+lanza una moneda por mí
+lanza los dados
+echa un dado por mí
+tira dos dados por favor
+tira un dado
+tira dos dados otra vez
+lanza un dado por favor
+echa un dado por favor
+tira un dado por mí
+tira los dados
+tira dos dados
+echa dos dados por mí
+lanza dos dados
+lanza un dado por mí
+lanza dos dados por mí

@@ -139,7 +139,7 @@ quién diseñó el {search_query.landmark_m}
 cuántos años tiene el {search_query.landmark_m}
 cuándo se construyó la {search_query.landmark_f}
 qué altura tiene la {search_query.landmark_f}
-háblame de el {search_query.landmark_m}
+háblame del {search_query.landmark_m}
 de qué está hecho el {search_query.landmark_m}
 de qué está hecha la {search_query.landmark_f}
 cuál es la altura del {search_query.landmark_m}
@@ -161,12 +161,12 @@ dónde desemboca el {search_query.natural_m}
 cuánto ocupa el {search_query.natural_m}
 cómo es de grande la {search_query.natural_f}
 dónde desemboca la {search_query.natural_f}
-háblame de el {search_query.natural_m}
+háblame del {search_query.natural_m}
 dónde está el {search_query.natural_m}
 qué profundidad tiene la {search_query.natural_f}
 háblame de la {search_query.natural_f}
 quién subió por primera vez a {search_query.mountain}
-quién subió por primera vez a el {search_query.mountain}
+quién subió por primera vez al {search_query.mountain}
 cómo es de alto {search_query.mountain}
 dónde está {search_query.mountain}
 cómo es de alto el {search_query.mountain}
@@ -239,7 +239,7 @@ defíneme la {search_query.concept_f}
 para qué sirve la {search_query.concept_f}
 cómo funciona la {search_query.concept_f}
 explícame el {search_query.concept_m}
-háblame de el {search_query.concept_m}
+háblame del {search_query.concept_m}
 en qué consiste el {search_query.concept_m}
 define el {search_query.concept_m}
 quién inventó el {search_query.concept_m}
@@ -290,7 +290,7 @@ dónde se inventó el {search_query.invention_m}
 quién inventó el {search_query.invention_m}
 a quién se le ocurrió el {search_query.invention_m}
 cómo se inventó el {search_query.invention_m}
-cuál es la historia de el {search_query.invention_m}
+cuál es la historia del {search_query.invention_m}
 cuándo se inventó la {search_query.invention_f}
 a quién se le ocurrió la {search_query.invention_f}
 dónde se inventó la {search_query.invention_f}
@@ -392,14 +392,14 @@ quién es el dueño de {search_query.company}
 cómo va lo de la {search_query.newsf}
 noticias de la {search_query.newsf}
 hay noticias de {search_query.newsn}
-novedades de el {search_query.newsm}
+novedades del {search_query.newsm}
 dame las noticias sobre los {search_query.newsmp}
 noticias de las {search_query.newsfp}
 qué dicen de las {search_query.newsfp}
 qué pasa con los {search_query.newsmp}
 qué dicen de los {search_query.newsmp}
 qué ha pasado con el {search_query.newsm}
-qué se sabe de el {search_query.newsm}
+qué se sabe del {search_query.newsm}
 qué hay de nuevo sobre el {search_query.newsm}
 novedades de {search_query.newsn}
 cómo va lo de los {search_query.newsmp}
@@ -417,29 +417,29 @@ quién es la {search_query.superlwho_f}
 quién fue la {search_query.superlwho_f}
 quién es el {search_query.superlwho_m}
 quién fue el {search_query.superlwho_m}
-cuánto duró el {search_query.history_m}
-quién ganó la {search_query.history_f}
-quién ganó el {search_query.history_m}
-cuándo empezó la {search_query.history_f}
-cuánto duró la {search_query.history_f}
-por qué ocurrió el {search_query.history_m}
-qué fue el {search_query.history_m}
+qué fue la {search_query.history_f}
 explícame la {search_query.history_f}
-cuándo terminó la {search_query.history_f}
-qué causó la {search_query.history_f}
 explícame el {search_query.history_m}
 en qué año fue el {search_query.history_m}
-cuándo fue la {search_query.history_f}
-háblame de el {search_query.history_m}
-en qué año fue la {search_query.history_f}
+quién ganó el {search_query.history_m}
+qué fue el {search_query.history_m}
+háblame del {search_query.history_m}
+qué causó el {search_query.history_m}
+háblame de la {search_query.history_f}
+qué causó la {search_query.history_f}
+quién ganó la {search_query.history_f}
 cuándo terminó el {search_query.history_m}
+cuándo fue la {search_query.history_f}
+cuándo empezó la {search_query.history_f}
+cuándo fue el {search_query.history_m}
+cuánto duró el {search_query.history_m}
 en qué año acabó la {search_query.history_f}
 cuándo empezó el {search_query.history_m}
 cuándo acabó la {search_query.history_f}
+en qué año fue la {search_query.history_f}
 en qué año se produjo el {search_query.history_m}
 en qué año se produjo la {search_query.history_f}
 en qué año empezó la {search_query.history_f}
-cuándo fue el {search_query.history_m}
 diferencia entre {search_query.pair}
 en qué se diferencian entre {search_query.pair}
 qué diferencia hay entre {search_query.pair}
@@ -882,6 +882,16 @@ existen los {search_query=fantasmas}
 son inteligentes los {search_query=delfines}
 son insectos las {search_query=arañas}
 ven los {search_query=gatos} en la oscuridad
-pueden dormir los {search_query=peces}
-pueden volar los {search_query=pingüinos}
 quién pintó {search_query=Las Meninas}
+cuál es la diferencia entre {search_query=CC y CCO}
+cuál es la diferencia entre {search_query=SMS y WhatsApp}
+cuál es la diferencia entre {search_query=Gran Bretaña y Reino Unido}
+mi hijo tiene deberes sobre la {search_query.concept_f}
+tengo que hacer una exposición sobre la {search_query.concept_f}
+estoy estudiando la {search_query.concept_f}
+tengo una exposición del {search_query.concept_m}
+me toca un trabajo del {search_query.concept_m}
+mi hija tiene deberes del {search_query.concept_m}
+háblame de {search_query.concept_n}
+mi hijo tiene deberes sobre {search_query.concept_n}
+tengo que hacer una exposición sobre {search_query.concept_n}

@@ -102,3 +102,22 @@ start timing please
 start timing from now
 begin timing now
 start timing right now
+restart a stopwatch now
+launch the stopwatch please
+launch the stopwatch now
+launch a stopwatch from zero
+run a stopwatch now
+restart the stopwatch from zero
+start my stopwatch please
+resume a stopwatch please
+fire up my stopwatch
+restart a stopwatch from zero
+start my stopwatch from zero
+launch a stopwatch please
+set off a stopwatch please
+launch the stopwatch from zero
+set off my stopwatch
+launch my stopwatch
+launch a stopwatch now
+restart a stopwatch
+stopwatch running

@@ -92,7 +92,6 @@ retrasa la alarma para {new_datetime.para}
 cambia mi alarma para {new_datetime.para}
 pasa mi alarma {new_datetime.a}
 retrasa mi alarma {new_datetime.a}
-pon la alarma para {new_datetime.para}
 adelanta la alarma {new_datetime.a}
 pasa la alarma para {new_datetime.para}
 cambia la alarma {new_datetime.a}
@@ -260,3 +259,48 @@ pues quita la alarma de {label.alarm}
 pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que quita la alarma de {datetime.alarm}
 oye mira estaba pensando una cosa y la verdad es que necesito que cambies la alarma {new_datetime.a}
 cancelá la alarma de {datetime.alarm}
+cancela la alarma que ya voy
+calla mi alarma ya por favor
+apaga mi alarma que ya voy
+quita mi alarma que ya me he levantado
+calla la alarma que ya me he levantado
+calla esa alarma que ya voy
+para mi alarma que estoy en pie
+cancela mi alarma ya por favor
+apaga mi alarma que hoy no trabajo
+quita esa alarma que ya voy
+calla mi alarma que hoy no trabajo
+quita esa alarma que no la necesito
+calla esa alarma que no la necesito
+cancela mi alarma que estoy en pie
+para esa alarma que estoy en pie
+apaga esa alarma que ya me he levantado
+apaga esa alarma que ya voy
+cancela esa alarma que no la necesito
+para esa alarma que hoy no trabajo
+cancela mi alarma que ya me he levantado
+cancela mi alarma que hoy no trabajo
+apaga esa alarma ya por favor
+calla la alarma que ya voy
+quita mi alarma ya por favor
+para esa alarma que ya voy
+apaga la alarma ya por favor
+cancela la alarma ya por favor
+cancela la alarma que ya me he levantado
+para esa alarma que ya me he levantado
+calla la alarma que estoy en pie
+apaga mis alarmas
+quita las otras alarmas
+quita mis alarmas
+cancela estas alarmas
+cancela las otras alarmas
+borra estas alarmas
+quita estas alarmas
+quita las tres alarmas
+apaga las tres alarmas
+cancela las tres alarmas
+apaga estas alarmas
+apaga las otras alarmas
+cancela mis alarmas
+borra las otras alarmas
+borra las tres alarmas

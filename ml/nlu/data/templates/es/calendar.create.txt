@@ -92,3 +92,16 @@ programa {event_title} {datetime.range}
 # long preambles
 oye pues tengo una semana muy liada y siempre se me olvidan las cosas así que añade {event_title} a mi agenda {datetime}
 pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que agenda {event_title} {datetime} en {location}
+bloquea {datetime.range} para {event_title}
+pide cita con el {event_title=médico} {datetime}
+pide cita con el {event_title=podólogo} {datetime}
+pide cita con el {event_title=notario} {datetime}
+coge cita con el {event_title=podólogo} {datetime}
+apunta cita con el {event_title=notario} {datetime}
+apunta cita con el {event_title=fisio} {datetime}
+pide cita con el {event_title=oculista} {datetime}
+coge cita con el {event_title=dentista} {datetime}
+ponme cita con el {event_title=oculista} {datetime}
+apunta cita con el {event_title=oculista} {datetime}
+ponme cita con el {event_title=médico} {datetime}
+pide cita con el {event_title=fisio} {datetime}

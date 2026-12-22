@@ -142,3 +142,30 @@ did my {label.noun} timer finish
 did my timer end yet
 how many timers do I have
 how many timers are running
+time is left on my timer
+how long is on the clock on my timer
+how long is on the clock
+time is left
+how long remaining on the timer
+how long to go on my timer
+how much longer is left
+how much longer to go
+how much time to go
+how much time is on the clock on my timer
+how much time is on the clock
+how long is left on my timer
+how much longer is on the clock
+how much longer is on the clock on my timer
+how much time remaining on my timer
+how much longer remaining on the timer
+what's the timer now
+where's the countdown up to
+where's the countdown
+check the timer now
+what's the countdown now
+check the timer
+where's the timer at
+what's the countdown at
+check the timer up to
+where's the timer now
+how much longer for the {label.noun}

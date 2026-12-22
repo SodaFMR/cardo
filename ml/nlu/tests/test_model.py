@@ -4,7 +4,7 @@ import pytest
 import torch
 
 from cardo_nlu.catalog import find_repo_root, load_catalog
-from cardo_nlu.model import SLOT_IGNORE, Labels, NluModel, joint_loss, tiny_encoder_config
+from cardo_nlu.model import SLOT_IGNORE, Labels, NluModel, joint_loss, starts_word, tiny_encoder_config
 from cardo_nlu.tokenizer import BASE_MODELS, MAX_TOKENS, SPECIALS, TrimmedTokenizer, write_tokenizer
 from cardo_nlu.train import encode_example
 
@@ -43,6 +43,20 @@ def test_padding_does_not_change_the_prediction(labels: Labels) -> None:
     long = model(padded_ids, (padded_ids != 0).long())
     torch.testing.assert_close(short[0], long[0], atol=1e-5, rtol=1e-5)
     torch.testing.assert_close(short[1], long[1][:, :5], atol=1e-5, rtol=1e-5)
+
+
+def test_first_piece_labels_the_whole_word(labels: Labels) -> None:
+    pieces = [*SPECIALS, "▁pon", "▁7", ":", "30", "▁", "x"]
+    assert starts_word(pieces) == [True] * 6 + [False, False, True, False]
+    model = NluModel(tiny_encoder_config(vocab_size=len(pieces)), labels, starts_word(pieces)).eval()
+    ids = torch.tensor([[1, 4, 5, 6, 7, 8, 9, 2, 0]])  # <s> ▁pon ▁7 : 30 ▁ x </s> <pad>
+    sid = labels.slots.index
+    logits = torch.zeros(1, 9, 71)
+    logits[0, 2, sid("B-datetime")] = 5.0
+    logits[0, 3, sid("B-label")] = 9.0  # what a later piece says is not used
+    logits[0, 5, sid("I-label")] = 5.0
+    tags = [labels.slots[i] for i in model.word_logits(ids, logits)[0].argmax(-1).tolist()]
+    assert tags == ["O", "O", "B-datetime", "I-datetime", "I-datetime", "I-label", "I-label", "O", "O"]
 
 
 def test_joint_loss_ignores_unlabelled_tokens(labels: Labels) -> None:
@@ -85,8 +99,8 @@ def test_encode_example_word_bio_on_first_piece(tmp_path, labels: Labels) -> Non
     assert mask[:12] == [1] * 12 and mask[12:] == [0] * 36
     assert y[0] == SLOT_IGNORE and y[11] == SLOT_IGNORE and set(y[12:]) == {SLOT_IGNORE}
     assert y[1:4] == [sid("O")] * 3
-    assert y[4:9] == [sid("B-datetime")] + [sid("I-datetime")] * 4  # ":" and "30" continue the word
-    assert y[9:11] == [sid("B-label"), sid("I-label")]  # lone "▁" is the word's first piece
+    assert y[4:9] == [sid("B-datetime"), sid("I-datetime"), sid("I-datetime"), SLOT_IGNORE, SLOT_IGNORE]
+    assert y[9:11] == [sid("B-label"), SLOT_IGNORE]  # lone "▁" is the word's first piece
 
 
 def test_encode_example_truncates_labels_with_the_pieces(tmp_path, labels: Labels) -> None:
@@ -126,7 +140,7 @@ def test_from_base_matches_the_full_base_model(base_id: str, labels: Labels) -> 
     if not (OUT_TOK / "vocab.tsv").exists():
         pytest.skip("run cardo_nlu.tokenizer first")
     tok = TrimmedTokenizer(OUT_TOK)
-    ours = NluModel.from_base(base_id, tok.new_to_old, labels, layers=2).eval()
+    ours = NluModel.from_base(base_id, tok, labels, layers=2).eval()
     base = BertModel.from_pretrained(base_id, revision=rev, add_pooling_layer=False).eval()
     enc = tok.encode("pon una alarma a las 7:30 para mañana")
     n = sum(enc.mask)

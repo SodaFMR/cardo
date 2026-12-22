@@ -185,3 +185,21 @@ cuándo tengo mi cita con la {event_title.quien_f}
 a qué hora es mi cita de {event_title.citade}
 cuándo tengo mi cita de {event_title.citade}
 cuándo es mi cita de {event_title.citade}
+lee las reuniones {datetime.date}
+enséñame las reuniones {datetime.date}
+lista mis reuniones {datetime.date}
+enséñame las citas {datetime.date}
+lista todas mis citas {datetime.date}
+lee todas mis citas {datetime.date}
+enséñame mis reuniones {datetime.date}
+lee mis citas {datetime.date}
+lista mis citas {datetime.date}
+enséñame mis citas {datetime.date}
+lista las citas {datetime.date}
+enséñame todas mis reuniones {datetime.date}
+enséñame todas mis citas {datetime.date}
+lee las citas {datetime.date}
+lee mis reuniones {datetime.date}
+qué me toca {datetime.day}
+qué tengo {datetime.day}
+qué hago {datetime.day}

@@ -413,9 +413,9 @@ def golden_texts(
 
 
 def heldout_texts(heldout_dir: Path = HELDOUT_DIR) -> set[str]:
-    """Normalized texts of the held-out set (only ever used to *exclude* them)."""
+    """Normalized texts of the held-out sets (only ever used to *exclude* them)."""
     out: set[str] = set()
-    for f in sorted(heldout_dir.glob("*.jsonl")):
+    for f in sorted(heldout_dir.rglob("*.jsonl")):
         for line in f.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 out.add(normalize(json.loads(line)["text"]))

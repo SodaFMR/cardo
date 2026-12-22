@@ -58,3 +58,22 @@ necesito devolver una llamada
 oye devuelve la llamada
 perdí una llamada devuélvela
 tengo que devolver una llamada
+repite mi última llamada otra vez
+devuelve la última llamada por favor
+devuelve mi última llamada
+repite esa llamada por favor
+repite esa llamada otra vez
+rehaz esa llamada
+devuelve esa llamada otra vez
+devuelve mi última llamada otra vez
+devuelve mi última llamada por favor
+rehaz esa llamada por favor
+repite la última llamada por favor
+repite mi última llamada
+rehaz mi última llamada
+rehaz mi última llamada otra vez
+repite mi última llamada por favor
+rehaz la última llamada otra vez
+rehaz mi última llamada por favor
+rehaz esa llamada otra vez
+repite la última llamada otra vez

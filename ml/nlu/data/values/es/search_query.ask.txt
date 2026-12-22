@@ -49,8 +49,6 @@ cómo escribo un buen correo
 cómo escribo un correo profesional
 cómo empiezo un correo a mi jefe
 cómo termino un correo formal
-cuál es la diferencia entre CC y CCO
-cuál es la diferencia entre SMS y WhatsApp
 es seguro WhatsApp
 es mejor Telegram o Signal
 es Signal más seguro que WhatsApp
@@ -221,7 +219,6 @@ cómo me hago piloto
 cómo me hago rico
 cómo cambio una rueda
 cómo arranco un coche con pinzas
-cuál es la diferencia entre Gran Bretaña y Reino Unido
 cuál es la mejor forma de aprender un idioma
 cuál es el mejor ingrediente para la pizza
 cuál es el mejor lenguaje de programación
@@ -273,5 +270,4 @@ quién es el mejor futbolista
 quién es el mejor cantante
 quién es el mejor actor
 cómo se hace una paella
-cuántas calorías tiene una manzana
 cómo reseteo mi password

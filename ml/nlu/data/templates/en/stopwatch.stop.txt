@@ -59,3 +59,30 @@ quit the stopwatch
 hold the stopwatch
 put the stopwatch on pause
 stopwatch to zero
+hold that stopwatch now
+freeze my stopwatch
+end my stopwatch now
+halt that stopwatch now
+freeze the stopwatch please
+close that stopwatch now
+finish the stopwatch right there
+halt the stopwatch now
+pause the stopwatch now
+finish that stopwatch please
+kill the stopwatch now
+kill that stopwatch please
+finish my stopwatch
+cancel my stopwatch right there
+turn off the stopwatch now
+halt my stopwatch now
+close my stopwatch now
+end the stopwatch please
+end the stopwatch right there
+cancel my stopwatch
+turn off the stopwatch right there
+cancel that stopwatch right there
+close the stopwatch please
+close the stopwatch now
+stopwatch finished
+stopwatch done
+stopwatch end

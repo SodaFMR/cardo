@@ -145,7 +145,6 @@ make my timer {duration.amount} shorter
 set my {label.noun} timer {duration.amount} shorter
 change my {label.noun} timer to {duration.amount}
 change the timer to {duration.amount}
-set my timer to {duration.amount}
 reset my {label.noun} timer to {duration.amount}
 change my timer to {duration.amount}
 set my {label.noun} timer to {duration.amount}
@@ -180,3 +179,23 @@ the timer can stop now
 hold the timer
 stop the timer, it's done
 let the timer keep going
+carry on with the timer now
+restart the timer please
+un-pause the timer
+un-pause my timer
+carry on with the timer
+carry on with my timer
+unpause my timer please
+un-pause my timer now
+restart my timer now
+un-pause the timer now
+resume my timer
+carry on with my timer please
+un-pause my timer please
+carry on with my timer now
+restart the timer
+resume the timer now
+resume the timer please
+the {label.noun} is done, stop the timer
+turn that timer off, the {label.noun} is ready
+stop the timer, dinner is ready

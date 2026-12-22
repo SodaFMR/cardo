@@ -71,3 +71,20 @@ activa un cronómetro
 inicia un crono
 arranca el crono
 dale al crono
+reanuda un cronómetro ya
+reinicia mi cronómetro
+reanuda el cronómetro por favor
+empieza un cronómetro ya
+lanza el cronómetro ya
+pon mi cronómetro por favor
+reinicia mi cronómetro ya
+inicia mi cronómetro por favor
+empieza mi cronómetro por favor
+empieza un cronómetro por favor
+lanza el cronómetro desde cero
+lanza un cronómetro por favor
+reinicia el cronómetro desde cero
+arranca mi cronómetro desde cero
+arranca un cronómetro por favor
+cronómetro adelante
+cronómetro venga

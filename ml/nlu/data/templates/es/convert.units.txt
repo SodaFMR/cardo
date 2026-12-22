@@ -537,3 +537,94 @@ necesito convertir {quantity.money} {unit_from.cur} a {unit_to.cur}
 si cambio {quantity.money} {unit_from.cur} cuántos {unit_to.curm} me dan
 eh cuánto son {quantity.money} {unit_from.cur} en {unit_to.cur}
 oye pasa {quantity.money} {unit_from.cur} a {unit_to.cur}
+cuántos {unit_to=días} tiene {quantity=un} {unit_from=mes}
+cuántos {unit_to=segundos} hay en {quantity=un} {unit_from=año}
+cuántos {unit_to=minutos} hay en {quantity=un} {unit_from=mes}
+cuántos {unit_to=segundos} tiene {quantity=un} {unit_from=mes}
+cuántos {unit_to=días} hay en {quantity=un} {unit_from=mes}
+cuántos {unit_to=minutos} hay en {quantity=un} {unit_from=lustro}
+cuántos {unit_to=días} hay en {quantity=un} {unit_from=siglo}
+cuántos {unit_to=minutos} tiene {quantity=un} {unit_from=mes}
+cuántos {unit_to=meses} tiene {quantity=un} {unit_from=mes}
+cuántos {unit_to=segundos} tiene {quantity=un} {unit_from=año}
+cuántos {unit_to=segundos} hay en {quantity=un} {unit_from=lustro}
+cuántos {unit_to=segundos} hay en {quantity=un} {unit_from=mes}
+cuántos {unit_to=segundos} hay en {quantity=un} {unit_from=siglo}
+cuántos {unit_to=días} tiene {quantity=un} {unit_from=año}
+cuántos {unit_to=meses} hay en {quantity=un} {unit_from=siglo}
+cuántos {unit_to=días} tiene {quantity=un} {unit_from=lustro}
+cuántos {unit_to=días} tiene {quantity=un} {unit_from=siglo}
+cuántos {unit_to=meses} hay en {quantity=un} {unit_from=año}
+cuántos {unit_to=días} hay en {quantity=un} {unit_from=lustro}
+cuántos {unit_to=meses} tiene {quantity=un} {unit_from=siglo}
+cuántos {unit_to=meses} hay en {quantity=un} {unit_from=mes}
+cuántos {unit_to=segundos} tiene {quantity=un} {unit_from=siglo}
+cuántos {unit_to=minutos} tiene {quantity=un} {unit_from=lustro}
+cuántos {unit_to=minutos} hay en {quantity=un} {unit_from=año}
+cuántos {unit_to=meses} hay en {quantity=un} {unit_from=lustro}
+cuántos {unit_to=días} hay en {quantity=un} {unit_from=año}
+cuántos {unit_to=segundos} tiene {quantity=un} {unit_from=lustro}
+cuántos {unit_to=meses} tiene {quantity=un} {unit_from=año}
+cuántos {unit_to=minutos} tiene {quantity=un} {unit_from=año}
+cuántos {unit_to=minutos} hay en {quantity=un} {unit_from=siglo}
+cuántos {unit_to=meses} tiene {quantity=un} {unit_from=lustro}
+cuántos {unit_to=minutos} tiene {quantity=un} {unit_from=siglo}
+cuántas {unit_to=horas} hay en {quantity=un} {unit_from=siglo}
+cuántas {unit_to=semanas} hay en {quantity=un} {unit_from=siglo}
+cuántas {unit_to=semanas} tiene {quantity=un} {unit_from=año}
+cuántas {unit_to=horas} hay en {quantity=un} {unit_from=año}
+cuántas {unit_to=horas} hay en {quantity=un} {unit_from=mes}
+cuántas {unit_to=semanas} tiene {quantity=un} {unit_from=siglo}
+cuántas {unit_to=semanas} hay en {quantity=un} {unit_from=año}
+cuántas {unit_to=horas} tiene {quantity=un} {unit_from=año}
+cuántas {unit_to=semanas} hay en {quantity=un} {unit_from=mes}
+cuántas {unit_to=horas} tiene {quantity=un} {unit_from=siglo}
+cuántas {unit_to=semanas} tiene {quantity=un} {unit_from=mes}
+cuántas {unit_to=horas} tiene {quantity=un} {unit_from=mes}
+cuántas {unit_to=semanas} son {quantity=tres} {unit_from=años}
+cuántas {unit_to=semanas} hay en {quantity=cinco} {unit_from=años}
+cuántas {unit_to=semanas} son {quantity=cinco} {unit_from=meses}
+cuántas {unit_to=horas} son {quantity=tres} {unit_from=años}
+cuántas {unit_to=horas} son {quantity=cinco} {unit_from=años}
+cuántas {unit_to=horas} son {quantity=dos} {unit_from=años}
+cuántas {unit_to=semanas} son {quantity=dos} {unit_from=meses}
+cuántas {unit_to=semanas} hay en {quantity=tres} {unit_from=años}
+cuántas {unit_to=horas} hay en {quantity=dos} {unit_from=años}
+cuántas {unit_to=horas} hay en {quantity=cinco} {unit_from=años}
+cuántas {unit_to=semanas} hay en {quantity=cinco} {unit_from=meses}
+cuántas {unit_to=horas} son {quantity=cinco} {unit_from=meses}
+cuántas {unit_to=semanas} son {quantity=tres} {unit_from=meses}
+cuántas {unit_to=semanas} son {quantity=cinco} {unit_from=años}
+cuántas {unit_to=horas} hay en {quantity=tres} {unit_from=años}
+cuántas {unit_to=semanas} hay en {quantity=tres} {unit_from=meses}
+cuántas {unit_to=semanas} hay en {quantity=dos} {unit_from=meses}
+cuántas {unit_to=horas} hay en {quantity=cinco} {unit_from=meses}
+cuántas {unit_to=semanas} hay en {quantity=dos} {unit_from=años}
+cuántas {unit_to=horas} son {quantity=dos} {unit_from=meses}
+cuántos {unit_to=metros} son {quantity=una} {unit_from=yarda}
+cuántos {unit_to=centímetros} hay en {quantity=una} {unit_from=legua}
+cuántos {unit_to=centímetros} son {quantity=una} {unit_from=milla}
+cuántos {unit_to=metros} hay en {quantity=una} {unit_from=milla}
+cuántos {unit_to=milímetros} hay en {quantity=una} {unit_from=legua}
+cuántos {unit_to=metros} son {quantity=una} {unit_from=milla}
+cuántos {unit_to=metros} son {quantity=una} {unit_from=legua}
+cuántos {unit_to=centímetros} hay en {quantity=una} {unit_from=yarda}
+cuántos {unit_to=milímetros} hay en {quantity=una} {unit_from=milla}
+cuántos {unit_to=metros} tiene {quantity=una} {unit_from=legua}
+cuántos {unit_to=metros} hay en {quantity=una} {unit_from=legua}
+cuántos {unit_to=milímetros} son {quantity=una} {unit_from=yarda}
+cuántos {unit_to=milímetros} tiene {quantity=una} {unit_from=milla}
+cuántos {unit_to=metros} tiene {quantity=una} {unit_from=yarda}
+cuántos {unit_to=centímetros} tiene {quantity=una} {unit_from=milla}
+cuántos {unit_to=milímetros} son {quantity=una} {unit_from=milla}
+cuántos {unit_to=centímetros} tiene {quantity=una} {unit_from=yarda}
+cuántos {unit_to=centímetros} tiene {quantity=una} {unit_from=legua}
+cuántos {unit_to=milímetros} tiene {quantity=una} {unit_from=legua}
+cuántos {unit_to=centímetros} son {quantity=una} {unit_from=yarda}
+cuántos {unit_to=centímetros} hay en {quantity=una} {unit_from=milla}
+cuántos {unit_to=centímetros} son {quantity=una} {unit_from=legua}
+cuántos {unit_to=metros} hay en {quantity=una} {unit_from=yarda}
+cuántos {unit_to=metros} tiene {quantity=una} {unit_from=milla}
+cuántos {unit_to=milímetros} tiene {quantity=una} {unit_from=yarda}
+cuántos {unit_to=milímetros} son {quantity=una} {unit_from=legua}
+cuántos {unit_to=milímetros} hay en {quantity=una} {unit_from=yarda}

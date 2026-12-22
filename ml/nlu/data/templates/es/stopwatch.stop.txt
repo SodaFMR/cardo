@@ -46,3 +46,36 @@ cronómetro, para
 pausa el cronometraje
 deja el cronómetro en pausa
 pon en pausa el cronómetro
+pausa el cronómetro ya
+cancela el cronómetro ahora mismo
+para el cronómetro por favor
+para el cronómetro ahora mismo
+congela ese cronómetro ya
+quita el cronómetro por favor
+apaga ese cronómetro por favor
+pausa mi cronómetro ahora mismo
+quita mi cronómetro ya
+quita mi cronómetro ahora mismo
+apaga mi cronómetro ahora mismo
+quita mi cronómetro por favor
+cierra mi cronómetro
+congela ese cronómetro
+congela mi cronómetro ahora mismo
+termina ese cronómetro
+apaga mi cronómetro ya
+frena ese cronómetro ya
+quita ese cronómetro por favor
+quita ese cronómetro ya
+cancela mi cronómetro por favor
+quita mi cronómetro
+congela el cronómetro por favor
+frena ese cronómetro por favor
+pausa mi cronómetro por favor
+frena mi cronómetro ya
+cancela ese cronómetro ya
+frena mi cronómetro
+cierra ese cronómetro
+cronómetro en pausa
+cronómetro ya está
+cronómetro fuera
+cronómetro terminado

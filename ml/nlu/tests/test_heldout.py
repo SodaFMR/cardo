@@ -6,8 +6,9 @@ import pytest
 
 from cardo_nlu.catalog import find_repo_root, load_catalog
 from cardo_nlu.example import Example
-from cardo_nlu.heldout import HELDOUT_DIR, find_span, load_heldout
+from cardo_nlu.heldout import HELDOUT_DIR, SECOND_DIR, find_span, load_heldout
 from cardo_nlu.normalize import normalize
+from cardo_nlu.templates import slot_policy
 
 LANGS = ("en", "es")
 CATALOG = load_catalog(find_repo_root())
@@ -137,3 +138,14 @@ def test_bad_spans_raise_with_line(tmp_path) -> None:
     )
     with pytest.raises(ValueError, match=r"o\.jsonl:1.*overlaps"):
         load_heldout("en", path=overlap)
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_second_set_follows_the_slot_policy_and_repeats_nothing(lang: str) -> None:
+    second = load_heldout(lang, SECOND_DIR / f"{lang}.jsonl")
+    texts = [" ".join(e.words) for e in second]
+    assert len(set(texts)) == len(texts) > 200
+    assert not set(texts) & {" ".join(e.words) for e in load_heldout(lang)}
+    policy = slot_policy()
+    for e in second:
+        assert {t[2:] for t in e.tags if t != "O"} <= policy[e.intent].allowed, e

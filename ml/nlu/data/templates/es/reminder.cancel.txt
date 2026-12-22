@@ -199,3 +199,8 @@ quiero quitar {task.item} de la lista de la {list_name.compra}
 podrías quitar {task.item} de la lista de la {list_name.compra}
 oye quita {task.item} de la lista
 eh tacha {task.item} de la lista de la {list_name.compra}
+borra el recordatorio que acabo de crear
+quita el recordatorio que he puesto antes
+cancela el recordatorio que puse para {datetime.bare}
+borra el recordatorio que creé para {datetime.bare}
+borra mis recordatorios de {datetime.bare}

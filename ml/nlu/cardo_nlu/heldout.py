@@ -19,6 +19,7 @@ from cardo_nlu.example import Example
 from cardo_nlu.normalize import normalize
 
 HELDOUT_DIR = Path(__file__).resolve().parent.parent / "data" / "heldout"
+SECOND_DIR = HELDOUT_DIR / "second"  # smaller, written after the first evaluation (see its README)
 LANGS = ("en", "es")
 
 

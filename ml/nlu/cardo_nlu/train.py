@@ -43,6 +43,7 @@ LR_ENCODER = 5e-5
 LR_HEADS = 1e-3
 WEIGHT_DECAY = 0.01
 WARMUP_FRACTION = 0.06
+SMOOTHING = 0.05  # keeps wrong intents under the confidence at which the app acts
 MAX_THREADS = 8
 BUCKET_POOL = 50  # batches per length-sorting pool
 
@@ -50,8 +51,8 @@ BUCKET_POOL = 50  # batches per length-sorting pool
 def encode_example(
     tok: TrimmedTokenizer, words: Sequence[str], tags: Sequence[str], labels: Labels
 ) -> tuple[list[int], list[int], list[int]]:
-    """ids[48], mask[48], slot label ids[48]: the first piece of a word carries the word's BIO tag,
-    continuation pieces ``I-<type>`` (or ``O``); specials, padding and truncated pieces ``SLOT_IGNORE``."""
+    """ids[48], mask[48], slot label ids[48]: the first piece of a word carries the word's BIO tag; its other
+    pieces, specials, padding and truncated pieces ``SLOT_IGNORE``."""
     normalized = " ".join(words)
     starts, pos = [], 0
     for w in words:
@@ -65,10 +66,8 @@ def encode_example(
         if off is None:
             continue
         w = bisect.bisect_right(starts, off[0]) - 1
-        tag = tags[w]
-        if w == prev and tag != "O":
-            tag = "I-" + tag[2:]
-        y[i] = index[tag]
+        if w != prev:
+            y[i] = index[tags[w]]
         prev = w
     return enc.ids, enc.mask, y
 
@@ -197,7 +196,7 @@ def train(args: argparse.Namespace) -> dict:
     train_set, dev_set = Encoded(train_rows, tok, labels), Encoded(dev_rows, tok, labels)
     log(f"encoded {len(train_set)} train / {len(dev_set)} dev in {time.time() - t0:.1f}s")
 
-    model = NluModel.from_base(args.base, tok.new_to_old, labels, args.layers)
+    model = NluModel.from_base(args.base, tok, labels, args.layers)
     head_ids = {id(p) for p in model.head_parameters()}
     enc_params = [p for p in model.parameters() if id(p) not in head_ids]
     optimizer = torch.optim.AdamW(
@@ -221,6 +220,7 @@ def train(args: argparse.Namespace) -> dict:
         "batch": BATCH,
         "lr_encoder": LR_ENCODER,
         "lr_heads": LR_HEADS,
+        "smoothing": args.smoothing,
         "epochs_max": args.epochs,
         "seed": args.seed,
     }
@@ -271,7 +271,7 @@ def train(args: argparse.Namespace) -> dict:
             if step < start_step:
                 continue
             ids, mask, slots, intent = train_set.batch(idx)
-            loss = joint_loss(*model(ids, mask), intent, slots)
+            loss = joint_loss(*model(ids, mask), intent, slots, args.smoothing)
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -321,6 +321,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--out", type=Path, required=True, help="run dir, e.g. out/run-e5")
     ap.add_argument("--layers", type=int, default=DEFAULT_LAYERS, help="keep the bottom k encoder layers")
     ap.add_argument("--epochs", type=int, default=6)
+    ap.add_argument("--smoothing", type=float, default=SMOOTHING, help="label smoothing of the intent loss")
     ap.add_argument("--patience", type=int, default=2, help="epochs without dev improvement before stopping")
     ap.add_argument("--threads", type=int, default=MAX_THREADS)
     ap.add_argument("--seed", type=int, default=13)

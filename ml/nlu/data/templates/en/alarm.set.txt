@@ -107,3 +107,26 @@ alarm for 8 sorry {datetime.bare}
 okay so I've got a really busy week and I keep forgetting things so can you wake me up {recurrence} {datetime.clock}
 so I was just talking to a friend of mine and she said I should ask you to set an alarm called {label} {datetime}
 ok so I was thinking about it and honestly I just need you to set an alarm called {label} for {datetime.bare}
+set the alarm to {datetime.bare}
+set my alarm to {datetime.bare}
+set an alarm to {datetime.bare} {recurrence}
+could you set my alarm to {datetime.bare} please
+will you make the alarm for {datetime.bare}
+could you set the alarm for {datetime.bare} please
+will you put the alarm for {datetime.bare} please
+can you set the alarm for {datetime.bare} please
+would you put the alarm for {datetime.bare} please
+will you make an alarm for {datetime.bare}
+will you set an alarm for {datetime.bare}
+would you set the alarm for {datetime.bare}
+would you make the alarm for {datetime.bare} please
+could you make an alarm for {datetime.bare}
+could you make the alarm for {datetime.bare} please
+can you set an alarm for {datetime.bare} please
+could you put an alarm for {datetime.bare}
+could you make the alarm for {datetime.bare}
+would you put the alarm for {datetime.bare}
+can you make the alarm for {datetime.bare} please
+would you make the alarm for {datetime.bare}
+will you make the alarm for {datetime.bare} please
+could you make an alarm for {datetime.bare} please

@@ -238,3 +238,20 @@ estado de la batería por favor
 ¿aguanta la batería hasta la noche?
 ¿llego a la noche con esta batería?
 ¿con la batería que tengo llego al final del día?
+me queda batería en el móvil
+me queda batería a este trasto
+queda mucha batería a este trasto
+cuánta batería en el móvil
+queda mucha batería
+me queda carga a este trasto
+queda mucha carga
+cuánta carga
+cuánta carga en el móvil
+cuánta batería a este trasto
+me queda carga
+queda mucha batería en el móvil
+cuánta carga a este trasto
+me queda carga en el móvil
+cuánta batería
+queda mucha carga a este trasto
+queda mucha carga en el móvil

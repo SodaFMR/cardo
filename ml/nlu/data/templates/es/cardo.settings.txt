@@ -161,3 +161,73 @@ oye aprende mi voz
 oye cambia de idioma
 eh abre tus ajustes
 eh cambia la palabra de activación
+modifica tu acento
+cambia el volumen de tu voz
+modifica el volumen de tu voz
+baja tu voz
+cambia la velocidad a la que hablas
+modifica tu voz
+cambia tu voz
+ajusta el volumen de tu voz
+baja el volumen de tu voz
+cambia tu acento
+ajusta tu acento
+ajusta la velocidad a la que hablas
+baja tu forma de hablar
+ajusta tu forma de hablar
+modifica la velocidad a la que hablas
+cambia tu forma de hablar
+baja la velocidad a la que hablas
+modifica tu forma de hablar
+ajusta tu voz
+baja tu acento
+trabaja sin usar internet
+déjalo todo sin usar internet
+responde sin usar internet
+responde sin conectarte
+quédate sin usar internet
+responde en este móvil
+trabaja sin conexión
+trabaja sin conectarte
+responde sin conexión
+déjalo todo en este móvil
+quédate sin conectarte
+quédate en este móvil
+déjalo todo sin conexión
+trabaja en este móvil
+déjalo todo sin conectarte
+responde solo a mí
+contéstame solo a mí
+hazme caso solo si soy yo
+responde solo si soy yo
+escúchame solo cuando sea mi voz
+contéstame solo con mi voz
+hazme caso solo con mi voz
+escúchame solo si soy yo
+contéstame solo cuando sea mi voz
+hazme caso solo cuando sea mi voz
+hazme caso solo a mí
+responde solo cuando sea mi voz
+escúchame solo con mi voz
+contéstame solo si soy yo
+responde solo con mi voz
+qué voz tienes puesto por favor
+qué voz usas y cómo se cambia
+qué voz tienes puesto y cómo se cambia
+qué palabra de activación tienes puesto
+qué idioma usas y cómo se cambia
+qué idioma he elegido por favor
+qué idioma he elegido y cómo se cambia
+qué voz tienes puesto
+qué voz usas
+qué palabra de activación tienes puesto por favor
+qué idioma usas por favor
+qué voz usas por favor
+qué idioma tienes puesta y cómo se cambia
+qué palabra de activación tienes puesta y cómo se cambia
+qué voz tienes puesta
+qué palabra de activación usas por favor
+qué idioma usas
+qué palabra de activación he elegido
+qué palabra de activación usas y cómo se cambia
+qué palabra de activación tienes puesto y cómo se cambia

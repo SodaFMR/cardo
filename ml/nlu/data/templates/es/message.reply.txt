@@ -54,3 +54,24 @@ este responde que {message_body}
 pues contesta que {message_body}
 a ver contesta que {message_body}
 eh contéstale que {message_body}
+responde {message_body=jejeje ya te digo}
+contesta {message_body=jaja eres lo peor}
+contesta {message_body=jeje qué risa}
+responde {message_body=jaja qué risa}
+responde {message_body=jeje no me lo creo}
+contesta {message_body=jaja qué risa}
+contesta {message_body=jejeje qué risa}
+contéstale {message_body=jaja eres lo peor}
+contéstale {message_body=jajajaja eres lo peor}
+responde {message_body=jeje qué risa}
+respóndele {message_body=jaja qué risa}
+responde {message_body=jejeje eres lo peor}
+respóndele {message_body=jejeje qué risa}
+contesta {message_body=jaja muy buena}
+contesta {message_body=jajajaja muy buena}
+responde {message_body=jeje eres lo peor}
+respóndele {message_body=jajajaja qué risa}
+contéstale {message_body=jejeje muy buena}
+contéstale {message_body=jeje eres lo peor}
+responde {message_body=jejeje qué risa}
+respóndele y dile {message_body}

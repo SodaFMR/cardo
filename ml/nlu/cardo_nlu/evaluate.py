@@ -21,6 +21,7 @@ of 3 rounds); model size; base model, licence and training data size (from ``mod
 
 import argparse
 import json
+import re
 import tempfile
 import time
 from collections import Counter
@@ -32,7 +33,7 @@ import numpy as np
 import onnxruntime as ort
 
 from cardo_nlu.example import Example
-from cardo_nlu.heldout import LANGS, load_heldout
+from cardo_nlu.heldout import LANGS, SECOND_DIR, load_heldout
 from cardo_nlu.model import Labels
 from cardo_nlu.normalize import normalize
 from cardo_nlu.tokenizer import MAX_TOKENS, TrimmedTokenizer, write_tokenizer
@@ -49,7 +50,16 @@ CONTACT_INTENTS = (
     "call.contact", "call.number", "call.last", "call.control", "message.send", "message.reply", "email.compose",
 )  # fmt: skip
 DELETE_INTENTS = ("alarm.control", "timer.control", "calendar.control", "reminder.cancel")
-RECIPIENT_SLOTS = ("contact", "phone_number")
+# The app reads these back and waits for a yes, or only opens a draft; the other risky commands run at once.
+CHECKED_INTENTS = ("call.number", "message.send", "message.reply", "email.compose", "calendar.control")
+RECIPIENT_SLOTS = {"call.number": ("phone_number",)}  # who is contacted, when it is not the usual pair
+RECIPIENT = ("contact", "phone_number")
+# Without one of these words the command moves, pauses or adds time, and nothing is lost.
+LOSS_WORDS = re.compile(
+    r"\b(cancel|delete|remove|clear|erase|get rid of|wipe|scrap|drop|stop|end|kill|off|disable|deactivate|silence|"
+    r"cancel\w*|borra\w*|bórra\w*|elimina\w*|elimína\w*|quita\w*|quíta\w*|anula\w*|anúla\w*|para|párala|páralo|parar|"
+    r"detén\w*|detener|apag\w*|apágal\w*|desactiv\w*|termina|silencia)\b"
+)
 LATENCY_TEXT = "pon una alarma para mañana a las siete y media"
 
 Slot = tuple[str, str]  # (type, normalized text)
@@ -204,17 +214,26 @@ class Result:
     @property
     def risky_error(self) -> str | None:
         """Why acting on this prediction would do harm: a risky command nobody asked for, or the right one
-        aimed at someone else. None when it would not, or when the app would ask first."""
-        if not self.confident or self.pred.intent not in CONTACT_INTENTS + DELETE_INTENTS:
+        aimed at someone or something else. None when it would not, or when the model is not sure and asks."""
+        intent = self.pred.intent
+        if not self.confident or intent not in CONTACT_INTENTS + DELETE_INTENTS:
+            return None
+        deletes = intent in DELETE_INTENTS
+        if deletes and intent != "reminder.cancel" and not LOSS_WORDS.search(self.pred.normalized):
             return None
         if not self.intent_ok:
             return "wrong command"
 
         def targets(slots: Sequence[Slot]) -> list[Slot]:
             """Who is contacted; for a deletion every slot helps to choose what goes."""
-            return [s for s in slots if s[0] in RECIPIENT_SLOTS or self.pred.intent in DELETE_INTENTS]
+            return [s for s in slots if deletes or s[0] in RECIPIENT_SLOTS.get(intent, RECIPIENT)]
 
         return None if same_slots(targets(self.pred.slots), targets(self.gold)) else "wrong target"
+
+    @property
+    def runs_at_once(self) -> bool:
+        """Whether the app carries the predicted command out without a second question."""
+        return self.pred.intent not in CHECKED_INTENTS
 
     @property
     def badness(self) -> float:
@@ -231,13 +250,17 @@ class Result:
 class Report:
     model_dir: Path
     results: dict[str, list[Result]] = field(default_factory=dict)
+    second: dict[str, list[Result]] = field(default_factory=dict)  # the second held-out set
     p50_ms: float = 0.0
     p95_ms: float = 0.0
     size_bytes: int = 0
     info: dict = field(default_factory=dict)
 
     def metrics(self, lang: str) -> dict[str, float]:
-        rs = self.results[lang]
+        return self.metrics_of(self.results[lang])
+
+    @staticmethod
+    def metrics_of(rs: Sequence[Result]) -> dict[str, float]:
         n = len(rs)
         return {
             "n": n,
@@ -258,7 +281,7 @@ class Report:
 
     def risky_errors(self) -> list[Result]:
         bad = [r for r in self.all_results() if r.risky_error]
-        return sorted(bad, key=lambda r: (r.risky_error, r.example.lang, r.pred.normalized))
+        return sorted(bad, key=lambda r: (not r.runs_at_once, r.risky_error, r.example.lang, r.pred.normalized))
 
     def weakest_intents(self, k: int = 12) -> list[tuple[str, str, int, float, float]]:
         """(lang, intent, n, intent accuracy, slot exact-match), worst first."""
@@ -325,6 +348,12 @@ class Report:
                 f"| {lang} | {m['n']} | {_pct(m['intent_acc'])} | {_pct(m['slot_em'])} "
                 f"| {_pct(m['acts'])} | {_pct(m['acts_acc'])} | {_pct(m['asks'])} |"
             )
+        for lang, rs in self.second.items():
+            m = self.metrics_of(rs)
+            lines.append(
+                f"| {lang}, second set | {m['n']} | {_pct(m['intent_acc'])} | {_pct(m['slot_em'])} "
+                f"| {_pct(m['acts'])} | {_pct(m['acts_acc'])} | {_pct(m['asks'])} |"
+            )
         lines += ["", "Targets: " + ", ".join(f"{k}: {'PASS' if v else 'FAIL'}" for k, v in self.passes().items()), ""]
         lines += ["## Questions: knowledge, web search or out of scope", ""]
         lines += ["| Lang | Gold | " + " | ".join(QUESTION_INTENTS) + " | other |", "|---|---|---|---|---|---|"]
@@ -333,13 +362,24 @@ class Report:
                 cells = " | ".join(str(row[p]) for p in (*QUESTION_INTENTS, "other"))
                 lines.append(f"| {lang} | {gold} | {cells} |")
         risky = self.risky_errors()
+        at_once = sum(r.runs_at_once for r in risky)
         lines += ["", f"## Confident mistakes on commands that call, write or delete ({len(risky)})", ""]
-        lines += ["| Lang | Text | Gold | Predicted (conf) | Problem |", "|---|---|---|---|---|"]
+        lines += [
+            f"The app runs {at_once} of them at once. For the other {len(risky) - at_once} it reads the command back "
+            "and waits for a yes, or only opens a draft.",
+            "",
+            "| Lang | Text | Gold | Predicted (conf) | Problem | Runs at once |",
+            "|---|---|---|---|---|---|",
+        ]
         lines += [
             f"| {r.example.lang} | {_md(r.pred.normalized)} | {r.example.intent} {_md(_fmt_slots(r.gold))} "
-            f"| {r.pred.intent} ({r.pred.confidence:.2f}) {_md(_fmt_slots(r.pred.slots))} | {r.risky_error} |"
+            f"| {r.pred.intent} ({r.pred.confidence:.2f}) {_md(_fmt_slots(r.pred.slots))} | {r.risky_error} "
+            f"| {'yes' if r.runs_at_once else 'no'} |"
             for r in risky
         ]
+        if self.second:
+            bad = [r for rs in self.second.values() for r in rs if r.risky_error]
+            lines += ["", f"In the second set there are {len(bad)}, and the app runs {sum(r.runs_at_once for r in bad)} at once."]
         lines += ["", "## Weakest intents", "", "| Lang | Intent | n | Intent acc | Slot exact-match |"]
         lines += ["|---|---|---|---|---|"]
         lines += [f"| {g} | {i} | {n} | {_pct(a)} | {_pct(e)} |" for g, i, n, a, e in self.weakest_intents()]
@@ -378,11 +418,13 @@ def evaluate(model_dir: Path, latency: bool = True, langs: Sequence[str] = LANGS
     report = Report(model_dir, info=json.loads(info_path.read_text(encoding="utf-8")) if info_path.exists() else {})
     report.size_bytes = (model_dir / "model.onnx").stat().st_size
     nlu = OnnxNlu(model_dir)
+
+    def run(exs: Sequence[Example]) -> list[Result]:
+        return [Result(e, nlu.predict(" ".join(e.words)), gold_slots(e.words, e.tags)) for e in exs]
+
     for lang in langs:
-        exs = load_heldout(lang)
-        report.results[lang.upper()] = [
-            Result(e, nlu.predict(" ".join(e.words)), gold_slots(e.words, e.tags)) for e in exs
-        ]
+        report.results[lang.upper()] = run(load_heldout(lang))
+        report.second[lang.upper()] = run(load_heldout(lang, SECOND_DIR / f"{lang}.jsonl"))
     if latency:
         report.p50_ms, report.p95_ms = measure_latency(model_dir / "model.onnx", nlu.tok)
     return report

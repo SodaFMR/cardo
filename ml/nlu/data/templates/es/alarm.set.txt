@@ -113,3 +113,18 @@ mira a ver, hoy ha sido uno de esos días y de verdad necesito que pon una alarm
 oye pues tengo una semana muy liada y siempre se me olvidan las cosas así que pon una alarma {recurrence}
 pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que pon una alarma por favor
 oye mira estaba pensando una cosa y la verdad es que necesito que despiértame {datetime} por favor
+pon la alarma {datetime.clock}
+ponme la alarma {datetime.clock}
+ponme la alarma para {datetime.bare}
+déjame la alarma puesta para {datetime.bare}
+podrías ponerme la alarma para {datetime.bare} por favor
+puedes poner la alarma para {datetime.bare} por favor
+podrías poner una alarma para {datetime.bare}
+puedes poner la alarma para {datetime.bare}
+podrías poner la alarma para {datetime.bare}
+podrías ponerme una alarma para {datetime.bare}
+podrías ponerme la alarma para {datetime.bare}
+quieres ponerme la alarma para {datetime.bare} por favor
+quieres poner la alarma para {datetime.bare} por favor
+podrías poner una alarma para {datetime.bare} por favor
+puedes ponerme la alarma para {datetime.bare}

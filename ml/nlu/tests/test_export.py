@@ -17,7 +17,7 @@ import torch
 from cardo_nlu.catalog import find_repo_root, load_catalog
 from cardo_nlu.evaluate import OnnxNlu, read_vocab_tokenizer
 from cardo_nlu.export import INFO_FILE, export_run
-from cardo_nlu.model import Labels, NluModel, tiny_encoder_config
+from cardo_nlu.model import Labels, NluModel, starts_word, tiny_encoder_config
 from cardo_nlu.normalize import normalize
 from cardo_nlu.tokenizer import MAX_TOKENS, SPECIALS, write_tokenizer
 from cardo_nlu.train import save_run
@@ -37,7 +37,7 @@ def tiny_export(tmp_path_factory) -> tuple[Path, Path, NluModel]:
     pieces += [("▁hola", -2.0), ("▁pon", -2.0), ("▁alarma", -2.0)]
     tok = write_tokenizer(pieces, list(range(len(pieces))), root / "tok-src")
     torch.manual_seed(0)
-    model = NluModel(tiny_encoder_config(vocab_size=len(tok)), labels).eval()
+    model = NluModel(tiny_encoder_config(vocab_size=len(tok)), labels, starts_word(tok.pieces)).eval()
     run = root / "run-tiny"
     save_run(run, model, labels, tok, {"base": "tiny-random", "licence": "n/a", "layers": 2, "train_examples": 0})
     data = root / "data"
@@ -189,16 +189,22 @@ def test_risky_errors_are_confident_wrong_commands_or_targets() -> None:
         _result("para", "cardo.cancel", "media.control"),  # wrong, but harmless
         _result("llama a ana", "call.contact", "call.contact", gold_slots=[ana], pred_slots=[eva]),
         _result("llama a eva", "call.contact", "call.contact", gold_slots=[eva], pred_slots=[eva]),
+        _result("borra mi suscripción", "out_of_scope", "calendar.control"),
+        _result("añade una hora", "calendar.create", "calendar.control"),  # nothing is lost
+        _result("llama al 5", "call.number", "call.number", gold_slots=[("phone_number", "5")],
+                pred_slots=[("phone_number", "5"), ana]),
     ]
     report = Report(Path("x"), results={"ES": rows})
-    assert [(r.pred.normalized, r.risky_error) for r in report.risky_errors()] == [
-        ("vale", "wrong command"),
-        ("llama a ana", "wrong target"),
+    assert [(r.pred.normalized, r.risky_error, r.runs_at_once) for r in report.risky_errors()] == [
+        ("vale", "wrong command", True),
+        ("llama a ana", "wrong target", True),
+        ("borra mi suscripción", "wrong command", False),
     ]
     assert not report.passes()["no confident mistake on risky commands"]
     md = report.markdown()
-    assert "call, write or delete (2)" in md
-    assert report.metrics("ES")["asks"] == 0.2
+    assert "call, write or delete (3)" in md
+    assert "runs 2 of them at once" in md
+    assert report.metrics("ES")["asks"] == 0.125
 
 
 def test_question_confusion_counts_other_intents_together() -> None:

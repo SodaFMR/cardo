@@ -73,3 +73,18 @@ hay una alarma para mañana
 ¿está puesto el despertador para mañana?
 ¿a qué hora está el despertador?
 ¿sonará la alarma de las 5:30?
+estaba mi alarma activada
+está la alarma activada para por la mañana
+está la alarma puesta ahora
+estaba la alarma puesta para mañana
+estaba mi alarma puesta
+estaba la alarma puesta para por la mañana
+está mi alarma lista
+está mi alarma lista ahora
+estaba la alarma activada para mañana
+está la alarma lista ahora
+estaba la alarma lista ahora
+está mi alarma lista para mañana
+está mi alarma lista para por la mañana
+está la alarma lista para por la mañana
+está mi alarma puesta para mañana

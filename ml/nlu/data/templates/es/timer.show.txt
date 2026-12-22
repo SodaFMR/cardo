@@ -166,3 +166,24 @@ oye cuánto falta al temporizador
 oye cuánto queda al temporizador de {label.noun}
 eh cuánto queda en el temporizador
 cuánto queda en el timer
+cuánto le queda
+qué tiempo falta
+cuánto tiempo le queda a la cuenta atrás
+cuánto falta a la cuenta atrás
+cuánto falta al temporizador
+qué tiempo le queda a la cuenta atrás
+qué tiempo falta a la cuenta atrás
+qué tiempo queda al temporizador
+cuánto tiempo le queda
+qué tiempo queda en el temporizador
+qué tiempo le queda al temporizador
+cuánto tiempo queda a la cuenta atrás
+cómo va la cuenta atrás ahora
+mira la cuenta atrás ahora
+mira el temporizador ahora
+mira el temporizador ya
+cómo va el temporizador ya
+cómo va la cuenta atrás ya
+por dónde va la cuenta atrás ya
+cómo va el temporizador ahora
+cuánto le falta al de {label.noun}

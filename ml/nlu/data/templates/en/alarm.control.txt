@@ -110,14 +110,12 @@ switch the alarm to {new_datetime.bare}
 push the alarm to {new_datetime.bare}
 reschedule the alarm to {new_datetime.bare}
 switch my alarm to {new_datetime.bare}
-set the alarm to {new_datetime.bare}
 push my alarm to {new_datetime.bare}
 shift my alarm to {new_datetime.bare}
 change the alarm to {new_datetime.bare}
 move the alarm to {new_datetime.bare}
 shift the alarm to {new_datetime.bare}
 change my alarm to {new_datetime.bare}
-set my alarm to {new_datetime.bare}
 change the {datetime.alarm} alarm to {new_datetime.bare}
 shift the {datetime.alarm} alarm to {new_datetime.bare}
 shift my {datetime.alarm} alarm to {new_datetime.bare}
