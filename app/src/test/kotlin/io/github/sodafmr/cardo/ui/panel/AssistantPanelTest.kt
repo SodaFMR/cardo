@@ -3,6 +3,8 @@ package io.github.sodafmr.cardo.ui.panel
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -30,6 +32,7 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.height
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.sodafmr.cardo.ai.PanelExtra
 import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.ui.panel.cards.LocalPanelClock
 import io.github.sodafmr.cardo.brain.schema.Card
@@ -58,6 +61,7 @@ class AssistantPanelTest {
     private val typed = mutableListOf<String>()
     private var dismissed = 0
     private var undone = 0
+    private var interrupted = 0
     private val felt = mutableListOf<HapticFeedbackType>()
     private var shown by mutableStateOf(PanelUiState(PanelPhase.Hidden))
 
@@ -78,6 +82,7 @@ class AssistantPanelTest {
                         onTyped = { typed += it },
                         onDismiss = { dismissed++ },
                         onUndo = { undone++ },
+                        onBloomTap = { interrupted++ },
                         flowerFrame = ::frameFor,
                     )
                 }
@@ -237,6 +242,24 @@ class AssistantPanelTest {
     fun tappingTheBloomDoesNotDismiss() {
         setPanel(result("Timer"))
         rule.onNodeWithTag(PanelTags.FLOWER).performClick()
+        assertEquals(0, dismissed)
+    }
+
+    @Test
+    fun tappingTheBloomStopsAnAnswerThatIsStillBeingWritten() {
+        setPanel(PanelUiState(PanelPhase.Thinking, "Why is the sky blue"))
+        rule.onNodeWithTag(PanelTags.FLOWER).performClick()
+        assertEquals(0, interrupted)
+        val answer = object : PanelExtra {
+            override val lang = Lang.EN
+            override val waits = false
+
+            @Composable
+            override fun Content(modifier: Modifier) = Text("Sunlight has every", modifier)
+        }
+        moveTo(PanelUiState(PanelPhase.Thinking, "Why is the sky blue", extra = answer))
+        rule.onNodeWithTag(PanelTags.FLOWER).performClick()
+        assertEquals(1, interrupted)
         assertEquals(0, dismissed)
     }
 

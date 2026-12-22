@@ -225,10 +225,7 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
 
     /** A tap on the bloom: Cardo stops talking and listens. */
     fun interrupt() {
-        val now = state.value
-        if (now.phase in setOf(PanelPhase.Speaking, PanelPhase.Result, PanelPhase.Error) || (now.phase == PanelPhase.Thinking && now.extra != null)) {
-            step { talk(null) }
-        }
+        if (state.value.canInterrupt) step { talk(null) }
     }
 
     /** The user is done with Cardo, or the system took the panel away. */

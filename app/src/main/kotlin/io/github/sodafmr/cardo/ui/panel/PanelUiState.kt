@@ -59,7 +59,10 @@ data class PanelUiState(
     val canUndo: Boolean = false,
     val haptics: Boolean = true,
     val extra: PanelExtra? = null,
-)
+) {
+    /** A tap on the bloom stops what Cardo or the user's own AI says or writes, and Cardo listens. */
+    val canInterrupt get() = phase in setOf(PanelPhase.Speaking, PanelPhase.Result, PanelPhase.Error) || (phase == PanelPhase.Thinking && extra != null)
+}
 
 /** Test tags for the parts of the panel that tests find by structure rather than by text. */
 object PanelTags {

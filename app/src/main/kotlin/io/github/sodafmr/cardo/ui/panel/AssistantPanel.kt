@@ -220,7 +220,7 @@ internal fun AssistantPanelContent(
                 // A tap where the bloom floats is never a tap "outside". While Cardo listens or works it does nothing.
                 .pointerInput(Unit) { detectTapGestures { } }
                 .clickable(
-                    enabled = state.phase in setOf(PanelPhase.Speaking, PanelPhase.Result, PanelPhase.Error) && !typing,
+                    enabled = state.canInterrupt && !typing,
                     interactionSource = null,
                     indication = null,
                     onClickLabel = stringResource(R.string.panel_talk),
