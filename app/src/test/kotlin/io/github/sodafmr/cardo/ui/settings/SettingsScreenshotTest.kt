@@ -1,145 +1,137 @@
 package io.github.sodafmr.cardo.ui.settings
 
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.test.isDialog
-import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextReplacement
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.github.takahirom.roborazzi.captureRoboImage
+import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.brain.schema.CardoPermission
+import io.github.sodafmr.cardo.net.NetMode
 import io.github.sodafmr.cardo.settings.CardoPrefs
-import io.github.sodafmr.cardo.settings.ListeningMode
-import io.github.sodafmr.cardo.settings.SensitivityPref
+import io.github.sodafmr.cardo.testing.Devices
+import io.github.sodafmr.cardo.testing.RecordingSettings
 import io.github.sodafmr.cardo.testing.ScreenSamples
-import io.github.sodafmr.cardo.testing.screenshotPath
-import io.github.sodafmr.cardo.ui.home.HOME_ES
-import io.github.sodafmr.cardo.ui.home.HOME_PHONE
-import io.github.sodafmr.cardo.ui.theme.CardoTheme
-import io.github.sodafmr.cardo.ui.theme.LocalReducedMotion
+import io.github.sodafmr.cardo.testing.record
+import io.github.sodafmr.cardo.testing.SheetFrame
+import io.github.sodafmr.cardo.testing.themed
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 
 /**
- * Goldens of Settings on a 411 × 891 dp phone. The screen scrolls, so each variant shows a stretch of it:
- * - top (wake word, language), voice, lock screen, messages and calendar, privacy and about;
- * - English and Spanish, light and dark;
- * - the dialogs (listening mode, clear data);
- * - Review Focus 2: font scale 2.0, where the Spanish lock-screen options stack instead of cutting a word.
+ * Goldens of Settings: the list and every page on a phone in English (light) and Spanish (dark), the pages of a phone
+ * where nothing is set up yet, the app without internet, the dialogs, the sheet a place is typed in, the two panes of a tablet and an open foldable,
+ * landscape, and 200 % text.
  */
 @RunWith(AndroidJUnit4::class)
-@Config(qualifiers = HOME_PHONE)
+@Config(qualifiers = Devices.PHONE)
 class SettingsScreenshotTest {
-    @get:Rule
-    val rule = createComposeRule()
+    @get:Rule val rule = createComposeRule()
 
-    private val en = CardoPrefs(primaryLang = Lang.EN)
-    private val es = CardoPrefs(primaryLang = Lang.ES)
+    private var page by mutableStateOf<SettingsPage?>(null)
 
-    // --- top: wake word and language ------------------------------------------------------------------
+    private fun full(lang: Lang) = SettingsUiState(
+        prefs = CardoPrefs(
+            lang = lang, voiceEn = "en-us-2", voiceEs = "es-es-2", calendarId = 2, readMessages = true, historyEnabled = true,
+            homeCity = "A Coruña", homeAddress = "Rúa Real 12, A Coruña", musicApp = "org.example.player",
+        ),
+        mode = NetMode.ONLINE_ANSWERS,
+        voiceAvailable = true,
+        voiceEnrolled = true,
+        voices = ScreenSamples.voices.getValue(lang.name.lowercase()),
+        calendars = ScreenSamples.calendars,
+        musicApps = listOf(AppOption("org.example.player", "Auxio"), AppOption("org.example.other", "Poweramp")),
+        permissions = ScreenSamples.permissions(),
+    )
 
-    @Test fun topEnLight() = shot("top_en_light", en)
-    @Test fun topEnDark() = shot("top_en_dark", en, dark = true)
-    @Config(qualifiers = HOME_ES) @Test fun topEsLight() = shot("top_es_light", es)
-    @Config(qualifiers = HOME_ES) @Test fun topEsDark() = shot("top_es_dark", es, dark = true)
+    private fun bare(lang: Lang) = SettingsUiState(CardoPrefs(lang = lang), voiceAvailable = true, permissions = ScreenSamples.permissions(CardoPermission.CALENDAR, CardoPermission.NOTIFICATION_ACCESS))
 
-    // --- voice ----------------------------------------------------------------------------------------
-
-    @Test fun voiceEnLight() = shot("voice_en_light", en.copy(voiceEn = "en-gb-1", speechRate = 1.2f), scrollTo = SettingsTags.FEEDBACK)
-    @Config(qualifiers = HOME_ES) @Test fun voiceEsDark() =
-        shot("voice_es_dark", es.copy(voiceEs = "es-mx-1", speechRate = 0.8f), dark = true, scrollTo = SettingsTags.FEEDBACK)
-
-    // --- lock screen ----------------------------------------------------------------------------------
-
-    @Test fun lockEnLight() = shot("lock_en_light", en, scrollTo = "settings_lock_apps")
-    @Test fun lockEnDark() = shot("lock_en_dark", en, dark = true, scrollTo = "settings_lock_apps")
-    @Config(qualifiers = HOME_ES) @Test fun lockEsLight() = shot("lock_es_light", es, scrollTo = "settings_lock_apps")
-    @Config(qualifiers = HOME_ES) @Test fun lockEsDark() = shot("lock_es_dark", es, dark = true, scrollTo = "settings_lock_apps")
-
-    // --- messages and calendar ------------------------------------------------------------------------
-
-    @Test fun messagesMissingEnLight() =
-        shot("messages_missing_en_light", en, permissions = emptyMap(), scrollTo = "settings_calendar_access")
-    @Config(qualifiers = HOME_ES) @Test fun messagesMissingEsDark() =
-        shot("messages_missing_es_dark", es, dark = true, permissions = emptyMap(), scrollTo = "settings_calendar_access")
-    @Test fun messagesGrantedEnDark() =
-        shot("messages_granted_en_dark", en.copy(readMessages = true, calendarId = 2), dark = true, scrollTo = SettingsTags.EARCONS)
-    @Config(qualifiers = HOME_ES) @Test fun messagesGrantedEsLight() =
-        shot("messages_granted_es_light", es.copy(readMessages = true, calendarId = 3), scrollTo = SettingsTags.EARCONS)
-
-    // --- privacy and about ----------------------------------------------------------------------------
-
-    @Test fun bottomEnLight() = shot("bottom_en_light", en, scrollTo = SettingsTags.LICENSES)
-    @Test fun bottomEnDark() = shot("bottom_en_dark", en.copy(historyEnabled = true), dark = true, scrollTo = SettingsTags.LICENSES)
-    @Config(qualifiers = HOME_ES) @Test fun bottomEsLight() = shot("bottom_es_light", es, scrollTo = SettingsTags.LICENSES)
-    @Config(qualifiers = HOME_ES) @Test fun bottomEsDark() = shot("bottom_es_dark", es, dark = true, scrollTo = SettingsTags.LICENSES)
-
-    // --- dialogs --------------------------------------------------------------------------------------
-
-    @Test fun modeDialogEnLight() =
-        shot("mode_dialog_en_light", en.copy(listeningMode = ListeningMode.CHARGING_ONLY), open = SettingsTags.LISTENING_MODE, dialog = true)
-    @Config(qualifiers = HOME_ES) @Test fun modeDialogEsDark() =
-        shot("mode_dialog_es_dark", es, dark = true, open = SettingsTags.LISTENING_MODE, dialog = true)
-    @Test fun clearDialogEnLight() = shot("clear_dialog_en_light", en, open = SettingsTags.CLEAR_DATA, dialog = true)
-    @Config(qualifiers = HOME_ES) @Test fun clearDialogEsDark() = shot("clear_dialog_es_dark", es, dark = true, open = SettingsTags.CLEAR_DATA, dialog = true)
-
-    // --- sensitivity high, reduced motion -------------------------------------------------------------
-
-    @Test fun topHighSensitivityEnLight() = shot("top_high_en_light", en.copy(sensitivity = SensitivityPref.HIGH, listeningMode = ListeningMode.OFF), reduced = true)
-
-    // --- Review Focus 2: font scale 2.0 ---------------------------------------------------------------
-
-    @Config(qualifiers = HOME_PHONE, fontScale = 2f) @Test fun font200TopEn() = shot("font200_top_en", en)
-    @Config(qualifiers = HOME_ES, fontScale = 2f) @Test fun font200TopEs() = shot("font200_top_es", es, dark = true)
-    @Config(qualifiers = HOME_ES, fontScale = 2f) @Test fun font200LockEs() = shot("font200_lock_es", es, scrollTo = "settings_lock_messages")
-    @Config(qualifiers = HOME_PHONE, fontScale = 2f) @Test fun font200LockEn() = shot("font200_lock_en", en, dark = true, scrollTo = "settings_lock_messages")
-    @Config(qualifiers = HOME_ES, fontScale = 2f) @Test fun font200BottomEs() = shot("font200_bottom_es", es, scrollTo = SettingsTags.LICENSES)
-    @Config(qualifiers = HOME_PHONE, fontScale = 2f) @Test fun font200MessagesEn() =
-        shot("font200_messages_en", en, permissions = emptyMap(), scrollTo = "settings_calendar_access")
-
-    private fun shot(
-        variant: String,
-        prefs: CardoPrefs,
-        dark: Boolean = false,
-        reduced: Boolean = false,
-        permissions: Map<CardoPermission, Boolean> = mapOf(CardoPermission.NOTIFICATION_ACCESS to true, CardoPermission.CALENDAR to true),
-        scrollTo: String? = null,
-        open: String? = null,
-        dialog: Boolean = false,
-    ) {
-        rule.setContent {
-            CardoTheme(darkTheme = dark) {
-                CompositionLocalProvider(LocalReducedMotion provides reduced) {
-                    SettingsScreen(
-                        prefs = prefs,
-                        voices = ScreenSamples.voices,
-                        calendars = ScreenSamples.calendars,
-                        permissionStatus = permissions,
-                        onUpdate = {},
-                        onTestWake = {},
-                        onGrant = {},
-                        onClearData = {},
-                        onOpen = {},
-                        onBack = {},
-                    )
-                }
-            }
-        }
-        rule.mainClock.advanceTimeBy(1_000)
-        if (scrollTo != null) rule.onNodeWithTag(scrollTo).performScrollTo()
-        if (open != null) {
-            rule.onNodeWithTag(open).performScrollTo().performClick()
-            rule.mainClock.advanceTimeBy(1_000)
-        }
-        rule.waitForIdle()
-        val path = screenshotPath("settings", "Settings", variant)
-        // A dialog lives in its own window: capture that one.
-        val node = if (dialog) rule.onNode(isDialog()) else rule.onRoot()
-        node.captureRoboImage(path)
+    private fun show(state: SettingsUiState, first: SettingsPage?, dark: Boolean) {
+        page = first
+        rule.themed(dark) { SettingsScreen(state, RecordingSettings(state.prefs), page, { page = it }, {}) }
     }
+
+    /** Records the list and then [pages], one after another in one window. */
+    private fun pages(variant: String, state: SettingsUiState, dark: Boolean = false, list: Boolean = true, pages: List<SettingsPage> = SettingsPage.entries) {
+        show(state, if (list) null else pages.first(), dark)
+        if (list) rule.record("settings", "List", variant)
+        for (target in pages) {
+            page = target
+            rule.record("settings", target.name.lowercase().replaceFirstChar(Char::uppercase), variant)
+        }
+    }
+
+    private fun dialog(variant: String, state: SettingsUiState, on: SettingsPage, tag: String, dark: Boolean = false) {
+        show(state, on, dark)
+        rule.onNodeWithTag(tag).performScrollTo().performClick()
+        rule.record("settings", "Dialog", variant, dialog = true)
+    }
+
+    /** The sheet a place is typed in, with [value] stored and [type] typed over it. */
+    private fun textSheet(variant: String, title: Int, value: String?, dark: Boolean = false, type: String? = null) {
+        rule.themed(dark) { SheetFrame { TextEditorContent(stringResource(title), value, {}) } }
+        if (type != null) rule.onNodeWithTag(TextSheetTags.FIELD).performTextReplacement(type)
+        rule.record("settings", "TextSheet", variant)
+    }
+
+    private val unset = listOf(SettingsPage.MY_VOICE, SettingsPage.MODE, SettingsPage.PLACES, SettingsPage.SERVICES, SettingsPage.MESSAGES)
+
+    @Test fun enLight() = pages("en_light", full(Lang.EN))
+
+    @Config(qualifiers = Devices.PHONE_ES) @Test fun esDark() = pages("es_dark", full(Lang.ES), dark = true)
+
+    @Test fun bareEnDark() = pages("bare_en_dark", bare(Lang.EN), dark = true, pages = unset)
+
+    @Config(qualifiers = Devices.PHONE_ES) @Test fun bareEsLight() = pages("bare_es_light", bare(Lang.ES), pages = unset)
+
+    @Test fun offlineAppEnLight() = pages("offline_app_en_light", full(Lang.EN).copy(modes = setOf(NetMode.OFFLINE), mode = null), pages = listOf(SettingsPage.MODE))
+
+    @Config(qualifiers = Devices.PHONE_ES) @Test fun offlineAppEsDark() =
+        pages("offline_app_es_dark", full(Lang.ES).copy(modes = setOf(NetMode.OFFLINE), mode = null), dark = true, pages = listOf(SettingsPage.MODE))
+
+    @Test fun yourAiEnLight() = pages("your_ai_en_light", full(Lang.EN).copy(modes = NetMode.entries.toSet(), mode = NetMode.YOUR_AI), list = false, pages = listOf(SettingsPage.MODE))
+
+    @Test fun languageDialog() = dialog("language_en_to_es_light", full(Lang.EN), SettingsPage.LANGUAGE, SettingsTags.language(Lang.ES))
+
+    @Config(qualifiers = Devices.PHONE_ES) @Test fun languageDialogEs() = dialog("language_es_to_en_dark", full(Lang.ES), SettingsPage.LANGUAGE, SettingsTags.language(Lang.EN), dark = true)
+
+    @Test fun listeningDialog() = dialog("listening_en_light", full(Lang.EN), SettingsPage.WAKE, SettingsTags.LISTENING_MODE)
+
+    @Config(qualifiers = Devices.PHONE_ES) @Test fun deleteVoiceDialogEs() = dialog("delete_voice_es_dark", full(Lang.ES), SettingsPage.MY_VOICE, SettingsTags.VOICE_DELETE, dark = true)
+
+    @Test fun placeSheet() = textSheet("place_en_light", R.string.settings_home_address, "Rúa Real 12, A Coruña")
+
+    @Config(qualifiers = Devices.PHONE_ES) @Test fun placeTooLongSheetEs() = textSheet("place_too_long_es_dark", R.string.settings_home_city, null, dark = true, type = "Calle ".repeat(25))
+
+    @Config(qualifiers = Devices.TABLET) @Test fun placeSheetTablet() = textSheet("place_tablet_en_dark", R.string.settings_work_address, null, dark = true)
+
+    @Config(qualifiers = Devices.PHONE_ES, fontScale = 2f) @Test fun placeSheetFont200Es() = textSheet("place_font200_es_light", R.string.settings_home_address, "Rúa Real 12, A Coruña")
+
+    @Test fun searchEngineDialog() = dialog("search_engine_en_dark", full(Lang.EN), SettingsPage.SERVICES, SettingsTags.SEARCH_ENGINE, dark = true)
+
+    @Config(qualifiers = Devices.PHONE_ES) @Test fun clearDialogEs() = dialog("clear_es_light", full(Lang.ES), SettingsPage.DATA, SettingsTags.CLEAR_DATA)
+
+    @Config(qualifiers = Devices.TABLET) @Test fun tabletEnLight() =
+        pages("tablet_en_light", full(Lang.EN), pages = listOf(SettingsPage.WAKE, SettingsPage.MODE, SettingsPage.LOCK))
+
+    @Config(qualifiers = Devices.TABLET_ES) @Test fun tabletEsDark() =
+        pages("tablet_es_dark", full(Lang.ES), dark = true, pages = listOf(SettingsPage.MY_VOICE, SettingsPage.SPEECH, SettingsPage.PLACES))
+
+    @Config(qualifiers = Devices.FOLDABLE) @Test fun foldableEnDark() = pages("foldable_en_dark", full(Lang.EN), dark = true, pages = listOf(SettingsPage.MODE))
+
+    @Config(qualifiers = Devices.LANDSCAPE_ES) @Test fun landscapeEsLight() = pages("landscape_es_light", full(Lang.ES), pages = listOf(SettingsPage.WAKE, SettingsPage.SERVICES))
+
+    @Config(qualifiers = Devices.PHONE, fontScale = 2f) @Test fun font200En() =
+        pages("font200_en_light", full(Lang.EN), pages = listOf(SettingsPage.LANGUAGE, SettingsPage.WAKE, SettingsPage.SPEECH, SettingsPage.LOCK))
+
+    @Config(qualifiers = Devices.PHONE_ES, fontScale = 2f) @Test fun font200Es() =
+        pages("font200_es_dark", full(Lang.ES), dark = true, pages = listOf(SettingsPage.MY_VOICE, SettingsPage.MODE, SettingsPage.MESSAGES))
 }

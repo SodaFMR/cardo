@@ -14,6 +14,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
@@ -48,9 +51,10 @@ import java.time.LocalTime
  *
  * - every [PanelPhase], with the flower pinned to a representative frame of its state;
  * - every card type, in English and Spanish, with Cardo's reply and its action buttons;
- * - Review Focus 1: a 40-word transcript, a 300-character message, 12 events, a long Spanish choice list;
- * - Review Focus 2: font scale 2.0;
- * - a phone on its side, an unfolded foldable and a tablet.
+ * - a 40-word transcript, a 300-character message, 12 events, a long Spanish choice list;
+ * - font scale 2.0;
+ * - a phone on its side, an unfolded foldable, a tablet and a very narrow window;
+ * - the panel over a dark app, an answer that can be taken back, and an answer half way in.
  */
 @RunWith(AndroidJUnit4::class)
 @Config(qualifiers = PHONE)
@@ -116,6 +120,12 @@ class AssistantPanelScreenshotTest {
     @Test fun infoEn() = card("Info", Lang.EN)
     @Test fun handoffEn() = card("Handoff", Lang.EN)
     @Test fun choicesEn() = card("Choices", Lang.EN)
+    @Test fun timersEn() = card("Timers", Lang.EN)
+    @Test fun alarmsEn() = card("Alarms", Lang.EN)
+    @Test fun weatherEn() = card("Weather", Lang.EN)
+    @Test fun factEn() = card("Fact", Lang.EN)
+    @Test fun currencyEn() = card("Currency", Lang.EN)
+    @Test fun playingEn() = card("Playing", Lang.EN)
 
     @Config(qualifiers = "es-rES-$PHONE") @Test fun timerEs() = card("Timer", Lang.ES)
     @Config(qualifiers = "es-rES-$PHONE") @Test fun alarmEs() = card("Alarm", Lang.ES)
@@ -131,6 +141,12 @@ class AssistantPanelScreenshotTest {
     @Config(qualifiers = "es-rES-$PHONE") @Test fun infoEs() = card("Info", Lang.ES)
     @Config(qualifiers = "es-rES-$PHONE") @Test fun handoffEs() = card("Handoff", Lang.ES)
     @Config(qualifiers = "es-rES-$PHONE") @Test fun choicesEs() = card("Choices", Lang.ES)
+    @Config(qualifiers = "es-rES-$PHONE") @Test fun timersEs() = card("Timers", Lang.ES)
+    @Config(qualifiers = "es-rES-$PHONE") @Test fun alarmsEs() = card("Alarms", Lang.ES)
+    @Config(qualifiers = "es-rES-$PHONE") @Test fun weatherEs() = card("Weather", Lang.ES)
+    @Config(qualifiers = "es-rES-$PHONE") @Test fun factEs() = card("Fact", Lang.ES)
+    @Config(qualifiers = "es-rES-$PHONE") @Test fun currencyEs() = card("Currency", Lang.ES)
+    @Config(qualifiers = "es-rES-$PHONE") @Test fun playingEs() = card("Playing", Lang.ES)
 
     /** A one-off alarm on a given date, labelled. */
     @Test
@@ -165,7 +181,7 @@ class AssistantPanelScreenshotTest {
         "Events", "empty",
     )
 
-    // --- Review Focus 1: long content --------------------------------------------------------------
+    // --- long content -------------------------------------------------------------------------------
 
     @Test
     fun longTranscript() = phase(
@@ -224,7 +240,7 @@ class AssistantPanelScreenshotTest {
         "Reminder", "long_es",
     )
 
-    // --- Review Focus 2: font scale 2.0 ------------------------------------------------------------
+    // --- font scale 2.0 -----------------------------------------------------------------------------
 
     @Config(qualifiers = PHONE, fontScale = 2f)
     @Test
@@ -257,6 +273,46 @@ class AssistantPanelScreenshotTest {
     @Test
     fun tablet() = card("Events", Lang.EN, "tablet")
 
+    @Config(qualifiers = "w280dp-h653dp-xhdpi")
+    @Test
+    fun narrow() = card("Message", Lang.EN, "narrow")
+
+    // --- over a dark app, undo, arriving ------------------------------------------------------------
+
+    @Test
+    fun overADarkApp() {
+        val sample = PanelSamples.samples(Lang.EN).getValue("Weather")
+        setPanel(PanelUiState(PanelPhase.Result, sample.transcript, PanelSamples.response(Lang.EN, sample)), darkApp = true)
+        capture("Panel", "over_dark")
+    }
+
+    @Test
+    fun listeningOverADarkApp() {
+        setPanel(PanelUiState(PanelPhase.Listening), darkApp = true)
+        capture("Panel", "listening_over_dark")
+    }
+
+    @Config(qualifiers = "es-rES-$PHONE")
+    @Test
+    fun undo() {
+        val sample = PanelSamples.samples(Lang.ES).getValue("Note")
+        phase(PanelUiState(PanelPhase.Result, sample.transcript, PanelSamples.response(Lang.ES, sample), canUndo = true), "undo_es")
+    }
+
+    /** A fifth of a second after the answer came: the reply is being said, the card is on its way, the buttons are not there yet. */
+    @Test
+    fun arriving() {
+        val sample = PanelSamples.samples(Lang.EN).getValue("Message")
+        var state by mutableStateOf(PanelUiState(PanelPhase.Thinking, sample.transcript))
+        show { state }
+        rule.mainClock.advanceTimeBy(1_000)
+        rule.mainClock.autoAdvance = false
+        rule.runOnIdle { state = PanelUiState(PanelPhase.Result, sample.transcript, PanelSamples.response(Lang.EN, sample)) }
+        rule.waitForIdle()
+        rule.mainClock.advanceTimeBy(200)
+        rule.onRoot().captureRoboImage(screenshotPath("panel", "Panel", "arriving"))
+    }
+
     // --- typing ------------------------------------------------------------------------------------
 
     @Test
@@ -283,13 +339,15 @@ class AssistantPanelScreenshotTest {
         capture(subject + "Card", variant)
     }
 
-    private fun setPanel(state: PanelUiState) {
+    private fun setPanel(state: PanelUiState, darkApp: Boolean = false) = show(darkApp) { state }
+
+    private fun show(darkApp: Boolean = false, state: () -> PanelUiState) {
         rule.setContent {
             CompositionLocalProvider(LocalPanelClock provides PanelSamples.clock) {
                 Box(Modifier.fillMaxSize()) {
-                    AppBehind()
+                    AppBehind(darkApp)
                     AssistantPanelContent(
-                        state = state,
+                        state = state(),
                         level = { 0.5f },
                         onUiAction = {},
                         onTyped = {},
@@ -325,14 +383,19 @@ internal fun frameFor(state: FlowerState): FlowerFrame = when (state) {
     else -> FlowerFrame(state, progress = 1f, level = 0f)
 }
 
-/** Stand-in for a bright app under the panel (the hardest case for text contrast): a light feed with images. */
+/**
+ * Stand-in for the app under the panel: a light feed with images (the hardest case for text contrast), or the same
+ * feed in a dark app.
+ */
 @Composable
-private fun AppBehind() {
+private fun AppBehind(dark: Boolean) {
+    val ink = if (dark) Color(0xFFE7E9EE) else Color(0xFF2B2F38)
+    val soft = if (dark) Color(0xFF3A3F4B) else Color(0xFFB8BECB)
     Column(
-        Modifier.fillMaxSize().background(Color(0xFFF4F5F8)).padding(horizontal = 16.dp, vertical = 40.dp),
+        Modifier.fillMaxSize().background(if (dark) Color(0xFF101114) else Color(0xFFF4F5F8)).padding(horizontal = 16.dp, vertical = 40.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Box(Modifier.fillMaxWidth().height(28.dp).clip(RoundedCornerShape(14.dp)).background(Color(0xFFDDE1E9)))
+        Box(Modifier.fillMaxWidth().height(28.dp).clip(RoundedCornerShape(14.dp)).background(if (dark) Color(0xFF23262E) else Color(0xFFDDE1E9)))
         repeat(4) { i ->
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Box(
@@ -341,9 +404,9 @@ private fun AppBehind() {
                     ),
                 )
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Box(Modifier.fillMaxWidth().height(14.dp).clip(RoundedCornerShape(7.dp)).background(Color(0xFF2B2F38)))
-                    Box(Modifier.fillMaxWidth(0.8f).height(10.dp).clip(RoundedCornerShape(5.dp)).background(Color(0xFFB8BECB)))
-                    Box(Modifier.fillMaxWidth(0.6f).height(10.dp).clip(RoundedCornerShape(5.dp)).background(Color(0xFFB8BECB)))
+                    Box(Modifier.fillMaxWidth().height(14.dp).clip(RoundedCornerShape(7.dp)).background(ink))
+                    Box(Modifier.fillMaxWidth(0.8f).height(10.dp).clip(RoundedCornerShape(5.dp)).background(soft))
+                    Box(Modifier.fillMaxWidth(0.6f).height(10.dp).clip(RoundedCornerShape(5.dp)).background(soft))
                     Spacer(Modifier.height(4.dp))
                 }
             }

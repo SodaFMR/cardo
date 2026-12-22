@@ -1,9 +1,11 @@
 package io.github.sodafmr.cardo.ui.about
 
+import io.github.sodafmr.cardo.testing.Devices
 import android.content.Context
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -14,8 +16,8 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import io.github.sodafmr.cardo.ui.home.HOME_ES
-import io.github.sodafmr.cardo.ui.home.HOME_PHONE
+import io.github.sodafmr.cardo.R
+import io.github.sodafmr.cardo.testing.text
 import io.github.sodafmr.cardo.ui.theme.CardoTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -25,7 +27,7 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 
 @RunWith(AndroidJUnit4::class)
-@Config(qualifiers = HOME_PHONE)
+@Config(qualifiers = Devices.PHONE)
 class AboutTest {
     @get:Rule
     val rule = createAndroidComposeRule<ComponentActivity>()
@@ -60,7 +62,7 @@ class AboutTest {
     }
 
     @Test
-    @Config(qualifiers = HOME_ES)
+    @Config(qualifiers = Devices.PHONE_ES)
     fun spanishAbout() {
         showAbout()
         rule.onNodeWithTag(AboutTags.VERSION).assert(hasText("Versión 0.1.0"))
@@ -69,11 +71,12 @@ class AboutTest {
 
     // --- licenses -------------------------------------------------------------------------------------
 
-    private fun showLicenses(open: Set<String> = emptySet()) {
+    private fun showLicenses(open: Set<String> = emptySet(), online: Boolean = true) {
         val context = ApplicationProvider.getApplicationContext<Context>()
         rule.setContent {
             CardoTheme(darkTheme = false) {
                 LicensesContent(
+                    online = online,
                     load = { parseLicenseIndex(context.assets.open(LICENSES_INDEX).bufferedReader().use { it.readText() }) },
                     readText = { context.assets.readLicenseText(it) },
                     onBack = { calls += "back" },
@@ -106,6 +109,29 @@ class AboutTest {
         assertTrue(context.assets.readLicenseText("figtree-OFL.txt").contains("SIL OPEN FONT LICENSE Version 1.1"))
     }
 
+    private fun credit(url: String) = rule.onNodeWithTag(LicensesTags.LIST).performScrollToNode(hasTestTag(LicensesTags.credit(url))).let { rule.onNodeWithTag(LicensesTags.credit(url)) }
+
+    @Test
+    fun everySourceOfDataIsCreditedWithItsTermsAndWhatCardoTakesFromIt() {
+        showLicenses()
+        credit("geonames.org").assertIsDisplayed().assert(hasText("GeoNames")).assert(hasText("CC BY 4.0")).assert(hasText("They come with the app", substring = true))
+        credit("open-meteo.com").assertIsDisplayed().assert(hasText("Open-Meteo")).assert(hasText("CC BY 4.0"))
+        credit("wikipedia.org").assertIsDisplayed().assert(hasText("Wikipedia")).assert(hasText("CC BY-SA 4.0"))
+        credit("wikidata.org").assertIsDisplayed().assert(hasText("Wikidata")).assert(hasText("CC0 1.0"))
+        credit("ecb.europa.eu").assertIsDisplayed().assert(hasText("European Central Bank")).assert(hasText("Free to use with the source named"))
+    }
+
+    @Test
+    fun anAppWithoutInternetPermissionCreditsOnlyTheDataItCarries() {
+        showLicenses(online = false)
+        credit("geonames.org").assertIsDisplayed()
+        for (url in listOf("open-meteo.com", "wikipedia.org", "wikidata.org", "ecb.europa.eu")) rule.onNodeWithTag(LicensesTags.credit(url)).assertDoesNotExist()
+        rule.onNodeWithText(text(R.string.credit_online_note)).assertDoesNotExist()
+        // The software is the same in both apps.
+        rule.onNodeWithTag(LicensesTags.LIST).performScrollToNode(hasTestTag(LicensesTags.entry("Figtree")))
+        rule.onNodeWithTag(LicensesTags.entry("Figtree")).assertIsDisplayed()
+    }
+
     @Test
     fun everyEntryIsListedWithItsLicenseAndTappingShowsTheFullText() {
         showLicenses()
@@ -127,6 +153,7 @@ class AboutTest {
     @Test
     fun anOpenEntryShowsCopyrightAddressAndText() {
         showLicenses(open = setOf("Figtree"))
+        rule.onNodeWithTag(LicensesTags.LIST).performScrollToNode(hasTestTag(LicensesTags.entry("Figtree")))
         rule.onNodeWithText("Copyright 2022 The Figtree Project Authors").assertIsDisplayed()
         rule.onNodeWithText("https://github.com/erikdkennedy/figtree").assertIsDisplayed()
         rule.onNodeWithTag(LicensesTags.text("Figtree")).assert(hasText("SIL OPEN FONT LICENSE", substring = true))
@@ -135,19 +162,22 @@ class AboutTest {
     @Test
     fun anUnreadableIndexShowsAnErrorInsteadOfCrashing() {
         rule.setContent {
-            CardoTheme(darkTheme = false) { LicensesContent(load = { null }, readText = { null }, onBack = {}) }
+            CardoTheme(darkTheme = false) { LicensesContent(online = false, load = { null }, readText = { null }, onBack = {}) }
         }
         rule.waitForIdle()
         rule.onNodeWithTag(LicensesTags.ERROR).assertIsDisplayed().assert(hasText("The licenses could not be read."))
+        // The credits do not depend on the file that could not be read.
+        rule.onNodeWithTag(LicensesTags.credit("geonames.org")).assertIsDisplayed()
     }
 
     @Test
-    @Config(qualifiers = HOME_ES)
+    @Config(qualifiers = Devices.PHONE_ES)
     fun spanishLicensesTitle() {
         showLicenses()
-        rule.onNodeWithText("Licencias de código abierto").assertIsDisplayed()
-        rule.onNodeWithText("Cardo se apoya en el trabajo de otros. Toca uno para leer su licencia.").assertIsDisplayed()
+        rule.onNodeWithText("Licencias y créditos").assertIsDisplayed()
+        rule.onNodeWithText("Cardo se apoya en el trabajo de otros.").assertIsDisplayed()
+        credit("ecb.europa.eu").assert(hasText("Banco Central Europeo")).assert(hasText("Uso libre si se cita la fuente"))
     }
 
-    private fun hasTestTagFor(entry: LicenseEntry) = androidx.compose.ui.test.hasTestTag(LicensesTags.entry(entry.name))
+    private fun hasTestTagFor(entry: LicenseEntry) = hasTestTag(LicensesTags.entry(entry.name))
 }

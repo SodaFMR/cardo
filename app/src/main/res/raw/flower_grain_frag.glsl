@@ -46,8 +46,9 @@ void main() {
     vec3 key = normalize(vec3(-0.38, 0.52, 0.76));
     float diffuse = clamp(dot(normalize(normal + vec3(0.0, 0.0, 0.25)), key) * 0.5 + 0.5, 0.0, 1.0);
     float occlusion = vShade.x;
-    vec3 white = mix(vec3(0.84, 0.74, 0.91), vec3(1.0, 0.985, 1.0), 0.30 * vShade.y + 0.70 * tone);
-    vec3 color = white * (0.60 + 0.52 * diffuse) * mix(0.62, 1.0, occlusion);
+    // Pale pink, never white: white specks on the magenta would read as noise.
+    vec3 pink = mix(vec3(0.80, 0.54, 0.77), vec3(0.98, 0.79, 0.90), 0.30 * vShade.y + 0.70 * tone);
+    vec3 color = pink * (0.60 + 0.52 * diffuse) * mix(0.62, 1.0, occlusion);
     color += vec3(0.30, 0.10, 0.34) * (1.0 - occlusion) * 0.30;
     color += vec3(0.20, 0.14, 0.22) * (vShade.z * uTint.w + vShade.w * 0.5);
     color = mix(color, color * vec3(0.80, 0.92, 1.0), uTint.x);

@@ -31,6 +31,7 @@ import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.brain.schema.Card
 import io.github.sodafmr.cardo.brain.schema.Choice
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
+import io.github.sodafmr.cardo.ui.theme.Space
 
 /**
  * "Which one?": numbered rows the user can tap (or say the number of). Each row shows the label and, for phone numbers,
@@ -39,11 +40,11 @@ import io.github.sodafmr.cardo.ui.icons.CardoIcons
 @Composable
 fun ChoicesCard(card: Card.Choices, onPick: (Choice) -> Unit, modifier: Modifier = Modifier) {
     val formats = rememberPanelFormats()
-    PanelCard(modifier, contentPadding = PaddingValues(top = 20.dp, bottom = 8.dp)) {
-        CardHeader(CardoIcons.Person, stringResource(R.string.card_choose), Modifier.padding(horizontal = 20.dp))
+    PanelCard(modifier, contentPadding = PaddingValues(top = Space.XL, bottom = Space.S)) {
+        CardHeader(CardoIcons.Person, stringResource(R.string.card_choose), Modifier.padding(horizontal = Space.XL))
         Column {
             card.options.forEachIndexed { i, choice ->
-                if (i > 0) Hairline(Modifier.padding(start = 66.dp, end = 20.dp))
+                if (i > 0) Hairline(Modifier.padding(start = Space.XL + NumberSize + Space.M, end = Space.XL))
                 ChoiceRow(i + 1, choice, formats) { onPick(choice) }
             }
         }
@@ -54,7 +55,7 @@ fun ChoicesCard(card: Card.Choices, onPick: (Choice) -> Unit, modifier: Modifier
 private fun ChoiceRow(number: Int, choice: Choice, formats: PanelFormats, onClick: () -> Unit) {
     // With a number label the detail is a phone number, which must not break.
     val detail = formats.joined(choice.numberLabel?.let { formats.numberLabel(it) }, choice.detail?.let { if (choice.numberLabel != null) unbreakable(it) else it })
-    // Spoken with commas: TalkBack reads " · " as nothing at best.
+    // Spoken as one list, with commas.
     val spoken = listOfNotNull(choice.label, choice.numberLabel?.let { formats.numberLabel(it) }, choice.detail).joinToString(", ")
     val description = stringResource(R.string.card_option_description, number, spoken)
     Row(
@@ -67,16 +68,16 @@ private fun ChoiceRow(number: Int, choice: Choice, formats: PanelFormats, onClic
                 role = Role.Button
                 onClick { onClick(); true }
             }
-            .padding(horizontal = 20.dp, vertical = 10.dp),
+            .padding(horizontal = Space.XL, vertical = Space.M),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
-            Modifier.sizeIn(minWidth = 32.dp, minHeight = 32.dp).clip(CircleShape).background(PanelPalette.AccentContainer),
+            Modifier.sizeIn(minWidth = NumberSize, minHeight = NumberSize).clip(CircleShape).background(PanelPalette.AccentContainer),
             contentAlignment = Alignment.Center,
         ) {
             Text(number.toString(), style = PanelType.Label, color = PanelPalette.Accent)
         }
-        Spacer(Modifier.width(14.dp))
+        Spacer(Modifier.width(Space.M))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(choice.label, style = PanelType.TitleSmall, color = PanelPalette.Text, maxLines = 2, overflow = TextOverflow.Ellipsis)
             if (detail.isNotEmpty()) {
@@ -85,3 +86,6 @@ private fun ChoiceRow(number: Int, choice: Choice, formats: PanelFormats, onClic
         }
     }
 }
+
+/** The round number in front of a choice. */
+private val NumberSize = 32.dp

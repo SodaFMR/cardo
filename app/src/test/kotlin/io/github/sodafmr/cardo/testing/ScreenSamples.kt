@@ -1,14 +1,20 @@
 package io.github.sodafmr.cardo.testing
 
+import io.github.sodafmr.cardo.actions.clock.AlarmRow
+import io.github.sodafmr.cardo.actions.clock.ClockBoard
+import io.github.sodafmr.cardo.brain.Lang
+import io.github.sodafmr.cardo.brain.schema.AlarmItem
 import io.github.sodafmr.cardo.brain.schema.CardoPermission
 import io.github.sodafmr.cardo.brain.schema.Recurrence
 import io.github.sodafmr.cardo.brain.schema.ReminderItem
+import io.github.sodafmr.cardo.brain.schema.TimerItem
 import io.github.sodafmr.cardo.ui.notes.NoteUi
 import io.github.sodafmr.cardo.ui.panel.PanelSamples
 import io.github.sodafmr.cardo.ui.settings.CalendarOption
 import io.github.sodafmr.cardo.ui.settings.VoiceOption
 import java.time.DayOfWeek
 import java.time.Duration
+import java.time.LocalTime
 
 /** Content for the app-screen tests and goldens: reminders, notes, voices and calendars around Tuesday 3 November 2026. */
 internal object ScreenSamples {
@@ -41,7 +47,7 @@ internal object ScreenSamples {
         ReminderItem(7, "Reunión diaria con el equipo", at(12, 9, 30), weekdays),
     )
 
-    /** A 200-character reminder and a daily repeat: the long end of Review Focus 1. */
+    /** A 200-character reminder and a daily repeat: the long end of what a row has to hold. */
     val longReminder = ReminderItem(
         8,
         "Ask the landlord about the broken heating in the second bedroom, the leaking tap in the kitchen and when the new washing machine will finally be delivered to the building",
@@ -79,7 +85,27 @@ internal object ScreenSamples {
         "es" to listOf(VoiceOption("es-es-1", "Español (España), voz 1"), VoiceOption("es-es-2", "Español (España), voz 2"), VoiceOption("es-mx-1", "Español (México), voz 1")),
     )
 
-    val calendars = listOf(CalendarOption(1, "Personal"), CalendarOption(2, "Work"), CalendarOption(3, "Family · family@example.com"))
+    val calendars = listOf(CalendarOption(1, "Personal"), CalendarOption(2, "Work"), CalendarOption(3, "Family"))
+
+    /**
+     * Two timers, one running with a name and one paused, and three alarms: one for working days, one switched off
+     * and one that rings once this afternoon.
+     */
+    fun board(lang: Lang): ClockBoard {
+        val es = lang == Lang.ES
+        val weekend = Recurrence(setOf(DayOfWeek.SATURDAY, DayOfWeek.SUNDAY))
+        return ClockBoard(
+            alarms = listOf(
+                AlarmRow(AlarmItem(1, LocalTime.of(7, 0), null, weekdays, if (es) "Trabajo" else "Work", true), at(1, 7, 0)),
+                AlarmRow(AlarmItem(2, LocalTime.of(9, 30), null, weekend, null, false), null),
+                AlarmRow(AlarmItem(3, LocalTime.of(16, 45), null, once, if (es) "Recoger a los niños" else "Pick up the kids", true), at(0, 16, 45)),
+            ),
+            timers = listOf(
+                TimerItem(10, Duration.ofMinutes(10), Duration.ofSeconds(522), clock.instant().plusSeconds(522), "Pasta"),
+                TimerItem(11, Duration.ofMinutes(25), Duration.ofSeconds(725), null, null),
+            ),
+        )
+    }
 
     /** Every permission granted except the given ones. */
     fun permissions(vararg missing: CardoPermission): Map<CardoPermission, Boolean> =

@@ -245,6 +245,7 @@
     <string name="onboarding_done_body">Pruébalo ahora. Di:</string>
     <string name="onboarding_done_example">%1$s, pon un temporizador de diez minutos</string>
     <string name="onboarding_done_no_mic">Abre Cardo y escribe, o mantén pulsado el botón de asistente del móvil.</string>
+    <string name="onboarding_done_typed">Pon un temporizador de diez minutos</string>
     <string name="onboarding_done_finish">Empezar a usar Cardo</string>
 
     <!-- Voice step: five phrases that teach Cardo the owner’s voice -->
@@ -459,7 +460,7 @@
     <!-- Settings: about -->
     <string name="settings_about_cardo">Acerca de Cardo</string>
     <string name="settings_about_cardo_body">Versión, código abierto y créditos</string>
-    <string name="settings_licenses">Licencias de código abierto</string>
+    <string name="settings_licenses">Licencias y créditos</string>
     <string name="settings_licenses_body">Con qué está hecho Cardo</string>
 
     <!-- Reminders -->
@@ -472,7 +473,7 @@
     <string name="reminders_deleted_message">Recordatorio eliminado</string>
     <string name="reminders_empty_title">Aún no hay recordatorios</string>
     <string name="reminders_empty_body">Pídeselo a Cardo y te avisará a la hora justa.</string>
-    <string name="reminders_empty_example">«Cardo, recuérdame llamar a Álex a las 6»</string>
+    <string name="reminders_empty_example">«Oye Cardo, recuérdame llamar a Álex a las 6»</string>
 
     <!-- Notes -->
     <string name="notes_title">Notas</string>
@@ -486,22 +487,63 @@
     <string name="notes_deleted_message">Nota eliminada</string>
     <string name="notes_empty_title">Aún no hay notas</string>
     <string name="notes_empty_body">Di lo que quieres recordar y Cardo lo guarda aquí.</string>
-    <string name="notes_empty_example">«Cardo, apunta: comprar leche de avena»</string>
+    <string name="notes_empty_example">«Oye Cardo, apunta: comprar leche de avena»</string>
     <string name="notes_no_match">Ninguna nota coincide con «%1$s»</string>
+
+    <!-- Alarms and timers screen -->
+    <string name="clock_no_timers">No hay ningún temporizador en marcha.</string>
+    <string name="clock_no_alarms">Todavía no hay alarmas.</string>
+    <string name="clock_timer_start_description">Iniciar un temporizador de %1$s</string>
+    <string name="clock_timer_other">Otro</string>
+    <string name="clock_timer_new">Nuevo temporizador</string>
+    <string name="clock_timer_length">Horas y minutos</string>
+    <string name="clock_timer_start">Iniciar</string>
+    <string name="clock_timer_empty">Pon una duración mayor que cero.</string>
+    <string name="clock_timer_pause">Pausar</string>
+    <string name="clock_timer_resume">Reanudar</string>
+    <string name="clock_timer_add_minute">+1 min</string>
+    <string name="clock_timer_add_minute_description">Añadir un minuto</string>
+    <string name="clock_timer_cancel">Cancelar el temporizador</string>
+    <string name="clock_timer_stop">Parar</string>
+    <string name="clock_alarm_new">Nueva alarma</string>
+    <string name="clock_alarm_edit">Editar la alarma</string>
+    <string name="clock_alarm_delete">Eliminar la alarma</string>
+    <string name="clock_alarm_switch">Alarma de las %1$s</string>
+    <string name="clock_alarm_repeat">Repetir</string>
+    <string name="clock_alarm_once">Suena una vez</string>
+    <string name="clock_name">Nombre</string>
+    <string name="clock_name_hint">Opcional</string>
+    <string name="clock_needs_exact">Cardo necesita el permiso «Alarmas y recordatorios» para sonar a su hora.</string>
+    <string name="clock_needs_notifications">Cardo necesita las notificaciones para mostrar una alarma y hacerla sonar.</string>
 
     <!-- Privacy screen -->
     <string name="privacy_title">Privacidad</string>
-    <string name="privacy_promise_title">Tu voz se queda aquí</string>
-    <string name="privacy_promise_internet">Cardo no tiene permiso de internet. Android mismo le impediría enviar nada fuera de este móvil.</string>
-    <string name="privacy_promise_local">Escuchar, entender y responder ocurre todo en este móvil.</string>
-    <string name="privacy_promise_history">El audio nunca se guarda y el historial está desactivado salvo que tú lo actives.</string>
+    <string name="privacy_local_title">En este móvil</string>
+    <string name="privacy_local_voice">Cardo escucha, entiende y habla en este móvil. El audio no se guarda.</string>
+    <string name="privacy_local_voiceprint">La huella de tu voz se guarda cifrada en este móvil.</string>
+    <string name="privacy_local_history">El historial está desactivado hasta que lo actives, y se queda en este móvil.</string>
+    <string name="privacy_sends_title">Qué envía Cardo</string>
+    <string name="privacy_sends_none_app">Esta aplicación no tiene permiso de internet, así que Android le impide enviar nada.</string>
+    <string name="privacy_sends_undecided">Todavía no has elegido un modo, así que nada sale del móvil.</string>
+    <string name="privacy_sends_chosen">Elegido</string>
+    <string name="privacy_offline_search">Cuando no tiene respuesta, Cardo puede abrir el navegador con una búsqueda. El navegador envía entonces la búsqueda al buscador elegido en Ajustes.</string>
+    <string name="privacy_online_weather_title">El tiempo</string>
+    <string name="privacy_online_weather">Open-Meteo recibe la ciudad por la que preguntas, como nombre o como su centro redondeado a un kilómetro aproximadamente. Cardo no usa la posición del móvil.</string>
+    <string name="privacy_online_facts_title">Datos</string>
+    <string name="privacy_online_facts">Wikipedia y Wikidata reciben el tema por el que preguntas, unas pocas palabras, y el idioma.</string>
+    <string name="privacy_online_rates_title">Cambio de moneda</string>
+    <string name="privacy_online_rates">Cardo descarga la tabla completa del día del Banco Central Europeo, que no sabe por qué monedas has preguntado.</string>
+    <string name="privacy_online_address">Cada uno de estos servicios ve la dirección de internet del móvil, como cualquier página web.</string>
+    <string name="privacy_online_never">Cardo no envía tu voz, la frase que has dicho, tus contactos, tus mensajes ni tu posición.</string>
+    <string name="privacy_your_ai">Cuando Cardo no tiene respuesta propia, envía el texto de tu pregunta al servicio de IA que has conectado con tu propia clave. El tiempo, los datos y el cambio de moneda funcionan como en Respuestas en línea.</string>
+    <string name="privacy_change_mode">Cambiar el modo</string>
     <string name="privacy_permissions_title">A qué puede acceder Cardo</string>
     <string name="privacy_permissions_body">Cardo pide cada permiso solo cuando una función lo necesita. Toca uno sin conceder para permitirlo.</string>
     <string name="privacy_granted">Concedido</string>
     <string name="privacy_not_granted">Sin conceder</string>
     <string name="privacy_grant_action">Permitir</string>
     <string name="permission_microphone">Micrófono</string>
-    <string name="permission_microphone_why">Para oír «Cardo» y lo que dices. El audio nunca se guarda.</string>
+    <string name="permission_microphone_why">Para oír la frase de activación y lo que dices. El audio no se guarda.</string>
     <string name="permission_contacts">Contactos</string>
     <string name="permission_contacts_why">Para encontrar a quién llamar o escribir por su nombre.</string>
     <string name="permission_call_phone">Llamadas</string>
@@ -538,9 +580,20 @@
     <string name="about_license_badge">Apache-2.0</string>
     <string name="about_source_code">Código fuente</string>
     <string name="about_source_url">github.com/SodaFMR/cardo</string>
-    <string name="licenses_title">Licencias de código abierto</string>
-    <string name="licenses_intro">Cardo se apoya en el trabajo de otros. Toca uno para leer su licencia.</string>
+    <string name="licenses_title">Licencias y créditos</string>
+    <string name="licenses_intro">Cardo se apoya en el trabajo de otros.</string>
     <string name="licenses_error">No se pudieron leer las licencias.</string>
     <string name="licenses_show_text">Mostrar el texto de la licencia</string>
     <string name="licenses_hide_text">Ocultar el texto de la licencia</string>
+    <string name="licenses_data_title">Datos</string>
+    <string name="licenses_software_title">Software</string>
+    <string name="licenses_software_note">Toca uno para leer su licencia.</string>
+    <string name="source_ecb">Banco Central Europeo</string>
+    <string name="credit_geonames_use">Los nombres y las coordenadas de las ciudades que Cardo conoce. Vienen con la aplicación.</string>
+    <string name="credit_open_meteo_use">El tiempo y la previsión.</string>
+    <string name="credit_wikipedia_use">Los textos breves que Cardo lee cuando preguntas por un tema.</string>
+    <string name="credit_wikidata_use">Datos como fechas, lugares y cifras.</string>
+    <string name="credit_ecb_use">Los tipos de cambio de referencia del euro del día, para convertir divisas.</string>
+    <string name="credit_ecb_terms">Uso libre si se cita la fuente</string>
+    <string name="credit_online_note">Cardo solo consulta las fuentes en línea cuando has elegido un modo que usa internet.</string>
 </resources>

@@ -67,7 +67,7 @@ class PanelDemoActivity : ComponentActivity() {
                     "thinking" -> state = PanelUiState(PanelPhase.Thinking, TRANSCRIPT)
                     "speaking" -> state = PanelUiState(PanelPhase.Speaking, TRANSCRIPT, Reply)
                     "error" -> state = PanelUiState(PanelPhase.Error, TRANSCRIPT, Response("I couldn't set that timer.", "", Lang.EN))
-                    else -> state = PanelUiState(PanelPhase.Result, TRANSCRIPT, Reply, successPulse = 1)
+                    else -> state = PanelUiState(PanelPhase.Result, TRANSCRIPT, Reply, successPulse = 1, canUndo = true)
                 }
             }
             val active = state.phase == PanelPhase.Listening || state.phase == PanelPhase.Speaking
@@ -76,6 +76,7 @@ class PanelDemoActivity : ComponentActivity() {
                 level = { if (active) level else 0f },
                 onUiAction = {},
                 onTyped = { state = PanelUiState(PanelPhase.Thinking, it) },
+                onUndo = { state = state.copy(canUndo = false) },
                 onDismiss = {
                     state = PanelUiState(PanelPhase.Hidden)
                     window.decorView.postDelayed(::finish, 700)

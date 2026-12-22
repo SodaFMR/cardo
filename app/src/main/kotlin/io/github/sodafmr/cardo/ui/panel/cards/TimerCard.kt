@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
@@ -92,7 +93,7 @@ private fun SingleTimer(timer: TimerItem, now: Instant) {
             Text(timerStatus(timer, seconds, formats), style = PanelType.BodySmall, color = PanelPalette.Secondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         Spacer(Modifier.width(Space.L))
-        TimerRing(fraction(timer, now), 84.dp, if (timer.endsAt == null) CardoIcons.Pause else CardoIcons.Timer)
+        TimerRing(timerFraction(timer, now), 84.dp, if (timer.endsAt == null) CardoIcons.Pause else CardoIcons.Timer)
     }
 }
 
@@ -103,7 +104,7 @@ private fun TimerRow(timer: TimerItem, now: Instant) {
     val name = timer.label ?: formats.duration(timer.total)
     val description = stringResource(R.string.card_timer_row_description, name, formats.duration(Duration.ofSeconds(seconds)))
     Row(Modifier.clearAndSetSemantics { contentDescription = description }, verticalAlignment = Alignment.CenterVertically) {
-        TimerRing(fraction(timer, now), 40.dp, icon = null)
+        TimerRing(timerFraction(timer, now), 40.dp, icon = null)
         Spacer(Modifier.width(Space.M))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Space.Hair)) {
             Text(name, style = PanelType.TitleSmall, color = PanelPalette.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -118,7 +119,7 @@ private val TabularSubtitle = CardoType.Subtitle.copy(fontFeatureSettings = "tnu
 
 /** "Time's up", "Paused" or "Ends at 10:25 AM". */
 @Composable
-private fun timerStatus(timer: TimerItem, secondsLeft: Long, formats: PanelFormats): String {
+internal fun timerStatus(timer: TimerItem, secondsLeft: Long, formats: PanelFormats): String {
     val endsAt = timer.endsAt
     return when {
         secondsLeft == 0L -> stringResource(R.string.card_timer_done)
@@ -131,9 +132,9 @@ private fun left(timer: TimerItem, now: Instant): Duration =
     (timer.endsAt?.let { Duration.between(now, it) } ?: timer.remaining).coerceAtLeast(Duration.ZERO)
 
 /** Whole seconds, rounded up: 9:59.4 left reads 10:00 until it really is 9:59. */
-private fun secondsLeft(timer: TimerItem, now: Instant): Long = (left(timer, now).toMillis() + 999) / 1000
+internal fun secondsLeft(timer: TimerItem, now: Instant): Long = (left(timer, now).toMillis() + 999) / 1000
 
-private fun fraction(timer: TimerItem, now: Instant): Float =
+internal fun timerFraction(timer: TimerItem, now: Instant): Float =
     (left(timer, now).toMillis() / timer.total.toMillis().coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
 
 /**
@@ -166,9 +167,9 @@ private val RingBrush = Brush.sweepGradient(
     listOf(CardoColors.Lilac, CardoColors.ThistleViolet, CardoColors.BloomMagenta, CardoColors.Lilac),
 )
 
-/** The share of the time that is left, emptying smoothly between seconds. */
+/** The share of the time that is left, emptying smoothly between seconds. [track] is the part already spent. */
 @Composable
-internal fun TimerRing(fraction: Float, size: Dp, icon: ImageVector?, modifier: Modifier = Modifier) {
+internal fun TimerRing(fraction: Float, size: Dp, icon: ImageVector?, modifier: Modifier = Modifier, track: Color = PanelPalette.ControlFill, tint: Color = PanelPalette.Accent) {
     val reduced = LocalReducedMotion.current
     val shown by animateFloatAsState(fraction, if (reduced) snap() else tween(1000, easing = LinearEasing), label = "timer ring")
     Box(modifier.size(size), contentAlignment = Alignment.Center) {
@@ -176,11 +177,11 @@ internal fun TimerRing(fraction: Float, size: Dp, icon: ImageVector?, modifier: 
             val stroke = (size / 12).toPx()
             val inset = stroke / 2f
             val arcSize = Size(this.size.width - stroke, this.size.height - stroke)
-            drawArc(PanelPalette.ControlFill, 0f, 360f, false, Offset(inset, inset), arcSize, style = Stroke(stroke))
+            drawArc(track, 0f, 360f, false, Offset(inset, inset), arcSize, style = Stroke(stroke))
             rotate(-90f) {
                 drawArc(RingBrush, 0f, 360f * shown, false, Offset(inset, inset), arcSize, style = Stroke(stroke, cap = StrokeCap.Round))
             }
         }
-        if (icon != null) Icon(icon, contentDescription = null, tint = PanelPalette.Accent, modifier = Modifier.size(size * 0.3f))
+        if (icon != null) Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(size * 0.3f))
     }
 }

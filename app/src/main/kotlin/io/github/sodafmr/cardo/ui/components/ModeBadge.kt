@@ -47,8 +47,8 @@ fun ModeBadge(modes: Set<NetMode>, mode: NetMode?, modifier: Modifier = Modifier
     val content = if (online) colors.onTertiaryContainer else colors.onPrimaryContainer
     Row(
         modifier
-            .then(if (onClick != null) Modifier.minimumInteractiveComponentSize() else Modifier)
             .semantics(mergeDescendants = true) {}
+            .then(if (onClick != null) Modifier.minimumInteractiveComponentSize() else Modifier)
             .heightIn(min = 36.dp)
             .clip(CircleShape)
             .background(if (online) colors.tertiaryContainer else colors.primaryContainer)

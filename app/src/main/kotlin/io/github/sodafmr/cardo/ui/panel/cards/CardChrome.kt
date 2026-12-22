@@ -67,6 +67,7 @@ import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Locale
+import io.github.sodafmr.cardo.ui.theme.Space
 
 /**
  * The time source for every time-relative thing the panel shows: the timer countdown, "Today", "in 2 h".
@@ -147,7 +148,7 @@ internal fun PanelCard(
             .background(PanelPalette.CardFill)
             .border(1.dp, PanelPalette.CardBorder, CardShape)
             .padding(contentPadding),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        verticalArrangement = Arrangement.spacedBy(Space.M),
         content = content,
     )
 }
@@ -157,7 +158,7 @@ internal fun PanelCard(
 internal fun CardHeader(icon: ImageVector, title: String, modifier: Modifier = Modifier, trailing: String? = null) {
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         GlyphBadge(icon, size = 28.dp)
-        Spacer(Modifier.width(10.dp))
+        Spacer(Modifier.width(Space.S))
         Text(
             title,
             style = PanelType.Header,
@@ -252,7 +253,7 @@ internal fun <T> CardList(
     }
     Column {
         items.take(max).forEachIndexed { i, item ->
-            if (i > 0) Hairline(Modifier.padding(vertical = 10.dp))
+            if (i > 0) Hairline(Modifier.padding(vertical = Space.M))
             row(item)
         }
     }
@@ -317,6 +318,9 @@ internal class PanelFormats(private val res: Resources, val locale: Locale, val 
         -1L -> res.getString(R.string.day_yesterday)
         else -> shortDay.format(d)
     }
+
+    /** [day] inside a sentence: "yesterday", "Fri, Nov 6". */
+    fun dayInSentence(d: LocalDate): String = if (ChronoUnit.DAYS.between(today, d) in -1L..1L) day(d).lowercase(locale) else day(d)
 
     /** "Tomorrow, 9:00 AM". */
     fun dayTime(at: LocalDateTime): String = res.getString(R.string.day_time, day(at.toLocalDate()), time(at.toLocalTime()))

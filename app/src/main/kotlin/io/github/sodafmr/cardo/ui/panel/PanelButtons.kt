@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -39,6 +40,8 @@ import io.github.sodafmr.cardo.brain.schema.UiAction
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
 import io.github.sodafmr.cardo.ui.panel.cards.PanelPalette
 import io.github.sodafmr.cardo.ui.panel.cards.PanelType
+import io.github.sodafmr.cardo.ui.theme.Space
+import io.github.sodafmr.cardo.ui.theme.Corners
 
 /** Size of the round controls inside the type bar. */
 internal val ControlSize = 56.dp
@@ -106,7 +109,7 @@ internal fun ActionButtons(actions: List<UiAction>, card: Card?, onAction: (UiAc
             }
         } else {
             // Stacked, the main action goes on top, nearest the content it acts on.
-            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.M)) {
                 shown.indices.sortedBy { if (isFilled(shown[it])) 0 else 1 }.forEach { i ->
                     ActionButton(shown[i], labels[i], Modifier.fillMaxWidth()) { onAction(shown[i]) }
                 }
@@ -161,7 +164,29 @@ private fun ActionButton(action: UiAction, labelAndIcon: Pair<String, ImageVecto
     }
 }
 
-private val PillShape = RoundedCornerShape(26.dp)
+/** Takes back what was just done: a quiet pill at the end of the sheet, 48 dp tall, never as loud as a confirmation. */
+@Composable
+internal fun UndoButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Box(modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
+        Row(
+            Modifier
+                .testTag(PanelTags.UNDO)
+                .heightIn(min = 48.dp)
+                .clip(PillShape)
+                .background(TonalBrush)
+                .clickable(role = Role.Button, onClick = onClick)
+                .padding(horizontal = ButtonPadding),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(CardoIcons.Undo, contentDescription = null, tint = PanelPalette.Text, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(R.string.action_undo), style = PanelType.Button, color = PanelPalette.Text)
+        }
+    }
+}
+
+/** A pill at the height of one line of text; with more lines it keeps the corner of a sheet. */
+private val PillShape = RoundedCornerShape(Corners.Sheet)
 private val TonalBrush = androidx.compose.ui.graphics.SolidColor(PanelPalette.Tonal)
 
 /** Gap between the sheet (and the corner buttons) and the sides of the screen. */

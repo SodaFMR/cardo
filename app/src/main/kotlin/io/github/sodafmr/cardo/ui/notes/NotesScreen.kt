@@ -77,6 +77,9 @@ import java.time.LocalDateTime
 import java.text.Normalizer
 import java.time.ZoneId
 import java.util.Locale
+import io.github.sodafmr.cardo.ui.theme.Space
+import io.github.sodafmr.cardo.ui.theme.Corners
+import io.github.sodafmr.cardo.ui.components.TileGap
 
 /** One note as the notes list shows it. */
 data class NoteUi(val id: Long, val text: String, val createdAt: Instant)
@@ -101,6 +104,7 @@ internal object NotesTags {
  * Stateless: [notes] is the truth; the caller adds, changes and drops notes in response to the callbacks.
  *
  * @param clock decides the day shown on each note (tests and screenshots pin it).
+ * @param initialQuery what the search field starts with, when the notes about something were asked for.
  */
 @Composable
 fun NotesScreen(
@@ -111,8 +115,9 @@ fun NotesScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     clock: Clock = Clock.systemDefaultZone(),
+    initialQuery: String = "",
 ) {
-    var query by rememberSaveable { mutableStateOf("") }
+    var query by rememberSaveable { mutableStateOf(initialQuery) }
     var editorOpen by rememberSaveable { mutableStateOf(false) }
     // The note being edited; null with the editor open means a new note.
     var editingId by rememberSaveable { mutableStateOf<Long?>(null) }
@@ -152,7 +157,7 @@ fun NotesScreen(
                     stringResource(R.string.notes_empty_title),
                     stringResource(R.string.notes_empty_body),
                     stringResource(R.string.notes_empty_example),
-                    Modifier.padding(bottom = 96.dp),
+                    Modifier.padding(bottom = FabRoom),
                 )
             }
             else -> Column(Modifier.fillMaxSize()) {
@@ -198,8 +203,8 @@ private fun NoteList(
 ) {
     LazyColumn(
         Modifier.fillMaxSize().testTag(NotesTags.LIST),
-        contentPadding = PaddingValues(start = ScreenMargin, end = ScreenMargin, top = 4.dp, bottom = 112.dp),
-        verticalArrangement = Arrangement.spacedBy(3.dp),
+        contentPadding = PaddingValues(start = ScreenMargin, end = ScreenMargin, top = Space.XS, bottom = FabRoom + Space.L),
+        verticalArrangement = Arrangement.spacedBy(TileGap),
     ) {
         itemsIndexed(notes, key = { _, note -> note.id }) { index, note ->
             NoteRow(note, formats, zone, tileShape(index, notes.size), onOpen, onDelete)
@@ -261,10 +266,10 @@ private fun LazyItemScope.NoteRow(
                     customActions = listOf(CustomAccessibilityAction(deleteLabel) { scope.launch { state.dismiss(SwipeToDismissBoxValue.EndToStart) }; true })
                 }
                 .heightIn(min = 72.dp)
-                .padding(horizontal = 20.dp, vertical = 14.dp),
+                .padding(horizontal = Space.XL, vertical = Space.M),
         ) {
             Text(note.text, style = MaterialTheme.typography.bodyLarge, color = colors.onSurface, maxLines = 4, overflow = TextOverflow.Ellipsis)
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(Space.S))
             val created = LocalDateTime.ofInstant(note.createdAt, zone)
             Text(formats.dayTime(created), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
         }
@@ -277,14 +282,14 @@ private fun SearchField(query: String, onChange: (String) -> Unit) {
     val colors = MaterialTheme.colorScheme
     val hint = stringResource(R.string.notes_search)
     val clear = stringResource(R.string.notes_search_clear)
-    val shape = RoundedCornerShape(28.dp)
+    val shape = RoundedCornerShape(Corners.Sheet)
     Row(
         Modifier
             .fillMaxWidth()
             .padding(start = ScreenMargin, end = ScreenMargin, bottom = 12.dp)
             .heightIn(min = 56.dp)
             .cardoTile(shape)
-            .padding(start = 18.dp, end = 4.dp),
+            .padding(start = Space.L, end = Space.XS),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(CardoIcons.Search, contentDescription = null, tint = colors.onSurfaceVariant, modifier = Modifier.size(22.dp))
@@ -298,7 +303,7 @@ private fun SearchField(query: String, onChange: (String) -> Unit) {
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
             modifier = Modifier.weight(1f).semantics { contentDescription = hint }.testTag(NotesTags.SEARCH),
             decorationBox = { inner ->
-                Box(Modifier.padding(vertical = 14.dp), contentAlignment = Alignment.CenterStart) {
+                Box(Modifier.padding(vertical = Space.M), contentAlignment = Alignment.CenterStart) {
                     if (query.isEmpty()) Text(hint, style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant)
                     inner()
                 }
@@ -318,3 +323,6 @@ private fun SearchField(query: String, onChange: (String) -> Unit) {
 /** Lower case without accents, so "reunion" finds "Reunión". */
 private fun searchKey(text: String): String =
     Normalizer.normalize(text, Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "").lowercase(Locale.ROOT)
+
+/** What the button to add a note takes at the foot of the screen. */
+private val FabRoom = Space.Page * 2

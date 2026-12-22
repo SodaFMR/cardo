@@ -9,10 +9,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.sp
 import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.brain.schema.Card
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
+import io.github.sodafmr.cardo.ui.theme.CardoType
 
 /** A calculation, calculator-style: the expression small and the result large, both right-aligned. */
 @Composable
@@ -32,10 +32,10 @@ fun CalcCard(card: Card.Calc, modifier: Modifier = Modifier) {
             "= " + card.result,
             style = PanelType.Big.copy(color = PanelPalette.Text, textAlign = TextAlign.End),
             maxLines = 1,
-            autoSize = TextAutoSize.StepBased(minFontSize = 20.sp, maxFontSize = PanelType.Big.fontSize),
+            autoSize = TextAutoSize.StepBased(minFontSize = CardoType.Subtitle.fontSize, maxFontSize = PanelType.Big.fontSize),
             modifier = Modifier.fillMaxWidth(),
         )
-        card.rateDate?.let { SourceCredit(stringResource(R.string.credit_rates, rememberPanelFormats().day(it)), ECB_RATES) }
+        card.rateDate?.let { SourceCredit(stringResource(R.string.credit_rates, rememberPanelFormats().dayInSentence(it)), ECB_RATES) }
     }
 }
 

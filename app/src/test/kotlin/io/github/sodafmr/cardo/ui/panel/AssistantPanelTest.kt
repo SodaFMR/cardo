@@ -11,6 +11,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.hapticfeedback.HapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
@@ -53,22 +57,38 @@ class AssistantPanelTest {
     private val actions = mutableListOf<UiAction>()
     private val typed = mutableListOf<String>()
     private var dismissed = 0
+    private var undone = 0
+    private val felt = mutableListOf<HapticFeedbackType>()
+    private var shown by mutableStateOf(PanelUiState(PanelPhase.Hidden))
 
     private fun setPanel(state: PanelUiState, clock: Clock = PanelSamples.clock) {
+        shown = state
+        val haptics = object : HapticFeedback {
+            override fun performHapticFeedback(hapticFeedbackType: HapticFeedbackType) {
+                felt += hapticFeedbackType
+            }
+        }
         rule.setContent {
-            CompositionLocalProvider(LocalPanelClock provides clock) {
+            CompositionLocalProvider(LocalPanelClock provides clock, LocalHapticFeedback provides haptics) {
                 Box(Modifier.fillMaxSize()) {
                     AssistantPanelContent(
-                        state = state,
+                        state = shown,
                         level = { 0f },
                         onUiAction = { actions += it },
                         onTyped = { typed += it },
                         onDismiss = { dismissed++ },
+                        onUndo = { undone++ },
                         flowerFrame = ::frameFor,
                     )
                 }
             }
         }
+    }
+
+    /** Moves the panel on to [state], as the voice session does. */
+    private fun moveTo(state: PanelUiState) {
+        rule.runOnIdle { shown = state }
+        rule.waitForIdle()
     }
 
     private fun result(name: String, lang: Lang = Lang.EN): PanelUiState {
@@ -129,6 +149,48 @@ class AssistantPanelTest {
     fun errorWithBlankReplyStillSaysSo() {
         setPanel(PanelUiState(PanelPhase.Error, "Call Pedro", Response("", "", Lang.EN)))
         rule.onNodeWithText("Something went wrong. Try again?").assertIsDisplayed()
+    }
+
+    // --- undo ---------------------------------------------------------------------------------------
+
+    @Test
+    fun undoIsOfferedWhenTheAnswerCanBeTakenBack() {
+        setPanel(result("Note").copy(canUndo = true))
+        rule.onNodeWithTag(PanelTags.UNDO).assertIsDisplayed().assertHeightIsAtLeast(48.dp).performClick()
+        assertEquals(1, undone)
+        assertEquals(0, dismissed)
+    }
+
+    @Test
+    fun undoIsNotOfferedOtherwise() {
+        setPanel(result("Note"))
+        rule.onNodeWithTag(PanelTags.UNDO).assertDoesNotExist()
+        moveTo(PanelUiState(PanelPhase.Listening, canUndo = true))
+        rule.onNodeWithTag(PanelTags.UNDO).assertDoesNotExist()
+        moveTo(PanelUiState(PanelPhase.Error, "Call Pedro", Response("", "", Lang.EN), canUndo = true))
+        rule.onNodeWithTag(PanelTags.UNDO).assertDoesNotExist()
+    }
+
+    // --- haptics ------------------------------------------------------------------------------------
+
+    @Test
+    fun thePhoneClicksWhenCardoListensAndWhenItAnswers() {
+        setPanel(PanelUiState(PanelPhase.Listening))
+        rule.waitForIdle()
+        assertEquals(listOf(HapticFeedbackType.ContextClick), felt)
+        moveTo(PanelUiState(PanelPhase.Thinking, "Take a note"))
+        moveTo(result("Note"))
+        assertEquals(listOf(HapticFeedbackType.ContextClick, HapticFeedbackType.Confirm), felt)
+        moveTo(PanelUiState(PanelPhase.Listening))
+        moveTo(PanelUiState(PanelPhase.Error, "Call Pedro", Response("", "", Lang.EN)))
+        assertEquals(listOf(HapticFeedbackType.ContextClick, HapticFeedbackType.Confirm, HapticFeedbackType.ContextClick, HapticFeedbackType.Reject), felt)
+    }
+
+    @Test
+    fun withHapticsOffThePhoneStaysStill() {
+        setPanel(PanelUiState(PanelPhase.Listening, haptics = false))
+        moveTo(result("Note").copy(haptics = false))
+        assertEquals(emptyList<HapticFeedbackType>(), felt)
     }
 
     // --- type bar ----------------------------------------------------------------------------------
@@ -244,7 +306,24 @@ class AssistantPanelTest {
         rule.onNodeWithText("Show less").assertExists()
     }
 
-    // --- layout safety (Review Focus 1 and 2) ------------------------------------------------------
+    // --- layout safety ------------------------------------------------------------------------------
+
+    /** The bloom is drawn over everything else, so it must not lie over anything that is tapped. */
+    @Test
+    @Config(qualifiers = "w280dp-h653dp-xhdpi")
+    fun onANarrowWindowTheBloomLeavesTheCornerButtonsAndTheSheetFree() {
+        setPanel(result("Message").copy(canUndo = true))
+        val bloom = rule.onNodeWithTag(PanelTags.FLOWER).getUnclippedBoundsInRoot()
+        val keyboard = rule.onNodeWithContentDescription("Type to Cardo").getUnclippedBoundsInRoot()
+        val close = rule.onNodeWithContentDescription("Close").getUnclippedBoundsInRoot()
+        assertTrue("$keyboard must end before $bloom", keyboard.right <= bloom.left)
+        assertTrue("$close must start after $bloom", close.left >= bloom.right)
+        for (button in listOf(rule.onNodeWithText("Send"), rule.onNodeWithTag(PanelTags.UNDO))) {
+            val bounds = button.getUnclippedBoundsInRoot()
+            assertTrue("$bounds must end above $bloom", bounds.bottom <= bloom.top)
+        }
+    }
+
 
     @Test
     @Config(qualifiers = "w411dp-h891dp-xhdpi", fontScale = 2f)

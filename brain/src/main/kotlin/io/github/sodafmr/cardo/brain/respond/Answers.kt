@@ -113,7 +113,8 @@ internal class Answers(private val w: ResponseWriter, private val clock: Clock, 
                 // Whatever the other app puts in its player.
                 val name = UntrustedText(outcome.title).shown
                 val artist = outcome.artist?.let { UntrustedText(it).shown }?.ifEmpty { null }
-                both(lang, Card.Info(name, listOfNotNull(artist, outcome.appLabel).joinToString(", "))) { spoken ->
+                // The card shows its value large, so that is the name of what plays; who plays it is the line above.
+                both(lang, Card.Info(listOfNotNull(artist, outcome.appLabel).joinToString(", "), name)) { spoken ->
                     val title = w.quote(name, lang, spoken)
                     if (artist == null) t("done.playing", lang, title, outcome.appLabel) else t("done.playing.by", lang, title, artist)
                 }

@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.dp
 import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.brain.schema.Card
 
-/** Who Cardo is about to call: a monogram avatar, the name, and which number ("Mobile · +34 612 345 678"). */
+/** Who Cardo is about to call: a monogram avatar, the name, and which number ("Mobile, +34 612 345 678"). */
 @Composable
 fun ContactCard(card: Card.Contact, modifier: Modifier = Modifier) {
     val formats = rememberPanelFormats()

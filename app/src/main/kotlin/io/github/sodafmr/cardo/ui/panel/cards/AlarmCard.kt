@@ -32,6 +32,7 @@ import java.time.DayOfWeek
 import java.time.LocalDateTime
 import java.time.format.TextStyle
 import java.time.temporal.WeekFields
+import io.github.sodafmr.cardo.ui.theme.Space
 
 /**
  * The alarm as a clock face: the time in large numerals (day period small beside it), the label, when it next rings,
@@ -56,7 +57,7 @@ fun AlarmCard(card: Card.Alarm, modifier: Modifier = Modifier) {
             ) {
                 Text(face, style = PanelType.Huge, color = PanelPalette.Text, maxLines = 1, modifier = Modifier.alignByBaseline())
                 if (period != null) {
-                    Spacer(Modifier.width(6.dp))
+                    Spacer(Modifier.width(Space.S))
                     Text(period, style = PanelType.Title, color = PanelPalette.Secondary, maxLines = 1, modifier = Modifier.alignByBaseline())
                 }
             }
@@ -123,8 +124,8 @@ private fun DayChips(repeat: Recurrence, formats: PanelFormats) {
     val label = stringResource(R.string.card_repeats) + ": " + week.filter { it in repeat.days }
         .joinToString(", ") { it.getDisplayName(TextStyle.FULL, formats.locale) }
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(Space.S),
+        verticalArrangement = Arrangement.spacedBy(Space.S),
         modifier = Modifier.clearAndSetSemantics { contentDescription = label },
     ) {
         week.forEach { day ->
@@ -134,7 +135,7 @@ private fun DayChips(repeat: Recurrence, formats: PanelFormats) {
                     .sizeIn(minWidth = 36.dp, minHeight = 36.dp)
                     .clip(CircleShape)
                     .then(if (on) Modifier.background(PanelPalette.PrimaryGradient) else Modifier.border(1.dp, PanelPalette.ControlBorder, CircleShape))
-                    .padding(horizontal = 6.dp),
+                    .padding(horizontal = Space.S),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(

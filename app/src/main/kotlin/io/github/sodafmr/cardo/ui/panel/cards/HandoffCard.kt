@@ -20,14 +20,16 @@ import androidx.compose.ui.unit.dp
 import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.brain.schema.Card
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
+import io.github.sodafmr.cardo.ui.theme.Space
+import io.github.sodafmr.cardo.ui.theme.Corners
 
 /** Handing over to another app: a compact chip, "Opening Weather…" with the query under it. */
 @Composable
 fun HandoffCard(card: Card.Handoff, modifier: Modifier = Modifier) {
-    PanelCard(modifier, contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp)) {
+    PanelCard(modifier, contentPadding = PaddingValues(horizontal = Space.L, vertical = Space.M)) {
         Row(Modifier.semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically) {
-            Monogram(card.appLabel, 44.dp, shape = RoundedCornerShape(12.dp))
-            Spacer(Modifier.width(14.dp))
+            Monogram(card.appLabel, 44.dp, shape = RoundedCornerShape(Corners.Small))
+            Spacer(Modifier.width(Space.M))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     stringResource(R.string.card_opening, card.appLabel),

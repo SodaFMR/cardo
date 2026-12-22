@@ -179,7 +179,7 @@ private const val RATE_MAX = 1.5f
 private const val RATE_STEPS = 9
 
 /** From this width on, the list of pages stays beside the page. */
-private val TwoPaneWidth = 840.dp
+internal val SettingsTwoPaneWidth = 840.dp
 private val ListPaneWidth = 360.dp
 
 /**
@@ -208,7 +208,7 @@ fun SettingsScreen(
     modifier: Modifier = Modifier,
 ) {
     BoxWithConstraints(modifier.fillMaxSize()) {
-        if (maxWidth >= TwoPaneWidth) {
+        if (maxWidth >= SettingsTwoPaneWidth) {
             val shown = page ?: pagesFor(state).first()
             CardoScreen(stringResource(R.string.settings_title), onBack, maxContentWidth = ListPaneWidth + PaneWidth + Space.Section) {
                 Row(Modifier.fillMaxSize().padding(horizontal = ScreenMargin), horizontalArrangement = Arrangement.spacedBy(Space.Section)) {
@@ -485,6 +485,9 @@ private fun MyVoicePage(state: SettingsUiState, callbacks: SettingsCallbacks) {
                 shape, Modifier.testTag(SettingsTags.ONLY_MY_VOICE), enabled = enrolled,
             )
         }
+    }
+    Spacer(Modifier.height(Space.L))
+    TileGroup {
         tile { shape ->
             ActionTile(
                 CardoIcons.Mic,
@@ -632,12 +635,9 @@ private fun PlacesPage(prefs: CardoPrefs, callbacks: SettingsCallbacks) {
     }
     PageNote(stringResource(R.string.settings_places_note))
     places.firstOrNull { it.tag == editing }?.let { place ->
-        TextDialog(
+        TextSheet(
             stringResource(place.title), place.value,
-            onSave = { value ->
-                callbacks.update { place.save(it, value) }
-                editing = null
-            },
+            onSave = { value -> callbacks.update { place.save(it, value) } },
             onDismiss = { editing = null },
         )
     }
@@ -774,6 +774,9 @@ private fun DataPage(prefs: CardoPrefs, callbacks: SettingsCallbacks) {
                 { on -> callbacks.update { it.copy(historyEnabled = on) } }, shape, Modifier.testTag(SettingsTags.HISTORY),
             )
         }
+    }
+    Spacer(Modifier.height(Space.L))
+    TileGroup {
         tile { shape ->
             ActionTile(
                 CardoIcons.DeleteForever, stringResource(R.string.settings_clear_data), stringResource(R.string.settings_clear_data_body), shape,

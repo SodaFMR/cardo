@@ -1,18 +1,106 @@
 package io.github.sodafmr.cardo
 
+import android.app.role.RoleManager
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.os.PowerManager
+import android.view.View
+import android.view.ViewTreeObserver
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import io.github.sodafmr.cardo.actions.AppScreens
+import io.github.sodafmr.cardo.brain.schema.CardoPermission
+import io.github.sodafmr.cardo.settings.AppLanguage
+import io.github.sodafmr.cardo.system.PermissionAsker
+import io.github.sodafmr.cardo.ui.CardoScreens
+import io.github.sodafmr.cardo.ui.Doors
+import io.github.sodafmr.cardo.ui.PhoneState
+import io.github.sodafmr.cardo.ui.Routes
+import io.github.sodafmr.cardo.ui.settings.SettingsPage
 
+/**
+ * The window of the app. It shows the screens, reads from the phone what they need to know, and takes them to the
+ * system's questions and settings. A request from another part of Cardo to show a screen arrives as an intent.
+ */
 class MainActivity : ComponentActivity() {
+    private val app get() = application as CardoApp
+    private var phone by mutableStateOf(PhoneState())
+    private var route by mutableStateOf<String?>(null)
+    private val asker = PermissionAsker(this, ::refresh)
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) route = routeOf(intent)
         setContent {
-            MaterialTheme {
-                Text("Cardo")
-            }
+            val prefs = app.prefs.collectAsState().value ?: return@setContent
+            CardoScreens(app, prefs, phone, Doors(asker, ::talk, ::openLink, ::refresh), route) { route = null }
         }
+        // The starting window stays until the settings have been read, so the first frame is already the right screen.
+        val content = findViewById<View>(android.R.id.content)
+        content.viewTreeObserver.addOnPreDrawListener(
+            object : ViewTreeObserver.OnPreDrawListener {
+                override fun onPreDraw(): Boolean {
+                    if (app.prefs.value == null) return false
+                    content.viewTreeObserver.removeOnPreDrawListener(this)
+                    return true
+                }
+            },
+        )
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        routeOf(intent)?.let { route = it }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        refresh()
+        // A language picked for Cardo in the system's settings is Cardo's language from then on.
+        AppLanguage.pickedInSystem(this)?.let { picked -> if (app.prefs.value?.lang != picked) app.update { it.copy(lang = picked) } }
+    }
+
+    private fun refresh() {
+        phone = PhoneState(
+            permissions = CardoPermission.entries.associateWith(app.permissions::has),
+            isDefaultAssistant = getSystemService(RoleManager::class.java).isRoleHeld(RoleManager.ROLE_ASSISTANT),
+            batteryUnrestricted = getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName),
+            mode = app.choices.mode,
+        )
+    }
+
+    /** Shows the phone's assistant over this window, the way its assistant button does. */
+    private fun talk() {
+        showAssist(null)
+    }
+
+    private fun openLink(url: String) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        } catch (_: ActivityNotFoundException) {
+            // A phone without a browser has nowhere to show it.
+        }
+    }
+
+    /** The screen an intent of [AppScreens] asks for, or null for any other intent. What comes with it is only used to look things up. */
+    private fun routeOf(intent: Intent?): String? = when (intent?.action) {
+        AppScreens.SHOW_ALARMS -> Routes.CLOCK
+        AppScreens.SHOW_REMINDERS -> Routes.REMINDERS
+        AppScreens.SHOW_NOTES -> Routes.notes(intent.getStringExtra(AppScreens.EXTRA_QUERY)?.take(MAX_QUERY))
+        AppScreens.SHOW_SETTINGS -> SettingsPage.named(intent.getStringExtra(AppScreens.EXTRA_PAGE))?.let(Routes::settings) ?: Routes.SETTINGS
+        else -> null
+    }
+
+    private companion object {
+        /** More than anyone says in one breath; a longer text did not come from a request to Cardo. */
+        const val MAX_QUERY = 200
     }
 }

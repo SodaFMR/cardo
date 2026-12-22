@@ -118,7 +118,8 @@ internal class Alarms(private val env: ActionEnv, private val core: ClockCore) {
         return if (entry.days.isEmpty() && sameDay != null && sameDay > env.now) sameDay else next(time, entry.days)
     }
 
-    private fun next(time: LocalTime, days: Set<java.time.DayOfWeek>): LocalDateTime =
+    /** The first time [time] comes up, on one of [days] when there are any. */
+    internal fun next(time: LocalTime, days: Set<java.time.DayOfWeek>): LocalDateTime =
         (0L..7L).map { env.today.plusDays(it).atTime(time) }.first { it > env.now && (days.isEmpty() || it.dayOfWeek in days) }
 
     private fun dismissElsewhere(command: ControlAlarm): ActionResult? {

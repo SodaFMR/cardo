@@ -305,7 +305,7 @@ private fun Status(text: String, problem: Boolean) {
                 Icon(CardoIcons.ErrorOutline, contentDescription = null, tint = colors.error, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(Space.S))
             }
-            Text(label, style = CardoType.Label, color = if (wrong) colors.error else colors.primary, textAlign = TextAlign.Center)
+            Text(label, style = CardoType.BodyStrong, color = if (wrong) colors.error else colors.primary, textAlign = TextAlign.Center)
         }
     }
 }

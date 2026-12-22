@@ -10,15 +10,18 @@ import kotlin.math.sin
  * full and cheap; more and finer ones when it is large.
  *
  * @param lobes pale corolla lobes
- * @param styles slender styles, each with [clumps] pollen clumps
+ * @param styles slender styles
+ * @param clumps pollen clumps on a style that carries pollen
+ * @param pollen share of the styles that carry pollen: all of them on a large bloom, few on a small one, where more
+ *   would no longer be seen as pollen
  * @param rings rings of vertices along the body of a floret (four more round off its tip)
  * @param sides vertices around a floret
  * @param width half-width of a floret, in bloom radii
  */
-internal enum class FlowerLod(val lobes: Int, val styles: Int, val rings: Int, val sides: Int, val clumps: Int, val width: Float) {
-    Small(440, 220, 5, 4, 2, 0.0235f),
-    Medium(760, 380, 8, 5, 3, 0.0180f),
-    Large(1000, 500, 10, 6, 4, 0.0160f);
+internal enum class FlowerLod(val lobes: Int, val styles: Int, val rings: Int, val sides: Int, val clumps: Int, val pollen: Float, val width: Float) {
+    Small(440, 220, 5, 4, 1, 0.25f, 0.0235f),
+    Medium(760, 380, 8, 5, 1, 0.4f, 0.0180f),
+    Large(1000, 500, 10, 6, 2, 1f, 0.0160f);
 
     val florets get() = lobes + styles
 
@@ -160,7 +163,7 @@ internal object FlowerUniforms {
 
         out[GRAIN] = 1.75f
         out[GRAIN + 1] = lod.clumps.toFloat()
-        out[GRAIN + 2] = 0f
+        out[GRAIN + 2] = lod.pollen
         out[GRAIN + 3] = 0f
 
         out[GLOW] = 0.10f + 0.06f * pose.glow + 0.20f * pose.brighten + 0.10f * pose.amplitude

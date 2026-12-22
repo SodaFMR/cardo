@@ -46,6 +46,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -54,6 +55,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -73,12 +76,20 @@ import androidx.compose.ui.unit.dp
 import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.settings.MAX_PLACE_LENGTH
 import io.github.sodafmr.cardo.settings.cleanPlace
+import io.github.sodafmr.cardo.ui.components.CardoSheet
+import io.github.sodafmr.cardo.ui.components.PillButton
+import io.github.sodafmr.cardo.ui.components.PillLook
+import io.github.sodafmr.cardo.ui.components.SheetColumn
+import io.github.sodafmr.cardo.ui.components.SheetDelete
 import io.github.sodafmr.cardo.ui.components.TileText
 import io.github.sodafmr.cardo.ui.components.cardoDialogColor
 import io.github.sodafmr.cardo.ui.components.cardoTile
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
+import io.github.sodafmr.cardo.ui.theme.Corners
 import io.github.sodafmr.cardo.ui.panel.cards.PanelPalette
 import io.github.sodafmr.cardo.ui.theme.LocalReducedMotion
+import io.github.sodafmr.cardo.ui.theme.Space
+import io.github.sodafmr.cardo.ui.components.TileGap
 
 /*
  * The rows Settings is made of. All of them are tiles of a TileGroup (the caller passes the shape), at least 64 dp
@@ -88,7 +99,7 @@ import io.github.sodafmr.cardo.ui.theme.LocalReducedMotion
  * lists that grow, like voices and calendars) open a dialog of radio rows. That rule holds on the whole screen.
  */
 
-private val TileInsets = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)
+private val TileInsets = Modifier.padding(horizontal = Space.L, vertical = Space.M)
 private val TileMinHeight = 64.dp
 
 private const val REDUCED_FADE_MS = 300
@@ -187,7 +198,7 @@ internal fun AccessTile(
             if (granted) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(CardoIcons.CheckCircle, contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(6.dp))
+                    Spacer(Modifier.width(Space.S))
                     Text(stringResource(R.string.settings_access_allowed), style = MaterialTheme.typography.labelLarge, color = colors.primary)
                 }
             } else {
@@ -203,7 +214,7 @@ internal fun AccessTile(
                     .heightIn(min = 40.dp)
                     .clip(CircleShape)
                     .background(PanelPalette.PrimaryGradient)
-                    .padding(horizontal = 24.dp, vertical = 10.dp),
+                    .padding(horizontal = Space.XXL, vertical = Space.S),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(allow, style = MaterialTheme.typography.labelLarge, color = PanelPalette.OnPrimary)
@@ -281,16 +292,18 @@ private fun Segment(label: String, selected: Boolean, onClick: () -> Unit, modif
             .clip(SegmentShape)
             .drawWithCache { onDrawBehind { drawRect(PanelPalette.PrimaryGradient, alpha = lit) } }
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .padding(horizontal = SegmentTextPadding, vertical = 10.dp),
+            .padding(horizontal = SegmentTextPadding, vertical = Space.S),
         contentAlignment = Alignment.Center,
     ) {
         Text(label, style = MaterialTheme.typography.labelLarge, color = textColor, textAlign = TextAlign.Center)
     }
 }
 
-private val TrackShape = RoundedCornerShape(16.dp)
-private val SegmentShape = RoundedCornerShape(13.dp)
-private val TrackPadding = 3.dp
+private val TrackPadding = TileGap
+private val TrackShape = RoundedCornerShape(Corners.Small)
+
+/** Concentric with the track around it. */
+private val SegmentShape = RoundedCornerShape(Corners.Small - TrackPadding)
 private val SegmentGap = 3.dp
 private val SegmentTextPadding = 8.dp
 
@@ -316,7 +329,7 @@ internal fun SliderTile(
 ) {
     val colors = MaterialTheme.colorScheme
     var dragging by remember(value) { mutableFloatStateOf(value) }
-    Column(modifier.fillMaxWidth().cardoTile(shape).padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 10.dp)) {
+    Column(modifier.fillMaxWidth().cardoTile(shape).padding(start = Space.L, end = Space.L, top = Space.M, bottom = Space.S)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(title, style = MaterialTheme.typography.titleMedium, color = colors.onSurface, modifier = Modifier.weight(1f))
             Spacer(Modifier.width(12.dp))
@@ -354,7 +367,7 @@ internal fun <T> OptionDialog(
 ) {
     val colors = MaterialTheme.colorScheme
     BasicAlertDialog(onDismissRequest = onDismiss) {
-        Surface(shape = RoundedCornerShape(28.dp), color = cardoDialogColor(colors), tonalElevation = 0.dp) {
+        Surface(shape = RoundedCornerShape(Corners.Sheet), color = cardoDialogColor(colors), tonalElevation = 0.dp) {
             Column(Modifier.padding(top = 24.dp, bottom = 8.dp)) {
                 Text(
                     title,
@@ -407,7 +420,7 @@ internal fun ConfirmDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(Corners.Sheet),
         containerColor = cardoDialogColor(MaterialTheme.colorScheme),
         tonalElevation = 0.dp,
         title = { Text(title) },
@@ -424,56 +437,62 @@ internal fun ConfirmDialog(
 /** The confirming button of a [ConfirmDialog]. */
 internal const val CONFIRM_TAG = "dialog_confirm"
 
-internal object TextDialogTags {
-    const val FIELD = "text_dialog_field"
-    const val SAVE = "text_dialog_save"
-    const val REMOVE = "text_dialog_remove"
+internal object TextSheetTags {
+    const val FIELD = "text_sheet_field"
+    const val SAVE = "text_sheet_save"
+    const val REMOVE = "text_sheet_remove"
 }
 
 /**
- * One line of text to keep (a city, an address). Save hands back the cleaned text, or null when nothing is left;
- * Remove, shown while there is a stored value, hands back null. Text over [MAX_PLACE_LENGTH] characters is refused
+ * One line of text to keep (a city, an address), in a sheet. Save hands back the cleaned text, or null when nothing
+ * is left; the delete button, shown while there is a stored value, hands back null. Either one closes the sheet.
+ */
+@Composable
+internal fun TextSheet(title: String, value: String?, onSave: (String?) -> Unit, onDismiss: () -> Unit) {
+    // What was stored when the sheet opened: saving changes [value] while the sheet is still sliding away.
+    val stored = remember { value }
+    CardoSheet(onDismiss) { close ->
+        TextEditorContent(title, stored, onSave = { onSave(it); close() })
+    }
+}
+
+/**
+ * The inside of [TextSheet] (also what the screenshots show). Text over [MAX_PLACE_LENGTH] characters is refused
  * with a line that says so, and what is saved is cleaned by [cleanPlace].
  */
 @Composable
-internal fun TextDialog(title: String, value: String?, onSave: (String?) -> Unit, onDismiss: () -> Unit) {
+internal fun TextEditorContent(title: String, value: String?, onSave: (String?) -> Unit, modifier: Modifier = Modifier) {
     var text by rememberSaveable(value) { mutableStateOf(value.orEmpty()) }
     val tooLong = text.length > MAX_PLACE_LENGTH
+    val refusal = stringResource(R.string.settings_place_too_long, MAX_PLACE_LENGTH)
     val save = { if (!tooLong) onSave(cleanPlace(text)) }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        shape = RoundedCornerShape(28.dp),
-        containerColor = cardoDialogColor(MaterialTheme.colorScheme),
-        tonalElevation = 0.dp,
-        title = { Text(title) },
-        text = {
-            OutlinedTextField(
-                value = text,
-                onValueChange = { text = it.replace("\n", " ") },
-                singleLine = true,
-                isError = tooLong,
-                supportingText = if (tooLong) {
-                    { Text(stringResource(R.string.settings_place_too_long, MAX_PLACE_LENGTH)) }
-                } else {
-                    null
-                },
-                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
-                keyboardActions = KeyboardActions(onDone = { save() }),
-                modifier = Modifier.fillMaxWidth().testTag(TextDialogTags.FIELD),
-            )
-        },
-        confirmButton = {
-            TextButton(onClick = save, enabled = !tooLong, modifier = Modifier.testTag(TextDialogTags.SAVE)) { Text(stringResource(R.string.notes_save)) }
-        },
-        dismissButton = {
-            Row {
-                if (value != null) {
-                    TextButton(onClick = { onSave(null) }, modifier = Modifier.testTag(TextDialogTags.REMOVE)) {
-                        Text(stringResource(R.string.settings_place_remove), color = MaterialTheme.colorScheme.error)
-                    }
-                }
-                TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
-            }
-        },
-    )
+    val focus = remember { FocusRequester() }
+    // The one field is what the sheet is for, so the keyboard comes with it.
+    LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
+    val remove = if (value != null) SheetDelete(stringResource(R.string.settings_place_remove), TextSheetTags.REMOVE) { onSave(null) } else null
+    SheetColumn(title, modifier, remove) {
+        OutlinedTextField(
+            value = text,
+            onValueChange = { text = it.replace("\n", " ") },
+            singleLine = true,
+            isError = tooLong,
+            supportingText = if (tooLong) {
+                { Text(refusal) }
+            } else {
+                null
+            },
+            shape = RoundedCornerShape(Corners.Small),
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(onDone = { save() }),
+            modifier = Modifier.fillMaxWidth().focusRequester(focus).testTag(TextSheetTags.FIELD),
+        )
+        Spacer(Modifier.height(Space.XL))
+        PillButton(
+            stringResource(R.string.notes_save),
+            save,
+            Modifier.testTag(TextSheetTags.SAVE),
+            look = if (tooLong) PillLook.Disabled else PillLook.Filled,
+            disabledReason = refusal,
+        )
+    }
 }

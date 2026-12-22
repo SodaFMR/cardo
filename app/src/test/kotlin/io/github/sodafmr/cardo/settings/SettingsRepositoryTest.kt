@@ -5,9 +5,9 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import io.github.sodafmr.cardo.actions.SearchEngine
 import io.github.sodafmr.cardo.brain.Lang
 import java.io.File
-import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -48,7 +48,10 @@ class SettingsRepositoryTest {
         assertEquals(false, p.onboardingDone)
         assertEquals(ListeningMode.ALWAYS, p.listeningMode)
         assertEquals(SensitivityPref.NORMAL, p.sensitivity)
-        assertEquals(LanguageMode.AUTO, p.languageMode)
+        assertEquals(Lang.EN, p.lang)
+        assertNull(p.onboardingStep)
+        assertEquals(false, p.bareWakeWord)
+        assertEquals(true, p.onlyMyVoice)
         assertNull(p.voiceEn)
         assertNull(p.voiceEs)
         assertEquals(1.0f, p.speechRate, 0f)
@@ -59,7 +62,12 @@ class SettingsRepositoryTest {
         assertNull(p.calendarId)
         assertEquals(false, p.historyEnabled)
         assertEquals(true, p.lowBatteryPause)
-        assertEquals("https://duckduckgo.com/?q=", p.searchUrlPrefix)
+        assertEquals(SearchEngine.DUCKDUCKGO, p.searchEngine)
+        assertEquals(false, p.sendWithoutConfirming)
+        assertNull(p.homeCity)
+        assertNull(p.homeAddress)
+        assertNull(p.workAddress)
+        assertNull(p.musicApp)
         assertEquals(
             mapOf(
                 LockGroup.CALLS to LockRule.ALLOW,
@@ -73,24 +81,19 @@ class SettingsRepositoryTest {
     }
 
     @Test
-    fun primaryLangFollowsDeviceLanguageOrEnglish() {
-        assertEquals(Lang.ES, defaultPrimaryLang(Locale.forLanguageTag("es-MX")))
-        assertEquals(Lang.ES, defaultPrimaryLang(Locale.forLanguageTag("es-ES")))
-        assertEquals(Lang.EN, defaultPrimaryLang(Locale.US))
-        assertEquals(Lang.EN, defaultPrimaryLang(Locale.GERMANY))
+    fun theVoiceIsTheOneOfTheChosenLanguage() {
+        val p = CardoPrefs(voiceEn = "en-1", voiceEs = "es-1")
+        assertEquals("en-1", p.voice)
+        assertEquals("es-1", p.copy(lang = Lang.ES).voice)
     }
 
     @Test
-    fun primaryLangDefaultUsesTheGivenLocaleWhenUnset() {
-        val saved = Locale.getDefault()
-        try {
-            Locale.setDefault(Locale.forLanguageTag("es-ES"))
-            assertEquals(Lang.ES, read().primaryLang)
-            Locale.setDefault(Locale.US)
-            assertEquals(Lang.EN, read().primaryLang)
-        } finally {
-            Locale.setDefault(saved)
-        }
+    fun aPlaceIsKeptAsOneCleanLine() {
+        assertEquals("A Coruña", cleanPlace("  A   Coruña \n"))
+        assertEquals("Calle Mayor 2, Madrid", cleanPlace("Calle Mayor 2,\tMadrid"))
+        assertNull(cleanPlace("   "))
+        assertNull(cleanPlace("\u0000\u0007"))
+        assertEquals(MAX_PLACE_LENGTH, cleanPlace("a".repeat(500))!!.length)
     }
 
     @Test
@@ -99,8 +102,10 @@ class SettingsRepositoryTest {
             onboardingDone = true,
             listeningMode = ListeningMode.CHARGING_ONLY,
             sensitivity = SensitivityPref.HIGH,
-            languageMode = LanguageMode.FIXED,
-            primaryLang = Lang.ES,
+            lang = Lang.ES,
+            onboardingStep = "WAKE",
+            bareWakeWord = true,
+            onlyMyVoice = false,
             voiceEn = "en-us-x-tpd-local",
             voiceEs = "es-es-x-eed-local",
             speechRate = 1.25f,
@@ -118,7 +123,12 @@ class SettingsRepositoryTest {
             calendarId = 4_000_000_001L,
             historyEnabled = true,
             lowBatteryPause = false,
-            searchUrlPrefix = "https://example.org/search?q=",
+            sendWithoutConfirming = true,
+            searchEngine = SearchEngine.STARTPAGE,
+            homeCity = "A Coruña",
+            homeAddress = "Rúa Real 1, A Coruña",
+            workAddress = "Calle Mayor 2, Madrid",
+            musicApp = "org.example.player",
         )
         runBlocking { repo.update { changed } }
         assertEquals(changed, read())
@@ -134,6 +144,14 @@ class SettingsRepositoryTest {
             runBlocking { repo.update { it.copy(sensitivity = s) } }
             assertEquals(s, read().sensitivity)
         }
+        for (l in Lang.entries) {
+            runBlocking { repo.update { it.copy(lang = l) } }
+            assertEquals(l, read().lang)
+        }
+        for (e in SearchEngine.entries) {
+            runBlocking { repo.update { it.copy(searchEngine = e) } }
+            assertEquals(e, read().searchEngine)
+        }
         for (f in VoiceFeedback.entries) {
             runBlocking { repo.update { it.copy(voiceFeedback = f) } }
             assertEquals(f, read().voiceFeedback)
@@ -146,9 +164,14 @@ class SettingsRepositoryTest {
 
     @Test
     fun nullableFieldsRoundTripNullAfterBeingSet() {
-        runBlocking { repo.update { it.copy(voiceEn = "a", voiceEs = "b", calendarId = 7L) } }
-        runBlocking { repo.update { it.copy(voiceEn = null, voiceEs = null, calendarId = null) } }
+        runBlocking { repo.update { it.copy(voiceEn = "a", voiceEs = "b", calendarId = 7L, onboardingStep = "MODE", homeCity = "Vigo", homeAddress = "x", workAddress = "y", musicApp = "z") } }
+        runBlocking { repo.update { CardoPrefs() } }
         val p = read()
+        assertNull(p.onboardingStep)
+        assertNull(p.homeCity)
+        assertNull(p.homeAddress)
+        assertNull(p.workAddress)
+        assertNull(p.musicApp)
         assertNull(p.voiceEn)
         assertNull(p.voiceEs)
         assertNull(p.calendarId)
@@ -168,8 +191,8 @@ class SettingsRepositoryTest {
             store.edit {
                 it[stringPreferencesKey("listening_mode")] = "SOMETIMES"
                 it[stringPreferencesKey("sensitivity")] = "EXTREME"
-                it[stringPreferencesKey("language_mode")] = "???"
-                it[stringPreferencesKey("primary_lang")] = "FR"
+                it[stringPreferencesKey("lang")] = "FR"
+                it[stringPreferencesKey("search_engine")] = "ALTAVISTA"
                 it[stringPreferencesKey("voice_feedback")] = "LOUD"
                 it[stringPreferencesKey("lock_CALLS")] = "MAYBE"
                 it[stringPreferencesKey("lock_MESSAGES")] = "CONFIRM"
@@ -180,8 +203,8 @@ class SettingsRepositoryTest {
         val d = CardoPrefs()
         assertEquals(d.listeningMode, p.listeningMode)
         assertEquals(d.sensitivity, p.sensitivity)
-        assertEquals(d.languageMode, p.languageMode)
-        assertEquals(d.primaryLang, p.primaryLang)
+        assertEquals(d.lang, p.lang)
+        assertEquals(d.searchEngine, p.searchEngine)
         assertEquals(d.voiceFeedback, p.voiceFeedback)
         assertEquals(LockRule.ALLOW, p.lockRules.getValue(LockGroup.CALLS))
         assertEquals(LockRule.CONFIRM, p.lockRules.getValue(LockGroup.MESSAGES))

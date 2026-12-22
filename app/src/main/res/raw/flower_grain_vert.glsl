@@ -3,7 +3,7 @@
 
 layout(location = 0) in vec2 aCorner;  // -1..1
 
-uniform vec4 uGrain;  // clump half-width in style widths, clumps per style
+uniform vec4 uGrain;  // clump half-width in style widths, clumps per style, share of the styles that carry pollen
 
 out vec2 vLocal;       // position in the clump, in clump half-widths, so grains stay round
 out vec4 vShade;       // occlusion, random, level, swirl
@@ -29,9 +29,10 @@ void main() {
     vec2 along = vt.xy / max(seen, 1e-3);
     vec2 across = vec2(-along.y, along.x);
     // Clumps of every size, most of them small, clinging to one side of the style or the other. A closed bud and a
-    // style that has shed its pollen show none.
+    // style that has shed its pollen show none, and a small bloom keeps it on a few styles only: at that size more
+    // of it is no longer seen as pollen.
     float halfWidth = fl.width * uGrain.x * (0.40 + 1.25 * h2 * h2) * (1.0 - 0.25 * fl.f) * smoothstep(0.15, 0.8, fl.open)
-        * step(0.001, fl.pollen);
+        * step(0.001, fl.pollen) * step(rnd(id, 8), uGrain.z);
     float halfLength = clamp(fl.pollen * fl.len / float(per) * 0.85 * seen, halfWidth, halfWidth * 1.7) * (0.8 + 0.5 * h3);
     v.xy += across * (h3 - 0.5) * fl.width * 1.5;
     v.xy += along * aCorner.x * halfLength + across * aCorner.y * halfWidth;

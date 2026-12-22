@@ -62,6 +62,6 @@ data class CardoPrefs(
 /** The longest place name or address Cardo keeps. */
 const val MAX_PLACE_LENGTH = 120
 
-/** A place typed by the user: trimmed, one line, at most [MAX_PLACE_LENGTH] characters; null when nothing is left. */
+/** A place typed by the user: one line with single spaces, at most [MAX_PLACE_LENGTH] characters; null when nothing is left. */
 fun cleanPlace(raw: String): String? =
-    raw.filterNot { it.isISOControl() }.trim().replace(Regex("\\s+"), " ").take(MAX_PLACE_LENGTH).trim().ifEmpty { null }
+    raw.replace(Regex("[\\s\\p{Cntrl}]+"), " ").trim().take(MAX_PLACE_LENGTH).trim().ifEmpty { null }

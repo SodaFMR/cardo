@@ -51,6 +51,7 @@ import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
 import io.github.sodafmr.cardo.ui.panel.cards.PanelPalette
 import kotlinx.coroutines.launch
+import io.github.sodafmr.cardo.ui.theme.Corners
 
 /**
  * Write or edit one note in a bottom sheet. Closing the sheet any way (Save, swipe down, tap outside, back) keeps what
@@ -87,7 +88,7 @@ internal fun NoteEditor(
     ModalBottomSheet(
         onDismissRequest = { if (!closing) { closing = true; keep() }; onDismiss() },
         sheetState = sheetState,
-        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+        shape = RoundedCornerShape(topStart = Corners.Sheet, topEnd = Corners.Sheet),
         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
         NoteEditorContent(
@@ -147,9 +148,9 @@ internal fun NoteEditorContent(
         Box(
             Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(20.dp))
+                .clip(RoundedCornerShape(Corners.Small))
                 .background(colors.surfaceContainerHighest.copy(alpha = 0.6f))
-                .border(1.dp, colors.outlineVariant, RoundedCornerShape(20.dp))
+                .border(1.dp, colors.outlineVariant, RoundedCornerShape(Corners.Small))
                 .heightIn(min = 140.dp)
                 .padding(16.dp),
         ) {

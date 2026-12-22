@@ -5,6 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -24,41 +25,59 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.dp
 import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.brain.schema.CardoPermission
+import io.github.sodafmr.cardo.net.NetMode
+import io.github.sodafmr.cardo.ui.components.ActionTile
 import io.github.sodafmr.cardo.ui.components.CardShape
 import io.github.sodafmr.cardo.ui.components.CardoScreen
-import io.github.sodafmr.cardo.ui.components.NoInternetBadge
+import io.github.sodafmr.cardo.ui.components.ModeBadge
 import io.github.sodafmr.cardo.ui.components.ScreenMargin
 import io.github.sodafmr.cardo.ui.components.SectionHeader
 import io.github.sodafmr.cardo.ui.components.SectionNote
 import io.github.sodafmr.cardo.ui.components.TileGroup
 import io.github.sodafmr.cardo.ui.components.cardoTile
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
+import io.github.sodafmr.cardo.ui.theme.CardoType
+import io.github.sodafmr.cardo.ui.theme.Space
 
 internal object PrivacyTags {
-    const val PROMISE = "privacy_promise"
+    const val LOCAL = "privacy_local"
+    const val NO_INTERNET = "privacy_no_internet"
+    const val UNDECIDED = "privacy_undecided"
+    const val CHANGE_MODE = "privacy_change_mode"
+    fun mode(mode: NetMode) = "privacy_mode_${mode.name.lowercase()}"
     fun permission(permission: CardoPermission) = "privacy_permission_${permission.name.lowercase()}"
 }
 
 /**
- * Cardo's privacy promise in plain words, then every permission it can ask for, why, and whether it is granted right
- * now. Tapping one that is not granted calls [onGrant] (the host requests it or opens the right system screen).
+ * What stays on the phone, what each mode sends and to whom, and every permission Cardo can ask for, why, and
+ * whether it is granted right now. The mode in use is marked, and a tile leads to where it is changed. An app that
+ * offers only [NetMode.OFFLINE] has no internet permission and says that instead of listing modes. Tapping a
+ * permission that is not granted calls [onGrant] (the host requests it or opens the right system screen).
  *
  * Stateless: [permissionStatus] is the live state (a missing entry counts as not granted); update it when the user
  * comes back from the system screen.
+ *
+ * @param modes what this app can offer.
+ * @param mode what the user chose to let out of the phone, null while undecided.
  */
 @Composable
 fun PrivacyScreen(
+    modes: Set<NetMode>,
+    mode: NetMode?,
     permissionStatus: Map<CardoPermission, Boolean>,
     onGrant: (CardoPermission) -> Unit,
+    onChangeMode: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -67,10 +86,28 @@ fun PrivacyScreen(
             Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(start = ScreenMargin, end = ScreenMargin, top = 4.dp, bottom = 40.dp),
+                .padding(start = ScreenMargin, end = ScreenMargin, top = Space.XS, bottom = Space.Page),
         ) {
-            Promise()
-            SectionHeader(stringResource(R.string.privacy_permissions_title))
+            ModeBadge(modes, mode, Modifier.padding(start = Space.XS))
+            SectionHeader(stringResource(R.string.privacy_local_title), icon = CardoIcons.Smartphone)
+            Column(
+                Modifier.fillMaxWidth().cardoTile(CardShape).testTag(PrivacyTags.LOCAL).padding(Space.XL),
+                verticalArrangement = Arrangement.spacedBy(Space.L),
+            ) {
+                Fact(CardoIcons.Mic, stringResource(R.string.privacy_local_voice))
+                Fact(CardoIcons.Fingerprint, stringResource(R.string.privacy_local_voiceprint))
+                Fact(CardoIcons.History, stringResource(R.string.privacy_local_history))
+            }
+            SectionHeader(stringResource(R.string.privacy_sends_title), icon = CardoIcons.Public)
+            if (modes.size <= 1) {
+                Column(Modifier.fillMaxWidth().cardoTile(CardShape).testTag(PrivacyTags.NO_INTERNET).padding(Space.XL)) {
+                    Fact(CardoIcons.WifiOff, stringResource(R.string.privacy_sends_none_app))
+                }
+            } else {
+                if (mode == null) SectionNote(stringResource(R.string.privacy_sends_undecided), Modifier.testTag(PrivacyTags.UNDECIDED))
+                Sends(modes, mode, onChangeMode)
+            }
+            SectionHeader(stringResource(R.string.privacy_permissions_title), icon = CardoIcons.Security)
             SectionNote(stringResource(R.string.privacy_permissions_body))
             TileGroup {
                 CardoPermission.entries.filter { it != CardoPermission.ONLINE }.forEach { permission ->
@@ -83,38 +120,95 @@ fun PrivacyScreen(
     }
 }
 
-/** The badge, a one-line headline and three facts, each with its glyph. */
+/** One tile per mode this app offers, each with what it sends and to whom, and the way to change the mode. */
 @Composable
-private fun Promise() {
+private fun Sends(modes: Set<NetMode>, mode: NetMode?, onChangeMode: () -> Unit) {
+    TileGroup {
+        if (NetMode.OFFLINE in modes) {
+            tile { shape ->
+                ModeTile(NetMode.OFFLINE, stringResource(R.string.mode_offline), mode == NetMode.OFFLINE, shape) {
+                    Sent(null, stringResource(R.string.mode_offline_body))
+                    Sent(null, stringResource(R.string.privacy_offline_search))
+                }
+            }
+        }
+        if (NetMode.ONLINE_ANSWERS in modes) {
+            tile { shape ->
+                ModeTile(NetMode.ONLINE_ANSWERS, stringResource(R.string.mode_online), mode == NetMode.ONLINE_ANSWERS, shape) {
+                    Sent(stringResource(R.string.privacy_online_weather_title), stringResource(R.string.privacy_online_weather))
+                    Sent(stringResource(R.string.privacy_online_facts_title), stringResource(R.string.privacy_online_facts))
+                    Sent(stringResource(R.string.privacy_online_rates_title), stringResource(R.string.privacy_online_rates))
+                    Sent(null, stringResource(R.string.privacy_online_address))
+                    Sent(null, stringResource(R.string.privacy_online_never))
+                }
+            }
+        }
+        if (NetMode.YOUR_AI in modes) {
+            tile { shape ->
+                ModeTile(NetMode.YOUR_AI, stringResource(R.string.mode_your_ai), mode == NetMode.YOUR_AI, shape) {
+                    Sent(null, stringResource(R.string.privacy_your_ai))
+                }
+            }
+        }
+        tile { shape ->
+            ActionTile(CardoIcons.Tune, stringResource(R.string.privacy_change_mode), null, shape, onChangeMode, Modifier.testTag(PrivacyTags.CHANGE_MODE))
+        }
+    }
+}
+
+/** A mode: its name, a mark when it is the one in use, and what it sends. */
+@Composable
+private fun ModeTile(mode: NetMode, name: String, chosen: Boolean, shape: Shape, content: @Composable ColumnScope.() -> Unit) {
     val colors = MaterialTheme.colorScheme
     Column(
-        Modifier.fillMaxWidth().cardoTile(CardShape).testTag(PrivacyTags.PROMISE).padding(20.dp),
+        Modifier.fillMaxWidth().cardoTile(shape).testTag(PrivacyTags.mode(mode)).padding(Space.XL),
+        verticalArrangement = Arrangement.spacedBy(Space.M),
     ) {
-        NoInternetBadge()
-        Spacer(Modifier.height(16.dp))
-        Text(
-            stringResource(R.string.privacy_promise_title),
-            style = MaterialTheme.typography.headlineSmall.copy(lineBreak = LineBreak.Heading),
-            color = colors.onSurface,
-        )
-        Spacer(Modifier.height(16.dp))
-        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Fact(CardoIcons.WifiOff, stringResource(R.string.privacy_promise_internet))
-            Fact(CardoIcons.Lock, stringResource(R.string.privacy_promise_local))
-            Fact(CardoIcons.History, stringResource(R.string.privacy_promise_history))
+        Row(Modifier.semantics(mergeDescendants = true) { heading() }, verticalAlignment = Alignment.CenterVertically) {
+            Text(name, style = CardoType.Subtitle, color = colors.onSurface, modifier = Modifier.weight(1f))
+            if (chosen) {
+                Spacer(Modifier.width(Space.S))
+                Pill(stringResource(R.string.privacy_sends_chosen), CardoIcons.Check, colors.primaryContainer, colors.onPrimaryContainer)
+            }
         }
+        content()
+    }
+}
+
+/** One thing a mode sends: what it is about in violet, when it has a name, and the sentence that says who gets what. */
+@Composable
+private fun Sent(title: String?, text: String) {
+    val colors = MaterialTheme.colorScheme
+    Column(Modifier.semantics(mergeDescendants = true) {}) {
+        if (title != null) Text(title, style = CardoType.Label, color = colors.primary)
+        Text(text, style = CardoType.Body, color = if (title != null) colors.onSurface else colors.onSurfaceVariant)
     }
 }
 
 @Composable
 private fun Fact(icon: ImageVector, text: String) {
     val colors = MaterialTheme.colorScheme
-    Row(verticalAlignment = Alignment.Top) {
-        Box(Modifier.size(36.dp).clip(CircleShape).background(colors.tertiaryContainer), contentAlignment = Alignment.Center) {
-            Icon(icon, contentDescription = null, tint = colors.onTertiaryContainer, modifier = Modifier.size(20.dp))
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(36.dp).clip(CircleShape).background(colors.primaryContainer), contentAlignment = Alignment.Center) {
+            Icon(icon, contentDescription = null, tint = colors.onPrimaryContainer, modifier = Modifier.size(20.dp))
         }
-        Spacer(Modifier.width(14.dp))
-        Text(text, style = MaterialTheme.typography.bodyLarge, color = colors.onSurface, modifier = Modifier.weight(1f).padding(top = 6.dp))
+        Spacer(Modifier.width(Space.L))
+        Text(text, style = CardoType.Body, color = colors.onSurface, modifier = Modifier.weight(1f))
+    }
+}
+
+/** A small label with a glyph: "Chosen", "Granted". The words carry the state; the colour only helps. */
+@Composable
+private fun Pill(text: String, icon: ImageVector?, fill: Color, content: Color) {
+    Row(
+        Modifier.clip(CircleShape).background(fill).padding(start = if (icon != null) Space.S else Space.M, end = Space.M, top = Space.XS, bottom = Space.XS),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (icon != null) {
+            Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(16.dp))
+            Spacer(Modifier.width(Space.XS))
+        }
+        Text(text, style = CardoType.Caption, color = content)
     }
 }
 
@@ -124,7 +218,7 @@ private fun PermissionTile(
     permission: CardoPermission,
     granted: Boolean,
     onGrant: (CardoPermission) -> Unit,
-    shape: androidx.compose.ui.graphics.Shape,
+    shape: Shape,
 ) {
     val colors = MaterialTheme.colorScheme
     val info = permission.info
@@ -137,61 +231,41 @@ private fun PermissionTile(
             .semantics(mergeDescendants = true) {}
             .testTag(PrivacyTags.permission(permission))
             .heightIn(min = 72.dp)
-            .padding(start = 16.dp, end = 12.dp, top = 14.dp, bottom = 14.dp),
+            .padding(start = Space.L, end = Space.M, top = Space.L, bottom = Space.L),
         verticalAlignment = Alignment.Top,
     ) {
         Box(
-            Modifier.size(44.dp).clip(CircleShape).background(if (granted) colors.tertiaryContainer else colors.surfaceVariant),
+            Modifier.size(44.dp).clip(CircleShape).background(if (granted) colors.primaryContainer else colors.surfaceVariant),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 info.icon,
                 contentDescription = null,
-                tint = if (granted) colors.onTertiaryContainer else colors.onSurfaceVariant,
+                tint = if (granted) colors.onPrimaryContainer else colors.onSurfaceVariant,
                 modifier = Modifier.size(22.dp),
             )
         }
-        Spacer(Modifier.width(14.dp))
+        Spacer(Modifier.width(Space.L))
         Column(Modifier.weight(1f)) {
-            Text(stringResource(info.title), style = MaterialTheme.typography.titleMedium, color = colors.onSurface)
-            Spacer(Modifier.height(2.dp))
-            Text(stringResource(info.why), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
-            Spacer(Modifier.height(10.dp))
-            StatusPill(granted)
+            Text(stringResource(info.title), style = CardoType.BodyStrong, color = colors.onSurface)
+            Spacer(Modifier.height(Space.Hair))
+            Text(stringResource(info.why), style = CardoType.Small, color = colors.onSurfaceVariant)
+            Spacer(Modifier.height(Space.S))
+            if (granted) {
+                Pill(stringResource(R.string.privacy_granted), CardoIcons.Check, colors.primaryContainer, colors.onPrimaryContainer)
+            } else {
+                Pill(stringResource(R.string.privacy_not_granted), null, colors.surfaceVariant, colors.onSurfaceVariant)
+            }
         }
         if (!granted) {
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(Space.S))
             Icon(
                 CardoIcons.ChevronForward,
                 contentDescription = null,
                 tint = colors.onSurfaceVariant,
-                modifier = Modifier.padding(top = 10.dp).size(24.dp),
+                modifier = Modifier.padding(top = Space.S).size(24.dp),
             )
         }
-    }
-}
-
-/** "Granted" on sage with a check, or "Not granted" on a neutral pill: the words carry the state, colour only helps. */
-@Composable
-private fun StatusPill(granted: Boolean) {
-    val colors = MaterialTheme.colorScheme
-    Row(
-        Modifier
-            .clip(CircleShape)
-            .background(if (granted) colors.tertiaryContainer else colors.surfaceVariant)
-            .padding(start = if (granted) 8.dp else 12.dp, end = 12.dp, top = 4.dp, bottom = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        val tint = if (granted) colors.onTertiaryContainer else colors.onSurfaceVariant
-        if (granted) {
-            Icon(CardoIcons.Check, contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
-            Spacer(Modifier.width(4.dp))
-        }
-        Text(
-            stringResource(if (granted) R.string.privacy_granted else R.string.privacy_not_granted),
-            style = MaterialTheme.typography.labelMedium,
-            color = tint,
-        )
     }
 }
 

@@ -25,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -292,25 +293,9 @@ private fun PermissionRow(permission: CardoPermission, granted: Boolean, shape: 
     val colors = MaterialTheme.colorScheme
     val text = permission.setupText
     val title = stringResource(text.title)
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .cardoTile(shape)
-            .testTag("onboarding_permission_${permission.name.lowercase()}")
-            .heightIn(min = 72.dp)
-            .padding(start = Space.L, end = Space.M, top = Space.M, bottom = Space.M),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(Modifier.size(44.dp).clip(CircleShape).background(colors.primaryContainer), contentAlignment = Alignment.Center) {
-            Icon(text.icon, contentDescription = null, tint = colors.onPrimaryContainer, modifier = Modifier.size(22.dp))
-        }
-        Spacer(Modifier.width(Space.L))
-        Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}) {
-            Text(title, style = CardoType.BodyStrong, color = colors.onSurface)
-            Spacer(Modifier.height(Space.Hair))
-            Text(stringResource(text.why), style = CardoType.Small, color = colors.onSurfaceVariant)
-        }
-        Spacer(Modifier.width(Space.S))
+    // With large text the button goes under the words, which then have the whole row to themselves.
+    val stacked = LocalDensity.current.fontScale >= 1.5f
+    val state: @Composable () -> Unit = {
         if (granted) {
             val allowed = stringResource(R.string.onboarding_permission_allowed)
             Box(Modifier.size(48.dp).semantics { contentDescription = allowed }, contentAlignment = Alignment.Center) {
@@ -336,6 +321,34 @@ private fun PermissionRow(permission: CardoPermission, granted: Boolean, shape: 
             }
         }
     }
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .cardoTile(shape)
+            .testTag("onboarding_permission_${permission.name.lowercase()}")
+            .heightIn(min = 72.dp)
+            .padding(start = Space.L, end = Space.M, top = Space.M, bottom = Space.M),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (!stacked) {
+            Box(Modifier.size(44.dp).clip(CircleShape).background(colors.primaryContainer), contentAlignment = Alignment.Center) {
+                Icon(text.icon, contentDescription = null, tint = colors.onPrimaryContainer, modifier = Modifier.size(22.dp))
+            }
+            Spacer(Modifier.width(Space.L))
+        }
+        Column(Modifier.weight(1f)) {
+            Column(Modifier.semantics(mergeDescendants = true) {}) {
+                Text(title, style = CardoType.BodyStrong, color = colors.onSurface)
+                Spacer(Modifier.height(Space.Hair))
+                Text(stringResource(text.why), style = CardoType.Small, color = colors.onSurfaceVariant)
+            }
+            if (stacked) state()
+        }
+        if (!stacked) {
+            Spacer(Modifier.width(Space.S))
+            state()
+        }
+    }
 }
 
 private class PermissionText(val icon: ImageVector, val title: Int, val why: Int)
@@ -354,18 +367,15 @@ internal fun DoneStep(wakePhrase: String, micGranted: Boolean, flowerFrame: ((Fl
     HeroLayout(hero = { side -> HeroFlower(FlowerState.Success, level = { 0f }, flowerFrame?.invoke(FlowerState.Success), side) }) {
         StepTitle(stringResource(R.string.onboarding_done_title), CardoType.Headline)
         Spacer(Modifier.height(Space.M))
-        if (micGranted) {
-            StepBody(stringResource(R.string.onboarding_done_body))
-            Spacer(Modifier.height(Space.M))
-            Text(
-                stringResource(R.string.quoted, stringResource(R.string.onboarding_done_example, wakePhrase)),
-                style = CardoType.Subtitle.copy(lineBreak = LineBreak.Heading),
-                color = MaterialTheme.colorScheme.primary,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
-            )
-        } else {
-            StepBody(stringResource(R.string.onboarding_done_no_mic))
-        }
+        // Without the microphone the first request is typed, so it has no wake phrase.
+        StepBody(stringResource(if (micGranted) R.string.onboarding_done_body else R.string.onboarding_done_no_mic))
+        Spacer(Modifier.height(Space.M))
+        Text(
+            stringResource(R.string.quoted, if (micGranted) stringResource(R.string.onboarding_done_example, wakePhrase) else stringResource(R.string.onboarding_done_typed)),
+            style = CardoType.Subtitle.copy(lineBreak = LineBreak.Heading),
+            color = MaterialTheme.colorScheme.primary,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
     }
 }

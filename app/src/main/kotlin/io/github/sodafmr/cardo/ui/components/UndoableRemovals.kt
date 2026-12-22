@@ -23,7 +23,7 @@ import kotlinx.coroutines.launch
 /**
  * Removal with an undo snackbar, for stateless lists that only have "remove this" callbacks.
  *
- * [remove] hides the item at once and shows "[message] · Undo". If Undo is tapped nothing was ever reported to the
+ * [remove] hides the item at once and shows [message] with an Undo action. If Undo is tapped nothing was ever reported to the
  * caller and the item simply comes back. Otherwise the removal is committed (the caller's callback runs) when the
  * snackbar goes away: after its timeout, when another removal starts, or when the screen leaves composition, so a
  * removal is never lost by navigating away. At most one removal waits at a time.

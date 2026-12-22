@@ -172,7 +172,7 @@ internal object PanelSamples {
             ),
             "Weather" to Sample(
                 if (es) "¿Qué tiempo hace en Madrid?" else "What's the weather in Madrid?",
-                if (es) "En Madrid hay 18 grados y está poco nuboso. Mañana llueve." else "It's 18 degrees and partly cloudy in Madrid. Rain tomorrow.",
+                if (es) "En Madrid hay 18 grados y está poco nuboso. Mañana llueve." else "It's 64 degrees and partly cloudy in Madrid. Rain tomorrow.",
                 Card.Weather(
                     "Madrid", 18, Sky.PARTLY_CLOUDY,
                     listOf(
@@ -196,8 +196,8 @@ internal object PanelSamples {
             ),
             "Playing" to Sample(
                 if (es) "¿Qué está sonando?" else "What's playing?",
-                if (es) "Suena Gymnopédie No. 1, de Erik Satie." else "This is Gymnopédie No. 1, by Erik Satie.",
-                Card.Info("Gymnopédie No. 1", if (es) "Erik Satie, Música" else "Erik Satie, Music"),
+                if (es) "Suena Gymnopédie n.º 1, de Erik Satie." else "This is Gymnopédie No. 1, by Erik Satie.",
+                Card.Info(if (es) "Erik Satie, Música" else "Erik Satie, Music", if (es) "Gymnopédie n.º 1" else "Gymnopédie No. 1"),
             ),
             "Info" to Sample(
                 if (es) "¿Cuánta batería me queda?" else "How much battery do I have?",

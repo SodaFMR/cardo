@@ -24,9 +24,8 @@ import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.sodafmr.cardo.brain.schema.ReminderItem
+import io.github.sodafmr.cardo.testing.Devices
 import io.github.sodafmr.cardo.testing.ScreenSamples
-import io.github.sodafmr.cardo.ui.home.HOME_ES
-import io.github.sodafmr.cardo.ui.home.HOME_PHONE
 import io.github.sodafmr.cardo.ui.theme.CardoTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -36,7 +35,7 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 
 @RunWith(AndroidJUnit4::class)
-@Config(qualifiers = HOME_PHONE)
+@Config(qualifiers = Devices.PHONE)
 class RemindersTest {
     @get:Rule
     val rule = createAndroidComposeRule<ComponentActivity>()
@@ -201,7 +200,7 @@ class RemindersTest {
 
     @Test
     fun earlierOpenRemindersSitUnderToday() {
-        val overdue = ScreenSamples.remindersEn.first().copy(id = 99, task = "Overdue thing", at = ScreenSamples.remindersEn.first().at.minusDays(2))
+        val overdue = ScreenSamples.remindersEn.first().copy(id = 99, task = "Overdue thing", at = ScreenSamples.remindersEn.first().at!!.minusDays(2))
         show(listOf(overdue) + ScreenSamples.remindersEn)
         rule.onNodeWithTag(RemindersTags.row(99)).assertIsDisplayed()
         val today = rule.onNodeWithText("Today").fetchSemanticsNode().positionInRoot.y
@@ -233,19 +232,19 @@ class RemindersTest {
     fun emptyStateSuggestsAskingCardo() {
         show(emptyList())
         rule.onNodeWithText("No reminders yet").assertIsDisplayed()
-        rule.onNodeWithText("“Cardo, remind me to call Alex at 6”").assertIsDisplayed()
+        rule.onNodeWithText("“Hey Cardo, remind me to call Alex at 6”").assertIsDisplayed()
     }
 
     @Test
-    @Config(qualifiers = HOME_ES)
+    @Config(qualifiers = Devices.PHONE_ES)
     fun emptyStateIsInSpanish() {
         show(emptyList())
         rule.onNodeWithText("Aún no hay recordatorios").assertIsDisplayed()
-        rule.onNodeWithText("«Cardo, recuérdame llamar a Álex a las 6»").assertIsDisplayed()
+        rule.onNodeWithText("«Oye Cardo, recuérdame llamar a Álex a las 6»").assertIsDisplayed()
     }
 
     @Test
-    @Config(qualifiers = HOME_ES)
+    @Config(qualifiers = Devices.PHONE_ES)
     fun spanishGroupsAndUndo() {
         show(ScreenSamples.remindersEs)
         listOf("Hoy", "Mañana", "Más adelante").forEach { rule.onNodeWithText(it).assertIsDisplayed() }
@@ -272,7 +271,7 @@ class RemindersTest {
     }
 
     @Test
-    @Config(qualifiers = HOME_PHONE, fontScale = 2f)
+    @Config(qualifiers = Devices.PHONE, fontScale = 2f)
     fun longReminderStaysInsideTheScreenAtFontScale200() {
         show(listOf(ScreenSamples.longReminder))
         rule.onNodeWithTag(RemindersTags.row(8)).assertIsDisplayed()

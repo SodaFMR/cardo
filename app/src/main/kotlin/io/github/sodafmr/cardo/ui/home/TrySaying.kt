@@ -56,6 +56,7 @@ import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.ui.components.isLightTheme
 import io.github.sodafmr.cardo.ui.theme.LocalReducedMotion
 import kotlinx.coroutines.delay
+import io.github.sodafmr.cardo.ui.theme.Corners
 
 /** How long each example stays up before the next one fades in. */
 internal const val TRY_SAYING_INTERVAL_MS = 3_500L
@@ -146,7 +147,7 @@ private val FadeInSpring = spring<Float>(stiffness = Spring.StiffnessVeryLow)
 private val FadeOutSpring = spring<Float>(stiffness = Spring.StiffnessLow)
 private val LiftSpring = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessVeryLow, visibilityThreshold = IntOffset.VisibilityThreshold)
 
-private val CarouselShape = RoundedCornerShape(24.dp)
+private val CarouselShape = RoundedCornerShape(Corners.Card)
 
 /** The card's wash: lilac drifting into a blush of magenta, the bloom's colours turned down to a whisper. */
 @Composable

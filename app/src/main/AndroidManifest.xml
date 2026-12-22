@@ -15,6 +15,7 @@
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="Cardo"
+        android:localeConfig="@xml/locales_config"
         android:networkSecurityConfig="@xml/network_security_config"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:theme="@style/Theme.Cardo">
@@ -26,14 +27,32 @@
             android:authorities="${applicationId}.onnxruntime_telemetry_initializer"
             tools:node="remove" />
 
+        <!-- A change of language reaches the screens without starting the window again. -->
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:configChanges="locale|layoutDirection"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- The screens other parts of Cardo open: its alarms, reminders, notes and settings. Not for other apps. -->
+        <activity-alias
+            android:name=".ShowScreen"
+            android:exported="false"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="io.github.sodafmr.cardo.action.SHOW_ALARMS" />
+                <action android:name="io.github.sodafmr.cardo.action.SHOW_REMINDERS" />
+                <action android:name="io.github.sodafmr.cardo.action.SHOW_NOTES" />
+                <action android:name="io.github.sodafmr.cardo.action.SHOW_SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
 
         <service
             android:name=".assistant.CardoVoiceInteractionService"

@@ -35,6 +35,7 @@ import io.github.sodafmr.cardo.ui.components.cardoTile
 import io.github.sodafmr.cardo.ui.flower.FlowerState
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
 import io.github.sodafmr.cardo.ui.panel.cards.PanelPalette
+import io.github.sodafmr.cardo.ui.theme.Space
 
 /** Where the source lives; the About screen shows it as "github.com/SodaFMR/cardo" and opens it through `onOpenLink`. */
 const val SOURCE_URL = "https://github.com/SodaFMR/cardo"
@@ -68,7 +69,7 @@ fun AboutScreen(
             Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(start = ScreenMargin, end = ScreenMargin, bottom = 40.dp),
+                .padding(start = ScreenMargin, end = ScreenMargin, bottom = Space.Page),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             HeroFlower(FlowerState.Listening, level = { 0f }, frame = RestingFlowerFrame, size = if (large) 120.dp else 184.dp)
@@ -77,18 +78,18 @@ fun AboutScreen(
                 stringResource(R.string.about_version, versionName),
                 style = MaterialTheme.typography.titleSmall,
                 color = colors.onSurfaceVariant,
-                modifier = Modifier.padding(top = 2.dp).testTag(AboutTags.VERSION),
+                modifier = Modifier.padding(top = Space.Hair).testTag(AboutTags.VERSION),
             )
             Text(
                 stringResource(R.string.about_tagline),
                 style = MaterialTheme.typography.bodyLarge.copy(lineBreak = LineBreak.Paragraph),
                 color = colors.onSurface,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = 12.dp, start = 12.dp, end = 12.dp),
+                modifier = Modifier.padding(top = Space.M, start = Space.M, end = Space.M),
             )
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(Space.XXL))
             OpenSourceCard()
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(Space.M))
             TileGroup {
                 tile { shape ->
                     ActionTile(
@@ -120,13 +121,13 @@ fun AboutScreen(
 @Composable
 private fun OpenSourceCard() {
     val colors = MaterialTheme.colorScheme
-    Column(Modifier.fillMaxWidth().cardoTile(CardShape).padding(20.dp)) {
-        Box(Modifier.clip(CircleShape).background(PanelPalette.PrimaryGradient).padding(horizontal = 14.dp, vertical = 6.dp)) {
+    Column(Modifier.fillMaxWidth().cardoTile(CardShape).padding(Space.XL)) {
+        Box(Modifier.clip(CircleShape).background(PanelPalette.PrimaryGradient).padding(horizontal = Space.M, vertical = Space.XS)) {
             Text(stringResource(R.string.about_license_badge), style = MaterialTheme.typography.labelLarge, color = PanelPalette.OnPrimary)
         }
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(Space.M))
         Text(stringResource(R.string.about_open_title), style = MaterialTheme.typography.titleLarge, color = colors.onSurface)
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(Space.XS))
         Text(stringResource(R.string.about_open_body), style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant)
     }
 }

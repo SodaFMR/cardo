@@ -213,12 +213,17 @@ internal fun HomeScreenContent(
             Hero(state.status.listening, level, flowerFrame, size, sharedElement(HomeElement.Hero).testTag(HomeTags.HERO), callbacks::talk)
         }
         if (maxWidth >= TwoColumnWidth) {
-            val heroSize = heroSize(maxWidth / 2, maxHeight, fontScale)
+            val heroSize = heroSize(maxWidth / 2, maxHeight, fontScale, cap = if (maxHeight >= TallWindow) 340.dp else 248.dp)
             Column(
                 Modifier.widthIn(max = TwoColumnMax).fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = Space.XXL, end = Space.XXL, top = Space.S, bottom = Space.Section),
             ) {
                 TopBar(state, callbacks::openPrivacy)
-                Row(horizontalArrangement = Arrangement.spacedBy(Space.Section)) {
+                // A window taller than the content (a tablet) holds the two columns in its middle, not under the title.
+                Row(
+                    Modifier.heightIn(min = (this@BoxWithConstraints.maxHeight - HeaderAllowance * 2).coerceAtLeast(0.dp)),
+                    horizontalArrangement = Arrangement.spacedBy(Space.Page),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
                     Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                         hero(heroSize)
                         ListeningCard(state, callbacks)
@@ -257,6 +262,12 @@ internal fun HomeScreenContent(
 private val TwoColumnWidth = 720.dp
 private val TwoColumnMax = 1040.dp
 private val OneColumnMax = 560.dp
+
+/** From this height on a two-column window has room for a larger bloom. */
+private val TallWindow = 600.dp
+
+/** About the height of the title row, taken off twice so the columns sit in the optical middle of the window. */
+private val HeaderAllowance = 72.dp
 
 // --- top bar -----------------------------------------------------------------------------------------
 
@@ -357,8 +368,8 @@ private val DormantFilters: Array<ColorFilter> = Array(21) { i ->
  * The hero takes most of the width, but stays short enough that the status and examples sit close below it. With
  * large text the words matter more than the picture, so the flower steps back.
  */
-private fun heroSize(width: Dp, height: Dp, fontScale: Float): Dp =
-    if (fontScale >= LARGE_TEXT_SCALE) min(width * 0.5f, 176.dp) else min(min(width * 0.7f, height * 0.6f), 248.dp)
+private fun heroSize(width: Dp, height: Dp, fontScale: Float, cap: Dp = 248.dp): Dp =
+    if (fontScale >= LARGE_TEXT_SCALE) min(width * 0.5f, 176.dp) else min(min(width * 0.7f, height * 0.6f), cap)
 
 private const val LARGE_TEXT_SCALE = 1.5f
 
@@ -538,11 +549,10 @@ private val SizeSpring = spring(dampingRatio = 0.9f, stiffness = Spring.Stiffnes
 @Composable
 private fun Shortcuts(state: HomeUiState, callbacks: HomeCallbacks, sharedElement: @Composable (HomeElement) -> Modifier) {
     val colors = MaterialTheme.colorScheme
-    val clock = when {
-        state.runningTimers > 0 -> pluralStringResource(R.plurals.home_clock_timers, state.runningTimers, state.runningTimers)
-        state.nextAlarm != null -> stringResource(R.string.home_clock_next, state.nextAlarm)
-        else -> stringResource(R.string.home_clock_none)
-    }
+    val clock = listOfNotNull(
+        state.nextAlarm?.let { stringResource(R.string.home_clock_next, it) },
+        if (state.runningTimers > 0) pluralStringResource(R.plurals.home_clock_timers, state.runningTimers, state.runningTimers) else null,
+    ).ifEmpty { listOf(stringResource(R.string.home_clock_none)) }.joinToString("\n")
     val reminders =
         if (state.upcomingReminders > 0) pluralStringResource(R.plurals.home_reminders_upcoming, state.upcomingReminders, state.upcomingReminders)
         else stringResource(R.string.home_reminders_none)

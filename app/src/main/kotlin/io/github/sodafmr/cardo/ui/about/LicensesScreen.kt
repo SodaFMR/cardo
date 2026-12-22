@@ -45,12 +45,16 @@ import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.dp
 import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.ui.components.CardoScreen
+import io.github.sodafmr.cardo.ui.components.SectionHeader
 import io.github.sodafmr.cardo.ui.components.SectionNote
 import io.github.sodafmr.cardo.ui.components.ScreenMargin
+import io.github.sodafmr.cardo.ui.components.TileGap
 import io.github.sodafmr.cardo.ui.components.cardoTile
 import io.github.sodafmr.cardo.ui.components.tileShape
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
+import io.github.sodafmr.cardo.ui.theme.CardoType
 import io.github.sodafmr.cardo.ui.theme.LocalReducedMotion
+import io.github.sodafmr.cardo.ui.theme.Space
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -90,18 +94,39 @@ internal object LicensesTags {
     const val LIST = "licenses_list"
     const val ERROR = "licenses_error"
     fun entry(name: String) = "license_$name"
+    fun credit(url: String) = "credit_$url"
     fun text(name: String) = "license_text_$name"
 }
 
 /**
- * Everything bundled inside Cardo that someone else made (the font, the speech and language engines, models, the
- * Android libraries), read from `assets/licenses/index.json`. Tap one to read its full licence text. Add new
- * components to that file; see its `_doc` entry.
+ * A source of the data Cardo answers with: its [name], the [terms] it is offered under, what Cardo takes from it
+ * ([use]) and its address. Only GeoNames comes with the app; the others are asked over the internet.
+ */
+private class DataCredit(val name: String, val terms: String, val use: String, val url: String)
+
+@Composable
+private fun dataCredits(online: Boolean): List<DataCredit> = buildList {
+    add(DataCredit("GeoNames", "CC BY 4.0", stringResource(R.string.credit_geonames_use), "geonames.org"))
+    if (!online) return@buildList
+    add(DataCredit("Open-Meteo", "CC BY 4.0", stringResource(R.string.credit_open_meteo_use), "open-meteo.com"))
+    add(DataCredit("Wikipedia", "CC BY-SA 4.0", stringResource(R.string.credit_wikipedia_use), "wikipedia.org"))
+    add(DataCredit("Wikidata", "CC0 1.0", stringResource(R.string.credit_wikidata_use), "wikidata.org"))
+    add(DataCredit(stringResource(R.string.source_ecb), stringResource(R.string.credit_ecb_terms), stringResource(R.string.credit_ecb_use), "ecb.europa.eu"))
+}
+
+/**
+ * Everything in Cardo that someone else made. First the data it answers with and the terms of each source, then
+ * what is bundled inside the app (the font, the speech and language engines, models, the Android libraries), read
+ * from `assets/licenses/index.json`. Tap a component to read its full licence text. Add new components to that
+ * file; see its `_doc` entry.
+ *
+ * @param online this app can ask the online sources; an app without internet permission only lists the data it carries.
  */
 @Composable
-fun LicensesScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
+fun LicensesScreen(online: Boolean, onBack: () -> Unit, modifier: Modifier = Modifier) {
     val assets = LocalContext.current.assets
     LicensesContent(
+        online = online,
         load = { withContext(Dispatchers.IO) { runCatching { parseLicenseIndex(assets.open(LICENSES_INDEX).bufferedReader().use { it.readText() }) }.getOrNull() } },
         readText = { file -> withContext(Dispatchers.IO) { runCatching { assets.readLicenseText(file) }.getOrNull() } },
         onBack = onBack,
@@ -111,6 +136,7 @@ fun LicensesScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
 
 @Composable
 internal fun LicensesContent(
+    online: Boolean,
     load: suspend () -> List<LicenseEntry>?,
     readText: suspend (String) -> String?,
     onBack: () -> Unit,
@@ -119,22 +145,34 @@ internal fun LicensesContent(
 ) {
     val loaded by produceState<Loaded>(Loaded.Loading) { value = load()?.let { Loaded.Entries(it) } ?: Loaded.Failed }
     var open by rememberSaveable { mutableStateOf(initiallyOpen.toList()) }
+    val credits = dataCredits(online)
     CardoScreen(stringResource(R.string.licenses_title), onBack, modifier) {
-        when (val state = loaded) {
-            Loaded.Loading -> Unit
-            Loaded.Failed -> Text(
-                stringResource(R.string.licenses_error),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(ScreenMargin).testTag(LicensesTags.ERROR),
-            )
-            is Loaded.Entries -> LazyColumn(
-                Modifier.fillMaxSize().testTag(LicensesTags.LIST),
-                contentPadding = PaddingValues(start = ScreenMargin, end = ScreenMargin, bottom = 40.dp),
-                verticalArrangement = Arrangement.spacedBy(3.dp),
-            ) {
-                item(key = "intro") { SectionNote(stringResource(R.string.licenses_intro), Modifier.padding(top = 4.dp)) }
-                itemsIndexed(state.entries, key = { _, entry -> entry.name }) { index, entry ->
+        LazyColumn(
+            Modifier.fillMaxSize().testTag(LicensesTags.LIST),
+            contentPadding = PaddingValues(start = ScreenMargin, end = ScreenMargin, bottom = Space.Page),
+            verticalArrangement = Arrangement.spacedBy(TileGap),
+        ) {
+            item(key = "intro") { SectionNote(stringResource(R.string.licenses_intro), Modifier.padding(top = Space.XS)) }
+            item(key = "data") {
+                SectionHeader(stringResource(R.string.licenses_data_title), icon = CardoIcons.Public)
+                if (online) SectionNote(stringResource(R.string.credit_online_note))
+            }
+            itemsIndexed(credits, key = { _, credit -> credit.url }) { index, credit -> CreditTile(credit, tileShape(index, credits.size)) }
+            item(key = "software") {
+                SectionHeader(stringResource(R.string.licenses_software_title), icon = CardoIcons.Code)
+                if (loaded is Loaded.Entries) SectionNote(stringResource(R.string.licenses_software_note))
+            }
+            when (val state = loaded) {
+                Loaded.Loading -> Unit
+                Loaded.Failed -> item(key = "error") {
+                    Text(
+                        stringResource(R.string.licenses_error),
+                        style = CardoType.Body,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = Space.L).testTag(LicensesTags.ERROR),
+                    )
+                }
+                is Loaded.Entries -> itemsIndexed(state.entries, key = { _, entry -> entry.name }) { index, entry ->
                     val expanded = entry.name in open
                     LicenseTile(
                         entry,
@@ -146,6 +184,25 @@ internal fun LicensesContent(
                 }
             }
         }
+    }
+}
+
+/** A source of data: its name, its terms in violet as the licences below, what Cardo takes from it, and its address. */
+@Composable
+private fun CreditTile(credit: DataCredit, shape: Shape) {
+    val colors = MaterialTheme.colorScheme
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .cardoTile(shape)
+            .semantics(mergeDescendants = true) {}
+            .testTag(LicensesTags.credit(credit.url))
+            .padding(horizontal = Space.XL, vertical = Space.L),
+    ) {
+        Text(credit.name, style = CardoType.BodyStrong.copy(lineBreak = LineBreak.Heading), color = colors.onSurface)
+        Text(credit.terms, style = CardoType.Small, color = colors.primary, modifier = Modifier.padding(top = Space.Hair))
+        Text(credit.use, style = CardoType.Body, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = Space.S))
+        Text(credit.url, style = CardoType.Small, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = Space.XS))
     }
 }
 
@@ -186,15 +243,15 @@ private fun LicenseTile(
                 .semantics(mergeDescendants = true) {}
                 .testTag(LicensesTags.entry(entry.name))
                 .heightIn(min = 72.dp)
-                .padding(horizontal = 20.dp, vertical = 14.dp),
+                .padding(horizontal = Space.XL, vertical = Space.L),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f)) {
-                Text(entry.name, style = MaterialTheme.typography.titleMedium.copy(lineBreak = LineBreak.Heading), color = colors.onSurface)
-                Spacer(Modifier.height(2.dp))
-                Text(entry.license, style = MaterialTheme.typography.bodyMedium, color = colors.primary)
+                Text(entry.name, style = CardoType.BodyStrong.copy(lineBreak = LineBreak.Heading), color = colors.onSurface)
+                Spacer(Modifier.height(Space.Hair))
+                Text(entry.license, style = CardoType.Small, color = colors.primary)
             }
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(Space.S))
             Icon(
                 CardoIcons.ChevronForward,
                 contentDescription = null,
@@ -202,17 +259,17 @@ private fun LicenseTile(
                 modifier = Modifier.size(24.dp).graphicsLayer { rotationZ = turn },
             )
         }
-        if (expanded) Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 18.dp)) {
+        if (expanded) Column(Modifier.padding(start = Space.XL, end = Space.XL, bottom = Space.XL)) {
             entry.copyright?.let {
-                Text(it, style = MaterialTheme.typography.bodyMedium, color = colors.onSurface)
-                Spacer(Modifier.height(2.dp))
+                Text(it, style = CardoType.Small, color = colors.onSurface)
+                Spacer(Modifier.height(Space.Hair))
             }
-            Text(entry.url, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
-            HorizontalDivider(Modifier.padding(vertical = 12.dp), color = colors.outlineVariant)
+            Text(entry.url, style = CardoType.Small, color = colors.onSurfaceVariant)
+            HorizontalDivider(Modifier.padding(vertical = Space.M), color = colors.outlineVariant)
             val text by produceState<String?>(null, entry.file) { value = readText(entry.file) }
             Text(
                 text ?: "",
-                style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace, lineHeight = MaterialTheme.typography.bodySmall.lineHeight),
+                style = CardoType.Caption.copy(fontFamily = FontFamily.Monospace),
                 color = colors.onSurfaceVariant,
                 modifier = Modifier.testTag(LicensesTags.text(entry.name)),
             )

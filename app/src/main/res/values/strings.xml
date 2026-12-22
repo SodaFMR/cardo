@@ -245,6 +245,7 @@
     <string name="onboarding_done_body">Try it now. Say:</string>
     <string name="onboarding_done_example">%1$s, set a timer for ten minutes</string>
     <string name="onboarding_done_no_mic">Open Cardo and type, or hold the phone’s assistant button.</string>
+    <string name="onboarding_done_typed">Set a timer for ten minutes</string>
     <string name="onboarding_done_finish">Start using Cardo</string>
 
     <!-- Voice step: five phrases that teach Cardo the owner’s voice -->
@@ -457,7 +458,7 @@
     <!-- Settings: about -->
     <string name="settings_about_cardo">About Cardo</string>
     <string name="settings_about_cardo_body">Version, open source and credits</string>
-    <string name="settings_licenses">Open-source licenses</string>
+    <string name="settings_licenses">Licenses and credits</string>
     <string name="settings_licenses_body">What Cardo is built with</string>
 
     <!-- Reminders -->
@@ -470,7 +471,7 @@
     <string name="reminders_deleted_message">Reminder deleted</string>
     <string name="reminders_empty_title">No reminders yet</string>
     <string name="reminders_empty_body">Ask Cardo and it will remind you at the right time.</string>
-    <string name="reminders_empty_example">“Cardo, remind me to call Alex at 6”</string>
+    <string name="reminders_empty_example">“Hey Cardo, remind me to call Alex at 6”</string>
 
     <!-- Notes -->
     <string name="notes_title">Notes</string>
@@ -484,22 +485,63 @@
     <string name="notes_deleted_message">Note deleted</string>
     <string name="notes_empty_title">No notes yet</string>
     <string name="notes_empty_body">Say what you want to remember and Cardo keeps it here.</string>
-    <string name="notes_empty_example">“Cardo, take a note: buy oat milk”</string>
+    <string name="notes_empty_example">“Hey Cardo, take a note: buy oat milk”</string>
     <string name="notes_no_match">No notes match “%1$s”</string>
+
+    <!-- Alarms and timers screen -->
+    <string name="clock_no_timers">No timer is running.</string>
+    <string name="clock_no_alarms">No alarms yet.</string>
+    <string name="clock_timer_start_description">Start a %1$s timer</string>
+    <string name="clock_timer_other">Other</string>
+    <string name="clock_timer_new">New timer</string>
+    <string name="clock_timer_length">Hours and minutes</string>
+    <string name="clock_timer_start">Start</string>
+    <string name="clock_timer_empty">Set a length longer than zero.</string>
+    <string name="clock_timer_pause">Pause</string>
+    <string name="clock_timer_resume">Resume</string>
+    <string name="clock_timer_add_minute">+1 min</string>
+    <string name="clock_timer_add_minute_description">Add one minute</string>
+    <string name="clock_timer_cancel">Cancel timer</string>
+    <string name="clock_timer_stop">Stop</string>
+    <string name="clock_alarm_new">New alarm</string>
+    <string name="clock_alarm_edit">Edit alarm</string>
+    <string name="clock_alarm_delete">Delete alarm</string>
+    <string name="clock_alarm_switch">Alarm at %1$s</string>
+    <string name="clock_alarm_repeat">Repeat</string>
+    <string name="clock_alarm_once">Rings once</string>
+    <string name="clock_name">Name</string>
+    <string name="clock_name_hint">Optional</string>
+    <string name="clock_needs_exact">Cardo needs the “Alarms and reminders” permission to ring at the right time.</string>
+    <string name="clock_needs_notifications">Cardo needs notifications to show an alarm and sound it.</string>
 
     <!-- Privacy screen -->
     <string name="privacy_title">Privacy</string>
-    <string name="privacy_promise_title">Your voice stays here</string>
-    <string name="privacy_promise_internet">Cardo has no internet permission. Android itself would block it from sending anything off this phone.</string>
-    <string name="privacy_promise_local">Hearing, understanding and answering all happen on this phone.</string>
-    <string name="privacy_promise_history">Audio is never saved, and history is off unless you turn it on.</string>
+    <string name="privacy_local_title">On this phone</string>
+    <string name="privacy_local_voice">Cardo listens, understands and speaks on this phone. The audio is not kept.</string>
+    <string name="privacy_local_voiceprint">The voiceprint of your voice is stored encrypted on this phone.</string>
+    <string name="privacy_local_history">History is off until you turn it on, and it stays on this phone.</string>
+    <string name="privacy_sends_title">What Cardo sends</string>
+    <string name="privacy_sends_none_app">This app has no internet permission, so Android stops it from sending anything.</string>
+    <string name="privacy_sends_undecided">You have not chosen a mode yet, so nothing leaves the phone.</string>
+    <string name="privacy_sends_chosen">Chosen</string>
+    <string name="privacy_offline_search">When it has no answer, Cardo can open your browser with a search. The browser then sends the search to the search engine chosen in Settings.</string>
+    <string name="privacy_online_weather_title">Weather</string>
+    <string name="privacy_online_weather">Open-Meteo receives the city you ask about, as its name or as its centre rounded to about one kilometre. Cardo does not use the phone’s position.</string>
+    <string name="privacy_online_facts_title">Facts</string>
+    <string name="privacy_online_facts">Wikipedia and Wikidata receive the topic you ask about, a few words, and the language.</string>
+    <string name="privacy_online_rates_title">Exchange rates</string>
+    <string name="privacy_online_rates">Cardo downloads the whole table of the day from the European Central Bank, which does not learn which currencies you asked about.</string>
+    <string name="privacy_online_address">Each of these services sees the phone’s internet address, as any website does.</string>
+    <string name="privacy_online_never">Cardo does not send your voice, the sentence you said, your contacts, your messages or your position.</string>
+    <string name="privacy_your_ai">When Cardo has no answer of its own, it sends the text of your question to the AI service you connected with your own key. Weather, facts and exchange rates work as in Online answers.</string>
+    <string name="privacy_change_mode">Change mode</string>
     <string name="privacy_permissions_title">What Cardo can access</string>
     <string name="privacy_permissions_body">Cardo asks for each one only when a feature needs it. Tap one that isn’t granted to allow it.</string>
     <string name="privacy_granted">Granted</string>
     <string name="privacy_not_granted">Not granted</string>
     <string name="privacy_grant_action">Allow</string>
     <string name="permission_microphone">Microphone</string>
-    <string name="permission_microphone_why">To hear “Cardo” and what you say. Audio is never saved.</string>
+    <string name="permission_microphone_why">To hear the wake phrase and what you say. The audio is not kept.</string>
     <string name="permission_contacts">Contacts</string>
     <string name="permission_contacts_why">To find who to call or message by name.</string>
     <string name="permission_call_phone">Phone calls</string>
@@ -536,9 +578,20 @@
     <string name="about_license_badge">Apache-2.0</string>
     <string name="about_source_code">Source code</string>
     <string name="about_source_url">github.com/SodaFMR/cardo</string>
-    <string name="licenses_title">Open-source licenses</string>
-    <string name="licenses_intro">Cardo is built on the work of others. Tap one to read its license.</string>
+    <string name="licenses_title">Licenses and credits</string>
+    <string name="licenses_intro">Cardo is built on the work of others.</string>
     <string name="licenses_error">The licenses could not be read.</string>
     <string name="licenses_show_text">Show the license text</string>
     <string name="licenses_hide_text">Hide the license text</string>
+    <string name="licenses_data_title">Data</string>
+    <string name="licenses_software_title">Software</string>
+    <string name="licenses_software_note">Tap one to read its license.</string>
+    <string name="source_ecb">European Central Bank</string>
+    <string name="credit_geonames_use">The names and coordinates of the cities Cardo knows. They come with the app.</string>
+    <string name="credit_open_meteo_use">The weather and the forecast.</string>
+    <string name="credit_wikipedia_use">The short texts Cardo reads when you ask about a topic.</string>
+    <string name="credit_wikidata_use">Facts such as dates, places and figures.</string>
+    <string name="credit_ecb_use">The euro reference rates of the day, for converting currencies.</string>
+    <string name="credit_ecb_terms">Free to use with the source named</string>
+    <string name="credit_online_note">Cardo only contacts the online sources when you have chosen a mode that uses the internet.</string>
 </resources>

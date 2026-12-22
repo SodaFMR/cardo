@@ -70,6 +70,8 @@ import io.github.sodafmr.cardo.ui.theme.LocalReducedMotion
 import kotlinx.coroutines.launch
 import java.time.Clock
 import java.time.temporal.ChronoUnit
+import io.github.sodafmr.cardo.ui.theme.Space
+import io.github.sodafmr.cardo.ui.components.TileGap
 
 internal object RemindersTags {
     const val LIST = "reminders_list"
@@ -146,8 +148,8 @@ fun RemindersScreen(
         } else {
             LazyColumn(
                 Modifier.fillMaxSize().testTag(RemindersTags.LIST),
-                contentPadding = PaddingValues(start = ScreenMargin, end = ScreenMargin, bottom = 40.dp),
-                verticalArrangement = Arrangement.spacedBy(3.dp),
+                contentPadding = PaddingValues(start = ScreenMargin, end = ScreenMargin, bottom = Space.Page),
+                verticalArrangement = Arrangement.spacedBy(TileGap),
             ) {
                 Day.entries.forEach { day ->
                     val rows = groups[day].orEmpty()
@@ -268,7 +270,7 @@ private fun Detail(icon: ImageVector, text: String) {
         // The glyph grows with the text so it stays the height of the words next to it.
         val size = with(LocalDensity.current) { MaterialTheme.typography.bodyMedium.fontSize.toDp() * 1.15f }
         Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(size))
-        Spacer(Modifier.width(6.dp))
+        Spacer(Modifier.width(Space.S))
         Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

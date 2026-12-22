@@ -21,9 +21,8 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.sodafmr.cardo.testing.Devices
 import io.github.sodafmr.cardo.testing.ScreenSamples
-import io.github.sodafmr.cardo.ui.home.HOME_ES
-import io.github.sodafmr.cardo.ui.home.HOME_PHONE
 import io.github.sodafmr.cardo.ui.theme.CardoTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -33,7 +32,7 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 
 @RunWith(AndroidJUnit4::class)
-@Config(qualifiers = HOME_PHONE)
+@Config(qualifiers = Devices.PHONE)
 class NotesTest {
     @get:Rule
     val rule = createAndroidComposeRule<ComponentActivity>()
@@ -99,7 +98,7 @@ class NotesTest {
     fun emptyStateInvitesAndTheButtonStillWorks() {
         show(emptyList())
         rule.onNodeWithText("No notes yet").assertIsDisplayed()
-        rule.onNodeWithText("“Cardo, take a note: buy oat milk”").assertIsDisplayed()
+        rule.onNodeWithText("“Hey Cardo, take a note: buy oat milk”").assertIsDisplayed()
         rule.onNodeWithTag(NotesTags.SEARCH).assertDoesNotExist()
         rule.onNodeWithTag(NotesTags.NEW).performClick()
         settle()
@@ -151,7 +150,7 @@ class NotesTest {
     }
 
     @Test
-    @Config(qualifiers = HOME_ES)
+    @Config(qualifiers = Devices.PHONE_ES)
     fun searchIgnoresAccentsAndCase() {
         show(listOf(NoteUi(1, "Reunión con Álvaro", ScreenSamples.notesEs[0].createdAt), NoteUi(2, "Comprar pan", ScreenSamples.notesEs[1].createdAt)))
         rule.onNodeWithTag(NotesTags.SEARCH).performTextInput("REUNION")
@@ -262,7 +261,7 @@ class NotesTest {
     }
 
     @Test
-    @Config(qualifiers = HOME_ES)
+    @Config(qualifiers = Devices.PHONE_ES)
     fun spanishScreen() {
         show(ScreenSamples.notesEs)
         rule.onNodeWithText("Notas").assertIsDisplayed()
@@ -276,11 +275,11 @@ class NotesTest {
     }
 
     @Test
-    @Config(qualifiers = HOME_ES)
+    @Config(qualifiers = Devices.PHONE_ES)
     fun spanishEmptyState() {
         show(emptyList())
         rule.onNodeWithText("Aún no hay notas").assertIsDisplayed()
-        rule.onNodeWithText("«Cardo, apunta: comprar leche de avena»").assertIsDisplayed()
+        rule.onNodeWithText("«Oye Cardo, apunta: comprar leche de avena»").assertIsDisplayed()
     }
 
     @Test
@@ -291,7 +290,7 @@ class NotesTest {
     }
 
     @Test
-    @Config(qualifiers = HOME_PHONE, fontScale = 2f)
+    @Config(qualifiers = Devices.PHONE, fontScale = 2f)
     fun longNoteStaysInsideTheScreenAtFontScale200() {
         show(listOf(ScreenSamples.longNote))
         rule.onNodeWithTag(NotesTags.row(6)).assertIsDisplayed()

@@ -36,6 +36,7 @@ import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
 import io.github.sodafmr.cardo.ui.panel.cards.PanelPalette
 import io.github.sodafmr.cardo.ui.panel.cards.PanelType
+import io.github.sodafmr.cardo.ui.theme.Corners
 
 /**
  * Type to Cardo: a frosted pill field with a send button, and the close button beside it. It takes focus when it
@@ -95,5 +96,5 @@ fun TypeBar(onSubmit: (String) -> Unit, onClose: () -> Unit, modifier: Modifier 
     }
 }
 
-private val FieldShape = RoundedCornerShape(28.dp)
+private val FieldShape = RoundedCornerShape(Corners.Sheet)
 private val FieldFill = PanelPalette.CardFill

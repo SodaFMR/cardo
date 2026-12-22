@@ -33,7 +33,8 @@ fun PanelPhase.toFlower(): FlowerState = when (this) {
 }
 
 /**
- * Everything the panel draws. P7 owns it; the panel holds no state of its own beyond animation and the text being typed.
+ * Everything the panel draws. The voice session owns it; the panel holds no state of its own beyond animation and the
+ * text being typed.
  *
  * @param transcript what the user said so far (partial results welcome: new words are revealed as they arrive).
  * @param response Cardo's reply, card and buttons. Its [Response.lang] picks the language of the card and button labels.
@@ -43,6 +44,8 @@ fun PanelPhase.toFlower(): FlowerState = when (this) {
  * @param successPulse increment it when an action succeeded (timer set, message sent): each increment plays the
  *   flower's Success bloom once, and the flower then settles back to [phase]'s state. Pulses are counted from the value
  *   the panel first sees, so a count carried over from an earlier exchange does not replay.
+ * @param canUndo what was just done can be taken back ("undo that" would work): the sheet offers it as a button.
+ * @param haptics the user has haptics on: a click when Cardo starts to listen, and one when the answer is there.
  */
 data class PanelUiState(
     val phase: PanelPhase,
@@ -51,6 +54,8 @@ data class PanelUiState(
     val typing: Boolean = false,
     val blurBehind: Boolean = false,
     val successPulse: Int = 0,
+    val canUndo: Boolean = false,
+    val haptics: Boolean = true,
 )
 
 /** Test tags for the parts of the panel that tests find by structure rather than by text. */
@@ -60,6 +65,7 @@ object PanelTags {
     const val FLOWER = "panel_flower"
     const val TYPE_BAR = "panel_type_bar"
     const val TYPE_FIELD = "panel_type_field"
+    const val UNDO = "panel_undo"
 }
 
 /** How long a Success pulse holds before the flower settles: brightening (720 ms) and the seed flight (120 + 900 ms). */

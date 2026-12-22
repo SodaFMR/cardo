@@ -16,7 +16,7 @@ const vec3 PINK = vec3(0.870, 0.430, 0.865);
 const vec3 MAGENTA = vec3(0.760, 0.150, 0.740);
 const vec3 VIOLET = vec3(0.560, 0.080, 0.600);
 const vec3 DEEP = vec3(0.300, 0.020, 0.330);
-const vec3 POLLEN = vec3(0.985, 0.950, 0.990);
+const vec3 POLLEN = vec3(0.980, 0.820, 0.920);
 
 void main() {
     float s = vFloret.x;

@@ -4,28 +4,35 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -50,8 +57,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -61,9 +70,12 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Density
@@ -81,31 +93,35 @@ import io.github.sodafmr.cardo.ui.flower.FlowerState
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
 import io.github.sodafmr.cardo.ui.panel.cards.CardHost
 import io.github.sodafmr.cardo.ui.panel.cards.InLanguage
+import io.github.sodafmr.cardo.ui.panel.cards.PanelPalette
 import io.github.sodafmr.cardo.ui.theme.CardoColors
+import io.github.sodafmr.cardo.ui.theme.Corners
 import io.github.sodafmr.cardo.ui.theme.LocalReducedMotion
 import io.github.sodafmr.cardo.ui.theme.Motion
 import io.github.sodafmr.cardo.ui.theme.PanelTheme
+import io.github.sodafmr.cardo.ui.theme.Space
 
 /**
- * The assistant panel: what users see every time they say "Cardo". Full-screen and transparent, so the app underneath
- * stays visible; P7 hosts it in the VoiceInteractionSession window. Stateless apart from animation and the text being
- * typed.
+ * The assistant panel: what users see every time they call Cardo. Full-screen and transparent, so the app underneath
+ * stays visible; the voice session hosts it in its window. Stateless apart from animation and the text being typed.
  *
  * Layout, bottom to top:
- * - the bloom, floating at the bottom centre over a soft local shade so it stands out on light and dark apps alike,
- *   with the keyboard (bottom-left) and close (bottom-right) buttons in the corners; while typing, the bloom sinks
- *   away and the type bar takes the bottom;
+ * - the bloom, floating at the bottom centre over a faint violet haze, with the keyboard (bottom-left) and close
+ *   (bottom-right) buttons in the corners; while typing, the bloom sinks away and the type bar takes the bottom;
  * - one compact sheet just above the bloom, on its own near-opaque Night fill so its text meets contrast over any
- *   app: the transcript in small type (revealed word by word), Cardo's reply, the result card springing up from
- *   24 dp below, and the response buttons (Send/Call/Yes, Cancel, …) pinned at its foot so they never scroll away.
- *   With only a transcript or a status line it is no bigger than that line. It is never taller than 75% of the screen
- *   and scrolls (newest at the bottom, older text fading out at the top) when it would be.
+ *   app: the transcript in small type, Cardo's reply (both revealed word by word), the result cards and the response
+ *   buttons (Send/Call/Yes, Cancel, …) pinned at its foot so they never scroll away. The sheet grows out of the bloom
+ *   on the bloom's own spring, and what is in it arrives in reading order. With only a transcript or a status line it
+ *   is no bigger than that line. It is never taller than 75% of the screen and scrolls (newest at the bottom, older
+ *   text fading out at the top) when it would be.
  *
- * Nothing dims the rest of the screen. Tapping outside the sheet and the bloom, the close button or back calls
- * [onDismiss] (back first closes the type bar if open). The keyboard button and [UiAction.Type] open the type bar and
- * also report [UiAction.Type], so the mic can stop.
+ * The bloom is drawn over the sheet, so florets that stretch with the voice cross the sheet's edge instead of being
+ * cut by it. Nothing dims the rest of the screen. Tapping outside the sheet and the bloom, the close button or back
+ * calls [onDismiss] (back first closes the type bar if open). The keyboard button and [UiAction.Type] open the type
+ * bar and also report [UiAction.Type], so the mic can stop.
  *
  * @param level live audio level 0..1 (the microphone while listening, Cardo's voice while speaking), read every frame.
+ * @param onUndo the button shown while [PanelUiState.canUndo] was tapped.
  */
 @Composable
 fun AssistantPanel(
@@ -113,10 +129,11 @@ fun AssistantPanel(
     level: () -> Float,
     onUiAction: (UiAction) -> Unit,
     onTyped: (String) -> Unit,
+    onUndo: () -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    AssistantPanelContent(state, level, onUiAction, onTyped, onDismiss, modifier, flowerFrame = null)
+    AssistantPanelContent(state, level, onUiAction, onTyped, onDismiss, modifier, onUndo, flowerFrame = null)
 }
 
 /**
@@ -130,8 +147,11 @@ internal fun dockSize(width: Dp, height: Dp): Dp = when {
     else -> 220.dp
 }
 
-/** How far the sheet reaches down into the bloom's box, where there is only glow. */
-private val SheetOverlap = 28.dp
+/**
+ * How far the sheet reaches down into the bloom's box. No more than the padding at the foot of the sheet: the bloom
+ * is on top, and nothing that can be tapped may lie under it.
+ */
+private val SheetOverlap = Space.M
 
 /** [AssistantPanel] with the flower pinned to fixed frames ([flowerFrame] maps the live state to a frame) for tests. */
 @Composable
@@ -142,6 +162,7 @@ internal fun AssistantPanelContent(
     onTyped: (String) -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
+    onUndo: () -> Unit = {},
     flowerFrame: ((FlowerState) -> FlowerFrame)? = null,
 ) = PanelTheme {
     val visible = state.phase != PanelPhase.Hidden
@@ -159,6 +180,8 @@ internal fun AssistantPanelContent(
         onUiAction(UiAction.Type)
     }
 
+    PanelHaptics(state)
+
     // Without a dispatcher owner (a bare session window) the host handles back itself: VoiceInteractionSession.onBackPressed.
     if (visible && LocalOnBackPressedDispatcherOwner.current != null) {
         BackHandler { if (typeBarRequested) typeBarRequested = false else onDismiss() }
@@ -166,7 +189,8 @@ internal fun AssistantPanelContent(
 
     BoxWithConstraints(modifier.fillMaxSize()) {
         val screenHeight = maxHeight
-        val dock = dockSize(maxWidth, maxHeight)
+        // The bloom's box stays clear of the corner buttons, however narrow the window.
+        val dock = min(dockSize(maxWidth, maxHeight), maxWidth - (CornerControlSize + SheetMargin) * 2)
         Box(
             Modifier
                 .matchParentSize()
@@ -185,21 +209,14 @@ internal fun AssistantPanelContent(
                 .navigationBarsPadding()
                 .size(dock)
                 .bloomShade { shade }
-                // A tap on the bloom is not a tap "outside" either.
+                // A tap where the bloom floats is not a tap "outside" either.
                 .pointerInput(Unit) { detectTapGestures { } },
-        ) {
-            CardoFlower(
-                state = flowerState,
-                level = level,
-                modifier = Modifier.fillMaxSize().testTag(PanelTags.FLOWER),
-                frameOverride = flowerFrame?.invoke(flowerState),
-            )
-        }
+        )
         Column(
             Modifier
                 .fillMaxSize()
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
-                .padding(top = 16.dp),
+                .padding(top = Space.L),
             verticalArrangement = Arrangement.Bottom,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -217,6 +234,7 @@ internal fun AssistantPanelContent(
                     sheet = sheet,
                     onUiAction = onUiAction,
                     onType = openTypeBar,
+                    onUndo = onUndo,
                 )
             }
             BottomControls(
@@ -232,16 +250,41 @@ internal fun AssistantPanelContent(
                 onDismiss = onDismiss,
             )
         }
+        CardoFlower(
+            state = flowerState,
+            level = level,
+            modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().size(dock).testTag(PanelTags.FLOWER),
+            frameOverride = flowerFrame?.invoke(flowerState),
+        )
     }
 }
 
-/** The sheet never takes more than this share of the screen height (Review Focus 1). */
+/**
+ * A click when Cardo starts to listen and one when its answer is there (a different one when it failed), through the
+ * phone's own haptics, so they follow the system setting as well as Cardo's.
+ */
+@Composable
+private fun PanelHaptics(state: PanelUiState) {
+    val haptics = LocalHapticFeedback.current
+    val on by rememberUpdatedState(state.haptics)
+    val listening = state.phase == PanelPhase.Listening
+    LaunchedEffect(listening) { if (listening && on) haptics.performHapticFeedback(HapticFeedbackType.ContextClick) }
+    val failed by rememberUpdatedState(state.phase == PanelPhase.Error)
+    LaunchedEffect(state.response) {
+        if (state.response != null && on) haptics.performHapticFeedback(if (failed) HapticFeedbackType.Reject else HapticFeedbackType.Confirm)
+    }
+}
+
+/** The sheet never takes more than this share of the screen height. */
 internal const val MAX_CONTENT_FRACTION = 0.75f
 private const val CROSSFADE_MS = 250
 
 /** On wide screens the sheet stays a readable column instead of stretching edge to edge. */
 private val SheetMaxWidth = 560.dp
-private val SheetShape = RoundedCornerShape(28.dp)
+private val SheetShape = RoundedCornerShape(Corners.Sheet)
+
+/** How long after one part of an answer the next one starts to arrive. */
+internal const val ARRIVAL_STAGGER_MS = 70L
 
 @Composable
 private fun PanelContent(
@@ -251,6 +294,7 @@ private fun PanelContent(
     sheet: Color,
     onUiAction: (UiAction) -> Unit,
     onType: () -> Unit,
+    onUndo: () -> Unit,
 ) {
     val response = state.response
     val reduced = LocalReducedMotion.current
@@ -272,7 +316,9 @@ private fun PanelContent(
     val onAction: (UiAction) -> Unit = { if (it == UiAction.Type) onType() else onUiAction(it) }
     val scroll = rememberScrollState()
     val reply = response?.display?.takeIf { it.isNotBlank() } ?: status
-    val empty = state.transcript.isBlank() && reply == null && cards.isEmpty() && actions.isEmpty()
+    // Undo belongs to an answer that is finished: not while Cardo asks for something or reports a failure.
+    val undo = state.canUndo && response != null && state.phase != PanelPhase.Error
+    val empty = state.transcript.isBlank() && reply == null && cards.isEmpty() && actions.isEmpty() && !undo
 
     Column(
         Modifier
@@ -282,6 +328,11 @@ private fun PanelContent(
             .testTag(PanelTags.CONTENT)
             .clip(SheetShape)
             .background(if (empty) Color.Transparent else sheet)
+            // Over a dark app the fill alone has no edge.
+            .border(1.dp, if (empty) Color.Transparent else PanelPalette.CardBorder, SheetShape)
+            // The sheet grows upwards out of the bloom as its content arrives, on the bloom's spring. What it holds
+            // keeps to its top edge, so the words already there ride up with it and the rest comes into view below.
+            .animateContentSize(if (reduced) snap() else SheetSizeSpring, Alignment.TopCenter)
             // Taps on the sheet are not taps "outside": keep them from dismissing.
             .pointerInput(Unit) { detectTapGestures { } },
     ) {
@@ -293,48 +344,85 @@ private fun PanelContent(
                     .verticalScroll(scroll, reverseScrolling = true)
                     .padding(horizontal = SheetPadding),
             ) {
-                if (state.transcript.isNotBlank()) TranscriptText(state.transcript, Modifier.padding(top = SheetPadding - 4.dp))
+                if (state.transcript.isNotBlank()) TranscriptText(state.transcript, Modifier.padding(top = Space.M))
                 if (reply != null) {
-                    ResponseText(reply, Modifier.padding(top = if (state.transcript.isNotBlank()) 6.dp else SheetPadding - 4.dp), status = !hasReply)
+                    ResponseText(reply, Modifier.padding(top = if (state.transcript.isNotBlank()) Space.S else Space.M), status = !hasReply)
                 }
                 CardSlot(cards, reduced, onAction)
-                if (!empty) Spacer(Modifier.height(SheetPadding - 4.dp))
+                if (!empty) Spacer(Modifier.height(Space.M))
             }
-            AnimatedVisibility(
-                visible = actions.isNotEmpty(),
-                enter = cardEnter(reduced, density),
-                exit = fadeOut(spring(stiffness = Spring.StiffnessMedium)),
-                label = "actions",
-            ) {
+            // The buttons come last, after the cards they act on.
+            val after = if (reduced) 0L else (cards.size + 1) * ARRIVAL_STAGGER_MS
+            Arriving(actions.isNotEmpty(), after, reduced, density, "actions") {
                 // Keep the last buttons on screen while they leave.
                 val last = remember { mutableStateOf(actions) }
                 if (actions.isNotEmpty()) last.value = actions
                 ActionButtons(last.value, response?.card, onAction, Modifier.padding(horizontal = SheetPadding).padding(bottom = SheetPadding))
             }
+            Arriving(undo, after, reduced, density, "undo") {
+                UndoButton(onUndo, Modifier.padding(horizontal = SheetPadding).padding(bottom = SheetPadding))
+            }
         }
     }
 }
 
-/** The cards, springing up from 24 dp below as they arrive (crossfading under reduced motion). */
+/** Waits [ms] on the frame clock, as the animations around it do. */
+private suspend fun awaitFrames(ms: Long) {
+    if (ms <= 0) return
+    val start = withFrameMillis { it }
+    do {
+        val now = withFrameMillis { it }
+    } while (now - start < ms)
+}
+
+/** Shows [content] while [visible], springing up like a card, [afterMs] after it was asked for. Leaving is not held back. */
+@Composable
+private fun ColumnScope.Arriving(visible: Boolean, afterMs: Long, reduced: Boolean, density: Density, label: String, content: @Composable () -> Unit) {
+    var arrived by remember { mutableStateOf(false) }
+    LaunchedEffect(visible) {
+        if (visible) awaitFrames(afterMs)
+        arrived = visible
+    }
+    AnimatedVisibility(visible && arrived, enter = cardEnter(reduced, density), exit = fadeOut(spring(stiffness = Spring.StiffnessMedium)), label = label) { content() }
+}
+
+/**
+ * The cards, each springing up from 24 dp below a moment after the one above it, so an answer is read from the top
+ * (crossfading together under reduced motion).
+ */
 @Composable
 private fun CardSlot(cards: List<Card>, reduced: Boolean, onAction: (UiAction) -> Unit) {
     val density = LocalDensity.current
     AnimatedContent(
         targetState = cards,
-        transitionSpec = {
-            cardEnter(reduced, density) togetherWith fadeOut(spring(stiffness = Spring.StiffnessMedium)) using
-                SizeTransform(clip = false) { _, _ -> spring(stiffness = Spring.StiffnessMediumLow, visibilityThreshold = IntSize.VisibilityThreshold) }
-        },
+        // The sheet animates its own size, so the slot takes its new one at once.
+        transitionSpec = { ContentTransform(fadeIn(tween(CROSSFADE_MS)), fadeOut(spring(stiffness = Spring.StiffnessMedium)), sizeTransform = null) },
         label = "cards",
     ) { shown ->
         Column {
-            shown.forEach { card ->
-                Spacer(Modifier.height(16.dp))
-                CardHost(card, onUiAction = onAction)
+            shown.forEachIndexed { i, card ->
+                Spacer(Modifier.height(SheetPadding))
+                val rise = remember { Animatable(if (reduced) 1f else 0f) }
+                LaunchedEffect(Unit) {
+                    if (rise.value < 1f) {
+                        awaitFrames((i + 1) * ARRIVAL_STAGGER_MS)
+                        rise.animateTo(1f, Motion.cardSpring)
+                    }
+                }
+                CardHost(
+                    card,
+                    Modifier.graphicsLayer {
+                        alpha = rise.value.coerceIn(0f, 1f)
+                        translationY = (1f - rise.value) * CardRise.toPx()
+                    },
+                    onUiAction = onAction,
+                )
             }
         }
     }
 }
+
+private val CardRise = 24.dp
 
 @Composable
 private fun BottomControls(
@@ -361,7 +449,7 @@ private fun BottomControls(
             TypeBar(
                 onSubmit = onSubmit,
                 onClose = onDismiss,
-                modifier = Modifier.navigationBarsPadding().imePadding().padding(horizontal = SheetMargin, vertical = 12.dp),
+                modifier = Modifier.navigationBarsPadding().imePadding().padding(horizontal = SheetMargin, vertical = Space.M),
             )
         } else {
             // The space the bloom floats in; the sheet above ends a little inside it, over the glow.
@@ -384,16 +472,19 @@ private fun BottomControls(
 }
 
 /**
- * A soft shade behind the bloom, darkest at its heart and gone by the edge of its box. It is all that sits between
- * the bloom and the app underneath: enough for the florets to read on a white screen, invisible on a dark one.
+ * A violet haze where the bloom floats, all that sits between it and the app underneath. It is faint and fades out
+ * well beyond the bloom's box along an eased curve, so it has no edge: on a white screen it reads as the bloom's own
+ * light, on a dark one it is not seen.
  */
 private fun Modifier.bloomShade(strength: () -> Float): Modifier = drawWithCache {
-    val radius = size.minDimension * 0.5f
+    val radius = size.minDimension * 0.78f
     val brush = Brush.radialGradient(
-        0f to CardoColors.Night.copy(alpha = 0.40f),
-        0.55f to CardoColors.Night.copy(alpha = 0.27f),
-        0.8f to CardoColors.Night.copy(alpha = 0.09f),
-        1f to CardoColors.Night.copy(alpha = 0f),
+        0f to ShadeTint.copy(alpha = 0.20f),
+        0.30f to ShadeTint.copy(alpha = 0.145f),
+        0.50f to ShadeTint.copy(alpha = 0.085f),
+        0.70f to ShadeTint.copy(alpha = 0.035f),
+        0.86f to ShadeTint.copy(alpha = 0.009f),
+        1f to ShadeTint.copy(alpha = 0f),
         center = size.center,
         radius = radius,
     )
@@ -402,6 +493,9 @@ private fun Modifier.bloomShade(strength: () -> Float): Modifier = drawWithCache
         if (a > 0f) drawCircle(brush, radius, size.center, alpha = a.coerceAtMost(1f))
     }
 }
+
+/** Thistle Violet taken towards Night: a tint, not a grey. */
+private val ShadeTint = Color(0xFF4A2A8C)
 
 /**
  * Night opacity of the sheet, which every line of panel text sits on. `PanelContrastTest` checks all panel text
@@ -418,7 +512,7 @@ internal object SheetTint {
 private fun Modifier.fadeTopWhenScrolled(scroll: ScrollState): Modifier =
     graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
         .drawWithCache {
-            val fade = 32.dp.toPx()
+            val fade = Space.Section.toPx()
             val mask = Brush.verticalGradient(0f to Color.Transparent, 1f to Color.Black, startY = 0f, endY = fade)
             onDrawWithContent {
                 drawContent()
@@ -430,25 +524,33 @@ private fun Modifier.fadeTopWhenScrolled(scroll: ScrollState): Modifier =
 /** Cards spring up from 24 dp below on [Motion.cardSpring]; reduced motion fades only. */
 private fun cardEnter(reduced: Boolean, density: Density): EnterTransition {
     if (reduced) return fadeIn(tween(CROSSFADE_MS))
-    val rise = with(density) { 24.dp.roundToPx() }
+    val rise = with(density) { CardRise.roundToPx() }
     return fadeIn(Motion.cardSpring) + slideInVertically(CardOffsetSpring) { rise }
 }
 
+/** The sheet and the controls come up out of the bloom, from a little smaller, on the bloom's spring. */
 private fun panelEnter(reduced: Boolean, density: Density): EnterTransition {
     if (reduced) return fadeIn(tween(CROSSFADE_MS))
-    val rise = with(density) { 16.dp.roundToPx() }
-    return fadeIn(Motion.panelSpring) + slideInVertically(PanelOffsetSpring) { rise }
+    val rise = with(density) { Space.XXL.roundToPx() }
+    return fadeIn(Motion.panelSpring) + slideInVertically(BloomOffsetSpring) { rise } +
+        scaleIn(Motion.bloomSpring, initialScale = 0.9f, transformOrigin = TransformOrigin(0.5f, 1f))
 }
 
 private fun panelExit(reduced: Boolean, density: Density): ExitTransition {
     if (reduced) return fadeOut(tween(CROSSFADE_MS))
-    val drop = with(density) { 12.dp.roundToPx() }
+    val drop = with(density) { Space.M.roundToPx() }
     return fadeOut(spring(stiffness = Spring.StiffnessMedium)) + slideOutVertically(PanelOffsetSpring) { drop }
 }
 
 /** [Motion.cardSpring] for offsets. */
 private val CardOffsetSpring: FiniteAnimationSpec<IntOffset> =
     spring(Motion.cardSpring.dampingRatio, Motion.cardSpring.stiffness, IntOffset.VisibilityThreshold)
+
+/** [Motion.bloomSpring] for offsets and sizes. */
+private val BloomOffsetSpring: FiniteAnimationSpec<IntOffset> =
+    spring(Motion.bloomSpring.dampingRatio, Motion.bloomSpring.stiffness, IntOffset.VisibilityThreshold)
+private val SheetSizeSpring: FiniteAnimationSpec<IntSize> =
+    spring(Motion.bloomSpring.dampingRatio, Motion.bloomSpring.stiffness, IntSize.VisibilityThreshold)
 
 /** [Motion.panelSpring] for offsets. */
 private val PanelOffsetSpring: FiniteAnimationSpec<IntOffset> =

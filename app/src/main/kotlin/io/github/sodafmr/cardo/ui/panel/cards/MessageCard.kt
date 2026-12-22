@@ -31,6 +31,8 @@ import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.brain.schema.Card
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
 import io.github.sodafmr.cardo.ui.theme.LocalReducedMotion
+import io.github.sodafmr.cardo.ui.theme.Space
+import io.github.sodafmr.cardo.ui.theme.Corners
 
 /** Lines of the message shown before "Show more". */
 internal const val MESSAGE_PREVIEW_LINES = 6
@@ -64,7 +66,7 @@ fun MessageCard(card: Card.Message, modifier: Modifier = Modifier) {
                 overflow = TextOverflow.Ellipsis,
                 onTextLayout = { if (!expanded) clamped = it.hasVisualOverflow },
                 modifier = Modifier
-                    .padding(start = 28.dp)
+                    .padding(start = Space.Section)
                     .clip(BubbleShape)
                     .background(PanelPalette.PrimaryGradient)
                     .then(if (reduced) Modifier else Modifier.animateContentSize(spring(stiffness = Spring.StiffnessMediumLow, visibilityThreshold = IntSize.VisibilityThreshold)))
@@ -80,15 +82,15 @@ fun MessageCard(card: Card.Message, modifier: Modifier = Modifier) {
                 color = PanelPalette.Accent,
                 modifier = Modifier
                     .align(Alignment.End)
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(Corners.Small))
                     .clickable(role = Role.Button) { expanded = !expanded }
                     .semantics { contentDescription = description }
                     .heightIn(min = 48.dp)
-                    .padding(horizontal = 12.dp, vertical = 14.dp),
+                    .padding(horizontal = Space.M, vertical = Space.M),
             )
         }
     }
 }
 
 /** An outgoing bubble: round everywhere but the corner pointing at the sender. */
-private val BubbleShape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, bottomEnd = 6.dp, bottomStart = 20.dp)
+private val BubbleShape = RoundedCornerShape(topStart = Corners.Small, topEnd = Corners.Small, bottomEnd = Corners.Tight / 2, bottomStart = Corners.Small)

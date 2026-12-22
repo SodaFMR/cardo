@@ -23,6 +23,7 @@ import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.brain.schema.Card
 import io.github.sodafmr.cardo.brain.schema.ReminderItem
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
+import io.github.sodafmr.cardo.ui.theme.Space
 
 /** Reminders as a to-do list: an open circle, the task, and when (with a repeat glyph for repeating ones). */
 @Composable
@@ -40,13 +41,13 @@ fun RemindersCard(card: Card.Reminders, modifier: Modifier = Modifier) {
 private fun ReminderRow(item: ReminderItem, formats: PanelFormats) {
     Row(Modifier.semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.Top) {
         Box(Modifier.padding(top = 1.dp).size(22.dp).border(2.dp, PanelPalette.Accent, CircleShape))
-        Spacer(Modifier.width(14.dp))
+        Spacer(Modifier.width(Space.M))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(item.task, style = PanelType.TitleSmall, color = PanelPalette.Text, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(item.at?.let(formats::dayTime) ?: item.list ?: stringResource(R.string.card_reminder_no_time), style = PanelType.Caption, color = PanelPalette.Secondary, maxLines = 1)
                 if (item.repeat.days.isNotEmpty()) {
-                    Spacer(Modifier.width(6.dp))
+                    Spacer(Modifier.width(Space.S))
                     Icon(CardoIcons.Repeat, contentDescription = stringResource(R.string.card_repeats), tint = PanelPalette.Secondary, modifier = Modifier.size(14.dp))
                 }
             }

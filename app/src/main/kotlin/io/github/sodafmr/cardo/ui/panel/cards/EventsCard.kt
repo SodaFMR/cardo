@@ -26,6 +26,7 @@ import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.brain.schema.Card
 import io.github.sodafmr.cardo.brain.schema.EventItem
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
+import androidx.compose.foundation.shape.CircleShape
 
 /** Events shown before "+N more". */
 internal const val EVENTS_SHOWN = 5
@@ -87,7 +88,7 @@ private fun EventRow(event: EventItem, formats: PanelFormats, timeWidth: android
             Modifier
                 .width(3.dp)
                 .fillMaxHeight()
-                .clip(RoundedCornerShape(2.dp))
+                .clip(CircleShape)
                 .background(if (event.allDay) PanelPalette.Accent.copy(alpha = 0.5f) else PanelPalette.Accent),
         )
         Spacer(Modifier.width(12.dp))
