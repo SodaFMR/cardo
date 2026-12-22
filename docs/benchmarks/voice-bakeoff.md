@@ -22,17 +22,38 @@ inside the APK. Each cell is WER % and the share of clips written without a sing
 | Phone | MInDS-14 (CC BY 4.0), real people on the telephone at 8 kHz. Its reference texts have mistakes |
 | Read | FLEURS dev (CC BY 4.0), real people reading. The Spanish is Latin American |
 
-ASR-TABLE
+| Spanish (100 clips per set) | Streams | Commands | Noisy | Car | Names | Phone | Read | Size, MB | Last pass, ms |
+|---|---|---|---|---|---|---|---|---|---|
+| **FastConformer 1424** | no | 11.6 / 67 | 18.4 / 58 | 10.6 / 71 | 25.4 / 42 | 13.4 / 36 | 4.7 / 47 | 136 | 142 |
+| Kroko | yes | 12.9 / 61 | 15.3 / 55 | 13.5 / 63 | 31.7 / 31 | 12.6 / 35 | 3.3 / 58 | 149 | |
+| Canary 180M (60 clips per set) | no | 7.1 / 80 | 12.1 / 75 | 7.8 / 75 | 17.8 / 47 | 10.1 / 45 | 3.5 / 55 | 207 | 380 |
+| FastConformer 1424, the same 60 | no | 10.6 / 72 | 18.3 / 60 | 10.2 / 75 | 21.9 / 45 | 11.6 / 38 | 5.6 / 45 | 136 | 142 |
+
+| English (60 clips per set) | Streams | Commands | Noisy | Car | Names | Phone | Read | Size, MB | Last pass, ms |
+|---|---|---|---|---|---|---|---|---|---|
+| **Parakeet TDT 110M** | no | 16.5 / 62 | 24.8 / 47 | 17.4 / 57 | 24.6 / 43 | 19.6 / 42 | 4.7 / 57 | 136 | 101 |
+| Canary 180M | no | 12.7 / 60 | 20.8 / 50 | 15.8 / 63 | 31.2 / 32 | 20.7 / 43 | 4.2 / 62 | 207 | 363 |
+| Kroko | yes | 16.8 / 53 | 18.6 / 53 | 16.5 / 55 | 36.3 / 23 | 23.2 / 32 | 11.4 / 35 | 68 | |
+| FastConformer 480 ms (100 clips) | yes | 18.9 / 61 | 35.6 / 36 | 19.1 / 57 | 41.8 / 22 | | | 132 | |
+| Moonshine base | no | 66.8 / 22 | 64.0 / 32 | 55.9 / 30 | 36.7 / 33 | 45.1 / 20 | 18.4 / 35 | 135 | |
 
 **Choice.** Parakeet TDT 110M for English and FastConformer 1424 for Spanish, both from NVIDIA under CC BY 4.0. Neither streams, so the app
-reads the audio again every 300 ms while the user talks and shows the text of each pass. This beats the streaming models where it matters
-most in Cardo, which is commands, the car and names. Kroko is better in Spanish with background noise (15.3 % against 18.4 %) and in English
-with noise (18.6 % against 24.8 %).
+reads the audio again every 300 ms while the user talks and shows the text of each pass. They beat the streaming models on names in both
+languages, and in Spanish on commands and car audio too. Kroko is better with background noise in both languages (15.3 % against 18.4 % in
+Spanish, 18.6 % against 24.8 % in English).
 
-**Speed.** With two threads the last pass over a command of 2.5 to 4.5 s takes 126 ms in Spanish and 156 ms in English on the host, a Ryzen 7
-6800H with other work running. The estimate for a Pixel 9 doubles that: about 250 ms and 310 ms. The factor comes from two facts. In Geekbench 6 the two
-processors score about the same with one core (1,842 for the 6800H; 1,653 to 1,787 in published Pixel 9 runs). A phone has a single core of that speed, so the
-second thread runs on a slower one, and heat lowers both. It has not been measured on a phone.
+Canary 180M makes fewer mistakes in Spanish, but each pass takes 2.7 times longer in Spanish and 3.6 times longer in English, which breaks the limit
+of 300 ms on a phone. It also invents text now and then. It wrote "Llama a mamá" as one syllable repeated a hundred times.
+
+**Speed.** The last pass over a command of 2.5 to 4.5 s, with two threads, takes 142 ms in Spanish and 101 ms in English on the host (Ryzen 7
+6800H, median of 12 commands, other work running). An earlier run with a busier machine gave 126 ms and 156 ms. The estimate for a Pixel 9 doubles the worst
+run: about 285 ms in Spanish and 310 ms in English. The factor comes from two facts. In Geekbench 6 the two processors score about the same
+with one core ([1,842](https://browser.geekbench.com/processors/amd-ryzen-7-6800h) for the 6800H, 1,672 and
+[1,787](https://browser.geekbench.com/v6/cpu/baseline/18889579) in two published runs of a Pixel 9). A phone has a single core of that speed, so the second
+thread runs on a slower one, and heat lowers both. Nothing has been measured on a phone.
+
+The user waits less than that. The app decides that a command has ended after 600 ms of silence, and a pass that starts 200 ms or more into that silence
+already has every word. If a pass takes 310 ms, the final text is ready at most 230 ms after the decision.
 
 ## TTS
 
