@@ -229,7 +229,7 @@ class Sink:
         self.emb, self.rows, self.at = [], [], 0
 
 
-def run(part: int, parts: int, what: list[str]) -> None:
+def run(part: int, parts: int, what: list[str], langs: list[str]) -> None:
     import torch
 
     torch.set_num_threads(4)
@@ -251,6 +251,8 @@ def run(part: int, parts: int, what: list[str]) -> None:
             print(name, flush=True)
     if "speech" in what:
         for lang, pattern in (("en", "librispeech_train-*.parquet"), ("es", "mls_spanish_train-*.parquet")):
+            if lang not in langs:
+                continue
             for f in sorted(DL.glob(pattern)):
                 name = f"speech-{lang}-{f.stem}-{part}of{parts}"
                 if (EMB / f"{name}.npz").exists():
@@ -273,9 +275,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--part", default="0/1")
     ap.add_argument("--what", nargs="+", default=["voices", "speech", "noise"])
+    ap.add_argument("--lang", nargs="+", default=LANGS, choices=LANGS, help="only for read speech")
     ap.add_argument("--caches", action="store_true", help="only build the noise and room caches")
     a = ap.parse_args()
     if a.caches:
         build_caches()
     else:
-        run(*map(int, a.part.split("/")), a.what)
+        run(*map(int, a.part.split("/")), a.what, a.lang)
