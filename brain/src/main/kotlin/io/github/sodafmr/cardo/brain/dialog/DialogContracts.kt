@@ -39,6 +39,9 @@ sealed interface Turn {
 val FOLLOW_UP_WINDOW: Duration = Duration.ofSeconds(5)
 
 interface DialogManager {
+    /** Whether the phone is locked. [start] sets it, and it can change in the middle of a session. */
+    var locked: Boolean
+
     fun start(session: SessionInfo)
 
     fun onUtterance(text: String): Turn

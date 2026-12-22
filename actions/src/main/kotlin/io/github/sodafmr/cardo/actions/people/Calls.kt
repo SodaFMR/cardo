@@ -129,6 +129,7 @@ internal class Calls(private val env: ActionEnv, private val people: People, pri
         }
         env.require(CardoPermission.CALL_PHONE)
         val extras = Bundle().apply { if (speaker) putBoolean(TelecomManager.EXTRA_START_CALL_WITH_SPEAKERPHONE, true) }
+        env.beforeCall()
         telecom.placeCall(Uri.fromParts("tel", digits, null), extras)
         return Done(Outcome.CallStarted(name, digits, label))
     }

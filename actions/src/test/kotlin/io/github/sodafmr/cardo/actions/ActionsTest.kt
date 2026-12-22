@@ -76,6 +76,7 @@ abstract class ActionsTest {
     protected val granted = CardoPermission.entries.toMutableSet()
     protected var lang = Lang.EN
     protected var locked = false
+    protected var beforeCall: () -> Unit = {}
 
     /** Null = the access goes away between the check and the reading. */
     protected var book: AddressBook? = BOOK
@@ -105,7 +106,7 @@ abstract class ActionsTest {
         val permissions = object : PermissionGate {
             override fun has(permission: CardoPermission) = permission in granted
         }
-        env = ActionEnv(context, clock, { lang }, launcher, permissions, settings) { locked }
+        env = ActionEnv(context, clock, { lang }, launcher, permissions, settings, { beforeCall() }) { locked }
         actions = CardoActions(env, net, net.choices) {
             book ?: throw SecurityException("no longer allowed").also { granted -= CardoPermission.CONTACTS }
         }

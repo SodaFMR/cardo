@@ -33,6 +33,7 @@ class AndroidPermissionGate(private val context: Context) : PermissionGate {
             CardoPermission.WRITE_SETTINGS -> Settings.System.canWrite(context)
             CardoPermission.EXACT_ALARMS -> context.getSystemService(AlarmManager::class.java).canScheduleExactAlarms()
             CardoPermission.FULL_SCREEN_ALARMS -> Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE || notifications.canUseFullScreenIntent()
+            CardoPermission.CAR -> granted(Manifest.permission.BLUETOOTH_CONNECT)
             // The user's decision about the internet is not a system permission; OnlineServices reads it.
             CardoPermission.ONLINE -> true
         }

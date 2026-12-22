@@ -51,6 +51,15 @@ class CallsTest : ActionsTest() {
     }
 
     @Test
+    fun `the sound is let go of before the call starts`() {
+        val seen = mutableListOf<Int>()
+        beforeCall = { seen += placed.size }
+        done<Outcome.CallStarted>(CallContact("Ana", null, false))
+        assertEquals(listOf(0), seen)
+        assertEquals(1, placed.size)
+    }
+
+    @Test
     fun `my mother is who the user's own card says`() {
         assertEquals("Carmen Díaz", done<Outcome.CallStarted>(CallContact("my mom", null, false)).name)
     }

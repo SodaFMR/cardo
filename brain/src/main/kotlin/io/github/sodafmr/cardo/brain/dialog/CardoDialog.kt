@@ -69,7 +69,7 @@ class CardoDialog(
     private var lang = Lang.EN
     private var needsWake = false
     private var bareWakeWord = false
-    private var locked = false
+    override var locked = false
     private var ringing: Ringing? = null
     private var misses = 0
     private var lastReply: Turn.Reply? = null

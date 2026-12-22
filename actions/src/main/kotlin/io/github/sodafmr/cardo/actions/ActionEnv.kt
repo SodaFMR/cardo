@@ -22,6 +22,8 @@ class ActionEnv(
     val launcher: Launcher,
     val permissions: PermissionGate,
     val settings: ActionSettings,
+    /** Runs right before a call is placed, which needs the sound of the phone or the car for itself. */
+    val beforeCall: () -> Unit = {},
     /** True whenever the lock screen is showing, even when a swipe would open it. */
     val isLocked: () -> Boolean,
 ) {

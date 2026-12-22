@@ -24,7 +24,8 @@ internal fun Context.isInstalled(packageName: String): Boolean =
         false
     }
 
-internal fun Context.appLabel(packageName: String): String =
+/** The name of an app as it can be shown, or its package when it is not there. */
+fun Context.appLabel(packageName: String): String =
     try {
         shownName(packageManager.getApplicationInfo(packageName, 0).loadLabel(packageManager).toString())
     } catch (_: PackageManager.NameNotFoundException) {

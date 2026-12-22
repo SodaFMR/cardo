@@ -259,6 +259,9 @@ class ResponseWriter(private val clock: Clock, private val random: Random, regio
     fun notHeard(attempt: Int, lang: Lang): Response =
         if (attempt <= 1) response(lang, vary("notheard.first", lang)) else response(lang, t("notheard.again", lang), buttons = listOf(UiAction.Type))
 
+    /** Another app has the microphone, or the phone does not give it. */
+    fun noMicrophone(lang: Lang): Response = response(lang, t("microphone.busy", lang), buttons = listOf(UiAction.Type))
+
     fun help(lang: Lang): Response = response(lang, t("help", lang))
 
     /** "Yes?" after a bare wake word; also the prompt when the user switches to typing. */

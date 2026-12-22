@@ -197,6 +197,7 @@ class ResponseWriterTest {
         out += writer.outOfScope(lang)
         out += writer.notHeard(1, lang)
         out += writer.notHeard(2, lang)
+        out += writer.noMicrophone(lang)
         out += writer.help(lang)
         out += writer.cancelled(lang)
         val w = ResponseWriter(clock, firstWording)
@@ -670,7 +671,7 @@ class ResponseWriterTest {
             assertTrue(r.display.isNotBlank())
         }
         assertEquals("Necesito el micrófono para oírte.", writer.permission(CardoPermission.MICROPHONE, Lang.ES).speech)
-        assertEquals(14, CardoPermission.entries.size)
+        assertEquals(15, CardoPermission.entries.size)
     }
 
     @Test

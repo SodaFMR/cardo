@@ -539,6 +539,7 @@ object Phrasebook {
         p("perm.WRITE_SETTINGS", "I need permission to change system settings, like brightness.", "Necesito permiso para cambiar ajustes del sistema, como el brillo.")
         p("perm.EXACT_ALARMS", "I need permission to set exact alarms so they go off on time.", "Necesito permiso para alarmas exactas y que suenen a su hora.")
         p("perm.FULL_SCREEN_ALARMS", "I need permission to show alarms over the lock screen.", "Necesito permiso para mostrar las alarmas con la pantalla bloqueada.")
+        p("perm.CAR", "I need Bluetooth access to use your car's microphone and speakers.", "Necesito acceso al Bluetooth para usar el micrófono y los altavoces del coche.")
         p(
             "perm.ONLINE",
             "I can look that up with Open-Meteo, Wikipedia, Wikidata or the European Central Bank. They get the city or topic and your IP address, never your voice. Is that okay?",
@@ -600,6 +601,7 @@ object Phrasebook {
         p("notheard.first.1", "Sorry, I didn't catch that.", "Perdona, no te he entendido.")
         p("notheard.first.2", "Sorry, could you say that again?", "¿Me lo repites?")
         p("notheard.first.3", "I missed that. Say it once more?", "No te he oído bien. ¿Cómo dices?")
+        p("microphone.busy", "I can't use the microphone right now. You can type instead.", "Ahora no puedo usar el micrófono. Si quieres, escríbelo.")
         p("notheard.again", "I still can't make that out. You can type it instead.", "Sigo sin entenderte. Si quieres, escríbelo.")
         p(
             "help",

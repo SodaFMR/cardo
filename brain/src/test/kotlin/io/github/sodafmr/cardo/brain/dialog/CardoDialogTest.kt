@@ -679,6 +679,9 @@ class CardoDialogTest {
         assertEquals(reply(expect.unlock(Lang.EN), false), locked.onResult(needs))
         assertEquals(run(weather), locked.onUiAction(UiAction.Unlock))
         assertEquals(question, locked.onResult(needs))
+        // It can be locked again in the middle of the conversation.
+        val lockedMeanwhile = asked().apply { this.locked = true }
+        assertEquals(reply(expect.unlock(Lang.EN), false), lockedMeanwhile.onResult(needs))
     }
 
     @Test

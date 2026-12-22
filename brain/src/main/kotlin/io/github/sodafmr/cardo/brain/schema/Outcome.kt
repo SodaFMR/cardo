@@ -181,7 +181,7 @@ data class Choice(val id: String, val label: String, val detail: String?, val nu
 /** ONLINE is Cardo's own consent to look things up on the internet, asked by voice or button; the rest are system permissions. */
 enum class CardoPermission {
     MICROPHONE, CONTACTS, CALL_PHONE, CALL_LOG, ANSWER_CALLS, SMS, CALENDAR, NOTIFICATIONS_POST, NOTIFICATION_ACCESS, DND_ACCESS, WRITE_SETTINGS,
-    EXACT_ALARMS, FULL_SCREEN_ALARMS, ONLINE,
+    EXACT_ALARMS, FULL_SCREEN_ALARMS, CAR, ONLINE,
 }
 
 /** NOT_FOUND = no such alarm, timer, reminder, event or note, or nothing playing. */
