@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!-- Debug builds only: shows the assistant panel over whatever app is in front.
+             adb shell am start -n io.github.sodafmr.cardo/.ui.panel.PanelDemoActivity [-e phase listening] -->
+        <activity
+            android:name=".ui.panel.PanelDemoActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+    </application>
+</manifest>
