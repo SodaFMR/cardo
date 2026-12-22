@@ -166,10 +166,10 @@ dame indicaciones
 cómo llego
 cómo llegar
 # date ranges, self-corrections, regional
-llévame al aeropuerto no espera a {destination}
+llévame a <destination> no espera a {destination}
 llevame a {destination}
 # long preambles
-oye pues tengo una semana muy liada y siempre se me olvidan las cosas así que llévame al aeropuerto no espera a {destination}
+oye pues tengo una semana muy liada y siempre se me olvidan las cosas así que llévame a <destination> no espera a {destination}
 pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que navega a {destination} en {travel_mode.en}
 # indicaciones/navegación al X más cercano (proximidad fuera del span)
 llévame al {destination.near_m} más cercano

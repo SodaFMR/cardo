@@ -291,4 +291,22 @@ hey move my {datetime.alarm} alarm
 so I was just talking to a friend of mine and she said I should ask you to cancel my {datetime.alarm} alarm
 ok so I was thinking about it and honestly I just need you to turn off the {label.alarm} alarm
 sorry to bother you but it's been one of those days and I really need you to move my alarm to {new_datetime.bare}
-cancel my alarm for 6 no wait for {datetime.bare}
+cancel my alarm for <datetime.bare> no wait for {datetime.bare}
+get my {datetime.alarm} alarm to ring {new_datetime}
+set my {datetime.alarm} alarm to go off {new_datetime}
+get my {datetime.alarm} alarm to go off {new_datetime}
+change my {datetime.alarm} alarm to ring {new_datetime}
+set my {datetime.alarm} alarm to ring {new_datetime}
+change my {datetime.alarm} alarm to go off {new_datetime}
+I'm not working tomorrow turn off the alarm
+I'm not working today switch off the alarm
+I'm off tomorrow switch off the alarm
+there's no school tomorrow switch off the alarm
+I'm not working on monday turn off the alarm
+I'm off today turn off the alarm
+I'm not working tomorrow switch off the alarm
+there's no school today cancel the alarm
+there's no school tomorrow cancel the alarm
+there's no school today switch off the alarm
+I'm not working on monday switch off the alarm
+I'm not working tomorrow cancel the alarm

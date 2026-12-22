@@ -96,7 +96,7 @@ busca rápido {search_query}
 busca algo de {search_query}
 google busca {search_query}
 # date ranges, self-corrections, regional
-busca gatos no perdón {search_query}
+busca <search_query> no perdón {search_query}
 buscá {search_query}
 buscame {search_query}
 googleá {search_query}

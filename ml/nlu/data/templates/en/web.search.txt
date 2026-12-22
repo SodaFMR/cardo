@@ -109,7 +109,7 @@ web {search_query}
 internet search {search_query}
 online search for {search_query}
 # date ranges, self-corrections, regional
-search for cats no wait {search_query}
+search for <search_query> no wait {search_query}
 # long preambles
 okay so I've got a really busy week and I keep forgetting things so can you search google for {search_query}
 so I was just talking to a friend of mine and she said I should ask you to google for {search_query}

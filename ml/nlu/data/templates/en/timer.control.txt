@@ -196,6 +196,18 @@ carry on with my timer now
 restart the timer
 resume the timer now
 resume the timer please
-the {label.noun} is done, stop the timer
-turn that timer off, the {label.noun} is ready
+the <label.noun> is done, stop the timer
+turn that timer off, the <label.noun> is ready
 stop the timer, dinner is ready
+the oven's ready turn off the timer
+the food's ready turn off the timer
+dinner's cooked turn off the timer
+it's all done stop the timer
+the oven's ready stop the timer
+it's all ready stop the timer
+dinner's ready turn off the timer
+dinner's cooked stop the timer
+the food's cooked cancel the timer
+the oven's done turn off the timer
+it's all ready cancel the timer
+the oven's cooked cancel the timer

@@ -130,3 +130,11 @@ send something saying {message_body} to {contact}
 write a text saying {message_body} to {contact}
 write a message saying {message_body} to {contact}
 write something saying {message_body} to {contact}
+send a text to {phone_number} that {message_body}
+message {phone_number} saying {message_body}
+text {phone_number} {message_body}
+text the number {phone_number} saying {message_body}
+text the number {phone_number} and say {message_body}
+message the number {phone_number} and say {message_body}
+message the number {phone_number} saying {message_body}
+send {message_body.short} to {phone_number}

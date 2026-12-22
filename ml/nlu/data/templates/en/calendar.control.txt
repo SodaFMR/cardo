@@ -253,3 +253,15 @@ bin the {event_title} in my calendar
 get rid of the {event_title} from my calendar
 scrap the {event_title} from my calendar
 scrap the {event_title} in my calendar
+remove the {event_title.appt} appointment off my calendar
+remove the {event_title.appt} meeting off my calendar
+drop the {event_title.appt} appointment from my calendar
+drop the {event_title.appt} meeting from my calendar
+drop the {event_title.appt} meeting off my calendar
+delete the {event_title.appt} appointment from my calendar
+remove the {event_title.appt} meeting from my calendar
+delete the {event_title.appt} meeting from my calendar
+take the {event_title.appt} meeting from my calendar
+delete the {event_title.appt} meeting off my calendar
+take the {event_title.appt} appointment from my calendar
+drop the {event_title.appt} appointment off my calendar

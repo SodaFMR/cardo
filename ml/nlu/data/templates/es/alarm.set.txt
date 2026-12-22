@@ -103,8 +103,8 @@ pues despiértame {datetime}
 oye pon una alarma para {datetime.bare}
 bueno pon una alarma {datetime}
 # date ranges, self-corrections, regional
-pon una alarma para las 6 no mejor para {datetime.bare}
-pon una alarma a las 7 no perdón {datetime}
+pon una alarma para <datetime.bare> no mejor para {datetime.bare}
+pon una alarma <datetime.clock> no perdón {datetime}
 poné una alarma para {datetime.bare}
 poneme una alarma {datetime}
 despertame {datetime}

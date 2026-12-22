@@ -47,7 +47,7 @@ a ver llama al {phone_number}
 llámale al {phone_number}
 vuelve a llamar al {phone_number}
 # date ranges, self-corrections, regional
-llama al 612 345 678 no perdón al {phone_number}
+llama al <phone_number> no perdón al {phone_number}
 llamá al {phone_number}
 # long preambles
 pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que llama al {phone_number} en altavoz
@@ -86,3 +86,15 @@ llama al <contact.role_m> en el {phone_number}
 telefonea al <contact.role_m> en el {phone_number}
 llama al <contact.role_m> al {phone_number}
 llámame al <contact.role_m> al {phone_number}
+marca el {phone_number} en altavoz
+llama al {phone_number} ahora mismo
+telefonea al {phone_number} por favor
+llama al {phone_number} ya
+telefonea al {phone_number} ahora mismo
+telefonea al {phone_number} en altavoz
+marca el {phone_number} ahora mismo
+telefonea al {phone_number} por mí
+telefonea al {phone_number} ya
+llama al <phone_number> no al {phone_number}
+llama al <phone_number> perdón al {phone_number}
+llama al <phone_number> digo al {phone_number}

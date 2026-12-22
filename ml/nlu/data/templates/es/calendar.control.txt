@@ -274,3 +274,15 @@ quita {event_title} de la agenda
 borra {event_title} de la agenda
 quita {event_title} del calendario
 saca {event_title} de la agenda
+borra la reunión de {event_title=dirección}
+quita la reunión de {event_title=ventas} de la agenda
+quita la reunión de {event_title=personal} de la agenda
+quita la reunión de {event_title=dirección} de la agenda
+saca la reunión de {event_title=dirección}
+quita la reunión de {event_title=marketing}
+quita la reunión de {event_title=planificación} de la agenda
+quita la reunión de {event_title=ventas} de mi calendario
+quita la reunión de {event_title=planificación}
+borra la reunión de {event_title=personal}
+saca la reunión de {event_title=presupuestos} de mi calendario
+saca la reunión de {event_title=presupuestos}

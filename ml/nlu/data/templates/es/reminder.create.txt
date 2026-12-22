@@ -79,7 +79,7 @@ oye recuérdame {task.inf} {datetime}
 este recuérdame {datetime} que {task.subj}
 pues recuérdame {task.inf} {datetime}
 # date ranges, self-corrections, regional
-recuérdame llamar a mamá no perdón {task.inf} {datetime}
+recuérdame <task.inf> no perdón {task.inf} {datetime}
 recordame {task.inf} {datetime}
 recordame {datetime} que {task.subj}
 # long preambles

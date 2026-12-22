@@ -116,3 +116,10 @@ escribe un mensaje diciendo {message_body} a {contact}
 envía un mensaje diciendo {message_body} a {contact}
 manda un mensaje diciendo {message_body} a {contact}
 manda un mensaje que diga {message_body} a {contact}
+manda un mensaje al {phone_number} que diga {message_body}
+escribe al {phone_number} diciendo que {message_body}
+envía un sms al {phone_number} que diga {message_body}
+escribe al {phone_number} que diga {message_body}
+manda {message_body.short} al {phone_number}
+manda un mensaje al número {phone_number} y dile que {message_body}
+escribe al número {phone_number} y dile que {message_body}

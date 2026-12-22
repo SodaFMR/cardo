@@ -183,6 +183,8 @@ Only the non-obvious cases are listed here. §5 resolves conflicts between inten
   "add 5 minutes to the pasta timer" → duration `5 minutes`, label `pasta`. "More", "another", "más" and "otro"
   next to the amount are outside ("two more minutes" → `two more minutes`, because the span is contiguous; "5
   minutos más" → `5 minutos`; "otros 5 minutos" → `5 minutos`; "another minute" → `minute`).
+  A remark next to the command names nothing: "the pasta's ready, stop the timer" and "hoy libro, quita la alarma"
+  carry no label and no datetime.
 - **stopwatch.***: needs the word stopwatch or cronómetro (or "start timing" / "empieza a cronometrar"). In
   Spanish, *cronómetro* is the stopwatch; *temporizador* is the timer.
   Resuming the stopwatch (resume, continue, unpause, reanuda, continúa el cronómetro) is `stopwatch.start`.

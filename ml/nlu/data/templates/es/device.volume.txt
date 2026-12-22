@@ -322,7 +322,7 @@ quiero el volumen de la {volume_stream.f} más alto
 quiero el volumen del {volume_stream.m} más bajo
 necesito subir el volumen de la {volume_stream.f}
 # date ranges, self-corrections, regional
-sube el volumen al 30 no digo al {level}
+sube el volumen al <level> no digo al {level}
 subí el volumen
 bajá el volumen
 poné el volumen al {level}

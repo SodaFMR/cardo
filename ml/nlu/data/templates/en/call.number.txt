@@ -46,8 +46,8 @@ can you ring {phone_number} for me?
 call the office at {phone_number}
 call back {phone_number}
 # date ranges, self-corrections, regional
-call 612 345 678 no wait {phone_number}
-dial 555 0123 sorry I mean {phone_number}
+call <phone_number> no wait {phone_number}
+dial <phone_number> sorry I mean {phone_number}
 # long preambles
 so I was just talking to a friend of mine and she said I should ask you to call el {phone_number}
 right so I'm about to head out the door and I just remembered, so please call the number {phone_number} for me
@@ -96,3 +96,22 @@ ring the number {phone_number}
 dial the number {phone_number} please
 call the number {phone_number} please
 dial the number {phone_number} now
+ring {phone_number} right away
+phone {phone_number} now
+phone {phone_number} on speaker
+phone {phone_number} right away
+dial {phone_number} now
+ring {phone_number} please
+phone {phone_number} please
+ring {phone_number} for me
+dial {phone_number} please
+dial {phone_number} right away
+dial {phone_number} on speaker
+call {phone_number} for me
+ring {phone_number} now
+phone {phone_number} for me
+call {phone_number} right away
+ring {phone_number} on speaker
+call <phone_number> sorry {phone_number}
+call <phone_number> no {phone_number}
+call <phone_number> actually {phone_number}

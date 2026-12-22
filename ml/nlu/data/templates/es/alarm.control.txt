@@ -304,3 +304,23 @@ apaga las otras alarmas
 cancela mis alarmas
 borra las otras alarmas
 borra las tres alarmas
+hoy libro quita la alarma
+hoy libro cancela la alarma
+hoy no hay cole apaga la alarma
+hoy libro apaga la alarma
+hoy no hay cole cancela la alarma
+mañana no trabajo quita la alarma
+el lunes es fiesta apaga la alarma
+el lunes es fiesta quita la alarma
+mañana no trabajo cancela la alarma
+mañana no trabajo apaga la alarma
+hoy no hay cole quita la alarma
+el lunes es fiesta cancela la alarma
+la del {label.noun} no la quiero quítala
+la de {label.noun} no la quiero bórrala
+la alarma de {label.noun} ya no me hace falta quítala
+la de {label.noun} ya no me hace falta bórrala
+la del {label.noun} sobra bórrala
+la de {label.noun} ya no me hace falta quítala
+la de {label.noun} sobra bórrala
+la alarma de {label.noun} sobra bórrala

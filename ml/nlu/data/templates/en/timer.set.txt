@@ -84,8 +84,8 @@ start a countdown
 set a countdown
 countdown timer
 # date ranges, self-corrections, regional
-set a timer for five minutes no wait {duration}
-timer for 10 minutes I mean {duration}
+set a timer for <duration> no wait {duration}
+timer for <duration> I mean {duration}
 # long preambles
 sorry to bother you but it's been one of those days and I really need you to set a timer {duration.short} please
 so I was just talking to a friend of mine and she said I should ask you to set a timer for me for {duration}

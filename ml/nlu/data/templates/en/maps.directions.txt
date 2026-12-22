@@ -161,11 +161,11 @@ navigate a {destination}
 directions a {destination}
 take me a {destination}
 # date ranges, self-corrections, regional
-directions to the airport no wait to {destination}
+directions to <destination> no wait to {destination}
 # long preambles
 sorry to bother you but it's been one of those days and I really need you to take me to {destination} by {travel_mode.by}
 okay so I've got a really busy week and I keep forgetting things so can you directions to {destination} please
-so I was just talking to a friend of mine and she said I should ask you to directions to the airport no wait to {destination}
+so I was just talking to a friend of mine and she said I should ask you to directions to <destination> no wait to {destination}
 ok so I was thinking about it and honestly I just need you to navigate {destination.home}
 # directions/navigation to the nearest/closest X (proximity words outside the span)
 take me to the nearest {destination.near}

@@ -59,7 +59,7 @@ what time is it up in {place}
 what time is it out in {place}
 what time is it there in {place}
 # date ranges, self-corrections, regional
-what time is it in rome no wait in {place}
+what time is it in <place> no wait in {place}
 # search verb + time question (info.time wins)
 google the time in {place}
 look up the local time in {place}

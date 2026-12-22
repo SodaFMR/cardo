@@ -86,3 +86,15 @@ place the last call again
 repeat my last call again
 return the last call please
 repeat that call please
+call whoever I called again
+ring the last number I rang again
+dial the last number I spoke to again
+ring whoever I dialled again
+call the last number I called please
+ring the last number I spoke to
+dial whoever I rang
+ring the last number I called please
+ring the last person I spoke to
+dial the last number I called again
+ring whoever I spoke to
+ring whoever I dialled

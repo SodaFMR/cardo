@@ -244,7 +244,7 @@ turn down the {volume_stream}
 the {volume_stream} is too loud
 the {volume_stream} is too quiet
 # date ranges, self-corrections, regional
-set the volume to 30 no wait {level}
+set the volume to <level> no wait {level}
 whack the volume up a bit
 # long preambles
 hey so um I know this is probably a silly thing to ask but could you please turn up the volume a bit

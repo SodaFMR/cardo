@@ -100,9 +100,9 @@ hey set an alarm for {datetime.bare}
 okay set an alarm {datetime}
 uh wake me up {datetime}
 # date ranges, self-corrections, regional
-set an alarm for 6 no wait {datetime.bare}
-wake me up at 7 no I mean {datetime}
-alarm for 8 sorry {datetime.bare}
+set an alarm for <datetime.bare> no wait {datetime.bare}
+wake me up <datetime.clock> no I mean {datetime}
+alarm for <datetime.bare> sorry {datetime.bare}
 # long preambles
 okay so I've got a really busy week and I keep forgetting things so can you wake me up {recurrence} {datetime.clock}
 so I was just talking to a friend of mine and she said I should ask you to set an alarm called {label} {datetime}

@@ -67,7 +67,7 @@ quick reminder {datetime} to {task}
 set up a reminder to {task} {datetime}
 schedule a reminder to {task} {datetime}
 # date ranges, self-corrections, regional
-remind me to call dad no wait to {task} {datetime}
+remind me to <task> no wait to {task} {datetime}
 pop a reminder in for {datetime.bare} to {task}
 # long preambles
 sorry to bother you but it's been one of those days and I really need you to remind me to {task} {recurrence} {datetime.bb_clock}

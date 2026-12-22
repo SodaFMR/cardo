@@ -209,3 +209,9 @@ drop {contact=marketing} an email about {email_subject}
 send {contact=student services} an email about {email_subject}
 send {contact=head office} an email about {email_subject}
 write my {contact.relation} an email about {email_subject}
+write an email to {contact} called {email_subject}
+write an email to {contact} titled {email_subject}
+send an email to {contact} titled {email_subject}
+send an email to {contact} headed {email_subject}
+write an email to {contact} headed {email_subject}
+send an email to {contact} called {email_subject}

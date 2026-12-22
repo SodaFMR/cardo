@@ -119,7 +119,7 @@ dime si va a llover {datetime.date}
 el tiempo {datetime.range}
 ¿va a llover {datetime.range}?
 previsión del tiempo {datetime.range}
-¿qué tiempo hace en París no digo en {place}?
+¿qué tiempo hace en <place> no digo en {place}?
 # long preambles
 vale pues estoy a punto de salir de casa y no quiero olvidarme así que dime si va a llover {datetime.date}
 mira a ver, hoy ha sido uno de esos días y de verdad necesito que dime el tiempo {datetime.part}

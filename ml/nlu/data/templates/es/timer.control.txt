@@ -179,7 +179,19 @@ reactiva mi temporizador ya
 reinicia el temporizador ya
 reinicia mi temporizador por favor
 continúa el temporizador por favor
-lo de {label.noun} ya está, para el temporizador
+lo de <label.noun> ya está, para el temporizador
 apaga ese temporizador que ya está todo
 para el temporizador, ya está la comida
 cancela el temporizador que ya no hace falta
+la cena ya está cancela el temporizador
+el horno ya está apaga el temporizador
+todo ya está quita el temporizador
+la comida ya está para el temporizador
+la comida ya está cancela el temporizador
+el horno ya está para el temporizador
+el horno ya está cancela el temporizador
+la cena ya está quita el temporizador
+todo ya está para el temporizador
+la comida ya está quita el temporizador
+la comida ya está apaga el temporizador
+todo ya está cancela el temporizador
