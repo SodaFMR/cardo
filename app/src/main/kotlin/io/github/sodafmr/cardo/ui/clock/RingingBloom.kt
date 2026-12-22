@@ -9,12 +9,14 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
+import androidx.lifecycle.findViewTreeLifecycleOwner
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.savedstate.SavedStateRegistry
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import io.github.sodafmr.cardo.ui.flower.CardoFlower
+import io.github.sodafmr.cardo.ui.flower.FlowerFrame
 import io.github.sodafmr.cardo.ui.flower.FlowerState
 import io.github.sodafmr.cardo.ui.theme.CardoTheme
 import kotlin.math.sin
@@ -23,9 +25,9 @@ import kotlin.math.sin
  * The bloom on the screen that shows while an alarm or a timer rings: it swells and settles about once a second,
  * like a bell. That screen is a plain activity that has to open before the first unlock, so this view brings what
  * the bloom needs to run with it and lives exactly as long as it is attached. Where OpenGL cannot start, the bloom
- * shows its still.
+ * shows its still. A [frame] holds it still at that frame, for screenshots.
  */
-internal class RingingBloom(context: Context) : FrameLayout(context), LifecycleOwner, SavedStateRegistryOwner {
+internal class RingingBloom(context: Context, frame: FlowerFrame? = null) : FrameLayout(context), LifecycleOwner, SavedStateRegistryOwner {
     private val registry = LifecycleRegistry(this)
     private val saved = SavedStateRegistryController.create(this)
 
@@ -40,7 +42,7 @@ internal class RingingBloom(context: Context) : FrameLayout(context), LifecycleO
             ComposeView(context).apply {
                 setContent {
                     CardoTheme(darkTheme = true) {
-                        CardoFlower(FlowerState.Speaking, level = { 0.5f + 0.5f * sin(SystemClock.uptimeMillis() / PULSE_MS * 2 * Math.PI).toFloat() }, Modifier.fillMaxSize())
+                        CardoFlower(FlowerState.Speaking, level = { 0.5f + 0.5f * sin(SystemClock.uptimeMillis() / PULSE_MS * 2 * Math.PI).toFloat() }, Modifier.fillMaxSize(), frameOverride = frame)
                     }
                 }
             },
@@ -48,6 +50,8 @@ internal class RingingBloom(context: Context) : FrameLayout(context), LifecycleO
     }
 
     override fun onAttachedToWindow() {
+        // Compose looks for the lifecycle from the top of the window, and a plain activity has none there.
+        if (rootView.findViewTreeLifecycleOwner() == null) rootView.setViewTreeLifecycleOwner(this)
         registry.currentState = Lifecycle.State.RESUMED
         super.onAttachedToWindow()
     }

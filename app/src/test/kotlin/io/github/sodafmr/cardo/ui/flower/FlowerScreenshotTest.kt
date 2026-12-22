@@ -95,7 +95,7 @@ class FlowerScreenshotTest {
                         frameOverride = FlowerFrame(FlowerState.Success, progress = 1f, level = 0f),
                     )
                     Spacer(Modifier.height(16.dp))
-                    Text("Listening for “Cardo”", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
+                    Text("Listening for “Hey Cardo”", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
                 }
             }
         }

@@ -42,7 +42,7 @@
     <string name="card_more">+%1$d more</string>
     <string name="card_timer_ends">Ends at %1$s</string>
     <string name="card_timer_description">Timer, %1$s left</string>
-    <string name="card_timer_done">Time\'s up</string>
+    <string name="card_timer_done">Time’s up</string>
     <string name="card_every_day">Every day</string>
     <string name="card_weekdays">Weekdays</string>
     <string name="card_weekends">Weekends</string>

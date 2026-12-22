@@ -64,13 +64,19 @@ class RingingActivity : Activity() {
         val time = TextClock(words).apply {
             format12Hour = "h:mm"
             format24Hour = "H:mm"
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 84f)
             setTextColor(Color.WHITE)
             typeface = RingingLook.typeface ?: Typeface.create("sans-serif-light", Typeface.NORMAL)
             includeFontPadding = false
             gravity = Gravity.CENTER
         }
-        val wide = resources.configuration.screenWidthDp > resources.configuration.screenHeightDp
+        val metrics = resources.displayMetrics
+        // Side by side only where the screen is too low to stack them, as on a phone lying down: the clock on one
+        // half, the buttons on the other.
+        val wide = resources.configuration.run { screenWidthDp > screenHeightDp && screenHeightDp < 600 }
+        val side = dp(24)
+        val column = (if (wide) metrics.widthPixels / 2 else metrics.widthPixels) - 2 * side
+        // With very large text the clock gives way, so that "12:30" still fits in its column.
+        time.setTextSize(TypedValue.COMPLEX_UNIT_PX, min(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 84f, metrics), column / CLOCK_EMS))
         val heading = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
@@ -80,7 +86,8 @@ class RingingActivity : Activity() {
         }
         val buttons = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            for (button in listOf(stop, later)) addView(button, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(72)).apply { topMargin = dp(12) })
+            addView(stop, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(72)))
+            addView(later, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(72)).apply { topMargin = dp(12) })
         }
         // The app's bloom, when there is one and it can be made. Nothing below depends on it.
         val bloom = try {
@@ -88,29 +95,23 @@ class RingingActivity : Activity() {
         } catch (_: RuntimeException) {
             null
         }
-        val side = dp(24)
-        val root = if (wide) {
-            LinearLayout(this).apply {
+        // The bloom takes the room the words leave, and none when they need it all.
+        val upper = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            addView(FrameLayout(context).apply { bloom?.let { addView(it, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT)) } }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
+            addView(heading, wrap())
+        }
+        val buttonsWidth = min(column, dp(420))
+        val root = LinearLayout(this).apply {
+            gravity = Gravity.CENTER
+            if (wide) {
                 orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.CENTER
-                addView(FrameLayout(context).apply { bloom?.let { addView(it, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT, Gravity.CENTER)) } }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f))
-                addView(
-                    LinearLayout(context).apply {
-                        orientation = LinearLayout.VERTICAL
-                        gravity = Gravity.CENTER
-                        addView(heading, wrap())
-                        addView(buttons, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(12) })
-                    },
-                    LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f).apply { marginStart = side },
-                )
-            }
-        } else {
-            LinearLayout(this).apply {
+                addView(upper, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f))
+                addView(FrameLayout(context).apply { addView(buttons, FrameLayout.LayoutParams(buttonsWidth, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER)) }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f).apply { marginStart = side })
+            } else {
                 orientation = LinearLayout.VERTICAL
-                gravity = Gravity.CENTER_HORIZONTAL
-                addView(FrameLayout(context).apply { bloom?.let { addView(it, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT, Gravity.CENTER)) } }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
-                addView(heading, wrap())
-                addView(buttons, LinearLayout.LayoutParams(min(resources.displayMetrics.widthPixels - 2 * side, dp(420)), LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(28) })
+                addView(upper, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
+                addView(buttons, LinearLayout.LayoutParams(buttonsWidth, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(40) })
             }
         }
         root.background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(GLOW, NIGHT, NIGHT))
@@ -169,6 +170,9 @@ class RingingActivity : Activity() {
 
     /** The colours of the app's dark theme, written out because this screen cannot wait for the app's theme. */
     private companion object {
+        /** The width of "12:30" in the clock's typeface, in times its size, with some air. */
+        const val CLOCK_EMS = 2.7f
+
         val NIGHT = Color.rgb(0x0E, 0x0B, 0x14)
         val GLOW = Color.rgb(0x24, 0x18, 0x3D)
         val RAISED = Color.rgb(0x1E, 0x19, 0x2A)

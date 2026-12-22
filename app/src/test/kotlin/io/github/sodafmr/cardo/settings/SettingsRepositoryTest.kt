@@ -1,44 +1,30 @@
 package io.github.sodafmr.cardo.settings
 
-import androidx.datastore.core.DataStore
-import androidx.datastore.preferences.core.PreferenceDataStoreFactory
-import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.stringPreferencesKey
+import android.content.Context
+import android.content.SharedPreferences
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.sodafmr.cardo.actions.SearchEngine
 import io.github.sodafmr.cardo.brain.Lang
-import java.io.File
-import kotlinx.coroutines.CoroutineScope
+import java.util.concurrent.CopyOnWriteArrayList
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.take
+import kotlinx.coroutines.flow.toList
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import org.junit.After
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
-import org.junit.Before
-import org.junit.Rule
 import org.junit.Test
-import org.junit.rules.TemporaryFolder
+import org.junit.runner.RunWith
 
+@RunWith(AndroidJUnit4::class)
 class SettingsRepositoryTest {
-    @get:Rule val tmp = TemporaryFolder()
-
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private lateinit var file: File
-    private lateinit var store: DataStore<Preferences>
-    private lateinit var repo: SettingsRepository
-
-    @Before
-    fun setUp() {
-        file = File(tmp.root, "cardo_prefs_test.preferences_pb")
-        store = PreferenceDataStoreFactory.create(scope = scope, produceFile = { file })
-        repo = SettingsRepository(store)
-    }
-
-    @After
-    fun tearDown() = scope.cancel()
+    private val store: SharedPreferences =
+        ApplicationProvider.getApplicationContext<Context>().getSharedPreferences("cardo_prefs_test", Context.MODE_PRIVATE)
+    private val repo = SettingsRepository(store)
 
     private fun read() = runBlocking { repo.prefs.first() }
 
@@ -187,18 +173,16 @@ class SettingsRepositoryTest {
 
     @Test
     fun unknownStoredValuesFallBackToDefaults() {
-        runBlocking {
-            store.edit {
-                it[stringPreferencesKey("listening_mode")] = "SOMETIMES"
-                it[stringPreferencesKey("sensitivity")] = "EXTREME"
-                it[stringPreferencesKey("lang")] = "FR"
-                it[stringPreferencesKey("search_engine")] = "ALTAVISTA"
-                it[stringPreferencesKey("voice_feedback")] = "LOUD"
-                it[stringPreferencesKey("lock_CALLS")] = "MAYBE"
-                it[stringPreferencesKey("lock_MESSAGES")] = "CONFIRM"
-                it[stringPreferencesKey("lock_TELEPORT")] = "ALLOW"
-            }
-        }
+        store.edit()
+            .putString("listening_mode", "SOMETIMES")
+            .putString("sensitivity", "EXTREME")
+            .putString("lang", "FR")
+            .putString("search_engine", "ALTAVISTA")
+            .putString("voice_feedback", "LOUD")
+            .putString("lock_CALLS", "MAYBE")
+            .putString("lock_MESSAGES", "CONFIRM")
+            .putString("lock_TELEPORT", "ALLOW")
+            .commit()
         val p = read()
         val d = CardoPrefs()
         assertEquals(d.listeningMode, p.listeningMode)
@@ -209,5 +193,35 @@ class SettingsRepositoryTest {
         assertEquals(LockRule.ALLOW, p.lockRules.getValue(LockGroup.CALLS))
         assertEquals(LockRule.CONFIRM, p.lockRules.getValue(LockGroup.MESSAGES))
         assertEquals(LockGroup.entries.toSet(), p.lockRules.keys)
+    }
+
+    @Test
+    fun aValueOfAnotherTypeCountsAsAbsent() {
+        store.edit()
+            .putString("speech_rate", "fast")
+            .putString("calendar_id", "7")
+            .putInt("haptics", 1)
+            .putBoolean("home_city", true)
+            .commit()
+        val p = read()
+        val d = CardoPrefs()
+        assertEquals(d.speechRate, p.speechRate, 0f)
+        assertNull(p.calendarId)
+        assertEquals(d.haptics, p.haptics)
+        assertNull(p.homeCity)
+    }
+
+    @Test
+    fun aChangeReachesWhoeverIsAlreadyReading() {
+        val seen = CopyOnWriteArrayList<CardoPrefs>()
+        runBlocking {
+            val reading = launch(Dispatchers.Unconfined) { repo.prefs.take(2).toList(seen) }
+            withTimeout(5_000) {
+                while (seen.isEmpty()) delay(10)
+                repo.update { it.copy(homeCity = "Vigo") }
+                reading.join()
+            }
+        }
+        assertEquals(listOf(null, "Vigo"), seen.map { it.homeCity })
     }
 }

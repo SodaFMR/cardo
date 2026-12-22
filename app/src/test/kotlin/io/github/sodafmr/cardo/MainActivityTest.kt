@@ -14,7 +14,6 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.sodafmr.cardo.actions.AppScreens
-import io.github.sodafmr.cardo.net.NetMode
 import io.github.sodafmr.cardo.settings.CardoPrefs
 import io.github.sodafmr.cardo.testing.Devices
 import io.github.sodafmr.cardo.testing.runUntil
@@ -74,8 +73,8 @@ class MainActivityTest {
 
     @Test
     fun setupComesBackToTheStepItWasLeftAt() {
-        open(CardoPrefs(onboardingStep = OnboardingStep.MODE.name))
-        rule.onNodeWithTag(OnboardingTags.mode(NetMode.OFFLINE)).assertIsDisplayed()
+        open(CardoPrefs(onboardingStep = OnboardingStep.MICROPHONE.name))
+        rule.onNodeWithText(text(R.string.onboarding_mic_title)).assertIsDisplayed()
     }
 
     @Test
