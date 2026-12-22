@@ -184,7 +184,7 @@ internal class FlowerRenderer(private val shaders: FlowerShaders) {
         GLES30.glDisable(GLES30.GL_DEPTH_TEST)
         GLES30.glDisable(GLES30.GL_BLEND)
         GLES30.glActiveTexture(GLES30.GL_TEXTURE0)
-        GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, textures[SCENE])
+        GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, texture(SCENE))
         GLES30.glGenerateMipmap(GLES30.GL_TEXTURE_2D)
 
         GLES30.glUseProgram(blur)
@@ -193,16 +193,16 @@ internal class FlowerRenderer(private val shaders: FlowerShaders) {
         GLES30.glUniform4f(blurStep, BLUR_STEP / glowWidth, 0f, glowLod, 1f)
         GLES30.glDrawArrays(GLES30.GL_TRIANGLE_STRIP, 0, 4)
         GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, framebuffers[GLOW_B])
-        GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, textures[GLOW_A])
+        GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, texture(GLOW_A))
         GLES30.glUniform4f(blurStep, 0f, BLUR_STEP / glowHeight, 0f, 0f)
         GLES30.glDrawArrays(GLES30.GL_TRIANGLE_STRIP, 0, 4)
 
         GLES30.glUseProgram(post)
         GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, 0)
         GLES30.glViewport(0, 0, width, height)
-        GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, textures[SCENE])
+        GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, texture(SCENE))
         GLES30.glActiveTexture(GLES30.GL_TEXTURE1)
-        GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, textures[GLOW_B])
+        GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, texture(GLOW_B))
         GLES30.glUniform4fv(postGlow, 1, u, FlowerUniforms.GLOW)
         GLES30.glDrawArrays(GLES30.GL_TRIANGLE_STRIP, 0, 4)
     }
@@ -223,6 +223,9 @@ internal class FlowerRenderer(private val shaders: FlowerShaders) {
         width = 0
         height = 0
     }
+
+    /** The first framebuffer has renderbuffers instead of a texture. */
+    private fun texture(framebuffer: Int) = textures[framebuffer - 1]
 
     private fun corners() {
         GLES30.glBindBuffer(GLES30.GL_ARRAY_BUFFER, buffers[QUAD])
@@ -276,14 +279,14 @@ internal class FlowerRenderer(private val shaders: FlowerShaders) {
     }
 
     private fun target(index: Int, width: Int, height: Int, levels: Int, minFilter: Int) {
-        GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, textures[index - 1])
+        GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, texture(index))
         GLES30.glTexStorage2D(GLES30.GL_TEXTURE_2D, levels, GLES30.GL_RGBA8, width, height)
         GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_MIN_FILTER, minFilter)
         GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_MAG_FILTER, GLES30.GL_LINEAR)
         GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_WRAP_S, GLES30.GL_CLAMP_TO_EDGE)
         GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_WRAP_T, GLES30.GL_CLAMP_TO_EDGE)
         GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, framebuffers[index])
-        GLES30.glFramebufferTexture2D(GLES30.GL_FRAMEBUFFER, GLES30.GL_COLOR_ATTACHMENT0, GLES30.GL_TEXTURE_2D, textures[index - 1], 0)
+        GLES30.glFramebufferTexture2D(GLES30.GL_FRAMEBUFFER, GLES30.GL_COLOR_ATTACHMENT0, GLES30.GL_TEXTURE_2D, texture(index), 0)
         complete()
     }
 
@@ -335,7 +338,7 @@ internal class FlowerRenderer(private val shaders: FlowerShaders) {
         const val TUBE = 1
         const val TUBE_INDICES = 2
 
-        // Framebuffers; the texture behind framebuffer n is textures[n - 1].
+        // Framebuffers.
         const val MULTISAMPLED = 0
         const val SCENE = 1
         const val GLOW_A = 2
