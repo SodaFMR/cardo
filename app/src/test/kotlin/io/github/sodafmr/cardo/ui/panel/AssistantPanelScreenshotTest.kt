@@ -293,6 +293,7 @@ class AssistantPanelScreenshotTest {
 
     @Test
     fun listeningOverADarkApp() {
+        exampleTurn = 1
         setPanel(PanelUiState(PanelPhase.Listening), darkApp = true)
         capture("Panel", "listening_over_dark")
     }

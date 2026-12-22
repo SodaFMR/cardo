@@ -176,6 +176,18 @@ class AssistantPanelTest {
         assertEquals(listOf<UiAction>(UiAction.Pick(choice)), actions)
     }
 
+    /** The window is what the keyboard leaves of a small phone. */
+    @Test
+    @Config(qualifiers = "w360dp-h330dp-xhdpi")
+    fun aQuestionWithOptionsShowsItsBeginningOverTheKeyboard() {
+        setPanel(result("Choices").copy(typing = true))
+        val sheet = rule.onNodeWithTag(PanelTags.CONTENT).getUnclippedBoundsInRoot()
+        val question = rule.onNodeWithText("Which Ana?").getUnclippedBoundsInRoot()
+        val lastOption = rule.onNodeWithContentDescription("Option 3", substring = true).getUnclippedBoundsInRoot()
+        assertTrue("the options at $lastOption must not fit in $sheet", lastOption.bottom > sheet.bottom)
+        assertTrue("$question must be inside $sheet", question.top >= sheet.top && question.bottom <= sheet.bottom)
+    }
+
     /** An error always says so, even when the response has no text: reduced motion has no folding bloom to show it. */
     @Test
     fun errorWithBlankReplyStillSaysSo() {

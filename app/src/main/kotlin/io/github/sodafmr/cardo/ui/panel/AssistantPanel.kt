@@ -49,7 +49,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -347,7 +346,9 @@ private fun PanelContent(
     val cards = listOfNotNull(response?.card) + if (picks.isNotEmpty() && response?.card !is Card.Choices) listOf(Card.Choices(picks)) else emptyList()
     val actions = response?.buttons.orEmpty().filter { it !is UiAction.Pick }
     val onAction: (UiAction) -> Unit = { if (it == UiAction.Type) onType() else onUiAction(it) }
-    val scroll = rememberScrollState()
+    // What is being written shows its end. A question shows its beginning, because the options mean nothing without it.
+    val asks = cards.any { it is Card.Choices }
+    val scroll = rememberSaveable(asks, saver = ScrollState.Saver) { ScrollState(0) }
     val reply = response?.display?.takeIf { it.isNotBlank() } ?: status
     // Undo belongs to an answer that is finished: not while Cardo asks for something or reports a failure.
     val undo = state.canUndo && response != null && state.phase != PanelPhase.Error
@@ -381,8 +382,8 @@ private fun PanelContent(
             Column(
                 Modifier
                     .weight(1f, fill = false)
-                    .fadeTopWhenScrolled(scroll)
-                    .verticalScroll(scroll, reverseScrolling = true)
+                    .fadeTopWhenScrolled(scroll, fromTop = asks)
+                    .verticalScroll(scroll, reverseScrolling = !asks)
                     .padding(horizontal = SheetPadding),
             ) {
                 if (state.transcript.isNotBlank()) TranscriptText(state.transcript, Modifier.padding(top = Space.L))
@@ -556,16 +557,17 @@ internal object SheetTint {
     const val BLUR = 0.8f
 }
 
-/** While scrolled away from the newest content, the oldest text fades out under the top edge instead of being cut. */
-private fun Modifier.fadeTopWhenScrolled(scroll: ScrollState): Modifier =
+/** Text that goes on above the top edge fades out under it instead of being cut. */
+private fun Modifier.fadeTopWhenScrolled(scroll: ScrollState, fromTop: Boolean): Modifier =
     graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
         .drawWithCache {
             val fade = Space.Section.toPx()
             val mask = Brush.verticalGradient(0f to Color.Transparent, 1f to Color.Black, startY = 0f, endY = fade)
             onDrawWithContent {
                 drawContent()
-                // reverseScrolling: 0 shows the bottom; anything below maxValue has more above.
-                if (scroll.value < scroll.maxValue) drawRect(mask, blendMode = BlendMode.DstIn)
+                // With reverseScrolling 0 shows the bottom, and anything below maxValue has more above.
+                val more = if (fromTop) scroll.value > 0 else scroll.value < scroll.maxValue
+                if (more) drawRect(mask, blendMode = BlendMode.DstIn)
             }
         }
 
