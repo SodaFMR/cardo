@@ -1,0 +1,6 @@
+api.open-meteo.com
+en.wikipedia.org
+es.wikipedia.org
+geocoding-api.open-meteo.com
+www.ecb.europa.eu
+www.wikidata.org

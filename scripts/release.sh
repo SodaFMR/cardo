@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Usage: release.sh <version> [--publish]
 #
-# Builds, signs and verifies dist/cardo-<version>.apk (e.g. release.sh 0.1.0). Without --publish this is a
-# dry run: nothing is tagged, pushed or uploaded. With --publish it also tags v<version>, pushes the tag and
-# creates the GitHub release from docs/release-notes/<version>.md.
+# Builds, signs and verifies dist/cardo-<version>.apk and dist/cardo-offline-<version>.apk (e.g. release.sh
+# 0.1.0). Without --publish this is a dry run: nothing is tagged, pushed or uploaded. With --publish it also
+# tags v<version>, pushes the tag and creates the GitHub release from docs/release-notes/<version>.md.
 #
-# The signing key lives in ~/.cardo-keys (created on first run, never committed). Cardo has no INTERNET
-# permission and therefore no in-app updater: users update by installing the next signed APK over this one,
-# which only works if it is signed with the SAME key. BACK UP ~/.cardo-keys.
+# The signing key lives in ~/.cardo-keys (created on first run, never committed). Neither app has an in-app
+# updater: users update by installing the next signed APK over this one, which only works if it is signed with
+# the SAME key. BACK UP ~/.cardo-keys.
 #
 # RELEASE_ALLOW_ANY_BRANCH=1 lets a dry run (never --publish) work from a branch other than main.
 set -euo pipefail
@@ -106,37 +106,56 @@ fi
 
 # 3-4. Build.
 echo "Building Cardo $version (versionCode $version_code)"
+# assembleRelease runs the privacy checks of both apps, before and after packaging.
 ./gradlew clean :app:assembleRelease \
     -PcardoVersionName="$version" -PcardoVersionCode="$version_code"
 
-built=app/build/outputs/apk/release/app-release.apk
-[[ -f $built ]] || die "expected signed APK $built was not produced (is the release variant unsigned?)"
 mkdir -p dist
-apk=dist/cardo-$version.apk
-cp "$built" "$apk"
-(cd dist && sha256sum "cardo-$version.apk" > SHA256SUMS)
+rm -f dist/SHA256SUMS
+apks=()
+fingerprints=()
 
-# 5. Verify.
-echo "--- apksigner verify"
-"$apksigner" verify --print-certs "$apk" | tee dist/.certs.txt
-echo "--- permissions"
-permissions=$("$aapt2" dump permissions "$apk")
-echo "$permissions"
-if grep -qi 'android.permission.INTERNET' <<<"$permissions"; then
-    die "$apk requests INTERNET"
-fi
-echo "--- native libraries"
-scripts/check-apk-libs.sh "$apk"
+# 5. Verify each APK: signature, application ID, exact permissions and native libraries.
+for flavor in online offline; do
+    if [[ $flavor == online ]]; then
+        name=cardo-$version.apk id=io.github.sodafmr.cardo
+    else
+        name=cardo-offline-$version.apk id=io.github.sodafmr.cardo.offline
+    fi
+    built=app/build/outputs/apk/$flavor/release/app-$flavor-release.apk
+    [[ -f $built ]] || die "expected signed APK $built was not produced (is the release variant unsigned?)"
+    apk=dist/$name
+    cp "$built" "$apk"
+    echo "=== $name"
+
+    echo "--- apksigner verify"
+    certs=$("$apksigner" verify --print-certs "$apk")
+    echo "$certs"
+    cert_sha256=$(sed -n 's/^.*[Cc]ertificate SHA-256 digest: //p' <<<"$certs" | head -n1)
+    [[ -n $cert_sha256 ]] || die "could not read the signing certificate fingerprint of $apk"
+
+    echo "--- permissions"
+    dump=$("$aapt2" dump permissions "$apk")
+    [[ $(sed -n 's/^package: //p' <<<"$dump") == "$id" ]] || die "$apk is not $id"
+    permissions=$(sed -n "s/^uses-permission[^:]*: name='\([^']*\)'\( maxSdkVersion='\([0-9]*\)'\)\{0,1\}.*/\1 maxSdk=\3/p" <<<"$dump" \
+        | sed 's/ maxSdk=$//' | LC_ALL=C sort)
+    echo "$permissions"
+    diff <(sed "s/\${applicationId}/$id/" "gradle/privacy/$flavor.txt" | LC_ALL=C sort) <(echo "$permissions") >&2 \
+        || die "$apk does not ask for exactly the permissions in gradle/privacy/$flavor.txt"
+
+    echo "--- native libraries"
+    scripts/check-apk-libs.sh "$apk"
+    apks+=("$apk")
+    fingerprints+=("$cert_sha256")
+done
+[[ ${fingerprints[0]} == "${fingerprints[1]}" ]] || die "the two APKs are signed with different keys"
+(cd dist && sha256sum "${apks[@]#dist/}" > SHA256SUMS)
 
 # 6. Fingerprint.
-cert_sha256=$(sed -n 's/^.*[Cc]ertificate SHA-256 digest: //p' dist/.certs.txt | head -n1)
-rm -f dist/.certs.txt
-[[ -n $cert_sha256 ]] || die "could not read the signing certificate fingerprint"
-size=$(stat -c %s "$apk")
 echo
-echo "APK:                $apk ($size bytes)"
-echo "APK SHA-256:        $(cut -d' ' -f1 dist/SHA256SUMS)"
-echo "Signing cert SHA-256: $cert_sha256"
+for apk in "${apks[@]}"; do echo "APK: $apk ($(stat -c %s "$apk") bytes)"; done
+cat dist/SHA256SUMS
+echo "Signing cert SHA-256: ${fingerprints[0]}"
 
 # 7. Publish.
 if (( publish )); then
@@ -144,7 +163,7 @@ if (( publish )); then
     (( major < 1 )) && flags+=(--prerelease)
     git tag -a "$tag" -m "Cardo $version"
     git push origin "$tag"
-    gh release create "$tag" "$apk" dist/SHA256SUMS \
+    gh release create "$tag" "${apks[@]}" dist/SHA256SUMS \
         --title "Cardo $version" --notes-file "$notes" "${flags[@]}"
 else
     echo

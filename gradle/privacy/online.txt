@@ -1,0 +1,5 @@
+${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+android.permission.FOREGROUND_SERVICE
+android.permission.FOREGROUND_SERVICE_MICROPHONE
+android.permission.INTERNET
+android.permission.RECORD_AUDIO

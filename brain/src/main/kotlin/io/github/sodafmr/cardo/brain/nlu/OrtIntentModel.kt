@@ -14,7 +14,7 @@ import ai.onnxruntime.OrtSession
  * Covered by `GoldenParityTest`, which needs the real model files.
  */
 class OrtIntentModel(modelBytes: ByteArray) : IntentModel, AutoCloseable {
-    private val env: OrtEnvironment = OrtEnvironment.getEnvironment()
+    private val env: OrtEnvironment = OrtEnvironment.getEnvironment().apply { setTelemetry(false) }
     private val session: OrtSession = OrtSession.SessionOptions().use { options ->
         options.setIntraOpNumThreads(INTRA_OP_THREADS)
         env.createSession(modelBytes, options)

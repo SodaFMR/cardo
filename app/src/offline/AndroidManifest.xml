@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- This app cannot use the network. onnxruntime-android asks for this permission, solely for its
+         telemetry client, which the main manifest removes. -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+
+    <application
+        android:label="Cardo Offline"
+        tools:replace="android:label" />
+</manifest>
