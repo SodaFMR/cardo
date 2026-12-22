@@ -1,7 +1,5 @@
 package io.github.sodafmr.cardo.ui.about
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -9,14 +7,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -34,7 +30,6 @@ import io.github.sodafmr.cardo.ui.components.TileGroup
 import io.github.sodafmr.cardo.ui.components.cardoTile
 import io.github.sodafmr.cardo.ui.flower.FlowerState
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
-import io.github.sodafmr.cardo.ui.panel.cards.PanelPalette
 import io.github.sodafmr.cardo.ui.theme.Space
 
 /** Where the source lives; the About screen shows it as "github.com/SodaFMR/cardo" and opens it through `onOpenLink`. */
@@ -117,17 +112,15 @@ fun AboutScreen(
     }
 }
 
-/** "Free and open source" with the Apache-2.0 pill and a sentence of why it matters. */
+/** "Free and open source", a sentence of why it matters and the licence. */
 @Composable
 private fun OpenSourceCard() {
     val colors = MaterialTheme.colorScheme
     Column(Modifier.fillMaxWidth().cardoTile(CardShape).padding(Space.XL)) {
-        Box(Modifier.clip(CircleShape).background(PanelPalette.PrimaryGradient).padding(horizontal = Space.M, vertical = Space.XS)) {
-            Text(stringResource(R.string.about_license_badge), style = MaterialTheme.typography.labelLarge, color = PanelPalette.OnPrimary)
-        }
-        Spacer(Modifier.height(Space.M))
         Text(stringResource(R.string.about_open_title), style = MaterialTheme.typography.titleLarge, color = colors.onSurface)
         Spacer(Modifier.height(Space.XS))
         Text(stringResource(R.string.about_open_body), style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant)
+        Spacer(Modifier.height(Space.M))
+        Text(stringResource(R.string.about_license_badge), style = MaterialTheme.typography.labelLarge, color = colors.onSurface)
     }
 }

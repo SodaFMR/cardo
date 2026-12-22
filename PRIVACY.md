@@ -1,0 +1,43 @@
+# Privacy
+
+Cardo has no account, no analytics, no crash reports and no ads. There is no server of ours. This page lists everything that can leave the phone, and what stays on it.
+
+## What never leaves the phone
+
+Your voice, what Cardo heard, your contacts, messages, call history, calendar, notes, reminders and settings. Listening, understanding and speaking all run on the phone. The microphone's audio sits in a short memory buffer that is overwritten and never saved.
+
+If you teach Cardo your voice, it keeps a set of numbers calculated from it, encrypted with a key that stays in the phone. It does not keep the recordings. You can delete it in Settings.
+
+## The three modes
+
+You choose the mode during setup and can change it in Settings.
+
+| Mode | What goes out |
+| --- | --- |
+| Offline | Nothing |
+| Online answers | The requests in the next table, only when you ask a question that needs one |
+| Your AI | Also what you ask, sent to the AI service you connected with your own account. Cardo says so before you connect it |
+
+Cardo Offline is a separate app that only has the first mode. It does not ask Android for internet permission, so the system blocks any connection.
+
+## What each online answer sends
+
+| You ask about | Service | What it receives |
+| --- | --- | --- |
+| The weather | Open-Meteo (`geocoding-api.open-meteo.com`, `api.open-meteo.com`) | The name of the place and the language, then the coordinates of that city |
+| A fact | Wikipedia (`en.wikipedia.org` or `es.wikipedia.org`) and Wikidata (`www.wikidata.org`) | The topic, or an item number |
+| Exchange rates | European Central Bank (`www.ecb.europa.eu`) | Nothing. Everyone downloads the same daily file |
+
+As with any connection, the service also sees your IP address. The request says that it comes from Cardo and which version. There are no cookies and nothing that identifies you or ties one request to the next. All of it is encrypted, and the app can only connect to the addresses above.
+
+## What Cardo hands to other apps
+
+When you ask for it, Cardo opens another app with what you said: a web search in your browser, a route in your maps app, a draft in your mail app or a chat in your messaging app. From there that app's own policy applies.
+
+## Backups
+
+Nothing of Cardo goes into Android's cloud backup or into the copy to a new phone. Your notes and reminders stay on the phone where you made them.
+
+## Permissions
+
+The exact list of each app is in [`gradle/privacy/`](gradle/privacy), and the build fails if an APK asks for anything else. Cardo asks for each one when you first need it, and works without the ones you refuse.

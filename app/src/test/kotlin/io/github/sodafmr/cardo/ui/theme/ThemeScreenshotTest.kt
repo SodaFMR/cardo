@@ -26,6 +26,16 @@ import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import io.github.sodafmr.cardo.testing.screenshotPath
+import io.github.sodafmr.cardo.ui.components.CardoField
+import io.github.sodafmr.cardo.ui.components.CardoSwitch
+import io.github.sodafmr.cardo.ui.components.ChoiceMark
+import io.github.sodafmr.cardo.ui.components.KeyButton
+import io.github.sodafmr.cardo.ui.components.PillButton
+import io.github.sodafmr.cardo.ui.components.PillFace
+import io.github.sodafmr.cardo.ui.components.PillLook
+import io.github.sodafmr.cardo.ui.components.Segmented
+import io.github.sodafmr.cardo.ui.components.Tone
+import io.github.sodafmr.cardo.ui.icons.CardoIcons
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -61,7 +71,7 @@ private fun DesignSheet() {
         Column(Modifier.padding(horizontal = 20.dp, vertical = 24.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
             Text("Cardo", style = MaterialTheme.typography.displayMedium, color = MaterialTheme.colorScheme.primary)
             Text(
-                "Figtree 400 500 600 700 / Aa Bb Cc 0123456789",
+                "Plus Jakarta Sans 400 500 650 700 / Aa Bb Cc 0123456789",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -69,18 +79,42 @@ private fun DesignSheet() {
             Section("Brand")
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 listOf(
-                    "Thistle Violet" to CardoColors.ThistleViolet,
-                    "Bloom Magenta" to CardoColors.BloomMagenta,
-                    "Lilac" to CardoColors.Lilac,
+                    "Thistle" to CardoColors.Thistle,
+                    "Thistle lit" to CardoColors.ThistleLit,
+                    "Thistle pale" to CardoColors.ThistlePale,
                 ).forEach { (n, c) -> Swatch(n, c, Modifier.weight(1f)) }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 listOf(
-                    "Petal Rose" to CardoColors.PetalRose,
-                    "Night" to CardoColors.Night,
-                    "Petal White" to CardoColors.PetalWhite,
+                    "Ink" to CardoColors.Ink,
+                    "Mist" to CardoColors.Mist,
+                    "Fog" to CardoColors.Fog,
                 ).forEach { (n, c) -> Swatch(n, c, Modifier.weight(1f)) }
             }
+
+            Section("Raised, pressed, cut in")
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+                PillButton("Continue", {}, Modifier.weight(1f))
+                PillFace("Pressed", { 1f }, Modifier.weight(1f))
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+                PillButton("Later", {}, Modifier.weight(1f), PillLook.Tonal)
+                PillFace("Pressed", { 1f }, Modifier.weight(1f), PillLook.Tonal)
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+                PillButton("Delete", {}, Modifier.weight(1f), PillLook.Danger)
+                PillButton("Disabled", {}, Modifier.weight(1f), PillLook.Disabled)
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                KeyButton(CardoIcons.ArrowBack, "Back", {})
+                KeyButton(CardoIcons.Add, "Add", {}, tone = Tone.Primary)
+                CardoSwitch(true, {})
+                CardoSwitch(false, {})
+                ChoiceMark(true)
+                ChoiceMark(false)
+            }
+            Segmented(listOf(1 to "Always", 2 to "Charging", 3 to "Never"), 2, {})
+            CardoField("", {}, label = "Name", hint = "Pasta")
 
             Section("Roles")
             val s = MaterialTheme.colorScheme
@@ -138,7 +172,7 @@ private fun Sample(label: String, style: TextStyle) {
 
 @Composable
 private fun Swatch(name: String, color: Color, modifier: Modifier = Modifier) {
-    val onColor = if (color.luminance() > 0.35f) CardoColors.Night else CardoColors.PetalWhite
+    val onColor = if (color.luminance() > 0.35f) CardoColors.Ink else CardoColors.Chalk
     val shape = RoundedCornerShape(16.dp)
     Box(
         modifier

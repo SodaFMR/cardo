@@ -25,7 +25,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -42,7 +41,6 @@ import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.brain.schema.Card
 import io.github.sodafmr.cardo.brain.schema.TimerItem
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
-import io.github.sodafmr.cardo.ui.theme.CardoColors
 import io.github.sodafmr.cardo.ui.theme.CardoType
 import io.github.sodafmr.cardo.ui.theme.LocalReducedMotion
 import io.github.sodafmr.cardo.ui.theme.Space
@@ -163,13 +161,9 @@ internal fun clockText(seconds: Long): String {
     return if (h > 0) "%d:%02d:%02d".format(Locale.ROOT, h, m, s) else "%02d:%02d".format(Locale.ROOT, m, s)
 }
 
-private val RingBrush = Brush.sweepGradient(
-    listOf(CardoColors.Lilac, CardoColors.ThistleViolet, CardoColors.BloomMagenta, CardoColors.Lilac),
-)
-
 /** The share of the time that is left, emptying smoothly between seconds. [track] is the part already spent. */
 @Composable
-internal fun TimerRing(fraction: Float, size: Dp, icon: ImageVector?, modifier: Modifier = Modifier, track: Color = PanelPalette.ControlFill, tint: Color = PanelPalette.Accent) {
+internal fun TimerRing(fraction: Float, size: Dp, icon: ImageVector?, modifier: Modifier = Modifier, track: Color = PanelPalette.ControlFill, arc: Color = PanelPalette.Accent, tint: Color = PanelPalette.Text) {
     val reduced = LocalReducedMotion.current
     val shown by animateFloatAsState(fraction, if (reduced) snap() else tween(1000, easing = LinearEasing), label = "timer ring")
     Box(modifier.size(size), contentAlignment = Alignment.Center) {
@@ -179,7 +173,7 @@ internal fun TimerRing(fraction: Float, size: Dp, icon: ImageVector?, modifier: 
             val arcSize = Size(this.size.width - stroke, this.size.height - stroke)
             drawArc(track, 0f, 360f, false, Offset(inset, inset), arcSize, style = Stroke(stroke))
             rotate(-90f) {
-                drawArc(RingBrush, 0f, 360f * shown, false, Offset(inset, inset), arcSize, style = Stroke(stroke, cap = StrokeCap.Round))
+                drawArc(arc, 0f, 360f * shown, false, Offset(inset, inset), arcSize, style = Stroke(stroke, cap = StrokeCap.Round))
             }
         }
         if (icon != null) Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(size * 0.3f))

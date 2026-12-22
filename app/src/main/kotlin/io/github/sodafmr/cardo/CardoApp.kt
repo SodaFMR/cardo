@@ -98,7 +98,7 @@ class CardoApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        RingingLook.typeface = resources.getFont(R.font.figtree)
+        RingingLook.typeface = resources.getFont(R.font.plus_jakarta_sans)
         RingingLook.bloom = { context -> RingingBloom(context) }
         scope.launch { ClockCore.get(this@CardoApp).restore() }
         MessageStore.allowed = { current.messageApps }

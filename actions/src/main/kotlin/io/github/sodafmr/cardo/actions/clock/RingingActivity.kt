@@ -3,11 +3,19 @@ package io.github.sodafmr.cardo.actions.clock
 import android.app.Activity
 import android.app.KeyguardManager
 import android.content.Context
-import android.content.res.ColorStateList
+import android.graphics.BlurMaskFilter
+import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.ColorFilter
+import android.graphics.Outline
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.PixelFormat
+import android.graphics.Rect
+import android.graphics.RectF
 import android.graphics.Typeface
-import android.graphics.drawable.GradientDrawable
-import android.graphics.drawable.RippleDrawable
+import android.graphics.drawable.Drawable
+import android.graphics.drawable.StateListDrawable
 import android.os.Bundle
 import android.util.TypedValue
 import android.view.Gravity
@@ -57,7 +65,7 @@ class RingingActivity : Activity() {
         window.navigationBarColor = Color.TRANSPARENT
 
         val words = speaking(core.language)
-        val title = text(20f, LILAC).apply { accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE }
+        val title = text(20f, MIST).apply { accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE }
         val name = text(22f, SOFT_WHITE)
         val stop = button(filled = true)
         val later = button(filled = false)
@@ -65,8 +73,7 @@ class RingingActivity : Activity() {
             format12Hour = "h:mm"
             format24Hour = "H:mm"
             setTextColor(Color.WHITE)
-            typeface = RingingLook.typeface ?: Typeface.create("sans-serif-light", Typeface.NORMAL)
-            includeFontPadding = false
+            look(CLOCK_WEIGHT)
             gravity = Gravity.CENTER
         }
         val metrics = resources.displayMetrics
@@ -75,7 +82,7 @@ class RingingActivity : Activity() {
         val wide = resources.configuration.run { screenWidthDp > screenHeightDp && screenHeightDp < 600 }
         val side = dp(24)
         val column = (if (wide) metrics.widthPixels / 2 else metrics.widthPixels) - 2 * side
-        // With very large text the clock gives way, so that "12:30" still fits in its column.
+        // With very large text the clock gives way, so that the time still fits in its column.
         time.setTextSize(TypedValue.COMPLEX_UNIT_PX, min(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 84f, metrics), column / CLOCK_EMS))
         val heading = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -114,7 +121,7 @@ class RingingActivity : Activity() {
                 addView(buttons, LinearLayout.LayoutParams(buttonsWidth, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(40) })
             }
         }
-        root.background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(GLOW, NIGHT, NIGHT))
+        root.setBackgroundColor(COAL)
         root.setOnApplyWindowInsetsListener { view, insets ->
             val bars = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
             view.setPadding(side + bars.left, side + bars.top, side + bars.right, side + bars.bottom)
@@ -147,40 +154,120 @@ class RingingActivity : Activity() {
     private fun text(size: Float, color: Int) = TextView(this).apply {
         setTextSize(TypedValue.COMPLEX_UNIT_SP, size)
         setTextColor(color)
-        RingingLook.typeface?.let { typeface = it }
+        look(500)
         gravity = Gravity.CENTER
     }
 
-    /** A pill the width of the screen and 72 dp tall: the filled one stops, the outlined one rings again later. */
+    /** The app's typeface, with nothing but the letters deciding where the middle of a line is. */
+    private fun TextView.look(weight: Int) {
+        RingingLook.typeface?.let { typeface = it }
+        fontVariationSettings = "'wght' $weight"
+        includeFontPadding = false
+    }
+
+    /** A raised pill the width of the screen and 72 dp tall that sinks while pressed: thistle stops, graphite rings again later. */
     private fun button(filled: Boolean) = Button(this).apply {
         setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
-        setTextColor(if (filled) ON_LILAC else Color.WHITE)
-        typeface = Typeface.create(RingingLook.typeface, 600, false)
+        setTextColor(Color.WHITE)
+        look(700)
         isAllCaps = false
-        stateListAnimator = null
-        val shape = GradientDrawable().apply {
-            cornerRadius = dp(36).toFloat()
-            if (filled) setColor(LILAC) else setColor(RAISED)
-            if (!filled) setStroke(dp(1), OUTLINE)
+        val tone = if (filled) THISTLE else GRAPHITE
+        val density = resources.displayMetrics.density
+        background = StateListDrawable().apply {
+            setEnterFadeDuration(SINK_MS)
+            setExitFadeDuration(RISE_MS)
+            addState(intArrayOf(android.R.attr.state_pressed), ReliefPill(tone, density, sunk = true))
+            addState(intArrayOf(android.R.attr.state_focused), ReliefPill(tone, density, focused = true))
+            addState(intArrayOf(), ReliefPill(tone, density))
         }
-        background = RippleDrawable(ColorStateList.valueOf(if (filled) RIPPLE_DARK else RIPPLE_LIGHT), shape, shape)
+        // The label stands in the middle of the face, which ends where the lip begins.
+        setPadding(dp(16), 0, dp(16), dp(LIP_DP.toInt()))
+        stateListAnimator = null
+        elevation = dp(6).toFloat()
     }
 
     private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
 
     /** The colours of the app's dark theme, written out because this screen cannot wait for the app's theme. */
     private companion object {
-        /** The width of "12:30" in the clock's typeface, in times its size, with some air. */
-        const val CLOCK_EMS = 2.7f
+        /** The width of "00:00", the widest time, in the clock's typeface, in times its size. */
+        const val CLOCK_EMS = 3.3f
+        const val CLOCK_WEIGHT = 650
 
-        val NIGHT = Color.rgb(0x0E, 0x0B, 0x14)
-        val GLOW = Color.rgb(0x24, 0x18, 0x3D)
-        val RAISED = Color.rgb(0x1E, 0x19, 0x2A)
-        val OUTLINE = Color.argb(0x66, 0xB9, 0xA2, 0xF0)
-        val LILAC = Color.rgb(0xB9, 0xA2, 0xF0)
-        val ON_LILAC = Color.rgb(0x2A, 0x0F, 0x5E)
+        const val COAL = Color.BLACK
+        val MIST = Color.rgb(0xAB, 0xB4, 0xBD)
         val SOFT_WHITE = Color.argb(0xCC, 0xFF, 0xFF, 0xFF)
-        val RIPPLE_DARK = Color.argb(0x33, 0x2A, 0x0F, 0x5E)
-        val RIPPLE_LIGHT = Color.argb(0x33, 0xFF, 0xFF, 0xFF)
+
+        const val SINK_MS = 140
+        const val RISE_MS = 520
     }
+}
+
+/** The lower edge of a raised pill, seen from slightly above. */
+private const val LIP_DP = 2f
+
+/** The colours of a raised pill, the same as the app's own buttons on a dark page (ui/components/Relief.kt). */
+private class PillTone(val face: Int, val sunkFace: Int, val light: Int, val lip: Int, val hollow: Int)
+
+private val THISTLE = PillTone(0xFF9238A3.toInt(), 0xFF651F72.toInt(), 0x57FFFFFF, 0xFF651F73.toInt(), 0xB31E0323.toInt())
+private val GRAPHITE = PillTone(0xFF2A2D31.toInt(), 0xFF17191B.toInt(), 0x2EFFFFFF, 0xFF141618.toInt(), 0xCC000000.toInt())
+
+/**
+ * One plain colour with a thread of light on its upper edge and a lip along the lower one; [sunk], a darker face
+ * with the shade of the edge falling into it. The app's buttons in a screen that has no Compose.
+ */
+private class ReliefPill(private val tone: PillTone, private val dp: Float, private val sunk: Boolean = false, private val focused: Boolean = false) : Drawable() {
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val pill = Path()
+
+    override fun onBoundsChange(bounds: Rect) {
+        pill.rewind()
+        pill.addRoundRect(RectF(bounds), bounds.height() / 2f, bounds.height() / 2f, Path.Direction.CW)
+    }
+
+    override fun draw(canvas: Canvas) {
+        val layer = if (layerAlpha < 255) canvas.saveLayerAlpha(RectF(bounds), layerAlpha) else canvas.save()
+        canvas.drawPath(pill, paint.apply { color = if (sunk) tone.sunkFace else tone.face })
+        if (sunk) {
+            edge(canvas, tone.hollow, blur = 9f, down = 3f)
+        } else {
+            edge(canvas, tone.lip, blur = 0f, down = -LIP_DP)
+            edge(canvas, tone.light, blur = 1f, down = 1f)
+        }
+        if (focused) {
+            paint.apply { style = Paint.Style.STROKE; strokeWidth = 4 * dp; color = Color.WHITE }
+            canvas.save()
+            canvas.clipPath(pill)
+            canvas.drawPath(pill, paint)
+            canvas.restore()
+            paint.style = Paint.Style.FILL
+        }
+        canvas.restoreToCount(layer)
+    }
+
+    /** The shadow of everything around the pill, moved [down], where it falls inside the pill. Hard without [blur]. */
+    private fun edge(canvas: Canvas, shade: Int, blur: Float, down: Float) {
+        val outside = Path(pill).apply {
+            offset(0f, down * dp)
+            addRect(RectF(bounds).apply { inset(-40 * dp, -40 * dp) }, Path.Direction.CW)
+            fillType = Path.FillType.EVEN_ODD
+        }
+        canvas.save()
+        canvas.clipPath(pill)
+        canvas.drawPath(outside, paint.apply { color = shade; maskFilter = if (blur > 0f) BlurMaskFilter(blur * dp, BlurMaskFilter.Blur.NORMAL) else null })
+        canvas.restore()
+        paint.maskFilter = null
+    }
+
+    override fun getOutline(outline: Outline) = outline.setRoundRect(bounds, bounds.height() / 2f)
+
+    // StateListDrawable cross-fades its states through this.
+    override fun setAlpha(alpha: Int) { layerAlpha = alpha }
+    private var layerAlpha = 255
+        set(value) { if (field != value) { field = value; invalidateSelf() } }
+
+    override fun setColorFilter(filter: ColorFilter?) = Unit
+
+    @Deprecated("Deprecated in Java", ReplaceWith("PixelFormat.TRANSLUCENT"))
+    override fun getOpacity() = PixelFormat.TRANSLUCENT
 }

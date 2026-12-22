@@ -1,9 +1,7 @@
 package io.github.sodafmr.cardo.ui.clock
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -17,14 +15,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -35,7 +30,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
@@ -56,6 +50,9 @@ import io.github.sodafmr.cardo.brain.schema.TimerItem
 import io.github.sodafmr.cardo.ui.components.ActionTile
 import io.github.sodafmr.cardo.ui.components.CardShape
 import io.github.sodafmr.cardo.ui.components.CardoScreen
+import io.github.sodafmr.cardo.ui.components.CardoSwitch
+import io.github.sodafmr.cardo.ui.components.KeyButton
+import io.github.sodafmr.cardo.ui.components.LeadIcon
 import io.github.sodafmr.cardo.ui.components.MaxContentWidth
 import io.github.sodafmr.cardo.ui.components.PillButton
 import io.github.sodafmr.cardo.ui.components.PillLook
@@ -64,6 +61,8 @@ import io.github.sodafmr.cardo.ui.components.SectionHeader
 import io.github.sodafmr.cardo.ui.components.SectionNote
 import io.github.sodafmr.cardo.ui.components.TileGap
 import io.github.sodafmr.cardo.ui.components.cardoTile
+import io.github.sodafmr.cardo.ui.components.pressableTile
+import io.github.sodafmr.cardo.ui.components.reliefButton
 import io.github.sodafmr.cardo.ui.components.tileShape
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
 import io.github.sodafmr.cardo.ui.panel.cards.LocalPanelClock
@@ -201,31 +200,20 @@ private fun Needs(permission: CardoPermission, onAllow: () -> Unit) {
         Modifier
             .padding(start = ScreenMargin, end = ScreenMargin, top = Space.S)
             .fillMaxWidth()
-            .clip(CardShape)
-            .background(colors.primaryContainer)
+            .cardoTile(CardShape)
             .testTag(ClockTags.NEEDS)
-            .padding(start = Space.XL, end = Space.XL, top = Space.L, bottom = Space.S),
+            .padding(Space.XL),
     ) {
-        Text(text, style = CardoType.Body, color = colors.onPrimaryContainer)
-        Box(
-            Modifier
-                .align(Alignment.End)
-                .heightIn(min = 48.dp)
-                .clip(CircleShape)
-                .clickable(role = Role.Button, onClick = onAllow)
-                .testTag(ClockTags.ALLOW)
-                .padding(horizontal = Space.L),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(stringResource(R.string.onboarding_permission_allow), style = CardoType.BodyStrong, color = colors.primary)
-        }
+        Text(text, style = CardoType.Body, color = colors.onSurface)
+        Spacer(Modifier.height(Space.L))
+        PillButton(stringResource(R.string.onboarding_permission_allow), onAllow, Modifier.testTag(ClockTags.ALLOW), compact = true)
     }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Timers(board: ClockBoard, now: Instant, formats: PanelFormats, callbacks: ClockCallbacks, onOther: () -> Unit) {
-    SectionHeader(stringResource(R.string.card_timers), icon = CardoIcons.Timer)
+    SectionHeader(stringResource(R.string.card_timers))
     if (board.timers.isEmpty()) SectionNote(stringResource(R.string.clock_no_timers))
     board.timers.forEach { timer ->
         key(timer.id) {
@@ -239,10 +227,10 @@ private fun Timers(board: ClockBoard, now: Instant, formats: PanelFormats, callb
             stringResource(R.string.clock_timer_new),
             style = CardoType.Small,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(start = Space.L, top = Space.XS, bottom = Space.S),
+            modifier = Modifier.padding(start = Space.XS, top = Space.S, bottom = Space.M),
         )
     }
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.S), verticalArrangement = Arrangement.spacedBy(Space.S)) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.S), verticalArrangement = Arrangement.spacedBy(Space.M)) {
         TimerPresets.forEach { minutes ->
             val length = formats.duration(Duration.ofMinutes(minutes))
             Chip(length, stringResource(R.string.clock_timer_start_description, length), Modifier.testTag(ClockTags.preset(minutes))) {
@@ -253,24 +241,23 @@ private fun Timers(board: ClockBoard, now: Instant, formats: PanelFormats, callb
     }
 }
 
-/** A length that starts a timer: a quiet pill, 48 dp tall. */
+/** A length that starts a timer: a raised pill, 48 dp tall. */
 @Composable
 private fun Chip(label: String, description: String, modifier: Modifier = Modifier, icon: ImageVector? = null, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     Row(
         modifier
             .heightIn(min = 48.dp)
-            .cardoTile(CircleShape)
-            .clickable(role = Role.Button, onClick = onClick)
+            .reliefButton(CircleShape, onClick)
             .clearAndSetSemantics { contentDescription = description }
             .padding(horizontal = Space.L, vertical = Space.S),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) {
-            Icon(icon, contentDescription = null, tint = colors.primary, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(Space.XS))
+            LeadIcon(icon, colors.onSurface, 18.dp)
+            Spacer(Modifier.width(Space.S))
         }
-        Text(label, style = CardoType.Label, color = colors.primary, maxLines = 1)
+        Text(label, style = CardoType.Label, color = colors.onSurface, maxLines = 1)
     }
 }
 
@@ -290,14 +277,14 @@ private fun TimerTile(timer: TimerItem, now: Instant, ringing: Boolean, formats:
     Column(Modifier.fillMaxWidth().cardoTile(CardShape).testTag(ClockTags.timer(timer.id)).padding(Space.XL)) {
         Row(Modifier.clearAndSetSemantics { contentDescription = spoken }, verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(name, style = CardoType.Label, color = colors.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(name, style = CardoType.Label, color = colors.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(clockText(seconds), style = CardoType.Numeral, color = colors.onSurface, maxLines = 1)
                 Text(status, style = CardoType.Small, color = colors.onSurfaceVariant)
             }
             Spacer(Modifier.width(Space.L))
             TimerRing(
                 if (over) 0f else timerFraction(timer, now), 64.dp, if (paused) CardoIcons.Pause else CardoIcons.Timer,
-                track = colors.outlineVariant.copy(alpha = 0.6f), tint = colors.primary,
+                track = colors.outlineVariant, arc = colors.primary, tint = colors.onSurface,
             )
         }
         Spacer(Modifier.height(Space.L))
@@ -312,17 +299,10 @@ private fun TimerTile(timer: TimerItem, now: Instant, ringing: Boolean, formats:
             val toggleIcon = if (paused) CardoIcons.PlayArrow else CardoIcons.Pause
             val cancel = stringResource(R.string.clock_timer_cancel)
             val close: @Composable (Modifier) -> Unit = { place ->
-                Box(
-                    place
-                        .size(56.dp)
-                        .clip(CircleShape)
-                        .clickable(role = Role.Button) { onChange(TimerAction.CANCEL) }
-                        .semantics { contentDescription = cancel }
-                        .testTag(ClockTags.timerAction(timer.id, TimerAction.CANCEL)),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(CardoIcons.Close, contentDescription = null, tint = colors.onSurfaceVariant)
-                }
+                KeyButton(
+                    CardoIcons.Close, cancel, { onChange(TimerAction.CANCEL) },
+                    place.testTag(ClockTags.timerAction(timer.id, TimerAction.CANCEL)), size = 56.dp,
+                )
             }
             // "+1 min" is read out as what it does.
             val addMinute = stringResource(R.string.clock_timer_add_minute_description)
@@ -351,7 +331,7 @@ private fun TimerTile(timer: TimerItem, now: Instant, ringing: Boolean, formats:
 
 @Composable
 private fun Alarms(alarms: List<AlarmRow>, formats: PanelFormats, callbacks: ClockCallbacks, onEdit: (Long?) -> Unit) {
-    SectionHeader(stringResource(R.string.card_alarms), icon = CardoIcons.Alarm)
+    SectionHeader(stringResource(R.string.card_alarms))
     if (alarms.isEmpty()) SectionNote(stringResource(R.string.clock_no_alarms))
     Column(verticalArrangement = Arrangement.spacedBy(TileGap)) {
         alarms.forEachIndexed { i, row ->
@@ -375,6 +355,7 @@ private fun AlarmTile(row: AlarmRow, formats: PanelFormats, shape: Shape, onEdit
     val (face, period) = formats.clockFace(alarm.time)
     val schedule = alarmSchedule(alarm, formats)
     val off = stringResource(R.string.card_alarm_off)
+    val edit = stringResource(R.string.clock_alarm_edit)
     val line = when {
         alarm.enabled -> formats.joined(schedule, row.next?.let(formats::relative))
         alarm.repeat.days.isEmpty() -> off
@@ -384,8 +365,7 @@ private fun AlarmTile(row: AlarmRow, formats: PanelFormats, shape: Shape, onEdit
     Row(
         Modifier
             .fillMaxWidth()
-            .cardoTile(shape)
-            .clickable(onClickLabel = stringResource(R.string.clock_alarm_edit), role = Role.Button, onClick = onEdit)
+            .pressableTile(shape) { clickable(it, indication = null, onClickLabel = edit, role = Role.Button, onClick = onEdit) }
             .testTag(ClockTags.alarm(alarm.id))
             .heightIn(min = 72.dp)
             .padding(start = Space.XL, end = Space.L, top = Space.M, bottom = Space.M),
@@ -404,7 +384,7 @@ private fun AlarmTile(row: AlarmRow, formats: PanelFormats, shape: Shape, onEdit
         }
         Spacer(Modifier.width(Space.M))
         val name = stringResource(R.string.clock_alarm_switch, formats.time(alarm.time))
-        Switch(alarm.enabled, onSwitch, Modifier.semantics { contentDescription = name }.testTag(ClockTags.alarmSwitch(alarm.id)))
+        CardoSwitch(alarm.enabled, onSwitch, Modifier.semantics { contentDescription = name }.testTag(ClockTags.alarmSwitch(alarm.id)))
     }
 }
 

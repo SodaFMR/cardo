@@ -26,22 +26,21 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberSwipeToDismissBoxState
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -61,25 +60,27 @@ import androidx.compose.ui.unit.dp
 import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.ui.components.CardoScreen
 import io.github.sodafmr.cardo.ui.components.EmptyState
+import io.github.sodafmr.cardo.ui.components.PillButton
 import io.github.sodafmr.cardo.ui.components.ScreenMargin
+import io.github.sodafmr.cardo.ui.components.TileGap
 import io.github.sodafmr.cardo.ui.components.UndoSnackbarHost
-import io.github.sodafmr.cardo.ui.components.cardoTile
+import io.github.sodafmr.cardo.ui.components.hollow
+import io.github.sodafmr.cardo.ui.components.pressableTile
 import io.github.sodafmr.cardo.ui.components.rememberUndoableRemovals
 import io.github.sodafmr.cardo.ui.components.tileShape
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
 import io.github.sodafmr.cardo.ui.panel.cards.PanelFormats
 import io.github.sodafmr.cardo.ui.panel.cards.rememberPanelFormats
+import io.github.sodafmr.cardo.ui.theme.Corners
 import io.github.sodafmr.cardo.ui.theme.LocalReducedMotion
-import kotlinx.coroutines.launch
+import io.github.sodafmr.cardo.ui.theme.Space
+import java.text.Normalizer
 import java.time.Clock
 import java.time.Instant
 import java.time.LocalDateTime
-import java.text.Normalizer
 import java.time.ZoneId
 import java.util.Locale
-import io.github.sodafmr.cardo.ui.theme.Space
-import io.github.sodafmr.cardo.ui.theme.Corners
-import io.github.sodafmr.cardo.ui.components.TileGap
+import kotlinx.coroutines.launch
 
 /** One note as the notes list shows it. */
 data class NoteUi(val id: Long, val text: String, val createdAt: Instant)
@@ -138,14 +139,7 @@ fun NotesScreen(
         modifier,
         snackbarHost = { UndoSnackbarHost(removals) },
         floatingActionButton = {
-            ExtendedFloatingActionButton(
-                onClick = { editingId = null; editorOpen = true },
-                icon = { Icon(CardoIcons.Add, contentDescription = null) },
-                text = { Text(stringResource(R.string.notes_new)) },
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary,
-                modifier = Modifier.testTag(NotesTags.NEW),
-            )
+            PillButton(stringResource(R.string.notes_new), { editingId = null; editorOpen = true }, Modifier.testTag(NotesTags.NEW), icon = CardoIcons.Add, compact = true)
         },
     ) {
         when {
@@ -260,8 +254,7 @@ private fun LazyItemScope.NoteRow(
         Column(
             Modifier
                 .fillMaxWidth()
-                .cardoTile(shape)
-                .clickable(role = Role.Button) { onOpen(note.id) }
+                .pressableTile(shape) { clickable(it, indication = null, role = Role.Button) { onOpen(note.id) } }
                 .semantics(mergeDescendants = true) {
                     customActions = listOf(CustomAccessibilityAction(deleteLabel) { scope.launch { state.dismiss(SwipeToDismissBoxValue.EndToStart) }; true })
                 }
@@ -276,20 +269,20 @@ private fun LazyItemScope.NoteRow(
     }
 }
 
-/** A pill-shaped search field with a leading glyph, a hint and a clear button once something is typed. */
+/** A search field cut into the page, with a leading glyph, a hint and a clear button once something is typed. */
 @Composable
 private fun SearchField(query: String, onChange: (String) -> Unit) {
     val colors = MaterialTheme.colorScheme
     val hint = stringResource(R.string.notes_search)
     val clear = stringResource(R.string.notes_search_clear)
-    val shape = RoundedCornerShape(Corners.Sheet)
+    val shape = RoundedCornerShape(Corners.Card)
     Row(
         Modifier
             .fillMaxWidth()
             .padding(start = ScreenMargin, end = ScreenMargin, bottom = 12.dp)
             .heightIn(min = 56.dp)
-            .cardoTile(shape)
-            .padding(start = Space.L, end = Space.XS),
+            .hollow(shape)
+            .padding(start = Space.XL, end = Space.XS),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(CardoIcons.Search, contentDescription = null, tint = colors.onSurfaceVariant, modifier = Modifier.size(22.dp))

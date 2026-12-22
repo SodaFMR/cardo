@@ -2,6 +2,7 @@ package io.github.sodafmr.cardo.brain.schema
 
 import java.time.DayOfWeek
 import java.time.LocalDate
+import kotlin.math.roundToInt
 
 // All time types are java.time; "now" always comes from an injected java.time.Clock.
 
@@ -57,6 +58,21 @@ enum class SettingPanel { WIFI, BLUETOOTH, MOBILE_DATA, AIRPLANE, DARK_MODE, BAT
 enum class MediaAction { PLAY, PAUSE, RESUME, NEXT, PREVIOUS, STOP, FORWARD, BACK, RESTART, REPEAT_OR_SHUFFLE }
 
 enum class WeatherAspect { GENERAL, RAIN, TEMPERATURE, WIND, SUN }
+
+/** What the weather is told in. */
+enum class TemperatureUnit {
+    CELSIUS, FAHRENHEIT;
+
+    /** [celsius] in this unit, rounded to a whole degree. */
+    fun from(celsius: Int): Int = if (this == FAHRENHEIT) (celsius * 9 / 5.0 + 32).roundToInt() else celsius
+
+    companion object {
+        private val FAHRENHEIT_COUNTRIES = setOf("US", "LR", "BS", "BZ", "KY", "PW", "FM", "MH")
+
+        /** The one people use in [country] (ISO 3166): the one Cardo uses until the user picks. */
+        fun of(country: String): TemperatureUnit = if (country in FAHRENHEIT_COUNTRIES) FAHRENHEIT else CELSIUS
+    }
+}
 
 enum class Sky { CLEAR, PARTLY_CLOUDY, CLOUDY, FOG, DRIZZLE, RAIN, SNOW, THUNDER }
 

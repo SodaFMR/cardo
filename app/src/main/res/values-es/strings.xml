@@ -114,7 +114,7 @@
     <string name="list_separator">", "</string>
 
     <!-- The wake phrase and the two languages, each written in its own language in both files -->
-    <string name="quoted">«%1$s»</string>
+    <string name="quoted">“%1$s”</string>
     <string name="wake_phrase">Oye Cardo</string>
     <string name="wake_word_bare">Cardo</string>
     <string name="language_en">English</string>
@@ -132,7 +132,7 @@
 
     <!-- Home: what listening is really doing (the row is a switch) -->
     <string name="home_talk">Hablar con Cardo</string>
-    <string name="home_listening_title">Escuchando «%1$s»</string>
+    <string name="home_listening_title">Escuchando “%1$s”</string>
     <string name="home_listening_always">El audio se queda en este móvil</string>
     <string name="home_listening_screen_on_or_charging">Con la pantalla encendida o el móvil cargando</string>
     <string name="home_listening_charging_only">Solo con el móvil cargando</string>
@@ -202,7 +202,7 @@
     <string name="onboarding_assistant_title">Haz de Cardo tu asistente</string>
     <string name="onboarding_assistant_body">Así el atajo de asistente del móvil, como mantener pulsado el botón de encendido o el de inicio, abre Cardo.</string>
     <string name="onboarding_wake_title">Despierta a Cardo con la voz</string>
-    <string name="onboarding_wake_body">Di «%1$s» y después lo que necesites. Para oírte con la pantalla apagada, Android tiene que dejarle funcionar en segundo plano.</string>
+    <string name="onboarding_wake_body">Di “%1$s” y después lo que necesites. Para oírte con la pantalla apagada, Android tiene que dejarle funcionar en segundo plano.</string>
     <string name="onboarding_assistant_path">Ajustes › Aplicaciones predeterminadas › Aplicación de asistente digital</string>
     <string name="onboarding_assistant_choose">Elige Cardo aquí</string>
     <string name="onboarding_assistant_selected">Seleccionado</string>
@@ -251,13 +251,13 @@
 
     <!-- Voice step: five phrases that teach Cardo the owner’s voice -->
     <string name="voice_title">Enseña tu voz a Cardo</string>
-    <string name="voice_intro_body">Di cinco frases cortas. Después, Cardo responde a «%1$s» cuando reconoce tu voz.</string>
-    <string name="voice_intro_privacy">El audio no se guarda. La huella de voz queda cifrada en este móvil y puedes borrarla en Ajustes.</string>
+    <string name="voice_intro_body">Cardo te enseña cinco frases cortas, de una en una. Lee cada una en voz alta, tal como está escrita.</string>
+    <string name="voice_intro_after">Después, Cardo responde a “%1$s” cuando reconoce tu voz. El audio no se guarda. La huella de voz queda cifrada en este móvil y puedes borrarla en Ajustes.</string>
     <string name="voice_start">Empezar</string>
     <string name="voice_not_now">Ahora no</string>
     <string name="voice_try_again">Probar otra vez</string>
     <string name="voice_progress">Frase %1$d de %2$d</string>
-    <string name="voice_listening">Escuchando</string>
+    <string name="voice_listening">Léela en voz alta</string>
     <string name="voice_accepted">Entendido</string>
     <string name="voice_saving">Guardando tu huella de voz</string>
     <string name="voice_problem_quiet">Muy bajo</string>
@@ -276,7 +276,7 @@
     <string name="voice_hint_mic">Cierra la aplicación que lo usa o permite el micrófono a Cardo.</string>
     <string name="voice_skip_hint">Puedes dejarlo para más tarde y hacerlo en Ajustes.</string>
     <string name="voice_done_title">Cardo conoce tu voz</string>
-    <string name="voice_done_body">Responde a «%1$s» cuando te reconoce. Puedes repetirlo o borrarlo en Ajustes.</string>
+    <string name="voice_done_body">Responde a “%1$s” cuando te reconoce. Puedes repetirlo o borrarlo en Ajustes.</string>
     <string name="voice_failed_title">No se ha guardado la huella de voz</string>
     <string name="voice_failed_body">No se ha guardado nada. Prueba otra vez o hazlo más tarde en Ajustes.</string>
     <string name="voice_done">Listo</string>
@@ -303,6 +303,9 @@
 
     <!-- Home: “Try saying…” examples (the list itself is in try_saying.xml) -->
     <string name="home_try_saying">Prueba a decir</string>
+    <string name="home_try_tapping">Toca la flor y di</string>
+    <!-- The wake phrase and what follows it: “Oye Cardo, pon un temporizador de diez minutos” -->
+    <string name="home_try_after_wake">%1$s, %2$s</string>
     <string name="home_try_next">Ver otro ejemplo</string>
 
     <!-- Home: shortcuts -->
@@ -315,14 +318,13 @@
     <string name="home_reminders_none">Nada pendiente</string>
     <string name="home_clock">Alarmas y temporizadores</string>
     <string name="home_clock_none">Nada puesto</string>
-    <string name="home_clock_next">Próxima alarma %1$s</string>
     <plurals name="home_clock_timers">
-        <item quantity="one">%d temporizador en marcha</item>
-        <item quantity="many">%d temporizadores en marcha</item>
-        <item quantity="other">%d temporizadores en marcha</item>
+        <item quantity="one">%d temporizador</item>
+        <item quantity="many">%d temporizadores</item>
+        <item quantity="other">%d temporizadores</item>
     </plurals>
-    <string name="home_notes_body">Lo que le pediste a Cardo que apuntara</string>
-    <string name="home_settings_body">Idioma, voz, modo y privacidad</string>
+    <string name="home_notes_body">Lo que has dictado</string>
+    <string name="home_settings_body">Idioma y voz</string>
     <string name="home_notes">Notas</string>
     <string name="home_settings">Ajustes</string>
 
@@ -339,8 +341,8 @@
     <string name="settings_my_voice_title">Mi voz</string>
     <string name="settings_speech_title">Voz y sonidos</string>
     <string name="settings_mode_title">Modo</string>
-    <string name="settings_places_title">Lugares</string>
-    <string name="settings_places_body">Ciudad, casa y trabajo</string>
+    <string name="settings_places_title">Tiempo y lugares</string>
+    <string name="settings_places_body">Temperatura, ciudad y direcciones</string>
     <string name="settings_services_title">Aplicaciones y servicios</string>
     <string name="settings_services_body">Buscador, música y calendario</string>
     <string name="settings_messages_body">Lectura en voz alta y envío</string>
@@ -352,7 +354,7 @@
     <string name="settings_language_title">Idioma</string>
     <string name="settings_language_note">La frase de activación, la voz de Cardo y el paso de la voz cambian con el idioma.</string>
     <string name="settings_language_dialog_title">¿Cambiar a español?</string>
-    <string name="settings_language_dialog_body">Cardo escuchará «Oye Cardo» y hablará en español. Si le enseñaste tu voz, te pedirá que repitas las frases.</string>
+    <string name="settings_language_dialog_body">Cardo escuchará “Oye Cardo” y hablará en español. Si le enseñaste tu voz, te pedirá que repitas las frases.</string>
     <string name="settings_language_dialog_confirm">Cambiar</string>
     <string name="settings_lock_title">Pantalla de bloqueo</string>
     <string name="settings_messages_title">Mensajes</string>
@@ -361,7 +363,7 @@
 
     <!-- Settings: wake word -->
     <string name="settings_listening_mode">Cuándo escuchar</string>
-    <string name="settings_bare_wake">Despertar también con «Cardo»</string>
+    <string name="settings_bare_wake">Despertar también con “Cardo”</string>
     <string name="settings_bare_wake_body">Es más corto de decir y Cardo puede activarse por error más veces.</string>
     <string name="settings_car_button">Botón del coche</string>
     <string name="settings_car_button_opens">Abre %1$s</string>
@@ -378,7 +380,7 @@
     <string name="settings_voice_delete">Borrar mi huella de voz</string>
     <string name="settings_voice_delete_body">Cardo responderá entonces a cualquier voz</string>
     <string name="settings_voice_delete_dialog_title">¿Borrar tu huella de voz?</string>
-    <string name="settings_voice_delete_dialog_body">Cardo responderá a «%1$s» de cualquier voz hasta que vuelvas a enseñarle la tuya.</string>
+    <string name="settings_voice_delete_dialog_body">Cardo responderá a “%1$s” de cualquier voz hasta que vuelvas a enseñarle la tuya.</string>
     <string name="settings_voice_delete_dialog_confirm">Borrar</string>
     <string name="settings_voice_note">La huella de voz se guarda cifrada en este móvil y el audio no se conserva. Una grabación o una voz muy parecida pueden pasar, así que las reglas de la pantalla de bloqueo siguen aplicándose.</string>
     <string name="settings_voice">Voz</string>
@@ -428,13 +430,15 @@
     <string name="settings_calendar_target">Añadir eventos a</string>
     <string name="settings_calendar_choose">Elige un calendario</string>
     <string name="settings_calendar_none">No hay calendarios en este móvil</string>
+    <string name="settings_temperature">Temperatura</string>
+    <string name="settings_temperature_body">Cardo muestra y dice el tiempo en esta unidad</string>
     <string name="settings_home_city">Ciudad de casa</string>
     <string name="settings_home_city_body">Para el tiempo</string>
     <string name="settings_home_address">Dirección de casa</string>
     <string name="settings_home_address_body">Para ir a casa</string>
     <string name="settings_work_address">Dirección del trabajo</string>
     <string name="settings_work_address_body">Para ir al trabajo</string>
-    <string name="settings_places_note">Se quedan en este móvil. Para consultar el tiempo Cardo envía la ciudad y no las direcciones. Cuando pides una ruta, pasa la dirección a tu aplicación de mapas.</string>
+    <string name="settings_places_note">Tus lugares se quedan en este móvil. Para consultar el tiempo Cardo envía la ciudad y no las direcciones. Cuando pides una ruta, pasa la dirección a tu aplicación de mapas.</string>
     <string name="settings_place_remove">Quitar</string>
     <string name="settings_place_too_long">Como máximo %1$d caracteres</string>
     <string name="settings_search_engine">Buscador</string>
@@ -478,7 +482,7 @@
     <string name="reminders_deleted_message">Recordatorio eliminado</string>
     <string name="reminders_empty_title">Aún no hay recordatorios</string>
     <string name="reminders_empty_body">Pídeselo a Cardo y te avisará a la hora justa.</string>
-    <string name="reminders_empty_example">«Oye Cardo, recuérdame llamar a Álex a las 6»</string>
+    <string name="reminders_empty_example">“Oye Cardo, recuérdame llamar a Álex a las 6”</string>
 
     <!-- Notes -->
     <string name="notes_title">Notas</string>
@@ -492,8 +496,8 @@
     <string name="notes_deleted_message">Nota eliminada</string>
     <string name="notes_empty_title">Aún no hay notas</string>
     <string name="notes_empty_body">Di lo que quieres recordar y Cardo lo guarda aquí.</string>
-    <string name="notes_empty_example">«Oye Cardo, apunta: comprar leche de avena»</string>
-    <string name="notes_no_match">Ninguna nota coincide con «%1$s»</string>
+    <string name="notes_empty_example">“Oye Cardo, apunta: comprar leche de avena”</string>
+    <string name="notes_no_match">Ninguna nota coincide con “%1$s”</string>
 
     <!-- Alarms and timers screen -->
     <string name="clock_no_timers">No hay ningún temporizador en marcha.</string>
@@ -518,7 +522,7 @@
     <string name="clock_alarm_once">Suena una vez</string>
     <string name="clock_name">Nombre</string>
     <string name="clock_name_hint">Opcional</string>
-    <string name="clock_needs_exact">Cardo necesita el permiso «Alarmas y recordatorios» para sonar a su hora.</string>
+    <string name="clock_needs_exact">Cardo necesita el permiso “Alarmas y recordatorios” para sonar a su hora.</string>
     <string name="clock_needs_notifications">Cardo necesita las notificaciones para mostrar una alarma y hacerla sonar.</string>
 
     <!-- Privacy screen -->

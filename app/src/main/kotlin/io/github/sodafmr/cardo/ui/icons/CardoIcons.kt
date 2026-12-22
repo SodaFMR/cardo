@@ -1,11 +1,16 @@
 package io.github.sodafmr.cardo.ui.icons
 
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathBuilder
+import androidx.compose.ui.graphics.vector.VectorGroup
+import androidx.compose.ui.graphics.vector.VectorPath
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.graphics.vector.path
+import androidx.compose.ui.graphics.vector.toPath
 import androidx.compose.ui.unit.dp
 
 /**
@@ -1795,7 +1800,27 @@ private inline fun icon(name: String, autoMirror: Boolean, block: ImageVector.Bu
         viewportWidth = 24f,
         viewportHeight = 24f,
         autoMirror = autoMirror,
-    ).apply(block).build()
+    ).apply(block).build().centred()
+
+/** Some glyphs are drawn up to a dot away from the middle of their square. Moved there, except [CardoIcons.PlayArrow]: the weight of a triangle is not halfway. */
+private fun ImageVector.centred(): ImageVector {
+    val off = ink().center
+    if (name.endsWith("PlayArrow") || (off - Offset(0.5f, 0.5f)).getDistance() < 0.02f) return this
+    return ImageVector.Builder(name, defaultWidth, defaultHeight, viewportWidth, viewportHeight, autoMirror = autoMirror).apply {
+        addGroup(translationX = (0.5f - off.x) * viewportWidth, translationY = (0.5f - off.y) * viewportHeight)
+        root.forEach { path -> if (path is VectorPath) addPath(path.pathData, path.pathFillType, fill = path.fill) }
+        clearGroup()
+    }.build()
+}
+
+/** What the drawing covers of its square, as fractions of it. */
+internal fun ImageVector.ink(): Rect {
+    val parts = root.flatMap { node ->
+        if (node is VectorGroup) node.filterIsInstance<VectorPath>().map { it.pathData.toPath().getBounds().translate(node.translationX, node.translationY) }
+        else listOf((node as VectorPath).pathData.toPath().getBounds())
+    }
+    return Rect(parts.minOf { it.left } / viewportWidth, parts.minOf { it.top } / viewportHeight, parts.maxOf { it.right } / viewportWidth, parts.maxOf { it.bottom } / viewportHeight)
+}
 
 private inline fun ImageVector.Builder.materialPath(pathBuilder: PathBuilder.() -> Unit) {
     path(fill = SolidColor(Color.Black), pathBuilder = pathBuilder)

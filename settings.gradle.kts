@@ -8,13 +8,7 @@ pluginManagement {
             }
         }
         mavenCentral()
-        gradlePluginPortal()
     }
-}
-
-plugins {
-    // Provisions a JDK 17 for contributors who do not have one (jvmToolchain(17)).
-    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
 dependencyResolutionManagement {

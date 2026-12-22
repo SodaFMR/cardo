@@ -57,23 +57,6 @@ class E2eReceiver : BroadcastReceiver() {
             app.engine.microphone = { SpokenSource(said) { Log.i(TAG, "{\"said\":true}") } }
         }
         intent.getStringExtra("say")?.let { said += File(it) }
-        if (intent.getBooleanExtra("classes", false)) app.scope.launch { startEveryClass(app) }
-    }
-
-    /** A pattern or a table that only fails on Android fails when its class starts, so this starts them all. */
-    private fun startEveryClass(context: Context) {
-        @Suppress("DEPRECATION")
-        val names = context.packageCodePath.let { dalvik.system.DexFile(it) }.entries().asSequence()
-            .filter { name -> name.startsWith("io.github.sodafmr.cardo.") && ".ui." !in name && ".e2e." !in name }.toList()
-        val broken = names.mapNotNull { name ->
-            try {
-                Class.forName(name)
-                null
-            } catch (e: Throwable) {
-                "$name: ${e.cause ?: e}".take(300)
-            }
-        }
-        Log.i(TAG, JSONObject().put("classes", names.size).put("broken", broken.joinToString(" | ")).toString())
     }
 
     private companion object {

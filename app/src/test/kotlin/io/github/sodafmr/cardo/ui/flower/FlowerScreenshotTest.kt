@@ -115,7 +115,7 @@ class FlowerScreenshotTest {
 
     @Composable
     private fun FlowerBox(frame: FlowerFrame) {
-        Box(Modifier.testTag(TAG).size(240.dp).background(CardoColors.Night)) {
+        Box(Modifier.testTag(TAG).size(240.dp).background(CardoColors.Coal)) {
             CardoFlower(state = frame.state, level = { frame.level }, modifier = Modifier.fillMaxSize(), frameOverride = frame)
         }
     }

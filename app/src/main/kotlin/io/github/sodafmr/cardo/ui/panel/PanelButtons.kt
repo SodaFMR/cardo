@@ -1,8 +1,5 @@
 package io.github.sodafmr.cardo.ui.panel
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -11,37 +8,29 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.brain.schema.Card
 import io.github.sodafmr.cardo.brain.schema.UiAction
+import io.github.sodafmr.cardo.ui.components.KeyButton
+import io.github.sodafmr.cardo.ui.components.PillButton
+import io.github.sodafmr.cardo.ui.components.PillLook
+import io.github.sodafmr.cardo.ui.components.Tone
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
-import io.github.sodafmr.cardo.ui.panel.cards.PanelPalette
 import io.github.sodafmr.cardo.ui.panel.cards.PanelType
 import io.github.sodafmr.cardo.ui.theme.Space
-import io.github.sodafmr.cardo.ui.theme.Corners
 
 /** Size of the round controls inside the type bar. */
 internal val ControlSize = 56.dp
@@ -49,7 +38,7 @@ internal val ControlSize = 56.dp
 /** Size of the keyboard and close buttons in the bottom corners: as small as a touch target may be. */
 internal val CornerControlSize = 48.dp
 
-/** A round control (keyboard, close, send) on an opaque fill: 56 dp by default, never under the 48 dp touch target. */
+/** A raised key (keyboard, close, send): 56 dp by default, never under the 48 dp touch target. */
 @Composable
 internal fun CircleButton(
     icon: ImageVector,
@@ -59,34 +48,12 @@ internal fun CircleButton(
     size: Dp = ControlSize,
     filled: Boolean = false,
     enabled: Boolean = true,
-) {
-    Box(
-        modifier
-            .size(size)
-            .clip(CircleShape)
-            .then(
-                if (filled) {
-                    Modifier.background(PanelPalette.PrimaryGradient)
-                } else {
-                    Modifier.background(PanelPalette.ControlFill).border(1.dp, PanelPalette.ControlBorder, CircleShape)
-                },
-            )
-            .clickable(enabled = enabled, role = Role.Button, onClickLabel = null, onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(
-            icon,
-            contentDescription = contentDescription,
-            tint = if (filled) PanelPalette.OnPrimary else PanelPalette.Text,
-            modifier = Modifier.size(24.dp),
-        )
-    }
-}
+) = KeyButton(icon, contentDescription, onClick, modifier, size, if (filled) Tone.Primary else Tone.Plain, enabled)
 
 /**
  * The response's buttons as one row of equal pills, or stacked full-width when a label would not fit on one line in
- * its share of the row (long Spanish labels, large fonts). Confirm, Grant and Unlock are filled violet; Cancel and Type
- * are tonal. [UiAction.Pick]s are not buttons: they render as choice rows (see
+ * its share of the row (long Spanish labels, large fonts). Confirm, Grant and Unlock are thistle; Cancel and Type
+ * are plain. [UiAction.Pick]s are not buttons: they render as choice rows (see
  * [io.github.sodafmr.cardo.ui.panel.cards.ChoicesCard]).
  */
 @Composable
@@ -140,60 +107,22 @@ private fun actionLabel(action: UiAction, card: Card?): Pair<String, ImageVector
 @Composable
 private fun ActionButton(action: UiAction, labelAndIcon: Pair<String, ImageVector?>, modifier: Modifier, onClick: () -> Unit) {
     val (label, icon) = labelAndIcon
-    val filled = isFilled(action)
-    Row(
-        modifier
-            .heightIn(min = 52.dp)
-            .clip(PillShape)
-            .background(if (filled) PanelPalette.PrimaryGradient else TonalBrush)
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = ButtonPadding, vertical = 12.dp),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (icon != null) {
-            Icon(icon, contentDescription = null, tint = if (filled) PanelPalette.OnPrimary else PanelPalette.Text, modifier = Modifier.size(20.dp))
-            Spacer(Modifier.width(8.dp))
-        }
-        Text(
-            label,
-            style = PanelType.Button,
-            color = if (filled) PanelPalette.OnPrimary else PanelPalette.Text,
-            textAlign = TextAlign.Center,
-        )
-    }
+    PillButton(label, onClick, modifier, if (isFilled(action)) PillLook.Filled else PillLook.Tonal, icon)
 }
 
-/** Takes back what was just done: a quiet pill at the end of the sheet, 48 dp tall, never as loud as a confirmation. */
+/** Takes back what was just done: a plain pill at the end of the sheet, never as loud as a confirmation. */
 @Composable
 internal fun UndoButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     Box(modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
-        Row(
-            Modifier
-                .testTag(PanelTags.UNDO)
-                .heightIn(min = 48.dp)
-                .clip(PillShape)
-                .background(TonalBrush)
-                .clickable(role = Role.Button, onClick = onClick)
-                .padding(horizontal = ButtonPadding),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(CardoIcons.Undo, contentDescription = null, tint = PanelPalette.Text, modifier = Modifier.size(20.dp))
-            Spacer(Modifier.width(8.dp))
-            Text(stringResource(R.string.action_undo), style = PanelType.Button, color = PanelPalette.Text)
-        }
+        PillButton(stringResource(R.string.action_undo), onClick, Modifier.testTag(PanelTags.UNDO), PillLook.Tonal, CardoIcons.Undo, compact = true)
     }
 }
-
-/** A pill at the height of one line of text; with more lines it keeps the corner of a sheet. */
-private val PillShape = RoundedCornerShape(Corners.Sheet)
-private val TonalBrush = androidx.compose.ui.graphics.SolidColor(PanelPalette.Tonal)
 
 /** Gap between the sheet (and the corner buttons) and the sides of the screen. */
 internal val SheetMargin = 12.dp
 
 /** Padding inside the sheet. */
-internal val SheetPadding = 16.dp
+internal val SheetPadding = 20.dp
 
 /** Bottom inset of the round controls above the navigation bar. */
 internal val ControlBottomMargin = 20.dp

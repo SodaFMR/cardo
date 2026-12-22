@@ -17,6 +17,8 @@ Requires Android 12 or newer on a 64-bit ARM phone.
 
 ## Privacy
 
+The full list of what can leave the phone is in [PRIVACY.md](PRIVACY.md).
+
 - The wake word, speech recognition, understanding and Cardo's voice all run on the phone.
 - Audio stays in a short memory buffer that is overwritten. It is never saved.
 - No account, analytics, telemetry, crash reporting or ads. The build fails if a library adds a telemetry component.
@@ -75,7 +77,7 @@ When the first release is out:
 2. Choose Cardo under Settings, Apps, Default apps, Digital assistant app.
 3. Set Cardo's battery use to Unrestricted so it can hear the wake word with the screen off.
 
-Each release includes a `SHA256SUMS` file and the fingerprint of the signing certificate. To check a download:
+Each release includes a `SHA256SUMS` file. The fingerprint of the signing certificate is in [`scripts/release-cert.sha256`](scripts/release-cert.sha256) and is the same for every version. To check a download:
 
 ```
 sha256sum -c SHA256SUMS
@@ -92,7 +94,7 @@ You need JDK 17 and the Android SDK with platform `android-37.0` and build-tools
 ./gradlew build
 ```
 
-The first build downloads sherpa-onnx and checks its hash.
+The first build downloads sherpa-onnx and checks its hash. Release APKs come out unsigned, because only `scripts/release.sh` has the key.
 
 - `scripts/emulator.sh start|stop` runs the test emulator.
 - `scripts/set-assistant.sh` makes Cardo the default assistant on the connected device. Pass `io.github.sodafmr.cardo.offline` for Cardo Offline.
@@ -100,7 +102,7 @@ The first build downloads sherpa-onnx and checks its hash.
 
 ## Contributing
 
-Issues and pull requests are welcome. Run `./gradlew build` first, and keep analytics and proprietary SDKs out.
+Issues and pull requests are welcome. Please report security problems as [SECURITY.md](SECURITY.md) explains. Run `./gradlew build` first, and keep analytics and proprietary SDKs out.
 
 ## Licence
 

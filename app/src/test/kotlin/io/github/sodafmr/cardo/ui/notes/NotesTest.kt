@@ -10,6 +10,7 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -74,7 +75,9 @@ class NotesTest {
         show()
         rule.onNodeWithTag(NotesTags.NEW).performClick()
         settle()
-        rule.onAllNodesWithText("New note").assertCountEquals(1)
+        // The sheet is a window of its own, laid out one turn after it is asked for.
+        settle()
+        rule.onNode(hasText("New note") and isHeading()).assertIsDisplayed()
         rule.onNodeWithTag(NotesTags.EDITOR_FIELD).performTextInput("  Call the plumber about the tap \n")
         rule.onNodeWithTag(NotesTags.EDITOR_SAVE).performClick()
         settle()
@@ -279,7 +282,7 @@ class NotesTest {
     fun spanishEmptyState() {
         show(emptyList())
         rule.onNodeWithText("Aún no hay notas").assertIsDisplayed()
-        rule.onNodeWithText("«Oye Cardo, apunta: comprar leche de avena»").assertIsDisplayed()
+        rule.onNodeWithText("“Oye Cardo, apunta: comprar leche de avena”").assertIsDisplayed()
     }
 
     @Test

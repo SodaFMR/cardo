@@ -356,6 +356,11 @@ class AnswersTest {
             line(weather(WeatherAspect.WIND, day(today), now = 12), "Expect light wind today in Madrid, around 7 miles per hour.", "Hoy en Madrid el viento será flojo, de unos 7 millas por hora."),
             region = "US",
         )
+        for ((country, picked, now) in listOf(Triple("ES", TemperatureUnit.FAHRENHEIT, 54), Triple("US", TemperatureUnit.CELSIUS, 12), Triple("US", null, 54), Triple("ES", null, 12))) {
+            val answer = ResponseWriter(clock, firstWording, { picked }) { country }.done(weather(general, day(today), now = 12), Lang.EN)
+            assertTrue(answer.speech.startsWith("It's $now degrees in Madrid"), answer.speech)
+            assertEquals(now, (answer.card as Card.Weather).unit.from(12))
+        }
         assertEquals("En Madrid habrá entre 8° y 15°. Se espera lluvia mañana.\nHoy, cielo despejado, de 8° a 15°\nMañana, lluvia, de 8° a 15°", writer().done(weather(general, day(today), day(tomorrow, Sky.RAIN)), Lang.ES).display)
     }
 

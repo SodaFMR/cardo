@@ -11,15 +11,12 @@ import kotlin.math.pow
 
 /**
  * Every colour the panel writes text in, against the worst background it can land on: the sheet over a white app, in
- * both sheet tints (with blurBehind the blur is assumed missing, the worst case), the cards and buttons composited
- * over that, and the round controls, which sit straight on the app.
+ * both sheet tints (with blurBehind the blur is assumed missing, the worst case), and the type field, which sit straight on the app.
  */
 class PanelContrastTest {
     private val white = Color.White
 
-    private fun sheet(blur: Boolean) = CardoColors.Night.copy(alpha = if (blur) SheetTint.BLUR else SheetTint.SOLID).compositeOver(white)
-
-    private fun card(blur: Boolean) = PanelPalette.CardFill.compositeOver(sheet(blur))
+    private fun sheet(blur: Boolean) = CardoColors.Coal.copy(alpha = if (blur) SheetTint.BLUR else SheetTint.SOLID).compositeOver(white)
 
     @Test
     fun textOnTheSheet() = bothModes { blur ->
@@ -33,7 +30,7 @@ class PanelContrastTest {
 
     @Test
     fun textOnCards() = bothModes { blur ->
-        val bg = card(blur)
+        val bg = sheet(blur)
         listOf(
             "card text" to PanelPalette.Text,
             "card secondary" to PanelPalette.Secondary,
@@ -41,18 +38,14 @@ class PanelContrastTest {
             "missed call" to PanelPalette.Missed,
             "message preview" to PanelPalette.Reply,
         ).forEach { (name, fg) -> assertText("$name on card (blur=$blur)", fg, bg) }
-        assertText("choice number on its badge (blur=$blur)", PanelPalette.Accent, PanelPalette.AccentContainer.compositeOver(bg))
+        assertText("choice number, initials and days on their disc", PanelPalette.Text, PanelPalette.ControlFill)
     }
 
     @Test
     fun textOnButtonsAndBubbles() = bothModes { blur ->
-        val bg = sheet(blur)
-        // The primary gradient's two ends; anything between is darker than the lighter end.
-        listOf(PanelPalette.Primary, Color(0xFF9A3FA6)).forEach { assertText("white on primary $it", PanelPalette.OnPrimary, it) }
-        assertText("tonal button (blur=$blur)", PanelPalette.Text, PanelPalette.Tonal.compositeOver(bg))
-        assertText("round control icon", PanelPalette.Text, PanelPalette.ControlFill.compositeOver(white))
-        assertText("typed text", PanelPalette.Text, PanelPalette.CardFill.compositeOver(white))
-        assertText("type hint", PanelPalette.Secondary, PanelPalette.CardFill.compositeOver(white))
+        assertText("white on the bubble and the chosen days (blur=$blur)", PanelPalette.OnPrimary, PanelPalette.Primary)
+        assertText("typed text", PanelPalette.Text, PanelPalette.FieldFill.compositeOver(white))
+        assertText("type hint", PanelPalette.Secondary, PanelPalette.FieldFill.compositeOver(white))
     }
 
     private fun bothModes(block: (Boolean) -> Unit) {

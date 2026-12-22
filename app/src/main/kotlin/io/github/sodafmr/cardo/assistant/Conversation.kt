@@ -79,7 +79,7 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
         )
         .build()
 
-    private val writer = ResponseWriter(PhoneClock, Random.Default)
+    private val writer = writer { app.prefs.value }
     private val dialog by lazy { CardoDialog(app.understanding, writer, PhoneClock) { CardoLog.event(CardoLog.Event.DIALOG_FAILED) } }
 
     /** The last request was typed, so the answer is not spoken unless the user always wants it. */
@@ -474,6 +474,9 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
         val FAULTS = setOf(FailReason.ERROR, FailReason.INVALID_VALUE)
     }
 }
+
+/** What Cardo says, with the degrees the user chose in the settings. */
+internal fun writer(prefs: () -> CardoPrefs?) = ResponseWriter(PhoneClock, Random.Default, { prefs()?.temperatureUnit })
 
 /** Something on the phone is different now, and the bloom celebrates it. */
 private val Outcome?.changedSomething: Boolean

@@ -4,12 +4,10 @@ import android.content.res.Configuration
 import android.content.res.Resources
 import android.text.format.DateFormat
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -34,7 +32,6 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
@@ -44,12 +41,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.brain.schema.MessagingApp
@@ -57,7 +51,6 @@ import io.github.sodafmr.cardo.brain.schema.NumberLabel
 import io.github.sodafmr.cardo.ui.theme.CardoColors
 import io.github.sodafmr.cardo.ui.theme.CardoType
 import io.github.sodafmr.cardo.ui.theme.Corners
-import io.github.sodafmr.cardo.ui.theme.Figtree
 import kotlinx.coroutines.delay
 import java.time.Clock
 import java.time.Duration
@@ -76,45 +69,40 @@ import io.github.sodafmr.cardo.ui.theme.Space
 val LocalPanelClock: ProvidableCompositionLocal<Clock> = staticCompositionLocalOf { Clock.systemDefaultZone() }
 
 /**
- * Panel colours, all on the always-dark sheet. Contrast is measured against the card fill composited over the sheet
- * (about #1E1729): text ≥ 4.5:1, large numerals ≥ 3:1.
+ * Panel colours, all on the always-dark sheet. Contrast is measured against the sheet over a white app: text
+ * ≥ 4.5:1, large numerals ≥ 3:1. Greys throughout; thistle only marks what is running or chosen.
  */
 internal object PanelPalette {
-    val Transcript = CardoColors.PetalWhite
+    val Transcript = Color(0xFFB4BCC4)
 
-    /** Cardo's voice: a softer, lilac-tinted white (12:1 on Night). */
-    val Reply = Color(0xFFDCD2F4)
+    /** Cardo's voice. */
+    val Reply = CardoColors.Chalk
 
-    /** Status lines ("Listening…"): Lilac, 8.6:1 on Night. */
-    val Hint = CardoColors.Lilac
+    /** Status lines ("Listening…"). */
+    val Hint = Color(0xFFB4BCC4)
 
-    /** Nearly opaque: without a real blur behind, a see-through card shows the app's shapes through its text. */
-    val CardFill = Color(0xFF241C31).copy(alpha = 0.95f)
-    val CardBorder = Color.White.copy(alpha = 0.09f)
-    val Hairline = Color.White.copy(alpha = 0.08f)
+    /** The type field, which sits straight on the app. */
+    val FieldFill = Color(0xFF1D1F22).copy(alpha = 0.96f)
 
-    val Text = CardoColors.PetalWhite
+    /** The edge of the sheet over a dark app. */
+    val CardBorder = Color.White.copy(alpha = 0.10f)
+    val Hairline = Color.White.copy(alpha = 0.09f)
 
-    /** Secondary card text: 7.6:1 on the card. */
-    val Secondary = Color(0xFFB9AFCB)
+    val Text = CardoColors.Chalk
+    val Secondary = Color(0xFFABB4BD)
 
-    /** Card titles and accents: Lilac. */
-    val Accent = CardoColors.Lilac
-    val AccentContainer = CardoColors.Lilac.copy(alpha = 0.16f)
+    /** What is running or chosen, and the rule beside an event. */
+    val Accent = CardoColors.ThistlePale
 
     /** Missed calls: a soft rose that keeps 7:1 on the card (the error red of the scheme reads as alarming). */
     val Missed = Color(0xFFFF9DB2)
-    val MissedContainer = Color(0xFFFF9DB2).copy(alpha = 0.14f)
 
-    /** Filled buttons and outgoing bubbles: Thistle Violet to a deep magenta, white text ≥ 5:1 across the gradient. */
-    val Primary = CardoColors.ThistleViolet
-    val PrimaryGradient = Brush.linearGradient(listOf(CardoColors.ThistleViolet, Color(0xFF9A3FA6)))
+    /** The outgoing bubble and the chosen days. */
+    val Primary = CardoColors.ThistleLit
     val OnPrimary = Color.White
 
-    /** Tonal buttons and the round controls: a lifted night violet, opaque so nothing shows through. */
-    val Tonal = Color(0xFF342D40)
-    val ControlFill = Color(0xFF2A2433)
-    val ControlBorder = Color.White.copy(alpha = 0.16f)
+    /** Discs, tracks and other quiet fills on a card. */
+    val ControlFill = Color(0xFF33373C)
 }
 
 /** The steps of [CardoType] the cards use, under the names the cards know them by. */
@@ -132,37 +120,25 @@ internal object PanelType {
 }
 
 internal val CardShape = RoundedCornerShape(Corners.Card)
-internal val CardPadding = PaddingValues(20.dp)
-
-/** The frosted card: semi-transparent night violet, a 1 dp hairline, 24 dp corners. */
+/** One result on the sheet: a hairline under what was said and the content below it, in line with the words above. */
 @Composable
-internal fun PanelCard(
-    modifier: Modifier = Modifier,
-    contentPadding: PaddingValues = CardPadding,
-    content: @Composable ColumnScope.() -> Unit,
-) {
-    Column(
-        modifier
-            .fillMaxWidth()
-            .clip(CardShape)
-            .background(PanelPalette.CardFill)
-            .border(1.dp, PanelPalette.CardBorder, CardShape)
-            .padding(contentPadding),
-        verticalArrangement = Arrangement.spacedBy(Space.M),
-        content = content,
-    )
+internal fun PanelCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.M)) {
+        Hairline(Modifier.padding(bottom = Space.XS))
+        content()
+    }
 }
 
-/** A small lilac glyph in a tinted circle, the card's title and an optional trailing note. */
+/** A small glyph, the card's title and an optional trailing note. */
 @Composable
 internal fun CardHeader(icon: ImageVector, title: String, modifier: Modifier = Modifier, trailing: String? = null) {
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        GlyphBadge(icon, size = 28.dp)
+        Icon(icon, contentDescription = null, tint = PanelPalette.Secondary, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(Space.S))
         Text(
             title,
             style = PanelType.Header,
-            color = PanelPalette.Accent,
+            color = PanelPalette.Secondary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f).semantics { heading() },
@@ -174,31 +150,18 @@ internal fun CardHeader(icon: ImageVector, title: String, modifier: Modifier = M
     }
 }
 
-@Composable
-internal fun GlyphBadge(
-    icon: ImageVector,
-    size: Dp,
-    modifier: Modifier = Modifier,
-    tint: Color = PanelPalette.Accent,
-    container: Color = PanelPalette.AccentContainer,
-) {
-    Box(modifier.size(size).clip(CircleShape).background(container), contentAlignment = Alignment.Center) {
-        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(size * 0.58f))
-    }
-}
-
-/** Initials on the violet gradient: contacts, senders, apps. */
+/** Initials on a quiet disc: contacts, senders, apps. */
 @Composable
 internal fun Monogram(name: String, size: Dp, modifier: Modifier = Modifier, shape: androidx.compose.ui.graphics.Shape = CircleShape) {
     Box(
         // Decorative: the name is always written next to it.
-        modifier.size(size).clip(shape).background(PanelPalette.PrimaryGradient).clearAndSetSemantics { },
+        modifier.size(size).clip(shape).background(PanelPalette.ControlFill).clearAndSetSemantics { },
         contentAlignment = Alignment.Center,
     ) {
         Text(
             initials(name),
             style = if (size >= 56.dp) CardoType.Subtitle else CardoType.BodyStrong,
-            color = PanelPalette.OnPrimary,
+            color = PanelPalette.Text,
             maxLines = 1,
         )
     }
@@ -223,7 +186,7 @@ internal fun MoreLabel(count: Int, modifier: Modifier = Modifier) {
     Text(
         stringResource(R.string.card_more, count),
         style = PanelType.Label,
-        color = PanelPalette.Accent,
+        color = PanelPalette.Secondary,
         modifier = modifier,
     )
 }
@@ -351,7 +314,7 @@ internal class PanelFormats(private val res: Resources, val locale: Locale, val 
         }
     }
 
-    /** "18°": the unit is the one of the country, and the spoken answer names it. */
+    /** "18°", without naming the unit. */
     fun degrees(value: Int): String = res.getString(R.string.degrees, value)
 
     fun numberLabel(label: NumberLabel): String = res.getString(

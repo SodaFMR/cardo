@@ -2,7 +2,6 @@ package io.github.sodafmr.cardo.ui.panel.cards
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
@@ -26,7 +25,7 @@ import io.github.sodafmr.cardo.ui.theme.Corners
 /** Handing over to another app: a compact chip, "Opening Weather…" with the query under it. */
 @Composable
 fun HandoffCard(card: Card.Handoff, modifier: Modifier = Modifier) {
-    PanelCard(modifier, contentPadding = PaddingValues(horizontal = Space.L, vertical = Space.M)) {
+    PanelCard(modifier) {
         Row(Modifier.semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically) {
             Monogram(card.appLabel, 44.dp, shape = RoundedCornerShape(Corners.Small))
             Spacer(Modifier.width(Space.M))
@@ -43,7 +42,7 @@ fun HandoffCard(card: Card.Handoff, modifier: Modifier = Modifier) {
                 }
             }
             Spacer(Modifier.width(12.dp))
-            Icon(CardoIcons.OpenInNew, contentDescription = null, tint = PanelPalette.Accent, modifier = Modifier.size(22.dp))
+            Icon(CardoIcons.OpenInNew, contentDescription = null, tint = PanelPalette.Secondary, modifier = Modifier.size(22.dp))
         }
     }
 }

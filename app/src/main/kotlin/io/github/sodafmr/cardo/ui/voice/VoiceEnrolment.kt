@@ -13,7 +13,6 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -21,7 +20,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -47,6 +45,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -57,6 +56,7 @@ import io.github.sodafmr.cardo.ui.components.CROSSFADE_MS
 import io.github.sodafmr.cardo.ui.components.FadeSpring
 import io.github.sodafmr.cardo.ui.components.HeroFlower
 import io.github.sodafmr.cardo.ui.components.HeroLayout
+import io.github.sodafmr.cardo.ui.components.LeadIcon
 import io.github.sodafmr.cardo.ui.components.PillLook
 import io.github.sodafmr.cardo.ui.flower.FlowerFrame
 import io.github.sodafmr.cardo.ui.flower.FlowerState
@@ -199,11 +199,14 @@ internal fun VoiceEnrolmentPane(
             Spacer(Modifier.height(Space.XL))
         }
         when (state.step) {
-            Enrolment.Step.INTRO -> Words(
-                stringResource(R.string.voice_title),
-                stringResource(R.string.voice_intro_body, wakePhrase),
-                stringResource(R.string.voice_intro_privacy),
-            )
+            Enrolment.Step.INTRO -> {
+                Words(stringResource(R.string.voice_title), stringResource(R.string.voice_intro_body))
+                Spacer(Modifier.height(Space.XL))
+                // One of the five, so the step is clear before it starts.
+                Phrase(stringArrayResource(R.array.voice_phrases)[SAMPLE_PHRASE], CardoType.Subtitle)
+                Spacer(Modifier.height(Space.XL))
+                Note(stringResource(R.string.voice_intro_after, wakePhrase))
+            }
             Enrolment.Step.DONE -> Words(stringResource(R.string.voice_done_title), stringResource(R.string.voice_done_body, wakePhrase))
             Enrolment.Step.FAILED -> Words(stringResource(R.string.voice_failed_title), stringResource(R.string.voice_failed_body))
             Enrolment.Step.SAVING -> Status(stringResource(R.string.voice_saving), problem = false)
@@ -284,7 +287,7 @@ private fun PhraseProgress(accepted: Int, count: Int) {
     }
 }
 
-/** What is happening, in a word or two: violet while it goes well, the error colour when a try is not accepted. */
+/** What is happening, in a word or two: ink while it goes well, the error colour when a try is not accepted. */
 @Composable
 private fun Status(text: String, problem: Boolean) {
     val colors = MaterialTheme.colorScheme
@@ -302,20 +305,20 @@ private fun Status(text: String, problem: Boolean) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (wrong) {
-                Icon(CardoIcons.ErrorOutline, contentDescription = null, tint = colors.error, modifier = Modifier.size(20.dp))
+                LeadIcon(CardoIcons.ErrorOutline, colors.error, 20.dp)
                 Spacer(Modifier.width(Space.S))
             }
-            Text(label, style = CardoType.BodyStrong, color = if (wrong) colors.error else colors.primary, textAlign = TextAlign.Center)
+            Text(label, style = CardoType.BodyStrong, color = if (wrong) colors.error else colors.onSurface, textAlign = TextAlign.Center)
         }
     }
 }
 
 /** The phrase to say, large and in quotes. */
 @Composable
-private fun Phrase(text: String) {
+private fun Phrase(text: String, style: TextStyle = CardoType.Title) {
     Text(
         stringResource(R.string.quoted, text),
-        style = CardoType.Title.copy(lineBreak = LineBreak.Heading),
+        style = style.copy(lineBreak = LineBreak.Heading),
         color = MaterialTheme.colorScheme.onBackground,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth().testTag(VoiceTags.PHRASE),
@@ -333,9 +336,9 @@ private fun Note(text: String) {
     )
 }
 
-/** A title and one or two short paragraphs under it. */
+/** A title and a short paragraph under it. */
 @Composable
-private fun Words(title: String, body: String, note: String? = null) {
+private fun Words(title: String, body: String) {
     Text(
         title,
         style = CardoType.Title.copy(lineBreak = LineBreak.Heading),
@@ -345,8 +348,7 @@ private fun Words(title: String, body: String, note: String? = null) {
     )
     Spacer(Modifier.height(Space.M))
     Note(body)
-    if (note != null) {
-        Spacer(Modifier.height(Space.M))
-        Note(note)
-    }
 }
+
+/** Which of the five phrases the introduction shows: a whole command, not the wake phrase alone. */
+private const val SAMPLE_PHRASE = 3

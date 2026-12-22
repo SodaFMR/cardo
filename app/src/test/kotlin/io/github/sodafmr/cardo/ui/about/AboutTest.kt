@@ -94,9 +94,9 @@ class AboutTest {
     fun indexListsEveryBundledThirdPartyComponentWithItsLicenseFile() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val byName = entries.associateBy { it.name }
-        listOf("Figtree", "sherpa-onnx", "ONNX Runtime", "AndroidX and Jetpack Compose", "Kotlin standard library and coroutines", "Material Icons")
+        listOf("Plus Jakarta Sans", "sherpa-onnx", "ONNX Runtime", "AndroidX and Jetpack Compose", "Kotlin standard library and coroutines", "Material Icons")
             .forEach { assertTrue("$it is missing from licenses/index.json", it in byName) }
-        assertEquals("OFL-1.1", byName.getValue("Figtree").license)
+        assertEquals("OFL-1.1", byName.getValue("Plus Jakarta Sans").license)
         assertEquals("Apache-2.0", byName.getValue("sherpa-onnx").license)
         assertEquals("MIT", byName.getValue("ONNX Runtime").license)
         entries.forEach {
@@ -106,7 +106,7 @@ class AboutTest {
         }
         assertTrue(context.assets.readLicenseText("apache-2.0.txt").contains("Apache License"))
         assertTrue(context.assets.readLicenseText("mit-onnxruntime.txt").contains("Copyright (c) Microsoft Corporation"))
-        assertTrue(context.assets.readLicenseText("figtree-OFL.txt").contains("SIL OPEN FONT LICENSE Version 1.1"))
+        assertTrue(context.assets.readLicenseText("plus-jakarta-sans-OFL.txt").contains("SIL OPEN FONT LICENSE Version 1.1"))
     }
 
     private fun credit(url: String) = rule.onNodeWithTag(LicensesTags.LIST).performScrollToNode(hasTestTag(LicensesTags.credit(url))).let { rule.onNodeWithTag(LicensesTags.credit(url)) }
@@ -128,8 +128,8 @@ class AboutTest {
         for (url in listOf("open-meteo.com", "wikipedia.org", "wikidata.org", "ecb.europa.eu")) rule.onNodeWithTag(LicensesTags.credit(url)).assertDoesNotExist()
         rule.onNodeWithText(text(R.string.credit_online_note)).assertDoesNotExist()
         // The software is the same in both apps.
-        rule.onNodeWithTag(LicensesTags.LIST).performScrollToNode(hasTestTag(LicensesTags.entry("Figtree")))
-        rule.onNodeWithTag(LicensesTags.entry("Figtree")).assertIsDisplayed()
+        rule.onNodeWithTag(LicensesTags.LIST).performScrollToNode(hasTestTag(LicensesTags.entry("Plus Jakarta Sans")))
+        rule.onNodeWithTag(LicensesTags.entry("Plus Jakarta Sans")).assertIsDisplayed()
     }
 
     @Test
@@ -152,11 +152,11 @@ class AboutTest {
 
     @Test
     fun anOpenEntryShowsCopyrightAddressAndText() {
-        showLicenses(open = setOf("Figtree"))
-        rule.onNodeWithTag(LicensesTags.LIST).performScrollToNode(hasTestTag(LicensesTags.entry("Figtree")))
-        rule.onNodeWithText("Copyright 2022 The Figtree Project Authors").assertIsDisplayed()
-        rule.onNodeWithText("https://github.com/erikdkennedy/figtree").assertIsDisplayed()
-        rule.onNodeWithTag(LicensesTags.text("Figtree")).assert(hasText("SIL OPEN FONT LICENSE", substring = true))
+        showLicenses(open = setOf("Plus Jakarta Sans"))
+        rule.onNodeWithTag(LicensesTags.LIST).performScrollToNode(hasTestTag(LicensesTags.entry("Plus Jakarta Sans")))
+        rule.onNodeWithText("Copyright 2020 The Plus Jakarta Sans Project Authors").assertIsDisplayed()
+        rule.onNodeWithText("https://github.com/tokotype/PlusJakartaSans").assertIsDisplayed()
+        rule.onNodeWithTag(LicensesTags.text("Plus Jakarta Sans")).assert(hasText("SIL OPEN FONT LICENSE", substring = true))
     }
 
     @Test

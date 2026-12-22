@@ -37,6 +37,7 @@ import io.github.sodafmr.cardo.actions.SearchEngine
 import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.brain.schema.CardoPage
 import io.github.sodafmr.cardo.brain.schema.CardoPermission
+import io.github.sodafmr.cardo.brain.schema.TemperatureUnit
 import io.github.sodafmr.cardo.net.NetMode
 import io.github.sodafmr.cardo.settings.CardoPrefs
 import io.github.sodafmr.cardo.settings.ListeningMode
@@ -166,6 +167,7 @@ internal object SettingsTags {
     const val SEARCH_ENGINE = "settings_search_engine"
     const val MUSIC_APP = "settings_music_app"
     const val CALENDAR = "settings_calendar"
+    const val TEMPERATURE = "settings_temperature"
     const val HOME_CITY = "settings_home_city"
     const val HOME_ADDRESS = "settings_home_address"
     const val WORK_ADDRESS = "settings_work_address"
@@ -325,15 +327,13 @@ private fun PageList(state: SettingsUiState, callbacks: SettingsCallbacks, selec
     }
 }
 
-/** A row of the list. Beside an open page the row of that page is tinted, so the two panes read as one. */
+/** A row of the list. Beside an open page the row of that page is in thistle, so the two panes read as one. */
 @Composable
 private fun PageTile(icon: ImageVector, title: String, body: String, selected: Boolean, shape: Shape, modifier: Modifier, onClick: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
     ActionTile(
         icon, title, body, shape, onClick, modifier,
         trailing = if (selected) null else CardoIcons.ChevronForward,
-        iconFill = if (selected) colors.primary else null,
-        iconTint = if (selected) colors.onPrimary else null,
+        selected = selected,
     )
 }
 
@@ -376,7 +376,7 @@ private fun PageContent(page: SettingsPage, state: SettingsUiState, callbacks: S
         SettingsPage.MY_VOICE -> MyVoicePage(state, callbacks)
         SettingsPage.SPEECH -> SpeechPage(state, callbacks)
         SettingsPage.MODE -> ModePage(state, callbacks)
-        SettingsPage.PLACES -> PlacesPage(state.prefs, callbacks)
+        SettingsPage.PLACES -> PlacesPage(state, callbacks)
         SettingsPage.SERVICES -> ServicesPage(state, callbacks)
         SettingsPage.MESSAGES -> MessagesPage(state, callbacks)
         SettingsPage.LOCK -> LockPage(state.prefs, callbacks)
@@ -435,9 +435,9 @@ private fun WakePage(state: SettingsUiState, callbacks: SettingsCallbacks) {
     var choosing by rememberSaveable { mutableStateOf(false) }
     Text(
         stringResource(R.string.quoted, stringResource(R.string.wake_phrase)),
-        style = CardoType.Title,
+        style = CardoType.Subtitle,
         color = MaterialTheme.colorScheme.onBackground,
-        modifier = Modifier.padding(start = Space.L, end = Space.L, top = Space.S, bottom = Space.XL),
+        modifier = Modifier.padding(start = Space.XS, end = Space.XS, bottom = Space.XL),
     )
     TileGroup {
         tile { shape ->
@@ -640,9 +640,13 @@ private fun ModePage(state: SettingsUiState, callbacks: SettingsCallbacks) {
     }
 }
 
-/** The three places Cardo remembers. Each row opens a field to type it, change it or remove it. */
+/**
+ * What the weather is told in, for the edition that can look it up, and the three places Cardo remembers. The row of a
+ * place opens a field to type it, change it or remove it.
+ */
 @Composable
-private fun PlacesPage(prefs: CardoPrefs, callbacks: SettingsCallbacks) {
+private fun PlacesPage(state: SettingsUiState, callbacks: SettingsCallbacks) {
+    val prefs = state.prefs
     var editing by rememberSaveable { mutableStateOf<String?>(null) }
     class Place(val tag: String, val title: Int, val why: Int, val value: String?, val save: (CardoPrefs, String?) -> CardoPrefs)
     val places = listOf(
@@ -651,6 +655,15 @@ private fun PlacesPage(prefs: CardoPrefs, callbacks: SettingsCallbacks) {
         Place(SettingsTags.WORK_ADDRESS, R.string.settings_work_address, R.string.settings_work_address_body, prefs.workAddress) { p, v -> p.copy(workAddress = v) },
     )
     TileGroup {
+        if (NetMode.ONLINE_ANSWERS in state.modes) {
+            tile { shape ->
+                SegmentedTile(
+                    stringResource(R.string.settings_temperature), stringResource(R.string.settings_temperature_body),
+                    TemperatureUnit.entries.map { it to it.label }, prefs.temperatureUnit ?: TemperatureUnit.of(Locale.getDefault().country),
+                    { value -> callbacks.update { it.copy(temperatureUnit = value) } }, shape, Modifier.testTag(SettingsTags.TEMPERATURE),
+                )
+            }
+        }
         places.forEach { place ->
             tile { shape ->
                 ValueTile(stringResource(place.title), place.value ?: stringResource(place.why), shape, { editing = place.tag }, Modifier.testTag(place.tag), quiet = place.value == null)
@@ -731,6 +744,13 @@ private fun ServicesPage(state: SettingsUiState, callbacks: SettingsCallbacks) {
         )
     }
 }
+
+/** The two scales carry the names of people, so they are the same in every language. */
+private val TemperatureUnit.label: String
+    get() = when (this) {
+        TemperatureUnit.CELSIUS -> "Celsius"
+        TemperatureUnit.FAHRENHEIT -> "Fahrenheit"
+    }
 
 /** The search engines by the names their makers use. They are names, so they are the same in every language. */
 private val SearchEngine.label: String

@@ -4,7 +4,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -35,9 +37,9 @@ private fun CallRow(entry: CallEntry, formats: PanelFormats) {
     val missed = entry.missed
     Row(Modifier.semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically) {
         if (missed) {
-            GlyphBadge(CardoIcons.CallMissed, 40.dp, tint = PanelPalette.Missed, container = PanelPalette.MissedContainer)
+            Icon(CardoIcons.CallMissed, contentDescription = null, tint = PanelPalette.Missed, modifier = Modifier.size(24.dp))
         } else {
-            GlyphBadge(CardoIcons.Call, 40.dp)
+            Icon(CardoIcons.Call, contentDescription = null, tint = PanelPalette.Secondary, modifier = Modifier.size(24.dp))
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {

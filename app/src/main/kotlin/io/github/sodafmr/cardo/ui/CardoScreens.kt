@@ -87,7 +87,6 @@ import java.time.DayOfWeek
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalTime
-import java.time.temporal.ChronoUnit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -285,11 +284,7 @@ private fun Home(app: CardoApp, prefs: CardoPrefs, phone: PhoneState, doors: Doo
     val board by remember { app.actions.clock.observe() }.collectAsState(ClockBoard())
     val reminders by remember { app.actions.reminders.observe(app) }.collectAsState(emptyList())
     val formats = rememberPanelFormats(ticking = true)
-    val nextAlarm = board.alarms.mapNotNull { it.next }.minOrNull()?.let { at ->
-        // "Next alarm tomorrow, 7:30": today and tomorrow are written small in the middle of the line, a date is not.
-        val near = ChronoUnit.DAYS.between(formats.today, at.toLocalDate()) <= 1
-        formats.dayTime(at).let { text -> if (near) text.replaceFirstChar { it.lowercase(formats.locale) } else text }
-    }
+    val nextAlarm = board.alarms.mapNotNull { it.next }.minOrNull()?.let(formats::dayTime)
     // The mode the switch goes back to: the last one that was not Off.
     var lastOn by rememberSaveable { mutableStateOf(ListeningMode.ALWAYS) }
     SideEffect { if (prefs.listeningMode != ListeningMode.OFF) lastOn = prefs.listeningMode }

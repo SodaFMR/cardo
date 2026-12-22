@@ -1,5 +1,7 @@
 package io.github.sodafmr.cardo.ui.components
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -17,14 +19,18 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.coerceAtMost
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
+import io.github.sodafmr.cardo.ui.theme.LocalReducedMotion
 import io.github.sodafmr.cardo.ui.theme.Space
 
 /** From this width on, a window that is wider than tall shows the hero beside the text. */
@@ -80,3 +86,19 @@ internal fun HeroLayout(
 private val HeroMax = 340.dp
 private val HeroMin = 140.dp
 private val TextMax = 440.dp
+
+/** The opening of a flow: its lines rise into place one after another, [order] by [order], once. */
+@Composable
+internal fun Modifier.rise(order: Int): Modifier {
+    if (LocalReducedMotion.current) return this
+    val risen = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { risen.animateTo(1f, tween(RISE_IN_MS, delayMillis = order * RISE_STAGGER_MS, easing = FrontEasing)) }
+    return graphicsLayer {
+        alpha = risen.value
+        translationY = (1f - risen.value) * RiseDistance.toPx()
+    }
+}
+
+private const val RISE_IN_MS = 900
+private const val RISE_STAGGER_MS = 100
+private val RiseDistance = 22.dp

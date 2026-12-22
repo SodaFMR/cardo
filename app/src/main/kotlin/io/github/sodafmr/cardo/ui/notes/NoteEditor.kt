@@ -1,25 +1,16 @@
 package io.github.sodafmr.cardo.ui.notes
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -34,22 +25,23 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import io.github.sodafmr.cardo.R
+import io.github.sodafmr.cardo.ui.components.CardoField
+import io.github.sodafmr.cardo.ui.components.KeyButton
+import io.github.sodafmr.cardo.ui.components.PillButton
+import io.github.sodafmr.cardo.ui.components.PillLook
+import io.github.sodafmr.cardo.ui.components.cardoDialogColor
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
-import io.github.sodafmr.cardo.ui.panel.cards.PanelPalette
+import io.github.sodafmr.cardo.ui.theme.Space
 import kotlinx.coroutines.launch
 import io.github.sodafmr.cardo.ui.theme.Corners
 
@@ -89,7 +81,7 @@ internal fun NoteEditor(
         onDismissRequest = { if (!closing) { closing = true; keep() }; onDismiss() },
         sheetState = sheetState,
         shape = RoundedCornerShape(topStart = Corners.Sheet, topEnd = Corners.Sheet),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = cardoDialogColor(MaterialTheme.colorScheme),
     ) {
         NoteEditorContent(
             text = text,
@@ -129,64 +121,22 @@ internal fun NoteEditorContent(
                 modifier = Modifier.weight(1f).semantics { heading() },
             )
             if (onDelete != null) {
-                val label = stringResource(R.string.notes_delete)
-                Box(
-                    Modifier
-                        .size(48.dp)
-                        .clip(CircleShape)
-                        .clickable(enabled = !closing, role = Role.Button, onClick = onDelete)
-                        .semantics { contentDescription = label }
-                        .testTag(NotesTags.EDITOR_DELETE),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(CardoIcons.Delete, contentDescription = null, tint = colors.error)
-                }
+                KeyButton(CardoIcons.Delete, stringResource(R.string.notes_delete), onDelete, Modifier.testTag(NotesTags.EDITOR_DELETE), enabled = !closing, tint = colors.error)
             }
         }
         Spacer(Modifier.size(12.dp))
         val hint = stringResource(R.string.notes_hint)
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(Corners.Small))
-                .background(colors.surfaceContainerHighest.copy(alpha = 0.6f))
-                .border(1.dp, colors.outlineVariant, RoundedCornerShape(Corners.Small))
-                .heightIn(min = 140.dp)
-                .padding(16.dp),
-        ) {
-            BasicTextField(
-                value = text,
-                onValueChange = onTextChange,
-                textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.onSurface),
-                cursorBrush = SolidColor(colors.primary),
-                minLines = 4,
-                maxLines = 10,
-                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Default),
-                modifier = Modifier.fillMaxWidth().focusRequester(focus).semantics { contentDescription = hint }.testTag(NotesTags.EDITOR_FIELD),
-                decorationBox = { inner ->
-                    if (text.isEmpty()) Text(hint, style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant)
-                    inner()
-                },
-            )
-        }
-        Spacer(Modifier.size(16.dp))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-            Box(
-                Modifier
-                    .heightIn(min = 48.dp)
-                    .clip(CircleShape)
-                    .then(if (canSave) Modifier.background(PanelPalette.PrimaryGradient) else Modifier.background(colors.surfaceVariant))
-                    .clickable(enabled = canSave, role = Role.Button, onClick = onSave)
-                    .padding(horizontal = 32.dp, vertical = 12.dp)
-                    .testTag(NotesTags.EDITOR_SAVE),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    stringResource(R.string.notes_save),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = if (canSave) PanelPalette.OnPrimary else colors.onSurfaceVariant,
-                )
-            }
-        }
+        CardoField(
+            value = text,
+            onValueChange = onTextChange,
+            fieldModifier = Modifier.focusRequester(focus).testTag(NotesTags.EDITOR_FIELD),
+            hint = hint,
+            description = hint,
+            singleLine = false,
+            minLines = 5,
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Default),
+        )
+        Spacer(Modifier.size(Space.XL))
+        PillButton(stringResource(R.string.notes_save), onSave, Modifier.testTag(NotesTags.EDITOR_SAVE), if (canSave) PillLook.Filled else PillLook.Disabled)
     }
 }

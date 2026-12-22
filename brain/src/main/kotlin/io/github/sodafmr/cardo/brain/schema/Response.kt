@@ -37,8 +37,11 @@ sealed interface Card {
 
     data class Info(val title: String, val value: String) : Card
 
-    /** Needs the credit line and link of the weather source next to the data. */
-    data class Weather(val place: String, val nowC: Int?, val nowSky: Sky?, val days: List<DayForecast>) : Card
+    /**
+     * Temperatures are kept in Celsius and shown in [unit], the one of the spoken answer. Needs the credit line and link
+     * of the weather source next to the data.
+     */
+    data class Weather(val place: String, val nowC: Int?, val nowSky: Sky?, val days: List<DayForecast>, val unit: TemperatureUnit) : Card
 
     /** [url] is the article, shown as a link with the credit line. */
     data class Fact(val title: String, val text: String, val url: String) : Card

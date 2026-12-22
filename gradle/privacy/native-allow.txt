@@ -1,0 +1,5 @@
+# Native functions that can reach any other one, or another program, and the libraries known to import them.
+# ONNX Runtime looks for processor features and optional accelerators with them. sherpa-onnx has it built in.
+# Both files are pinned to a hash where they are fetched, so what is listed here is what was looked at.
+libonnxruntime.so: dlopen dlsym syscall
+libsherpa-onnx-jni.so: dlopen dlsym popen syscall

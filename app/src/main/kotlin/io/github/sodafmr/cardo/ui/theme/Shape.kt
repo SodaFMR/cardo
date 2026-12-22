@@ -5,14 +5,14 @@ import androidx.compose.material3.Shapes
 import androidx.compose.ui.unit.dp
 
 /**
- * The one corner scale: 8 dp between the tiles of a group, 16 dp for small surfaces, 24 dp for cards and 32 dp for
- * sheets and dialogs. Buttons and chips are pills.
+ * The one corner scale: 8 dp where a shape meets another, 20 dp for small surfaces, 28 dp for cards and 36 dp for sheets
+ * and dialogs. Whatever is pressed, slid or chosen on one line is an oval.
  */
 object Corners {
     val Tight = 8.dp
-    val Small = 16.dp
-    val Card = 24.dp
-    val Sheet = 32.dp
+    val Small = 20.dp
+    val Card = 28.dp
+    val Sheet = 36.dp
 }
 
 /**

@@ -1,8 +1,6 @@
 package io.github.sodafmr.cardo.ui.components
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -12,14 +10,12 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -41,7 +37,13 @@ internal fun TileText(title: String, body: String?, modifier: Modifier = Modifie
     }
 }
 
-/** A navigation or action row: tinted glyph, title, a line of detail, optional chevron. [iconFill] and [iconTint] replace the violet of the glyph. */
+/** The glyph at the head of a row: plain ink, no badge around it. */
+@Composable
+internal fun RowGlyph(icon: ImageVector, modifier: Modifier = Modifier, tint: Color = MaterialTheme.colorScheme.onSurface) {
+    Icon(icon, contentDescription = null, tint = tint, modifier = modifier.size(24.dp))
+}
+
+/** A navigation or action row: glyph, title, a line of detail, optional chevron. [selected] marks the row whose page is open beside it. */
 @Composable
 internal fun ActionTile(
     icon: ImageVector,
@@ -52,30 +54,29 @@ internal fun ActionTile(
     modifier: Modifier = Modifier,
     destructive: Boolean = false,
     trailing: ImageVector? = CardoIcons.ChevronForward,
-    iconFill: Color? = null,
-    iconTint: Color? = null,
+    selected: Boolean = false,
 ) {
     val colors = MaterialTheme.colorScheme
-    val fill = iconFill ?: if (destructive) colors.errorContainer else colors.primaryContainer
-    val tint = iconTint ?: if (destructive) colors.onErrorContainer else colors.onPrimaryContainer
+    val ink = when {
+        destructive -> colors.error
+        selected -> colors.primary
+        else -> colors.onSurface
+    }
     Row(
         modifier
             .fillMaxWidth()
-            .cardoTile(shape)
-            .clickable(role = Role.Button, onClick = onClick)
+            .pressableTile(shape) { clickable(it, indication = null, role = Role.Button, onClick = onClick) }
             .semantics(mergeDescendants = true) {}
-            .heightIn(min = 72.dp)
-            .padding(start = Space.L, end = Space.M, top = Space.M, bottom = Space.M),
+            .heightIn(min = 68.dp)
+            .padding(start = Space.XL, end = Space.L, top = Space.M, bottom = Space.M),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(44.dp).clip(CircleShape).background(fill), contentAlignment = Alignment.Center) {
-            Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(22.dp))
-        }
+        RowGlyph(icon, tint = ink)
         Spacer(Modifier.width(Space.L))
-        TileText(title, body, Modifier.weight(1f))
+        TileText(title, body, Modifier.weight(1f), titleColor = ink)
         if (trailing != null) {
             Spacer(Modifier.width(Space.S))
-            Icon(trailing, contentDescription = null, tint = colors.onSurfaceVariant, modifier = Modifier.size(24.dp))
+            Icon(trailing, contentDescription = null, tint = colors.onSurfaceVariant, modifier = Modifier.size(20.dp))
         }
     }
 }

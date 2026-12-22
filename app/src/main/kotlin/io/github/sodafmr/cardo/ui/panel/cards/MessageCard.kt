@@ -68,7 +68,7 @@ fun MessageCard(card: Card.Message, modifier: Modifier = Modifier) {
                 modifier = Modifier
                     .padding(start = Space.Section)
                     .clip(BubbleShape)
-                    .background(PanelPalette.PrimaryGradient)
+                    .background(PanelPalette.Primary)
                     .then(if (reduced) Modifier else Modifier.animateContentSize(spring(stiffness = Spring.StiffnessMediumLow, visibilityThreshold = IntSize.VisibilityThreshold)))
                     .padding(horizontal = 16.dp, vertical = 12.dp),
             )
@@ -79,7 +79,7 @@ fun MessageCard(card: Card.Message, modifier: Modifier = Modifier) {
             Text(
                 label,
                 style = PanelType.Label,
-                color = PanelPalette.Accent,
+                color = PanelPalette.Text,
                 modifier = Modifier
                     .align(Alignment.End)
                     .clip(RoundedCornerShape(Corners.Small))

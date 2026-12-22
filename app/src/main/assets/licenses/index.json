@@ -2,11 +2,11 @@
   "_doc": "Bundled third-party components, shown on Settings > About > Open-source licences. Append an object to \"components\" for every new bundled component (libraries, speech and language models). Fields: name (shown as the title), license (SPDX identifier, shown as the subtitle), url (project home page, shown as text), file (name of the full licence text in this folder, read by the licences screen), copyright (optional, one line shown above the text). Several components may share one licence file.",
   "components": [
     {
-      "name": "Figtree",
+      "name": "Plus Jakarta Sans",
       "license": "OFL-1.1",
-      "url": "https://github.com/erikdkennedy/figtree",
-      "file": "figtree-OFL.txt",
-      "copyright": "Copyright 2022 The Figtree Project Authors"
+      "url": "https://github.com/tokotype/PlusJakartaSans",
+      "file": "plus-jakarta-sans-OFL.txt",
+      "copyright": "Copyright 2020 The Plus Jakarta Sans Project Authors"
     },
     {
       "name": "sherpa-onnx",

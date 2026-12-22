@@ -1,52 +1,36 @@
 package io.github.sodafmr.cardo.ui.clock
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.wrapContentWidth
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TimeInput
 import androidx.compose.material3.TimePickerDefaults
 import androidx.compose.material3.TimePickerState
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -61,13 +45,19 @@ import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.actions.clock.ClockDesk
 import io.github.sodafmr.cardo.brain.schema.AlarmItem
 import io.github.sodafmr.cardo.brain.schema.Recurrence
+import io.github.sodafmr.cardo.ui.components.CardoField
 import io.github.sodafmr.cardo.ui.components.CardoSheet
 import io.github.sodafmr.cardo.ui.components.PillButton
 import io.github.sodafmr.cardo.ui.components.PillLook
 import io.github.sodafmr.cardo.ui.components.SheetColumn
 import io.github.sodafmr.cardo.ui.components.SheetDelete
-import io.github.sodafmr.cardo.ui.icons.CardoIcons
-import io.github.sodafmr.cardo.ui.panel.cards.PanelPalette
+import io.github.sodafmr.cardo.ui.components.Tone
+import io.github.sodafmr.cardo.ui.components.focusRing
+import io.github.sodafmr.cardo.ui.components.hollowFill
+import io.github.sodafmr.cardo.ui.components.onFace
+import io.github.sodafmr.cardo.ui.components.relief
+import io.github.sodafmr.cardo.ui.components.reliefTone
+import io.github.sodafmr.cardo.ui.components.rememberSink
 import io.github.sodafmr.cardo.ui.panel.cards.rememberPanelFormats
 import io.github.sodafmr.cardo.ui.panel.cards.repeatSummary
 import io.github.sodafmr.cardo.ui.theme.CardoType
@@ -79,7 +69,6 @@ import java.time.LocalTime
 import java.time.format.TextStyle
 import java.time.temporal.WeekFields
 import java.util.Locale
-import kotlinx.coroutines.launch
 
 internal object ClockSheetTags {
     const val NAME = "clock_sheet_name"
@@ -158,7 +147,7 @@ internal fun AlarmEditorContent(
     SheetColumn(stringResource(if (alarm == null) R.string.clock_alarm_new else R.string.clock_alarm_edit), modifier, delete) {
         TimeFields(time)
         Spacer(Modifier.height(Space.L))
-        Text(stringResource(R.string.clock_alarm_repeat), style = CardoType.Label, color = MaterialTheme.colorScheme.primary, modifier = Modifier.align(Alignment.Start).semantics { heading() })
+        Text(stringResource(R.string.clock_alarm_repeat), style = CardoType.Label, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.align(Alignment.Start).semantics { heading() })
         Spacer(Modifier.height(Space.S))
         DayToggles(days, formats.locale) { mask = mask xor (1 shl it.ordinal) }
         Spacer(Modifier.height(Space.S))
@@ -185,12 +174,12 @@ private fun TimeFields(state: TimePickerState, modifier: Modifier = Modifier) {
         state,
         modifier,
         colors = TimePickerDefaults.colors(
-            timeSelectorSelectedContainerColor = colors.primaryContainer,
-            timeSelectorSelectedContentColor = colors.onPrimaryContainer,
-            timeSelectorUnselectedContainerColor = colors.surfaceContainerHighest,
+            timeSelectorSelectedContainerColor = hollowFill(),
+            timeSelectorSelectedContentColor = colors.onSurface,
+            timeSelectorUnselectedContainerColor = hollowFill(),
             timeSelectorUnselectedContentColor = colors.onSurface,
-            periodSelectorSelectedContainerColor = colors.primaryContainer,
-            periodSelectorSelectedContentColor = colors.onPrimaryContainer,
+            periodSelectorSelectedContainerColor = reliefTone(Tone.Primary).face,
+            periodSelectorSelectedContentColor = reliefTone(Tone.Primary).content,
             periodSelectorUnselectedContainerColor = Color.Transparent,
             periodSelectorUnselectedContentColor = colors.onSurfaceVariant,
             periodSelectorBorderColor = colors.outlineVariant,
@@ -198,39 +187,41 @@ private fun TimeFields(state: TimePickerState, modifier: Modifier = Modifier) {
     ) }
 }
 
-/** The seven days as round toggles, starting on the first day of the week of [locale]. Each says its full name. */
+/** The seven days as round keys that stay pressed in, starting on the first day of the week of [locale]. Each says its full name. */
 @Composable
 private fun DayToggles(days: Set<DayOfWeek>, locale: Locale, onToggle: (DayOfWeek) -> Unit) {
-    val colors = MaterialTheme.colorScheme
     val first = WeekFields.of(locale).firstDayOfWeek
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         List(7) { first.plus(it.toLong()) }.forEach { day ->
             val on = day in days
             val name = day.getDisplayName(TextStyle.FULL, locale)
+            val source = remember(day) { MutableInteractionSource() }
+            val sunk = rememberSink(source, held = on)
+            val tone = reliefTone(if (on) Tone.Primary else Tone.Plain)
             Box(
                 Modifier
                     .weight(1f)
                     .heightIn(min = 48.dp)
-                    .clip(CircleShape)
-                    .toggleable(on, role = Role.Checkbox) { onToggle(day) }
+                    .toggleable(on, source, indication = null, role = Role.Checkbox) { onToggle(day) }
                     .semantics { contentDescription = name }
                     .testTag(ClockSheetTags.day(day)),
                 contentAlignment = Alignment.Center,
             ) {
                 Box(
                     Modifier
-                        .padding(horizontal = Space.Hair)
+                        .padding(horizontal = Space.XS)
                         .widthIn(max = 44.dp)
                         .fillMaxWidth()
                         .aspectRatio(1f)
-                        .clip(CircleShape)
-                        .then(if (on) Modifier.background(PanelPalette.PrimaryGradient) else Modifier.border(1.dp, colors.outlineVariant, CircleShape)),
+                        .relief(tone, CircleShape, sunk)
+                        .focusRing(source, CircleShape)
+                        .onFace(sunk),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         day.getDisplayName(TextStyle.NARROW, locale).uppercase(locale),
                         style = CardoType.Label,
-                        color = if (on) PanelPalette.OnPrimary else colors.onSurfaceVariant,
+                        color = tone.content,
                         maxLines = 1,
                     )
                 }
@@ -242,14 +233,12 @@ private fun DayToggles(days: Set<DayOfWeek>, locale: Locale, onToggle: (DayOfWee
 /** The name of an alarm or a timer: one line, no longer than Cardo keeps. */
 @Composable
 private fun NameField(name: String, onChange: (String) -> Unit) {
-    OutlinedTextField(
+    CardoField(
         value = name,
         onValueChange = { onChange(it.replace("\n", " ").take(ClockDesk.MAX_LABEL)) },
-        label = { Text(stringResource(R.string.clock_name)) },
-        placeholder = { Text(stringResource(R.string.clock_name_hint)) },
-        singleLine = true,
-        shape = RoundedCornerShape(Corners.Small),
+        fieldModifier = Modifier.testTag(ClockSheetTags.NAME),
+        label = stringResource(R.string.clock_name),
+        hint = stringResource(R.string.clock_name_hint),
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
-        modifier = Modifier.fillMaxWidth().testTag(ClockSheetTags.NAME),
     )
 }

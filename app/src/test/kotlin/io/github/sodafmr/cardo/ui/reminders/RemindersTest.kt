@@ -240,7 +240,7 @@ class RemindersTest {
     fun emptyStateIsInSpanish() {
         show(emptyList())
         rule.onNodeWithText("Aún no hay recordatorios").assertIsDisplayed()
-        rule.onNodeWithText("«Oye Cardo, recuérdame llamar a Álex a las 6»").assertIsDisplayed()
+        rule.onNodeWithText("“Oye Cardo, recuérdame llamar a Álex a las 6”").assertIsDisplayed()
     }
 
     @Test
