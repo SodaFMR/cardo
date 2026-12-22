@@ -1258,6 +1258,7 @@ en	answer	message.reply	-	ReplyMessage()
 en	reply i'm on my way	message.reply	message_body=i'm on my way	ReplyMessage(body=i'm on my way)
 es	responde	message.reply	-	ReplyMessage()
 es	responde que voy de camino	message.reply	message_body=voy de camino	ReplyMessage(body=voy de camino)
+es	responde vale emoji de pulgar arriba	message.reply	message_body=vale emoji de pulgar arriba	ReplyMessage(body=vale 👍)
 # maps.directions
 en	take me to work	maps.directions	destination=work	Directions(destination=work, mode=DRIVING)
 es	cómo llego al aeropuerto	maps.directions	destination=aeropuerto	Directions(destination=aeropuerto, mode=DRIVING)
@@ -1284,6 +1285,7 @@ en	what is the time	info.time	-	TellTime()
 en	what is my battery level	device.battery	-	BatteryLevel
 # message.send
 en	send a message to ana saying hello on whatsapp	message.send	contact=ana|message_body=hello on whatsapp	SendMessage(recipient=Contact(name=ana), body=hello on whatsapp, app=SMS)
+en	text ana happy birthday cake emoji	message.send	contact=ana|message_body=happy birthday cake emoji	SendMessage(recipient=Contact(name=ana), body=happy birthday 🎂, app=SMS)
 es	manda un mensaje a ana que diga hola	message.send	contact=ana|message_body=hola	SendMessage(recipient=Contact(name=ana), body=hola, app=SMS)
 es	dile a ana que llego tarde	message.send	contact=ana|message_body=llego tarde	SendMessage(recipient=Contact(name=ana), body=llego tarde, app=SMS)
 # chitchat.identity

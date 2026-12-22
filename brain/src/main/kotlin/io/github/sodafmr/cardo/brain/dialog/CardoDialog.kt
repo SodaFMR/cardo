@@ -9,13 +9,14 @@ import io.github.sodafmr.cardo.brain.nlu.SlotSpan
 import io.github.sodafmr.cardo.brain.nlu.Understanding
 import io.github.sodafmr.cardo.brain.respond.Phrasebook
 import io.github.sodafmr.cardo.brain.respond.ResponseWriter
-import io.github.sodafmr.cardo.brain.rules.CityTimeZones
+import io.github.sodafmr.cardo.brain.rules.Cities
 import io.github.sodafmr.cardo.brain.rules.DateTimeParser
 import io.github.sodafmr.cardo.brain.rules.DurationParser
 import io.github.sodafmr.cardo.brain.rules.NumberParser
 import io.github.sodafmr.cardo.brain.rules.PhoneNumberParser
 import io.github.sodafmr.cardo.brain.rules.TimeContext
 import io.github.sodafmr.cardo.brain.schema.*
+import io.github.sodafmr.cardo.brain.text.Emoji
 import io.github.sodafmr.cardo.brain.text.Fold
 import io.github.sodafmr.cardo.brain.text.TextNormalizer
 import io.github.sodafmr.cardo.brain.text.WakeWord
@@ -227,7 +228,7 @@ class CardoDialog(
     /** "In Cádiz" is a place whatever follows (a short name); without the preposition it must be a known city. */
     private fun place(text: String): String? {
         val bare = text.replace(IN_PLACE, "")
-        return bare.takeIf { (it != text && it.split(' ').size <= MAX_PLACE_WORDS) || CityTimeZones.knows(it) }
+        return bare.takeIf { (it != text && it.split(' ').size <= MAX_PLACE_WORDS) || Cities.knows(it) }
     }
 
     /** A new request, with nothing pending (or replacing what was). */
@@ -236,7 +237,7 @@ class CardoDialog(
         return when {
             m.intent == OUT_OF_SCOPE || m.intent !in IntentCatalog.ids || m.confidence < ASK -> {
                 state = DialogState.OfferingWebSearch(u.original)
-                say(writer.outOfScope(u.original, lang), listen = true)
+                say(writer.outOfScope(lang), listen = true)
             }
             m.confidence < ACT -> {
                 val second = m.alternatives.map { it.first }.firstOrNull { it != m.intent && it in IntentCatalog.ids } ?: OUT_OF_SCOPE
@@ -353,7 +354,7 @@ class CardoDialog(
         if (s.slot !in FREE_TEXT_SLOTS || u.meaning.confidence >= ACT) interruption(u)?.let { return it }
         if (s.slot !in FREE_TEXT_SLOTS && u.isNewCommand) return fresh(u)
         val answer = if (s.slot == "place") u.text.replace(IN_PLACE, "") else u.text
-        return run(filled(s.command, s.slot, answer), s.chosen ?: Choice(id = s.slot, label = answer, detail = null))
+        return run(filled(s.command, s.slot, answer, lang), s.chosen ?: Choice(id = s.slot, label = answer, detail = null))
     }
 
     private fun askValue(next: DialogState.AwaitingValue): Turn {
@@ -375,7 +376,7 @@ class CardoDialog(
         if (s.command is SendMessage || s.command is ReplyMessage) {
             CHANGE_IT.getValue(lang).matchEntire(u.text)?.let { said ->
                 val body = said.groupValues[1]
-                return if (body.isEmpty()) askValue(DialogState.AwaitingValue(s.command, "message_body", s.chosen, retries = 0)) else run(filled(s.command, "message_body", body), s.chosen)
+                return if (body.isEmpty()) askValue(DialogState.AwaitingValue(s.command, "message_body", s.chosen, retries = 0)) else run(filled(s.command, "message_body", body, lang), s.chosen)
             }
         }
         interruption(u)?.let { return it }
@@ -574,7 +575,7 @@ class CardoDialog(
 
     /** The option whose name [EntityMatcher] matches at 0.85 or more with no tie; null when unsure. */
     private fun <T> named(answer: String, options: List<T>, names: (T) -> List<String>): T? {
-        val scored = EntityMatcher(options.map { Candidate(it, names(it)) }).match(answer, lang).filter { it.score >= SURE_MATCH }
+        val scored = EntityMatcher(options.map { Candidate(it, names(it)) }, lang).match(answer).filter { it.score >= SURE_MATCH }
         val best = scored.firstOrNull() ?: return null
         return best.item.takeIf { scored.count { it.score == best.score } == 1 }
     }
@@ -740,10 +741,10 @@ class CardoDialog(
             }
 
         /** [command] with [value] as its [slot]; unchanged when it has no field for it (the executor still gets the answer as the choice). */
-        fun filled(command: Command, slot: String, value: String): Command =
+        fun filled(command: Command, slot: String, value: String, lang: Lang): Command =
             when (command) {
-                is SendMessage -> if (slot == "message_body") command.copy(body = value) else command
-                is ReplyMessage -> if (slot == "message_body") command.copy(body = value) else command
+                is SendMessage -> if (slot == "message_body") command.copy(body = Emoji.insert(value, lang)) else command
+                is ReplyMessage -> if (slot == "message_body") command.copy(body = Emoji.insert(value, lang)) else command
                 is Weather -> if (slot == "place") command.copy(place = value) else command
                 is TellTime -> if (slot == "place") command.copy(place = value) else command
                 else -> command

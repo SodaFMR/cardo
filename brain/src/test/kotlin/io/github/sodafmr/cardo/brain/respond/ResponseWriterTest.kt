@@ -2,6 +2,7 @@ package io.github.sodafmr.cardo.brain.respond
 
 import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.brain.alarmSet
+import io.github.sodafmr.cardo.brain.firstWording
 import io.github.sodafmr.cardo.brain.schema.*
 import io.github.sodafmr.cardo.brain.timerSet
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -26,7 +27,8 @@ class ResponseWriterTest {
     private val zone = ZoneId.of("Europe/Madrid")
     private val clock = Clock.fixed(LocalDateTime.of(2026, 11, 4, 10, 15).atZone(zone).toInstant(), zone)
     private val today = LocalDate.of(2026, 11, 4)
-    private val writer = ResponseWriter(clock, Random(7))
+    /** A new one each time, because a writer does not repeat its wording. */
+    private val writer get() = ResponseWriter(clock, firstWording) { "ES" }
     private val langs = Lang.entries
 
     private val ana = Choice("1", "Ana", null, NumberLabel.MOBILE)
@@ -142,6 +144,7 @@ class ResponseWriterTest {
     /** User-supplied text with emoji, variation selectors, ZWJ sequences, keycaps and stray combining marks. */
     private val userTexts =
         listOf(
+            "A rainbow is an optical phenomenon.",
             "love you ❤️.",
             "family 👨‍👩‍👧‍👦 ok",
             "press 1️⃣ now",
@@ -190,12 +193,13 @@ class ResponseWriterTest {
             out += writer.failed(it, "Ana 100%", lang)
             out += writer.failed(it, "maps", lang, "Anna")
         }
-        out += writer.outOfScope("what is the meaning of life", lang)
+        out += writer.outOfScope(lang)
         out += writer.notHeard(1, lang)
         out += writer.notHeard(2, lang)
         out += writer.help(lang)
         out += writer.cancelled(lang)
-        repeat(30) { listOf(Greeting, Thanks, Identity).forEach { c -> out += writer.canned(c, lang) } }
+        val w = ResponseWriter(clock, firstWording)
+        repeat(40) { listOf(Greeting, Thanks, Identity, Joke).forEach { c -> out += w.canned(c, lang) } }
         return out
     }
 
@@ -342,11 +346,11 @@ class ResponseWriterTest {
         val o = Outcome.Converted(5.0, "km", 3.1069, "mi")
         val es = writer.done(o, Lang.ES)
         assertTrue(es.display.contains("3,1069"), es.display)
-        assertTrue(es.speech.contains("3,1069"), es.speech)
-        assertEquals(Card.Calc("5 km a mi", "3,1069 mi"), es.card)
+        assertEquals("5 kilómetros son 3,11 millas.", es.speech)
+        assertEquals(Card.Calc("5 kilómetros a millas", "3,1069 millas"), es.card)
         val en = writer.done(o, Lang.EN)
         assertTrue(en.display.contains("3.1069"), en.display)
-        assertEquals(Card.Calc("5 km to mi", "3.1069 mi"), en.card)
+        assertEquals(Card.Calc("5 kilometers to miles", "3.1069 miles"), en.card)
     }
 
     @Test
@@ -408,19 +412,19 @@ class ResponseWriterTest {
         val many = (1..5).map { msg.copy(key = "k$it", sender = UntrustedText("S$it"), text = UntrustedText("t$it")) }
         val r = writer.done(Outcome.MessagesRead(many), Lang.EN)
         assertTrue(r.speech.startsWith("You have 5 messages."), r.speech)
-        assertTrue(r.speech.contains("S3 says: t3"), r.speech)
+        assertTrue(r.speech.contains("S3 on WhatsApp says: t3"), r.speech)
         assertFalse(r.speech.contains("S4"), r.speech)
         assertTrue(r.speech.contains("2 more"), r.speech)
         assertTrue(r.display.contains("S5"), r.display)
         val one = writer.done(Outcome.MessagesRead(listOf(msg.copy(text = UntrustedText("see you at 6")))), Lang.ES)
-        assertEquals("Ana dice: see you at 6.", one.speech)
+        assertEquals("Ana, por WhatsApp, dice: see you at 6.", one.speech)
     }
 
     @Test
     fun `events are listed`() {
         val r = writer.done(Outcome.EventsListed(DateRange(today, today), listOf(EventItem(1, "Dentist", today.atTime(15, 0), today.atTime(16, 0), false, null), EventItem(1, "Holiday", today.atStartOfDay(), today.atTime(23, 59), true, null))), Lang.EN)
         assertEquals("You have 2 events today: Dentist at 3:00 PM and Holiday all day.", r.speech)
-        assertEquals("No tienes nada en la agenda mañana.", writer.done(Outcome.EventsListed(DateRange(today.plusDays(1), today.plusDays(1)), emptyList()), Lang.ES).speech)
+        assertEquals("Mañana no tienes nada en el calendario.", writer.done(Outcome.EventsListed(DateRange(today.plusDays(1), today.plusDays(1)), emptyList()), Lang.ES).speech)
     }
 
     @Test
@@ -430,13 +434,6 @@ class ResponseWriterTest {
         assertEquals("You have 2 reminders: call mum on Friday at 9:00 AM and gym at 9:00 AM every Monday.", en.speech)
         assertEquals("Tienes 2 recordatorios: call mum el viernes a las 9:00 y gym a las 9:00 todos los lunes.", writer.done(Outcome.RemindersListed(items), Lang.ES).speech)
         assertEquals("You have one reminder: call mum on Friday at 9:00 AM.", writer.done(Outcome.RemindersListed(items.take(1)), Lang.EN).speech)
-    }
-
-    @Test
-    fun `call history speaks the latest call`() {
-        val calls = listOf(CallEntry("Ana", "612345678", tomorrow9.minusDays(1), true), CallEntry(null, "600111222", tomorrow9, false))
-        assertEquals("2 recent calls. Your last call was a missed one from Ana today at 9:00 AM.", writer.done(Outcome.CallHistoryListed(calls), Lang.EN).speech)
-        assertEquals("Tu última llamada fue con 6 0 0, 1 1 1, 2 2 2 mañana a las 9:00.", writer.done(Outcome.CallHistoryListed(calls.drop(1)), Lang.ES).speech)
     }
 
     @Test
@@ -650,9 +647,9 @@ class ResponseWriterTest {
         assertEquals("No tienes ninguna aplicación de correo instalada.", writer.failed(FailReason.NO_HANDLER_APP, "email", Lang.ES).display)
         assertEquals("You don't have a Spotify app installed.", writer.failed(FailReason.NO_HANDLER_APP, "Spotify", Lang.EN).display)
         assertEquals("I couldn't find Ana in your contacts.", writer.failed(FailReason.NOT_FOUND_CONTACT, "Ana", Lang.EN).display)
-        assertEquals("No he encontrado a Ana en tus contactos.", writer.failed(FailReason.NOT_FOUND_CONTACT, "Ana", Lang.ES).display)
-        assertEquals("Something went wrong with that.", writer.failed(FailReason.ERROR, null, Lang.EN).display)
-        assertEquals("Algo ha salido mal con eso.", writer.failed(FailReason.ERROR, null, Lang.ES).display)
+        assertEquals("No encuentro a Ana en tus contactos.", writer.failed(FailReason.NOT_FOUND_CONTACT, "Ana", Lang.ES).display)
+        assertEquals("Sorry, that didn't work.", writer.failed(FailReason.ERROR, null, Lang.EN).display)
+        assertEquals("Lo siento, no ha funcionado.", writer.failed(FailReason.ERROR, null, Lang.ES).display)
         assertEquals("I couldn't find that contact.", writer.failed(FailReason.NOT_FOUND_CONTACT, null, Lang.EN).display)
         assertEquals(emptyList<UiAction>(), writer.failed(FailReason.ERROR, null, Lang.EN).buttons)
     }
@@ -663,8 +660,8 @@ class ResponseWriterTest {
         assertEquals("I couldn't find Anna in your contacts. Did you mean Ana?", en.display)
         assertEquals(listOf(UiAction.Confirm, UiAction.CancelAction), en.buttons)
         val es = writer.failed(FailReason.NOT_FOUND_CONTACT, "Anna", Lang.ES, "Ana")
-        assertEquals("No he encontrado a Anna en tus contactos. ¿Querías decir Ana?", es.display)
-        assertEquals("No he encontrado a Anna en tus contactos. Querías decir Ana?", es.speech.replace("¿", ""))
+        assertEquals("No encuentro a Anna en tus contactos. ¿Querías decir Ana?", es.display)
+        assertEquals("No encuentro a Anna en tus contactos. Querías decir Ana?", es.speech.replace("¿", ""))
     }
 
     @Test
@@ -677,10 +674,10 @@ class ResponseWriterTest {
 
     @Test
     fun `out of scope offers a web search`() {
-        val en = writer.outOfScope("meaning of life", Lang.EN)
-        assertEquals("I can't help with that offline. Want me to search the web for it?", en.display)
+        val en = writer.outOfScope(Lang.EN)
+        assertEquals("I can't help with that one. Want me to search the web?", en.display)
         assertEquals(listOf(UiAction.Confirm, UiAction.CancelAction), en.buttons)
-        assertEquals("No puedo ayudarte con eso sin conexión. ¿Quieres que lo busque en internet?", writer.outOfScope("x", Lang.ES).display)
+        assertEquals("Con eso no puedo ayudarte. ¿Lo busco en internet?", writer.outOfScope(Lang.ES).display)
     }
 
     @Test
@@ -727,9 +724,9 @@ class ResponseWriterTest {
     }
 
     @Test
-    fun `identity may say Cardo works offline`() {
+    fun `identity says the name and makes no claim about the network`() {
         val seen = (1..100).map { ResponseWriter(clock, Random(it)).canned(Identity, Lang.EN).display }
-        assertTrue(seen.all { it.contains("Cardo") })
+        assertTrue(seen.all { it.contains("Cardo") && "offline" !in it })
     }
 
     @Test

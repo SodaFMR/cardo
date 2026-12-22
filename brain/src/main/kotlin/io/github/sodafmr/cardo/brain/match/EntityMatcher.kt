@@ -12,8 +12,8 @@ data class Candidate<T>(val item: T, val names: List<String>, val relations: Set
 data class Scored<T>(val item: T, val score: Float)
 
 /**
- * Fuzzy, phonetic and relationship-aware matching of a spoken query against [candidates]
- * (contacts, apps, cities, dialog choice labels).
+ * Fuzzy, phonetic and relationship-aware matching of a query spoken in [lang] against [candidates]
+ * (contacts, apps, cities, dialog choice labels), whatever language their names are in.
  *
  * Everything runs on [Fold.key] forms. For each candidate the score is the maximum over all of its names, and
  * over each name taken as a whole and token by token (first name, surname), of:
@@ -22,21 +22,18 @@ data class Scored<T>(val item: T, val score: Float)
  *    but not "Mama Africa Bar").
  *  - 1.0: the query equals a whole name.
  *  - 0.92: every token of the query is a token of the name ("Ana" in "Ana López"; "perez jose" in "José Pérez").
- *  - 0.85: equal [Phonetic.key] (for [lang]) of query and name or one of its tokens, ignoring spaces, and that same
+ *  - 0.85: equal [Phonetic.key] of query and name or one of its tokens, ignoring spaces, and that same
  *    pair is at least 0.6 similar by edit distance (so colliding short codes such as "bill"/"Paul" do not count).
  *  - otherwise normalized Levenshtein similarity (1 - distance / longer length) times 0.9.
  *
  * [match] keeps scores of at least 0.6, sorts them best first (ties keep candidate input order) and returns at most
  * 5 (or [limit]). A blank query gives an empty list; it never throws.
  */
-class EntityMatcher<T>(candidates: List<Candidate<T>>) {
-    private class Name(val key: String) {
+class EntityMatcher<T>(candidates: List<Candidate<T>>, private val lang: Lang) {
+    private class Name(val key: String, lang: Lang) {
         val tokens: List<String> = key.split(' ')
-        private val phonetic = Array(Lang.entries.size) { lazy { Phonetic.key(key, Lang.entries[it]) } }
-        private val tokenPhonetic = Array(Lang.entries.size) { lazy { tokens.map { t -> Phonetic.key(t, Lang.entries[it]) } } }
-
-        fun phonetic(lang: Lang): String = phonetic[lang.ordinal].value
-        fun tokenPhonetic(lang: Lang): List<String> = tokenPhonetic[lang.ordinal].value
+        val phonetic: String by lazy { Phonetic.key(key, lang) }
+        val tokenPhonetic: List<String> by lazy { tokens.map { Phonetic.key(it, lang) } }
     }
 
     private class Prepared<T>(val item: T, val names: List<Name>, val relations: Set<Relation>)
@@ -44,13 +41,13 @@ class EntityMatcher<T>(candidates: List<Candidate<T>>) {
     private val prepared: List<Prepared<T>> = candidates.map { c ->
         val keys = c.names.map { Fold.key(it) }.filter { it.isNotEmpty() }
         val implicit = c.names.mapNotNull { Relations.fromWords(it) }
-        Prepared(c.item, keys.map { Name(it) }, c.relations + implicit)
+        Prepared(c.item, keys.map { Name(it, lang) }, c.relations + implicit)
     }
 
-    fun match(query: String, lang: Lang, limit: Int = MAX_RESULTS): List<Scored<T>> {
+    fun match(query: String, limit: Int = MAX_RESULTS): List<Scored<T>> {
         val key = Fold.key(query)
         if (key.isEmpty() || prepared.isEmpty()) return emptyList()
-        val q = Query(key, Relations.fromWords(query), lang)
+        val q = Query(key, Relations.fromWords(query), Phonetic.key(key, lang))
         return prepared
             .map { Scored(it.item, score(q, it)) }
             .filter { it.score >= MIN_SCORE - EPSILON }
@@ -58,9 +55,8 @@ class EntityMatcher<T>(candidates: List<Candidate<T>>) {
             .take(limit)
     }
 
-    private class Query(val key: String, val relation: Relation?, val lang: Lang) {
+    private class Query(val key: String, val relation: Relation?, val phonetic: String) {
         val tokens: Set<String> = key.split(' ').toSet()
-        val phonetic: String = Phonetic.key(key, lang)
     }
 
     private fun score(q: Query, c: Prepared<T>): Float {
@@ -80,9 +76,9 @@ class EntityMatcher<T>(candidates: List<Candidate<T>>) {
         if (q.phonetic.isNotEmpty()) {
             // A matching sound only counts when the same pair is also spelled alike: short codes collide
             // (Double Metaphone gives "bill" and "Paul" both PL), and 0.85 is high enough for a caller to act on.
-            val sameSound = (name.phonetic(q.lang) == q.phonetic && editSimilarity(q.key, name.key) >= MIN_SPELLING_FOR_PHONETIC) ||
+            val sameSound = (name.phonetic == q.phonetic && editSimilarity(q.key, name.key) >= MIN_SPELLING_FOR_PHONETIC) ||
                 name.tokens.indices.any { i ->
-                    name.tokenPhonetic(q.lang)[i] == q.phonetic && editSimilarity(q.key, name.tokens[i]) >= MIN_SPELLING_FOR_PHONETIC
+                    name.tokenPhonetic[i] == q.phonetic && editSimilarity(q.key, name.tokens[i]) >= MIN_SPELLING_FOR_PHONETIC
                 }
             if (sameSound) best = maxOf(best, PHONETIC.toDouble())
         }

@@ -9,6 +9,7 @@ import io.github.sodafmr.cardo.brain.rules.NumberParser
 import io.github.sodafmr.cardo.brain.rules.PhoneNumberParser
 import io.github.sodafmr.cardo.brain.rules.TimeContext
 import io.github.sodafmr.cardo.brain.schema.*
+import io.github.sodafmr.cardo.brain.text.Emoji
 import io.github.sodafmr.cardo.brain.text.Fold
 import java.time.Clock
 import java.time.Duration
@@ -54,9 +55,9 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
             "call.last" -> CallLast(if (s.contextHas(REDIAL)) CallLastKind.REDIAL else CallLastKind.CALL_BACK)
             "call.history" -> CallHistory(s.contextHas(MISSED), s.text("contact"))
             "call.control" -> s.find(CALL_ACTIONS)?.let { ControlCall(it) }
-            "message.send" -> SendMessage(recipient(), s.text("message_body"), s.pick("messaging_app", MESSAGING_APPS) ?: MessagingApp.SMS)
+            "message.send" -> SendMessage(recipient(), s.text("message_body")?.let { Emoji.insert(it, lang) }, s.pick("messaging_app", MESSAGING_APPS) ?: MessagingApp.SMS)
             "message.read" -> ReadMessages(s.text("contact"), s.pick("messaging_app", INBOXES) ?: MessagingApp.ANY)
-            "message.reply" -> ReplyMessage(s.text("message_body"))
+            "message.reply" -> ReplyMessage(s.text("message_body")?.let { Emoji.insert(it, lang) })
             "email.compose" -> ComposeEmail(s.text("contact"), s.text("email_subject"), s.text("message_body"))
             "alarm.set" -> alarm()
             "alarm.show" -> ShowAlarms

@@ -21,9 +21,8 @@ import java.util.regex.Pattern
  *     only finds a whole-word match inside it (keyword-only; the first such rule wins), else
  *     `out_of_scope` at **0.3**.
  *  5. Text longer than 400 characters or [NLU_MAX_TOKENS] (48) words, after the fillers, is `out_of_scope` without trying the rules.
- *  6. `alternatives` (at least two, descending): the chosen intent, then every other intent whose rules
- *     hit (0.6 after a full match, 0.5 after a keyword-only one), then `out_of_scope`
- *     at 0.3. When `out_of_scope` itself is chosen, `web.search` at 0.1 follows, since the out-of-scope
+ *  6. `alternatives` (at least two, descending): the chosen intent, then after a keyword-only match every
+ *     other intent whose rules hit (0.5), then `out_of_scope` at 0.3. When `out_of_scope` itself is chosen, `web.search` at 0.1 follows, since the out-of-scope
  *     reply offers a web search.
  *
  * Rule files: `intent<TAB>regex` lines, tried in file order; `#` starts a comment line; `@name<TAB>regex`
@@ -68,27 +67,22 @@ class KeywordUnderstanding(private val builder: CommandBuilder) : Understanding 
         }
     }
 
+    /** A whole match fails on its first words for nearly every rule, so all of them are tried that way before any search inside the text. */
     private fun scan(rules: List<KeywordRule>, folded: String, from: Int, to: Int): Scan {
-        var full: Hit? = null
+        for (rule in rules) {
+            val m = rule.whole.matcher(folded).region(from, to)
+            if (m.matches()) return Scan(Hit(rule, m), full = true, emptyList())
+        }
         var found: Hit? = null
         val intents = LinkedHashSet<String>()
         for (rule in rules) {
-            if (full == null) {
-                val m = rule.whole.matcher(folded).region(from, to)
-                if (m.matches()) {
-                    full = Hit(rule, m)
-                    intents += rule.intent
-                    continue
-                }
-            }
+            if (rule.intent in intents) continue
             val m = rule.word.matcher(folded).region(from, to)
-            if (m.find()) {
-                if (found == null) found = Hit(rule, m)
-                intents += rule.intent
-            }
+            if (!m.find()) continue
+            if (found == null) found = Hit(rule, m)
+            intents += rule.intent
         }
-        val hit = full ?: found
-        return Scan(hit, full != null, intents.filter { it != hit?.rule?.intent })
+        return Scan(found, full = false, intents.drop(1))
     }
 
     private fun slotsOf(hit: Hit, normalized: String): List<SlotSpan> {
@@ -104,9 +98,8 @@ class KeywordUnderstanding(private val builder: CommandBuilder) : Understanding 
     }
 
     private fun alternatives(intent: String, scan: Scan): List<Pair<String, Float>> {
-        val others = if (scan.full) OTHER_AFTER_FULL else OTHER_AFTER_KEYWORD
         val list = mutableListOf(intent to scan.confidence)
-        scan.otherIntents.filter { it != OUT_OF_SCOPE }.mapTo(list) { it to others }
+        scan.otherIntents.filter { it != OUT_OF_SCOPE }.mapTo(list) { it to OTHER_SCORE }
         if (intent != OUT_OF_SCOPE) list += OUT_OF_SCOPE to OUT_OF_SCOPE_SCORE else list += WEB_SEARCH to WEB_SEARCH_SCORE
         return list
     }
@@ -117,8 +110,7 @@ class KeywordUnderstanding(private val builder: CommandBuilder) : Understanding 
         const val FULL_SCORE = 0.9f
         const val KEYWORD_SCORE = 0.6f
         const val OUT_OF_SCOPE_SCORE = 0.3f
-        const val OTHER_AFTER_FULL = 0.6f
-        const val OTHER_AFTER_KEYWORD = 0.5f
+        const val OTHER_SCORE = 0.5f
         const val WEB_SEARCH_SCORE = 0.1f
         const val MAX_CHARS = 400
         const val MAX_WORDS = NLU_MAX_TOKENS

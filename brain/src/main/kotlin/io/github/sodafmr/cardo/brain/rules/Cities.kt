@@ -9,71 +9,63 @@ import java.time.DateTimeException
 import java.time.ZoneId
 import java.util.Locale
 
+/** A place of the table: its [name] in the language asked for, its time zone, and where it is to two decimals. */
+data class City(val name: String, val zone: ZoneId, val latitude: Double, val longitude: Double)
+
 /**
- * Place name to time zone ("what time is it in Tokyo"), offline, EN and ES.
+ * Place name to [City] ("what time is it in Tokyo", "the weather in Cádiz"), offline, EN and ES.
  *
- * Data comes from the `/cities.tsv` classpath resource (columns `name_en`, `name_es`, `country_code`,
- * `iana_zone`; see its header). A place matches on [Fold.key] of either name, so case, accents,
- * apostrophes and hyphens do not matter; on a duplicate folded name the first row wins. A country
- * name alone ("Japan", "Japón", "EE.UU.", "Holanda") resolves to its capital's zone, which is the
- * FIRST row of that country_code in the file. Country names come from
- * `Locale("", cc).getDisplayCountry` in English and Spanish plus the [aliases] below.
+ * Data comes from the `/cities.tsv` classpath resource; see its header. A place matches on [Fold.key] of either name,
+ * whatever the language, so case, accents, apostrophes and hyphens do not matter; on a duplicate folded name the first
+ * row wins. A country name alone ("Japan", "Japón", "EE.UU.", "Holanda") resolves to its capital, which is the FIRST
+ * row of that country_code in the file. Country names come from `Locale("", cc).getDisplayCountry` in English and
+ * Spanish plus the [aliases] below.
  *
- * A leading "in"/"en" is tolerated ("in Tokyo", "en Londres"). When the exact lookup misses, a fuzzy
- * fallback ([EntityMatcher] over every city and country name, matched with both the EN and the ES
- * phonetic key) rescues misheard or misspelled places ("tokyio", "nuebayork"). It accepts a score of at
- * least 0.85 only, and gives up when two different zones tie for the best score, so the fragment "new"
- * is not guessed as New York. Nothing here throws: an unknown place, blank text or a missing/corrupt
- * resource gives null.
+ * A leading "in"/"en" is tolerated ("in Tokyo", "en Londres"). When the exact lookup misses, a fuzzy fallback
+ * ([EntityMatcher] over every city and country name in both languages, by how it sounds in the one spoken) rescues
+ * misheard or misspelled places ("tokyio", "nuebayork"). It accepts a score of at least 0.85 only, and gives up when
+ * two different places tie for the best score, so the fragment "new" is not guessed as New York. Nothing here throws:
+ * an unknown place, blank text or a missing/corrupt resource gives null.
  */
-object CityTimeZones {
-    fun resolve(place: String): ZoneId? {
+object Cities {
+    fun find(place: String, lang: Lang): City? {
         val key = Fold.key(place)
         if (key.isEmpty()) return null
-        val index = index
         val bare = LEADING_PREPOSITIONS.firstOrNull { key.startsWith("$it ") }?.let { key.substring(it.length + 1) }
-        return lookup(index, key) ?: bare?.let { lookup(index, it) } ?: fuzzy(bare ?: key)
+        val row = byName[key] ?: bare?.let { byName[it] } ?: fuzzy(bare ?: key, lang) ?: return null
+        return City(row.name(bare ?: key, lang), row.zone, row.latitude, row.longitude)
     }
 
     /** True for the exact name of a city or country, without guessing. */
-    fun knows(place: String): Boolean = lookup(index, Fold.key(place)) != null
+    fun knows(place: String): Boolean = Fold.key(place) in byName
+
+    private class Row(val en: String, val es: String, val country: String, val zone: ZoneId, val latitude: Double, val longitude: Double) {
+        /** As the user said it when that is one of its names ("San Sebastián", not "Donostia"), else the one in [lang]. */
+        fun name(key: String, lang: Lang): String = listOf(en, es).let { if (lang == Lang.EN) it else it.reversed() }.let { names -> names.firstOrNull { Fold.key(it) == key } ?: names.first() }
+    }
 
     private const val FUZZY_ACCEPT = 0.85f
     private const val FUZZY_MIN_SIMILARITY = 0.6
 
-    private class Place(val key: String, val zone: ZoneId)
-
-    private val fuzzyMatcher: EntityMatcher<Place> by lazy {
-        val index = index
-        val places = index.cities.map { (name, zone) -> Candidate(Place(name, zone), listOf(name)) } +
-            index.countryNames.mapNotNull { (name, cc) -> index.capitals[cc]?.let { Candidate(Place(name, it), listOf(name)) } }
-        EntityMatcher(places)
-    }
+    private val matchers: Map<Lang, Lazy<EntityMatcher<Map.Entry<String, Row>>>> =
+        Lang.entries.associateWith { lang -> lazy { EntityMatcher(byName.entries.map { Candidate(it, listOf(it.key)) }, lang) } }
 
     /**
      * Double Metaphone keys are short and collide ("Tokyo" and "Dhaka" are both TK), so among the matches at 0.85 or
-     * better the place spelled most like the query wins, and it must be at least 0.6 similar and not tied with a
-     * place in another zone. A fragment such as "new" or "york" is therefore not guessed.
+     * better the place spelled most like the query wins, and it must be at least 0.6 similar and not tied with
+     * another place. A fragment such as "new" or "york" is therefore not guessed.
      */
-    private fun fuzzy(key: String): ZoneId? {
-        val ranked = Lang.entries
-            .flatMap { fuzzyMatcher.match(key, it, limit = Int.MAX_VALUE) }
+    private fun fuzzy(key: String, lang: Lang): Row? {
+        val ranked = matchers.getValue(lang).value.match(key, limit = Int.MAX_VALUE)
             .filter { it.score >= FUZZY_ACCEPT }
-            .map { it.item to editSimilarity(key, it.item.key) }
+            .map { it.item.value to editSimilarity(key, it.item.key) }
             .sortedByDescending { it.second }
         val (top, similarity) = ranked.firstOrNull() ?: return null
         if (similarity < FUZZY_MIN_SIMILARITY) return null
-        return if (ranked.any { it.second == similarity && it.first.zone != top.zone }) null else top.zone
+        return if (ranked.any { it.second == similarity && it.first !== top }) null else top
     }
 
     private val LEADING_PREPOSITIONS = listOf("in", "en")
-
-    private fun lookup(index: Index, key: String): ZoneId? {
-        if (key.isEmpty()) return null
-        index.cities[key]?.let { return it }
-        val cc = index.countryNames[key] ?: return null
-        return index.capitals[cc]
-    }
 
     /** Spoken or abbreviated country names that [Locale] display names do not cover, by [Fold.key]. */
     private val aliases: Map<String, String> = mapOf(
@@ -114,47 +106,45 @@ object CityTimeZones {
         "french polynesia" to "PF", "polinesia francesa" to "PF", "bermuda" to "BM", "bermudas" to "BM",
     )
 
-    private class Index(
-        val cities: Map<String, ZoneId>,
-        val capitals: Map<String, ZoneId>,
-        val countryNames: Map<String, String>,
-    )
-
-    private val index: Index by lazy { load() }
+    /** Every folded city name, and every folded country name that is not a city's for its capital. */
+    private val byName: Map<String, Row> by lazy { load() }
 
     private val parenthetical = Regex("\\s*\\(.*\\)")
 
-    private fun load(): Index {
-        val cities = HashMap<String, ZoneId>()
-        val capitals = LinkedHashMap<String, ZoneId>()
+    private fun load(): Map<String, Row> {
+        val byName = HashMap<String, Row>()
+        val capitals = LinkedHashMap<String, Row>()
         val lines = try {
-            CityTimeZones::class.java.getResourceAsStream("/cities.tsv")?.bufferedReader(Charsets.UTF_8)?.use { it.readLines() }
+            Cities::class.java.getResourceAsStream("/cities.tsv")?.bufferedReader(Charsets.UTF_8)?.use { it.readLines() }
         } catch (_: java.io.IOException) {
             null
         } ?: emptyList()
         for (line in lines) {
             if (line.isBlank() || line.startsWith("#")) continue
-            val p = line.split('\t')
-            if (p.size < 4) continue
-            val zone = try {
-                ZoneId.of(p[3].trim())
-            } catch (_: DateTimeException) {
-                continue
-            }
-            for (name in listOf(p[0], p[1])) Fold.key(name).takeIf { it.isNotEmpty() }?.let { cities.putIfAbsent(it, zone) }
-            capitals.putIfAbsent(p[2].trim().uppercase(), zone)
+            val row = row(line.split('\t')) ?: continue
+            for (name in listOf(row.en, row.es)) byName.putIfAbsent(Fold.key(name), row)
+            capitals.putIfAbsent(row.country, row)
         }
-        val countryNames = HashMap<String, String>()
-        for (cc in capitals.keys) {
+        val countries = HashMap<String, Row>()
+        for ((cc, capital) in capitals) {
             for (display in listOf(Locale.ENGLISH, Locale("es"))) {
                 val name = Locale("", cc).getDisplayCountry(display)
                 if (name.isBlank() || name == cc) continue
-                for (variant in listOf(name, name.replace(parenthetical, ""))) {
-                    Fold.key(variant).takeIf { it.isNotEmpty() }?.let { countryNames.putIfAbsent(it, cc) }
-                }
+                for (variant in listOf(name, name.replace(parenthetical, ""))) countries.putIfAbsent(Fold.key(variant), capital)
             }
         }
-        for ((name, cc) in aliases) if (cc in capitals) countryNames[Fold.key(name)] = cc
-        return Index(cities, capitals, countryNames)
+        for ((name, cc) in aliases) capitals[cc]?.let { countries[Fold.key(name)] = it }
+        for ((name, capital) in countries) byName.putIfAbsent(name, capital)
+        return byName
+    }
+
+    private fun row(p: List<String>): Row? {
+        if (p.size < 6) return null
+        val zone = try {
+            ZoneId.of(p[3].trim())
+        } catch (_: DateTimeException) {
+            return null
+        }
+        return Row(p[0], p[1], p[2].trim().uppercase(), zone, p[4].toDoubleOrNull() ?: return null, p[5].toDoubleOrNull() ?: return null)
     }
 }

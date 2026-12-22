@@ -6,7 +6,12 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 class EntityMatcherTest {
-    private fun contacts() = EntityMatcher(
+    /** The same candidates, asked for in either language. */
+    private class Candidates<T>(private val all: List<Candidate<T>>) {
+        fun match(query: String, lang: Lang) = EntityMatcher(all, lang).match(query)
+    }
+
+    private fun contacts() = Candidates(
         listOf(
             Candidate("mama", listOf("Mamá"), setOf(Relation.MOTHER)),
             Candidate("bar", listOf("Mama Africa Bar")),
@@ -18,7 +23,7 @@ class EntityMatcherTest {
         ),
     )
 
-    private fun apps() = EntityMatcher(
+    private fun apps() = Candidates(
         listOf(
             Candidate("spotify", listOf("Spotify")),
             Candidate("maps", listOf("Maps", "Mapas")),
@@ -29,7 +34,7 @@ class EntityMatcherTest {
 
     @Test
     fun relationQueryPrefersTheCandidateCarryingTheRelation() {
-        val explicit = EntityMatcher(
+        val explicit = Candidates(
             listOf(
                 Candidate("a", listOf("Mamá"), setOf(Relation.MOTHER)),
                 Candidate("b", listOf("Mama Africa Bar")),
@@ -64,7 +69,7 @@ class EntityMatcherTest {
 
     @Test
     fun aRelationNameImplicitlyCarriesItsRelationButALongerNameDoesNot() {
-        val c = EntityMatcher(listOf(Candidate("bar", listOf("Mama Africa Bar")), Candidate("mum", listOf("Mum"))))
+        val c = Candidates(listOf(Candidate("bar", listOf("Mama Africa Bar")), Candidate("mum", listOf("Mum"))))
         val m = c.match("mi madre", Lang.ES)
         assertEquals("mum", m.first().item)
         assertTrue(m.none { it.item == "bar" && it.score == 1.0f })
@@ -110,7 +115,7 @@ class EntityMatcherTest {
 
     @Test
     fun spanishPhoneticMatch() {
-        val c = EntityMatcher(listOf(Candidate(1, listOf("Valencia")), Candidate(2, listOf("Madrid"))))
+        val c = Candidates(listOf(Candidate(1, listOf("Valencia")), Candidate(2, listOf("Madrid"))))
         val m = c.match("balensia", Lang.ES)
         assertEquals(1, m.first().item)
         assertEquals(0.85f, m.first().score)
@@ -131,17 +136,17 @@ class EntityMatcherTest {
 
     @Test
     fun emptyCandidatesAndBlankNamesAreSafe() {
-        assertTrue(EntityMatcher<String>(emptyList()).match("ana", Lang.EN).isEmpty())
-        val c = EntityMatcher(listOf(Candidate("x", listOf("", "  ")), Candidate("y", emptyList())))
+        assertTrue(Candidates<String>(emptyList()).match("ana", Lang.EN).isEmpty())
+        val c = Candidates(listOf(Candidate("x", listOf("", "  ")), Candidate("y", emptyList())))
         assertTrue(c.match("ana", Lang.EN).isEmpty())
     }
 
     @Test
     fun resultsAreSortedCappedAtFiveAndTiesKeepInputOrder() {
-        val many = EntityMatcher((1..8).map { Candidate(it, listOf("Ana $it")) })
+        val many = Candidates((1..8).map { Candidate(it, listOf("Ana $it")) })
         val m = many.match("ana", Lang.EN)
         assertEquals(listOf(1, 2, 3, 4, 5), m.map { it.item })
-        val mixed = EntityMatcher(
+        val mixed = Candidates(
             listOf(
                 Candidate("partial", listOf("Ana López")),
                 Candidate("exact", listOf("Ana")),
@@ -160,7 +165,7 @@ class EntityMatcherTest {
 
     @Test
     fun apostrophesAndHyphensAreFolded() {
-        val c = EntityMatcher(listOf(Candidate(1, listOf("O'Brien")), Candidate(2, listOf("Ana-María"))))
+        val c = Candidates(listOf(Candidate(1, listOf("O'Brien")), Candidate(2, listOf("Ana-María"))))
         assertEquals(1.0f, c.match("obrien", Lang.EN).first().score)
         val m = c.match("ana maria", Lang.ES)
         assertEquals(2, m.first().item)
@@ -169,22 +174,22 @@ class EntityMatcherTest {
 
     @Test
     fun collidingPhoneticCodeWithoutSimilarSpellingDoesNotReachActThreshold() {
-        val c = EntityMatcher(listOf(Candidate("paul", listOf("Paul")), Candidate("dan", listOf("Dan"))))
+        val c = Candidates(listOf(Candidate("paul", listOf("Paul")), Candidate("dan", listOf("Dan"))))
         assertTrue(c.match("bill", Lang.EN).none { it.score >= 0.85f })
-        val tokens = EntityMatcher(listOf(Candidate("paul", listOf("Paul Smith"))))
+        val tokens = Candidates(listOf(Candidate("paul", listOf("Paul Smith"))))
         assertTrue(tokens.match("bill", Lang.EN).none { it.score >= 0.85f })
     }
 
     @Test
     fun shortCodesStillMatchWhenSpelledAlike() {
-        val c = EntityMatcher(listOf(Candidate("anna", listOf("Anna")), Candidate("john", listOf("John"))))
+        val c = Candidates(listOf(Candidate("anna", listOf("Anna")), Candidate("john", listOf("John"))))
         assertEquals(0.85f, c.match("ana", Lang.EN).first().score)
         assertEquals(0.85f, c.match("jon", Lang.EN).first().score)
     }
 
     @Test
     fun mariaFindsBothMarioAndMaria() {
-        val c = EntityMatcher(listOf(Candidate("mario", listOf("Mario")), Candidate("maria", listOf("María"))))
+        val c = Candidates(listOf(Candidate("mario", listOf("Mario")), Candidate("maria", listOf("María"))))
         for (lang in Lang.entries) {
             val m = c.match("maria", lang)
             assertEquals(listOf("maria", "mario"), m.map { it.item }, "$lang")

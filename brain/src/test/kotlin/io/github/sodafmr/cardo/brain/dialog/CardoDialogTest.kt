@@ -1,6 +1,7 @@
 package io.github.sodafmr.cardo.brain.dialog
 
 import io.github.sodafmr.cardo.brain.Lang
+import io.github.sodafmr.cardo.brain.firstWording
 import io.github.sodafmr.cardo.brain.alarmSet
 import io.github.sodafmr.cardo.brain.nlu.CommandBuilder
 import io.github.sodafmr.cardo.brain.nlu.Interpretation
@@ -28,7 +29,8 @@ class CardoDialogTest {
     private val keywords = KeywordUnderstanding(CommandBuilder(clock))
 
     /** A second writer for expected replies; it is only random for canned chitchat, which these tests do not compare. */
-    private val expect = ResponseWriter(clock, Random(1))
+    /** What the dialog should say; a new writer each time, because one does not repeat its wording. */
+    private val expect get() = ResponseWriter(clock, firstWording)
 
     private val oneOff = Recurrence(emptySet())
     private val tomorrow = LocalDate.of(2026, 11, 5)
@@ -41,7 +43,7 @@ class CardoDialogTest {
         voice: Boolean = false,
         lang: Lang = Lang.EN,
         understanding: Understanding = keywords,
-    ): CardoDialog = CardoDialog(understanding, ResponseWriter(clock, Random(1)), clock).also { it.start(SessionInfo(wokenByVoice = voice, locked = false, lang = lang)) }
+    ): CardoDialog = CardoDialog(understanding, ResponseWriter(clock, firstWording), clock).also { it.start(SessionInfo(wokenByVoice = voice, locked = false, lang = lang)) }
 
     private fun reply(response: io.github.sodafmr.cardo.brain.schema.Response, listen: Boolean) = Turn.Reply(response, listen)
 
@@ -107,7 +109,7 @@ class CardoDialogTest {
     @Test
     fun `ricardo is not a wake word - out of scope in a gesture session, silent close in a voice session`() {
         val gesture = dialog(voice = false, lang = Lang.ES)
-        assertEquals(reply(expect.outOfScope("ricardo dice hola", Lang.ES), true), gesture.onUtterance("ricardo dice hola"))
+        assertEquals(reply(expect.outOfScope(Lang.ES), true), gesture.onUtterance("ricardo dice hola"))
         assertEquals(Turn.Close, dialog(voice = true, lang = Lang.ES).onUtterance("ricardo dice hola"))
     }
 
@@ -171,7 +173,7 @@ class CardoDialogTest {
 
     @Test
     fun `the bare name wakes a voice session only with the setting on`() {
-        val d = CardoDialog(keywords, ResponseWriter(clock, Random(1)), clock)
+        val d = CardoDialog(keywords, ResponseWriter(clock, firstWording), clock)
         d.start(SessionInfo(wokenByVoice = true, locked = false, lang = Lang.EN, bareWakeWord = true))
         assertEquals(run(SetTimer(minutes(5), null)), d.onUtterance("cardo set a timer for 5 minutes"))
         d.start(SessionInfo(wokenByVoice = true, locked = false, lang = Lang.EN, bareWakeWord = true))
@@ -559,7 +561,7 @@ class CardoDialogTest {
     @Test
     fun `out of scope accepted runs a web search for the user's text`() {
         val d = dialog()
-        assertEquals(reply(expect.outOfScope("Ricardo dice hola", Lang.EN), true), d.onUtterance("Ricardo dice hola"))
+        assertEquals(reply(expect.outOfScope(Lang.EN), true), d.onUtterance("Ricardo dice hola"))
         assertEquals(run(WebSearch("Ricardo dice hola")), d.onUtterance("yes"))
         val viaButton = dialog()
         viaButton.onUtterance("the purple elephant")
@@ -644,7 +646,7 @@ class CardoDialogTest {
     fun `going online is asked by voice or button, and both answers run the command again`() {
         val weather = Weather("paris", null, WeatherAspect.GENERAL)
         fun asked(locked: Boolean = false): CardoDialog {
-            val d = CardoDialog(keywords, ResponseWriter(clock, Random(1)), clock)
+            val d = CardoDialog(keywords, ResponseWriter(clock, firstWording), clock)
             d.start(SessionInfo(wokenByVoice = false, locked = locked, lang = Lang.EN))
             assertEquals(run(weather), d.onUtterance("what's the weather in paris"))
             return d
@@ -744,12 +746,12 @@ class CardoDialogTest {
         val broken = object : Understanding {
             override fun interpret(text: String, lang: Lang): Interpretation = throw IllegalStateException("model exploded")
         }
-        val d = CardoDialog(broken, ResponseWriter(clock, Random(1)), clock, onFault = { faults += it })
+        val d = CardoDialog(broken, ResponseWriter(clock, firstWording), clock, onFault = { faults += it })
         d.start(SessionInfo(wokenByVoice = false, locked = false, lang = Lang.EN))
         assertEquals(Turn.Close, d.onUtterance("set a timer for 5 minutes"))
         assertEquals(listOf("model exploded"), faults.map { it.message })
         // The default hook ignores faults.
-        assertEquals(Turn.Close, CardoDialog(broken, ResponseWriter(clock, Random(1)), clock).onUtterance("hello"))
+        assertEquals(Turn.Close, CardoDialog(broken, ResponseWriter(clock, firstWording), clock).onUtterance("hello"))
     }
 
     /** An [Understanding] that answers [text] with a fixed interpretation and delegates everything else to the keywords. */

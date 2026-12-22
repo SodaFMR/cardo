@@ -1,16 +1,19 @@
 package io.github.sodafmr.cardo.brain.rules
 
+import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.brain.text.Fold
+import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale
+import kotlin.math.abs
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
-class CityTimeZonesTest {
-    private class Row(val en: String, val es: String, val cc: String, val zone: String)
+class CitiesTest {
+    private class Row(val en: String, val es: String, val cc: String, val zone: String, val latitude: Double, val longitude: Double)
 
     private val rows: List<Row> by lazy {
         val stream = checkNotNull(javaClass.getResourceAsStream("/cities.tsv")) { "cities.tsv missing" }
@@ -18,17 +21,18 @@ class CityTimeZonesTest {
             .filter { it.isNotBlank() && !it.startsWith("#") }
             .map { line ->
                 val p = line.split('\t')
-                require(p.size == 4) { "row needs 4 tab-separated columns: $line" }
-                Row(p[0], p[1], p[2], p[3])
+                require(p.size == 6) { "row needs 6 tab-separated columns: $line" }
+                Row(p[0], p[1], p[2], p[3], p[4].toDouble(), p[5].toDouble())
             }
     }
 
-    private fun zone(place: String) = CityTimeZones.resolve(place)?.id
+    /** The zone of [place], said in either language. */
+    private fun zone(place: String) = Lang.entries.firstNotNullOfOrNull { Cities.find(place, it) }?.zone?.id
 
     @Test
     fun briefExamples() {
-        assertEquals(ZoneId.of("Asia/Tokyo"), CityTimeZones.resolve("Tokio"))
-        assertEquals(ZoneId.of("America/New_York"), CityTimeZones.resolve("nueva york"))
+        assertEquals("Asia/Tokyo", zone("Tokio"))
+        assertEquals("America/New_York", zone("nueva york"))
     }
 
     @Test
@@ -40,7 +44,7 @@ class CityTimeZonesTest {
     fun tableHasAtLeast600RowsAndEveryNameResolvesToItsRowOrAnEarlierOne() {
         assertTrue(rows.size >= 600, "only ${rows.size} rows")
         for (r in rows) for (name in listOf(r.en, r.es)) {
-            assertNotNull(CityTimeZones.resolve(name), "'$name' does not resolve")
+            assertNotNull(zone(name), "'$name' does not resolve")
         }
     }
 
@@ -215,19 +219,19 @@ class CityTimeZonesTest {
             "Addis Ababa", "Abidjan", "Medellín", "Cali", "Caracas", "Monterrey", "Sydney", "Melbourne",
         )
         assertEquals(100, metros.size)
-        val unresolved = metros.filter { CityTimeZones.resolve(it) == null }
+        val unresolved = metros.filter { zone(it) == null }
         assertEquals(emptyList<String>(), unresolved)
     }
 
     @Test
     fun unknownAndJunkReturnNull() {
-        assertNull(CityTimeZones.resolve(""))
-        assertNull(CityTimeZones.resolve("   "))
-        assertNull(CityTimeZones.resolve("in"))
-        assertNull(CityTimeZones.resolve("en"))
-        assertNull(CityTimeZones.resolve("Atlantis"))
-        assertNull(CityTimeZones.resolve("!!!"))
-        assertNull(CityTimeZones.resolve("the moon"))
+        assertNull(zone(""))
+        assertNull(zone("   "))
+        assertNull(zone("in"))
+        assertNull(zone("en"))
+        assertNull(zone("Atlantis"))
+        assertNull(zone("!!!"))
+        assertNull(zone("the moon"))
     }
 
     @Test
@@ -241,8 +245,40 @@ class CityTimeZonesTest {
 
     @Test
     fun fuzzyFallbackRejectsNonsenseAndAmbiguousFragments() {
-        assertNull(CityTimeZones.resolve("xyz"))
-        assertNull(CityTimeZones.resolve("qwertyuiop"))
-        assertNull(CityTimeZones.resolve("new")) // New York or New Delhi: ambiguous, not a guess
+        assertNull(zone("xyz"))
+        assertNull(zone("qwertyuiop"))
+        assertNull(zone("new")) // New York or New Delhi: ambiguous, not a guess
+    }
+
+    @Test
+    fun coordinatesAreThoseOfThePlace() {
+        val madrid = Cities.find("Madrid", Lang.ES)!!
+        assertEquals(City("Madrid", ZoneId.of("Europe/Madrid"), 40.42, -3.7), madrid)
+        val sydney = Cities.find("sydney", Lang.EN)!!
+        assertEquals(-33.9, sydney.latitude, 0.1)
+        assertEquals(151.2, sydney.longitude, 0.1)
+        // The sun and the clock agree everywhere to within a few hours, so a swapped or mistyped pair stands out.
+        val january = Instant.parse("2026-01-15T12:00:00Z")
+        for (r in rows) {
+            assertTrue(abs(r.latitude) <= 72 && abs(r.longitude) <= 180, r.en)
+            val offset = ZoneId.of(r.zone).rules.getOffset(january).totalSeconds / 3600.0
+            val apart = abs(offset - r.longitude / 15).let { minOf(it, 24 - it) }
+            assertTrue(apart <= 3.2, "${r.en}: ${r.longitude} in ${r.zone}")
+        }
+    }
+
+    @Test
+    fun theNameComesBackInTheLanguageSpoken() {
+        assertEquals("Londres", Cities.find("londres", Lang.ES)!!.name)
+        assertEquals("London", Cities.find("londn", Lang.EN)!!.name)
+        assertEquals("San Sebastián", Cities.find("san sebastian", Lang.ES)!!.name)
+        assertEquals("Tokio", Cities.find("japón", Lang.ES)!!.name)
+        assertEquals("Tokyo", Cities.find("in Japan", Lang.EN)!!.name)
+    }
+
+    @Test
+    fun onlyExactNamesAreKnown() {
+        assertTrue(Cities.knows("cádiz") && Cities.knows("Japan"))
+        assertTrue(!Cities.knows("cadis") && !Cities.knows(""))
     }
 }

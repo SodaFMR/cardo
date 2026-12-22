@@ -1,6 +1,7 @@
 package io.github.sodafmr.cardo.brain.dialog
 
 import io.github.sodafmr.cardo.brain.Lang
+import io.github.sodafmr.cardo.brain.firstWording
 import io.github.sodafmr.cardo.brain.alarmSet
 import io.github.sodafmr.cardo.brain.nlu.CommandBuilder
 import io.github.sodafmr.cardo.brain.nlu.KeywordUnderstanding
@@ -20,7 +21,6 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.ZoneId
-import kotlin.random.Random
 
 /** What happens around a request: the window after an answer, short follow-ups, undo, corrections and a ringing phone. */
 class ConversationTest {
@@ -40,7 +40,7 @@ class ConversationTest {
     private val tomorrow = today.plusDays(1)
 
     private fun dialog(lang: Lang = Lang.EN, ringing: Ringing? = null, locked: Boolean = false) =
-        CardoDialog(KeywordUnderstanding(CommandBuilder(clock) { "EUR" }), ResponseWriter(clock, Random(1)), clock) { throw it }
+        CardoDialog(KeywordUnderstanding(CommandBuilder(clock) { "EUR" }), ResponseWriter(clock, firstWording), clock) { throw it }
             .also { it.start(SessionInfo(wokenByVoice = false, locked = locked, lang = lang, ringing = ringing)) }
 
     private fun day(date: LocalDate) = DateRange(date, date)

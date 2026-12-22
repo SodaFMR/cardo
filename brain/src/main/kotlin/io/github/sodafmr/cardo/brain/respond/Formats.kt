@@ -4,6 +4,7 @@ import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.brain.schema.Recurrence
 import io.github.sodafmr.cardo.brain.text.Fold
 import java.math.BigDecimal
+import java.math.MathContext
 import java.math.RoundingMode
 import java.text.Normalizer
 import java.time.DayOfWeek
@@ -12,6 +13,7 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.temporal.ChronoUnit
+import kotlin.math.abs
 
 /** Language-aware formatting of times, durations, numbers, lists, days and phone digits, plus speech clean-up. */
 object Formats {
@@ -33,6 +35,12 @@ object Formats {
     /** Like [atTime] but with "for" in English: "for 7:30 AM" / "a las 7:30". */
     fun forTime(time: LocalTime, lang: Lang): String = t(if (time.hour == 1) "time.for.one" else "time.for", lang, time(time, lang))
 
+    /** "7:30 AM" / "de las 7:30", to say which alarm. */
+    fun ofTime(time: LocalTime, lang: Lang): String = t(if (time.hour == 1) "time.of.one" else "time.of", lang, time(time, lang))
+
+    /** "7:30 AM" / "las 7:30". */
+    fun theTime(time: LocalTime, lang: Lang): String = t(if (time.hour == 1) "time.the.one" else "time.the", lang, time(time, lang))
+
     // ---- durations and numbers -----------------------------------------------------------------------------------
 
     /** "5 minutes", "1 hour 30 minutes" / "1 hora y 30 minutos"; seconds only when non-zero. */
@@ -52,8 +60,34 @@ object Formats {
     /** Up to four decimals, trailing zeros trimmed, no grouping, decimal comma in Spanish. */
     fun number(value: Double, lang: Lang): String {
         if (!value.isFinite()) return value.toString()
-        val plain = BigDecimal.valueOf(value).setScale(4, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString()
+        val exact = BigDecimal.valueOf(value)
+        // A small length in kilometers is not zero, but the leftovers of a subtraction are.
+        val rounded = if (abs(value) in 1e-9..5e-5) exact.round(MathContext(2)) else exact.setScale(4, RoundingMode.HALF_UP)
+        val plain = rounded.stripTrailingZeros().toPlainString()
         return if (lang == Lang.ES) plain.replace('.', ',') else plain
+    }
+
+    /** [value] to two decimals, or to two significant digits below one: enough to listen to. */
+    fun rounded(value: Double): Double {
+        if (!value.isFinite()) return value
+        val exact = BigDecimal.valueOf(value)
+        return (if (abs(value) >= 1) exact.setScale(2, RoundingMode.HALF_UP) else exact.round(MathContext(2))).toDouble()
+    }
+
+    /** [rounded], with thousands separators from five digits on: "17,098.2" / "17.098,2". */
+    fun amount(value: Double, lang: Lang): String {
+        val plain = number(rounded(value), lang)
+        val whole = plain.removePrefix("-").takeWhile { it.isDigit() }
+        if (whole.length < 5) return plain
+        val separator = if (lang == Lang.EN) "," else "."
+        return plain.replaceFirst(whole, whole.reversed().chunked(3).joinToString(separator).reversed())
+    }
+
+    /** [amount], with millions as a word: "47.4 million" / "47,4 millones de". */
+    fun big(value: Double, lang: Lang): String {
+        if (abs(value) < 1e6) return amount(value, lang)
+        val short = BigDecimal.valueOf(value).round(MathContext(3)).toDouble()
+        return t(if (abs(value) < 1e9) "number.million" else "number.billion", lang, amount(short / 1e6, lang), amount(short / 1e9, lang))
     }
 
     // ---- lists ---------------------------------------------------------------------------------------------------
@@ -84,6 +118,9 @@ object Formats {
             t("date.short.year", lang, month, date.dayOfMonth.toString(), date.year.toString())
         }
     }
+
+    /** "November 7, 1867" / "7 de noviembre de 1867". */
+    fun longDate(date: LocalDate, lang: Lang): String = t("date.short.year", lang, t("month.${date.monthValue}", lang), date.dayOfMonth.toString(), date.year.toString())
 
     /** "Wednesday, November 4" / "miércoles, 4 de noviembre". */
     fun fullDate(date: LocalDate, today: LocalDate, lang: Lang): String = t("date.full", lang, weekday(date, lang), shortDate(date, today, lang))
@@ -161,8 +198,14 @@ object Formats {
         return words.joinToString(", ")
     }
 
+    /** "ana at example dot com" / "ana arroba example punto com". */
+    fun speakEmail(address: String, lang: Lang): String =
+        listOf("@" to "speak.at", "." to "speak.dot", "-" to "speak.dash", "_" to "speak.underscore").fold(address) { text, (symbol, key) -> text.replace(symbol, " ${t(key, lang)} ") }
+
     // ---- speech --------------------------------------------------------------------------------------------------
 
+    private val ONE_DEGREE = Regex("(?<![\\d.,])1\\s*°")
+    private val NEGATIVE = Regex("(?<![\\p{L}\\p{Nd}])[-−](?=\\d)")
     private val allowedPunctuation = ".,;:!?'’-"
 
     /**
@@ -173,7 +216,9 @@ object Formats {
         val words =
             Normalizer.normalize(text, Normalizer.Form.NFC)
                 .replace(Regex("\\s*%"), " " + t("speak.percent", lang))
+                .replace(ONE_DEGREE, "1 " + t("speak.degree", lang))
                 .replace(Regex("\\s*°"), " " + t("speak.degrees", lang))
+                .replace(NEGATIVE, t("speak.minus", lang) + " ")
                 .replace("&", " " + t("speak.and", lang) + " ")
                 .replace("+", " " + t("speak.plus", lang) + " ")
                 .replace("=", " " + t("speak.equals", lang) + " ")

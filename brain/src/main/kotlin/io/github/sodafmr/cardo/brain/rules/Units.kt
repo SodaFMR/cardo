@@ -164,6 +164,76 @@ object Units {
         return null
     }
 
+    /** "singular|plural" for the answers, English then Spanish. */
+    private val spoken: Map<String, List<String>> =
+        """
+        millimeter|millimeter|millimeters|milímetro|milímetros
+        centimeter|centimeter|centimeters|centímetro|centímetros
+        meter|meter|meters|metro|metros
+        kilometer|kilometer|kilometers|kilómetro|kilómetros
+        inch|inch|inches|pulgada|pulgadas
+        foot|foot|feet|pie|pies
+        yard|yard|yards|yarda|yardas
+        mile|mile|miles|milla|millas
+        nautical_mile|nautical mile|nautical miles|milla náutica|millas náuticas
+        milligram|milligram|milligrams|miligramo|miligramos
+        gram|gram|grams|gramo|gramos
+        kilogram|kilogram|kilograms|kilo|kilos
+        tonne|metric ton|metric tons|tonelada|toneladas
+        pound|pound|pounds|libra|libras
+        ounce|ounce|ounces|onza|onzas
+        stone|stone|stone|stone|stones
+        milliliter|milliliter|milliliters|mililitro|mililitros
+        centiliter|centiliter|centiliters|centilitro|centilitros
+        liter|liter|liters|litro|litros
+        cup|cup|cups|taza|tazas
+        tablespoon|tablespoon|tablespoons|cucharada|cucharadas
+        teaspoon|teaspoon|teaspoons|cucharadita|cucharaditas
+        fluid_ounce|fluid ounce|fluid ounces|onza líquida|onzas líquidas
+        pint|pint|pints|pinta|pintas
+        quart|quart|quarts|cuarto de galón|cuartos de galón
+        gallon|gallon|gallons|galón|galones
+        celsius|degree Celsius|degrees Celsius|grado Celsius|grados Celsius
+        fahrenheit|degree Fahrenheit|degrees Fahrenheit|grado Fahrenheit|grados Fahrenheit
+        kelvin|kelvin|kelvins|kelvin|kelvins
+        meter_per_second|meter per second|meters per second|metro por segundo|metros por segundo
+        kilometer_per_hour|kilometer per hour|kilometers per hour|kilómetro por hora|kilómetros por hora
+        mile_per_hour|mile per hour|miles per hour|milla por hora|millas por hora
+        knot|knot|knots|nudo|nudos
+        foot_per_second|foot per second|feet per second|pie por segundo|pies por segundo
+        square_meter|square meter|square meters|metro cuadrado|metros cuadrados
+        square_centimeter|square centimeter|square centimeters|centímetro cuadrado|centímetros cuadrados
+        square_kilometer|square kilometer|square kilometers|kilómetro cuadrado|kilómetros cuadrados
+        hectare|hectare|hectares|hectárea|hectáreas
+        acre|acre|acres|acre|acres
+        square_foot|square foot|square feet|pie cuadrado|pies cuadrados
+        square_inch|square inch|square inches|pulgada cuadrada|pulgadas cuadradas
+        square_yard|square yard|square yards|yarda cuadrada|yardas cuadradas
+        square_mile|square mile|square miles|milla cuadrada|millas cuadradas
+        millisecond|millisecond|milliseconds|milisegundo|milisegundos
+        second|second|seconds|segundo|segundos
+        minute|minute|minutes|minuto|minutos
+        hour|hour|hours|hora|horas
+        day|day|days|día|días
+        week|week|weeks|semana|semanas
+        bit|bit|bits|bit|bits
+        byte|byte|bytes|byte|bytes
+        kilobyte|kilobyte|kilobytes|kilobyte|kilobytes
+        megabyte|megabyte|megabytes|megabyte|megabytes
+        gigabyte|gigabyte|gigabytes|gigabyte|gigabytes
+        terabyte|terabyte|terabytes|terabyte|terabytes
+        kibibyte|kibibyte|kibibytes|kibibyte|kibibytes
+        mebibyte|mebibyte|mebibytes|mebibyte|mebibytes
+        gibibyte|gibibyte|gibibytes|gibibyte|gibibytes
+        tebibyte|tebibyte|tebibytes|tebibyte|tebibytes
+        """.trimIndent().lines().associate { line -> line.substringBefore('|') to line.split('|').drop(1) }
+
+    /** "miles" / "millas": the name of [unit] (an id, or a name as the user said it) for [value] of them; [unit] itself when unknown. */
+    fun name(unit: String, value: Double, lang: Lang): String {
+        val names = spoken[unit] ?: resolve(unit, lang)?.let { spoken[it.id] } ?: return unit
+        return names[(if (lang == Lang.EN) 0 else 2) + (if (value == 1.0) 0 else 1)]
+    }
+
     /** [value] of [from] expressed in [to]; null across dimensions or when the result is not finite. */
     fun convert(value: Double, from: UnitDef, to: UnitDef): Double? {
         if (from.dimension != to.dimension || !value.isFinite()) return null

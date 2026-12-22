@@ -37,7 +37,11 @@ data object ShowAlarms : Command { override val intent = "alarm.show" }
 
 data object NextAlarm : Command { override val intent = "alarm.next" }
 
-/** [time], [date] and [label] identify the alarm (all null = the ringing one, the only one or the next one); [newTime] is for MOVE. */
+/**
+ * [time], [date] and [label] identify the alarm (all null = the ringing one, the only one or the next one); [newTime] is
+ * for MOVE. A time said without "am" or "in the evening" is read as a morning one: when no alarm matches it, try twelve
+ * hours later, and move [newTime] by the same.
+ */
 data class ControlAlarm(val action: AlarmAction, val time: LocalTime?, val date: LocalDate?, val label: String?, val newTime: LocalTime?, val all: Boolean) : Command { override val intent = "alarm.control" }
 
 data class SetTimer(val duration: Duration?, val label: String?) : Command { override val intent = "timer.set" }
@@ -69,7 +73,10 @@ data class CreateEvent(val title: String?, val start: LocalDateTime?, val durati
 
 data class QueryCalendar(val range: DateRange?, val nextOnly: Boolean, val title: String? = null, val time: LocalTime? = null) : Command { override val intent = "calendar.query" }
 
-/** [title], [date] and [time] identify the event; [newDate] and [newTime] are for MOVE. */
+/**
+ * [title], [date] and [time] identify the event; [newDate] and [newTime] are for MOVE. [title] is as spoken, so match it by
+ * its words and not whole. A [time] said without the half of the day is a guess: when nothing matches, try the other.
+ */
 data class ControlEvent(val action: EventAction, val title: String?, val date: LocalDate?, val time: LocalTime?, val newDate: LocalDate?, val newTime: LocalTime?) : Command { override val intent = "calendar.control" }
 
 /** [field] null = the whole contact. */
@@ -112,14 +119,15 @@ data class Calculate(val expression: String?) : Command { override val intent = 
 
 /**
  * [from] and [to] are unit phrases as spoken, resolved by `Units.resolve`, or currencies as spoken (or ISO 4217
- * codes), resolved by `Currencies.resolve`. Local answers (time, date, calc, convert) are executed by `:actions`
+ * codes), resolved by `Currencies.resolve`. It is about money when BOTH resolve as currencies, else about units ("pounds"
+ * is in both). Local answers (time, date, calc, convert) are executed by `:actions`
  * using `:brain` parsers.
  */
 data class ConvertUnits(val value: Double?, val from: String?, val to: String?) : Command { override val intent = "convert.units" }
 
 data class WebSearch(val query: String?) : Command { override val intent = "web.search" }
 
-/** Only [topic] goes online; [question] is for the hand-off. */
+/** Only [topic] goes online; [question] is the normalized sentence, for the hand-off. */
 data class AskFact(val topic: String?, val aspect: FactAspect, val question: String) : Command { override val intent = "knowledge.query" }
 
 /** [to] is the language as spoken. */
