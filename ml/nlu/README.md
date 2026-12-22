@@ -97,7 +97,7 @@ uv run python -m cardo_nlu.evaluate --model out/probe/e5-L3 --latency-only
 - Held-out: the report covers `data/heldout/` and the smaller `data/heldout/second/`, written after the errors of an
   earlier model on the first had been read. Compare models on both.
 - Depth: the full 12-layer encoder runs at p95 ~23-29 ms (int8, 1 thread, development machine), far over the 8 ms budget.
-  `--layers` defaults to 4, which measures p95 5.6 ms. `docs/benchmarks/nlu.md` has the figure of the model in use.
+  `--layers` defaults to 4, which measures p95 5.5 ms. `docs/benchmarks/nlu.md` has the figure of the model in use.
 - Export: `torch.onnx.export` (TorchScript exporter, opset 17, static `[1,48]`) -> `quantize_dynamic` QInt8, 7 bits per channel
   (MatMul weights and the embedding Gather; int8 embeddings save ~25 MB). onnxruntime is pinned to 1.31.1, the
   version the app uses.
