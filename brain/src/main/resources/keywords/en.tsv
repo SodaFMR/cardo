@@ -1,0 +1,376 @@
+# Cardo keyword rules, English. See KeywordUnderstanding for the format and scoring.
+# Lines are `intent<TAB>regex`, tried in order (first full match wins). `@name<TAB>regex` defines {@name}.
+# Text is normalized and accent-folded (lowercase, no punctuation except ' - % + * / and : . , between digits).
+# Named groups are slot types without "_" (phonenumber, messagebody, datetime2...).
+#
+# ---- macros ----
+# Every quantifier that can end up inside a lookbehind is bounded ({m,n}, never * + {n,}): Android's ICU regex
+# rejects unbounded lookbehinds at compile time. KeywordUnderstandingTest scans the expanded rules for this.
+@nw	(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million)
+@digit	(?:\d|zero|oh|one|two|three|four|five|six|seven|eight|nine|double|triple)
+@phone	(?:(?:\+|plus )?\d[\d .-]*\d|(?:plus )?{@digit}(?: {@digit}){2,})
+@wd	(?:mon|tues|wednes|thurs|fri|satur|sun)days?
+@month	(?:january|february|march|april|may|june|july|august|september|october|november|december)
+# Datetime spans. Every token matches exactly one way: one word per atomic group (?>...) that must end at a
+# space or the end, so a run of n date words has n+1 parses at most (no exponential backtracking).
+# Multi-word anchors ("at five", "in 20 minutes", "every day") are single-word anchors behind a bounded lookbehind.
+@dta	(?:(?:today|tomorrow|tonight|noon|midday|midnight|morning|afternoon|evening|night|daily|everyday|weekdays?|weekends?|weeks?|workdays|{@wd}|{@month}|\d+(?:[:.]\d+)?(?:am|pm|st|nd|rd|th|h)?|am|pm|o'clock|oclock)|(?<=\b(?:at|around|about|before|after|until) )(?:{@nw}|half|quarter)|(?<=\b(?:in|within) (?:a|an|half an|half a|a few|a couple of|\d{1,4}|{@nw}|{@nw} {@nw}) )(?:minutes?|hours?|days?|weeks?|seconds?|mins?|hrs?)|(?<=\b(?:every|each|all) )days?)(?![^ ])
+@dtx	(?:{@dta}|(?:{@nw}|half|quarter|first|second|third)(?![^ ]))
+@dtw	(?:{@dtx}|(?:at|on|the|this|next|every|each|in|within|of|and|to|past|a|an|from|around|about|before|after|until|all|day|few|couple)(?![^ ]))
+# A datetime span: date words, at least one anchor, ending on a non-connector word. Atomic: it takes the
+# longest such span and is never re-split, so rules with a span on each side of a free slot stay quadratic.
+@when	(?:for )?(?>(?=(?:(?>{@dtw}) )*(?>{@dta}))(?:(?>{@dtw}) )*(?>{@dtx}))
+@dur	(?:(?:\S+ ){0,3}?(?:hours?|minutes?|mins?|hrs?)(?: and (?:a )?(?:half|quarter))?)
+@speaker	(?: (?:on|with|using) (?:the )?(?:speaker|speakerphone|loudspeaker|speaker phone))
+#
+# ---- dialog words and chitchat (anchored: they never match inside other text) ----
+cardo.yes	^(?:yes|yeah|yea|yep|yup|sure|ok|okay|okey|ok then|correct|right|that's right|thats right|exactly|do it|go ahead|confirm|confirmed|absolutely|of course|sure thing|send it|alright|all right|sounds good|affirmative|definitely|perfect)$
+cardo.no	^(?:no|nope|nah|no way|don't|dont|do not|negative|not now|no thanks|no thank you|wrong|that's wrong|incorrect|don't do it|don't send it|not really|absolutely not|of course not)$
+cardo.cancel	^(?:cancel|cancel that|cancel it|never mind|nevermind|forget it|forget that|forget about it|nothing|abort|quit|exit|that's all|thats all|dismiss|go away|leave it|undo|undo that|undo it|take that back|scratch that)$
+cardo.repeat	^(?:repeat|repeat that|repeat it|say that again|say it again|what did you say|come again|pardon|pardon me|sorry what|what was that|one more time|again|i didn't hear that|i didn't catch that|i didnt catch that|excuse me|huh)$
+cardo.help	^(?:help|help me|what can you do|what else can you do|what do you do|how do you work|how does this work|what can i say|what can i ask|what can i ask you|what are your commands|show me the commands|i need help|what are you able to do)$
+cardo.settings	(?:change|switch|set)(?: the| your| my| cardo's)? language(?: (?:to|from) .+)?
+cardo.settings	(?:speak|talk|switch|change)(?: to me)?(?: (?:in|to))? (?:english|spanish)
+cardo.settings	(?:i want to )?(?:teach you|learn|record|relearn|retrain|train|update|set up)(?: you)? my voice(?: again)?|(?:delete|forget|remove|erase) my voice(?: ?print)?|only (?:listen|respond|answer) to (?:me|my voice)|recogni[sz]e my voice
+cardo.settings	change (?:the |your )?wake (?:word|phrase)
+cardo.settings	(?:stop|start) (?:going|answering|searching|looking things up) online|(?:go|stay|work) offline|turn (?:on|off) online answers|(?:stop using|use|don't use) the internet
+cardo.settings	(?:open |show |go to )?(?:your|cardo|cardo's) (?:settings|options|preferences)
+chitchat.joke	(?:(?:tell|give) (?:me|us) |do you (?:know|have) |say |got )?(?:a |an |any |another |one more |some )?(?:good |funny |new )?jokes?(?: please)?|(?:tell me|say) (?:something funny|another one)|make me laugh|i want to hear a joke|do you know any good ones
+chitchat.random	(?:flip|toss|throw) (?:a |the )?coin(?: for me)?|heads or tails
+chitchat.random	(?:roll|throw|cast) (?:a |an |the |some |two )?(?:(?:\d+|{@nw}|{@nw} {@nw}) sided )?(?:dice|die)(?: for me)?
+chitchat.random	(?:(?:pick|choose|give me|tell me|think of|generate) )?(?:a )?(?:random )?number(?: (?:between|from) (?:\d+|{@nw}) (?:and|to) (?:\d+|{@nw}(?: {@nw}){0,2})| (?:up to|under|below) (?:\d+|{@nw}(?: {@nw}){0,2}))?
+chitchat.greeting	^(?:hi|hello|hey|hey there|hi there|hello there|good morning|good afternoon|good evening|howdy|yo|what's up|whats up|how are you|how are you doing|how's it going|hows it going|greetings)(?: cardo)?$
+chitchat.thanks	^(?:thanks|thank you|thanks a lot|thank you so much|thank you very much|thanks so much|cheers|much appreciated|thx|great thanks|perfect thanks|awesome thanks|cool thanks|ok thanks|okay thanks)(?: cardo)?$
+chitchat.identity	^(?:who are you|what's your name|whats your name|what is your name|what are you|who made you|who created you|who built you|are you a robot|are you siri|are you human|are you an ai|introduce yourself|tell me about yourself|what should i call you|how old are you|where are you from|are you there)$
+#
+# ---- calls ----
+call.control	(?:answer|pick up|accept|take|get)(?: up)?(?: the| this| that| my)? (?:phone|call)|pick up|pick it up
+call.control	(?:reject|decline|ignore|refuse)(?: the| this| that| it)?(?: call)?|(?:don't|dont|do not) (?:answer|pick up|pick it up)(?: it| the phone| the call)?|send (?:it|them|the call|this call) to voicemail
+call.control	hang up(?: the phone| the call| on (?:him|her|them))?|end (?:the |this |my )?call
+call.last	(?:redial|redial the last number|call (?:the )?last number(?: again)?|call (?:that number |them |him |her |it )?again|call (?:them |him |her )?back|call back (?:the )?last (?:number|caller|call)|return (?:the |my |that )?(?:last )?(?:missed )?call|call (?:the )?last (?:person|one) (?:who|that) called(?: me)?|call whoever (?:just )?called(?: me)?|call the last caller)
+call.history	(?:(?:show|open|check|read|list|see)(?: me)? )?(?:my |the )?(?:recent |missed |last |latest )?calls(?: list)?
+call.history	(?:(?:show|open|check)(?: me)? )?(?:my |the )?call (?:log|history|list)
+call.history	who (?:just )?called(?: me)?(?: today| recently)?|did (?:anyone|anybody|someone) call(?: me)?|(?:do i have|have i got|any) (?:any )?missed calls|i missed a call
+call.history	(?:did|has|when did) (?<contact>.+?) (?:last )?(?:call|called|phone|phoned|ring)(?: me)?(?: back| today| yesterday| recently| last)?
+call.history	(?:(?:show|check|any|do i have any)(?: me)? )?(?:my |the |any )?(?:recent |missed |last |latest )?calls from (?<contact>.+)
+call.number	(?:call|dial|phone|ring)(?: the number| number)? (?<phonenumber>{@phone}){@speaker}?
+call.contact	(?:call|video call|phone|ring) (?<contact>.+?) (?:on|with|via|using|through|over) (?<messagingapp>whatsapp|telegram|signal)
+call.contact	(?<messagingapp>whatsapp|telegram|signal) (?:video )?call (?:to |with )?(?<contact>.+)
+call.contact	(?:call|phone|ring|dial|video call) (?<contact>.+?)(?: (?:on|at) (?:(?:his|her|their|the|my) )?(?<numberlabel>mobile|cell|cellphone|home|work|office|landline)(?: number| phone)?)?(?: back)?{@speaker}?
+call.contact	(?:give|make) (?:a )?(?:phone )?call to (?<contact>.+?){@speaker}?
+call.contact	give (?<contact>.+?) a (?:call|ring)
+#
+# ---- email and messages ----
+email.compose	(?:send|write|compose|draft|create)(?: an?| a new| new)? (?:e-?mail|mail)(?: to (?<contact>.+?))?(?: (?:about|regarding|with the subject|with subject|subject) (?<emailsubject>.+?))?(?: (?:saying|that says) (?<messagebody>.+))?
+email.compose	e-?mail (?<contact>.+?)(?: (?:about|regarding) (?<emailsubject>.+?))?(?: (?:saying|that says) (?<messagebody>.+))?
+message.read	(?:read|check|show|open)(?: me)?(?: my| the| all| all my)?(?: new| latest| last| recent| unread| incoming)?(?: (?<messagingapp>whatsapp|telegram|signal|sms|text))? (?:messages?|texts|chats|sms)(?: (?:from|by) (?<contact>.+))?
+message.read	(?:do i have|have i got|did i get|any) (?:any )?(?:new |unread )?(?:(?<messagingapp>whatsapp|telegram|signal|sms|text) )?(?:messages?|texts)(?: (?:from|by) (?<contact>.+))?
+message.read	(?:(?:read|check|show|open|do i have|have i got|did i get|any)(?: me)? )?(?:my |the |any )?(?:all )?(?:new |latest |last |recent |unread )?(?<messagingapp>e-?mails?|mails?|inbox)(?: from (?<contact>.+))?
+message.read	what did (?<contact>.+?) (?:say|send|text|write)(?: me)?
+message.read	(?:read|check) (?:my |the )?(?<messagingapp>whatsapp|telegram|signal|sms)
+message.reply	(?:reply|respond|answer|write back|text back)(?: to (?:him|her|them|that|it|this|the message|the last message|that message))?(?: (?:with|saying|that))?(?: (?<messagebody>.+))?
+message.send	(?:send|write)(?: an?)?(?: whatsapp| telegram| signal| sms| text)?(?: message)? to (?<phonenumber>{@phone})(?: (?:saying|that says|that) (?<messagebody>.+))?
+message.send	(?:send|write)(?: an?)?(?: whatsapp| telegram| signal| sms| text)?(?: message)? to (?<contact>.+?) (?:saying|that says|that reads|telling (?:him|her|them)|that) (?<messagebody>.+)
+message.send	(?:send|write)(?: an?)?(?: whatsapp| telegram| signal| sms| text)?(?: message)? to (?<contact>.+)
+message.send	(?:text|message|sms|whatsapp|telegram) (?<phonenumber>{@phone})(?: (?:saying|that))?(?: (?<messagebody>.+))?
+message.send	(?:text|message|sms|whatsapp|telegram) (?<contact>.+?) (?:saying|that says|that) (?<messagebody>.+)
+message.send	(?:text|message|sms|whatsapp|telegram) (?<contact>.+?) (?<messagebody>.+)
+message.send	(?:text|message|sms|whatsapp|telegram) (?<contact>.+)
+message.send	tell (?!me )(?<contact>.+?) that (?<messagebody>.+)
+message.send	(?:send|shoot) (?!(?:an?|the|new) )(?<contact>.+?) (?:a |an )?(?:text|message|whatsapp)(?: (?:saying|that says) (?<messagebody>.+))?
+message.send	(?:send|write)(?: an?| the)? (?:new )?(?:whatsapp |telegram |signal )?(?:message|text|sms|whatsapp)
+#
+# ---- alarms, timers, stopwatch ----
+alarm.next	(?:when|what time) is (?:my |the )?next alarm(?: set for)?|(?:when's|whens) (?:my |the )?next alarm|(?:my |the )?next alarm|what time is my alarm(?: set for)?|when (?:does|will) my (?:next )?alarm (?:go off|ring)|(?:what's|whats|what is) my next alarm
+# A day or a time that names an alarm or an event ("7 am", "tomorrow", "friday at 5"), short and without connectors.
+@which	(?:(?:(?:on|at|for|from|this|next) ){0,2}(?:today|tomorrow|tonight|{@wd}|\d+(?:[:.]\d+)?(?:am|pm)?(?: (?:am|pm|o'clock))?|{@nw} (?:am|pm|o'clock))(?:'s)?(?: (?:morning|afternoon|evening|night))?(?: at (?:\d+(?:[:.]\d+)?(?:am|pm)?(?: (?:am|pm|o'clock))?|{@nw}(?: (?:am|pm|o'clock))?))?)
+@averb	(?:cancel|delete|remove|clear|erase|get rid of|turn off|turn on|switch off|switch on|shut off|disable|enable|activate|deactivate|stop|silence|snooze)
+@thealarm	(?: all(?: of)?)?(?: the| my| that| this)?
+alarm.control	{@averb}{@thealarm}(?: (?<datetime>{@which}))? alarms?(?: (?<datetime2>{@which}))?(?: (?:called|named|labeled|labelled) (?<label>.+))?
+alarm.control	(?:turn|switch){@thealarm}(?: (?<datetime>{@which}))? alarms?(?: (?<datetime2>{@which}))? (?:on|off)|alarms? (?:off|on)
+alarm.control	{@averb}(?: the| my) (?!(?:new|next)\b)(?<label>.+?) alarm
+alarm.control	(?:turn|switch)(?: the| my) (?<label>.+?) alarm (?:on|off)
+@amove	(?:move|change|reschedule|push|shift|switch|bring)
+alarm.control	{@amove}(?: the| my)? alarm from (?<datetime>\S+(?: (?:am|pm|o'clock))?) to (?<newdatetime>.+)
+alarm.control	{@amove}(?: the| my)?(?: (?<datetime>{@which}))? alarm(?: (?<datetime2>{@which}))?(?: back| forward)? (?:to|for|until|till) (?<newdatetime>.+)
+alarm.control	{@amove}(?: the| my) (?<label>.+?) alarm(?: back| forward)? (?:to|for|until|till) (?<newdatetime>.+)
+alarm.control	{@amove}(?: the| my)?(?: (?<datetime>{@which}))? alarm(?: (?<datetime2>{@which}))?
+alarm.control	snooze(?: it| that| for .+)?|(?:(?:give|let) me )?(?:just )?(?:a few|a couple|{@nw}|\d+) more minutes|let me sleep(?: in)?(?: a (?:bit|little)(?: longer| more)?| more| longer)?
+alarm.show	(?:show|list|see|check|open|view|display)(?: me)?(?: all)?(?: my| the| all my)? alarms|what alarms (?:do i have|are set|have i set)|(?:what are )?my alarms|which alarms are (?:on|set)|do i have any alarms(?: set)?|alarms
+alarm.set	(?:set|create|make|add|put|schedule)(?: me)?(?: an?| the| my)?(?: new)? alarm(?: clock)?(?: (?!volume\b|sound\b|tone\b)(?<datetime>.+?))?(?: (?:called|named|labeled|labelled) (?<label>.+))?
+alarm.set	(?:set|create|make|add)(?: me)? (?:an?|the|my) (?<datetime>.+?) alarm(?: (?:called|named|labeled|labelled) (?<label>.+))?
+alarm.set	wake me(?: up)?(?: (?<datetime>.+))?
+alarm.set	alarm (?!(?:on|off)$)(?:for |at )?(?<datetime>.+?)(?: (?:called|named|labeled|labelled) (?<label>.+))?
+# A length of time: "5 minutes", "an hour and a half", "one minute thirty".
+@span	(?:(?:\S+ ){1,3}?(?:hours?|minutes?|mins?|seconds?|secs?)(?: and (?:a )?(?:half|quarter)| (?:and )?\S+ (?:minutes?|mins?|seconds?|secs?))?)
+@tverb	(?:cancel|delete|remove|stop|end|clear|kill|turn off|pause|resume|continue|unpause|restart|hold)
+@thetimer	(?: all(?: of)?)?(?: the| my| that| this)?
+@size	(?:(?:\d+|{@nw}|{@nw} {@nw}|half|an?)[ -](?:hours?|minutes?|mins?|seconds?|hour and a half))
+timer.control	{@tverb}{@thetimer}(?: (?<duration>{@size}))? timers?(?: for (?<duration2>{@span}))?
+timer.control	{@tverb}{@thetimer} timer (?:called|named|for)(?: the)? (?<label>.+)
+timer.control	{@tverb}(?: the| my) (?<label>.+?) timer
+timer.control	(?:add|put) (?:another )?(?<duration>{@span})(?: more)? (?:to|on|onto|in)(?: the| my)?(?: (?<label>.+?))? timer
+timer.control	(?:give|add) (?:me )?(?<duration>{@span}) more on(?: the| my)?(?: (?<label>.+?))? timer
+timer.control	extend(?: the| my)?(?: (?<label>.+?))? timer (?:by|for) (?<duration>{@span})
+timer.control	(?:add|put)(?: some)?(?: more)? time (?:to|on)(?: the| my)?(?: (?<label>.+?))? timer
+timer.control	(?:change|reset|adjust)(?: the| my)?(?: (?<label>.+?))? timer to (?<duration>.+)
+timer.show	how (?:much time|much longer|long|many minutes) (?:is |are |do i have )?(?:left )?(?:left |remaining |is )?(?:on|for)(?: the| my)? (?:(?<duration>{@size})|(?!(?:the|my)\b)(?<label>.+?)) timer
+timer.show	(?:how's|hows|how is|check|show me)(?: the| my) (?:(?<duration>{@size})|(?<label>.+?)) timer(?: doing| going)?
+timer.show	(?:show|check|see|view|display)(?: me)?(?: my| the| all| all my)? timers?|timers|what timers (?:do i have|are running)|(?:is there|are there|do i have) (?:a |any )?timers?(?: running| set)?
+timer.show	how much time (?:is |do i have )?left(?: on (?:my |the )?timer)?|how much longer(?: (?:is )?(?:left )?on (?:my |the )?timer)?|how long (?:is )?left on (?:my |the )?timer|(?:how's|hows|how is) (?:my |the )?timer(?: doing| going)?|time left(?: on (?:my |the )?timer)?
+@tlabel	(?!(?:a|an|the|my|me|new|quick|for|another|hours?|minutes?|seconds?|half|\d+|{@nw})\b)(?<label>[a-z]+(?: (?!timer\b)[a-z]+)?)
+timer.set	(?:set|start|create|make|put)(?: me)?(?: an?| the| my)?(?: new)? {@tlabel} timer(?: for (?<duration>{@span}))?
+timer.set	(?:set|start|create|make|put|add)(?: me)?(?: an?| the| my)?(?: new)? timer for (?:the|my) (?!(?:next|last|first|\d)\b)(?<label>(?:(?!minutes?\b|hours?\b|seconds?\b)\S+ ?){1,4})
+timer.set	(?:set|start|create|make|put|add)(?: me)?(?: an?| the| my)?(?: new)? timer(?: (?:for|of|to))?(?: (?<duration>.+?))?(?: (?:called|named|labeled|labelled|for(?: the)?) (?<label>.+))?
+timer.set	(?:set|start|create|make|put)(?: me)?(?: an?| the)? (?<duration>.+?) timer(?: (?:called|named|for(?: the)?) (?<label>.+))?
+timer.set	timer (?:for |of )?(?<duration>.+?)(?: (?:called|named|for(?: the)?) (?<label>.+))?
+timer.set	(?<duration>(?:\d+|an?|half an?|{@nw})(?: \S+){1,4}?) timer
+timer.set	count ?down (?:from |for )?(?<duration>.+)
+stopwatch.stop	(?:stop|pause|end|halt|finish) (?:the |my )?stopwatch|stop timing(?: me)?|stopwatch stop
+stopwatch.start	(?:start|begin|run|launch|open|resume) (?:a |the |my )?(?:new )?stopwatch|start timing(?: me)?|time me|stopwatch(?: start)?
+#
+# ---- reminders and notes ----
+@remind	(?:remind me|set a reminder|create a reminder|add a reminder|make a reminder|new reminder|set me a reminder|add reminder|don't let me forget|dont let me forget)
+# Moments that are a place or the car instead of a time.
+@trig	(?:i(?:'m| am)?(?: (?:get|got|arrive|come|reach|leave|go|get back|come back|finish|step|walk))?(?: (?:to|at|in|into|out of|off|from|out))?(?: the| my)? (?:home|house|place|work|office|car))
+reminder.create	{@remind} (?:when|once|as soon as|next time) (?<trigger>{@trig}) (?:to |about |that )?(?<task>.+)
+reminder.create	(?:when|once|as soon as) (?<trigger>{@trig}) {@remind} (?:to |about |that )?(?<task>.+)
+reminder.create	{@remind} (?:to |about |that )?(?<task>.+?) (?:when|once|as soon as|next time) (?<trigger>{@trig})
+reminder.create	(?:add|put) (?<task>.+?) (?:to|on|onto|in) (?:the |my |our )?(?<listname>\S+(?: \S+){0,2}?) list
+reminder.create	add (?:to|on) (?:the |my |our )?(?<listname>\S+(?: \S+){0,2}?) list (?<task>.+)
+reminder.list	(?:what's|whats|what is|what do i have|what have i got)(?: left)? on (?:the |my |our )?(?<listname>\S+(?: \S+){0,2}?) list
+reminder.list	(?:show|read|open|check|see)(?: me)?(?: out)? (?:the |my |our )?(?<listname>(?!(?:call|contact|alarm|contacts)\b)\S+(?: \S+){0,2}?) list
+reminder.cancel	(?:remove|delete|take|cross|tick|check|clear|cancel) (?:the |my )?(?<task>.+?) (?:from|off|off of) (?:the |my |our )?(?<listname>\S+(?: \S+){0,2}?) list
+reminder.cancel	mark (?:the |my )?(?:reminder )?(?:to |about )?(?<task>.+?)(?: reminder)? (?:as )?(?:done|complete|completed|finished)
+reminder.cancel	(?:complete|finish|tick off|check off|cross off) (?:the |my )?(?:reminder )?(?:to |about )?(?<task>.+?)(?: reminder)?
+reminder.list	(?:show|list|read|check|see|view|display|tell)(?: me)?(?: all)?(?: my| the| all my)? reminders(?: (?<datetime>{@when}))?
+reminder.list	what (?:reminders do i have|are my reminders)(?: (?<datetime>{@when}))?
+reminder.list	(?:do i have|have i got) any reminders(?: (?<datetime>{@when}))?
+reminder.list	(?:my )?reminders(?: (?<datetime>{@when}))?
+reminder.cancel	(?:cancel|delete|remove|clear|dismiss)(?: the| my| that| this)?(?: (?<datetime>{@which}))? reminder(?: (?:to|about|for|called) (?<task>.+?)(?: (?<datetime2>{@when}))?)?
+reminder.cancel	(?:cancel|delete|remove|clear|dismiss)(?: the| my)? (?<task>.+?) reminder
+reminder.create	{@remind} (?<datetime>{@when})
+reminder.create	{@remind} (?<datetime>{@when}) (?:to |about |that )?(?<task>.+?) (?<datetime2>{@when})
+reminder.create	{@remind} (?<datetime>{@when}) (?:to|about|that) (?<task>.+)
+reminder.create	{@remind} (?:to |about |that |of )?(?<task>.+?) (?<datetime>{@when})
+reminder.create	{@remind} (?:to |about |that |of )?(?<task>.+)
+reminder.create	{@remind}
+#
+# ---- calendar ----
+@evnoun	(?:meeting|appointment|event)
+@evwith	(?:(?:meeting|appointment|lunch|dinner|breakfast|coffee|drinks|call|date|event|class) with .+?)
+@evdrop	(?:cancel|delete|remove|clear)
+calendar.control	{@evdrop}(?: the| my| that)? (?<eventtitle>{@evwith})(?: (?<datetime>{@which}))?(?: (?:from|on) (?:my |the )?(?:calendar|schedule|agenda))?
+calendar.control	{@evdrop}(?: the| my| that)? (?<eventtitle>lunch|dinner|breakfast|coffee|drinks|class|flight|interview|exam)(?: (?<datetime>{@which}))?
+calendar.control	{@evdrop}(?: the| my| that)? (?<datetime>{@which}) {@evnoun}
+calendar.control	{@evdrop}(?: the| my| that)? (?:next )?{@evnoun}(?: (?<datetime>{@which}))?
+calendar.control	{@evdrop}(?: the| my)?(?: (?<datetime>{@which}))? (?<eventtitle>.+?) {@evnoun}(?: (?<datetime2>{@which}))?(?: (?:from|on) (?:my |the )?(?:calendar|schedule|agenda))?
+calendar.control	{@evdrop}(?: the| my)? (?<eventtitle>.+?)(?: (?<datetime>{@which}))? (?:from|on|in|off) (?:my |the )?(?:calendar|schedule|agenda)(?: (?<datetime2>{@which}))?
+@evmove	(?:move|reschedule|push|postpone|change|shift|bring)
+calendar.control	{@evmove}(?: the| my| that)? (?<eventtitle>{@evwith})(?: (?<datetime>{@which}))?(?: back| forward)? (?:to|until|till|for) (?<newdatetime>.+)
+calendar.control	{@evmove}(?: the| my| that)? (?<datetime>{@which}) {@evnoun}(?: back| forward)? (?:to|until|till|for) (?<newdatetime>.+)
+calendar.control	{@evmove}(?: the| my| that)? {@evnoun}(?: (?<datetime>{@which}))?(?: back| forward)? (?:to|until|till|for) (?<newdatetime>.+)
+calendar.control	{@evmove}(?: the| my)?(?: (?<datetime>{@which}))? (?<eventtitle>.+?) {@evnoun}(?: (?<datetime2>{@which}))?(?: back| forward)? (?:to|until|till|for) (?<newdatetime>.+)
+calendar.control	{@evmove}(?: the| my| that)? {@evnoun}(?: (?<datetime>{@which}))?
+calendar.control	{@evmove}(?: the| my)?(?: (?<datetime>{@which}))? (?<eventtitle>.+?) {@evnoun}(?: (?<datetime2>{@which}))?
+calendar.query	(?:when's|whens|when is|what time is|what time's) (?:my |the )?(?!next\b)(?:(?<eventtitle>{@evwith})|(?<eventtitle2>.+?) {@evnoun})(?: (?<datetime>{@when}))?
+calendar.query	(?:when's|whens|when is|what time is|what time's) my (?!next\b)(?<eventtitle>lunch|dinner|breakfast|class|flight|train|interview|exam)(?: (?<datetime>{@when}))?
+calendar.query	(?:what's|whats|what is) (?:on )?(?:my |the )?(?:calendar|schedule|agenda)(?: (?<datetime>{@when}))?
+calendar.query	what do i have(?: on (?:my )?(?:calendar|schedule|agenda))?(?: (?<datetime>{@when}))?
+calendar.query	(?:show|open|check|read|see)(?: me)? (?:my |the )?(?:calendar|schedule|agenda|events|appointments|meetings)(?: (?<datetime>{@when}))?
+calendar.query	(?:what's|whats|what is|when is|when's|whens) my next (?:meeting|appointment|event)
+calendar.query	(?:how long|how much time)(?: is left| do i have| is it)?(?: left)? (?:until|till|before|to) my next (?:meeting|appointment|event)|who(?:'s| is| am i (?:meeting|seeing)) (?:my )?next(?: (?:meeting|appointment)(?: with)?)?
+calendar.query	(?:do i have|have i got|are there) (?:any )?(?:meetings|events|appointments|plans)(?: (?<datetime>{@when}))?
+calendar.query	am i (?:free|busy)(?: (?<datetime>{@when}))?
+calendar.query	(?:my )?(?:calendar|schedule|agenda)(?: (?<datetime>{@when}))?
+calendar.query	(?:my )?next (?:meeting|appointment|event)
+@evtail	(?: (?<datetime>{@when}))?(?: for (?<duration>{@dur}))?(?: (?:at|in) (?<location>.+))?
+calendar.create	(?:create|add|make|schedule|set up|new|put|book)(?: an?| the| new)? (?:calendar )?(?:event|entry) (?:called |named |titled |for |about )?(?<eventtitle>.+?){@evtail}
+calendar.create	(?:add|put|schedule) (?<eventtitle>.+?) (?<datetime>{@when}) (?:to|on|in|into) (?:my |the )?calendar
+calendar.create	(?:add|put|schedule) (?<eventtitle>.+?) (?:to|on|in|into) (?:my |the )?calendar{@evtail}
+calendar.create	(?:schedule|set up|book|arrange|plan)(?: an?| the)? (?<eventtitle>.+?){@evtail}
+calendar.create	(?:add|create|make|new)(?: an?)? (?<eventtitle>(?:\S+ )?(?:meeting|appointment)(?: with .+?)?){@evtail}
+#
+# ---- notes ----
+note.show	(?:find|search|look for|show|read|open|get)(?: for| me| through| in)?(?: the| my| a| that)? notes? (?:about|on|for|with|that says?|mentioning|called|from) (?<searchquery>.+)
+note.show	what did i (?:note|write|jot)(?: down)? about (?<searchquery>.+)|do i have (?:a |any )notes? (?:about|on) (?<searchquery2>.+)
+note.show	(?:show|read|open|list|see|view|display|check)(?: me)?(?: all)?(?: my| the| all my)? notes|what are my notes|what notes do i have|my notes|notes
+note.create	note to self(?: (?<notetext>.+))?
+note.create	(?:take|make|create|write|add|new|save|start)(?: an?| a new)? note(?: (?:that|saying|to say))?(?: (?<notetext>.+))?
+note.create	(?:note|jot|write) (?:down )?(?:that )?(?<notetext>.+)
+#
+# ---- camera ----
+camera.open	(?:open|launch|start|use)(?: the| my)? (?:(?<cameramode>front|selfie|video|photo|back|rear) )?camera(?: (?:in|for) (?<cameramode2>selfie|video|photo|portrait) mode)?(?: app)?
+camera.open	(?:take|snap|shoot|grab)(?: me)? (?:an? |the )?(?<cameramode>selfie|photo|picture|pic|video)(?: of me)?
+camera.open	(?:record|film|shoot|capture)(?: an?)? (?<cameramode>video)
+camera.open	camera|(?<cameramode>selfie) mode|(?<cameramode2>selfie) camera
+#
+# ---- device ----
+@dnd	(?:do not disturb mode|do not disturb|don't disturb|dont disturb|dnd|focus mode)
+device.dnd	(?:turn|switch|put)(?: the)? (?<onoff>on|off) {@dnd}(?: mode)?(?: for (?<duration>.+)| (?:until|till) (?<datetime>.+))?
+device.dnd	(?:turn|switch|put)(?: the)? {@dnd}(?: mode)? (?<onoff>on|off)(?: for (?<duration>.+)| (?:until|till) (?<datetime>.+))?
+device.dnd	(?<onoff>enable|disable|activate|deactivate|start|stop|end)(?: the)? {@dnd}(?: mode)?(?: for (?<duration>.+)| (?:until|till) (?<datetime>.+))?
+device.dnd	(?:go into|put me (?:on|in)|set) {@dnd}(?: mode)?(?: for (?<duration>.+)| (?:until|till) (?<datetime>.+))?
+device.dnd	(?:don't|dont|do not) disturb me(?: for (?<duration>.+)| (?:until|till) (?<datetime>.+))?
+device.dnd	{@dnd}(?: mode)?(?: (?<onoff>on|off))?(?: for (?<duration>.+)| (?:until|till) (?<datetime>.+))?
+@flash	(?:flashlight|flash light|torch|flash|light)
+device.flashlight	(?:turn|switch|put)(?: the)? (?<onoff>on|off)(?: the| my)? {@flash}
+device.flashlight	(?:turn|switch|put)(?: the| my)? {@flash} (?<onoff>on|off)
+device.flashlight	(?<onoff>enable|disable|activate|deactivate|start|stop|kill)(?: the| my)? (?:flashlight|torch)
+device.flashlight	(?:toggle )?(?:the |my )?(?:flashlight|torch)(?: (?<onoff>on|off))?
+device.flashlight	i need (?:some |a )?(?:light|flashlight|torch)|lights? (?<onoff>on|off)
+@ringer	(?<ringermode>silent|silence|vibrate|vibration|normal|sound|ring|loud|mute|muted)
+device.ringer	(?:put|set|switch|turn|change)(?: the| my)?(?: phone| ringer| it)? (?:on|to|in|into) {@ringer}(?: mode)?
+device.ringer	(?:silence|mute) (?:the |my )?(?:phone|ringer|ringtone|calls)
+device.ringer	(?:switch to |go |go to |turn on )?{@ringer} mode(?: on)?
+device.ringer	(?:make|set) (?:the |my )?phone (?<ringermode>silent|vibrate|ring|loud)
+device.ringer	(?<ringermode>vibrate|vibration) only
+@stream	(?:(?<volumestream>media|music|ring|ringer|ringtone|alarm|alarms|call|calls|in-call) )
+device.volume	(?:turn|crank|bring|put|set|change|adjust)(?: the)? {@stream}?volume (?:up |down )?(?:to|at) (?<level>.+)
+device.volume	(?:turn|crank|bring|put)(?: the)? {@stream}?volume (?:up|down|all the way up|all the way down)
+device.volume	(?:turn|crank|bring)(?: it| the music| the sound| the audio| this| that)? (?:up|down)(?: the {@stream}?volume)?(?: (?:to|at) (?<level>.+))?
+device.volume	(?:increase|decrease|raise|lower|reduce|boost|max out)(?: the)? {@stream}?volume(?: (?:to|by) (?<level>.+))?
+device.volume	(?:mute|unmute)(?: the)?(?: {@stream}?volume| sound| audio| media| music)?
+device.volume	(?:make it |make the music |make the sound )?(?:louder|quieter|softer)
+device.volume	(?:max|maximum|full) volume
+device.volume	{@stream}?volume (?:up|down|max|maximum|all the way up)
+device.volume	{@stream}?volume (?:to |at )?(?<level>\d+ ?%|\d+ percent|\d+|{@nw}(?: {@nw})?(?: percent)?|half|max|maximum)
+@bright	(?:screen )?brightness
+device.brightness	(?:turn|set|put|change|adjust|bring)(?: the)? {@bright} (?:up |down )?(?:to|at) (?<level>.+)
+device.brightness	(?:turn|bring|put)(?: the)? {@bright} (?:up|down|all the way up|all the way down)
+device.brightness	(?:turn|bring) (?:up|down)(?: the)? {@bright}(?: (?:to|at) (?<level>.+))?
+device.brightness	(?:increase|decrease|raise|lower|reduce|boost|dim|max out|maximize|minimize)(?: the)?(?: screen's| screen)? brightness(?: (?:to|by) (?<level>.+))?
+device.brightness	(?:make|turn|set)(?: the| my)? (?:screen|display|phone) (?:brighter|darker|dimmer|lighter)
+device.brightness	(?:dim|brighten)(?: the| my)? (?:screen|display)
+device.brightness	(?:max|maximum|full|minimum|min|lowest) brightness
+device.brightness	{@bright} (?:up|down|max|maximum|min|minimum)
+device.brightness	{@bright} (?:to |at )?(?<level>\d+ ?%|\d+ percent|\d+|{@nw}(?: {@nw})?(?: percent)?|half|max|maximum|min|minimum)
+@setting	(?<setting>wi-?fi hotspot|mobile hotspot|personal hotspot|hotspot|tethering|wi-?fi|wi fi|wireless|bluetooth|mobile data|cellular data|data|airplane mode|aeroplane mode|flight mode|dark mode|dark theme|night mode|battery saver mode|battery saver|power saving mode|power saving|low power mode|location services|location|gps|nfc)
+device.panel	(?:turn|switch)(?: the| my)? (?<onoff>on|off)(?: the| my)? {@setting}
+device.panel	(?:turn|switch)(?: the| my)? {@setting} (?<onoff>on|off)
+device.panel	(?<onoff>enable|disable|activate|deactivate|connect to|disconnect from|connect|disconnect)(?: the| my)? {@setting}
+device.panel	(?:open|show|go to|show me)(?: the| my)? {@setting} (?:settings|options|panel|menu)
+device.panel	(?:open|show|go to|show me)(?: the)? (?:settings|options) (?:for|of) {@setting}
+device.panel	{@setting}(?: (?:settings|options|panel))?(?: (?<onoff>on|off))?
+device.battery	(?:what's|whats|what is|check|show(?: me)?|tell me)(?: my| the)? battery(?: level| percentage| life| status| charge)?
+device.battery	how much (?:battery|charge|power)(?: do i have| is left| have i got| left| remaining)?(?: left)?
+device.battery	(?:how's|hows|how is)(?: my| the)? battery(?: doing| life)?
+device.battery	(?:my |the )?battery(?: level| percentage| life| status)?
+device.battery	is my (?:phone|battery) (?:charged|low|dying)
+#
+# ---- media ----
+media.now	(?:what's|whats|what is) (?:playing|this song|this track|that song|this|on)(?: called| right now| now| by)?|(?:what|which) (?:song|track|music) (?:is|are) (?:this|that|playing|on|we listening to)(?: right now| now)?|what am i listening to|who (?:sings|is singing|plays|is) this(?: song)?|who's (?:this by|singing|singing this|this)|(?:what's |what is |tell me )?the (?:name|title) of (?:this|the|that) (?:song|track)
+media.control	(?<mediaaction>rewind|fast forward|skip ahead|skip forward|jump ahead|jump forward|go forward|forward|skip back|jump back|go back|skip|back)(?: by| the song| it| the music)?(?: by)? (?<duration>{@span})
+media.control	(?<mediaaction>rewind|fast forward|skip ahead|skip forward|skip back|jump back)(?: the song| it| this| a bit| a little)?
+media.control	(?<mediaaction>pause|resume|stop|unpause|continue)(?: the| my| this)?(?: music| song| track| playback| video| podcast| audio| playing| it| episode)?
+media.control	(?<mediaaction>skip|next)(?: this| the)?(?: song| track| one| episode)?
+media.control	(?:play|go to)(?: the)? (?<mediaaction>next|previous|last) (?:song|track|one|episode)
+media.control	(?:go )?(?<mediaaction>back)(?: (?:a|one) (?:song|track))?
+media.control	(?<mediaaction>previous)(?: song| track)?
+media.control	(?<mediaaction>play|keep playing|start playing|resume playing)(?: the)?(?: music| song| it)?
+@mapp	(?<appname>spotify|youtube music|youtube|apple music|deezer|soundcloud|amazon music|tidal|pandora|audible|pocket casts|podcasts)
+media.play	(?:play|put on|start playing|queue|shuffle)(?: me)? (?<mediaquery>.+?)(?: (?:on|in|from|using) {@mapp})?
+media.play	(?:i want to|i'd like to|let me|let's) (?:hear|listen to) (?<mediaquery>.+?)(?: (?:on|in) {@mapp})?
+media.play	listen to (?<mediaquery>.+?)(?: (?:on|in) {@mapp})?
+#
+# ---- info: time, date, maths, units ----
+info.time	what time is it(?: right now| now)?(?: (?:in|at) (?<place>.+))?
+info.time	(?:what's|whats|what is) the time(?: right now| now)?(?: (?:in|at) (?<place>.+))?
+info.time	(?:tell me |give me |do you have |do you know )?the (?:current )?time(?: (?:in|at) (?<place>.+))?
+info.time	(?:current )?time (?:in|at) (?<place>.+)
+info.time	what time do you have|have you got the time|time
+info.date	(?:how many (?:days|weeks)|how long)(?: is it| are there| are left| is left| do we have)?(?: left)? (?:until|till|til|to|before) (?<datetime>.+)
+info.date	(?:how many )?days (?:left )?(?:until|till|til|to) (?<datetime>.+)
+info.date	(?:when is|when's|what day is|what date is|what day does) (?<datetime>christmas(?: day| eve)?|new year's(?: day| eve)?|valentine's(?: day)?|halloween)(?: fall on| fall)?(?: this year)?
+info.briefing	(?:give me |tell me |read me |play )?(?:my |the |a )?(?:daily |morning |day's )?(?:briefing|summary|overview)(?: of (?:my|the) day)?(?: please)?|brief me|(?:how's|hows|how is) my day(?: look| looking| going to be)?(?: like)?|(?:what's|whats|what is|what does) my day (?:look |looking )?like(?: today)?|what do i need to know(?: for)? today|(?:summari[sz]e|sum up) my day|good morning what's (?:new|up)|what's (?:up|happening|new) today
+info.date	(?:what's|whats|what is) (?:the )?(?:date|day)(?: today)?|(?:what's|whats|what is) today's date|(?:what's|whats|what is) today|today's date|todays date|the date
+info.date	what day is (?:it|today)(?: today)?|what day of the (?:week|month) is (?:it|today)(?: today)?
+info.date	(?:what's|whats|what is) the date (?<datetime>{@when})
+info.date	what (?:day|date) (?:is it|is|will it be|was) (?<datetime>{@when})
+@qty	(?:-?\d+(?:[.,]\d+)*|(?:a|an|half an?|half a|{@nw})(?: (?:and )?(?:{@nw}|half|a half|point|\d+))*)
+@langname	(?:english|spanish|castilian|french|german|italian|portuguese|catalan|galician|basque|valencian|dutch|swedish|norwegian|danish|finnish|polish|russian|ukrainian|romanian|bulgarian|greek|turkish|arabic|hebrew|hindi|chinese|mandarin|cantonese|japanese|korean|vietnamese|thai|indonesian|latin|irish|welsh|czech|hungarian|croatian|serbian)
+translate.text	(?:translate|say) (?<searchquery>.+) (?:to|into|in) (?<language>{@langname})
+translate.text	translate (?:to|into) (?<language>{@langname}) (?<searchquery>.+)
+translate.text	translate(?: (?:this|it))?(?: (?:to|into) (?<language>\S+))?
+translate.text	(?:how do you|how do i|how would you|how would i|how can i|how to|how do they) say (?<searchquery>.+) in (?<language>\S+)
+translate.text	(?:what's|whats|what is|what does) (?<searchquery>.+?)(?: called| mean)? in (?<language>{@langname})
+translate.text	(?:what's|whats|what is) the (?<language>{@langname})(?: word| translation)? (?:for|of) (?<searchquery>.+)
+translate.text	translate (?<searchquery>.+)
+@cur	(?:(?:(?:us|american|canadian|australian|hong kong|singapore|new zealand) )?dollars?|euros?|(?:british )?pounds?(?: sterling)?|sterling|quid|bucks?|(?:japanese )?yen|(?:swiss )?francs?|(?:chinese )?yuan|(?:mexican|argentine|chilean|colombian|philippine|uruguayan) pesos?|pesos?|(?:swedish|norwegian|danish|czech|icelandic) (?:kron(?:a|or|e|er|as)|crowns?|korunas?)|(?:polish )?zlotys?|forints?|(?:turkish )?liras?|(?:indian )?rupees?|(?:israeli )?shekels?|(?:south |korean )?won|(?:thai )?bahts?|rands?|(?:romanian )?le[ui]|(?:brazilian )?reais|(?:brazilian )?real|ringgits?|rupiahs?|rubles?|dirhams?|bitcoins?)
+@now	(?: today| right now| now| at the moment)?
+convert.units	(?:what's|whats|what is|how's|hows|how is|how much is|how much are) (?:the |a |an |one )?(?<unitfrom>{@cur})(?: (?:at|worth|trading at|doing|exchange rate|rate))?(?: (?:in|to|against|vs|versus) (?:the )?(?<unitto>{@cur}))?{@now}
+convert.units	(?:(?:what's|whats|what is|tell me|give me) )?(?:the )?(?:current )?(?:exchange )?rate (?:for|of|between|from) (?:the )?(?<unitfrom>{@cur})(?: (?:to|and|in|against) (?:the )?(?<unitto>{@cur}))?{@now}
+convert.units	(?:the )?(?<unitfrom>{@cur}) (?:to|vs|versus|against) (?:the )?(?<unitto>{@cur})(?: (?:exchange )?rate)?{@now}
+convert.units	(?:convert |how much (?:is|are) |what's |what is |how many is )?(?<quantity>{@qty}) (?<unitfrom>{@cur})(?: (?:in|to|into) (?<unitto>{@cur}))?(?: worth)?{@now}
+convert.units	how many (?<unitto>{@cur}) (?:is|are|do i get for|can i get for|for) (?<quantity>{@qty}) (?<unitfrom>{@cur}){@now}
+convert.units	(?:convert|change|turn|translate)(?: me)? (?<quantity>{@qty}) (?<unitfrom>.+?) (?:to|into|in) (?<unitto>.+)
+convert.units	(?:what's|whats|what is|how much is|how much are|how many is) (?<quantity>{@qty}) (?<unitfrom>.+?) (?:in|to|into|in terms of) (?<unitto>.+)
+convert.units	how many (?<unitto>.+?) (?:are|is) (?:there )?in (?<quantity>{@qty}) (?<unitfrom>.+)
+convert.units	how many (?<unitto>.+?) (?:make|equal|in) (?<quantity>{@qty}) (?<unitfrom>.+)
+# a bare conversion needs a real number up front, not the article "a/an"
+convert.units	(?<quantity>-?\d+(?:[.,]\d+)*|{@nw}(?: (?:and )?(?:{@nw}|half|a half|point|\d+))*) (?<unitfrom>.+?) (?:to|in|into) (?<unitto>.+)
+@numtok	(?:\d|\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|half)\b)
+@op	(?:[+*/%^]|\d ?- ?\d|\b(?:plus|minus|times|multiplied|divided|over|squared|cubed|percent|root|power|mod|modulo|x)\b)
+@mathy	(?=.*{@numtok})(?=.*{@op}).+
+calc.evaluate	(?:calculate|compute|solve|work out|figure out|evaluate)(?: me)? (?<expression>.+)
+calc.evaluate	(?:what's|whats|what is|how much is|how much are|tell me) (?<expression>{@mathy})
+calc.evaluate	(?<expression>{@mathy})
+#
+# ---- weather and maps ----
+weather.query	(?:what's|whats|what is|how's|hows|how is|what will|how will) the (?:weather forecast|weather|forecast|temperature)(?: be| look)?(?: like)?(?: (?:in|for|at) (?<place>.+?))?(?: (?<datetime>{@when}))?
+weather.query	(?:what's|whats|what is|how's|hows|how is) the (?:weather|forecast|temperature)(?: like)? (?<datetime>{@when}) (?:in|for|at) (?<place>.+)
+weather.query	(?:when's|whens|when is|what time is|what time's) (?:the )?(?:sunrise|sunset)(?: (?:in|at) (?<place>.+?))?(?: (?<datetime>{@when}))?
+weather.query	(?:when|what time) (?:does|will|is) (?:the sun|it) (?:rise|rising|set|setting|come up|go down|get dark|get light)(?: (?:in|at) (?<place>.+?))?(?: (?<datetime>{@when}))?
+weather.query	(?:what's|whats|what is|is there|any) (?:the |a |any )?(?:chance|probability|sign) of (?:rain|snow|showers)(?: (?:in|for|at) (?<place>.+?))?(?: (?<datetime>{@when}))?
+weather.query	(?:the )?(?:weather forecast|weather|forecast|temperature)(?: (?:in|for|at) (?<place>.+?))?(?: (?<datetime>{@when}))?
+weather.query	(?:the )?(?:weather|forecast) (?<datetime>{@when}) (?:in|for|at) (?<place>.+)
+weather.query	(?:is it|will it|is it going to|it's going to|is there going to be|will there be|is there any|is there) (?:be )?(?:very |any |too )?(?:rain|raining|snow|snowing|sunny|cold|hot|warm|windy|cloudy|freezing|nice)(?: (?:in|at) (?<place>.+?))?(?: (?<datetime>{@when}))?
+weather.query	(?:is it|will it|is it going to|will there be) (?:be )?(?:very )?(?:rain|raining|snow|snowing|sunny|cold|hot|warm|windy|cloudy|freezing|nice) (?<datetime>{@when}) (?:in|at) (?<place>.+)
+weather.query	(?:do i need|will i need|should i (?:take|bring|wear)) (?:an? )?(?:umbrella|coat|jacket|sunscreen)(?: (?:in|at) (?<place>.+?))?(?: (?<datetime>{@when}))?
+weather.query	how (?:hot|cold|warm) is it(?: (?:in|outside in) (?<place>.+?))?(?: outside)?(?: (?<datetime>{@when}))?
+@near	(?:near me|nearby|near here|around here|around me|close by|close to me|in the area)
+maps.parking	(?:remember|save|store|note)(?: down)? (?:where (?:i(?:'m| am|'ve| have)? ?(?:(?:parked|parking)(?: (?:the|my) car)?|left (?:the|my) car)|(?:the|my) car is(?: parked)?)|(?:my |the |this )?parking(?: spot| space| place)?)(?: here)?|i(?:'m| am|'ve| have)? ?(?:parked|parking|just parked|left (?:the|my) car)(?: (?:the|my) car)? here
+maps.parking	where(?:'s| is|s) (?:my|the) car(?: parked)?|where (?:did|have) (?:i|we) (?:park|parked|leave my car|leave the car|left my car)(?: (?:my|the) car)?|(?:find|show me|take me to|directions to|where can i find) (?:my|the) (?:parked )?car
+maps.search	(?:find|show me|search for|look for|where can i find|where's|wheres|where is|get me|i need|locate)(?: an?| the| some| a good)? (?<searchquery>.+?) {@near}
+maps.search	(?:(?:where's|wheres|where is|find|show me|search for) )?(?:the )?(?:nearest|closest) (?<searchquery>.+)
+maps.search	(?<searchquery>.+?) {@near}
+maps.search	(?:find|show|show me|search for|look for|search) (?<searchquery>.+?) on (?:the )?(?:map|maps|google maps)
+maps.search	(?:search|look) (?:on )?(?:the )?maps? for (?<searchquery>.+)
+@travel	(?<travelmode>public transportation|public transport|transit|car|driving|drive|on foot|foot|walking|walk|bike|bicycle|cycling|bus|train|subway|metro)
+maps.directions	(?:(?:get|give me|show me) )?(?:the )?(?:directions|route|way) (?:to|for) (?<destination>.+?)(?: (?:by|on|via|using) {@travel})?
+maps.directions	(?:navigate|navigation|nav|drive|route me|guide me)(?: me)?(?: to)? (?<destination>.+?)(?: (?:by|on|via) {@travel})?
+maps.directions	(?:take|get|bring) me (?:to )?(?<destination>.+?)(?: (?:by|on) {@travel})?
+maps.directions	how (?:do|can|should) i get (?:to )?(?<destination>.+?)(?: (?:by|on) {@travel})?
+maps.directions	(?<travelmode>walk|walking|drive|driving|cycle|cycling|bike|biking) (?:me )?(?:directions )?to (?<destination>.+)
+maps.directions	(?:how far is it|how long does it take) to (?:get to )?(?<destination>.+?)(?: (?:by|on) {@travel})?
+#
+# ---- apps and web (broad, so they come last) ----
+app.open	(?:open|launch|start|run|load|fire up|bring up|switch to)(?: the| my)? (?<appname>.+?)(?: app| application)?
+app.open	(?:open|launch|start)(?: the)? app (?<appname>.+)
+contact.query	(?:when's|whens|when is) (?<contact>(?:\S+ ){0,3}?\S+?)(?:'s|') birthday
+contact.query	(?:(?:what's|whats|what is|what are|tell me|give me|show me|show|find|find me|look up|get|get me|do you have|do i have) )?(?!(?:what|when|where|who|how|it|that|today|tomorrow)'?s? )(?<contact>(?:\S+ ){0,3}?\S+?)(?:'s|') (?:(?:phone|mobile|cell|home|work|telephone) )?(?:numbers?|phone|e-?mail(?: address)?|address|birthday|contact(?: card| info| information| details)?|details|date of birth)
+contact.query	(?:(?:what's|whats|what is|tell me|give me|show me|find|find me|look up|get|get me|do you have|do i have) )?(?:the |a )?(?:(?:phone|mobile|cell|telephone) )?(?:number|e-?mail(?: address)?|birthday|contact(?: card| info| details)?) (?:of|for) (?<contact>.+)
+contact.query	where does (?<contact>(?:\S+ ){0,2}?\S+?) live
+@topic	(?:the |an? )?(?!(?:my|mine|your|me|you|we|us)\b)(?<searchquery>.+?)
+@topicend	(?:the |an? )?(?!(?:my|mine|your|me|you|we|us)\b)(?<searchquery>.+)
+@ago	(?: (?:today|tonight|yesterday|now|right now|last night|this week|this weekend|at the moment|this year))?
+knowledge.query	(?:what's|whats|what is) (?:(?:in|on) the news|happening in the world){@ago}
+knowledge.query	(?:(?:what's|whats|what is|what was|tell me|give me|check|how's|hows|how is) )?(?:the |today's |any )?(?:latest |current |live |final |football |soccer |basketball |tennis )?(?:news|headlines|scores?|results?|stock market|standings)(?: (?:of|for|in|from|about|on) {@topic})?{@ago}
+knowledge.query	(?:(?:what's|whats|what is|how's|hows|how is|check) )?(?:the )?(?:(?:stock|share) price (?:of|for) {@topic}|(?:the )?(?<searchquery2>.+?) (?:stock|share|shares|stocks)(?: price)?(?: doing| at)?){@ago}
+knowledge.query	(?:(?:what's|whats|what is|what was) )?(?:the )?(?<searchquery>.+?) (?:score|result|game score|match score){@ago}
+knowledge.query	who (?:won|is winning|is playing|plays|scored)(?: in)?(?: {@topic})?{@ago}
+knowledge.query	(?:did|when do|when does|when are|what time do|what time does|how did) {@topic} (?:win|lose|play|playing|do)(?: next| again)?{@ago}
+knowledge.query	(?:(?:what's|whats|what is|what was|tell me|which is) )?(?:the )?(?:capital(?: city)?|population|area|size|height|surface area) (?:of|in) {@topic}
+knowledge.query	how many (?:people|inhabitants) (?:live in|are in|are there in|does|live on) {@topic}(?: have)?
+knowledge.query	how (?:tall|high|big|large|old) (?:is|was|are) {@topic}
+knowledge.query	(?:when|where|what year) (?:was|were|is) {@topic} (?:born|founded|built|created|established|invented|written|painted|opened)
+knowledge.query	(?:when|where|how|what year) did {@topic} die
+knowledge.query	who (?:wrote|painted|invented|composed|created|discovered|built|founded|designed|made) {@topic}
+knowledge.query	who(?:'s| is| was) the (?:current |first |last )?(?:president|prime minister|king|queen|mayor|leader|author|chancellor|inventor|creator|ceo|head|founder) of {@topic}
+knowledge.query	(?:tell me (?:about|something about)|what do you know about|what can you tell me about|who(?:'s| is| was| are| were)|what(?:'s|s| is| was| are| were)|define) {@topicend}
+knowledge.query	what does {@topic} mean
+web.search	(?:search the web|search the internet|search online|search google|search|google|look up)(?: for)? (?<searchquery>.+?)(?: online| on the web| on the internet| on google)?
+web.search	(?:look|search) (?:up|for) (?<searchquery>.+?)(?: online| on the web| on the internet| on google)?
+web.search	(?:find|show me) (?:information|info|results) (?:about|on|for) (?<searchquery>.+)
+web.search	(?!(?:who|what|when|where|why|which) (?:do|are|were|did|can|could|would|should) you\b)(?<searchquery>(?:who|what|when|where|why|which)(?:'s| is| was| are| were| did| does| do| can| could| should| \S+ (?:is|was|are|were|did|does|do|can|should)) .+)
+web.search	(?<searchquery>how (?:tall|old|far|big|long|many|much|high|deep|fast|heavy|do you|do i|can i|should i|does|did|is|are|to) .+)

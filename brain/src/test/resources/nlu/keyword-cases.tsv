@@ -1,0 +1,1299 @@
+# lang	text	intent	slots (type=value|type=value, or -)	command (optional). Slot values are as they appear in the normalized text.
+# The command is its toString without the null, false and empty fields. The clock is 2026-11-04 10:15, a Wednesday, in Madrid.
+# call.contact
+en	call ana	call.contact	contact=ana
+en	Call mum on speaker	call.contact	contact=mum
+en	phone José at work	call.contact	contact=josé|number_label=work
+en	call my brother on his mobile	call.contact	contact=my brother|number_label=mobile
+en	ring dad	call.contact	contact=dad
+en	give ana a call	call.contact	contact=ana
+en	make a call to doctor smith on speakerphone	call.contact	contact=doctor smith
+es	llama a ana	call.contact	contact=ana
+es	llama a mamá al móvil	call.contact	contact=mamá|number_label=móvil
+es	Llama a Pedro con el altavoz	call.contact	contact=pedro
+es	llámale a josé	call.contact	contact=josé
+es	telefonea a la abuela a casa	call.contact	contact=la abuela|number_label=casa
+es	haz una llamada a lucía en manos libres	call.contact	contact=lucía
+es	llama al fontanero al trabajo	call.contact	contact=fontanero|number_label=trabajo
+# call.number
+en	call 612 345 678	call.number	phone_number=612 345 678
+en	dial 555-0199	call.number	phone_number=555-0199
+en	call +34 612 345 678 on speaker	call.number	phone_number=+34 612 345 678
+en	call six one two three four five	call.number	phone_number=six one two three four five
+en	phone the number 112	call.number	phone_number=112
+en	ring 0044 20 7946 0958	call.number	phone_number=0044 20 7946 0958
+es	llama al 612 345 678	call.number	phone_number=612 345 678
+es	marca el 112	call.number	phone_number=112
+es	llama al número seis uno dos tres cuatro cinco	call.number	phone_number=seis uno dos tres cuatro cinco
+es	marca 91 555 12 34	call.number	phone_number=91 555 12 34
+es	llama a +34 600 111 222 con el altavoz	call.number	phone_number=+34 600 111 222
+es	llama al teléfono 900 100 200	call.number	phone_number=900 100 200
+# call.last
+en	redial	call.last	-
+en	call them back	call.last	-
+en	call the last number again	call.last	-
+en	return the last call	call.last	-
+en	call back the last caller	call.last	-
+en	call again	call.last	-
+es	vuelve a llamar	call.last	-
+es	rellamar	call.last	-
+es	devuelve la llamada	call.last	-
+es	llama al último número	call.last	-
+es	devuélveme la última llamada perdida	call.last	-
+es	llama a quien me ha llamado	call.last	-
+# call.history
+en	show my missed calls	call.history	-
+en	who called me	call.history	-
+en	open the call log	call.history	-
+en	did anyone call me	call.history	-
+en	recent calls	call.history	-
+en	do i have any missed calls	call.history	-
+es	llamadas perdidas	call.history	-
+es	¿quién me ha llamado?	call.history	-
+es	muéstrame el historial de llamadas	call.history	-
+es	¿tengo llamadas perdidas?	call.history	-
+es	mis últimas llamadas	call.history	-
+es	alguien me ha llamado	call.history	-
+# message.send
+en	text mum I'm late	message.send	contact=mum|message_body=i'm late
+en	send a message to ana saying see you at eight	message.send	contact=ana|message_body=see you at eight
+en	text 612 345 678 on my way	message.send	phone_number=612 345 678|message_body=on my way
+en	send a whatsapp to dad	message.send	contact=dad
+en	send a message	message.send	-
+en	send a text	message.send	-
+en	send the message	message.send	-
+en	send a text to ana	message.send	contact=ana
+en	send ana a text	message.send	contact=ana
+en	whatsapp pedro that i'm home	message.send	contact=pedro|message_body=i'm home
+en	tell lucy that dinner is ready	message.send	contact=lucy|message_body=dinner is ready
+en	message john running ten minutes behind	message.send	contact=john|message_body=running ten minutes behind
+es	manda un mensaje a ana que llego tarde	message.send	contact=ana|message_body=llego tarde
+es	dile a mamá que ya voy	message.send	contact=mamá|message_body=ya voy
+es	envía un whatsapp a pedro diciendo que estoy en casa	message.send	contact=pedro|message_body=estoy en casa
+es	escríbele a lucía	message.send	contact=lucía
+es	manda un sms al 612 345 678 que diga hola	message.send	phone_number=612 345 678|message_body=hola
+es	envíale un telegram a juan que mañana no puedo	message.send	contact=juan|message_body=mañana no puedo
+# message.read
+en	read my messages	message.read	-
+en	read my whatsapp messages	message.read	messaging_app=whatsapp
+en	read my messages from ana	message.read	contact=ana
+en	do i have any new messages	message.read	-
+en	what did pedro say	message.read	contact=pedro
+en	check my telegram	message.read	messaging_app=telegram
+es	lee mis mensajes	message.read	-
+es	léeme los mensajes de whatsapp	message.read	messaging_app=whatsapp
+es	lee los mensajes de ana	message.read	contact=ana
+es	¿tengo mensajes nuevos?	message.read	-
+es	qué me ha dicho pedro	message.read	contact=pedro
+es	mira mi telegram	message.read	messaging_app=telegram
+# message.reply
+en	reply ok see you	message.reply	message_body=ok see you
+en	reply	message.reply	-
+en	reply to her i'm on my way	message.reply	message_body=i'm on my way
+en	respond with sounds good	message.reply	message_body=sounds good
+en	reply saying thanks a lot	message.reply	message_body=thanks a lot
+en	answer that i'll call later	message.reply	message_body=i'll call later
+es	responde vale nos vemos	message.reply	message_body=vale nos vemos
+es	contesta	message.reply	-
+es	respóndele que ya voy	message.reply	message_body=ya voy
+es	contéstale con un gracias	message.reply	message_body=un gracias
+es	responde a ese mensaje que sí	message.reply	message_body=sí
+es	responder diciendo que llego en cinco minutos	message.reply	message_body=llego en cinco minutos
+# email.compose
+en	send an email to ana	email.compose	contact=ana
+en	email john about the budget	email.compose	contact=john|email_subject=the budget
+en	write an email to my boss about friday saying i'll be late	email.compose	contact=my boss|email_subject=friday|message_body=i'll be late
+en	compose a new email	email.compose	-
+en	e-mail lucy saying the report is done	email.compose	contact=lucy|message_body=the report is done
+en	draft an email to the team regarding the launch	email.compose	contact=the team|email_subject=the launch
+es	manda un correo a ana	email.compose	contact=ana
+es	envía un email a juan sobre la reunión	email.compose	contact=juan|email_subject=la reunión
+es	escribe un correo electrónico a mi jefe diciendo que llego tarde	email.compose	contact=mi jefe|message_body=llego tarde
+es	redacta un nuevo correo	email.compose	-
+es	nuevo email para lucía con el asunto factura	email.compose	contact=lucía|email_subject=factura
+es	envíale un mail a pedro sobre el viaje que diga ya tengo los billetes	email.compose	contact=pedro|email_subject=el viaje|message_body=ya tengo los billetes
+# alarm.set
+en	set an alarm for 7 am	alarm.set	datetime=for 7 am
+en	wake me up tomorrow at 6:30	alarm.set	datetime=tomorrow at 6:30
+en	set an alarm	alarm.set	-
+en	set an alarm at 8 called gym	alarm.set	datetime=at 8|label=gym
+en	create an alarm every weekday at 6:45	alarm.set	datetime=every weekday at 6:45
+en	alarm for 5:30	alarm.set	datetime=5:30
+en	wake me up in 20 minutes	alarm.set	datetime=in 20 minutes
+es	pon una alarma a las 7	alarm.set	datetime=a las 7
+es	despiértame mañana a las seis y media	alarm.set	datetime=mañana a las seis y media
+es	pon una alarma	alarm.set	-
+es	programa una alarma para las 8 llamada gimnasio	alarm.set	datetime=para las 8|label=gimnasio
+es	ponme una alarma todos los días a las 7	alarm.set	datetime=todos los días a las 7
+es	alarma a las 9 de la mañana	alarm.set	datetime=las 9 de la mañana
+# alarm.show
+en	show my alarms	alarm.show	-
+en	what alarms do i have	alarm.show	-
+en	list all my alarms	alarm.show	-
+en	my alarms	alarm.show	-
+en	do i have any alarms set	alarm.show	-
+en	alarms	alarm.show	-
+es	muéstrame mis alarmas	alarm.show	-
+es	¿qué alarmas tengo?	alarm.show	-
+es	mis alarmas	alarm.show	-
+es	alarmas	alarm.show	-
+es	enséñame todas las alarmas	alarm.show	-
+es	tengo alarmas puestas	alarm.show	-
+# alarm.next
+en	when is my next alarm	alarm.next	-
+en	what time is my next alarm	alarm.next	-
+en	next alarm	alarm.next	-
+en	what time is my alarm set for	alarm.next	-
+en	when will my alarm go off	alarm.next	-
+en	what's my next alarm	alarm.next	-
+es	¿a qué hora es mi próxima alarma?	alarm.next	-
+es	próxima alarma	alarm.next	-
+es	cuándo suena la siguiente alarma	alarm.next	-
+es	a qué hora suena mi alarma	alarm.next	-
+es	cuál es mi próxima alarma	alarm.next	-
+es	mi siguiente alarma	alarm.next	-
+# timer.set
+en	set a timer for 5 minutes	timer.set	duration=5 minutes
+en	set a timer for 10 minutes for the pasta	timer.set	duration=10 minutes|label=pasta
+en	start a 20 minute timer	timer.set	duration=20 minute
+en	timer for an hour and a half	timer.set	duration=an hour and a half
+en	set a timer	timer.set	-
+en	five minute timer	timer.set	duration=five minute
+en	count down from 90 seconds	timer.set	duration=90 seconds
+es	pon un temporizador de diez minutos	timer.set	duration=diez minutos
+es	pon un temporizador de 10 minutos para la pasta	timer.set	duration=10 minutos|label=pasta
+es	temporizador de media hora	timer.set	duration=media hora
+es	programa un temporizador para una hora y cuarto	timer.set	duration=una hora y cuarto
+es	pon un temporizador	timer.set	-
+es	cuenta atrás de 30 segundos	timer.set	duration=30 segundos
+# timer.show
+en	show my timers	timer.show	-
+en	how much time is left	timer.show	-
+en	how long is left on the timer	timer.show	-
+en	how's my timer doing	timer.show	-
+en	time left on my timer	timer.show	-
+en	timers	timer.show	-
+es	muéstrame los temporizadores	timer.show	-
+es	¿cuánto queda?	timer.show	-
+es	cuánto tiempo le queda al temporizador	timer.show	-
+es	cómo va el temporizador	timer.show	-
+es	¿qué temporizadores tengo?	timer.show	-
+es	temporizadores	timer.show	-
+# stopwatch.start
+en	start the stopwatch	stopwatch.start	-
+en	start a stopwatch	stopwatch.start	-
+en	stopwatch	stopwatch.start	-
+en	start timing	stopwatch.start	-
+en	time me	stopwatch.start	-
+en	begin a new stopwatch	stopwatch.start	-
+es	inicia el cronómetro	stopwatch.start	-
+es	cronómetro	stopwatch.start	-
+es	pon el cronómetro	stopwatch.start	-
+es	cronométrame	stopwatch.start	-
+es	empieza un cronómetro	stopwatch.start	-
+es	arranca el cronómetro	stopwatch.start	-
+# stopwatch.stop
+en	stop the stopwatch	stopwatch.stop	-
+en	pause the stopwatch	stopwatch.stop	-
+en	stop timing	stopwatch.stop	-
+en	end the stopwatch	stopwatch.stop	-
+en	stopwatch stop	stopwatch.stop	-
+en	halt my stopwatch	stopwatch.stop	-
+es	para el cronómetro	stopwatch.stop	-
+es	detén el cronómetro	stopwatch.stop	-
+es	pausa el cronómetro	stopwatch.stop	-
+es	parar cronómetro	stopwatch.stop	-
+es	termina el cronómetro	stopwatch.stop	-
+es	apaga el cronómetro	stopwatch.stop	-
+# reminder.create
+en	remind me to buy milk	reminder.create	task=buy milk
+en	remind me to call mum tomorrow at 5	reminder.create	task=call mum|datetime=tomorrow at 5
+en	remind me at 6 to take the pills	reminder.create	datetime=at 6|task=take the pills
+en	remind me to look at the stars	reminder.create	task=look at the stars
+en	set a reminder to pay rent every monday at 9	reminder.create	task=pay rent|datetime=every monday at 9
+en	remind me to call the doctor in the morning	reminder.create	task=call the doctor|datetime=in the morning
+en	remind me to take 2 pills	reminder.create	task=take 2 pills
+en	remind me in 20 minutes to check the oven	reminder.create	datetime=in 20 minutes|task=check the oven
+es	recuérdame mañana llamar a pedro	reminder.create	datetime=mañana|task=llamar a pedro
+es	recuérdame comprar leche	reminder.create	task=comprar leche
+es	recuérdame comprar pan a las 5	reminder.create	task=comprar pan|datetime=a las 5
+es	recuérdame mañana comprar pan a las 5	reminder.create	datetime=mañana|task=comprar pan|datetime=a las 5
+es	pon un recordatorio para el lunes de pagar el alquiler	reminder.create	datetime=para el lunes|task=pagar el alquiler
+es	recuérdame que tengo que llamar a ana	reminder.create	task=tengo que llamar a ana
+es	recuérdame ir a la farmacia	reminder.create	task=ir a la farmacia
+es	recuérdame en diez minutos sacar la pizza	reminder.create	datetime=en diez minutos|task=sacar la pizza
+# reminder.list
+en	show my reminders	reminder.list	-
+en	what reminders do i have today	reminder.list	datetime=today
+en	list my reminders for tomorrow	reminder.list	datetime=for tomorrow
+en	my reminders	reminder.list	-
+en	reminders this week	reminder.list	datetime=this week
+en	do i have any reminders	reminder.list	-
+es	muéstrame mis recordatorios	reminder.list	-
+es	¿qué recordatorios tengo hoy?	reminder.list	datetime=hoy
+es	recordatorios de mañana	reminder.list	datetime=de mañana
+es	mis recordatorios	reminder.list	-
+es	léeme los recordatorios de esta semana	reminder.list	datetime=de esta semana
+es	tengo recordatorios	reminder.list	-
+# reminder.cancel
+en	cancel the reminder	reminder.cancel	-
+en	cancel the reminder about the dentist	reminder.cancel	task=the dentist
+en	delete my reminder to buy milk	reminder.cancel	task=buy milk
+en	remove the rent reminder	reminder.cancel	task=rent
+en	clear that reminder	reminder.cancel	-
+en	delete the gym reminder	reminder.cancel	task=gym
+es	cancela el recordatorio	reminder.cancel	-
+es	borra el recordatorio de comprar leche	reminder.cancel	task=comprar leche
+es	elimina mi recordatorio	reminder.cancel	-
+es	quita el recordatorio del dentista	reminder.cancel	task=dentista
+es	cancelar recordatorio para llamar a ana	reminder.cancel	task=llamar a ana
+es	borra ese recordatorio	reminder.cancel	-
+# note.create
+en	take a note buy eggs	note.create	note_text=buy eggs
+en	make a note that the car is on level 3	note.create	note_text=the car is on level 3
+en	note down the wifi password is cardo123	note.create	note_text=the wifi password is cardo123
+en	write down call the plumber	note.create	note_text=call the plumber
+en	new note	note.create	-
+en	note to self buy flowers	note.create	note_text=buy flowers
+es	toma una nota comprar huevos	note.create	note_text=comprar huevos
+es	apunta que el coche está en la planta 3	note.create	note_text=el coche está en la planta 3
+es	crea una nota que diga llamar al fontanero	note.create	note_text=llamar al fontanero
+es	anota comprar flores	note.create	note_text=comprar flores
+es	nueva nota	note.create	-
+es	haz una nota de que la clave es cardo	note.create	note_text=la clave es cardo
+# note.show
+en	show my notes	note.show	-
+en	read my notes	note.show	-
+en	open my notes	note.show	-
+en	what notes do i have	note.show	-
+en	my notes	note.show	-
+en	notes	note.show	-
+es	muéstrame mis notas	note.show	-
+es	lee mis notas	note.show	-
+es	abre las notas	note.show	-
+es	¿qué notas tengo?	note.show	-
+es	mis notas	note.show	-
+es	notas	note.show	-
+# calendar.create
+en	schedule lunch with ana friday at 2	calendar.create	event_title=lunch with ana|datetime=friday at 2
+en	add dentist to my calendar tomorrow at 5	calendar.create	event_title=dentist|datetime=tomorrow at 5
+en	create an event called team dinner on saturday at 9 pm	calendar.create	event_title=team dinner|datetime=on saturday at 9 pm
+en	set up a meeting with john tomorrow at 3 for an hour	calendar.create	event_title=meeting with john|datetime=tomorrow at 3|duration=an hour
+en	add a dentist appointment on monday at 10 at the clinic	calendar.create	event_title=dentist appointment|datetime=on monday at 10|location=the clinic
+en	add vacation to my calendar tomorrow all day	calendar.create	event_title=vacation|datetime=tomorrow all day
+en	schedule a call with the bank	calendar.create	event_title=call with the bank
+es	pon una reunión con juan mañana a las 3	calendar.create	event_title=reunión con juan|datetime=mañana a las 3
+es	crea un evento llamado cena de equipo el sábado a las 9 de la noche	calendar.create	event_title=cena de equipo|datetime=el sábado a las 9 de la noche
+es	añade dentista a mi calendario el lunes a las 10	calendar.create	event_title=dentista|datetime=el lunes a las 10
+es	agenda una cita con el médico el viernes a las 12 en el hospital	calendar.create	event_title=cita con el médico|datetime=el viernes a las 12|location=el hospital
+es	apunta en el calendario cumpleaños de ana el sábado todo el día	calendar.create	event_title=cumpleaños de ana|datetime=el sábado todo el día
+es	programa una reunión el jueves a las 4 durante una hora y media	calendar.create	event_title=reunión|datetime=el jueves a las 4|duration=una hora y media
+# calendar.query
+en	what's on my calendar today	calendar.query	datetime=today
+en	what do i have tomorrow	calendar.query	datetime=tomorrow
+en	show me my schedule for next week	calendar.query	datetime=for next week
+en	what's my next meeting	calendar.query	-
+en	do i have any meetings this week	calendar.query	datetime=this week
+en	am i free on friday	calendar.query	datetime=on friday
+en	my calendar	calendar.query	-
+es	¿qué tengo hoy?	calendar.query	datetime=hoy
+es	qué hay en mi calendario mañana	calendar.query	datetime=mañana
+es	muéstrame la agenda de la semana que viene	calendar.query	datetime=de la semana que viene
+es	cuál es mi próxima reunión	calendar.query	-
+es	¿tengo algo el viernes?	calendar.query	datetime=el viernes
+es	mi agenda	calendar.query	-
+# app.open
+en	open spotify	app.open	app_name=spotify
+en	launch the youtube app	app.open	app_name=youtube
+en	start google maps	app.open	app_name=google maps
+en	open settings	app.open	app_name=settings
+en	run the calculator	app.open	app_name=calculator
+en	open whatsapp	app.open	app_name=whatsapp
+es	abre spotify	app.open	app_name=spotify
+es	abre la app de youtube	app.open	app_name=youtube
+es	abre ajustes	app.open	app_name=ajustes
+es	inicia la calculadora	app.open	app_name=calculadora
+es	lanza google maps	app.open	app_name=google maps
+es	abre la aplicación de correos	app.open	app_name=correos
+# camera.open
+en	open the camera	camera.open	-
+en	take a selfie	camera.open	camera_mode=selfie
+en	take a picture	camera.open	camera_mode=picture
+en	record a video	camera.open	camera_mode=video
+en	open the front camera	camera.open	camera_mode=front
+en	open the camera in video mode	camera.open	camera_mode=video
+es	abre la cámara	camera.open	-
+es	hazme un selfie	camera.open	camera_mode=selfie
+es	saca una foto	camera.open	camera_mode=foto
+es	graba un vídeo	camera.open	camera_mode=vídeo
+es	abre la cámara frontal	camera.open	camera_mode=frontal
+es	abre la cámara en modo vídeo	camera.open	camera_mode=vídeo
+# device.flashlight
+en	turn on the flashlight	device.flashlight	on_off=on
+en	turn the torch off	device.flashlight	on_off=off
+en	flashlight	device.flashlight	-
+en	disable the flashlight	device.flashlight	on_off=disable
+en	flashlight on	device.flashlight	on_off=on
+en	switch off the light	device.flashlight	on_off=off
+es	enciende la linterna	device.flashlight	on_off=enciende
+es	apaga la linterna	device.flashlight	on_off=apaga
+es	linterna	device.flashlight	-
+es	activa el flash	device.flashlight	on_off=activa
+es	necesito luz	device.flashlight	-
+es	prende la linterna del móvil	device.flashlight	on_off=prende
+# device.volume
+en	turn up the volume	device.volume	-
+en	set the volume to 50%	device.volume	level=50%
+en	set the alarm volume to 80 percent	device.volume	volume_stream=alarm|level=80 percent
+en	mute	device.volume	-
+en	turn it down	device.volume	-
+en	louder	device.volume	-
+en	max volume	device.volume	-
+en	lower the ringtone volume	device.volume	volume_stream=ringtone
+es	sube el volumen	device.volume	-
+es	baja el volumen del timbre	device.volume	volume_stream=timbre
+es	pon el volumen al 30 por ciento	device.volume	level=30 por ciento
+es	volumen al máximo	device.volume	level=máximo
+es	silencia el sonido	device.volume	-
+es	más alto	device.volume	-
+es	baja el volumen de la alarma al 20%	device.volume	volume_stream=alarma|level=20%
+# device.ringer
+en	put the phone on vibrate	device.ringer	ringer_mode=vibrate
+en	silence my phone	device.ringer	-
+en	switch to silent mode	device.ringer	ringer_mode=silent
+en	set the ringer to normal	device.ringer	ringer_mode=normal
+en	vibrate mode	device.ringer	ringer_mode=vibrate
+en	make my phone silent	device.ringer	ringer_mode=silent
+es	pon el móvil en silencio	device.ringer	ringer_mode=silencio
+es	ponlo en vibración	device.ringer	ringer_mode=vibración
+es	silencia el teléfono	device.ringer	-
+es	modo silencio	device.ringer	ringer_mode=silencio
+es	activa la vibración	device.ringer	ringer_mode=vibración
+es	pon el teléfono en modo normal	device.ringer	ringer_mode=normal
+# device.dnd
+en	turn on do not disturb	device.dnd	on_off=on
+en	turn off do not disturb	device.dnd	on_off=off
+en	do not disturb for an hour	device.dnd	duration=an hour
+en	enable dnd for 30 minutes	device.dnd	on_off=enable|duration=30 minutes
+en	don't disturb me	device.dnd	-
+en	do not disturb	device.dnd	-
+es	activa no molestar	device.dnd	on_off=activa
+es	desactiva el modo no molestar	device.dnd	on_off=desactiva
+es	no molestar durante una hora	device.dnd	duration=una hora
+es	pon no molestar por 30 minutos	device.dnd	on_off=pon|duration=30 minutos
+es	no me molestes	device.dnd	-
+es	quita el no molestar	device.dnd	on_off=quita
+# device.brightness
+en	turn the brightness up	device.brightness	-
+en	set brightness to 70%	device.brightness	level=70%
+en	dim the screen	device.brightness	-
+en	maximum brightness	device.brightness	-
+en	lower the brightness	device.brightness	-
+en	make the screen brighter	device.brightness	-
+es	sube el brillo	device.brightness	-
+es	baja el brillo	device.brightness	-
+es	pon el brillo al 40%	device.brightness	level=40%
+es	brillo al máximo	device.brightness	level=máximo
+es	más brillo	device.brightness	-
+es	pon la pantalla más oscura	device.brightness	-
+# device.panel
+en	turn on wifi	device.panel	on_off=on|setting=wifi
+en	turn bluetooth off	device.panel	setting=bluetooth|on_off=off
+en	open the airplane mode settings	device.panel	setting=airplane mode
+en	enable dark mode	device.panel	on_off=enable|setting=dark mode
+en	turn on the hotspot	device.panel	on_off=on|setting=hotspot
+en	location settings	device.panel	setting=location
+en	disable mobile data	device.panel	on_off=disable|setting=mobile data
+es	activa el wifi	device.panel	on_off=activa|setting=wifi
+es	desactiva el bluetooth	device.panel	on_off=desactiva|setting=bluetooth
+es	pon el modo avión	device.panel	on_off=pon|setting=modo avión
+es	abre los ajustes de ubicación	device.panel	setting=ubicación
+es	activa el ahorro de batería	device.panel	on_off=activa|setting=ahorro de batería
+es	apaga los datos móviles	device.panel	on_off=apaga|setting=datos móviles
+es	activa la zona wifi	device.panel	on_off=activa|setting=zona wifi
+# device.battery
+en	how much battery do i have	device.battery	-
+en	what's my battery level	device.battery	-
+en	battery	device.battery	-
+en	how much battery is left	device.battery	-
+en	check the battery	device.battery	-
+en	how's my battery	device.battery	-
+es	¿cuánta batería me queda?	device.battery	-
+es	nivel de batería	device.battery	-
+es	batería	device.battery	-
+es	cómo está la batería	device.battery	-
+es	qué batería tengo	device.battery	-
+es	porcentaje de batería	device.battery	-
+# media.control
+en	pause the music	media.control	media_action=pause
+en	stop	media.control	media_action=stop
+en	next song	media.control	media_action=next
+en	skip this track	media.control	media_action=skip
+en	go back	media.control	media_action=back
+en	play the previous song	media.control	media_action=previous
+en	resume	media.control	media_action=resume
+en	play	media.control	media_action=play
+es	pausa la música	media.control	media_action=pausa
+es	para	media.control	media_action=para
+es	siguiente canción	media.control	media_action=siguiente
+es	pon la canción anterior	media.control	media_action=anterior
+es	sigue	media.control	media_action=sigue
+es	reanuda la música	media.control	media_action=reanuda
+es	salta esta canción	media.control	media_action=salta
+# media.play
+en	play despacito	media.play	media_query=despacito
+en	play queen on spotify	media.play	media_query=queen|app_name=spotify
+en	play some jazz	media.play	media_query=some jazz
+en	put on the beatles	media.play	media_query=the beatles
+en	i want to listen to radio 3	media.play	media_query=radio 3
+en	play my workout playlist on youtube music	media.play	media_query=my workout playlist|app_name=youtube music
+es	pon despacito	media.play	media_query=despacito
+es	pon música de queen en spotify	media.play	media_query=música de queen|app_name=spotify
+es	reproduce rosalía	media.play	media_query=rosalía
+es	quiero escuchar jazz	media.play	media_query=jazz
+es	ponme la radio	media.play	media_query=la radio
+es	toca algo de flamenco en youtube	media.play	media_query=algo de flamenco|app_name=youtube
+# info.time
+en	what time is it	info.time	-
+en	what time is it in tokyo	info.time	place=tokyo
+en	what's the time	info.time	-
+en	tell me the time	info.time	-
+en	time in new york	info.time	place=new york
+en	what's the time right now in london	info.time	place=london
+es	¿qué hora es?	info.time	-
+es	qué hora es en tokio	info.time	place=tokio
+es	dime la hora	info.time	-
+es	la hora	info.time	-
+es	hora en buenos aires	info.time	place=buenos aires
+es	me dices la hora en méxico	info.time	place=méxico
+# info.date
+en	what's the date	info.date	-
+en	what day is it today	info.date	-
+en	what's today's date	info.date	-
+en	what day is it tomorrow	info.date	datetime=tomorrow
+en	what's the date tomorrow	info.date	datetime=tomorrow
+en	what day is next friday	info.date	datetime=next friday
+es	¿qué día es hoy?	info.date	-
+es	a qué fecha estamos	info.date	-
+es	¿a cuántos estamos?	info.date	-
+es	dime la fecha	info.date	-
+es	qué día es mañana	info.date	datetime=mañana
+es	qué día cae el 25 de diciembre	info.date	datetime=el 25 de diciembre
+# calc.evaluate
+en	what's 5 plus 3	calc.evaluate	expression=5 plus 3
+en	calculate 12 times 7	calc.evaluate	expression=12 times 7
+en	what is 15 percent of 80	calc.evaluate	expression=15 percent of 80
+en	how much is 100 divided by 4	calc.evaluate	expression=100 divided by 4
+en	square root of 144	calc.evaluate	expression=square root of 144
+en	twenty five times four	calc.evaluate	expression=twenty five times four
+es	cuánto es 5 más 3	calc.evaluate	expression=5 más 3
+es	calcula 12 por 7	calc.evaluate	expression=12 por 7
+es	cuánto es el 15 por ciento de 80	calc.evaluate	expression=el 15 por ciento de 80
+es	100 entre 4	calc.evaluate	expression=100 entre 4
+es	raíz cuadrada de 144	calc.evaluate	expression=raíz cuadrada de 144
+es	cuánto son veinticinco por cuatro	calc.evaluate	expression=veinticinco por cuatro
+# convert.units
+en	convert 5 km to miles	convert.units	quantity=5|unit_from=km|unit_to=miles
+en	how many cups are in a liter	convert.units	unit_to=cups|quantity=a|unit_from=liter
+en	what's 100 fahrenheit in celsius	convert.units	quantity=100|unit_from=fahrenheit|unit_to=celsius
+en	10 pounds to kilos	convert.units	quantity=10|unit_from=pounds|unit_to=kilos
+en	how much is 3 feet in meters	convert.units	quantity=3|unit_from=feet|unit_to=meters
+en	convert two and a half gallons to liters	convert.units	quantity=two and a half|unit_from=gallons|unit_to=liters
+es	convierte 5 kilómetros a millas	convert.units	quantity=5|unit_from=kilómetros|unit_to=millas
+es	cuántas tazas hay en un litro	convert.units	unit_to=tazas|quantity=un|unit_from=litro
+es	cuánto es 100 grados fahrenheit en celsius	convert.units	quantity=100|unit_from=grados fahrenheit|unit_to=celsius
+es	10 libras a kilos	convert.units	quantity=10|unit_from=libras|unit_to=kilos
+es	pasa 3 pies a metros	convert.units	quantity=3|unit_from=pies|unit_to=metros
+es	convierte dos y medio galones a litros	convert.units	quantity=dos y medio|unit_from=galones|unit_to=litros
+# web.search
+en	search for the eiffel tower	web.search	search_query=the eiffel tower
+en	google best pizza recipe	web.search	search_query=best pizza recipe
+en	look up the population of japan	web.search	search_query=the population of japan
+en	who is the president of france	knowledge.query	search_query=france
+en	search the web for cheap flights	web.search	search_query=cheap flights
+en	how tall is mount everest	knowledge.query	search_query=mount everest
+es	busca la torre eiffel	web.search	search_query=la torre eiffel
+es	busca en internet recetas de paella	web.search	search_query=recetas de paella
+es	googlea el precio del oro	web.search	search_query=el precio del oro
+es	¿quién es el presidente de francia?	knowledge.query	search_query=francia
+es	qué es la fotosíntesis	knowledge.query	search_query=fotosíntesis
+es	háblame de cervantes	knowledge.query	search_query=cervantes
+# weather.query
+en	what's the weather	weather.query	-
+en	what's the weather in paris tomorrow	weather.query	place=paris|datetime=tomorrow
+en	weather in new york	weather.query	place=new york
+en	will it rain tomorrow	weather.query	datetime=tomorrow
+en	what's the weather like today	weather.query	datetime=today
+en	what's the forecast tomorrow in london	weather.query	datetime=tomorrow|place=london
+en	do i need an umbrella	weather.query	-
+en	what's the weather this weekend	weather.query	datetime=this weekend
+es	¿qué tiempo hace?	weather.query	-
+es	qué tiempo hace en madrid	weather.query	place=madrid
+es	qué tiempo hará mañana en sevilla	weather.query	datetime=mañana|place=sevilla
+es	¿va a llover mañana?	weather.query	datetime=mañana
+es	el tiempo en barcelona	weather.query	place=barcelona
+es	hace frío en burgos	weather.query	place=burgos
+es	necesito paraguas	weather.query	-
+es	qué tiempo hará este fin de semana	weather.query	datetime=este fin de semana
+# maps.search
+en	find a pharmacy near me	maps.search	search_query=pharmacy
+en	restaurants nearby	maps.search	search_query=restaurants
+en	where's the nearest gas station	maps.search	search_query=gas station
+en	show me coffee shops near here	maps.search	search_query=coffee shops
+en	closest atm	maps.search	search_query=atm
+en	find the louvre on the map	maps.search	search_query=the louvre
+es	busca una farmacia cerca	maps.search	search_query=farmacia
+es	restaurantes cerca de aquí	maps.search	search_query=restaurantes
+es	¿dónde está la gasolinera más cercana?	maps.search	search_query=gasolinera
+es	cajero más cercano	maps.search	search_query=cajero
+es	hay algún supermercado por aquí	maps.search	search_query=supermercado
+es	busca el museo del prado en el mapa	maps.search	search_query=el museo del prado
+# maps.directions
+en	directions to the airport	maps.directions	destination=the airport
+en	take me home	maps.directions	destination=home
+en	navigate to 5 main street	maps.directions	destination=5 main street
+en	how do i get to the station by bus	maps.directions	destination=the station|travel_mode=bus
+en	walk me to the park	maps.directions	travel_mode=walk|destination=the park
+en	get directions to work on foot	maps.directions	destination=work|travel_mode=foot
+es	llévame a casa	maps.directions	destination=casa
+es	cómo llego a la plaza mayor andando	maps.directions	destination=la plaza mayor|travel_mode=andando
+es	indicaciones para ir al aeropuerto	maps.directions	destination=aeropuerto
+es	navega hasta la calle mayor 5	maps.directions	destination=la calle mayor 5
+es	llévame al centro en transporte público	maps.directions	destination=centro|travel_mode=transporte público
+es	ruta a valencia en coche	maps.directions	destination=valencia|travel_mode=coche
+# cardo.help
+en	what can you do	cardo.help	-
+en	help	cardo.help	-
+en	how does this work	cardo.help	-
+en	what can i say	cardo.help	-
+en	i need help	cardo.help	-
+en	Can you help me?	cardo.help	-
+es	qué puedes hacer	cardo.help	-
+es	ayuda	cardo.help	-
+es	¿cómo funcionas?	cardo.help	-
+es	qué sabes hacer	cardo.help	-
+es	necesito ayuda	cardo.help	-
+es	¿puedes ayudarme?	cardo.help	-
+# cardo.cancel
+en	cancel	cardo.cancel	-
+en	never mind	cardo.cancel	-
+en	forget it	cardo.cancel	-
+en	nevermind	cardo.cancel	-
+en	cancel that	cardo.cancel	-
+en	nothing	cardo.cancel	-
+es	déjalo	cardo.cancel	-
+es	olvídalo	cardo.cancel	-
+es	cancela	cardo.cancel	-
+es	da igual	cardo.cancel	-
+es	nada	cardo.cancel	-
+es	no importa	cardo.cancel	-
+# cardo.yes
+en	yes	cardo.yes	-
+en	ok	cardo.yes	-
+en	yeah	cardo.yes	-
+en	sure	cardo.yes	-
+en	go ahead	cardo.yes	-
+en	yes please	cardo.yes	-
+en	that's right	cardo.yes	-
+es	sí	cardo.yes	-
+es	vale	cardo.yes	-
+es	ok	cardo.yes	-
+es	claro	cardo.yes	-
+es	de acuerdo	cardo.yes	-
+es	sí, por favor	cardo.yes	-
+es	adelante	cardo.yes	-
+# cardo.no
+en	no	cardo.no	-
+en	nope	cardo.no	-
+en	no thanks	cardo.no	-
+en	don't	cardo.no	-
+en	not now	cardo.no	-
+en	no way	cardo.no	-
+es	no	cardo.no	-
+es	no gracias	cardo.no	-
+es	mejor no	cardo.no	-
+es	ahora no	cardo.no	-
+es	para nada	cardo.no	-
+es	no lo hagas	cardo.no	-
+# cardo.repeat
+en	repeat	cardo.repeat	-
+en	say that again	cardo.repeat	-
+en	what did you say	cardo.repeat	-
+en	can you repeat that	cardo.repeat	-
+en	pardon	cardo.repeat	-
+en	come again	cardo.repeat	-
+es	repite	cardo.repeat	-
+es	¿qué has dicho?	cardo.repeat	-
+es	repítelo	cardo.repeat	-
+es	¿puedes repetir?	cardo.repeat	-
+es	otra vez	cardo.repeat	-
+es	no te he oído	cardo.repeat	-
+# chitchat.greeting
+en	hello	chitchat.greeting	-
+en	hi	chitchat.greeting	-
+en	hey there	chitchat.greeting	-
+en	good morning	chitchat.greeting	-
+en	how are you	chitchat.greeting	-
+en	hello cardo	chitchat.greeting	-
+es	hola	chitchat.greeting	-
+es	buenos días	chitchat.greeting	-
+es	buenas tardes	chitchat.greeting	-
+es	¿qué tal?	chitchat.greeting	-
+es	¿cómo estás?	chitchat.greeting	-
+es	hola cardo	chitchat.greeting	-
+# chitchat.thanks
+en	thanks	chitchat.thanks	-
+en	thank you	chitchat.thanks	-
+en	thank you so much	chitchat.thanks	-
+en	cheers	chitchat.thanks	-
+en	thanks cardo	chitchat.thanks	-
+en	much appreciated	chitchat.thanks	-
+es	gracias	chitchat.thanks	-
+es	muchas gracias	chitchat.thanks	-
+es	mil gracias	chitchat.thanks	-
+es	gracias cardo	chitchat.thanks	-
+es	te lo agradezco	chitchat.thanks	-
+es	muy amable	chitchat.thanks	-
+# chitchat.identity
+en	who are you	chitchat.identity	-
+en	what's your name	chitchat.identity	-
+en	what are you	chitchat.identity	-
+en	who made you	chitchat.identity	-
+en	are you a robot	chitchat.identity	-
+en	introduce yourself	chitchat.identity	-
+es	¿quién eres?	chitchat.identity	-
+es	¿cómo te llamas?	chitchat.identity	-
+es	cuál es tu nombre	chitchat.identity	-
+es	qué eres	chitchat.identity	-
+es	¿quién te ha creado?	chitchat.identity	-
+es	preséntate	chitchat.identity	-
+# out_of_scope (must stay below 0.5)
+en	ricardo dice hola	out_of_scope	-
+en	the cat sat quietly	out_of_scope	-
+en	i like turtles	out_of_scope	-
+en	purple elephants dance	out_of_scope	-
+en	banana	out_of_scope	-
+en	my favourite colour is green	out_of_scope	-
+en	please	out_of_scope	-
+es	ricardo dice hola	out_of_scope	-
+es	el perro come pienso	out_of_scope	-
+es	me gustan las tortugas	out_of_scope	-
+es	elefantes morados bailan	out_of_scope	-
+es	plátano	out_of_scope	-
+es	mi color favorito es el verde	out_of_scope	-
+es	por favor	out_of_scope	-
+#
+# ---- rows that also check the command ----
+# call.control
+en	answer the phone	call.control	-	ControlCall(action=ANSWER)
+en	pick up	call.control	-	ControlCall(action=ANSWER)
+en	take the call	call.control	-	ControlCall(action=ANSWER)
+en	hang up	call.control	-	ControlCall(action=HANG_UP)
+en	decline the call	call.control	-	ControlCall(action=REJECT)
+en	don't answer	call.control	-	ControlCall(action=REJECT)
+en	reject this call	call.control	-	ControlCall(action=REJECT)
+en	end the call	call.control	-	ControlCall(action=HANG_UP)
+en	send it to voicemail	call.control	-	ControlCall(action=REJECT)
+es	coge el teléfono	call.control	-	ControlCall(action=ANSWER)
+es	cógelo	call.control	-	ControlCall(action=ANSWER)
+es	rechaza la llamada	call.control	-	ControlCall(action=REJECT)
+es	cuelga	call.control	-	ControlCall(action=HANG_UP)
+es	no contestes	call.control	-	ControlCall(action=REJECT)
+es	contesta la llamada	call.control	-	ControlCall(action=ANSWER)
+es	manda la llamada al buzón	call.control	-	ControlCall(action=REJECT)
+# alarm.control
+en	cancel my 7 am alarm	alarm.control	datetime=7 am	ControlAlarm(action=DELETE, time=07:00)
+en	turn off all my alarms	alarm.control	-	ControlAlarm(action=OFF, all=true)
+en	delete the alarm for tomorrow	alarm.control	datetime=for tomorrow	ControlAlarm(action=DELETE, date=2026-11-05)
+en	turn my 6:30 alarm off	alarm.control	datetime=6:30	ControlAlarm(action=OFF, time=06:30)
+en	cancel the gym alarm	alarm.control	label=gym	ControlAlarm(action=DELETE, label=gym)
+en	change my alarm to 8	alarm.control	new_datetime=8	ControlAlarm(action=MOVE, newTime=08:00)
+en	move my 7 am alarm to 8	alarm.control	datetime=7 am|new_datetime=8	ControlAlarm(action=MOVE, time=07:00, newTime=08:00)
+en	snooze	alarm.control	-	ControlAlarm(action=SNOOZE)
+en	five more minutes	alarm.control	-	ControlAlarm(action=SNOOZE)
+en	stop the alarm	alarm.control	-	ControlAlarm(action=STOP)
+en	turn on my work alarm	alarm.control	label=work	ControlAlarm(action=ON, label=work)
+en	disable my weekday alarm	alarm.control	label=weekday	ControlAlarm(action=OFF, label=weekday)
+en	change my alarm from 7 to 8	alarm.control	datetime=7|new_datetime=8	ControlAlarm(action=MOVE, time=07:00, newTime=08:00)
+en	delete the alarm called gym	alarm.control	label=gym	ControlAlarm(action=DELETE, label=gym)
+en	push my alarm back to 7:30	alarm.control	new_datetime=7:30	ControlAlarm(action=MOVE, newTime=07:30)
+en	remove my alarm on friday at 5	alarm.control	datetime=on friday at 5	ControlAlarm(action=DELETE, time=05:00, date=2026-11-06)
+en	cancel tomorrow's alarm	alarm.control	datetime=tomorrow's	ControlAlarm(action=DELETE, date=2026-11-05)
+en	turn off the alarm	alarm.control	-	ControlAlarm(action=OFF)
+en	move my alarm	alarm.control	-	ControlAlarm(action=MOVE)
+en	change my 7 am alarm	alarm.control	datetime=7 am	ControlAlarm(action=MOVE, time=07:00)
+es	cancela la alarma de las 7	alarm.control	datetime=de las 7	ControlAlarm(action=DELETE, time=07:00)
+es	quita todas las alarmas	alarm.control	-	ControlAlarm(action=DELETE, all=true)
+es	borra la alarma de mañana	alarm.control	datetime=de mañana	ControlAlarm(action=DELETE, date=2026-11-05)
+es	apaga la alarma	alarm.control	-	ControlAlarm(action=OFF)
+es	cambia la alarma a las 8	alarm.control	new_datetime=las 8	ControlAlarm(action=MOVE, newTime=08:00)
+es	cambia la alarma de las 7 a las 8	alarm.control	datetime=de las 7|new_datetime=las 8	ControlAlarm(action=MOVE, time=07:00, newTime=08:00)
+es	cinco minutos más	alarm.control	-	ControlAlarm(action=SNOOZE)
+es	para la alarma	alarm.control	-	ControlAlarm(action=STOP)
+es	activa la alarma de las 6 y media	alarm.control	datetime=de las 6 y media	ControlAlarm(action=ON, time=06:30)
+es	quita la alarma del gimnasio	alarm.control	label=gimnasio	ControlAlarm(action=DELETE, label=gimnasio)
+es	pospón la alarma	alarm.control	-	ControlAlarm(action=SNOOZE)
+es	retrasa la alarma de las 7 a las 7 y media	alarm.control	datetime=de las 7|new_datetime=las 7 y media	ControlAlarm(action=MOVE, time=07:00, newTime=07:30)
+es	desactiva la alarma del viernes	alarm.control	datetime=del viernes	ControlAlarm(action=OFF, date=2026-11-06)
+es	déjame dormir un poco más	alarm.control	-	ControlAlarm(action=SNOOZE)
+es	activa mis alarmas	alarm.control	-	ControlAlarm(action=ON)
+es	cambia la alarma	alarm.control	-	ControlAlarm(action=MOVE)
+es	cambia la alarma de las 7	alarm.control	datetime=de las 7	ControlAlarm(action=MOVE, time=07:00)
+# timer.control
+en	cancel the timer	timer.control	-	ControlTimer(action=CANCEL)
+en	pause the timer	timer.control	-	ControlTimer(action=PAUSE)
+en	resume the timer	timer.control	-	ControlTimer(action=RESUME)
+en	stop the pasta timer	timer.control	label=pasta	ControlTimer(action=CANCEL, label=pasta)
+en	cancel the 10 minute timer	timer.control	duration=10 minute	ControlTimer(action=CANCEL, duration=PT10M)
+en	add 5 minutes to the timer	timer.control	duration=5 minutes	ControlTimer(action=ADD, duration=PT5M)
+en	add two more minutes to the pasta timer	timer.control	duration=two more minutes|label=pasta	ControlTimer(action=ADD, label=pasta, duration=PT2M)
+en	cancel all timers	timer.control	-	ControlTimer(action=CANCEL, all=true)
+en	extend the timer by 5 minutes	timer.control	duration=5 minutes	ControlTimer(action=ADD, duration=PT5M)
+en	change the pasta timer to 12 minutes	timer.control	label=pasta|duration=12 minutes	ControlTimer(action=SET, label=pasta, duration=PT12M)
+en	cancel the timer for the eggs	timer.control	label=eggs	ControlTimer(action=CANCEL, label=eggs)
+en	put another 5 minutes on the timer	timer.control	duration=5 minutes	ControlTimer(action=ADD, duration=PT5M)
+en	add another minute to the timer	timer.control	duration=another minute	ControlTimer(action=ADD, duration=PT1M)
+en	add more time to the timer	timer.control	-	ControlTimer(action=ADD)
+en	add some time to the pasta timer	timer.control	label=pasta	ControlTimer(action=ADD, label=pasta)
+es	cancela el temporizador	timer.control	-	ControlTimer(action=CANCEL)
+es	pausa el temporizador	timer.control	-	ControlTimer(action=PAUSE)
+es	reanuda el temporizador	timer.control	-	ControlTimer(action=RESUME)
+es	para el temporizador de la pasta	timer.control	label=pasta	ControlTimer(action=CANCEL, label=pasta)
+es	cancela el temporizador de 10 minutos	timer.control	duration=10 minutos	ControlTimer(action=CANCEL, duration=PT10M)
+es	añade 5 minutos al temporizador	timer.control	duration=5 minutos	ControlTimer(action=ADD, duration=PT5M)
+es	añade dos minutos más al temporizador de la pasta	timer.control	duration=dos minutos|label=pasta	ControlTimer(action=ADD, label=pasta, duration=PT2M)
+es	quita todos los temporizadores	timer.control	-	ControlTimer(action=CANCEL, all=true)
+es	cambia el temporizador a 12 minutos	timer.control	duration=12 minutos	ControlTimer(action=SET, duration=PT12M)
+es	alarga el temporizador 5 minutos	timer.control	duration=5 minutos	ControlTimer(action=ADD, duration=PT5M)
+es	cancela la cuenta atrás	timer.control	-	ControlTimer(action=CANCEL)
+es	añade otro minuto al temporizador	timer.control	duration=minuto	ControlTimer(action=ADD, duration=PT1M)
+es	añade tiempo al temporizador	timer.control	-	ControlTimer(action=ADD)
+es	dale más tiempo al temporizador de la pasta	timer.control	label=pasta	ControlTimer(action=ADD, label=pasta)
+# timer.show
+en	how much time is left on the pasta timer	timer.show	label=pasta	ShowTimers(label=pasta)
+en	how long is left on the 10 minute timer	timer.show	duration=10 minute	ShowTimers(duration=PT10M)
+en	how's the pasta timer going	timer.show	label=pasta	ShowTimers(label=pasta)
+en	how much longer on the timer	timer.show	-	ShowTimers()
+es	cuánto queda	timer.show	-	ShowTimers()
+es	cuánto le queda al temporizador de la pasta	timer.show	label=pasta	ShowTimers(label=pasta)
+es	cuánto tiempo queda en el temporizador	timer.show	-	ShowTimers()
+es	cuánto falta para el temporizador	timer.show	-	ShowTimers()
+es	cuánto le queda al temporizador de 10 minutos	timer.show	duration=10 minutos	ShowTimers(duration=PT10M)
+# timer.set
+en	set a timer for the pasta	timer.set	label=pasta	SetTimer(label=pasta)
+en	set a 10 minute timer for the pasta	timer.set	duration=10 minute|label=pasta	SetTimer(duration=PT10M, label=pasta)
+en	set the timer to 5 minutes	timer.set	duration=5 minutes	SetTimer(duration=PT5M)
+en	set a timer for 10 minutes for the eggs	timer.set	duration=10 minutes|label=eggs	SetTimer(duration=PT10M, label=eggs)
+en	set a pasta timer for 10 minutes	timer.set	label=pasta|duration=10 minutes	SetTimer(duration=PT10M, label=pasta)
+en	start an egg timer	timer.set	label=egg	SetTimer(label=egg)
+en	set a five minute timer	timer.set	duration=five minute	SetTimer(duration=PT5M)
+en	set a new timer	timer.set	-	SetTimer()
+en	set a twenty five minute timer	timer.set	duration=twenty five minute	SetTimer(duration=PT25M)
+en	start the timer	timer.set	-	SetTimer()
+en	set an hour timer	timer.set	duration=hour	SetTimer(duration=PT1H)
+es	pon un temporizador para la pasta	timer.set	label=pasta	SetTimer(label=pasta)
+es	temporizador de 5 minutos	timer.set	duration=5 minutos	SetTimer(duration=PT5M)
+es	pon 10 minutos	timer.set	duration=10 minutos	SetTimer(duration=PT10M)
+es	avísame en 10 minutos	timer.set	duration=10 minutos	SetTimer(duration=PT10M)
+es	avísame en 10 minutos para sacar la pizza	timer.set	duration=10 minutos|label=sacar la pizza	SetTimer(duration=PT10M, label=sacar la pizza)
+es	pon un temporizador de la pasta de 10 minutos	timer.set	label=pasta|duration=10 minutos	SetTimer(duration=PT10M, label=pasta)
+es	pon un temporizador para 10 minutos	timer.set	duration=10 minutos	SetTimer(duration=PT10M)
+es	temporizador para los huevos	timer.set	label=huevos	SetTimer(label=huevos)
+es	pon una cuenta atrás de 5 minutos	timer.set	duration=5 minutos	SetTimer(duration=PT5M)
+es	ponme media hora	timer.set	duration=media hora	SetTimer(duration=PT30M)
+# calendar.control
+en	cancel my dentist appointment	calendar.control	event_title=dentist	ControlEvent(action=DELETE, title=dentist)
+en	move my meeting with ana to friday at 5	calendar.control	event_title=meeting with ana|new_datetime=friday at 5	ControlEvent(action=MOVE, title=meeting with ana, newDate=2026-11-06, newTime=17:00)
+en	delete lunch with luis from my calendar	calendar.control	event_title=lunch with luis	ControlEvent(action=DELETE, title=lunch with luis)
+en	cancel my 5 o'clock meeting	calendar.control	datetime=5 o'clock	ControlEvent(action=DELETE, time=17:00)
+en	reschedule the dentist appointment to monday	calendar.control	event_title=dentist|new_datetime=monday	ControlEvent(action=MOVE, title=dentist, newDate=2026-11-09)
+en	cancel tomorrow's meeting	calendar.control	datetime=tomorrow's	ControlEvent(action=DELETE, date=2026-11-05)
+en	push my 11 am meeting to 1	calendar.control	datetime=11 am|new_datetime=1	ControlEvent(action=MOVE, time=11:00, newTime=13:00)
+en	cancel my meeting tomorrow	calendar.control	datetime=tomorrow	ControlEvent(action=DELETE, date=2026-11-05)
+en	move the budget meeting to 3 pm	calendar.control	event_title=budget|new_datetime=3 pm	ControlEvent(action=MOVE, title=budget, newTime=15:00)
+en	remove dentist from my calendar	calendar.control	event_title=dentist	ControlEvent(action=DELETE, title=dentist)
+en	cancel the event on friday	calendar.control	datetime=on friday	ControlEvent(action=DELETE, date=2026-11-06)
+en	cancel lunch	calendar.control	event_title=lunch	ControlEvent(action=DELETE, title=lunch)
+en	cancel lunch tomorrow	calendar.control	event_title=lunch|datetime=tomorrow	ControlEvent(action=DELETE, title=lunch, date=2026-11-05)
+en	move the dentist appointment	calendar.control	event_title=dentist	ControlEvent(action=MOVE, title=dentist)
+en	reschedule my meeting	calendar.control	-	ControlEvent(action=MOVE)
+en	move tomorrow's dentist appointment	calendar.control	datetime=tomorrow's|event_title=dentist	ControlEvent(action=MOVE, title=dentist, date=2026-11-05)
+es	cancela la cita del dentista	calendar.control	event_title=dentista	ControlEvent(action=DELETE, title=dentista)
+es	mueve la reunión con ana al viernes a las 5	calendar.control	event_title=reunión con ana|new_datetime=viernes a las 5	ControlEvent(action=MOVE, title=reunión con ana, newDate=2026-11-06, newTime=17:00)
+es	borra la comida con luis del calendario	calendar.control	event_title=comida con luis	ControlEvent(action=DELETE, title=comida con luis)
+es	cancela la reunión de las 5	calendar.control	datetime=de las 5	ControlEvent(action=DELETE, time=17:00)
+es	cambia la cita del dentista al lunes	calendar.control	event_title=dentista|new_datetime=lunes	ControlEvent(action=MOVE, title=dentista, newDate=2026-11-09)
+es	cancela la reunión de mañana	calendar.control	datetime=de mañana	ControlEvent(action=DELETE, date=2026-11-05)
+es	retrasa la reunión de las 11 a la 1	calendar.control	datetime=de las 11|new_datetime=la 1	ControlEvent(action=MOVE, time=11:00, newTime=13:00)
+es	quita dentista de la agenda	calendar.control	event_title=dentista	ControlEvent(action=DELETE, title=dentista)
+es	anula mi cita con el médico	calendar.control	event_title=médico	ControlEvent(action=DELETE, title=médico)
+es	mueve la reunión a las 4	calendar.control	new_datetime=las 4	ControlEvent(action=MOVE, newTime=16:00)
+es	cancela la cita de las 5	calendar.control	datetime=de las 5	ControlEvent(action=DELETE, time=17:00)
+es	quita la cita del dentista de la agenda	calendar.control	event_title=cita del dentista	ControlEvent(action=DELETE, title=cita del dentista)
+es	cancela la cita con el dentista de mañana	calendar.control	event_title=dentista|datetime=de mañana	ControlEvent(action=DELETE, title=dentista, date=2026-11-05)
+es	cancela la cena de mañana	calendar.control	event_title=cena|datetime=de mañana	ControlEvent(action=DELETE, title=cena, date=2026-11-05)
+es	cambia la cita del dentista	calendar.control	event_title=dentista	ControlEvent(action=MOVE, title=dentista)
+es	mueve la reunión	calendar.control	-	ControlEvent(action=MOVE)
+es	mueve la reunión de mañana	calendar.control	datetime=de mañana	ControlEvent(action=MOVE, date=2026-11-05)
+# calendar.query
+en	when is my dentist appointment	calendar.query	event_title=dentist	QueryCalendar(title=dentist)
+en	what do i have at 5	calendar.query	datetime=at 5	QueryCalendar(range=DateRange(start=2026-11-04, endInclusive=2026-11-04), time=17:00)
+en	what time is my meeting with ana	calendar.query	event_title=meeting with ana	QueryCalendar(title=meeting with ana)
+en	what do i have tomorrow morning	calendar.query	datetime=tomorrow morning	QueryCalendar(range=DateRange(start=2026-11-05, endInclusive=2026-11-05))
+en	when's my flight	calendar.query	event_title=flight	QueryCalendar(title=flight)
+en	who is my next meeting with	calendar.query	-	QueryCalendar(nextOnly=true)
+en	how long until my next meeting	calendar.query	-	QueryCalendar(nextOnly=true)
+es	cuándo es la cita con el dentista	calendar.query	event_title=dentista	QueryCalendar(title=dentista)
+es	qué tengo a las 5	calendar.query	datetime=a las 5	QueryCalendar(range=DateRange(start=2026-11-04, endInclusive=2026-11-04), time=17:00)
+es	a qué hora es la reunión con ana	calendar.query	event_title=reunión con ana	QueryCalendar(title=reunión con ana)
+es	qué tengo mañana por la mañana	calendar.query	datetime=mañana por la mañana	QueryCalendar(range=DateRange(start=2026-11-05, endInclusive=2026-11-05))
+es	cuándo tengo dentista	calendar.query	event_title=dentista	QueryCalendar(title=dentista)
+es	qué tengo mañana	calendar.query	datetime=mañana	QueryCalendar(range=DateRange(start=2026-11-05, endInclusive=2026-11-05))
+es	cuánto falta para mi próxima reunión	calendar.query	-	QueryCalendar(nextOnly=true)
+es	quién es mi próxima reunión	calendar.query	-	QueryCalendar(nextOnly=true)
+es	cuál es mi próxima cita	calendar.query	-	QueryCalendar(nextOnly=true)
+# contact.query
+en	what's ana's number	contact.query	contact=ana	ShowContact(contact=ana, field=PHONE)
+en	what's my brother's email	contact.query	contact=my brother	ShowContact(contact=my brother, field=EMAIL)
+en	when is mum's birthday	contact.query	contact=mum	ShowContact(contact=mum, field=BIRTHDAY)
+en	what's luis's address	contact.query	contact=luis	ShowContact(contact=luis, field=ADDRESS)
+en	show me ana's contact	contact.query	contact=ana	ShowContact(contact=ana)
+en	where does ana live	contact.query	contact=ana	ShowContact(contact=ana, field=ADDRESS)
+en	what's the phone number for the dentist	contact.query	contact=the dentist	ShowContact(contact=the dentist, field=PHONE)
+en	find laura's phone number	contact.query	contact=laura	ShowContact(contact=laura, field=PHONE)
+en	what is james' mobile number	contact.query	contact=james	ShowContact(contact=james, field=PHONE)
+es	cuál es el número de ana	contact.query	contact=ana	ShowContact(contact=ana, field=PHONE)
+es	dime el correo de mi hermano	contact.query	contact=mi hermano	ShowContact(contact=mi hermano, field=EMAIL)
+es	cuándo es el cumpleaños de mamá	contact.query	contact=mamá	ShowContact(contact=mamá, field=BIRTHDAY)
+es	cuál es la dirección de luis	contact.query	contact=luis	ShowContact(contact=luis, field=ADDRESS)
+es	dónde vive ana	contact.query	contact=ana	ShowContact(contact=ana, field=ADDRESS)
+es	qué teléfono tiene pedro	contact.query	contact=pedro	ShowContact(contact=pedro, field=PHONE)
+es	busca el teléfono de laura	contact.query	contact=laura	ShowContact(contact=laura, field=PHONE)
+es	cuándo cumple años ana	contact.query	contact=ana	ShowContact(contact=ana, field=BIRTHDAY)
+es	el móvil de luis	contact.query	contact=luis	ShowContact(contact=luis, field=PHONE)
+# media.now
+en	what's playing	media.now	-	NowPlaying
+en	what song is this	media.now	-	NowPlaying
+en	who sings this	media.now	-	NowPlaying
+en	what's this song called	media.now	-	NowPlaying
+en	what am i listening to	media.now	-	NowPlaying
+en	what's the name of this song	media.now	-	NowPlaying
+es	qué está sonando	media.now	-	NowPlaying
+es	qué canción es esta	media.now	-	NowPlaying
+es	quién canta esta canción	media.now	-	NowPlaying
+es	cómo se llama esta canción	media.now	-	NowPlaying
+es	qué suena	media.now	-	NowPlaying
+es	qué estoy escuchando	media.now	-	NowPlaying
+# media.control
+en	rewind 15 seconds	media.control	media_action=rewind|duration=15 seconds	ControlMedia(action=BACK, amount=PT15S)
+en	skip 30 seconds	media.control	media_action=skip|duration=30 seconds	ControlMedia(action=FORWARD, amount=PT30S)
+en	go back 10 seconds	media.control	media_action=go back|duration=10 seconds	ControlMedia(action=BACK, amount=PT10S)
+en	fast forward a minute	media.control	media_action=fast forward|duration=a minute	ControlMedia(action=FORWARD, amount=PT1M)
+en	fast forward	media.control	media_action=fast forward	ControlMedia(action=FORWARD)
+en	rewind	media.control	media_action=rewind	ControlMedia(action=BACK)
+en	skip ahead 30 seconds	media.control	media_action=skip ahead|duration=30 seconds	ControlMedia(action=FORWARD, amount=PT30S)
+en	skip this song	media.control	media_action=skip	ControlMedia(action=NEXT)
+es	retrocede 15 segundos	media.control	media_action=retrocede|duration=15 segundos	ControlMedia(action=BACK, amount=PT15S)
+es	avanza 30 segundos	media.control	media_action=avanza|duration=30 segundos	ControlMedia(action=FORWARD, amount=PT30S)
+es	adelanta un minuto	media.control	media_action=adelanta|duration=un minuto	ControlMedia(action=FORWARD, amount=PT1M)
+es	vuelve atrás 10 segundos	media.control	media_action=vuelve atrás|duration=10 segundos	ControlMedia(action=BACK, amount=PT10S)
+es	rebobina	media.control	media_action=rebobina	ControlMedia(action=BACK)
+es	para la música	media.control	media_action=para	ControlMedia(action=STOP)
+es	pausa	media.control	media_action=pausa	ControlMedia(action=PAUSE)
+# info.briefing
+en	give me my briefing	info.briefing	-	Briefing
+en	how's my day looking	info.briefing	-	Briefing
+en	what's my day like	info.briefing	-	Briefing
+en	brief me	info.briefing	-	Briefing
+en	what does my day look like	info.briefing	-	Briefing
+en	summarize my day	info.briefing	-	Briefing
+es	hazme un resumen del día	info.briefing	-	Briefing
+es	cómo va a ser mi día	info.briefing	-	Briefing
+es	dame el resumen de hoy	info.briefing	-	Briefing
+es	resumen del día	info.briefing	-	Briefing
+es	ponme al día	info.briefing	-	Briefing
+es	qué me espera hoy	info.briefing	-	Briefing
+es	cómo se presenta el día	info.briefing	-	Briefing
+# info.date
+en	how many days until christmas	info.date	datetime=christmas	TellDate(date=2026-12-25, countdown=true)
+en	how long until halloween	info.date	datetime=halloween	TellDate(date=2027-10-31, countdown=true)
+en	how many weeks until june 1st	info.date	datetime=june 1st	TellDate(date=2027-06-01, countdown=true)
+en	days until new year's eve	info.date	datetime=new year's eve	TellDate(date=2026-12-31, countdown=true)
+en	when is christmas	info.date	datetime=christmas	TellDate(date=2026-12-25)
+en	how many days until friday	info.date	datetime=friday	TellDate(date=2026-11-06, countdown=true)
+es	cuántos días faltan para navidad	info.date	datetime=navidad	TellDate(date=2026-12-25, countdown=true)
+es	cuánto queda para nochevieja	info.date	datetime=nochevieja	TellDate(date=2026-12-31, countdown=true)
+es	cuántos días quedan para el 1 de junio	info.date	datetime=1 de junio	TellDate(date=2027-06-01, countdown=true)
+es	cuándo es nochebuena	info.date	datetime=nochebuena	TellDate(date=2026-12-24)
+es	cuántos días faltan para el viernes	info.date	datetime=viernes	TellDate(date=2026-11-06, countdown=true)
+es	cuántas semanas faltan para navidad	info.date	datetime=navidad	TellDate(date=2026-12-25, countdown=true)
+# knowledge.query
+en	what's the capital of australia	knowledge.query	search_query=australia	AskFact(topic=australia, aspect=CAPITAL, question=what's the capital of australia)
+en	how tall is the eiffel tower	knowledge.query	search_query=eiffel tower	AskFact(topic=eiffel tower, aspect=HEIGHT, question=how tall is the eiffel tower)
+en	who wrote don quixote	knowledge.query	search_query=don quixote	AskFact(topic=don quixote, aspect=AUTHOR, question=who wrote don quixote)
+en	when was picasso born	knowledge.query	search_query=picasso	AskFact(topic=picasso, aspect=BORN, question=when was picasso born)
+en	when did einstein die	knowledge.query	search_query=einstein	AskFact(topic=einstein, aspect=DIED, question=when did einstein die)
+en	how many people live in japan	knowledge.query	search_query=japan	AskFact(topic=japan, aspect=POPULATION, question=how many people live in japan)
+en	who is marie curie	knowledge.query	search_query=marie curie	AskFact(topic=marie curie, aspect=SUMMARY, question=who is marie curie)
+en	tell me about black holes	knowledge.query	search_query=black holes	AskFact(topic=black holes, aspect=SUMMARY, question=tell me about black holes)
+en	what is photosynthesis	knowledge.query	search_query=photosynthesis	AskFact(topic=photosynthesis, aspect=SUMMARY, question=what is photosynthesis)
+en	who's the president of france	knowledge.query	search_query=france	AskFact(topic=france, aspect=LEADER, question=who's the president of france)
+en	what's the score of the lakers game	knowledge.query	search_query=lakers game	AskFact(topic=lakers game, aspect=LIVE, question=what's the score of the lakers game)
+en	who won the world cup	knowledge.query	search_query=world cup	AskFact(topic=world cup, aspect=LIVE, question=who won the world cup)
+en	what's in the news	knowledge.query	-	AskFact(aspect=LIVE, question=what's in the news)
+en	what's the apple stock price	knowledge.query	search_query=apple	AskFact(topic=apple, aspect=LIVE, question=what's the apple stock price)
+en	when do the lakers play	knowledge.query	search_query=lakers	AskFact(topic=lakers, aspect=LIVE, question=when do the lakers play)
+en	how old is tom hanks	knowledge.query	search_query=tom hanks	AskFact(topic=tom hanks, aspect=AGE, question=how old is tom hanks)
+en	who painted the mona lisa	knowledge.query	search_query=mona lisa	AskFact(topic=mona lisa, aspect=CREATOR, question=who painted the mona lisa)
+en	latest news	knowledge.query	-	AskFact(aspect=LIVE, question=latest news)
+en	how big is texas	knowledge.query	search_query=texas	AskFact(topic=texas, aspect=AREA, question=how big is texas)
+en	when was google founded	knowledge.query	search_query=google	AskFact(topic=google, aspect=FOUNDED, question=when was google founded)
+en	did barcelona win last night	knowledge.query	search_query=barcelona	AskFact(topic=barcelona, aspect=LIVE, question=did barcelona win last night)
+en	what does serendipity mean	knowledge.query	search_query=serendipity	AskFact(topic=serendipity, aspect=SUMMARY, question=what does serendipity mean)
+en	what's the population of spain	knowledge.query	search_query=spain	AskFact(topic=spain, aspect=POPULATION, question=what's the population of spain)
+en	who is the ceo of apple	knowledge.query	search_query=apple	AskFact(topic=apple, aspect=SUMMARY, question=who is the ceo of apple)
+en	how did the lakers do	knowledge.query	search_query=lakers	AskFact(topic=lakers, aspect=LIVE, question=how did the lakers do)
+en	what do you know about bees	knowledge.query	search_query=bees	AskFact(topic=bees, aspect=SUMMARY, question=what do you know about bees)
+es	cuál es la capital de australia	knowledge.query	search_query=australia	AskFact(topic=australia, aspect=CAPITAL, question=cuál es la capital de australia)
+es	cuánto mide la torre eiffel	knowledge.query	search_query=torre eiffel	AskFact(topic=torre eiffel, aspect=HEIGHT, question=cuánto mide la torre eiffel)
+es	quién escribió el quijote	knowledge.query	search_query=quijote	AskFact(topic=quijote, aspect=AUTHOR, question=quién escribió el quijote)
+es	cuándo nació picasso	knowledge.query	search_query=picasso	AskFact(topic=picasso, aspect=BORN, question=cuándo nació picasso)
+es	cuándo murió einstein	knowledge.query	search_query=einstein	AskFact(topic=einstein, aspect=DIED, question=cuándo murió einstein)
+es	cuánta gente vive en japón	knowledge.query	search_query=japón	AskFact(topic=japón, aspect=POPULATION, question=cuánta gente vive en japón)
+es	quién es marie curie	knowledge.query	search_query=marie curie	AskFact(topic=marie curie, aspect=SUMMARY, question=quién es marie curie)
+es	háblame de los agujeros negros	knowledge.query	search_query=agujeros negros	AskFact(topic=agujeros negros, aspect=SUMMARY, question=háblame de los agujeros negros)
+es	quién es el presidente de francia	knowledge.query	search_query=francia	AskFact(topic=francia, aspect=LEADER, question=quién es el presidente de francia)
+es	cómo ha quedado el madrid	knowledge.query	search_query=madrid	AskFact(topic=madrid, aspect=LIVE, question=cómo ha quedado el madrid)
+es	quién ganó el mundial	knowledge.query	search_query=mundial	AskFact(topic=mundial, aspect=LIVE, question=quién ganó el mundial)
+es	qué noticias hay	knowledge.query	-	AskFact(aspect=LIVE, question=qué noticias hay)
+es	a cuánto están las acciones de apple	knowledge.query	search_query=apple	AskFact(topic=apple, aspect=LIVE, question=a cuánto están las acciones de apple)
+es	cuándo juega el barça	knowledge.query	search_query=barça	AskFact(topic=barça, aspect=LIVE, question=cuándo juega el barça)
+es	cuántos años tiene penélope cruz	knowledge.query	search_query=penélope cruz	AskFact(topic=penélope cruz, aspect=AGE, question=cuántos años tiene penélope cruz)
+es	quién pintó las meninas	knowledge.query	search_query=meninas	AskFact(topic=meninas, aspect=CREATOR, question=quién pintó las meninas)
+es	últimas noticias	knowledge.query	-	AskFact(aspect=LIVE, question=últimas noticias)
+es	qué superficie tiene españa	knowledge.query	search_query=españa	AskFact(topic=españa, aspect=AREA, question=qué superficie tiene españa)
+es	cuándo se fundó google	knowledge.query	search_query=google	AskFact(topic=google, aspect=FOUNDED, question=cuándo se fundó google)
+es	ha ganado el betis	knowledge.query	search_query=betis	AskFact(topic=betis, aspect=LIVE, question=ha ganado el betis)
+es	qué significa resiliencia	knowledge.query	search_query=resiliencia	AskFact(topic=resiliencia, aspect=SUMMARY, question=qué significa resiliencia)
+es	cuántos habitantes tiene españa	knowledge.query	search_query=españa	AskFact(topic=españa, aspect=POPULATION, question=cuántos habitantes tiene españa)
+es	quién va ganando la liga	knowledge.query	search_query=liga	AskFact(topic=liga, aspect=LIVE, question=quién va ganando la liga)
+# web.search
+en	search for running shoes	web.search	search_query=running shoes	WebSearch(query=running shoes)
+en	google cheap flights to rome	web.search	search_query=cheap flights to rome	WebSearch(query=cheap flights to rome)
+en	look up lasagna recipes	web.search	search_query=lasagna recipes	WebSearch(query=lasagna recipes)
+en	why is the sky blue	web.search	search_query=why is the sky blue	WebSearch(query=why is the sky blue)
+en	how do i tie a tie	web.search	search_query=how do i tie a tie	WebSearch(query=how do i tie a tie)
+en	search the web for the capital of france	web.search	search_query=the capital of france	WebSearch(query=the capital of france)
+en	where can i buy stamps online	web.search	search_query=where can i buy stamps online	WebSearch(query=where can i buy stamps online)
+en	which phone is best	web.search	search_query=which phone is best	WebSearch(query=which phone is best)
+es	busca zapatillas para correr	web.search	search_query=zapatillas para correr	WebSearch(query=zapatillas para correr)
+es	busca en internet vuelos baratos a roma	web.search	search_query=vuelos baratos a roma	WebSearch(query=vuelos baratos a roma)
+es	busca recetas de lasaña	web.search	search_query=recetas de lasaña	WebSearch(query=recetas de lasaña)
+es	por qué el cielo es azul	web.search	search_query=por qué el cielo es azul	WebSearch(query=por qué el cielo es azul)
+es	cómo se hace una tortilla de patatas	web.search	search_query=cómo se hace una tortilla de patatas	WebSearch(query=cómo se hace una tortilla de patatas)
+es	googlea la capital de francia	web.search	search_query=la capital de francia	WebSearch(query=la capital de francia)
+es	dónde puedo comprar sellos	web.search	search_query=dónde puedo comprar sellos	WebSearch(query=dónde puedo comprar sellos)
+es	cuál es el mejor móvil	web.search	search_query=cuál es el mejor móvil	WebSearch(query=cuál es el mejor móvil)
+# translate.text
+en	translate good morning to french	translate.text	search_query=good morning|language=french	Translate(text=good morning, to=french)
+en	how do you say thank you in japanese	translate.text	search_query=thank you|language=japanese	Translate(text=thank you, to=japanese)
+en	what's hello in italian	translate.text	search_query=hello|language=italian	Translate(text=hello, to=italian)
+en	translate i would like two beers into spanish	translate.text	search_query=i would like two beers|language=spanish	Translate(text=i would like two beers, to=spanish)
+en	translate this	translate.text	-	Translate()
+en	what's the german word for butterfly	translate.text	language=german|search_query=butterfly	Translate(text=butterfly, to=german)
+en	how do i say where is the station in german	translate.text	search_query=where is the station|language=german	Translate(text=where is the station, to=german)
+en	translate to french good night	translate.text	language=french|search_query=good night	Translate(text=good night, to=french)
+es	traduce buenos días al francés	translate.text	search_query=buenos días|language=francés	Translate(text=buenos días, to=francés)
+es	cómo se dice gracias en japonés	translate.text	search_query=gracias|language=japonés	Translate(text=gracias, to=japonés)
+es	traduce al francés buenas noches	translate.text	language=francés|search_query=buenas noches	Translate(text=buenas noches, to=francés)
+es	cómo se dice en inglés mariposa	translate.text	language=inglés|search_query=mariposa	Translate(text=mariposa, to=inglés)
+es	traduce esto	translate.text	-	Translate()
+es	qué significa butterfly en español	translate.text	search_query=butterfly|language=español	Translate(text=butterfly, to=español)
+es	cómo digo dónde está la estación en alemán	translate.text	search_query=dónde está la estación|language=alemán	Translate(text=dónde está la estación, to=alemán)
+es	traduce me gustaría una cerveza al inglés	translate.text	search_query=me gustaría una cerveza|language=inglés	Translate(text=me gustaría una cerveza, to=inglés)
+# convert.units
+en	what's the dollar at	convert.units	unit_from=dollar	ConvertUnits(value=1.0, from=dollar, to=EUR)
+en	how much is 50 dollars in euros	convert.units	quantity=50|unit_from=dollars|unit_to=euros	ConvertUnits(value=50.0, from=dollars, to=euros)
+en	how much is 50 dollars	convert.units	quantity=50|unit_from=dollars	ConvertUnits(value=50.0, from=dollars, to=EUR)
+en	euro to dollar	convert.units	unit_from=euro|unit_to=dollar	ConvertUnits(value=1.0, from=euro, to=dollar)
+en	what's the exchange rate for the pound	convert.units	unit_from=pound	ConvertUnits(value=1.0, from=pound, to=EUR)
+en	how many euros is 20 pounds	convert.units	unit_to=euros|quantity=20|unit_from=pounds	ConvertUnits(value=20.0, from=pounds, to=euros)
+en	convert 100 swiss francs to euros	convert.units	quantity=100|unit_from=swiss francs|unit_to=euros	ConvertUnits(value=100.0, from=swiss francs, to=euros)
+en	convert 5 pounds to kilos	convert.units	quantity=5|unit_from=pounds|unit_to=kilos	ConvertUnits(value=5.0, from=pounds, to=kilos)
+en	how much is the yen worth	convert.units	unit_from=yen	ConvertUnits(value=1.0, from=yen, to=EUR)
+en	100 dollars	convert.units	quantity=100|unit_from=dollars	ConvertUnits(value=100.0, from=dollars, to=EUR)
+en	5 miles in km	convert.units	quantity=5|unit_from=miles|unit_to=km	ConvertUnits(value=5.0, from=miles, to=km)
+en	how much is a pound in euros	convert.units	unit_from=pound|unit_to=euros	ConvertUnits(value=1.0, from=pound, to=euros)
+en	what's the euro worth today	convert.units	unit_from=euro	ConvertUnits(value=1.0, from=euro, to=USD)
+es	a cuánto está el dólar	convert.units	unit_from=dólar	ConvertUnits(value=1.0, from=dólar, to=EUR)
+es	cuánto son 50 dólares en euros	convert.units	quantity=50|unit_from=dólares|unit_to=euros	ConvertUnits(value=50.0, from=dólares, to=euros)
+es	cuánto son 50 dólares	convert.units	quantity=50|unit_from=dólares	ConvertUnits(value=50.0, from=dólares, to=EUR)
+es	euro a dólar	convert.units	unit_from=euro|unit_to=dólar	ConvertUnits(value=1.0, from=euro, to=dólar)
+es	cuál es el tipo de cambio de la libra	convert.units	unit_from=libra	ConvertUnits(value=1.0, from=libra, to=EUR)
+es	cuántos euros son 20 libras	convert.units	unit_to=euros|quantity=20|unit_from=libras	ConvertUnits(value=20.0, from=libras, to=euros)
+es	convierte 100 francos suizos a euros	convert.units	quantity=100|unit_from=francos suizos|unit_to=euros	ConvertUnits(value=100.0, from=francos suizos, to=euros)
+es	convierte 5 libras a kilos	convert.units	quantity=5|unit_from=libras|unit_to=kilos	ConvertUnits(value=5.0, from=libras, to=kilos)
+es	cuánto vale el yen	convert.units	unit_from=yen	ConvertUnits(value=1.0, from=yen, to=EUR)
+es	a cómo está la libra	convert.units	unit_from=libra	ConvertUnits(value=1.0, from=libra, to=EUR)
+es	5 millas en kilómetros	convert.units	quantity=5|unit_from=millas|unit_to=kilómetros	ConvertUnits(value=5.0, from=millas, to=kilómetros)
+es	cuánto es una libra en euros	convert.units	quantity=una|unit_from=libra|unit_to=euros	ConvertUnits(value=1.0, from=libra, to=euros)
+es	a cuánto está el euro hoy	convert.units	unit_from=euro	ConvertUnits(value=1.0, from=euro, to=USD)
+# maps.parking
+en	i parked here	maps.parking	-	Parking(action=SAVE)
+en	where did i park	maps.parking	-	Parking(action=FIND)
+en	where's my car	maps.parking	-	Parking(action=FIND)
+en	remember where i parked	maps.parking	-	Parking(action=SAVE)
+en	find my car	maps.parking	-	Parking(action=FIND)
+en	save my parking spot	maps.parking	-	Parking(action=SAVE)
+en	remember where i parked my car	maps.parking	-	Parking(action=SAVE)
+en	where did i leave my car	maps.parking	-	Parking(action=FIND)
+es	he aparcado aquí	maps.parking	-	Parking(action=SAVE)
+es	dónde he aparcado	maps.parking	-	Parking(action=FIND)
+es	dónde está mi coche	maps.parking	-	Parking(action=FIND)
+es	recuerda dónde he aparcado	maps.parking	-	Parking(action=SAVE)
+es	encuentra mi coche	maps.parking	-	Parking(action=FIND)
+es	guarda dónde he aparcado	maps.parking	-	Parking(action=SAVE)
+es	dónde he dejado el coche	maps.parking	-	Parking(action=FIND)
+es	dónde tengo aparcado el coche	maps.parking	-	Parking(action=FIND)
+# cardo.settings
+en	change the language	cardo.settings	-	OpenCardoSettings(page=LANGUAGE)
+en	speak spanish	cardo.settings	-	OpenCardoSettings(page=LANGUAGE)
+en	teach you my voice again	cardo.settings	-	OpenCardoSettings(page=OWNER_VOICE)
+en	delete my voice	cardo.settings	-	OpenCardoSettings(page=OWNER_VOICE)
+en	change the wake word	cardo.settings	-	OpenCardoSettings(page=WAKE_PHRASE)
+en	stop going online	cardo.settings	-	OpenCardoSettings(page=MODE)
+en	open your settings	cardo.settings	-	OpenCardoSettings()
+en	switch to spanish	cardo.settings	-	OpenCardoSettings(page=LANGUAGE)
+en	go offline	cardo.settings	-	OpenCardoSettings(page=MODE)
+es	cambia el idioma	cardo.settings	-	OpenCardoSettings(page=LANGUAGE)
+es	habla en inglés	cardo.settings	-	OpenCardoSettings(page=LANGUAGE)
+es	quiero enseñarte mi voz otra vez	cardo.settings	-	OpenCardoSettings(page=OWNER_VOICE)
+es	borra mi voz	cardo.settings	-	OpenCardoSettings(page=OWNER_VOICE)
+es	cambia la palabra de activación	cardo.settings	-	OpenCardoSettings(page=WAKE_PHRASE)
+es	deja de usar internet	cardo.settings	-	OpenCardoSettings(page=MODE)
+es	abre tus ajustes	cardo.settings	-	OpenCardoSettings()
+es	vuelve a grabar mi voz	cardo.settings	-	OpenCardoSettings(page=OWNER_VOICE)
+# chitchat.joke
+en	tell me a joke	chitchat.joke	-	Joke
+en	another joke	chitchat.joke	-	Joke
+en	make me laugh	chitchat.joke	-	Joke
+en	do you know any jokes	chitchat.joke	-	Joke
+en	joke	chitchat.joke	-	Joke
+en	say something funny	chitchat.joke	-	Joke
+en	tell me another joke	chitchat.joke	-	Joke
+es	cuéntame un chiste	chitchat.joke	-	Joke
+es	otro chiste	chitchat.joke	-	Joke
+es	hazme reír	chitchat.joke	-	Joke
+es	sabes algún chiste	chitchat.joke	-	Joke
+es	dime algo gracioso	chitchat.joke	-	Joke
+es	un chiste	chitchat.joke	-	Joke
+es	cuéntame otro	chitchat.joke	-	Joke
+# chitchat.random
+en	flip a coin	chitchat.random	-	PickRandom(kind=COIN)
+en	heads or tails	chitchat.random	-	PickRandom(kind=COIN)
+en	roll a dice	chitchat.random	-	PickRandom(kind=DICE)
+en	roll a 20 sided die	chitchat.random	-	PickRandom(kind=DICE, max=20)
+en	pick a number between 1 and 50	chitchat.random	-	PickRandom(kind=NUMBER, max=50)
+en	give me a random number	chitchat.random	-	PickRandom(kind=NUMBER)
+en	random number	chitchat.random	-	PickRandom(kind=NUMBER)
+en	pick a number from one to one hundred	chitchat.random	-	PickRandom(kind=NUMBER, max=100)
+es	tira una moneda	chitchat.random	-	PickRandom(kind=COIN)
+es	cara o cruz	chitchat.random	-	PickRandom(kind=COIN)
+es	tira un dado	chitchat.random	-	PickRandom(kind=DICE)
+es	lanza un dado de 20 caras	chitchat.random	-	PickRandom(kind=DICE, max=20)
+es	dime un número entre 1 y 50	chitchat.random	-	PickRandom(kind=NUMBER, max=50)
+es	elige un número al azar	chitchat.random	-	PickRandom(kind=NUMBER)
+es	dime un número del uno al cien	chitchat.random	-	PickRandom(kind=NUMBER, max=100)
+es	échalo a cara o cruz	chitchat.random	-	PickRandom(kind=COIN)
+# reminder.create
+en	add milk to my shopping list	reminder.create	task=milk|list_name=shopping	CreateReminder(task=milk, list=shopping)
+en	remind me to call mum when i get home	reminder.create	task=call mum|trigger=i get home	CreateReminder(task=call mum, trigger=ARRIVE_HOME)
+en	when i leave work remind me to buy bread	reminder.create	trigger=i leave work|task=buy bread	CreateReminder(task=buy bread, trigger=LEAVE_WORK)
+en	add eggs and bread to the shopping list	reminder.create	task=eggs and bread|list_name=shopping	CreateReminder(task=eggs and bread, list=shopping)
+en	put batteries on my list	reminder.create	task=batteries|list_name=my	CreateReminder(task=batteries)
+en	remind me when i get in the car to check the tyres	reminder.create	trigger=i get in the car|task=check the tyres	CreateReminder(task=check the tyres, trigger=ENTER_CAR)
+en	remind me to water the plants tomorrow at 9	reminder.create	task=water the plants|datetime=tomorrow at 9	CreateReminder(task=water the plants, at=2026-11-05T09:00)
+en	add to my shopping list tomatoes	reminder.create	list_name=shopping|task=tomatoes	CreateReminder(task=tomatoes, list=shopping)
+en	remind me in 10 minutes	reminder.create	datetime=in 10 minutes	CreateReminder(at=2026-11-04T10:25)
+en	remind me tomorrow	reminder.create	datetime=tomorrow	CreateReminder()
+en	remind me tomorrow to call pedro	reminder.create	datetime=tomorrow|task=call pedro	CreateReminder(task=call pedro)
+en	remind me about the meeting	reminder.create	task=the meeting	CreateReminder(task=the meeting)
+en	add milk to the list	reminder.create	task=milk|list_name=the	CreateReminder(task=milk)
+en	remind me to call mum	reminder.create	task=call mum	CreateReminder(task=call mum)
+en	remind me on friday	reminder.create	datetime=on friday	CreateReminder()
+es	añade leche a la lista de la compra	reminder.create	task=leche|list_name=compra	CreateReminder(task=leche, list=compra)
+es	recuérdame llamar a mamá cuando llegue a casa	reminder.create	task=llamar a mamá|trigger=llegue a casa	CreateReminder(task=llamar a mamá, trigger=ARRIVE_HOME)
+es	cuando salga del trabajo recuérdame comprar pan	reminder.create	trigger=salga del trabajo|task=comprar pan	CreateReminder(task=comprar pan, trigger=LEAVE_WORK)
+es	apunta huevos y pan en la lista de la compra	reminder.create	task=huevos y pan|list_name=compra	CreateReminder(task=huevos y pan, list=compra)
+es	recuérdame cuando me suba al coche mirar las ruedas	reminder.create	trigger=me suba al coche|task=mirar las ruedas	CreateReminder(task=mirar las ruedas, trigger=ENTER_CAR)
+es	recuérdame regar las plantas mañana a las 9	reminder.create	task=regar las plantas|datetime=mañana a las 9	CreateReminder(task=regar las plantas, at=2026-11-05T09:00)
+es	apunta en la lista de la compra tomates	reminder.create	list_name=compra|task=tomates	CreateReminder(task=tomates, list=compra)
+es	pon pilas en mi lista de regalos	reminder.create	task=pilas|list_name=regalos	CreateReminder(task=pilas, list=regalos)
+es	recuérdame en 10 minutos sacar la pizza	reminder.create	datetime=en 10 minutos|task=sacar la pizza	CreateReminder(task=sacar la pizza, at=2026-11-04T10:25)
+es	recuérdame en 10 minutos	reminder.create	datetime=en 10 minutos	CreateReminder(at=2026-11-04T10:25)
+es	recuérdame mañana	reminder.create	datetime=mañana	CreateReminder()
+es	añade leche a la lista	reminder.create	task=leche	CreateReminder(task=leche)
+es	apunta leche en mi lista	reminder.create	task=leche	CreateReminder(task=leche)
+es	pon un recordatorio para el viernes	reminder.create	datetime=el viernes	CreateReminder()
+# reminder.list
+en	what's on my shopping list	reminder.list	list_name=shopping	ListReminders(list=shopping)
+en	show my shopping list	reminder.list	list_name=shopping	ListReminders(list=shopping)
+en	read my to-do list	reminder.list	list_name=to-do	ListReminders(list=to-do)
+en	what do i have on my shopping list	reminder.list	list_name=shopping	ListReminders(list=shopping)
+en	show my reminders for tomorrow	reminder.list	datetime=for tomorrow	ListReminders(range=DateRange(start=2026-11-05, endInclusive=2026-11-05))
+en	open my grocery list	reminder.list	list_name=grocery	ListReminders(list=grocery)
+es	qué hay en la lista de la compra	reminder.list	list_name=compra	ListReminders(list=compra)
+es	enséñame la lista de la compra	reminder.list	list_name=compra	ListReminders(list=compra)
+es	léeme mi lista de tareas	reminder.list	list_name=tareas	ListReminders(list=tareas)
+es	qué tengo en la lista de la compra	reminder.list	list_name=compra	ListReminders(list=compra)
+es	mis recordatorios de mañana	reminder.list	datetime=de mañana	ListReminders(range=DateRange(start=2026-11-05, endInclusive=2026-11-05))
+es	dime la lista de la compra	reminder.list	list_name=compra	ListReminders(list=compra)
+es	qué hay en la lista	reminder.list	-	ListReminders()
+# reminder.cancel
+en	remove milk from my shopping list	reminder.cancel	task=milk|list_name=shopping	CancelReminder(query=milk, list=shopping)
+en	mark buy milk as done	reminder.cancel	task=buy milk	CancelReminder(query=buy milk, done=true)
+en	cancel the reminder to call mum	reminder.cancel	task=call mum	CancelReminder(query=call mum)
+en	complete the reminder to buy milk	reminder.cancel	task=buy milk	CancelReminder(query=buy milk, done=true)
+en	cross eggs off my shopping list	reminder.cancel	task=eggs|list_name=shopping	CancelReminder(query=eggs, list=shopping, done=true)
+en	cancel my 5 pm reminder	reminder.cancel	datetime=5 pm	CancelReminder(time=17:00)
+en	check off milk	reminder.cancel	task=milk	CancelReminder(query=milk, done=true)
+es	quita la leche de la lista de la compra	reminder.cancel	task=leche|list_name=compra	CancelReminder(query=leche, list=compra)
+es	marca comprar leche como hecho	reminder.cancel	task=comprar leche	CancelReminder(query=comprar leche, done=true)
+es	cancela el recordatorio de llamar a mamá	reminder.cancel	task=llamar a mamá	CancelReminder(query=llamar a mamá)
+es	ya he comprado la leche	reminder.cancel	task=leche	CancelReminder(query=leche, done=true)
+es	tacha los huevos de la lista de la compra	reminder.cancel	task=huevos|list_name=compra	CancelReminder(query=huevos, list=compra, done=true)
+es	borra el recordatorio de las 5	reminder.cancel	datetime=de las 5	CancelReminder(time=17:00)
+es	completa el recordatorio de comprar leche	reminder.cancel	task=comprar leche	CancelReminder(query=comprar leche, done=true)
+es	ya he llamado a pedro	reminder.cancel	task=llamado a pedro	CancelReminder(query=llamado a pedro, done=true)
+es	quita la leche de la lista	reminder.cancel	task=leche	CancelReminder(query=leche)
+# note.show
+en	find my note about the wifi	note.show	search_query=the wifi	ShowNotes(query=the wifi)
+en	show my notes about the trip	note.show	search_query=the trip	ShowNotes(query=the trip)
+en	search my notes for passwords	note.show	search_query=passwords	ShowNotes(query=passwords)
+en	what did i note about the boiler	note.show	search_query=the boiler	ShowNotes(query=the boiler)
+es	busca la nota del wifi	note.show	search_query=wifi	ShowNotes(query=wifi)
+es	enséñame mis notas sobre el viaje	note.show	search_query=viaje	ShowNotes(query=viaje)
+es	qué apunté sobre la caldera	note.show	search_query=caldera	ShowNotes(query=caldera)
+es	busca en mis notas la contraseña	note.show	search_query=la contraseña	ShowNotes(query=la contraseña)
+es	lee mis notas de cocina	note.show	search_query=cocina	ShowNotes(query=cocina)
+# message.read
+en	read my emails	message.read	messaging_app=emails	ReadMessages(app=EMAIL)
+en	do i have any new emails	message.read	messaging_app=emails	ReadMessages(app=EMAIL)
+en	check my inbox	message.read	messaging_app=inbox	ReadMessages(app=EMAIL)
+en	any emails from ana	message.read	messaging_app=emails|contact=ana	ReadMessages(contact=ana, app=EMAIL)
+en	read my last message	message.read	-	ReadMessages(app=ANY)
+es	lee mis correos	message.read	messaging_app=correos	ReadMessages(app=EMAIL)
+es	tengo correos nuevos	message.read	messaging_app=correos	ReadMessages(app=EMAIL)
+es	mira mi correo	message.read	messaging_app=correo	ReadMessages(app=EMAIL)
+es	tengo algún correo de ana	message.read	messaging_app=correo|contact=ana	ReadMessages(contact=ana, app=EMAIL)
+es	lee mi último mensaje	message.read	-	ReadMessages(app=ANY)
+es	lee mi último mensaje de ana	message.read	contact=ana	ReadMessages(contact=ana, app=ANY)
+# call.history
+en	did ana call me	call.history	contact=ana	CallHistory(contact=ana)
+en	when did luis call	call.history	contact=luis	CallHistory(contact=luis)
+en	show missed calls from ana	call.history	contact=ana	CallHistory(missedOnly=true, contact=ana)
+en	has mum called	call.history	contact=mum	CallHistory(contact=mum)
+en	missed calls from mum	call.history	contact=mum	CallHistory(missedOnly=true, contact=mum)
+es	me ha llamado ana	call.history	contact=ana	CallHistory(contact=ana)
+es	cuándo me llamó luis	call.history	contact=luis	CallHistory(contact=luis)
+es	llamadas perdidas de ana	call.history	contact=ana	CallHistory(missedOnly=true, contact=ana)
+es	mamá me ha llamado	call.history	contact=mamá	CallHistory(contact=mamá)
+es	tengo llamadas perdidas de mamá	call.history	contact=mamá	CallHistory(missedOnly=true, contact=mamá)
+# call.contact
+en	call ana on whatsapp	call.contact	contact=ana|messaging_app=whatsapp	CallContact(contact=ana, app=WHATSAPP)
+en	whatsapp call to luis	call.contact	messaging_app=whatsapp|contact=luis	CallContact(contact=luis, app=WHATSAPP)
+en	call mum on speaker	call.contact	contact=mum	CallContact(contact=mum, speaker=true)
+en	call home	call.contact	contact=home	CallContact(contact=home)
+en	call ana on her mobile	call.contact	contact=ana|number_label=mobile	CallContact(contact=ana, label=MOBILE)
+en	video call ana on whatsapp	call.contact	contact=ana|messaging_app=whatsapp	CallContact(contact=ana, app=WHATSAPP)
+es	llama a ana por whatsapp	call.contact	contact=ana|messaging_app=whatsapp	CallContact(contact=ana, app=WHATSAPP)
+es	videollamada con luis por whatsapp	call.contact	contact=luis|messaging_app=whatsapp	CallContact(contact=luis, app=WHATSAPP)
+es	llama a mamá con el altavoz	call.contact	contact=mamá	CallContact(contact=mamá, speaker=true)
+es	llama a casa	call.contact	contact=casa	CallContact(contact=casa)
+es	llama a ana al móvil	call.contact	contact=ana|number_label=móvil	CallContact(contact=ana, label=MOBILE)
+es	haz una llamada de whatsapp a ana	call.contact	messaging_app=whatsapp|contact=ana	CallContact(contact=ana, app=WHATSAPP)
+# device.dnd
+en	do not disturb until 8	device.dnd	datetime=8	DoNotDisturb(state=ON, duration=PT9H45M)
+en	turn on do not disturb until tomorrow	device.dnd	on_off=on|datetime=tomorrow	DoNotDisturb(state=ON, duration=PT21H45M)
+en	don't disturb me until 5 pm	device.dnd	datetime=5 pm	DoNotDisturb(state=ON, duration=PT6H45M)
+en	turn on do not disturb for two hours	device.dnd	on_off=on|duration=two hours	DoNotDisturb(state=ON, duration=PT2H)
+es	no molestar hasta las 8	device.dnd	datetime=las 8	DoNotDisturb(state=ON, duration=PT9H45M)
+es	activa no molestar hasta mañana	device.dnd	on_off=activa|datetime=mañana	DoNotDisturb(state=ON, duration=PT21H45M)
+es	no me molestes hasta las 5 de la tarde	device.dnd	datetime=las 5 de la tarde	DoNotDisturb(state=ON, duration=PT6H45M)
+es	activa no molestar durante dos horas	device.dnd	on_off=activa|duration=dos horas	DoNotDisturb(state=ON, duration=PT2H)
+# weather.query
+en	when is sunset	weather.query	-	Weather(aspect=SUN)
+en	what time does the sun rise tomorrow	weather.query	datetime=tomorrow	Weather(range=DateRange(start=2026-11-05, endInclusive=2026-11-05), aspect=SUN)
+en	will it rain tomorrow in paris	weather.query	datetime=tomorrow|place=paris	Weather(place=paris, range=DateRange(start=2026-11-05, endInclusive=2026-11-05), aspect=RAIN)
+en	is it windy	weather.query	-	Weather(aspect=WIND)
+en	how cold is it in madrid	weather.query	place=madrid	Weather(place=madrid, aspect=TEMPERATURE)
+en	what's the chance of rain tomorrow	weather.query	datetime=tomorrow	Weather(range=DateRange(start=2026-11-05, endInclusive=2026-11-05), aspect=RAIN)
+en	what's the weather like tomorrow morning	weather.query	datetime=tomorrow morning	Weather(range=DateRange(start=2026-11-05, endInclusive=2026-11-05), aspect=GENERAL)
+en	will it rain this weekend	weather.query	datetime=this weekend	Weather(range=DateRange(start=2026-11-07, endInclusive=2026-11-08), aspect=RAIN)
+en	when does it get dark	weather.query	-	Weather(aspect=SUN)
+en	do i need a coat	weather.query	-	Weather(aspect=TEMPERATURE)
+en	will it be sunny tomorrow	weather.query	datetime=tomorrow	Weather(range=DateRange(start=2026-11-05, endInclusive=2026-11-05), aspect=GENERAL)
+es	a qué hora se pone el sol	weather.query	-	Weather(aspect=SUN)
+es	cuándo amanece mañana	weather.query	datetime=mañana	Weather(range=DateRange(start=2026-11-05, endInclusive=2026-11-05), aspect=SUN)
+es	va a llover mañana en sevilla	weather.query	datetime=mañana|place=sevilla	Weather(place=sevilla, range=DateRange(start=2026-11-05, endInclusive=2026-11-05), aspect=RAIN)
+es	hace viento	weather.query	-	Weather(aspect=WIND)
+es	qué temperatura hace en madrid	weather.query	place=madrid	Weather(place=madrid, aspect=TEMPERATURE)
+es	qué probabilidad de lluvia hay mañana	weather.query	datetime=mañana	Weather(range=DateRange(start=2026-11-05, endInclusive=2026-11-05), aspect=RAIN)
+es	qué tiempo hace mañana por la mañana	weather.query	datetime=mañana por la mañana	Weather(range=DateRange(start=2026-11-05, endInclusive=2026-11-05), aspect=GENERAL)
+es	va a llover este fin de semana	weather.query	datetime=este fin de semana	Weather(range=DateRange(start=2026-11-07, endInclusive=2026-11-08), aspect=RAIN)
+es	lloverá mañana	weather.query	datetime=mañana	Weather(range=DateRange(start=2026-11-05, endInclusive=2026-11-05), aspect=RAIN)
+es	necesito abrigo	weather.query	-	Weather(aspect=TEMPERATURE)
+es	a qué hora anochece	weather.query	-	Weather(aspect=SUN)
+es	hará sol mañana	weather.query	datetime=mañana	Weather(range=DateRange(start=2026-11-05, endInclusive=2026-11-05), aspect=GENERAL)
+es	necesito paraguas en londres mañana	weather.query	place=londres|datetime=mañana	Weather(place=londres, range=DateRange(start=2026-11-05, endInclusive=2026-11-05), aspect=RAIN)
+# cardo.cancel
+en	undo that	cardo.cancel	-	Cancel
+en	undo	cardo.cancel	-	Cancel
+en	scratch that	cardo.cancel	-	Cancel
+es	deshazlo	cardo.cancel	-	Cancel
+es	deshaz eso	cardo.cancel	-	Cancel
+es	deshacer	cardo.cancel	-	Cancel
+# message.reply
+en	answer	message.reply	-	ReplyMessage()
+en	reply i'm on my way	message.reply	message_body=i'm on my way	ReplyMessage(body=i'm on my way)
+es	responde	message.reply	-	ReplyMessage()
+es	responde que voy de camino	message.reply	message_body=voy de camino	ReplyMessage(body=voy de camino)
+es	responde vale emoji de pulgar arriba	message.reply	message_body=vale emoji de pulgar arriba	ReplyMessage(body=vale 👍)
+# maps.directions
+en	take me to work	maps.directions	destination=work	Directions(destination=work, mode=DRIVING)
+es	cómo llego al aeropuerto	maps.directions	destination=aeropuerto	Directions(destination=aeropuerto, mode=DRIVING)
+es	llévame al trabajo	maps.directions	destination=trabajo	Directions(destination=trabajo, mode=DRIVING)
+# alarm.set
+en	set an alarm for 7	alarm.set	datetime=for 7	SetAlarm(time=19:00, date=2026-11-04)
+en	wake me up at 7	alarm.set	datetime=at 7	SetAlarm(time=07:00, date=2026-11-05)
+en	set my alarm for 6:30 every weekday	alarm.set	datetime=for 6:30 every weekday	SetAlarm(time=06:30, repeat=Recurrence(days=[MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY]))
+en	alarm tomorrow at 8	alarm.set	datetime=tomorrow at 8	SetAlarm(time=08:00, date=2026-11-05)
+es	despiértame a las 7	alarm.set	datetime=a las 7	SetAlarm(time=07:00, date=2026-11-05)
+es	pon la alarma a las 6 y media entre semana	alarm.set	datetime=a las 6 y media entre semana	SetAlarm(time=06:30, repeat=Recurrence(days=[MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY]))
+es	alarma mañana a las 8	alarm.set	datetime=mañana a las 8	SetAlarm(time=08:00, date=2026-11-05)
+# device.volume
+en	turn it up	device.volume	-	Volume(stream=MEDIA, action=UP)
+es	pon el volumen al 50%	device.volume	level=50%	Volume(stream=MEDIA, action=SET, percent=50)
+# app.open
+es	abre los ajustes	app.open	app_name=ajustes	OpenApp(name=ajustes)
+# calc.evaluate
+en	what's 5 times 3	calc.evaluate	expression=5 times 3	Calculate(expression=5 times 3)
+es	cuánto es 5 por 3	calc.evaluate	expression=5 por 3	Calculate(expression=5 por 3)
+# info.time
+en	what is the time	info.time	-	TellTime()
+# device.battery
+en	what is my battery level	device.battery	-	BatteryLevel
+# message.send
+en	send a message to ana saying hello on whatsapp	message.send	contact=ana|message_body=hello on whatsapp	SendMessage(recipient=Contact(name=ana), body=hello on whatsapp, app=SMS)
+en	text ana happy birthday cake emoji	message.send	contact=ana|message_body=happy birthday cake emoji	SendMessage(recipient=Contact(name=ana), body=happy birthday 🎂, app=SMS)
+es	manda un mensaje a ana que diga hola	message.send	contact=ana|message_body=hola	SendMessage(recipient=Contact(name=ana), body=hola, app=SMS)
+es	dile a ana que llego tarde	message.send	contact=ana|message_body=llego tarde	SendMessage(recipient=Contact(name=ana), body=llego tarde, app=SMS)
+# chitchat.identity
+en	tell me about yourself	chitchat.identity	-	Identity
+# media.play
+es	pon media hora de música	media.play	media_query=media hora de música	PlayMedia(query=media hora de música)
+es	pon música	media.play	media_query=música	PlayMedia(query=música)
+# note.create
+es	apunta que mañana viene el fontanero	note.create	note_text=mañana viene el fontanero	CreateNote(text=mañana viene el fontanero)
+# device.panel
+es	quita el modo avión	device.panel	on_off=quita|setting=modo avión	OpenPanel(setting=AIRPLANE, desired=OFF)

@@ -1,20 +1,98 @@
 # Cardo
 
-Cardo is a private voice assistant for Android. Say "Cardo" and it handles calls, messages, alarms, timers, reminders, calendar, apps, music and device settings in English or Spanish — like iPhone 13-era Siri, but entirely on your phone.
+A private voice assistant for Android, in English and Spanish. Your voice is processed on your phone and never leaves it.
 
-**Cardo has no internet permission.** Speech recognition, understanding and its voice all run on the device. Nothing you say is sent anywhere or used for training.
+[![CI](https://github.com/SodaFMR/cardo/actions/workflows/ci.yml/badge.svg)](https://github.com/SodaFMR/cardo/actions/workflows/ci.yml)
+[![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue.svg)](LICENSE)
 
-Status: in development. Design: [docs/specs/2026-11-01-cardo-v1-design.md](docs/specs/2026-11-01-cardo-v1-design.md).
+> **In development. There is no release yet.** What is in `main` today installs and registers as an assistant, but it does not listen or answer. The first version will appear under [Releases](https://github.com/SodaFMR/cardo/releases).
 
-## Building
+## What it does
 
-Requirements:
+Say "Hey Cardo" (or "Oye Cardo" in Spanish), use the assistant gesture, or type. A thistle bloom opens at the bottom of the screen and Cardo handles calls, messages, alarms, timers, reminders, notes, calendar, apps, music, maps and phone settings. When something is missing it asks one short question, and it confirms before it sends a message or dials a number you dictated.
 
-- JDK 17 (the build uses a JVM 17 toolchain)
-- Android SDK with platform `android-37.0` and build-tools `37.0.0`. Point Gradle at it with `sdk.dir=/path/to/Android/Sdk` in `local.properties` (git-ignored) or by setting `ANDROID_HOME`.
+The app starts in English. You can choose Spanish on the first screen or in settings.
+
+Requires Android 12 or newer on a 64-bit ARM phone.
+
+## Privacy
+
+- The wake word, speech recognition, understanding and Cardo's voice all run on the phone.
+- Audio stays in a short memory buffer that is overwritten. It is never saved.
+- No account, analytics, telemetry, crash reporting or ads. The build fails if a library adds a telemetry component.
+- Reminders, notes and settings stay in the app's private storage.
+- Some questions, such as the weather, need the internet. Cardo asks before it goes online for the first time and sends only the city or search term to a short list of public services. It never sends your voice, contacts, messages or calendar. You can switch this off in settings, and everything else keeps working.
+
+The online part is not built yet, so the app in `main` still has no internet permission.
+
+## Status
+
+| Part | State |
+| --- | --- |
+| Project base, command schema, assistant registration, CI | Done |
+| Understanding rules, dates, numbers, contact matching, conversation | Built, in review |
+| Trained language model (English and Spanish) | In training |
+| Wake word, speech recognition and voice | In progress |
+| Bloom animation, panel, onboarding, settings, reminders and notes | In progress |
+| Calls, messages, alarms, calendar and the other actions | Not started |
+| Car voice button over Bluetooth, use alongside Android Auto | Not started |
+| Spoken answers from the internet | Not started |
+| Integration and end-to-end tests | Not started |
+
+A part is marked done when it works in the app. So far everything has been tested on an emulator, not on a real phone.
+
+## How it works
+
+1. A microphone service listens for the wake word on a short audio buffer in memory.
+2. The bloom opens. Cardo waits until you stop talking, transcribes the sentence and checks the wake word a second time to discard false alarms.
+3. A small trained model and exact rules for dates, numbers and names turn the sentence into one of Cardo's known commands.
+4. Cardo asks if something is missing, runs the command, and answers on screen and aloud.
+
+| Module | Contents |
+| --- | --- |
+| `:brain` | Commands, understanding, rules, name matching and conversation, in plain Kotlin |
+| `:voice` | Microphone, wake word, speech recognition and speech |
+| `:actions` | What each command does on the phone |
+| `:app` | Assistant service, screens, bloom and settings |
+| `ml/` | Python tools for training and benchmarks, not shipped |
+
+Speech runs on [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) and the language model on ONNX Runtime.
+
+## Install and update
+
+When the first release is out:
+
+1. Download the APK from [the latest release](https://github.com/SodaFMR/cardo/releases/latest) and open it.
+2. Choose Cardo under Settings, Apps, Default apps, Digital assistant app.
+3. Set Cardo's battery use to Unrestricted so it can hear the wake word with the screen off.
+
+Each release includes a `SHA256SUMS` file and the fingerprint of the signing certificate. To check a download:
+
+```
+sha256sum -c SHA256SUMS
+apksigner verify --print-certs cardo-<version>.apk
+```
+
+[Obtainium](https://github.com/ImranR98/Obtainium) can install new versions for you. Add `https://github.com/SodaFMR/cardo` as an app.
+
+## Build
+
+You need JDK 17 and the Android SDK with platform `android-37.0` and build-tools `37.0.0`. Set `sdk.dir` in `local.properties` or define `ANDROID_HOME`.
 
 ```
 ./gradlew build
 ```
 
-The first build downloads the pinned sherpa-onnx AAR (checksum-verified, cached in `~/.cache/cardo-artifacts`). `build` runs the unit tests and the check that fails any variant whose merged manifest requests `INTERNET`.
+The first build downloads sherpa-onnx and checks its hash.
+
+- `scripts/emulator.sh start|stop` runs the test emulator.
+- `scripts/set-assistant.sh` makes Cardo the default assistant on the connected device.
+- `scripts/release.sh <version>` builds, signs and checks an APK. Add `--publish` to create the GitHub release. The signing key lives in `~/.cardo-keys/`, outside the repository. Back it up, because without it installed copies cannot be updated.
+
+## Contributing
+
+Issues and pull requests are welcome. Run `./gradlew build` first, and keep analytics and proprietary SDKs out.
+
+## Licence
+
+[Apache-2.0](LICENSE)

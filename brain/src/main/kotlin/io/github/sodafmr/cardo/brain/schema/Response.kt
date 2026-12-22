@@ -1,14 +1,20 @@
 package io.github.sodafmr.cardo.brain.schema
 
 import io.github.sodafmr.cardo.brain.Lang
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.LocalTime
 
 /** What the user sees and hears. */
 data class Response(val display: String, val speech: String, val lang: Lang, val card: Card? = null, val buttons: List<UiAction> = emptyList())
 
 sealed interface Card {
-    data class Timer(val duration: java.time.Duration, val label: String?) : Card
+    /** Running timers count down to [TimerItem.endsAt]; paused ones show [TimerItem.remaining]. */
+    data class Timers(val items: List<TimerItem>) : Card
 
-    data class Alarm(val time: java.time.LocalTime, val date: java.time.LocalDate? = null, val repeat: Recurrence, val label: String?) : Card
+    data class Alarm(val time: LocalTime, val date: LocalDate? = null, val repeat: Recurrence, val label: String?) : Card
+
+    data class Alarms(val items: List<AlarmItem>) : Card
 
     data class Contact(val name: String, val digits: String?, val label: NumberLabel?) : Card
 
@@ -22,13 +28,19 @@ sealed interface Card {
 
     data class Calls(val entries: List<CallEntry>) : Card
 
-    data class Reminder(val task: String, val at: java.time.LocalDateTime) : Card
+    data class Reminder(val task: String, val at: LocalDateTime?) : Card
 
     data class Note(val text: String) : Card
 
     data class Calc(val expression: String, val result: String) : Card
 
     data class Info(val title: String, val value: String) : Card
+
+    /** Needs the credit line and link of the weather source next to the data. */
+    data class Weather(val place: String, val nowC: Int?, val nowSky: Sky?, val days: List<DayForecast>) : Card
+
+    /** [url] is the article, shown as a link with the credit line. */
+    data class Fact(val title: String, val text: String, val url: String) : Card
 
     data class Handoff(val appLabel: String, val query: String?) : Card
 

@@ -1,0 +1,158 @@
+en	5 minutes	PT5M
+en	1 minute	PT1M
+en	a minute	PT1M
+en	one minute	PT1M
+en	Five minutes.	PT5M
+en	  FIVE   MINUTES  	PT5M
+en	15 minutes	PT15M
+en	20 minutes	PT20M
+en	twenty minutes	PT20M
+en	twenty five minutes	PT25M
+en	twenty-five minutes	PT25M
+en	90 minutes	PT1H30M
+en	100 hours	PT100H
+en	30 seconds	PT30S
+en	1 second	PT1S
+en	90 seconds	PT1M30S
+en	90 secs	PT1M30S
+en	45 sec	PT45S
+en	forty five seconds	PT45S
+en	10 mins	PT10M
+en	10 min	PT10M
+en	2 hours	PT2H
+en	24 hours	PT24H
+en	1 hour	PT1H
+en	an hour	PT1H
+en	one hour	PT1H
+en	2 hrs	PT2H
+en	2 hr	PT2H
+en	3 h	PT3H
+en	an hour and a half	PT1H30M
+en	hour and a half	PT1H30M
+en	one and a half hours	PT1H30M
+en	two and a half hours	PT2H30M
+en	an hour and a quarter	PT1H15M
+en	half an hour	PT30M
+en	half a minute	PT30S
+en	half an hour and 5 minutes	PT35M
+en	a quarter of an hour	PT15M
+en	quarter of an hour	PT15M
+en	a minute and a half	PT1M30S
+en	five minutes and a half	PT5M30S
+en	1.5 hours	PT1H30M
+en	1,5 hours	PT1H30M
+en	0.5 hours	PT30M
+en	2.5 minutes	PT2M30S
+en	1 hour 30 minutes	PT1H30M
+en	1 hour and 30 minutes	PT1H30M
+en	one hour thirty minutes	PT1H30M
+en	an hour and 10 minutes	PT1H10M
+en	two hours and fifteen minutes	PT2H15M
+en	1 hr 15 mins	PT1H15M
+en	5 minutes and 30 seconds	PT5M30S
+en	ten minutes thirty seconds	PT10M30S
+en	3 hours 20 minutes 10 seconds	PT3H20M10S
+en	0 hours 30 minutes	PT30M
+en	a hundred minutes	PT1H40M
+en	one hundred and twenty minutes	PT2H
+en	1h30	PT1H30M
+en	1h 30m	PT1H30M
+en	1h30m	PT1H30M
+en	1h30m15s	PT1H30M15S
+en	90s	PT1M30S
+en	45s	PT45S
+en	10m	PT10M
+en	2h	PT2H
+en	30m	PT30M
+en	1.5h	PT1H30M
+en	1:30	PT1H30M
+en	0:45	PT45M
+en	2:05	PT2H5M
+en	1:30:15	PT1H30M15S
+en	1:75	null
+en	0:00	null
+en	0 minutes	null
+en	0	null
+en	minus 5 minutes	null
+en	-5 minutes	null
+en	5	null
+en	minutes	null
+en	hour	null
+en	minutes 5	null
+en	5 apples	null
+en	5 minutes ago	null
+en	for 5 minutes	null
+en	five minutes five minutes	null
+en	5 hours 5 hours	null
+en	5 minutes and	null
+en	and 5 minutes	null
+en	half	null
+en	hello	null
+en		null
+en	...	null
+en	1h30x	null
+en	5 meters	null
+es	5 minutos	PT5M
+es	1 minuto	PT1M
+es	un minuto	PT1M
+es	un minuto y medio	PT1M30S
+es	Cinco minutos.	PT5M
+es	10 min	PT10M
+es	10 mins	PT10M
+es	veinte minutos	PT20M
+es	veinticinco minutos	PT25M
+es	veintitrés minutos	PT23M
+es	treinta y cinco minutos	PT35M
+es	cien minutos	PT1H40M
+es	ciento veinte minutos	PT2H
+es	30 segundos	PT30S
+es	90 segundos	PT1M30S
+es	45 seg	PT45S
+es	30 secs	PT30S
+es	cuarenta y cinco segundos	PT45S
+es	un segundo	PT1S
+es	2 horas	PT2H
+es	una hora	PT1H
+es	1 hora	PT1H
+es	2 hrs	PT2H
+es	hora y media	PT1H30M
+es	una hora y media	PT1H30M
+es	dos horas y media	PT2H30M
+es	dos horas y cuarto	PT2H15M
+es	una hora y cuarto	PT1H15M
+es	media hora	PT30M
+es	cuarto de hora	PT15M
+es	un cuarto de hora	PT15M
+es	medio minuto	PT30S
+es	cinco minutos y medio	PT5M30S
+es	1,5 horas	PT1H30M
+es	2,5 minutos	PT2M30S
+es	1.5 horas	PT1H30M
+es	una hora y diez minutos	PT1H10M
+es	una hora y 10 minutos	PT1H10M
+es	una hora treinta minutos	PT1H30M
+es	dos horas y quince minutos	PT2H15M
+es	1 hora 30 minutos	PT1H30M
+es	tres horas veinte minutos diez segundos	PT3H20M10S
+es	media hora y 5 minutos	PT35M
+es	0 horas 30 minutos	PT30M
+es	1h30	PT1H30M
+es	1h 30m	PT1H30M
+es	90s	PT1M30S
+es	2h	PT2H
+es	1:30	PT1H30M
+es	0:45	PT45M
+es	0 minutos	null
+es	0	null
+es	menos cinco minutos	null
+es	cinco	null
+es	cinco manzanas	null
+es	minutos	null
+es	hora	null
+es	hace cinco minutos	null
+es	cinco minutos cinco minutos	null
+es	cinco minutos y	null
+es	media	null
+es	hola	null
+es	5 metros	null
+es	1:99	null

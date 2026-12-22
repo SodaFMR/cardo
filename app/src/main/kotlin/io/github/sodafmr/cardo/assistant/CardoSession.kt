@@ -5,7 +5,7 @@ import android.os.Bundle
 import android.service.voice.VoiceInteractionSession
 import android.util.Log
 
-/** One assistant invocation. P1 only proves it can be shown; the UI arrives in a later phase. */
+/** One assistant invocation. Shows an empty window until the panel is wired in. */
 class CardoSession(context: Context) : VoiceInteractionSession(context) {
     override fun onShow(args: Bundle?, showFlags: Int) {
         super.onShow(args, showFlags)
