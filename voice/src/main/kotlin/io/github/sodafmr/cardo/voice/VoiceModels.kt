@@ -45,8 +45,7 @@ class VoiceModels(context: Context, val language: VoiceLanguage) : ListeningEngi
             wake = OnnxWakeWordDetector(
                 bytes("$folder/wake.onnx"),
                 bytes("$folder/wake.state"),
-                PHRASE_LIMITS.getValue(language),
-                NAME_LIMITS.getValue(language),
+                WAKE_LIMITS,
             ).also { opened += it }
             endpoint = SileroEndpointDetector(assets, "$ROOT/silero_vad.onnx").also { opened += it }
             recognizer = RereadingRecognizer(
@@ -81,15 +80,12 @@ class VoiceModels(context: Context, val language: VoiceLanguage) : ListeningEngi
         /** Changes with the file `speaker.onnx`, because a stored voice is only valid for the model that made it. */
         const val SPEAKER_MODEL = "campplus-zh-en-1"
 
-        private val PHRASE_LIMITS = mapOf(
-            VoiceLanguage.EN to limits(low = 0.8f to 0.98f, normal = 0.5f to 0.95f, high = 0.3f to 0.9f),
-            VoiceLanguage.ES to limits(low = 0.8f to 0.98f, normal = 0.5f to 0.95f, high = 0.3f to 0.9f),
+        /** Measured together with the limits of [WakeText]. The same values are the best in both languages. */
+        private val WAKE_LIMITS = mapOf(
+            Sensitivity.LOW to WakeThresholds(possible = 0.8f, certain = 0.998f),
+            Sensitivity.NORMAL to WakeThresholds(possible = 0.2f, certain = 0.995f),
+            Sensitivity.HIGH to WakeThresholds(possible = 0.2f, certain = 0.9f),
         )
-        private val NAME_LIMITS = PHRASE_LIMITS
-
-        private fun limits(low: Pair<Float, Float>, normal: Pair<Float, Float>, high: Pair<Float, Float>) =
-            mapOf(Sensitivity.LOW to low, Sensitivity.NORMAL to normal, Sensitivity.HIGH to high)
-                .mapValues { (_, pair) -> WakeThresholds(pair.first, pair.second) }
 
         /** The Spanish voice was recorded lower than the English one. */
         private const val SPANISH_GAIN = 1.6f

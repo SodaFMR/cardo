@@ -6,7 +6,8 @@ import java.text.Normalizer
  * Finds the wake phrase at the start of what the recogniser wrote.
  *
  * The recogniser rarely knows the word "Cardo". It writes "hey Carter", "oyecardo" or "hoy ecardo", so the beginning of the text is
- * compared by sound: the edit distance between the letters, where similar sounds cost less. `ml/voice/cardo_voice/wake_text.py` is the
+ * compared by sound: the edit distance between the letters, where similar sounds cost less. "Cardo" alone is 1 away from the phrase, so it
+ * passes too, with less room for mistakes. `ml/voice/cardo_voice/wake_text.py` is the
  * same code and measures the limits.
  */
 class WakeText(private val language: VoiceLanguage) {
@@ -17,18 +18,20 @@ class WakeText(private val language: VoiceLanguage) {
      * The words after the phrase, or null when [text] does not start with it. The words must be closer to the phrase when the
      * wake detector was not [sure].
      */
-    fun command(text: String, bareName: Boolean, sure: Boolean): String? {
-        val match = closest(text, bareName)
+    fun command(text: String, sure: Boolean): String? {
+        val match = closest(text)
         val limit = if (sure) SURE else UNSURE
         return if (match.distance > limit) null else text.substring(match.end).trimStart { !it.isLetterOrDigit() && it !in "¿¡" }
     }
 
-    internal fun closest(text: String, bareName: Boolean): Match {
-        val targets = if (bareName) TARGETS.getValue(language) + NAME else TARGETS.getValue(language)
+    internal fun closest(text: String): Match {
+        val targets = TARGETS.getValue(language)
         var best = Match(Float.MAX_VALUE, 0)
         var heard = ""
         for (word in WORD.findAll(text).take(LONGEST)) {
-            heard += sounds(word.value)
+            val sound = sounds(word.value)
+            if (sound in OTHERS) break
+            heard += sound
             val distance = targets.minOf { distance(heard, it) }
             if (distance < best.distance) best = Match(distance, word.range.last + 1)
         }
@@ -36,11 +39,13 @@ class WakeText(private val language: VoiceLanguage) {
     }
 
     private companion object {
-        const val SURE = 2f
-        const val UNSURE = 1f
+        const val SURE = 2.5f
+        const val UNSURE = 2f
         const val LONGEST = 4
-        const val NAME = "kardo"
         const val VOWELS = "aeiou"
+
+        /** Names close to the phrase that the recogniser spells well: with one of them somebody else is being called. */
+        val OTHERS = setOf("karlos", "karla", "karmen", "karol", "karolina", "karen")
         val TARGETS = mapOf(VoiceLanguage.EN to listOf("heikardo", "eikardo"), VoiceLanguage.ES to listOf("oiekardo", "oikardo"))
         val SIMILAR = listOf("kg", "td", "pb", "rl", "mn", "sf")
         val WORD = Regex("[\\p{L}\\p{M}\\p{N}_]+")

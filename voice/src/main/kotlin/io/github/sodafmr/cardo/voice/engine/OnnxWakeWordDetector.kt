@@ -17,8 +17,7 @@ data class WakeThresholds(val possible: Float, val certain: Float)
 class OnnxWakeWordDetector(
     model: ByteArray,
     quietState: ByteArray,
-    private val phrase: Map<Sensitivity, WakeThresholds>,
-    private val name: Map<Sensitivity, WakeThresholds>,
+    private val limits: Map<Sensitivity, WakeThresholds>,
 ) : WakeWordDetector {
     override var sensitivity = Sensitivity.NORMAL
     override var bareName = false
@@ -72,16 +71,18 @@ class OnnxWakeWordDetector(
             return null
         }
         val best = listOfNotNull(
-            hit(scores[0], phrase.getValue(sensitivity)),
-            if (bareName) hit(scores[1], name.getValue(sensitivity)) else null,
+            hit(scores[0]),
+            if (bareName) hit(scores[1]) else null,
         ).maxWithOrNull(compareBy({ it.certain }, { it.score })) ?: return null
         // The score stays high for several steps after the phrase. A doubtful hit may still become certain.
         if (best.certain) rest = REST_STEPS
         return best
     }
 
-    private fun hit(score: Float, limits: WakeThresholds) =
-        if (score >= limits.possible) WakeHit(score, certain = score >= limits.certain) else null
+    private fun hit(score: Float): WakeHit? {
+        val limit = limits.getValue(sensitivity)
+        return if (score >= limit.possible) WakeHit(score, certain = score >= limit.certain) else null
+    }
 
     override fun reset() {
         quiet.rewind()

@@ -21,7 +21,7 @@ from .wake_data import SPEECH
 from .wake_text import closest
 
 HEARD = OUT_DIR / "wake" / "heard"
-LIMIT = {False: 2.0, True: 1.5}         # for the phrase and for the shorter bare name
+LIMIT = {False: 2.0, True: 2.5}         # for the phrase and for the bare name, which is 1 away from it
 ASR = {"en": "parakeet-110m-en", "es": "fastconformer-es"}
 
 
@@ -37,7 +37,7 @@ def wrong(name: str) -> set[int]:
     lang = name.split("-")[1]
     meta = json.loads(str(np.load(SPEECH / f"{name}.npz")["meta"]))
     return {i for i, (t, m) in enumerate(zip(json.loads(path.read_text()), meta))
-            if t is not None and closest(t, lang, bare := m["kind"].startswith("bare"))[0] > LIMIT[bare]}
+            if t is not None and closest(t, lang)[0] > LIMIT[m["kind"].startswith("bare")]}
 
 
 def listen(lang: str, part: int, parts: int) -> None:
