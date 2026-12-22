@@ -87,7 +87,7 @@ class CreationActivity : ComponentActivity() {
         drawWhenThereIsSomething()
         onBackPressedDispatcher.addCallback(this) { back() }
         lifecycleScope.launch {
-            val read = withContext(Dispatchers.IO) { SettingsRepository(applicationContext).prefs.first() }
+            val read = withContext(Dispatchers.IO) { SettingsRepository.readAgain(applicationContext).prefs.first() }
             store = Creations.store(applicationContext) { read.lang }
             prefs = read
             if (trouble == null && !engineWorks()) trouble = Trouble.ENGINE

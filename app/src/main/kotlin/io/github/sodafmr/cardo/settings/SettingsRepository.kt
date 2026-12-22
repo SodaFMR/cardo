@@ -138,4 +138,13 @@ class SettingsRepository internal constructor(private val store: SharedPreferenc
             written.update { it + 1 }
         }
     }
+
+    companion object {
+        /**
+         * For a process that is not the main one. Android keeps the settings it has read once in each process, and only
+         * looks at the file again when it is asked in this way.
+         */
+        @Suppress("DEPRECATION")
+        fun readAgain(context: Context) = SettingsRepository(context.applicationContext.getSharedPreferences(FILE, Context.MODE_MULTI_PROCESS))
+    }
 }
