@@ -6,7 +6,55 @@ DEMAND / generated noise). How to reproduce: `ml/voice/README.md`. Raw outputs l
 
 ## Wake
 
-Pending.
+Spotters with an open vocabulary were measured first, with the phrase given as text. At 10 dB of noise the best one found 71 % of "Hey Cardo"
+(GigaSpeech Zipformer) and 54 % of "Oye Cardo", before any check of the words. The target is 95 %, so Cardo has its own small network for each
+language: Google's `speech_embedding` (Apache-2.0) as published and a temporal network of 33,000 weights trained here. `ml/voice/README.md` has the steps.
+
+**How a hit is decided.** The network gives a score every 80 ms. From 0.995 the panel opens at once. Between 0.2 and 0.995 Cardo waits for
+the recogniser to write something that sounds like the phrase, and shows nothing if it does not. In both cases a command is only accepted
+if the words had the phrase. The table has the two steps together, with the normal limits of the app.
+
+| | "Hey Cardo", English | "Oye Cardo", Spanish |
+|---|---|---|
+| Phrase and command said as one sentence, clean | 99.2 % | 94.2 % |
+| 20 dB | 98.0 % | 94.2 % |
+| **10 dB** | **95.1 %** | **95.8 %** |
+| 5 dB | 89.8 % | 88.3 % |
+| Phrase said apart, clean | 96.0 % (97.3 %) | 88.2 % (93.0 %) |
+| 20 dB | 92.1 % (93.7 %) | 85.3 % (89.9 %) |
+| **10 dB** | **89.4 % (90.6 %)** | **88.2 % (91.5 %)** |
+| 5 dB | 81.9 % (82.5 %) | 77.9 % (81.4 %) |
+| Other sentences accepted by mistake | 1.0 % | 0.4 % |
+| Commands accepted by mistake in recorded speech | 0 in 16.8 h | 1 in 15.5 h |
+| Panel opened by mistake, in 10 h of speech | 1.8 | 1.9 |
+| Delay of the network after the end of the phrase, 90th percentile | 281 ms | 220 ms |
+
+The value in brackets counts only the clips whose phrase the recogniser understands without noise, because some synthetic voices say it
+wrong. One sentence: 244 and 240 clips for each noise level. Said apart: 227 and 136 clips where the voice said only the phrase, followed by a
+command after 0 to 400 ms. Other sentences: 3,056 and 3,934 clips of
+"Ricardo, ven aquí", "Hey Pardo, how are you?", "car door" and commands without the phrase. The hours of speech are LibriSpeech and AMI
+meetings in English, and MLS and the European Parliament (VoxPopuli) in Spanish. The limits were chosen on these same clips, so a new set would give
+slightly lower values.
+
+**What the numbers mean.** The target of 95 % at 10 dB is met when phrase and command are one sentence, and missed by six or seven points when
+the phrase is said apart. The target of one false accept in 10 h is met. **The wake phrases of this test are synthetic, and synthetic speech
+flatters the result:** the voices speak clearly, close to the microphone and without hesitation. The real recall has to be measured with
+people and a phone. The false accepts are measured with real speech.
+
+- Other voices are the hardest noise. At 10 and 5 dB, with the phrase said apart, Cardo hears 60 % (English) and 50 % (Spanish) of the
+  phrases with a television behind and 74 % and 66 % with a crowd. With the other noises it is 84 to 98 % and 79 to 97 %.
+- Two Spanish test voices of low quality, `carlfm-x_low` and `daniela` (Argentina), are 12 % of these clips and 61 % of the misses.
+- "Ricardo, ven aquí" opened Cardo in 34 of 40 clips until the training had sentences with that name and others like it. Now it is 2
+  of 40. "Hey Pardo" still does it in 25 of 40.
+- Calling somebody else, 24 voices for each sentence. "Oye Carlos" passed in 8, "Oye Carla" in 5 and "Oye Carmen" in 4, so the check of the
+  words now refuses Carlos, Carla, Carmen, Carol, Carolina and Karen, which the recogniser writes well. The panel can still open for a
+  moment. "Hey Carter" passes in 8 and "Hey Carl" in 6, because the recogniser writes those two names for "Hey Cardo" too. "Hoy cargo yo
+  con todo" also passes in 8. The other 14 English sentences and 12 Spanish ones never do, "Hey Siri" and "Oye Google" among them.
+- Most English voices cannot say "Oye Cardo". The recogniser understood none of 90 such clips, so the Spanish training speech comes from
+  voices of Spanish, Basque, Italian, Portuguese and Romanian and from donated voices that were cloned, and every training phrase was checked.
+
+**The name alone** is an option and is off at the start. At 10 dB it is heard in 67 % (English) and 76 % (Spanish) of the clips, with no false
+accept in 16.8 h of English and one in 15.5 h of Spanish.
 
 ## ASR
 
