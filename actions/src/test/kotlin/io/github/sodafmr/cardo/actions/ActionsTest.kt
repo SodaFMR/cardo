@@ -9,6 +9,7 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.os.BatteryManager
+import android.os.Looper
 import io.github.sodafmr.cardo.actions.clock.ClockCore
 import io.github.sodafmr.cardo.actions.messages.MessageStore
 import io.github.sodafmr.cardo.actions.people.AddressBook
@@ -36,6 +37,9 @@ import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -114,7 +118,16 @@ abstract class ActionsTest {
         MessageStore.clear()
     }
 
-    protected fun run(command: Command, chosen: Choice? = null, confirmed: Boolean = false): ActionResult = runBlocking { actions.execute(command, chosen, confirmed) }
+    /** The main thread goes on with its work meanwhile, as on a phone: broadcasts arrive in it. */
+    protected fun run(command: Command, chosen: Choice? = null, confirmed: Boolean = false): ActionResult =
+        runBlocking {
+            val result = async(Dispatchers.IO) { actions.execute(command, chosen, confirmed) }
+            while (!result.isCompleted) {
+                shadowOf(Looper.getMainLooper()).idle()
+                delay(1)
+            }
+            result.await()
+        }
 
     protected inline fun <reified T : Outcome> done(command: Command, chosen: Choice? = null, confirmed: Boolean = false): T {
         val result = run(command, chosen, confirmed)

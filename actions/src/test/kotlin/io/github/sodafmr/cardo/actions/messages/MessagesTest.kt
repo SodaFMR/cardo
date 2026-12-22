@@ -1,5 +1,6 @@
 package io.github.sodafmr.cardo.actions.messages
 
+import android.app.Activity
 import android.app.Notification
 import android.app.PendingIntent
 import android.app.Person
@@ -32,11 +33,21 @@ import org.robolectric.annotation.Implementation
 import org.robolectric.annotation.Implements
 import org.robolectric.shadows.ShadowSmsManager
 
-/** Robolectric has no service that divides a message. */
+/** Robolectric does not divide a message, or say whether it was sent. */
 @Implements(SmsManager::class)
 class SmsOfThePhone : ShadowSmsManager() {
     @Implementation
     fun divideMessage(text: String): ArrayList<String> = ArrayList(text.chunked(160))
+
+    @Implementation
+    public override fun sendMultipartTextMessage(to: String?, center: String?, parts: ArrayList<String>?, sent: ArrayList<PendingIntent>?, delivered: ArrayList<PendingIntent>?) {
+        super.sendMultipartTextMessage(to, center, parts, sent, delivered)
+        sent!!.forEach { it.send(report) }
+    }
+
+    companion object {
+        var report = Activity.RESULT_OK
+    }
 }
 
 @Config(shadows = [SmsOfThePhone::class])
@@ -46,6 +57,7 @@ class MessagesTest : ActionsTest() {
 
     @Before
     fun apps() {
+        SmsOfThePhone.report = Activity.RESULT_OK
         install("com.whatsapp", "WhatsApp", accepts(Intent.ACTION_VIEW, scheme = "https"), accepts(Intent.ACTION_SEND, type = "text/plain"))
     }
 
@@ -88,6 +100,12 @@ class MessagesTest : ActionsTest() {
         val long = "a".repeat(200)
         done<Outcome.MessageSent>(SendMessage(toAna, long, MessagingApp.ANY))
         assertEquals(listOf(160, 40), sms.lastSentMultipartTextMessageParams.parts.map { it.length })
+    }
+
+    @Test
+    fun `one that the phone could not send is not said to be sent`() {
+        SmsOfThePhone.report = SmsManager.RESULT_ERROR_NO_SERVICE
+        assertEquals(ActionResult.Failed(FailReason.ERROR), run(SendMessage(toAna, "Hola", MessagingApp.SMS), confirmed = true))
     }
 
     @Test
