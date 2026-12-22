@@ -1,6 +1,8 @@
 package io.github.sodafmr.cardo.ui.panel
 
+import android.graphics.Canvas
 import androidx.activity.ComponentActivity
+import androidx.collection.ScatterMap
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.CompositionLocalProvider
@@ -11,8 +13,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.shadow.ShadowContext
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalGraphicsContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
@@ -29,6 +33,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.height
+import androidx.core.graphics.createBitmap
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.ui.panel.cards.LocalPanelClock
@@ -58,6 +63,7 @@ class AssistantPanelTest {
     private val typed = mutableListOf<String>()
     private var dismissed = 0
     private var undone = 0
+    private lateinit var shadows: ShadowContext
     private val felt = mutableListOf<HapticFeedbackType>()
     private var shown by mutableStateOf(PanelUiState(PanelPhase.Hidden))
 
@@ -69,6 +75,7 @@ class AssistantPanelTest {
             }
         }
         rule.setContent {
+            shadows = LocalGraphicsContext.current.shadowContext
             CompositionLocalProvider(LocalPanelClock provides clock, LocalHapticFeedback provides haptics) {
                 Box(Modifier.fillMaxSize()) {
                     AssistantPanelContent(
@@ -94,6 +101,22 @@ class AssistantPanelTest {
     private fun result(name: String, lang: Lang = Lang.EN): PanelUiState {
         val sample = PanelSamples.samples(lang).getValue(name)
         return PanelUiState(PanelPhase.Result, sample.transcript, PanelSamples.response(lang, sample))
+    }
+
+    @Test
+    fun shadowsOfPastSizesAreLetGo() {
+        setPanel(PanelUiState(PanelPhase.Listening, "What"))
+        val page = Canvas(createBitmap(822, 1782))
+        rule.mainClock.autoAdvance = false
+        for (name in listOf("Message", "Contact", "Message")) {
+            rule.runOnUiThread { shown = result(name) }
+            repeat(90) {
+                rule.mainClock.advanceTimeByFrame()
+                rule.runOnUiThread { rule.activity.window.decorView.draw(page) }
+            }
+        }
+        val kept = shadows.javaClass.getDeclaredField("dropShadowCache").apply { isAccessible = true }.get(shadows) as ScatterMap<*, *>?
+        assertTrue("${kept?.size} shadows", (kept?.size ?: 0) < 20)
     }
 
     // --- actions -----------------------------------------------------------------------------------

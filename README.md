@@ -41,7 +41,7 @@ Both can be installed at the same time. Reminders, notes and settings do not mov
 | Project base, command schema, assistant registration, CI | Done |
 | Understanding rules, dates, numbers, contact matching, conversation | Done |
 | Trained language model (English and Spanish) | Done |
-| Wake word | Works, a better model is in training |
+| Wake word | Done |
 | Speech recognition and voice | Done |
 | Bloom animation, panel, onboarding, settings, reminders and notes | Done |
 | Calls, messages, alarms, calendar and the other actions | Done |

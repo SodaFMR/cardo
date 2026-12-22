@@ -78,6 +78,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalGraphicsContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringArrayResource
@@ -321,6 +322,7 @@ private fun PanelContent(
     val response = state.response
     val reduced = LocalReducedMotion.current
     val density = LocalDensity.current
+    val shadows = LocalGraphicsContext.current.shadowContext
     val hasReply = !response?.display.isNullOrBlank()
     val status = when {
         hasReply || typing -> null
@@ -361,7 +363,8 @@ private fun PanelContent(
             .then(if (empty) Modifier else Modifier.border(1.dp, SheetRim, SheetShape))
             // The sheet grows upwards out of the bloom as its content arrives, on the bloom's spring. What it holds
             // keeps to its top edge, so the words already there ride up with it and the rest comes into view below.
-            .animateContentSize(if (reduced) snap() else SheetSizeSpring, Alignment.TopCenter)
+            // Compose keeps a drawn shadow for every size it has had, and this window lives as long as the app does.
+            .animateContentSize(if (reduced) snap() else SheetSizeSpring, Alignment.TopCenter) { _, _ -> shadows.clearCache() }
             // Taps on the sheet are not taps "outside": keep them from dismissing.
             .pointerInput(Unit) { detectTapGestures { } },
     ) {
