@@ -4,6 +4,7 @@ import android.animation.ValueAnimator
 import android.view.Window
 import android.view.WindowManager
 import android.view.WindowManager.LayoutParams.FLAG_BLUR_BEHIND
+import android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND
 import io.github.sodafmr.cardo.ui.theme.isReducedMotion
 import java.util.function.Consumer
 import kotlin.math.roundToInt
@@ -54,15 +55,22 @@ class BlurBehind(private val window: Window, private val onChange: (Boolean) -> 
         }
     }
 
+    /**
+     * The blur comes with a dimming that nobody can see. Android 17 (seen on the emulator) takes a layer that only blurs
+     * for an invisible one when it begins at zero, and often leaves it so when the blur grows. One that dims is drawn.
+     */
     private fun set(radius: Int) {
         window.attributes = window.attributes.apply {
             blurBehindRadius = radius
-            flags = if (radius > 0) flags or FLAG_BLUR_BEHIND else flags and FLAG_BLUR_BEHIND.inv()
+            dimAmount = FAINT
+            flags = if (radius > 0) flags or BEHIND else flags and BEHIND.inv()
         }
     }
 
     private companion object {
         const val RADIUS_DP = 40
+        const val FAINT = 0.01f
+        const val BEHIND = FLAG_BLUR_BEHIND or FLAG_DIM_BEHIND
 
         /** In pixels. */
         const val UNSEEN = 1
