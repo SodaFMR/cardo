@@ -19,6 +19,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.sodafmr.cardo.R
+import io.github.sodafmr.cardo.WEATHER_SOURCE
 import io.github.sodafmr.cardo.brain.schema.Card
 import io.github.sodafmr.cardo.brain.schema.DayForecast
 import io.github.sodafmr.cardo.brain.schema.Sky
@@ -56,7 +57,7 @@ fun WeatherCard(card: Card.Weather, modifier: Modifier = Modifier) {
         Column(verticalArrangement = Arrangement.spacedBy(Space.M)) {
             card.days.take(DAYS_SHOWN).forEach { DayRow(it, formats, ::degrees) }
         }
-        SourceCredit(stringResource(R.string.credit_weather), OPEN_METEO)
+        SourceCredit(stringResource(R.string.credit_weather), WEATHER_SOURCE)
     }
 }
 
@@ -77,8 +78,6 @@ private fun DayRow(day: DayForecast, formats: PanelFormats, degrees: (Int) -> St
         Text(range, style = PanelType.TitleSmall.copy(fontFeatureSettings = "tnum"), color = PanelPalette.Text, maxLines = 1, textAlign = TextAlign.End)
     }
 }
-
-private const val OPEN_METEO = "https://open-meteo.com/"
 
 private val Sky.icon: ImageVector
     get() = when (this) {

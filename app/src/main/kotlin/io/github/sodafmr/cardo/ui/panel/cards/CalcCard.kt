@@ -10,6 +10,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import io.github.sodafmr.cardo.R
+import io.github.sodafmr.cardo.RATES_SOURCE
 import io.github.sodafmr.cardo.brain.schema.Card
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
 import io.github.sodafmr.cardo.ui.theme.CardoType
@@ -35,8 +36,6 @@ fun CalcCard(card: Card.Calc, modifier: Modifier = Modifier) {
             autoSize = TextAutoSize.StepBased(minFontSize = CardoType.Subtitle.fontSize, maxFontSize = PanelType.Big.fontSize),
             modifier = Modifier.fillMaxWidth(),
         )
-        card.rateDate?.let { SourceCredit(stringResource(R.string.credit_rates, rememberPanelFormats().dayInSentence(it)), ECB_RATES) }
+        card.rateDate?.let { SourceCredit(stringResource(R.string.credit_rates, rememberPanelFormats().dayInSentence(it)), RATES_SOURCE) }
     }
 }
-
-private const val ECB_RATES = "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
