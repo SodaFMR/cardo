@@ -66,10 +66,15 @@ class ResponseWriter(private val clock: Clock, private val random: Random, regio
     /** One of the variants of [key], chosen with the injected random among the ones not used lately. */
     internal fun vary(key: String, lang: Lang, vararg args: String): String {
         val variants = Phrasebook.variantKeys(key, lang)
-        val used = recent.getOrPut(key + lang) { ArrayDeque() }
-        val pick = variants.indices.filter { it !in used }.random(random)
-        used += pick
-        if (used.size > variants.size / 2) used.removeFirst()
+        // Reminders and the conversation can speak from different threads with the same writer.
+        val pick =
+            synchronized(recent) {
+                val used = recent.getOrPut(key + lang) { ArrayDeque() }
+                variants.indices.filter { it !in used }.random(random).also {
+                    used += it
+                    if (used.size > variants.size / 2) used.removeFirst()
+                }
+            }
         return t(variants[pick], lang, *args)
     }
 

@@ -12,6 +12,8 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.ZoneId
+import java.util.concurrent.Callable
+import java.util.concurrent.Executors
 import kotlin.random.Random
 import org.junit.jupiter.api.Assertions.assertAll
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -429,6 +431,15 @@ class AnswersTest {
         val said = (1..20).map { w.done(timerSet(Duration.ofMinutes(5), null), Lang.ES).speech }
         assertEquals(setOf("Temporizador de 5 minutos en marcha.", "Te aviso en 5 minutos.", "Vale, 5 minutos desde ahora."), said.toSet())
         assertTrue(said.zipWithNext().none { (a, b) -> a == b }, "$said")
+    }
+
+    @Test
+    fun oneWriterServesSeveralThreads() {
+        val w = ResponseWriter(clock, Random(1))
+        val threads = Executors.newFixedThreadPool(8)
+        val work = List(8) { Callable { repeat(3000) { w.canned(Joke, Lang.EN) } } }
+        threads.invokeAll(work).forEach { it.get() }
+        threads.shutdown()
     }
 
     @Test

@@ -33,6 +33,9 @@ import java.util.regex.Pattern
  * inside it, macros included), and no Java-only constructs; the test scans the expanded patterns for both. Named groups are slot types
  * without `_`, plus an optional trailing digit for a second span of the same type: `(?<phonenumber>...)`,
  * `(?<datetime2>...)`.
+ *
+ * The rules of a language are compiled with its first sentence, which takes hundreds of times longer than the next ones:
+ * interpret any text in the background as soon as the language is known.
  */
 class KeywordUnderstanding(private val builder: CommandBuilder) : Understanding {
     private val rules: Map<Lang, Lazy<List<KeywordRule>>> = Lang.entries.associateWith { lazy { KeywordRules.load(it) } }

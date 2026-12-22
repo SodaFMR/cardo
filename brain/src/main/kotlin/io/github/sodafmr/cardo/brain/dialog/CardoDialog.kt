@@ -25,7 +25,8 @@ import java.time.Duration
 
 /**
  * The conversation state machine the app drives: [start], then [onUtterance] / [onUiAction] / [onResult]. It never
- * throws; an unexpected call (a result with nothing running, a pick with no choice pending) is [Turn.Close].
+ * throws; an unexpected call (a result with nothing running, a pick with no choice pending) is [Turn.Close]. It holds one
+ * conversation, so its calls must not overlap.
  *
  * - **Wake phrase.** In a voice-woken session the first utterance must start with the phrase of the chosen language (or
  *   the bare name when the setting allows it), otherwise it was a false wake and the session closes silently. Gesture
