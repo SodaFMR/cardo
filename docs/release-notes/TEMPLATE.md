@@ -19,7 +19,7 @@ One to three sentences on what matters most in this release.
 Check the download before installing it (see "Install and update" in the README):
 
 - APK SHA-256: `<paste both lines of dist/SHA256SUMS>`
-- Signing certificate SHA-256: `<paste the "certificate SHA-256 digest" printed by scripts/release.sh>`
+- Signing certificate SHA-256: `<the content of scripts/release-cert.sha256>`
 
 ```
 sha256sum -c SHA256SUMS
