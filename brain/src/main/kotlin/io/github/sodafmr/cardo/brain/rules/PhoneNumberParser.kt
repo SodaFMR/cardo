@@ -10,7 +10,7 @@ import io.github.sodafmr.cardo.brain.Lang
  * Accepted: digit groups with `-`, `.` or spaces ("612-345-678"), a leading `+` or "plus/más"
  * (also "mas"), digit words ("seis uno dos"; EN "oh" is 0), pair words ("treinta y cuatro" is 34,
  * "twenty five" is 25, "doce" is 12), hundreds as three digits ("cien" is 100, "ciento doce" is
- * 112, "eight hundred" is 800) and, in English, "double"/"triple" before a digit ("double five").
+ * 112, "seiscientos doce" is 612, "eight hundred" is 800) and, in English, "double"/"triple" before a digit ("double five").
  */
 object PhoneNumberParser {
     private const val MIN_DIGITS = 3
@@ -84,7 +84,8 @@ object PhoneNumberParser {
                     i++
                 }
                 word != null && word.kind == WordKind.HUNDREDS -> {
-                    val extra = if (t == "ciento") pair(i + 1) else null
+                    // "cien" stands alone; every other hundred takes in the number below 100 that follows it.
+                    val extra = if (t == "cien") null else pair(i + 1)?.takeIf { it.first > 0 }
                     digits.append(word.value + (extra?.first ?: 0))
                     i += 1 + (extra?.second ?: 0)
                 }

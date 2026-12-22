@@ -21,7 +21,7 @@ object Formats {
 
     /** EN `7:30 AM` (12 h); ES `7:30` / `19:30` (24 h, no leading zero). */
     fun time(time: LocalTime, lang: Lang): String {
-        val minute = "%02d".format(time.minute)
+        val minute = time.minute.toString().padStart(2, '0') // not String.format, which uses the phone's own digits
         if (lang == Lang.ES) return "${time.hour}:$minute"
         val hour = if (time.hour % 12 == 0) 12 else time.hour % 12
         return "$hour:$minute ${if (time.hour < 12) "AM" else "PM"}"

@@ -34,6 +34,10 @@ class CommandBuilder(private val clock: Clock) {
         null // the parsers never throw; this only guards the "never throws" contract
     }
 
+    /** True when the time of the command [build] gives for the same arguments was a guess (see [DateTimeValue.inferred]). */
+    fun guessedTime(slots: List<SlotSpan>, lang: Lang, normalizedText: String): Boolean =
+        Builder(Slots(slots, normalizedText), lang).datetime(TimeContext.EVENT)?.inferred == true
+
     private inner class Builder(private val s: Slots, private val lang: Lang) {
         fun build(intent: String): Command? = when (intent) {
             "call.contact" -> CallContact(s.text("contact"), s.pick("number_label", NUMBER_LABELS), speaker())
@@ -113,7 +117,7 @@ class CommandBuilder(private val clock: Clock) {
         private fun toggle(): Toggle? = s.pick("on_off", TOGGLES)
 
         /** Every `datetime` span (in text order) plus any `recurrence` span, read as one phrase. */
-        private fun datetime(context: TimeContext, strip: List<String> = emptyList()): DateTimeValue? {
+        fun datetime(context: TimeContext, strip: List<String> = emptyList()): DateTimeValue? {
             val whenText = s.joined("datetime")?.let { removePhrases(it, strip) }
             val recurrence = s.joined("recurrence")
             if (whenText.isNullOrBlank() && recurrence == null) return null
@@ -130,8 +134,17 @@ class CommandBuilder(private val clock: Clock) {
         private fun range(): DateRange? = s.joined("datetime")?.let { dates.parseRange(it, lang) }
 
         private fun alarm(): SetAlarm {
-            val dt = datetime(TimeContext.ALARM)
+            val dt = datetime(TimeContext.ALARM)?.let { if (s.contextHas(WAKE)) morning(it) else it }
             return SetAlarm(dt?.time, dt?.date, dt?.repeat ?: ONE_OFF, s.text("label"))
+        }
+
+        /** "Wake me up at 7" is in the morning, whatever time it is now. A part of the day alone ("tonight") stays. */
+        private fun morning(guess: DateTimeValue): DateTimeValue {
+            val time = guess.time ?: return guess
+            if (!guess.inferred || time.hour == 0 || time.hour == 12) return guess
+            val morning = dates.parse(s.joined("datetime") + if (lang == Lang.EN) " am" else " de la mañana", lang, TimeContext.ALARM) ?: return guess
+            val past = morning.date != null && morning.time != null && !morning.date.atTime(morning.time).isAfter(LocalDateTime.now(clock))
+            return if (past) guess else guess.copy(date = morning.date, time = morning.time)
         }
 
         private fun reminder(): CreateReminder {
@@ -265,6 +278,7 @@ class CommandBuilder(private val clock: Clock) {
             return padded.trim()
         }
 
+        val WAKE = listOf("wake", "despiertame", "despertarme", "despertador")
         val SPEAKER = listOf("speaker", "speakerphone", "loudspeaker", "altavoz", "manos libres")
         val REDIAL = listOf(
             "redial", "call again", "call them again", "call it again", "call that number again", "last number",

@@ -8,13 +8,15 @@ import java.time.LocalTime
  * Result of [DateTimeParser.parse]. [date] and [time] are null when the phrase did not state them
  * (a date alone leaves [time] null; a recurrence leaves [date] null). [repeat] has no days for a
  * one-off. [relative] is true for "in 20 minutes" style phrases, where both [date] and [time] are
- * filled from the clock.
+ * filled from the clock. [inferred] is true when the user did not fully state [time]: a part of the day got its
+ * default hour ("tomorrow afternoon") or an hour without am/pm was given the likely reading ("tomorrow at 5").
  */
 data class DateTimeValue(
     val date: LocalDate?,
     val time: LocalTime?,
     val repeat: Recurrence,
     val relative: Boolean,
+    val inferred: Boolean = false,
 )
 
 /**

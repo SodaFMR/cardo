@@ -803,6 +803,7 @@ private class Scan(
         val recurrence = days
         val d = date
         val spec = timeSpec()
+        val inferred = spec is TimeSpec.Either || (spec is TimeSpec.Single && hour == null && !noon)
         if (recurrence != null) {
             if (d != null) conflict()
             val time = when (spec) {
@@ -811,7 +812,7 @@ private class Scan(
                 is TimeSpec.Either -> contextReading(spec)
                 TimeSpec.Midnight -> LocalTime.MIDNIGHT
             }
-            return DateTimeValue(null, time, Recurrence(recurrence), false)
+            return DateTimeValue(null, time, Recurrence(recurrence), relative = false, inferred = inferred)
         }
         if (spec == null) return d?.let { DateTimeValue(it, null, Recurrence(emptySet()), false) }
         val (resultDate, resultTime) = when (spec) {
@@ -826,7 +827,7 @@ private class Scan(
                 }
             }
         }
-        return DateTimeValue(resultDate, resultTime, Recurrence(emptySet()), false)
+        return DateTimeValue(resultDate, resultTime, Recurrence(emptySet()), relative = false, inferred = inferred)
     }
 
     /**

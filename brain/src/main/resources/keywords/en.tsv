@@ -59,8 +59,8 @@ message.send	(?:text|message|sms|whatsapp|telegram) (?<contact>.+?) (?:saying|th
 message.send	(?:text|message|sms|whatsapp|telegram) (?<contact>.+?) (?<messagebody>.+)
 message.send	(?:text|message|sms|whatsapp|telegram) (?<contact>.+)
 message.send	tell (?!me )(?<contact>.+?) that (?<messagebody>.+)
-message.send	(?:send|shoot) (?<contact>.+?) (?:a |an )?(?:text|message|whatsapp)(?: (?:saying|that says) (?<messagebody>.+))?
-message.send	(?:send|write)(?: an?)? (?:new )?(?:whatsapp |telegram |signal )?(?:message|text|sms|whatsapp)
+message.send	(?:send|shoot) (?!(?:an?|the|new) )(?<contact>.+?) (?:a |an )?(?:text|message|whatsapp)(?: (?:saying|that says) (?<messagebody>.+))?
+message.send	(?:send|write)(?: an?| the)? (?:new )?(?:whatsapp |telegram |signal )?(?:message|text|sms|whatsapp)
 #
 # ---- alarms, timers, stopwatch ----
 alarm.next	(?:when|what time) is (?:my |the )?next alarm(?: set for)?|(?:when's|whens) (?:my |the )?next alarm|(?:my |the )?next alarm|what time is my alarm(?: set for)?|when (?:does|will) my (?:next )?alarm (?:go off|ring)|(?:what's|whats|what is) my next alarm

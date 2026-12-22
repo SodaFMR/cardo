@@ -10,6 +10,7 @@ import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.ZoneId
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -48,6 +49,18 @@ class DateTimeParserTest {
                 now = parts.getOrNull(4)?.let(LocalDateTime::parse) ?: fixture,
             )
         }
+    }
+
+    @Test
+    fun aTimeTheUserDidNotFullyStateIsInferred() {
+        val parser = parserAt()
+        fun inferred(text: String, lang: Lang) = checkNotNull(parser.parse(text, lang, TimeContext.EVENT)) { text }.inferred
+        for (text in listOf("tomorrow afternoon", "tonight", "tomorrow at 5", "at 5", "every monday at 9")) assertTrue(inferred(text, Lang.EN), text)
+        for (text in listOf("mañana por la tarde", "mañana a las 5", "esta noche")) assertTrue(inferred(text, Lang.ES), text)
+        for (text in listOf("tomorrow at 4 pm", "tomorrow at noon", "at midnight", "at 17:30", "tomorrow", "in 20 minutes", "at 7 in the evening")) {
+            assertFalse(inferred(text, Lang.EN), text)
+        }
+        for (text in listOf("mañana a las 5 de la tarde", "a las 17", "al mediodía", "mañana")) assertFalse(inferred(text, Lang.ES), text)
     }
 
     /** Parses an `expected` cell into the canonical string produced by [format]. */
@@ -106,15 +119,15 @@ class DateTimeParserTest {
     fun briefExamples() {
         val p = parserAt()
         assertEquals(
-            DateTimeValue(LocalDate.parse("2026-11-04"), LocalTime.of(22, 0), Recurrence(emptySet()), false),
+            DateTimeValue(LocalDate.parse("2026-11-04"), LocalTime.of(22, 0), Recurrence(emptySet()), false, inferred = true),
             p.parse("a las 10", Lang.ES, TimeContext.ALARM),
         )
         assertEquals(
-            DateTimeValue(LocalDate.parse("2026-11-05"), LocalTime.of(9, 0), Recurrence(emptySet()), false),
+            DateTimeValue(LocalDate.parse("2026-11-05"), LocalTime.of(9, 0), Recurrence(emptySet()), false, inferred = true),
             p.parse("mañana por la mañana", Lang.ES, TimeContext.REMINDER),
         )
         assertEquals(
-            DateTimeValue(null, LocalTime.of(6, 45), Recurrence(setOf(DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY, DayOfWeek.THURSDAY, DayOfWeek.FRIDAY)), false),
+            DateTimeValue(null, LocalTime.of(6, 45), Recurrence(setOf(DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY, DayOfWeek.THURSDAY, DayOfWeek.FRIDAY)), false, inferred = true),
             p.parse("every weekday at 6:45", Lang.EN, TimeContext.ALARM),
         )
         assertEquals(

@@ -58,6 +58,11 @@ en	text mum I'm late	message.send	contact=mum|message_body=i'm late
 en	send a message to ana saying see you at eight	message.send	contact=ana|message_body=see you at eight
 en	text 612 345 678 on my way	message.send	phone_number=612 345 678|message_body=on my way
 en	send a whatsapp to dad	message.send	contact=dad
+en	send a message	message.send	-
+en	send a text	message.send	-
+en	send the message	message.send	-
+en	send a text to ana	message.send	contact=ana
+en	send ana a text	message.send	contact=ana
 en	whatsapp pedro that i'm home	message.send	contact=pedro|message_body=i'm home
 en	tell lucy that dinner is ready	message.send	contact=lucy|message_body=dinner is ready
 en	message john running ten minutes behind	message.send	contact=john|message_body=running ten minutes behind

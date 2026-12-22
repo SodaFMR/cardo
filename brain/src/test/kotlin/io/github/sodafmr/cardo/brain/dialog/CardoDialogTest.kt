@@ -5,6 +5,7 @@ import io.github.sodafmr.cardo.brain.alarmSet
 import io.github.sodafmr.cardo.brain.nlu.CommandBuilder
 import io.github.sodafmr.cardo.brain.nlu.Interpretation
 import io.github.sodafmr.cardo.brain.nlu.KeywordUnderstanding
+import io.github.sodafmr.cardo.brain.nlu.SlotSpan
 import io.github.sodafmr.cardo.brain.nlu.Understanding
 import io.github.sodafmr.cardo.brain.respond.ResponseWriter
 import io.github.sodafmr.cardo.brain.schema.*
@@ -16,7 +17,9 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.time.Clock
 import java.time.Duration
+import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.LocalTime
 import java.time.ZoneId
 import kotlin.random.Random
 
@@ -29,6 +32,7 @@ class CardoDialogTest {
     private val expect = ResponseWriter(clock, Random(1))
 
     private val oneOff = Recurrence(emptySet())
+    private val tomorrow = LocalDate.of(2026, 11, 5)
     private val anaLopez = Choice("11", "Ana López", null)
     private val anaGarcia = Choice("12", "Ana García", null)
     private val anaMobile = Choice("21", "Ana López", "612 345 678", NumberLabel.MOBILE)
@@ -130,7 +134,7 @@ class CardoDialogTest {
         assertSame(asked, d.onUtterance("repeat"))
         assertEquals(asked, d.onUtterance("say that again"))
         // The question is still pending after the repeat.
-        assertEquals(run(CreateEvent("dentist", LocalDateTime.of(2026, 11, 4, 17, 0), null, false, null)), d.onUtterance("at 5"))
+        assertEquals(run(CreateEvent("dentist", LocalDateTime.of(2026, 11, 4, 17, 0), null, false, null)), d.onUtterance("at 5 pm"))
     }
 
     @Test
@@ -214,7 +218,9 @@ class CardoDialogTest {
         val d = dialog(lang = Lang.ES)
         val asked = d.onUtterance("añade dentista a mi calendario mañana")
         assertEquals(reply(expect.ask("datetime", CreateEvent("dentista", null, null, false, null), Lang.ES), true), asked)
-        assertEquals(run(CreateEvent("dentista", LocalDateTime.of(2026, 11, 5, 17, 0), null, false, null)), d.onUtterance("a las 5"))
+        val event = CreateEvent("dentista", LocalDateTime.of(2026, 11, 5, 17, 0), null, false, null)
+        assertEquals(reply(expect.confirm(event, null, Lang.ES), true), d.onUtterance("a las 5"))
+        assertEquals(run(event, confirmed = true), d.onUtterance("sí"))
     }
 
     @Test
@@ -222,7 +228,7 @@ class CardoDialogTest {
         val d = dialog()
         val asked = d.onUtterance("add dentist to my calendar tomorrow")
         assertEquals(reply(expect.ask("datetime", CreateEvent("dentist", null, null, false, null), Lang.EN), true), asked)
-        assertEquals(run(CreateEvent("dentist", LocalDateTime.of(2026, 11, 5, 10, 0), null, false, null)), d.onUtterance("at 10"))
+        assertEquals(run(CreateEvent("dentist", LocalDateTime.of(2026, 11, 5, 10, 0), null, false, null)), d.onUtterance("at 10 am"))
     }
 
     @Test
@@ -257,14 +263,14 @@ class CardoDialogTest {
         val d = dialog(understanding = fixed("create an event", 0.9f, "calendar.create", "out_of_scope", untitled))
         assertEquals(reply(expect.ask("event_title", untitled, Lang.EN), true), d.onUtterance("create an event"))
         assertEquals(reply(expect.ask("datetime", CreateEvent("dinner", null, null, false, null), Lang.EN), true), d.onUtterance("dinner"))
-        assertEquals(run(CreateEvent("dinner", LocalDateTime.of(2026, 11, 4, 17, 0), null, false, null)), d.onUtterance("at 5"))
+        assertEquals(run(CreateEvent("dinner", LocalDateTime.of(2026, 11, 4, 21, 0), null, false, null)), d.onUtterance("at 9 pm"))
     }
 
     @Test
     fun `an alarm without a time asks for it`() {
         val d = dialog()
         assertEquals(reply(expect.ask("datetime", SetAlarm(null, null, oneOff, null), Lang.EN), true), d.onUtterance("set an alarm"))
-        assertEquals(run(SetAlarm(java.time.LocalTime.of(19, 0), java.time.LocalDate.of(2026, 11, 4), oneOff, null)), d.onUtterance("at 7 pm"))
+        assertEquals(run(SetAlarm(LocalTime.of(19, 0), LocalDate.of(2026, 11, 4), oneOff, null)), d.onUtterance("at 7 pm"))
     }
 
     @Test
@@ -309,6 +315,74 @@ class CardoDialogTest {
     fun `a full match with no command and nothing missing is not heard (R9)`() {
         val d = dialog(understanding = fixed("silence it", 0.9f, "device.ringer", "out_of_scope", null))
         assertEquals(reply(expect.notHeard(1, Lang.EN), true), d.onUtterance("silence it"))
+    }
+
+    @Test
+    fun `an answer replaces what was heard for that value before`() {
+        val span = SlotSpan("duration", "the pasta", 16, 25)
+        val timer = dialog(understanding = fixed("set a timer for the pasta", 0.9f, "timer.set", "out_of_scope", SetTimer(null, null), listOf(span)))
+        assertEquals(reply(expect.ask("duration", SetTimer(null, null), Lang.EN), true), timer.onUtterance("set a timer for the pasta"))
+        assertEquals(run(SetTimer(minutes(10), null)), timer.onUtterance("10 minutes"))
+
+        val alarm = dialog(lang = Lang.ES)
+        assertEquals(reply(expect.ask("datetime", SetAlarm(null, null, oneOff, null), Lang.ES), true), alarm.onUtterance("pon una alarma para luego"))
+        assertEquals(run(SetAlarm(LocalTime.of(7, 0), tomorrow, oneOff, null)), alarm.onUtterance("a las 7 de la mañana"))
+    }
+
+    @Test
+    fun `a stated day stays unless the answer names another one`() {
+        val d = dialog(lang = Lang.ES)
+        d.onUtterance("añade dentista a mi calendario mañana")
+        val friday = CreateEvent("dentista", LocalDateTime.of(2026, 11, 6, 17, 30), null, false, null)
+        assertEquals(run(friday), d.onUtterance("el viernes a las 17:30"))
+    }
+
+    @Test
+    fun `an event whose time was guessed is read back first`() {
+        val guessed = CreateEvent("dentist", LocalDateTime.of(2026, 11, 5, 16, 0), null, false, null)
+        fun asked() = dialog().also { assertEquals(reply(expect.confirm(guessed, null, Lang.EN), true), it.onUtterance("add dentist tomorrow afternoon to my calendar")) }
+        assertEquals(run(guessed, confirmed = true), asked().onUtterance("yes"))
+        assertEquals(run(guessed, confirmed = true), asked().onUiAction(UiAction.Confirm))
+        assertEquals(reply(expect.cancelled(Lang.EN), false), asked().onUtterance("no"))
+        assertEquals(run(guessed), dialog().onUtterance("add dentist tomorrow at 4 pm to my calendar"))
+        // The same with a time that came as an answer.
+        val answered = dialog()
+        answered.onUtterance("add dentist to my calendar tomorrow")
+        assertEquals(reply(expect.confirm(guessed.copy(start = LocalDateTime.of(2026, 11, 5, 17, 0)), null, Lang.EN), true), answered.onUtterance("at 5"))
+        assertEquals(run(guessed.copy(start = LocalDateTime.of(2026, 11, 5, 17, 0)), confirmed = true), answered.onUtterance("yes"))
+    }
+
+    @Test
+    fun `small talk does not drop a pending choice or confirmation`() {
+        for (words in listOf("thanks", "hello", "who are you", "what can you do")) {
+            val confirming = dialog()
+            confirming.onUtterance("text mum I'm late")
+            val question = confirming.onResult(ActionResult.NeedsConfirmation(textMum, null))
+            assertEquals(question, confirming.onUtterance(words), words)
+            assertEquals(run(textMum, confirmed = true), confirming.onUtterance("yes"), words)
+
+            val choosing = dialog()
+            choosing.onUtterance("call Ana")
+            val options = choosing.onResult(ActionResult.NeedsChoice("contact", listOf(anaLopez, anaGarcia)))
+            assertEquals(options, choosing.onUtterance(words), words)
+            assertEquals(run(CallContact("ana", null, false), chosen = anaGarcia), choosing.onUtterance("the second one"), words)
+        }
+    }
+
+    @Test
+    fun `an ordinal or a number label picks even when it sounds like a command`() {
+        fun pending(text: String, lang: Lang, options: List<Choice>): CardoDialog =
+            dialog(lang = lang, understanding = fixed(text, 0.95f, "app.open", "out_of_scope", OpenApp(text))).also {
+                it.onUtterance(if (lang == Lang.EN) "call Ana" else "llama a Ana")
+                it.onResult(ActionResult.NeedsChoice("contact", options))
+            }
+        val numbers = listOf(anaMobile, anaHome)
+        val call = CallContact("ana", null, false)
+        assertEquals(run(call, chosen = anaGarcia), pending("the second one", Lang.EN, listOf(anaLopez, anaGarcia)).onUtterance("the second one"))
+        for (text in listOf("al de casa", "la de casa", "llama al de casa")) assertEquals(run(call, chosen = anaHome), pending(text, Lang.ES, numbers).onUtterance(text), text)
+        assertEquals(run(call, chosen = anaHome), pending("call her at home", Lang.EN, numbers).onUtterance("call her at home"))
+        // A label word inside another request is not a pick.
+        assertEquals(run(Directions("home", TravelMode.DRIVING)), pending("x", Lang.EN, numbers).onUtterance("take me home"))
     }
 
     // ---- choices and confirmations (R13) ---------------------------------------------------------------------------
@@ -677,8 +751,8 @@ class CardoDialogTest {
     }
 
     /** An [Understanding] that answers [text] with a fixed interpretation and delegates everything else to the keywords. */
-    private fun fixed(text: String, confidence: Float, top: String, second: String, command: Command?): Understanding =
-        FixedUnderstanding(text, Interpretation(top, confidence, listOf(top to confidence, second to confidence - 0.1f), emptyList(), command), keywords)
+    private fun fixed(text: String, confidence: Float, top: String, second: String, command: Command?, slots: List<SlotSpan> = emptyList()): Understanding =
+        FixedUnderstanding(text, Interpretation(top, confidence, listOf(top to confidence, second to confidence - 0.1f), slots, command), keywords)
 
     private class FixedUnderstanding(private val text: String, private val answer: Interpretation, private val others: Understanding) : Understanding {
         override fun interpret(text: String, lang: Lang): Interpretation =

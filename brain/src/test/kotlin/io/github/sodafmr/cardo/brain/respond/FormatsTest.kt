@@ -7,6 +7,7 @@ import java.time.Duration
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
+import java.util.Locale
 
 class FormatsTest {
     private val today = LocalDate.of(2026, 11, 4) // Wednesday
@@ -20,6 +21,18 @@ class FormatsTest {
         assertEquals("7:30 PM", Formats.time(LocalTime.of(19, 30), Lang.EN))
         assertEquals("19:30", Formats.time(LocalTime.of(19, 30), Lang.ES))
         assertEquals("0:00", Formats.time(LocalTime.MIDNIGHT, Lang.ES))
+    }
+
+    @Test
+    fun `the phone's own locale never changes the digits`() {
+        val before = Locale.getDefault()
+        try {
+            Locale.setDefault(Locale.forLanguageTag("ar-EG-u-nu-arab"))
+            assertEquals("7:05 AM", Formats.time(LocalTime.of(7, 5), Lang.EN))
+            assertEquals("19:05", Formats.time(LocalTime.of(19, 5), Lang.ES))
+        } finally {
+            Locale.setDefault(before)
+        }
     }
 
     @Test

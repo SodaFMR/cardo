@@ -103,9 +103,9 @@ class CardoDialog(
     private class Utterance(val text: String, val original: String, val meaning: Interpretation) {
         fun says(vararg intents: String) = meaning.intent in intents && meaning.confidence >= ASK
 
-        /** A full match for a real command: it replaces whatever was pending. */
+        /** A full match for a real command: it replaces whatever was pending. Small talk does not. */
         val isNewCommand: Boolean
-            get() = meaning.confidence >= ACT && meaning.intent in IntentCatalog.ids && meaning.intent !in DIALOG_WORDS && meaning.intent != OUT_OF_SCOPE
+            get() = meaning.confidence >= ACT && meaning.intent in IntentCatalog.ids && meaning.intent !in DIALOG_WORDS && meaning.intent !in SMALL_TALK && meaning.intent != OUT_OF_SCOPE
     }
 
     private fun utterance(text: String): Turn {
@@ -176,6 +176,10 @@ class CardoDialog(
         return when {
             missing != null -> askSlot(DialogState.AwaitingSlot(intent, missing, slots, normalized, retries = 0), previous)
             command == null -> idle(notHeard())
+            command is CreateEvent && !command.allDay && builder.guessedTime(slots, lang, normalized) -> {
+                state = DialogState.AwaitingConfirmation(command, chosen = null, preview = null, retries = 0)
+                say(writer.confirm(command, null, lang), listen = true)
+            }
             else -> run(command)
         }
     }
@@ -229,10 +233,14 @@ class CardoDialog(
         return fillSlot(s, s.intent, s.slot, answer)
     }
 
-    /** Appends [answer] to the pending text as a [type] span and rebuilds the command. */
+    /**
+     * Appends [answer] to the pending text as a [type] span and rebuilds the command. It replaces what was heard for
+     * that value before, except a day the answer only adds a time to ("tomorrow", then "at 5").
+     */
     private fun fillSlot(s: DialogState.AwaitingSlot, intent: String, type: String, answer: String): Turn {
         val text = if (s.normalizedText.isEmpty()) answer else s.normalizedText + " " + answer
-        val slots = s.slots + SlotSpan(type, answer, text.length - answer.length, text.length)
+        val earlier = s.slots.filter { it.type != type || (type == "datetime" && dates.parse(it.text + " " + answer, lang, timeContext(intent)) != null) }
+        val slots = earlier + SlotSpan(type, answer, text.length - answer.length, text.length)
         return proceed(intent, slots, text, builder.build(intent, slots, lang, text), previous = s)
     }
 
@@ -246,9 +254,11 @@ class CardoDialog(
         }
 
     private fun answerChoice(s: DialogState.AwaitingChoice, u: Utterance): Turn {
+        // "The second one" or "the home one" picks, whatever command it sounds like.
+        position(u.text, s.options) { it.numberLabel }?.let { return run(s.command, chosen = it) }
         interruption(u)?.let { return it }
         if (u.isNewCommand) return fresh(u)
-        val picked = pickOne(u.text, s.options, { listOfNotNull(it.label, it.detail) }, { it.numberLabel })
+        val picked = named(u.text, s.options) { listOfNotNull(it.label, it.detail) }
         if (picked != null) return run(s.command, chosen = picked)
         return missed(s.retries + 1, s.copy(retries = s.retries + 1)) { writer.askChoice(s.slot, s.options, lang) }
     }
@@ -274,8 +284,10 @@ class CardoDialog(
     private fun answerIntent(s: DialogState.AwaitingIntent, u: Utterance): Turn {
         interruption(u)?.let { return it }
         if (s.second == OUT_OF_SCOPE) return if (u.says(YES)) pickIntent(s, s.first) else fresh(u)
+        val intents = listOf(s.first, s.second)
+        position(u.text, intents)?.let { return pickIntent(s, it) }
         if (u.isNewCommand) return fresh(u)
-        val picked = pickOne(u.text, listOf(s.first, s.second), { id -> listOfNotNull(Phrasebook.find("intent.$id", lang)) })
+        val picked = named(u.text, intents) { id -> listOfNotNull(Phrasebook.find("intent.$id", lang)) }
         return if (picked != null) pickIntent(s, picked) else fresh(u)
     }
 
@@ -432,13 +444,13 @@ class CardoDialog(
 
     // ---- matching answers ------------------------------------------------------------------------------------------
 
-    /**
-     * The option the user named: an ordinal ("the second one", "la última", "2"), a number label ("mobile", "casa")
-     * held by exactly one option, or a name matched by [EntityMatcher] at 0.85 or more with no tie. Null when unsure.
-     */
-    private fun <T> pickOne(answer: String, options: List<T>, names: (T) -> List<String>, numberLabel: (T) -> NumberLabel? = { null }): T? {
-        ordinal(answer, options.size)?.let { return options[it] }
-        spokenLabel(answer)?.let { wanted -> options.singleOrNull { numberLabel(it) == wanted }?.let { return it } }
+    /** The option at the spoken place ("the second one", "la última", "2"), or the only one with the spoken number label ("al de casa"). */
+    private fun <T> position(answer: String, options: List<T>, numberLabel: (T) -> NumberLabel? = { null }): T? =
+        ordinal(answer, options.size)?.let { options[it] }
+            ?: spokenLabel(answer)?.let { wanted -> options.singleOrNull { numberLabel(it) == wanted } }
+
+    /** The option whose name [EntityMatcher] matches at 0.85 or more with no tie; null when unsure. */
+    private fun <T> named(answer: String, options: List<T>, names: (T) -> List<String>): T? {
         val scored = EntityMatcher(options.map { Candidate(it, names(it)) }).match(answer, lang).filter { it.score >= SURE_MATCH }
         val best = scored.firstOrNull() ?: return null
         return best.item.takeIf { scored.count { it.score == best.score } == 1 }
@@ -455,10 +467,9 @@ class CardoDialog(
         return (n - 1).takeIf { it in 0 until size }
     }
 
-    private fun spokenLabel(answer: String): NumberLabel? {
-        val padded = " " + Fold.key(answer) + " "
-        return LABEL_WORDS.entries.firstOrNull { padded.contains(" ${it.key} ") }?.value
-    }
+    /** The number label [answer] consists of, apart from [LABEL_FILLERS]: "take me home" is not the home number. */
+    private fun spokenLabel(answer: String): NumberLabel? =
+        Fold.key(answer).split(' ').filter { it !in LABEL_FILLERS }.singleOrNull()?.let { LABEL_WORDS[it] }
 
     private companion object {
         const val ACT = 0.85f
@@ -476,6 +487,7 @@ class CardoDialog(
         const val THANKS = "chitchat.thanks"
         const val IDENTITY = "chitchat.identity"
         val DIALOG_WORDS = setOf(YES, NO, CANCEL, REPEAT)
+        val SMALL_TALK = setOf(GREETING, THANKS, IDENTITY, HELP)
 
         /** Slots whose answer must parse as a whole value; every other slot takes the answer as said. */
         val TYPED_SLOTS = setOf("duration", "datetime", "phone_number", "quantity")
@@ -486,6 +498,11 @@ class CardoDialog(
         val ORDINAL_FILLERS = setOf("the", "el", "la", "lo", "number", "numero", "option", "opcion", "choice")
         val ONE_WORDS = setOf("one", "uno", "una")
         val LAST_WORDS = setOf("last", "ultimo", "ultima")
+        val LABEL_FILLERS =
+            setOf(
+                "the", "her", "his", "their", "number", "phone", "one", "on", "at", "to", "call", "please",
+                "el", "la", "de", "del", "a", "al", "en", "su", "numero", "telefono", "llama", "llamale", "favor", "por",
+            )
         val LABEL_WORDS: Map<String, NumberLabel> =
             mapOf(
                 "mobile" to NumberLabel.MOBILE, "cell" to NumberLabel.MOBILE, "cellphone" to NumberLabel.MOBILE,

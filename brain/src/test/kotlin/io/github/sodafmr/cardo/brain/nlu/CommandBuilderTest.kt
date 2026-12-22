@@ -365,6 +365,20 @@ class CommandBuilderTest {
     }
 
     @Test
+    fun wakingUpIsInTheMorning() {
+        val seven = SetAlarm(LocalTime.of(7, 0), tomorrow, oneOff, null)
+        assertEquals(seven, build("alarm.set", "wake me up at 7", Lang.EN, "datetime" to "at 7"))
+        assertEquals(seven, build("alarm.set", "wake me at 7", Lang.EN, "datetime" to "at 7"))
+        assertEquals(seven, build("alarm.set", "despiértame a las 7", Lang.ES, "datetime" to "a las 7"))
+        // 11 in the morning is still ahead today; noon, a stated part of the day and a plain alarm are left alone
+        assertEquals(seven.copy(time = LocalTime.of(11, 0), date = today), build("alarm.set", "wake me up at 11", Lang.EN, "datetime" to "at 11"))
+        assertEquals(seven.copy(time = LocalTime.NOON, date = today), build("alarm.set", "wake me up at 12", Lang.EN, "datetime" to "at 12"))
+        assertEquals(seven.copy(time = LocalTime.of(19, 0), date = today), build("alarm.set", "wake me up at 7 pm", Lang.EN, "datetime" to "at 7 pm"))
+        assertEquals(seven.copy(time = LocalTime.of(19, 0), date = today), build("alarm.set", "wake me up today at 7", Lang.EN, "datetime" to "today at 7"))
+        assertEquals(seven.copy(time = LocalTime.of(19, 0), date = today), build("alarm.set", "set an alarm for 7", Lang.EN, "datetime" to "for 7"))
+    }
+
+    @Test
     fun deviceDefaultsAndNulls() {
         assertEquals(OpenCamera(CameraMode.PHOTO), build("camera.open", "open the camera", Lang.EN))
         assertEquals(OpenCamera(CameraMode.VIDEO), build("camera.open", "graba un vídeo", Lang.ES, "camera_mode" to "vídeo"))
