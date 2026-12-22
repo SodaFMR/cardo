@@ -4,10 +4,16 @@
 
 ## Provenance
 
-Written independently of the training-data generator. Separate authors wrote the sentences by domain
-without seeing the templates or value lists, following only `../LABELING.md`. Parts were concatenated,
-exact duplicates (same normalized text) removed, then sorted by intent (catalog order), keeping authoring
-order within an intent.
+The sentences for the first 50 intents were written independently of the training-data generator: separate
+authors wrote them by domain without seeing the templates or value lists, following only `../LABELING.md`.
+
+The sentences for the later intents and slots (alarm, timer, reminder and calendar changes, lists, contacts,
+translation, briefing, parking, web search, public knowledge and others) were written before the templates for
+them, but by the author of those templates. Treat the accuracy on those intents as less independent.
+
+Parts were concatenated, exact duplicates (same normalized text) removed, then sorted by intent (catalog
+order), keeping authoring order within an intent. The generator rejects any training text equal to a held-out
+text.
 
 ## Rules
 

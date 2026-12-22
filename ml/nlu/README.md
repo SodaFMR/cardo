@@ -3,7 +3,9 @@
 Training and export code for Cardo's offline EN/ES NLU model: one small
 transformer that classifies the intent and tags slots (BIO) for a spoken
 command. Intent ids and slot types are read from the Kotlin
-`IntentCatalog` at load time, so the two sides cannot drift.
+`IntentCatalog` at load time, so the two sides cannot drift. One model reads
+both languages. It is not told which one: the app knows the language from its
+settings and uses it for everything that follows.
 
 Python 3.12, managed with [uv](https://docs.astral.sh/uv/).
 
@@ -25,7 +27,7 @@ uv run pytest
   template banks and slot values (format in `templates.py`).
 - `cardo_nlu/tokenizer.py` - trimmed bilingual SentencePiece tokenizer and golden parity file
   (its module docstring is the exact tokenization contract the Kotlin `UnigramTokenizer` mirrors).
-- `cardo_nlu/model.py` - joint intent / slot / language model over a trimmed, bottom-k BERT encoder.
+- `cardo_nlu/model.py` - joint intent / slot model over a trimmed, bottom-k BERT encoder.
 - `cardo_nlu/train.py` - CPU fine-tuning, early stopping on dev, resumable run dirs.
 - `cardo_nlu/export.py` - int8 ONNX export + `vocab.tsv` / `labels.json` / `model-golden.jsonl`.
 - `cardo_nlu/evaluate.py` - held-out report, decoded exactly like the Kotlin runtime.
@@ -65,7 +67,7 @@ CPU only: torch comes from the PyTorch CPU wheel index (`[tool.uv.sources]`). Ex
 export CUDA_VISIBLE_DEVICES=""
 # train one candidate (run dir: run.json, labels.json, tok/, best.pt, last.pt, metrics.jsonl, train.log)
 uv run python -m cardo_nlu.train --base intfloat/multilingual-e5-small --data out/data --out out/run-e5 \
-    [--layers 3] [--epochs 6] [--threads 12] [--resume]
+    [--layers 4] [--epochs 6] [--threads 8] [--resume]
 uv run python -m cardo_nlu.train --base sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 \
     --data out/data --out out/run-minilm
 # smoke run: --limit-train 12800 --limit-dev 500 --max-steps 120 --epochs 1
@@ -83,11 +85,12 @@ uv run python -m cardo_nlu.evaluate --model out/probe/e5-L3 --latency-only
 
 - Model: encoder embeddings sliced with `out/tok/id_map.json` `new_to_old` (pad becomes id 0; both bases are
   `BertModel`s with absolute positions `0..T-1`), bottom `--layers` encoder layers kept. Heads: intent = masked
-  mean pool -> dropout 0.1 -> linear 50; lang = pool -> linear 2; slot = per token -> linear 63 (word-level BIO
-  on the first piece of a word, `I-<type>`/`O` on continuation pieces). Loss = CE(intent) + CE(slot) + 0.2 CE(lang).
+  mean pool -> dropout 0.1 -> linear 63; slot = per token -> linear 71 (word-level BIO
+  on the first piece of a word, `I-<type>`/`O` on continuation pieces). Loss = CE(intent) + CE(slot).
 - Training: AdamW lr 5e-5 (heads 1e-3), batch 64, length-bucketed batches with dynamic padding, <= 6 epochs,
   early stop (patience 2) on dev intent accuracy (ties: dev slot exact-match). A progress line (examples/s, ETA)
-  is printed and appended to `train.log` every `--log-every` steps; `--resume` continues from `last.pt`.
+  is printed and appended to `train.log` every `--log-every` steps; `--resume` continues from
+  `last.pt`, which is written every `--save-every` steps (250) and after each epoch.
   The held-out set is never read by training or export.
 - Depth: the full 12-layer encoder runs at p95 ~23-29 ms (int8, 1 thread, this host), far over the 8 ms budget,
   so `--layers` defaults to 3 (the largest k with p95 <= 7.2 ms measured under the usual shared-host load).
@@ -95,5 +98,5 @@ uv run python -m cardo_nlu.evaluate --model out/probe/e5-L3 --latency-only
   (MatMul weights and the embedding Gather; int8 embeddings save ~25 MB). onnxruntime is pinned to 1.31.1, the
   version the app uses.
 - Tests: `tests/test_export.py` checks the contract on a tiny random-init export; with a real export at
-  `CARDO_NLU_EXPORT` (default `models/nlu`) whose `model-info.json` points at a run dir holding
-  `model-float.onnx`, it also checks the size (<= 40 MB) and quantized-vs-float intent agreement on dev (>= 99%).
+  `CARDO_NLU_EXPORT` (default `models/nlu`) whose `model-info.json` names a run dir under
+  `out/` holding `model-float.onnx`, it also checks the size (<= 40 MB) and quantized-vs-float intent agreement on dev (>= 99%).

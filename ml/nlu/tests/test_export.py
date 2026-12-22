@@ -1,7 +1,8 @@
 """Export contract on a tiny random-init run (fast), plus quality checks on a real export when present.
 
 The real-export checks read ``CARDO_NLU_EXPORT`` (default: ``models/nlu`` at the repo root). They need
-``model-info.json`` there to point at the run dir that holds ``model-float.onnx``; otherwise they skip.
+``model-info.json`` there to name a run dir under ``out/`` that holds ``model-float.onnx``, and the generated
+data in ``out/data``; otherwise they skip.
 """
 
 import json
@@ -24,6 +25,7 @@ from cardo_nlu.train import save_run
 torch.set_num_threads(2)
 
 REPO = find_repo_root()
+OUT = REPO / "ml" / "nlu" / "out"
 REAL_EXPORT = Path(os.environ.get("CARDO_NLU_EXPORT", REPO / "models" / "nlu"))
 
 
@@ -120,8 +122,8 @@ def _real_run_dir() -> Path | None:
     info = REAL_EXPORT / INFO_FILE
     if not (REAL_EXPORT / "model.onnx").exists() or not info.exists():
         return None
-    run = Path(json.loads(info.read_text(encoding="utf-8"))["run"])
-    return run if (run / "model-float.onnx").exists() else None
+    run = OUT / json.loads(info.read_text(encoding="utf-8"))["run"]
+    return run if (run / "model-float.onnx").exists() and (OUT / "data" / "dev.jsonl").exists() else None
 
 
 @pytest.mark.skipif(not (REAL_EXPORT / "model.onnx").exists(), reason=f"no real export at {REAL_EXPORT}")
@@ -134,8 +136,7 @@ def test_real_quantized_agrees_with_float_on_dev() -> None:
     from cardo_nlu.export import intent_agreement
 
     run = _real_run_dir()
-    info = json.loads((REAL_EXPORT / INFO_FILE).read_text(encoding="utf-8"))
-    dev = Path(info["data"]) / "dev.jsonl"
+    dev = OUT / "data" / "dev.jsonl"
     texts = [normalize(json.loads(line)["text"]) for line in dev.read_text(encoding="utf-8").splitlines() if line]
     agreement = intent_agreement(run / "model-float.onnx", REAL_EXPORT / "model.onnx", REAL_EXPORT / "vocab.tsv", texts)
     assert agreement >= 0.99
@@ -191,8 +192,8 @@ def test_risky_errors_are_confident_wrong_commands_or_targets() -> None:
     ]
     report = Report(Path("x"), results={"ES": rows})
     assert [(r.pred.normalized, r.risky_error) for r in report.risky_errors()] == [
-        ("llama a ana", "wrong target"),
         ("vale", "wrong command"),
+        ("llama a ana", "wrong target"),
     ]
     assert not report.passes()["no confident mistake on risky commands"]
     md = report.markdown()
