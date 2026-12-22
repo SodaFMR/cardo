@@ -236,7 +236,8 @@ The open-vocabulary spotters above miss too many wake phrases, so Cardo has its 
 Google's `speech_embedding` (Apache-2.0), which stays as published.
 
 ```
-uv run python -m cardo_voice.wake_data --engines piper kokoro    # synthetic phrases, names, near misses and commands
+uv run python -m cardo_voice.wake_data [--lang es] [--engines latin accent kokoro pocket] [--part 0/4]   # synthetic speech
+uv run python -m cardo_voice.wake_audit --lang es                # which clips the recogniser understands, --table to see them
 uv run python -m cardo_voice.wake_embed --caches                 # one file of noise and one of rooms
 uv run python -m cardo_voice.wake_embed --what voices speech noise [--part 0/4]
 uv run python -m cardo_voice.wake_train extra                    # extra test audio
@@ -248,7 +249,10 @@ uv run python -m cardo_voice.wake_confirm table --lang es        # network and r
 uv run python -m cardo_voice.wake_export en es                   # out/wake/export/, copied to the assets of :voice
 ```
 
-Training and test never share a speaker or a noise recording. Every step skips what is already done.
+Training and test never share a speaker or a noise recording. Every step skips what is already done. `wake_embed` leaves out the
+clips that the recogniser did not understand, because some voices say the phrase wrong: English voices given Spanish phonemes said
+something else in all 90 clips that were checked. `wake_text.py` compares a transcript with the phrase by sound. `WakeText.kt` is the same code, and
+both read the cases of `voice/src/test/resources/wake_text.tsv`.
 
 ## Speech recognition, speaker verification and speech synthesis
 

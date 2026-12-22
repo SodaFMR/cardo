@@ -10,7 +10,7 @@ Pending.
 
 ## ASR
 
-One recogniser per language, so models of 600 million parameters (Nemotron, Parakeet 0.6B; about 600 MB each) were left out: both languages ship
+One recogniser per language, so models of 600 million parameters (Nemotron, Parakeet 0.6B; about 600 MB each) were left out, because both languages ship
 inside the APK. Each cell is WER % and the share of clips written without a single error.
 
 | Set | What it is |
