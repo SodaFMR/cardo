@@ -58,6 +58,11 @@ class CardoActions internal constructor(private val env: ActionEnv, online: Onli
     val notes = Notes(env)
     val calendar = CalendarActions(env)
 
+    /** Reads the names of the apps while the user is still speaking, so that opening one does not wait for them. */
+    suspend fun warmUp() {
+        withContext(Dispatchers.IO) { apps.installed() }
+    }
+
     override suspend fun execute(command: Command, chosen: Choice?, confirmed: Boolean): ActionResult =
         withContext(Dispatchers.IO) {
             // What rings later speaks the language of the settings.

@@ -37,6 +37,7 @@ import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.util.Locale
+import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
@@ -152,6 +153,7 @@ abstract class ActionsTest {
             this.packageName = packageName
             nonLocalizedLabel = label
             flags = ApplicationInfo.FLAG_INSTALLED
+            sourceDir = "/data/app/$packageName-${UUID.randomUUID()}/base.apk"
             enabled = true
         }
         val main = ActivityInfo().apply {

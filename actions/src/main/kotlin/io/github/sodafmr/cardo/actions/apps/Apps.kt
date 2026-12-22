@@ -22,6 +22,7 @@ import io.github.sodafmr.cardo.brain.schema.OpenApp
 import io.github.sodafmr.cardo.brain.schema.OpenCamera
 import io.github.sodafmr.cardo.brain.schema.Outcome
 import io.github.sodafmr.cardo.brain.text.Fold
+import java.util.concurrent.ConcurrentHashMap
 
 internal class InstalledApp(val packageName: String, val label: String)
 
@@ -61,10 +62,18 @@ internal class Apps(private val env: ActionEnv) {
         return Done(Outcome.Screen)
     }
 
-    private fun installed(): List<InstalledApp> =
-        packages.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
-            .map { InstalledApp(it.activityInfo.packageName, shownName(it.loadLabel(packages).toString())) }
+    /** Reading a name opens the package of its app, and a hundred of them take too long while somebody waits. An update changes the path. */
+    private val names = ConcurrentHashMap<List<Any?>, String>()
+
+    fun installed(): List<InstalledApp> {
+        val languages = env.context.resources.configuration.locales
+        return packages.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
+            .map {
+                val name = names.getOrPut(listOf(languages, it.activityInfo.applicationInfo?.sourceDir, it.activityInfo.packageName, it.activityInfo.name)) { shownName(it.loadLabel(packages).toString()) }
+                InstalledApp(it.activityInfo.packageName, name)
+            }
             .distinctBy { it.packageName }
+    }
 
     /** "The calendar", "my email": what the app is for, when none is called that. */
     private fun openKind(name: String): ActionResult? {

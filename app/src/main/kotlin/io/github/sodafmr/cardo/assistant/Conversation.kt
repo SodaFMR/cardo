@@ -257,6 +257,7 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
         state.value = PanelUiState(phase, successPulse = state.value.successPulse, haptics = prefs.haptics)
         dialog.start(SessionInfo(wokenByVoice = false, locked = keyguard.isKeyguardLocked, lang = prefs.lang, ringing = ringing(), bareWakeWord = prefs.bareWakeWord))
         audio.requestAudioFocus(focus)
+        app.scope.launch { app.actions.warmUp() }
     }
 
     private fun ringing(): Ringing? = when {
