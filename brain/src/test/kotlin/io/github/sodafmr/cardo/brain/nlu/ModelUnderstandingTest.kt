@@ -157,6 +157,22 @@ class ModelUnderstandingTest {
     }
 
     @Test
+    fun `a model that throws reports the exception to the onError hook`() {
+        val boom = IllegalStateException("boom")
+        val errors = mutableListOf<Exception>()
+        val u = ModelUnderstanding(model { _, _ -> throw boom }, tokenizer, labels, CommandBuilder(clock), onError = { errors += it })
+        assertEquals("out_of_scope", u.interpret("llama a mamá", Lang.ES).intent)
+        assertEquals(listOf<Exception>(boom), errors)
+        // A model that works reports nothing.
+        val ok = ModelUnderstanding(model { _, _ -> output(mapOf("call.contact" to 8f)) }, tokenizer, labels, CommandBuilder(clock), onError = { errors += it })
+        ok.interpret("llama a mamá", Lang.ES)
+        assertEquals(1, errors.size)
+        // A hook that throws does not break the never-throws promise.
+        val brokenHook = ModelUnderstanding(model { _, _ -> throw boom }, tokenizer, labels, CommandBuilder(clock), onError = { throw it })
+        assertEquals("out_of_scope", brokenHook.interpret("llama a mamá", Lang.ES).intent)
+    }
+
+    @Test
     fun `logits that do not match the labels are out of scope`() {
         val good = output(mapOf("call.contact" to 5f))
         val bad = listOf(

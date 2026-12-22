@@ -191,6 +191,16 @@ class CityTimeZonesTest {
     }
 
     @Test
+    fun spanishIslandGroupsResolve() {
+        for (p in listOf("Canarias", "Canary Islands", "Islas Canarias", "Tenerife", "Las Palmas", "en Canarias")) {
+            assertEquals("Atlantic/Canary", zone(p), p)
+        }
+        for (p in listOf("Baleares", "Balearic Islands", "Islas Baleares", "Mallorca", "Majorca", "Ibiza", "en Mallorca")) {
+            assertEquals("Europe/Madrid", zone(p), p)
+        }
+    }
+
+    @Test
     fun theHundredLargestMetrosResolve() {
         val metros = listOf(
             "Tokyo", "Delhi", "Shanghai", "São Paulo", "Mexico City", "Cairo", "Mumbai", "Beijing", "Dhaka", "Osaka", "New York",

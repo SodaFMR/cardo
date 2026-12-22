@@ -253,6 +253,25 @@ class ResponseWriterTest {
     // ---- done: specific copy and cards ----------------------------------------------------------------------------
 
     @Test
+    fun `panel copy uses the right Spanish contraction for every setting`() {
+        val es = mapOf(
+            SettingPanel.WIFI to "Abriendo los ajustes del Wi-Fi.",
+            SettingPanel.BLUETOOTH to "Abriendo los ajustes del Bluetooth.",
+            SettingPanel.MOBILE_DATA to "Abriendo los ajustes de los datos móviles.",
+            SettingPanel.AIRPLANE to "Abriendo los ajustes del modo avión.",
+            SettingPanel.DARK_MODE to "Abriendo los ajustes del modo oscuro.",
+            SettingPanel.BATTERY_SAVER to "Abriendo los ajustes del ahorro de batería.",
+            SettingPanel.LOCATION to "Abriendo los ajustes de la ubicación.",
+            SettingPanel.NFC to "Abriendo los ajustes del NFC.",
+            SettingPanel.HOTSPOT to "Abriendo los ajustes del punto de acceso.",
+        )
+        assertEquals(SettingPanel.entries.toSet(), es.keys)
+        for ((setting, speech) in es) assertEquals(speech, writer.done(Outcome.PanelOpened(setting), Lang.ES).speech)
+        assertEquals("Opening airplane mode settings.", writer.done(Outcome.PanelOpened(SettingPanel.AIRPLANE), Lang.EN).speech)
+        assertEquals("Opening Wi-Fi settings.", writer.done(Outcome.PanelOpened(SettingPanel.WIFI), Lang.EN).speech)
+    }
+
+    @Test
     fun `timer set copy and card`() {
         val r = writer.done(Outcome.TimerSet(Duration.ofMinutes(10), null), Lang.ES)
         assertEquals("Temporizador de 10 minutos en marcha.", r.speech)

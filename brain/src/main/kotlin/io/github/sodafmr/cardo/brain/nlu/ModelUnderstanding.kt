@@ -20,12 +20,14 @@ import kotlin.math.exp
  *
  * Never throws: an empty or blank normalized text, an exception from the model, or logits whose shapes (or
  * values: NaN or infinite anywhere) do not fit [labels] give `out_of_scope` at confidence 0 with [langHint] as language.
+ * An exception from the model is passed to [onError] first, so the app can log it.
  */
 class ModelUnderstanding(
     private val model: IntentModel,
     private val tokenizer: UnigramTokenizer,
     private val labels: NluLabels,
     private val builder: CommandBuilder,
+    private val onError: (Exception) -> Unit = {},
 ) : Understanding {
     /** `slots[k]` split into (isBegin, type); null for `O`. */
     private val tags: List<Tag?> = labels.slots.map { tag ->
@@ -41,7 +43,8 @@ class ModelUnderstanding(
         val encoding = tokenizer.encode(normalized)
         val output = try {
             model.run(encoding.ids, encoding.mask)
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            report(e)
             return outOfScope(normalized, langHint)
         }
         if (!fits(output)) return outOfScope(normalized, langHint)
@@ -55,6 +58,15 @@ class ModelUnderstanding(
         val slots = decodeSlots(encoding, output.slotLogits, normalized)
         val lang = language(output.langLogits, langHint)
         return Interpretation(intent, confidence, alternatives, slots, builder.build(intent, slots, lang, normalized), lang)
+    }
+
+    /** Hands a swallowed model exception to [onError] (the app logs it); a hook that throws is ignored. */
+    private fun report(e: Exception) {
+        try {
+            onError(e)
+        } catch (_: Exception) {
+            // a broken hook must not break the "never throws" promise
+        }
     }
 
     private fun fits(o: ModelOutput): Boolean =
