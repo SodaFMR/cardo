@@ -189,7 +189,7 @@ object Phrasebook {
         p("done.alarm.STOP", "Alarm stopped.", "Alarma parada.")
         p("done.alarm.SNOOZE", "Snoozed. I'll ring again in a bit.", "Vale, vuelvo a sonar en un rato.")
         p("done.timer.1", "Timer set for {0}.", "Temporizador de {0} en marcha.")
-        p("done.timer.2", "{0} and counting.", "Te aviso en {0}.")
+        p("done.timer.2", "{0} and counting.", "Te aviso dentro de {0}.")
         p("done.timer.3", "Okay, {0} from now.", "Vale, {0} desde ahora.")
         p("done.timer.label", "Your {1} timer is set for {0}.", "Temporizador «{1}» de {0} en marcha.")
         p("done.timers.none", "There are no timers running.", "No hay ningún temporizador en marcha.")

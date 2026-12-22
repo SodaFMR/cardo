@@ -429,7 +429,7 @@ class AnswersTest {
     fun frequentAnswersDoNotRepeatTheirWording() {
         val w = ResponseWriter(clock, Random(1))
         val said = (1..20).map { w.done(timerSet(Duration.ofMinutes(5), null), Lang.ES).speech }
-        assertEquals(setOf("Temporizador de 5 minutos en marcha.", "Te aviso en 5 minutos.", "Vale, 5 minutos desde ahora."), said.toSet())
+        assertEquals(setOf("Temporizador de 5 minutos en marcha.", "Te aviso dentro de 5 minutos.", "Vale, 5 minutos desde ahora."), said.toSet())
         assertTrue(said.zipWithNext().none { (a, b) -> a == b }, "$said")
     }
 
