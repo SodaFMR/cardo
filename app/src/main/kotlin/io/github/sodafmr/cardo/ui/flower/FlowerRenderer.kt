@@ -38,7 +38,7 @@ internal class FlowerShaders(resources: Resources) {
 /**
  * Draws the bloom with OpenGL ES 3.0. Every call must come from the thread that owns the GL context.
  *
- * A frame is six draw calls and three small full-screen passes:
+ * A frame is six draw calls (seven while the seeds fly), three of them small full-screen passes:
  * 1. into a 4x multisampled target: the shaded disc and halo under the bloom, every floret as an instanced bent tube
  *    (depth-tested, so nearer florets hide farther ones), the pollen clumps and, on success, the seeds;
  * 2. the multisampled target is resolved into a texture, blurred at a fraction of the size in two passes, and
