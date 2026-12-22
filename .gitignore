@@ -9,3 +9,8 @@ third_party/
 /captures
 
 /dist/
+
+# Models that artifacts.lock.json fetches. The small ones made in ml/voice are in the repository.
+/voice/src/main/assets/voice/*.onnx
+/voice/src/main/assets/voice/*/words/
+/voice/src/main/assets/voice/*/speech/

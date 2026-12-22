@@ -11,6 +11,11 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    androidResources {
+        // The speech model is read in place, and compressing the others saves almost nothing.
+        noCompress += "onnx"
+    }
+
     testOptions {
         unitTests.isIncludeAndroidResources = true
     }

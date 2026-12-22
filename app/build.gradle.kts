@@ -64,6 +64,11 @@ android {
         }
     }
 
+    androidResources {
+        // :voice reads its models in place, which only works when they are not compressed.
+        noCompress += "onnx"
+    }
+
     buildFeatures {
         compose = true
     }
