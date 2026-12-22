@@ -1,6 +1,8 @@
 package io.github.sodafmr.cardo.assistant
 
 import android.app.KeyguardManager
+import android.bluetooth.BluetoothDevice
+import android.content.Intent
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
@@ -31,6 +33,7 @@ import io.github.sodafmr.cardo.system.CardoLog
 import io.github.sodafmr.cardo.ui.panel.PanelPhase
 import io.github.sodafmr.cardo.ui.panel.PanelUiState
 import io.github.sodafmr.cardo.voice.VoiceEvent
+import io.github.sodafmr.cardo.voice.VoicePipeline
 import io.github.sodafmr.cardo.voice.VoiceState
 import java.time.Duration
 import kotlin.random.Random
@@ -82,6 +85,9 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
     /** The last request was typed, so the answer is not spoken unless the user always wants it. */
     private var typed = false
 
+    /** The microphone is open, for a request or for the wake phrase. */
+    private var microphoneOpen = false
+
     /** When the user stopped talking, for the times in the log; 0 when the request was not spoken. */
     private var spokenAt = 0L
 
@@ -99,24 +105,85 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
             }
         }
         lane.launch {
-            engine.voice.collectLatest { voice -> voice?.pipeline?.events?.collect(heard::send) }
+            engine.voice.collectLatest { voice -> voice?.pipeline?.events?.collect(::noticed) }
+        }
+        lane.launch { app.car.lost.collect { close() } }
+    }
+
+    private suspend fun noticed(event: VoiceEvent) {
+        val idle = state.value.phase == PanelPhase.Hidden
+        when {
+            idle && event == VoiceEvent.WakeDetected -> woken()
+            // The microphone stopped while nobody talks to Cardo, and opens again when it is free.
+            idle && event is VoiceEvent.Failed -> lane.launch {
+                delay(RETRY_MILLIS)
+                settle()
+            }
+            else -> heard.send(event)
         }
     }
 
     /** The level for the bloom: the microphone while it listens, Cardo's voice while it speaks. */
     fun level(): Float {
         val voice = engine.voice.value ?: return 0f
-        return if (state.value.phase == PanelPhase.Listening) voice.pipeline.level.value else voice.speech.level.value
+        return if (state.value.phase == PanelPhase.Speaking) voice.speech.level.value else voice.pipeline.level.value
     }
 
     // ---- what the user does ----------------------------------------------------------------------------------------
 
     /** The assistant was called with a gesture or a button. */
     fun open() = step {
-        begin()
         // The bloom opens at once, and says that it listens when it does.
-        state.update { it.copy(phase = PanelPhase.Result) }
+        begin(PanelPhase.Result)
         talk(null)
+    }
+
+    /** The button of a headset or of the keyguard. Pressed in the middle of a conversation it changes nothing. */
+    fun openFromButton() {
+        if (state.value.phase == PanelPhase.Hidden) app.showPanel(started = false)
+    }
+
+    /** The button of the car [device]. Its microphone and speakers are used when they answer, and the phone's own when not. */
+    fun openFromCar(device: BluetoothDevice?) {
+        if (state.value.phase != PanelPhase.Hidden || audio.mode != AudioManager.MODE_NORMAL) return
+        step {
+            begin(PanelPhase.Result)
+            app.showPanel(started = true)
+            if (app.car.open(device)) {
+                engine.load(prefs().lang).pipeline.start(engine.microphone(app.car.microphone()))
+                microphoneOpen = true
+            }
+            // The driver looks at the road, so the sound says that it is their turn, whatever the settings say.
+            app.earcons.wake()
+            delay(EARCON_MILLIS)
+            talk(null)
+        }
+    }
+
+    /** The wake phrase was heard, and the pipeline is already listening to what comes after it. */
+    private fun woken() {
+        while (heard.tryReceive().isSuccess) Unit
+        state.update { PanelUiState(PanelPhase.Listening, successPulse = it.successPulse) }
+        steps.trySend {
+            begin(PanelPhase.Listening)
+            app.showPanel(started = true)
+            val turn = coroutineScope {
+                // Whoever says it all in one breath does not need the sound, and it would be in the recording.
+                val chime = launch {
+                    delay(PAUSE_MILLIS)
+                    if (prefs().earcons && state.value.transcript.isEmpty()) app.earcons.wake()
+                }
+                hear().also { chime.cancel() }
+            }
+            if (turn != null) talk(turn)
+        }
+    }
+
+    /** The phone was unlocked for a request that waited for it. */
+    fun unlocked() = step {
+        state.update { PanelUiState(PanelPhase.Thinking, successPulse = it.successPulse, haptics = it.haptics) }
+        app.showPanel(started = true)
+        talk(dialog.onUiAction(UiAction.Unlock))
     }
 
     /** A request typed in the panel. */
@@ -136,6 +203,11 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
                 dialog.onUiAction(action)
                 state.update { it.copy(phase = PanelPhase.Result, typing = true) }
             }
+            UiAction.Unlock -> leaveFor(AskActivity.forUnlock(app))
+            is UiAction.Grant -> {
+                dialog.onUiAction(action)
+                leaveFor(AskActivity.forPermission(app, action.permission))
+            }
             else -> talk(dialog.onUiAction(action))
         }
     }
@@ -153,7 +225,17 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
     }
 
     /** The user is done with Cardo, or the system took the panel away. */
-    fun close() = step { fold() }
+    fun close() {
+        if (state.value.phase != PanelPhase.Hidden) step { fold() }
+    }
+
+    /** Leaves the microphone as it has to be while nobody talks to Cardo: waiting for the wake phrase, or closed. */
+    fun settle() {
+        lane.launch {
+            val hearing = engine.voice.value?.pipeline?.state?.value == VoiceState.CAPTURING
+            if (state.value.phase == PanelPhase.Hidden && !(app.listener.listens && hearing)) rest()
+        }
+    }
 
     private fun step(work: suspend () -> Unit) {
         steps.trySend {
@@ -169,10 +251,10 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
 
     private suspend fun prefs(): CardoPrefs = app.prefs.filterNotNull().first()
 
-    private suspend fun begin() {
+    private suspend fun begin(phase: PanelPhase) {
         val prefs = prefs()
         typed = false
-        state.value = PanelUiState(PanelPhase.Hidden, successPulse = state.value.successPulse, haptics = prefs.haptics)
+        state.value = PanelUiState(phase, successPulse = state.value.successPulse, haptics = prefs.haptics)
         dialog.start(SessionInfo(wokenByVoice = false, locked = keyguard.isKeyguardLocked, lang = prefs.lang, ringing = ringing(), bareWakeWord = prefs.bareWakeWord))
         audio.requestAudioFocus(focus)
     }
@@ -196,19 +278,22 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
     }
 
     private suspend fun run(turn: Turn.Run): Turn {
-        turn.consent?.let { yes ->
+        // Whoever is next to a locked phone does not decide what may leave it.
+        turn.consent?.takeUnless { keyguard.isKeyguardLocked }?.let { yes ->
             val online = app.choices.mode?.takeIf { it != NetMode.OFFLINE } ?: NetMode.ONLINE_ANSWERS
             app.choices.decide(if (yes) online else NetMode.OFFLINE, app.online.hosts)
         }
         // The music or the call takes the sound over, so Cardo lets go of it first.
-        if (turn.command is ControlMedia || turn.command is PlayMedia || turn.command is ControlCall) audio.abandonAudioFocusRequest(focus)
+        if (turn.command is ControlMedia || turn.command is PlayMedia || turn.command is ControlCall) letGoOfTheSound()
         val result = app.executor.execute(turn.command, turn.chosen, turn.confirmed || turn.consent == false)
+        dialog.locked = keyguard.isKeyguardLocked
         val reply = dialog.onResult(result)
         if (reply is Turn.Reply) {
             val outcome = (result as? ActionResult.Done)?.outcome
             val failed = result is ActionResult.Failed && result.reason in FAULTS
             state.update { it.copy(phase = if (failed) PanelPhase.Error else PanelPhase.Speaking, successPulse = it.successPulse + if (outcome.changedSomething) 1 else 0) }
             leaving = outcome.showsSomethingElse
+            if (outcome.changedSomething && prefs().earcons) app.earcons.done()
         }
         return reply
     }
@@ -229,6 +314,11 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
         }
         if (aloud) say(response)
         spokenAt = 0
+        if (UiAction.Unlock in response.buttons) {
+            if (!aloud) delay(READING_MILLIS)
+            leaveFor(AskActivity.forUnlock(app))
+            return null
+        }
         if (turn.listen && !typed) {
             return listen(if (turn.followUp) FOLLOW_UP_WINDOW else ANSWER_WINDOW)
         }
@@ -269,7 +359,7 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
         if (!app.permissions.has(CardoPermission.MICROPHONE)) return cannotListen(writer.permission(CardoPermission.MICROPHONE, lang))
         val pipeline = engine.load(lang).pipeline
         while (heard.tryReceive().isSuccess) Unit
-        if (pipeline.state.value == VoiceState.IDLE) pipeline.start(engine.microphone(null))
+        openMicrophone(pipeline)
         pipeline.captureNow(window)
         withTimeoutOrNull(OPENING_MILLIS) { pipeline.state.first { it == VoiceState.CAPTURING } }
         state.update { it.copy(phase = PanelPhase.Listening) }
@@ -297,7 +387,7 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
             }
             is VoiceEvent.Failed -> {
                 CardoLog.event(CardoLog.Event.MICROPHONE_FAILED)
-                cannotListen(writer.failed(FailReason.ERROR, null, prefs().lang))
+                cannotListen(writer.noMicrophone(prefs().lang))
             }
             is VoiceEvent.Dismissed -> Turn.Close
             else -> silence()
@@ -316,9 +406,40 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
     }
 
     private fun fold() {
-        audio.abandonAudioFocusRequest(focus)
-        engine.voice.value?.pipeline?.stop()
+        letGoOfTheSound()
         state.update { it.copy(phase = PanelPhase.Hidden, typing = false) }
+        rest()
+    }
+
+    /** Makes way for a window that would be behind the panel. */
+    private fun leaveFor(window: Intent) {
+        app.launcher.start(window)
+        fold()
+    }
+
+    /** Before music, a call, or the end: they need the sound of the phone and of the car. */
+    fun letGoOfTheSound() {
+        audio.abandonAudioFocusRequest(focus)
+        if (app.car.isOpen) {
+            app.car.close()
+            engine.voice.value?.pipeline?.start(engine.phoneMicrophone())
+        }
+    }
+
+    private fun openMicrophone(pipeline: VoicePipeline) {
+        if (!microphoneOpen || pipeline.state.value == VoiceState.IDLE) pipeline.start(engine.phoneMicrophone())
+        microphoneOpen = true
+    }
+
+    private fun rest() {
+        val pipeline = engine.voice.value?.pipeline ?: return
+        if (app.listener.listens) {
+            openMicrophone(pipeline)
+            pipeline.resume()
+        } else {
+            pipeline.stop()
+            microphoneOpen = false
+        }
     }
 
     private fun time(event: CardoLog.Event) {
@@ -341,6 +462,13 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
         const val READING_MILLIS_PER_LETTER = 50L
         const val BUTTONS_MILLIS = 20_000L
         const val AWAY_MILLIS = 700L
+
+        /** The length of the wake sound, which is not part of the request. */
+        const val EARCON_MILLIS = 300L
+
+        /** After the wake phrase, a silence like this is somebody who waits to be heard. */
+        const val PAUSE_MILLIS = 450L
+        const val RETRY_MILLIS = 5_000L
 
         /** Failures that are not simply an answer. */
         val FAULTS = setOf(FailReason.ERROR, FailReason.INVALID_VALUE)

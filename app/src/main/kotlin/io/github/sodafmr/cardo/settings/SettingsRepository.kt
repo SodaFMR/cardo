@@ -2,9 +2,9 @@ package io.github.sodafmr.cardo.settings
 
 import android.content.Context
 import android.content.SharedPreferences
-import android.util.Log
 import io.github.sodafmr.cardo.actions.SearchEngine
 import io.github.sodafmr.cardo.brain.Lang
+import io.github.sodafmr.cardo.system.CardoLog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,7 +17,6 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 private const val FILE = "cardo_prefs"
-private const val TAG = "CardoSettings"
 
 private object Keys {
     const val LANG = "lang"
@@ -33,7 +32,7 @@ private object Keys {
     const val VOICE_FEEDBACK = "voice_feedback"
     const val EARCONS = "earcons"
     const val HAPTICS = "haptics"
-    const val READ_MESSAGES = "read_messages"
+    const val MESSAGE_APPS = "message_apps"
     const val SEND_WITHOUT_CONFIRMING = "send_without_confirming"
     const val CALENDAR_ID = "calendar_id"
     const val HISTORY_ENABLED = "history_enabled"
@@ -71,7 +70,7 @@ private fun Map<String, *>.toCardoPrefs(): CardoPrefs {
         },
         earcons = this[Keys.EARCONS] as? Boolean ?: d.earcons,
         haptics = this[Keys.HAPTICS] as? Boolean ?: d.haptics,
-        readMessages = this[Keys.READ_MESSAGES] as? Boolean ?: d.readMessages,
+        messageApps = (this[Keys.MESSAGE_APPS] as? Set<*>)?.filterIsInstance<String>()?.toSet() ?: d.messageApps,
         sendWithoutConfirming = this[Keys.SEND_WITHOUT_CONFIRMING] as? Boolean ?: d.sendWithoutConfirming,
         calendarId = this[Keys.CALENDAR_ID] as? Long,
         historyEnabled = this[Keys.HISTORY_ENABLED] as? Boolean ?: d.historyEnabled,
@@ -102,7 +101,7 @@ private fun SharedPreferences.Editor.write(p: CardoPrefs) {
     }
     putBoolean(Keys.EARCONS, p.earcons)
     putBoolean(Keys.HAPTICS, p.haptics)
-    putBoolean(Keys.READ_MESSAGES, p.readMessages)
+    putStringSet(Keys.MESSAGE_APPS, p.messageApps)
     putBoolean(Keys.SEND_WITHOUT_CONFIRMING, p.sendWithoutConfirming)
     p.calendarId?.let { putLong(Keys.CALENDAR_ID, it) } ?: remove(Keys.CALENDAR_ID)
     putBoolean(Keys.HISTORY_ENABLED, p.historyEnabled)
@@ -133,7 +132,7 @@ class SettingsRepository internal constructor(private val store: SharedPreferenc
             val editor = store.edit()
             editor.write(transform(store.all.toCardoPrefs()))
             // The change already holds in memory and goes to disk with the next one that is written.
-            if (!editor.commit()) Log.w(TAG, "The settings could not be written to disk")
+            if (!editor.commit()) CardoLog.event(CardoLog.Event.SETTINGS_FAILED)
             written.update { it + 1 }
         }
     }

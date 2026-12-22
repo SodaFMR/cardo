@@ -9,6 +9,15 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <!-- To use the microphone and the speakers of the car whose button was pressed. The user gives it in the settings. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
+    <!-- To tell the user which app the car button opens. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VOICE_COMMAND" />
+        </intent>
+    </queries>
 
     <application
         android:name=".CardoApp"
@@ -65,6 +74,38 @@
                 <action android:name="android.service.voice.VoiceInteractionService" />
             </intent-filter>
         </service>
+
+        <!-- The button of a car or a headset. It opens the panel and nothing else, like the assistant gesture. -->
+        <activity
+            android:name=".assistant.VoiceCommandActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:showWhenLocked="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Cardo.Unseen"
+            android:turnScreenOn="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VOICE_COMMAND" />
+                <action android:name="android.speech.action.VOICE_SEARCH_HANDS_FREE" />
+                <action android:name="android.speech.action.WEB_SEARCH" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Asks for the unlock and for permissions on behalf of the panel. -->
+        <activity
+            android:name=".assistant.AskActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:showWhenLocked="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Cardo.Unseen" />
+
+        <service
+            android:name=".assistant.ListeningService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
 
         <service
             android:name=".assistant.CardoSessionService"

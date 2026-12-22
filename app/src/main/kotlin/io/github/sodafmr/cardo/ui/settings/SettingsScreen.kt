@@ -119,6 +119,9 @@ data class SettingsUiState(
     val voices: List<VoiceOption> = emptyList(),
     val calendars: List<CalendarOption> = emptyList(),
     val musicApps: List<AppOption> = emptyList(),
+    val messageApps: List<AppOption> = emptyList(),
+    /** The app that the voice button of a car opens, null while the phone has not been told. */
+    val carButton: AppOption? = null,
     val permissions: Map<CardoPermission, Boolean> = emptyMap(),
 )
 
@@ -131,6 +134,9 @@ interface SettingsCallbacks {
 
     /** Request a permission or open its system screen. */
     fun grant(permission: CardoPermission)
+
+    /** Lets the user choose the app that the voice button of a car opens. */
+    fun chooseCarButton()
 
     /** The user confirmed deleting the voiceprint. */
     fun deleteVoice()
@@ -147,6 +153,7 @@ internal object SettingsTags {
     const val LISTENING_MODE = "settings_listening_mode"
     const val SENSITIVITY = "settings_sensitivity"
     const val BARE_WAKE = "settings_bare_wake"
+    const val CAR_BUTTON = "settings_car_button"
     const val ONLY_MY_VOICE = "settings_only_my_voice"
     const val VOICE_STEP = "settings_voice_step"
     const val VOICE_DELETE = "settings_voice_delete"
@@ -155,7 +162,6 @@ internal object SettingsTags {
     const val FEEDBACK = "settings_feedback"
     const val EARCONS = "settings_earcons"
     const val HAPTICS = "settings_haptics"
-    const val READ_MESSAGES = "settings_read_messages"
     const val SEND_WITHOUT_CONFIRMING = "settings_send_without_confirming"
     const val SEARCH_ENGINE = "settings_search_engine"
     const val MUSIC_APP = "settings_music_app"
@@ -366,7 +372,7 @@ private fun PageContent(page: SettingsPage, state: SettingsUiState, callbacks: S
     Spacer(Modifier.height(Space.S))
     when (page) {
         SettingsPage.LANGUAGE -> LanguagePage(state.prefs, callbacks)
-        SettingsPage.WAKE -> WakePage(state.prefs, callbacks)
+        SettingsPage.WAKE -> WakePage(state, callbacks)
         SettingsPage.MY_VOICE -> MyVoicePage(state, callbacks)
         SettingsPage.SPEECH -> SpeechPage(state, callbacks)
         SettingsPage.MODE -> ModePage(state, callbacks)
@@ -424,7 +430,8 @@ private fun LanguagePage(prefs: CardoPrefs, callbacks: SettingsCallbacks) {
 }
 
 @Composable
-private fun WakePage(prefs: CardoPrefs, callbacks: SettingsCallbacks) {
+private fun WakePage(state: SettingsUiState, callbacks: SettingsCallbacks) {
+    val prefs = state.prefs
     var choosing by rememberSaveable { mutableStateOf(false) }
     Text(
         stringResource(R.string.quoted, stringResource(R.string.wake_phrase)),
@@ -453,6 +460,23 @@ private fun WakePage(prefs: CardoPrefs, callbacks: SettingsCallbacks) {
             SwitchTile(
                 stringResource(R.string.settings_low_battery), stringResource(R.string.settings_low_battery_body), prefs.lowBatteryPause,
                 { on -> callbacks.update { it.copy(lowBatteryPause = on) } }, shape, Modifier.testTag(SettingsTags.LOW_BATTERY),
+            )
+        }
+    }
+    Spacer(Modifier.height(Space.L))
+    SectionNote(stringResource(R.string.settings_car_button_note, stringResource(R.string.wake_phrase)))
+    TileGroup {
+        tile { shape ->
+            ValueTile(
+                stringResource(R.string.settings_car_button),
+                state.carButton?.let { stringResource(R.string.settings_car_button_opens, it.label) } ?: stringResource(R.string.settings_car_button_none),
+                shape, callbacks::chooseCarButton, Modifier.testTag(SettingsTags.CAR_BUTTON),
+            )
+        }
+        tile { shape ->
+            AccessTile(
+                stringResource(R.string.permission_car), stringResource(R.string.permission_car_why), state.permissions[CardoPermission.CAR] == true,
+                { callbacks.grant(CardoPermission.CAR) }, shape, Modifier.testTag("settings_car_audio"),
             )
         }
     }
@@ -731,18 +755,23 @@ private fun MessagesPage(state: SettingsUiState, callbacks: SettingsCallbacks) {
         }
         tile { shape ->
             SwitchTile(
-                stringResource(R.string.settings_read_messages),
-                stringResource(if (access) R.string.settings_read_messages_body else R.string.settings_read_messages_needs_access),
-                prefs.readMessages && access,
-                { on -> callbacks.update { it.copy(readMessages = on) } },
-                shape, Modifier.testTag(SettingsTags.READ_MESSAGES), enabled = access,
-            )
-        }
-        tile { shape ->
-            SwitchTile(
                 stringResource(R.string.settings_send_without_confirming), stringResource(R.string.settings_send_without_confirming_body), prefs.sendWithoutConfirming,
                 { on -> callbacks.update { it.copy(sendWithoutConfirming = on) } }, shape, Modifier.testTag(SettingsTags.SEND_WITHOUT_CONFIRMING),
             )
+        }
+    }
+    if (!access || state.messageApps.isEmpty()) return
+    Spacer(Modifier.height(Space.L))
+    SectionNote(stringResource(R.string.settings_message_apps))
+    TileGroup {
+        state.messageApps.forEach { app ->
+            tile { shape ->
+                SwitchTile(
+                    app.label, null, app.id in prefs.messageApps,
+                    { on -> callbacks.update { it.copy(messageApps = if (on) it.messageApps + app.id else it.messageApps - app.id) } },
+                    shape, Modifier.testTag("settings_message_app_${app.id}"),
+                )
+            }
         }
     }
 }

@@ -8,8 +8,8 @@ import android.opengl.EGLContext
 import android.opengl.EGLDisplay
 import android.opengl.EGLExt
 import android.opengl.EGLSurface
-import android.util.Log
 import android.view.TextureView
+import io.github.sodafmr.cardo.system.CardoLog
 import java.util.concurrent.locks.ReentrantLock
 import kotlin.concurrent.withLock
 import kotlin.math.min
@@ -135,8 +135,8 @@ internal class FlowerGlView(context: Context) : TextureView(context), TextureVie
                 renderer.draw(frame)
                 check(egl.swap()) { "eglSwapBuffers: ${EGL14.eglGetError()}" }
             }
-        } catch (e: RuntimeException) {
-            Log.w(TAG, "OpenGL ES rendering unavailable, falling back to the still", e)
+        } catch (_: RuntimeException) {
+            CardoLog.event(CardoLog.Event.BLOOM_FAILED)
             failed = true
         } finally {
             runCatching { renderer?.release() }
@@ -188,7 +188,6 @@ internal class FlowerGlView(context: Context) : TextureView(context), TextureVie
     }
 
     private companion object {
-        const val TAG = "CardoFlower"
         const val JOIN_MS = 500L
 
         /** About 720 x 720: more than the panel's bloom ever needs. */

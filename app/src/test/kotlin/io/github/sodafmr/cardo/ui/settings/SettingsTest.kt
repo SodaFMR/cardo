@@ -264,15 +264,28 @@ class SettingsTest {
     }
 
     @Test
-    fun readingMessagesNeedsNotificationAccessAndSendingAsksByDefault() {
-        show(SettingsPage.MESSAGES) { copy(prefs = CardoPrefs(readMessages = true), permissions = ScreenSamples.permissions(CardoPermission.NOTIFICATION_ACCESS)) }
-        rule.onNodeWithTag(SettingsTags.READ_MESSAGES).assertIsOff().assertIsNotEnabled()
+    fun otherMessageAppsNeedNotificationAccessAndSendingAsksByDefault() {
+        show(SettingsPage.MESSAGES) { copy(messageApps = listOf(AppOption("org.example.chat", "Conversations")), permissions = ScreenSamples.permissions(CardoPermission.NOTIFICATION_ACCESS)) }
+        assertEquals(0, rule.onAllNodesWithTag("settings_message_app_org.example.chat").fetchSemanticsNodes().size)
         rule.onNodeWithTag(SettingsTags.SEND_WITHOUT_CONFIRMING).assertIsOff()
         tap(SettingsTags.SEND_WITHOUT_CONFIRMING)
         assertEquals(true, host.prefs.sendWithoutConfirming)
         state = state.copy(permissions = ScreenSamples.permissions())
         settle()
-        rule.onNodeWithTag(SettingsTags.READ_MESSAGES).assertIsOn()
+        rule.onNodeWithTag("settings_message_app_org.example.chat").assertIsOff()
+        tap("settings_message_app_org.example.chat")
+        assertEquals(setOf("org.example.chat"), host.prefs.messageApps)
+    }
+
+    @Test
+    fun theCarButtonSaysWhatItOpensAndCanBeChanged() {
+        show(SettingsPage.WAKE)
+        rule.onNodeWithTag(SettingsTags.CAR_BUTTON).assertTextContains(text(R.string.settings_car_button_none))
+        state = state.copy(carButton = AppOption("org.example.other", "Other"))
+        settle()
+        rule.onNodeWithTag(SettingsTags.CAR_BUTTON).assertTextContains("Other", substring = true)
+        tap(SettingsTags.CAR_BUTTON)
+        assertEquals(listOf("car button"), host.calls)
     }
 
     @Test

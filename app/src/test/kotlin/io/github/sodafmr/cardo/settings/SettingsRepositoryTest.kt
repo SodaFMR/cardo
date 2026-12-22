@@ -44,7 +44,7 @@ class SettingsRepositoryTest {
         assertEquals(VoiceFeedback.AUTOMATIC, p.voiceFeedback)
         assertEquals(true, p.earcons)
         assertEquals(true, p.haptics)
-        assertEquals(false, p.readMessages)
+        assertEquals(emptySet<String>(), p.messageApps)
         assertNull(p.calendarId)
         assertEquals(false, p.historyEnabled)
         assertEquals(true, p.lowBatteryPause)
@@ -101,7 +101,7 @@ class SettingsRepositoryTest {
             ),
             earcons = false,
             haptics = false,
-            readMessages = true,
+            messageApps = setOf("org.example.chat"),
             calendarId = 4_000_000_001L,
             historyEnabled = true,
             lowBatteryPause = false,

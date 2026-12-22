@@ -68,6 +68,7 @@ internal class PermissionAsker(private val activity: ComponentActivity, private 
         CardoPermission.CALL_LOG -> arrayOf(Manifest.permission.READ_CALL_LOG)
         CardoPermission.ANSWER_CALLS -> arrayOf(Manifest.permission.ANSWER_PHONE_CALLS)
         CardoPermission.SMS -> arrayOf(Manifest.permission.SEND_SMS)
+        CardoPermission.CAR -> arrayOf(Manifest.permission.BLUETOOTH_CONNECT)
         CardoPermission.CALENDAR -> arrayOf(Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR)
         CardoPermission.NOTIFICATIONS_POST -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) arrayOf(Manifest.permission.POST_NOTIFICATIONS) else null
         else -> null

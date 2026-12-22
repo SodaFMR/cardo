@@ -1,0 +1,63 @@
+package io.github.sodafmr.cardo.assistant
+
+import android.animation.ValueAnimator
+import android.view.Window
+import android.view.WindowManager
+import android.view.WindowManager.LayoutParams.FLAG_BLUR_BEHIND
+import io.github.sodafmr.cardo.ui.theme.isReducedMotion
+import java.util.function.Consumer
+import kotlin.math.roundToInt
+
+/**
+ * Blurs what is behind [window] while the panel is open, on phones that can and as long as they want to: the battery
+ * saver, for example, switches it off. [onChange] hears whether there is a blur, because the panel is only see-through with one.
+ */
+class BlurBehind(private val window: Window, private val onChange: (Boolean) -> Unit) {
+    private val manager = window.context.getSystemService(WindowManager::class.java)
+    private val full = (RADIUS_DP * window.context.resources.displayMetrics.density).roundToInt()
+    private val listener = Consumer<Boolean> { onChange(it); move() }
+    private var open = false
+    private var moving: ValueAnimator? = null
+
+    /** Also tells how things are now. */
+    fun attach() = manager.addCrossWindowBlurEnabledListener(listener)
+
+    fun detach() {
+        manager.removeCrossWindowBlurEnabledListener(listener)
+        moving?.cancel()
+    }
+
+    fun open(value: Boolean) {
+        open = value
+        move()
+    }
+
+    private fun move() {
+        val from = window.attributes.blurBehindRadius
+        val to = blurRadius(open, manager.isCrossWindowBlurEnabled, full)
+        moving?.cancel()
+        if (from == to) return
+        if (window.context.isReducedMotion()) return set(to)
+        moving = ValueAnimator.ofInt(from, to).apply {
+            duration = if (to > from) IN_MILLIS else OUT_MILLIS
+            addUpdateListener { set(it.animatedValue as Int) }
+            start()
+        }
+    }
+
+    private fun set(radius: Int) {
+        window.attributes = window.attributes.apply {
+            blurBehindRadius = radius
+            flags = if (radius > 0) flags or FLAG_BLUR_BEHIND else flags and FLAG_BLUR_BEHIND.inv()
+        }
+    }
+
+    private companion object {
+        const val RADIUS_DP = 40
+        const val IN_MILLIS = 220L
+        const val OUT_MILLIS = 160L
+    }
+}
+
+/** No blur without the phone's leave, and none for a panel that is not there. */
+internal fun blurRadius(open: Boolean, allowed: Boolean, full: Int): Int = if (open && allowed) full else 0

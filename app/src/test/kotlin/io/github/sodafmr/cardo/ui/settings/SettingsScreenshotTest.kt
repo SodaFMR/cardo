@@ -40,7 +40,7 @@ class SettingsScreenshotTest {
 
     private fun full(lang: Lang) = SettingsUiState(
         prefs = CardoPrefs(
-            lang = lang, voiceEn = "en-us-2", voiceEs = "es-es-2", calendarId = 2, readMessages = true, historyEnabled = true,
+            lang = lang, voiceEn = "en-us-2", voiceEs = "es-es-2", calendarId = 2, messageApps = setOf("org.example.chat"), historyEnabled = true,
             homeCity = "A Coruña", homeAddress = "Rúa Real 12, A Coruña", musicApp = "org.example.player",
         ),
         mode = NetMode.ONLINE_ANSWERS,
@@ -49,6 +49,8 @@ class SettingsScreenshotTest {
         voices = ScreenSamples.voices.getValue(lang.name.lowercase()),
         calendars = ScreenSamples.calendars,
         musicApps = listOf(AppOption("org.example.player", "Auxio"), AppOption("org.example.other", "Poweramp")),
+        messageApps = listOf(AppOption("org.example.chat", "Conversations"), AppOption("org.example.letters", "Letters")),
+        carButton = AppOption("io.github.sodafmr.cardo", "Cardo"),
         permissions = ScreenSamples.permissions(),
     )
 

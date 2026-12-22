@@ -25,6 +25,7 @@ val DefaultLockRules: Map<LockGroup, LockRule> = mapOf(
  * @param onboardingStep the name of the setup step to come back to, while setup is not finished.
  * @param bareWakeWord also wake on "Cardo" alone, without "Hey" or "Oye".
  * @param onlyMyVoice answer the wake phrase only when the enrolled voice says it.
+ * @param messageApps the packages, besides the messengers Cardo knows, whose messages it may read.
  * @param sendWithoutConfirming send a dictated message without reading it back first.
  * @param musicApp the package of the app that plays music when none is named.
  */
@@ -43,7 +44,7 @@ data class CardoPrefs(
     val lockRules: Map<LockGroup, LockRule> = DefaultLockRules,
     val earcons: Boolean = true,
     val haptics: Boolean = true,
-    val readMessages: Boolean = false,
+    val messageApps: Set<String> = emptySet(),
     val sendWithoutConfirming: Boolean = false,
     val calendarId: Long? = null,
     val searchEngine: SearchEngine = SearchEngine.DUCKDUCKGO,

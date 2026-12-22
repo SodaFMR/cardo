@@ -2,6 +2,7 @@ package io.github.sodafmr.cardo.settings
 
 import android.app.LocaleManager
 import android.content.Context
+import android.content.res.Configuration
 import android.os.Build
 import android.os.LocaleList
 import io.github.sodafmr.cardo.actions.clock.ClockCore
@@ -26,6 +27,10 @@ object AppLanguage {
         val wanted = if (phone != null && phone.language == tag(lang)) LocaleList.getEmptyLocaleList() else LocaleList.forLanguageTags(tag(lang))
         if (manager.applicationLocales != wanted) manager.applicationLocales = wanted
     }
+
+    /** [context] with the texts in [lang], for what is shown outside the screens. */
+    fun words(context: Context, lang: Lang): Context =
+        context.createConfigurationContext(Configuration(context.resources.configuration).apply { setLocale(Locale.forLanguageTag(tag(lang))) })
 
     /** The language picked for Cardo in the system's settings, or null when none was picked there. */
     fun pickedInSystem(context: Context): Lang? {

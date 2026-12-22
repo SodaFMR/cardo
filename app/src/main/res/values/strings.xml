@@ -282,15 +282,21 @@
     <string name="voice_done">Done</string>
     <string-array name="voice_phrases">
         <item>Hey Cardo</item>
-        <item>Hey Cardo</item>
-        <item>Hey Cardo, what time is it?</item>
-        <item>Hey Cardo, set a timer for ten minutes</item>
-        <item>Hey Cardo, call home</item>
+        <item>Hey Cardo, what’s the weather tomorrow?</item>
+        <item>Hey Cardo, set a timer for three minutes</item>
+        <item>Hey Cardo, call mom</item>
+        <item>Hey Cardo, play some music</item>
     </string-array>
 
     <!-- Onboarding 6: try it -->
 
     <!-- Home: listening status (the row is a switch) -->
+
+    <!-- The notification while Cardo listens for the wake phrase -->
+    <string name="listening_channel">Listening</string>
+    <string name="listening_switch_off">Turn off</string>
+    <string name="listening_teach_again">Teach Cardo your voice again</string>
+    <string name="listening_teach_again_body">The stored voiceprint does not work with this language or this version. Until you repeat the phrases, Cardo does not answer “%1$s”.</string>
 
     <!-- Home: shown while Cardo is not the default digital assistant -->
     <string name="home_assistant_banner_title">Make Cardo your assistant</string>
@@ -357,6 +363,10 @@
     <string name="settings_listening_mode">When to listen</string>
     <string name="settings_bare_wake">Also wake with “Cardo”</string>
     <string name="settings_bare_wake_body">It is shorter to say, and Cardo may wake by mistake more often.</string>
+    <string name="settings_car_button">Car button</string>
+    <string name="settings_car_button_opens">Opens %1$s</string>
+    <string name="settings_car_button_none">Choose the app it opens</string>
+    <string name="settings_car_button_note">The voice button of a car connected by Bluetooth can open Cardo. With Android Auto, that button opens Google’s assistant and Cardo answers to “%1$s”.</string>
     <string name="settings_only_my_voice">Only answer my voice</string>
     <string name="settings_only_my_voice_body">Cardo opens when it recognises the voice it learned.</string>
     <string name="settings_only_my_voice_needs">Teach Cardo your voice first</string>
@@ -412,9 +422,7 @@
     <string name="settings_access_allowed">Allowed</string>
     <string name="settings_access_not_allowed">Not allowed</string>
     <string name="settings_access_allow">Allow</string>
-    <string name="settings_read_messages">Read messages aloud</string>
-    <string name="settings_read_messages_body">Cardo reads new messages when you ask.</string>
-    <string name="settings_read_messages_needs_access">Allow notification access first</string>
+    <string name="settings_message_apps">These other apps have shown a message. Cardo reads and answers only the ones you turn on.</string>
     <string name="settings_calendar_access">Calendar access</string>
     <string name="settings_calendar_access_body">Needed to add and read your events</string>
     <string name="settings_calendar_target">Add events to</string>
@@ -563,6 +571,8 @@
     <string name="permission_exact_alarms_why">To ring reminders on the minute instead of a little late.</string>
     <string name="permission_answer_calls">Answer calls</string>
     <string name="permission_answer_calls_why">To pick up or hang up a call when you ask.</string>
+    <string name="permission_car">Car audio</string>
+    <string name="permission_car_why">To use the microphone and speakers of your car when you press its voice button.</string>
     <string name="permission_full_screen">Full-screen alarms</string>
     <string name="permission_full_screen_why">To show an alarm over the lock screen while it rings.</string>
     <string name="permission_online">Online answers</string>

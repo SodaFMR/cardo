@@ -44,6 +44,16 @@ class VoiceEngine(private val context: Context, private val scope: CoroutineScop
     /** The phone's microphone, or the one of [AudioDeviceInfo], such as a car. The end-to-end tests put recorded speech here. */
     @Volatile
     var microphone: (AudioDeviceInfo?) -> AudioSource = { MicAudioSource(context, it) }
+        set(value) {
+            field = value
+            phone = null
+        }
+
+    @Volatile
+    private var phone: AudioSource? = null
+
+    /** The phone's own microphone. Always the same one: a second recorder would take the microphone from the app that has it. */
+    fun phoneMicrophone(): AudioSource = phone ?: microphone(null).also { phone = it }
 
     private val changing = Mutex()
     private val current = MutableStateFlow<LoadedVoice?>(null)

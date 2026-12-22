@@ -286,5 +286,6 @@ private val CardoPermission.info: PermissionInfo
         CardoPermission.EXACT_ALARMS -> PermissionInfo(CardoIcons.Alarm, R.string.permission_exact_alarms, R.string.permission_exact_alarms_why)
         CardoPermission.ANSWER_CALLS -> PermissionInfo(CardoIcons.PhoneInTalk, R.string.permission_answer_calls, R.string.permission_answer_calls_why)
         CardoPermission.FULL_SCREEN_ALARMS -> PermissionInfo(CardoIcons.NotificationsActive, R.string.permission_full_screen, R.string.permission_full_screen_why)
+        CardoPermission.CAR -> PermissionInfo(CardoIcons.DirectionsCar, R.string.permission_car, R.string.permission_car_why)
         CardoPermission.ONLINE -> PermissionInfo(CardoIcons.Public, R.string.permission_online, R.string.permission_online_why)
     }

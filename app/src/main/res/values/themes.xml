@@ -5,4 +5,9 @@
         <item name="android:windowSplashScreenBackground">@color/starting_window</item>
         <item name="android:windowBackground">@color/starting_window</item>
     </style>
+
+    <!-- For the activities that only ask Android for something. -->
+    <style name="Theme.Cardo.Unseen" parent="@android:style/Theme.Translucent.NoTitleBar">
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
 </resources>

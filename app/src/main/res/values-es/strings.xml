@@ -282,10 +282,10 @@
     <string name="voice_done">Listo</string>
     <string-array name="voice_phrases">
         <item>Oye Cardo</item>
-        <item>Oye Cardo</item>
-        <item>Oye Cardo, ¿qué hora es?</item>
-        <item>Oye Cardo, pon un temporizador de diez minutos</item>
-        <item>Oye Cardo, llama a casa</item>
+        <item>Oye Cardo, ¿qué tiempo hará mañana?</item>
+        <item>Oye Cardo, pon un temporizador de tres minutos</item>
+        <item>Oye Cardo, llama a mamá</item>
+        <item>Oye Cardo, pon música</item>
     </string-array>
 
     <!-- Onboarding: done -->
@@ -293,6 +293,10 @@
     <!-- Home: listening status (the row is a switch) -->
 
     <!-- Home: shown while Cardo is not the default digital assistant -->
+    <string name="listening_channel">Escucha</string>
+    <string name="listening_switch_off">Desactivar</string>
+    <string name="listening_teach_again">Enséñale otra vez tu voz a Cardo</string>
+    <string name="listening_teach_again_body">La huella de voz guardada no sirve para este idioma o esta versión. Hasta que repitas las frases, Cardo no responde a “%1$s”.</string>
     <string name="home_assistant_banner_title">Haz de Cardo tu asistente</string>
     <string name="home_assistant_banner_body">El atajo de asistente del móvil todavía no abre Cardo.</string>
     <string name="home_assistant_banner_action">Configurar</string>
@@ -359,6 +363,10 @@
     <string name="settings_listening_mode">Cuándo escuchar</string>
     <string name="settings_bare_wake">Despertar también con «Cardo»</string>
     <string name="settings_bare_wake_body">Es más corto de decir y Cardo puede activarse por error más veces.</string>
+    <string name="settings_car_button">Botón del coche</string>
+    <string name="settings_car_button_opens">Abre %1$s</string>
+    <string name="settings_car_button_none">Elegir la aplicación que abre</string>
+    <string name="settings_car_button_note">El botón de voz de un coche conectado por Bluetooth puede abrir Cardo. Con Android Auto, ese botón abre el asistente de Google y Cardo responde a “%1$s”.</string>
     <string name="settings_only_my_voice">Responder solo a mi voz</string>
     <string name="settings_only_my_voice_body">Cardo se abre cuando reconoce la voz que aprendió.</string>
     <string name="settings_only_my_voice_needs">Primero enseña tu voz a Cardo</string>
@@ -414,9 +422,7 @@
     <string name="settings_access_allowed">Permitido</string>
     <string name="settings_access_not_allowed">No permitido</string>
     <string name="settings_access_allow">Permitir</string>
-    <string name="settings_read_messages">Leer mensajes en voz alta</string>
-    <string name="settings_read_messages_body">Cardo lee los mensajes nuevos cuando se lo pides.</string>
-    <string name="settings_read_messages_needs_access">Permite primero el acceso a notificaciones</string>
+    <string name="settings_message_apps">Estas otras aplicaciones han mostrado un mensaje. Cardo solo lee y contesta los de las que actives.</string>
     <string name="settings_calendar_access">Acceso al calendario</string>
     <string name="settings_calendar_access_body">Necesario para añadir y leer tus eventos</string>
     <string name="settings_calendar_target">Añadir eventos a</string>
@@ -565,6 +571,8 @@
     <string name="permission_exact_alarms_why">Para avisarte justo a la hora, sin retraso.</string>
     <string name="permission_answer_calls">Responder llamadas</string>
     <string name="permission_answer_calls_why">Para descolgar o colgar una llamada cuando lo pidas.</string>
+    <string name="permission_car">Audio del coche</string>
+    <string name="permission_car_why">Para usar el micrófono y los altavoces del coche cuando pulsas su botón de voz.</string>
     <string name="permission_full_screen">Alarmas a pantalla completa</string>
     <string name="permission_full_screen_why">Para mostrar la alarma sobre la pantalla de bloqueo mientras suena.</string>
     <string name="permission_online">Respuestas en línea</string>

@@ -44,6 +44,7 @@ internal class RecordingSettings(var prefs: CardoPrefs = CardoPrefs()) : Setting
     override fun update(transform: (CardoPrefs) -> CardoPrefs) { prefs = transform(prefs) }
     override fun chooseMode(mode: NetMode) { calls += "mode $mode" }
     override fun grant(permission: CardoPermission) { calls += "grant $permission" }
+    override fun chooseCarButton() { calls += "car button" }
     override fun deleteVoice() { calls += "delete voice" }
     override fun clearData() { calls += "clear" }
     override fun open(route: String) { calls += "open $route" }

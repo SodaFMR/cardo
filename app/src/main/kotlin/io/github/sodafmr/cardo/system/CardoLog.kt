@@ -14,11 +14,17 @@ object CardoLog {
         /** The models did not load. */
         VOICE_FAILED, UNDERSTANDING_FAILED,
 
+        /** The voiceprint was not stored, and Android did not let the listening service start. */
+        VOICEPRINT_FAILED, LISTENING_FAILED,
+
         /** Milliseconds from the last word of the user to the text, to the answer, and to the first sound of the answer. */
         HEARD, ANSWERED, SPOKE,
 
         /** Something went wrong in a conversation, and it closed. */
         CONVERSATION_FAILED, SPEECH_FAILED, DIALOG_FAILED, MICROPHONE_FAILED,
+
+        /** The settings did not reach the disk, and the phone could not draw the bloom, which stays still. */
+        SETTINGS_FAILED, BLOOM_FAILED,
     }
 
     fun event(event: Event, vararg numbers: Long) {

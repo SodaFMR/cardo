@@ -37,7 +37,9 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import io.github.sodafmr.cardo.CardoApp
 import io.github.sodafmr.cardo.actions.clock.ClockBoard
+import io.github.sodafmr.cardo.actions.appLabel
 import io.github.sodafmr.cardo.actions.clock.PhoneClock
+import io.github.sodafmr.cardo.actions.messages.MessageStore
 import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.brain.schema.CardoPermission
 import io.github.sodafmr.cardo.brain.schema.TimerAction
@@ -115,6 +117,7 @@ internal data class PhoneState(
     val isDefaultAssistant: Boolean = false,
     val batteryUnrestricted: Boolean = false,
     val mode: NetMode? = null,
+    val carButton: AppOption? = null,
 ) {
     fun has(permission: CardoPermission) = permissions[permission] == true
 }
@@ -126,6 +129,8 @@ internal class Doors(
     val talk: () -> Unit,
     /** Opens a web address in the browser. */
     val openLink: (String) -> Unit,
+    /** Asks the phone which app the voice button of a car opens. */
+    val chooseCarButton: () -> Unit,
     /** Reads [PhoneState] again after something that changes it. */
     val refresh: () -> Unit,
 )
@@ -162,8 +167,8 @@ internal fun CardoScreens(app: CardoApp, prefs: CardoPrefs, phone: PhoneState, d
 
 @Composable
 private fun Setup(app: CardoApp, prefs: CardoPrefs, phone: PhoneState, doors: Doors, decide: (NetMode) -> Unit) {
-    val voice = app.ownerVoice
-    val steps = onboardingSteps(phone.has(CardoPermission.MICROPHONE), voiceAvailable = voice != null)
+    val voice = app.voiceprint
+    val steps = onboardingSteps(phone.has(CardoPermission.MICROPHONE), voiceAvailable = true)
     val step = resumeStep(prefs.onboardingStep, steps)
     var micAsked by rememberSaveable { mutableStateOf(false) }
     val state = OnboardingUiState(
@@ -232,9 +237,7 @@ private fun Screens(app: CardoApp, prefs: CardoPrefs, phone: PhoneState, doors: 
         composable(SettingsRoutes.ABOUT) { AboutScreen(app.versionName, doors.openLink, { nav.go(SettingsRoutes.LICENSES) }, nav::back) }
         composable(SettingsRoutes.LICENSES) { LicensesScreen(online = NetMode.ONLINE_ANSWERS in app.online.availableModes, onBack = nav::back) }
         composable(SettingsRoutes.VOICE_STEP) {
-            // Without an engine there is nothing to show, and Settings does not offer the step either.
-            val voice = app.ownerVoice
-            if (voice != null) VoiceStepScreen(voice, prefs.lang, prefs.bareWakeWord, nav::back) else LaunchedEffect(Unit) { nav.back() }
+            VoiceStepScreen(app.voiceprint, prefs.lang, prefs.bareWakeWord, nav::back)
         }
         composable("${Routes.NOTES}?query={query}", listOf(navArgument("query") { type = NavType.StringType; nullable = true })) { entry ->
             val notes by remember { app.actions.notes.observe() }.collectAsState(emptyList())
@@ -278,7 +281,7 @@ private fun NavHostController.back() {
 
 @Composable
 private fun Home(app: CardoApp, prefs: CardoPrefs, phone: PhoneState, doors: Doors, nav: NavHostController) {
-    val wake = app.wake?.state?.collectAsState()?.value
+    val wake by app.listener.state.collectAsState()
     val board by remember { app.actions.clock.observe() }.collectAsState(ClockBoard())
     val reminders by remember { app.actions.reminders.observe(app) }.collectAsState(emptyList())
     val formats = rememberPanelFormats(ticking = true)
@@ -321,13 +324,12 @@ private fun Home(app: CardoApp, prefs: CardoPrefs, phone: PhoneState, doors: Doo
 
         override fun fixAssistant() = doors.asker.openAssistantSettings()
     }
-    HomeScreen(state, level = { 0f }, callbacks)
+    HomeScreen(state, app.conversation::level, callbacks)
 }
 
 @Composable
 private fun Settings(app: CardoApp, prefs: CardoPrefs, phone: PhoneState, doors: Doors, decide: (NetMode) -> Unit, nav: NavHostController, page: SettingsPage?) {
-    val voice = app.ownerVoice
-    val enrolled = voice?.enrolled?.collectAsState()?.value == true
+    val enrolled by app.voiceprint.enrolled.collectAsState()
     val calendar = phone.has(CardoPermission.CALENDAR)
     val calendars by produceState(emptyList<CalendarOption>(), calendar) {
         value = if (!calendar) {
@@ -345,7 +347,11 @@ private fun Settings(app: CardoApp, prefs: CardoPrefs, phone: PhoneState, doors:
                 .sortedBy { it.label.lowercase() }
         }
     }
-    val state = SettingsUiState(prefs, app.online.availableModes, phone.mode, voice != null, enrolled, calendars = calendars, musicApps = musicApps, permissions = phone.permissions)
+    // The apps that have shown a message and the ones already chosen.
+    val messageApps by produceState(emptyList<AppOption>(), prefs.messageApps) {
+        value = withContext(Dispatchers.IO) { (MessageStore.others + prefs.messageApps).map { AppOption(it, app.appLabel(it)) }.sortedBy { it.label.lowercase() } }
+    }
+    val state = SettingsUiState(prefs, app.online.availableModes, phone.mode, true, enrolled, calendars = calendars, musicApps = musicApps, messageApps = messageApps, carButton = phone.carButton, permissions = phone.permissions)
     val callbacks = object : SettingsCallbacks {
         override fun update(transform: (CardoPrefs) -> CardoPrefs) = app.update(transform)
 
@@ -353,8 +359,10 @@ private fun Settings(app: CardoApp, prefs: CardoPrefs, phone: PhoneState, doors:
 
         override fun grant(permission: CardoPermission) = doors.asker.ask(permission)
 
+        override fun chooseCarButton() = doors.chooseCarButton()
+
         override fun deleteVoice() {
-            app.scope.launch { voice?.delete() }
+            app.scope.launch { app.voiceprint.delete() }
         }
 
         override fun clearData() {
