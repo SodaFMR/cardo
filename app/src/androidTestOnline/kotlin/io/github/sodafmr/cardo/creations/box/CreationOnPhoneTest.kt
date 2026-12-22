@@ -13,8 +13,13 @@ import io.github.sodafmr.cardo.CardoApp
 import io.github.sodafmr.cardo.creations.Creations
 import io.github.sodafmr.cardo.creations.Saved
 import java.io.File
+import java.util.concurrent.atomic.AtomicInteger
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -239,6 +244,22 @@ class CreationOnPhoneTest {
         runBlocking { library.delete(id) }
         see("This creation has been deleted")
         press("Close")
+    }
+
+    /** Two windows in a process, or two screens of Cardo. */
+    @Test
+    fun whoStopsListeningDoesNotTakeTheNewsFromTheRest() = runBlocking {
+        val folder = File(app.cacheDir, "news").apply { deleteRecursively() }
+        val heard = AtomicInteger()
+        val stays = launch(Dispatchers.IO) { Creations.changes(folder).collect { heard.incrementAndGet() } }
+        val leaves = launch(Dispatchers.IO) { Creations.changes(folder).collect {} }
+        delay(500)
+        leaves.cancelAndJoin()
+        val before = heard.get()
+        File(folder, "a.json").writeText("{}")
+        delay(1_000)
+        stays.cancelAndJoin()
+        assertTrue("nothing was heard of the change", heard.get() > before)
     }
 
     @Test

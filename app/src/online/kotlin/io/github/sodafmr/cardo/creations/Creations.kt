@@ -16,15 +16,18 @@ import java.io.IOException
 import java.io.InputStream
 import java.time.Instant
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onSubscription
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -175,18 +178,25 @@ internal class Creations(private val app: CardoApp) : CreationLibrary {
         fun idOf(intent: Intent?): String? = intent?.data?.takeIf { it.scheme == SCHEME }?.schemeSpecificPart
 
         /** Says something at the start and after each change in [folder], also when the other process made it. */
-        fun changes(folder: File): Flow<Unit> = callbackFlow {
-            folder.mkdirs()
-            val observer = object : FileObserver(folder, MOVED_TO or DELETE or CLOSE_WRITE) {
-                override fun onEvent(event: Int, path: String?) {
-                    if (path?.endsWith(".json") == true) trySend(Unit)
-                }
-            }
-            observer.startWatching()
-            trySend(Unit)
-            awaitClose(observer::stopWatching)
+        fun changes(folder: File): Flow<Unit> = flow {
+            val watch = synchronized(watches) { watches.getOrPut(folder) { Watch(folder.apply { mkdirs() }).apply { startWatching() } } }
+            emitAll(watch.changed.onSubscription { emit(Unit) })
         }.conflate()
 
         fun changes(context: Context): Flow<Unit> = changes(folder(context))
+
+        private val watches = HashMap<File, Watch>()
+    }
+
+    /**
+     * One for each folder, for as long as the process lives. Android keeps a single watch for a folder in a process, so with
+     * an observer for each window the last one would take it from the others, and would end it for all when it closes.
+     */
+    private class Watch(folder: File) : FileObserver(folder, MOVED_TO or DELETE or CLOSE_WRITE) {
+        val changed = MutableSharedFlow<Unit>(extraBufferCapacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST)
+
+        override fun onEvent(event: Int, path: String?) {
+            if (path?.endsWith(".json") == true) changed.tryEmit(Unit)
+        }
     }
 }
