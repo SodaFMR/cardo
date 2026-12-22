@@ -97,8 +97,9 @@
 {"text": "call mamá on her cell", "intent": "call.contact", "slots": [{"type": "contact", "text": "mamá"}, {"type": "number_label", "text": "cell"}]}
 {"text": "ring tío Paco please", "intent": "call.contact", "slots": [{"type": "contact", "text": "tío Paco"}]}
 {"text": "call abuela at home", "intent": "call.contact", "slots": [{"type": "contact", "text": "abuela"}, {"type": "number_label", "text": "home"}]}
-{"text": "call mi madre on her mobile", "intent": "call.contact", "slots": [{"type": "contact", "text": "madre"}, {"type": "number_label", "text": "mobile"}]}
 {"text": "call my mamá", "intent": "call.contact", "slots": [{"type": "contact", "text": "mamá"}]}
+{"text": "start a video call with ana", "intent": "call.contact", "slots": [{"type": "contact", "text": "ana"}]}
+{"text": "Make a facetime call to mom.", "intent": "call.contact", "slots": [{"type": "contact", "text": "mom"}]}
 {"text": "Call 612 345 678", "intent": "call.number", "slots": [{"type": "phone_number", "text": "612 345 678"}]}
 {"text": "call 555-0123", "intent": "call.number", "slots": [{"type": "phone_number", "text": "555-0123"}]}
 {"text": "dial 020 7946 0958", "intent": "call.number", "slots": [{"type": "phone_number", "text": "020 7946 0958"}]}
@@ -243,14 +244,14 @@
 {"text": "any missed calls", "intent": "call.history", "slots": []}
 {"text": "Who called me", "intent": "call.history", "slots": []}
 {"text": "did anyone call me", "intent": "call.history", "slots": []}
-{"text": "did Ana call me", "intent": "call.history", "slots": []}
+{"text": "did Ana call me", "intent": "call.history", "slots": [{"type": "contact", "text": "Ana"}]}
 {"text": "read my call log", "intent": "call.history", "slots": []}
 {"text": "open call history", "intent": "call.history", "slots": []}
 {"text": "what calls did I miss", "intent": "call.history", "slots": []}
 {"text": "who was the last person to call me", "intent": "call.history", "slots": []}
 {"text": "show me my missed calls", "intent": "call.history", "slots": []}
 {"text": "um who called me today", "intent": "call.history", "slots": []}
-{"text": "did my mom call", "intent": "call.history", "slots": []}
+{"text": "did my mom call", "intent": "call.history", "slots": [{"type": "contact", "text": "mom"}]}
 {"text": "call history", "intent": "call.history", "slots": []}
 {"text": "Show me the call log", "intent": "call.history", "slots": []}
 {"text": "who rang me", "intent": "call.history", "slots": []}
@@ -263,25 +264,25 @@
 {"text": "who called me yesterday", "intent": "call.history", "slots": []}
 {"text": "open my call log", "intent": "call.history", "slots": []}
 {"text": "show outgoing calls", "intent": "call.history", "slots": []}
-{"text": "uh did Marcus call me", "intent": "call.history", "slots": []}
+{"text": "uh did Marcus call me", "intent": "call.history", "slots": [{"type": "contact", "text": "Marcus"}]}
 {"text": "do I have any missed calls", "intent": "call.history", "slots": []}
 {"text": "show me who called", "intent": "call.history", "slots": []}
 {"text": "Check my missed calls", "intent": "call.history", "slots": []}
 {"text": "view my call history", "intent": "call.history", "slots": []}
 {"text": "what are my recent calls", "intent": "call.history", "slots": []}
 {"text": "who tried to call me", "intent": "call.history", "slots": []}
-{"text": "did the doctor call me", "intent": "call.history", "slots": []}
+{"text": "did the doctor call me", "intent": "call.history", "slots": [{"type": "contact", "text": "doctor"}]}
 {"text": "so who called me last night", "intent": "call.history", "slots": []}
 {"text": "show calls from today", "intent": "call.history", "slots": []}
 {"text": "have I missed any calls", "intent": "call.history", "slots": []}
 {"text": "who called me this morning", "intent": "call.history", "slots": []}
 {"text": "tell me my missed calls", "intent": "call.history", "slots": []}
 {"text": "show missed calls from last week", "intent": "call.history", "slots": []}
-{"text": "did dad call me", "intent": "call.history", "slots": []}
+{"text": "did dad call me", "intent": "call.history", "slots": [{"type": "contact", "text": "dad"}]}
 {"text": "open recent calls", "intent": "call.history", "slots": []}
 {"text": "show me the calls I made", "intent": "call.history", "slots": []}
 {"text": "list the calls I missed", "intent": "call.history", "slots": []}
-{"text": "was there a call from Sarah", "intent": "call.history", "slots": []}
+{"text": "was there a call from Sarah", "intent": "call.history", "slots": [{"type": "contact", "text": "Sarah"}]}
 {"text": "missed calls please", "intent": "call.history", "slots": []}
 {"text": "read my recent calls out loud", "intent": "call.history", "slots": []}
 {"text": "recent calls", "intent": "call.history", "slots": []}
@@ -296,7 +297,7 @@
 {"text": "pull up my call history", "intent": "call.history", "slots": []}
 {"text": "any calls i missed", "intent": "call.history", "slots": []}
 {"text": "read me the call log", "intent": "call.history", "slots": []}
-{"text": "did julia call me", "intent": "call.history", "slots": []}
+{"text": "did julia call me", "intent": "call.history", "slots": [{"type": "contact", "text": "julia"}]}
 {"text": "like who called me", "intent": "call.history", "slots": []}
 {"text": "uh show me my call history", "intent": "call.history", "slots": []}
 {"text": "so who called me last", "intent": "call.history", "slots": []}
@@ -304,8 +305,6 @@
 {"text": "like show the missed calls", "intent": "call.history", "slots": []}
 {"text": "hey what calls did I miss", "intent": "call.history", "slots": []}
 {"text": "eh read the recent calls", "intent": "call.history", "slots": []}
-{"text": "show my llamadas perdidas", "intent": "call.history", "slots": []}
-{"text": "did anyone call me hoy", "intent": "call.history", "slots": []}
 {"text": "Text Ana that I'll be late to the meeting", "intent": "message.send", "slots": [{"type": "contact", "text": "Ana"}, {"type": "message_body", "text": "I'll be late to the meeting"}]}
 {"text": "tell Mom I'm on my way", "intent": "message.send", "slots": [{"type": "contact", "text": "Mom"}, {"type": "message_body", "text": "I'm on my way"}]}
 {"text": "Send a text to Dave saying I'll call you back in ten minutes", "intent": "message.send", "slots": [{"type": "contact", "text": "Dave"}, {"type": "message_body", "text": "I'll call you back in ten minutes"}]}
@@ -381,8 +380,6 @@
 {"text": "send a text to mike that says hey man I looked at the apartment yesterday and honestly it's a great place but the landlord wants first and last month plus a deposit so let me know if you still want to go see it with me", "intent": "message.send", "slots": [{"type": "contact", "text": "mike"}, {"type": "message_body", "text": "hey man I looked at the apartment yesterday and honestly it's a great place but the landlord wants first and last month plus a deposit so let me know if you still want to go see it with me"}]}
 {"text": "ask tomás if he can pick up the kids from school today because my meeting is running long and I won't be out before six thirty and if he can't then maybe he could call his sister and see if she's free", "intent": "message.send", "slots": [{"type": "contact", "text": "tomás"}, {"type": "message_body", "text": "if he can pick up the kids from school today because my meeting is running long and I won't be out before six thirty and if he can't then maybe he could call his sister and see if she's free"}]}
 {"text": "um tell my sister lucía that dinner is at eight tonight and that she should bring the wine and the dessert but not the dog this time please", "intent": "message.send", "slots": [{"type": "contact", "text": "sister lucía"}, {"type": "message_body", "text": "dinner is at eight tonight and that she should bring the wine and the dessert but not the dog this time"}]}
-{"text": "tell Lucía que I'll be there at nine", "intent": "message.send", "slots": [{"type": "contact", "text": "lucía"}, {"type": "message_body", "text": "I'll be there at nine"}]}
-{"text": "text my friend Carlos que llego tarde", "intent": "message.send", "slots": [{"type": "contact", "text": "friend carlos"}, {"type": "message_body", "text": "llego tarde"}]}
 {"text": "Read my messages", "intent": "message.read", "slots": []}
 {"text": "any new messages", "intent": "message.read", "slots": []}
 {"text": "Do I have any new texts", "intent": "message.read", "slots": []}
@@ -526,7 +523,6 @@
 {"text": "reply I'll be five minutes", "intent": "message.reply", "slots": [{"type": "message_body", "text": "I'll be five minutes"}]}
 {"text": "reply that I'm on the train and I'll be home around eight tonight so don't wait for me for dinner", "intent": "message.reply", "slots": [{"type": "message_body", "text": "I'm on the train and I'll be home around eight tonight so don't wait for me for dinner"}]}
 {"text": "reply saying okay nos vemos later", "intent": "message.reply", "slots": [{"type": "message_body", "text": "okay nos vemos later"}]}
-{"text": "reply saying gracias I'll call you tomorrow", "intent": "message.reply", "slots": [{"type": "message_body", "text": "gracias I'll call you tomorrow"}]}
 {"text": "reply saying I'm so sorry I missed your call earlier I was in the middle of a presentation with the whole team but I'm free now so call me back whenever you get this or I can try you in about ten minutes", "intent": "message.reply", "slots": [{"type": "message_body", "text": "I'm so sorry I missed your call earlier I was in the middle of a presentation with the whole team but I'm free now so call me back whenever you get this or I can try you in about ten minutes"}]}
 {"text": "respond that sounds great to me but could we move it to seven instead because I have to drop my car at the garage first and the guy said they won't have it ready until half past six at the earliest", "intent": "message.reply", "slots": [{"type": "message_body", "text": "sounds great to me but could we move it to seven instead because I have to drop my car at the garage first and the guy said they won't have it ready until half past six at the earliest"}]}
 {"text": "answer yes of course I'd love to come to your birthday party on the twelfth but I might be a little late because of my shift at the restaurant and I'll bring a cake from that bakery you like on the way", "intent": "message.reply", "slots": [{"type": "message_body", "text": "yes of course I'd love to come to your birthday party on the twelfth but I might be a little late because of my shift at the restaurant and I'll bring a cake from that bakery you like on the way"}]}
@@ -599,7 +595,6 @@
 {"text": "hey email my cousin", "intent": "email.compose", "slots": [{"type": "contact", "text": "cousin"}]}
 {"text": "so write an email to the school about a missing form", "intent": "email.compose", "slots": [{"type": "contact", "text": "school"}, {"type": "email_subject", "text": "missing form"}]}
 {"text": "send an email to Pablo sobre reunión", "intent": "email.compose", "slots": [{"type": "contact", "text": "Pablo"}, {"type": "email_subject", "text": "reunión"}]}
-{"text": "write an email to Marisol about la factura", "intent": "email.compose", "slots": [{"type": "contact", "text": "Marisol"}, {"type": "email_subject", "text": "factura"}]}
 {"text": "write an email to professor nguyen about the extension on my thesis proposal and in the body say that I've been dealing with a family emergency for the last two weeks and I'd really appreciate a few extra days to submit", "intent": "email.compose", "slots": [{"type": "contact", "text": "professor nguyen"}, {"type": "email_subject", "text": "extension on my thesis proposal"}, {"type": "message_body", "text": "I've been dealing with a family emergency for the last two weeks and I'd really appreciate a few extra days to submit"}]}
 {"text": "email my landlord with the subject broken heater in unit four and write that the heating has been out since sunday night and it's been below freezing so please send someone as soon as possible before the weekend or I'll have to call the city", "intent": "email.compose", "slots": [{"type": "contact", "text": "landlord"}, {"type": "email_subject", "text": "broken heater in unit four"}, {"type": "message_body", "text": "the heating has been out since sunday night and it's been below freezing so please send someone as soon as possible before the weekend or I'll have to call the city"}]}
 {"text": "send an email to Pedro about the reunión tomorrow", "intent": "email.compose", "slots": [{"type": "contact", "text": "pedro"}, {"type": "email_subject", "text": "reunión tomorrow"}]}
@@ -660,76 +655,40 @@
 {"text": "Alarm 6 am.", "intent": "alarm.set", "slots": [{"type": "datetime", "text": "6 am"}]}
 {"text": "set an alarm for 6 o'clock", "intent": "alarm.set", "slots": [{"type": "datetime", "text": "6 o'clock"}]}
 {"text": "set an alarm for 8 o'clock tomorrow", "intent": "alarm.set", "slots": [{"type": "datetime", "text": "8 o'clock tomorrow"}]}
-{"text": "Can you put an alarm a las seis?", "intent": "alarm.set", "slots": [{"type": "datetime", "text": "a las seis"}]}
-{"text": "uh set an alarma for 7 tomorrow", "intent": "alarm.set", "slots": [{"type": "datetime", "text": "7 tomorrow"}]}
-{"text": "alarm for 7 mañana", "intent": "alarm.set", "slots": [{"type": "datetime", "text": "7 mañana"}]}
 {"text": "Set the alarm for 6:00 and label it workout.", "intent": "alarm.set", "slots": [{"type": "datetime", "text": "6:00"}, {"type": "label", "text": "workout"}]}
 {"text": "set an alarm for 5 pm called pick up kids", "intent": "alarm.set", "slots": [{"type": "datetime", "text": "5 pm"}, {"type": "label", "text": "pick up kids"}]}
 {"text": "wake me up every sunday at 8", "intent": "alarm.set", "slots": [{"type": "recurrence", "text": "every sunday"}, {"type": "datetime", "text": "at 8"}]}
 {"text": "Make an alarm for 6am.", "intent": "alarm.set", "slots": [{"type": "datetime", "text": "6am"}]}
-{"text": "wake me up mañana at seven", "intent": "alarm.set", "slots": [{"type": "datetime", "text": "mañana at seven"}]}
 {"text": "wake me up every lunes at six", "intent": "alarm.set", "slots": [{"type": "recurrence", "text": "every lunes"}, {"type": "datetime", "text": "at six"}]}
 {"text": "Show my alarms.", "intent": "alarm.show", "slots": []}
 {"text": "what alarms do I have", "intent": "alarm.show", "slots": []}
 {"text": "um list my alarms", "intent": "alarm.show", "slots": []}
-{"text": "Cancel my alarm?", "intent": "alarm.show", "slots": []}
-{"text": "delete the 7 am alarm", "intent": "alarm.show", "slots": []}
-{"text": "turn off my alarm", "intent": "alarm.show", "slots": []}
-{"text": "Turn off the alarm.", "intent": "alarm.show", "slots": []}
-{"text": "change my alarm", "intent": "alarm.show", "slots": []}
 {"text": "edit my alarms", "intent": "alarm.show", "slots": []}
-{"text": "so disable all my alarms", "intent": "alarm.show", "slots": []}
-{"text": "remove my alarms", "intent": "alarm.show", "slots": []}
 {"text": "which alarms are on", "intent": "alarm.show", "slots": []}
 {"text": "See my alarms.", "intent": "alarm.show", "slots": []}
 {"text": "pull up my alarms", "intent": "alarm.show", "slots": []}
-{"text": "cancel the alarm for tomorrow", "intent": "alarm.show", "slots": []}
 {"text": "Show me all alarms.", "intent": "alarm.show", "slots": []}
 {"text": "hey alarms", "intent": "alarm.show", "slots": []}
 {"text": "my alarms", "intent": "alarm.show", "slots": []}
 {"text": "Um show me my alarms.", "intent": "alarm.show", "slots": []}
-{"text": "hey cancel my alarm", "intent": "alarm.show", "slots": []}
-{"text": "delete all alarms", "intent": "alarm.show", "slots": []}
 {"text": "Can you show me my alarms?", "intent": "alarm.show", "slots": []}
 {"text": "I want to see the alarms I've set", "intent": "alarm.show", "slots": []}
 {"text": "uh open my alarms", "intent": "alarm.show", "slots": []}
-{"text": "Cancel that alarm?", "intent": "alarm.show", "slots": []}
-{"text": "turn off all alarms", "intent": "alarm.show", "slots": []}
-{"text": "turn off the 6:30 alarm", "intent": "alarm.show", "slots": []}
-{"text": "Delete my 8 am alarm.", "intent": "alarm.show", "slots": []}
 {"text": "what are my alarms", "intent": "alarm.show", "slots": []}
 {"text": "display alarms", "intent": "alarm.show", "slots": []}
 {"text": "uh list all of my alarms please", "intent": "alarm.show", "slots": []}
 {"text": "so which alarms have I got", "intent": "alarm.show", "slots": []}
-{"text": "can you cancel my alarm", "intent": "alarm.show", "slots": []}
-{"text": "Get rid of my alarm.", "intent": "alarm.show", "slots": []}
-{"text": "i want to change my alarm", "intent": "alarm.show", "slots": []}
 {"text": "let me see my alarms", "intent": "alarm.show", "slots": []}
 {"text": "Alarm list.", "intent": "alarm.show", "slots": []}
 {"text": "um show alarms", "intent": "alarm.show", "slots": []}
 {"text": "check my alarms", "intent": "alarm.show", "slots": []}
-{"text": "cancel tomorrow's alarm", "intent": "alarm.show", "slots": []}
-{"text": "cancel my morning alarm", "intent": "alarm.show", "slots": []}
-{"text": "switch off my alarm", "intent": "alarm.show", "slots": []}
-{"text": "Turn off the alarm for tomorrow.", "intent": "alarm.show", "slots": []}
-{"text": "shut off my alarms", "intent": "alarm.show", "slots": []}
 {"text": "how many alarms do I have", "intent": "alarm.show", "slots": []}
 {"text": "Which alarms do i have set up?", "intent": "alarm.show", "slots": []}
 {"text": "Show me what alarms are active.", "intent": "alarm.show", "slots": []}
-{"text": "uh delete my alarm", "intent": "alarm.show", "slots": []}
-{"text": "Remove the alarm.", "intent": "alarm.show", "slots": []}
-{"text": "clear my alarms", "intent": "alarm.show", "slots": []}
-{"text": "stop my alarm", "intent": "alarm.show", "slots": []}
-{"text": "hey disable the alarm", "intent": "alarm.show", "slots": []}
 {"text": "show me my alarms now", "intent": "alarm.show", "slots": []}
-{"text": "please cancel the alarm", "intent": "alarm.show", "slots": []}
 {"text": "Could you list my alarms.", "intent": "alarm.show", "slots": []}
-{"text": "muéstrame my alarms", "intent": "alarm.show", "slots": []}
 {"text": "edit the alarm I just set", "intent": "alarm.show", "slots": []}
 {"text": "uh review my alarms", "intent": "alarm.show", "slots": []}
-{"text": "turn off the weekday alarm", "intent": "alarm.show", "slots": []}
-{"text": "Cancel the gym alarm?", "intent": "alarm.show", "slots": []}
-{"text": "delete my wake up alarm", "intent": "alarm.show", "slots": []}
 {"text": "view alarms", "intent": "alarm.show", "slots": []}
 {"text": "when's my next alarm", "intent": "alarm.next", "slots": []}
 {"text": "what time is my alarm", "intent": "alarm.next", "slots": []}
@@ -792,7 +751,37 @@
 {"text": "uh is my 6 am alarm still on", "intent": "alarm.next", "slots": []}
 {"text": "next alarm please", "intent": "alarm.next", "slots": []}
 {"text": "Tell me the time of my alarm.", "intent": "alarm.next", "slots": []}
-{"text": "cuándo is my next alarm", "intent": "alarm.next", "slots": []}
+{"text": "Cancel my alarm?", "intent": "alarm.control", "slots": []}
+{"text": "delete the 7 am alarm", "intent": "alarm.control", "slots": [{"type": "datetime", "text": "7 am"}]}
+{"text": "turn off my alarm", "intent": "alarm.control", "slots": []}
+{"text": "Turn off the alarm.", "intent": "alarm.control", "slots": []}
+{"text": "change my alarm", "intent": "alarm.control", "slots": []}
+{"text": "so disable all my alarms", "intent": "alarm.control", "slots": []}
+{"text": "remove my alarms", "intent": "alarm.control", "slots": []}
+{"text": "cancel the alarm for tomorrow", "intent": "alarm.control", "slots": [{"type": "datetime", "text": "tomorrow"}]}
+{"text": "hey cancel my alarm", "intent": "alarm.control", "slots": []}
+{"text": "delete all alarms", "intent": "alarm.control", "slots": []}
+{"text": "Cancel that alarm?", "intent": "alarm.control", "slots": []}
+{"text": "turn off all alarms", "intent": "alarm.control", "slots": []}
+{"text": "turn off the 6:30 alarm", "intent": "alarm.control", "slots": [{"type": "datetime", "text": "6:30"}]}
+{"text": "Delete my 8 am alarm.", "intent": "alarm.control", "slots": [{"type": "datetime", "text": "8 am"}]}
+{"text": "can you cancel my alarm", "intent": "alarm.control", "slots": []}
+{"text": "Get rid of my alarm.", "intent": "alarm.control", "slots": []}
+{"text": "i want to change my alarm", "intent": "alarm.control", "slots": []}
+{"text": "cancel tomorrow's alarm", "intent": "alarm.control", "slots": [{"type": "datetime", "text": "tomorrow's"}]}
+{"text": "cancel my morning alarm", "intent": "alarm.control", "slots": [{"type": "datetime", "text": "morning"}]}
+{"text": "switch off my alarm", "intent": "alarm.control", "slots": []}
+{"text": "Turn off the alarm for tomorrow.", "intent": "alarm.control", "slots": [{"type": "datetime", "text": "tomorrow"}]}
+{"text": "shut off my alarms", "intent": "alarm.control", "slots": []}
+{"text": "uh delete my alarm", "intent": "alarm.control", "slots": []}
+{"text": "Remove the alarm.", "intent": "alarm.control", "slots": []}
+{"text": "clear my alarms", "intent": "alarm.control", "slots": []}
+{"text": "stop my alarm", "intent": "alarm.control", "slots": []}
+{"text": "hey disable the alarm", "intent": "alarm.control", "slots": []}
+{"text": "please cancel the alarm", "intent": "alarm.control", "slots": []}
+{"text": "turn off the weekday alarm", "intent": "alarm.control", "slots": [{"type": "label", "text": "weekday"}]}
+{"text": "Cancel the gym alarm?", "intent": "alarm.control", "slots": [{"type": "label", "text": "gym"}]}
+{"text": "delete my wake up alarm", "intent": "alarm.control", "slots": [{"type": "label", "text": "wake up"}]}
 {"text": "Set a timer for 13 minutes.", "intent": "timer.set", "slots": [{"type": "duration", "text": "13 minutes"}]}
 {"text": "Timer for 2 minutes for the tea bag", "intent": "timer.set", "slots": [{"type": "duration", "text": "2 minutes"}, {"type": "label", "text": "tea bag"}]}
 {"text": "um put a 6 minute timer on", "intent": "timer.set", "slots": [{"type": "duration", "text": "6 minute"}]}
@@ -852,75 +841,71 @@
 {"text": "set an egg timer for 7 minutes", "intent": "timer.set", "slots": [{"type": "label", "text": "egg"}, {"type": "duration", "text": "7 minutes"}]}
 {"text": "Set a plank timer for a minute.", "intent": "timer.set", "slots": [{"type": "label", "text": "plank"}, {"type": "duration", "text": "a minute"}]}
 {"text": "uh set a temporizador for five minutes", "intent": "timer.set", "slots": [{"type": "duration", "text": "five minutes"}]}
-{"text": "start a timer de 10 minutos", "intent": "timer.set", "slots": [{"type": "duration", "text": "10 minutos"}]}
-{"text": "Can you set a timer para 15 minutes?", "intent": "timer.set", "slots": [{"type": "duration", "text": "15 minutes"}]}
 {"text": "so set a timer for 14 minutes", "intent": "timer.set", "slots": [{"type": "duration", "text": "14 minutes"}]}
 {"text": "timer ninety seconds", "intent": "timer.set", "slots": [{"type": "duration", "text": "ninety seconds"}]}
 {"text": "Set a timer for 11 minutes.", "intent": "timer.set", "slots": [{"type": "duration", "text": "11 minutes"}]}
 {"text": "set a timer for diez minutos", "intent": "timer.set", "slots": [{"type": "duration", "text": "diez minutos"}]}
 {"text": "How much time is left on the timer?", "intent": "timer.show", "slots": []}
 {"text": "show my timers", "intent": "timer.show", "slots": []}
-{"text": "um cancel the timer", "intent": "timer.show", "slots": []}
-{"text": "Stop the timer.", "intent": "timer.show", "slots": []}
-{"text": "pause the timer", "intent": "timer.show", "slots": []}
 {"text": "how long is left on my timer", "intent": "timer.show", "slots": []}
-{"text": "Delete my timers.", "intent": "timer.show", "slots": []}
-{"text": "Stop my timer.", "intent": "timer.show", "slots": []}
 {"text": "how much time is left", "intent": "timer.show", "slots": []}
 {"text": "so time left on the timer", "intent": "timer.show", "slots": []}
 {"text": "how long until the timer goes off", "intent": "timer.show", "slots": []}
 {"text": "what's left on the timer", "intent": "timer.show", "slots": []}
 {"text": "Check the timer.", "intent": "timer.show", "slots": []}
-{"text": "cancel all timers", "intent": "timer.show", "slots": []}
 {"text": "um how long's left on the timer", "intent": "timer.show", "slots": []}
-{"text": "Hey cancel the timer.", "intent": "timer.show", "slots": []}
 {"text": "hey are there any timers running", "intent": "timer.show", "slots": []}
 {"text": "how many timers do I have", "intent": "timer.show", "slots": []}
 {"text": "Show me my timers.", "intent": "timer.show", "slots": []}
 {"text": "what timers are running", "intent": "timer.show", "slots": []}
-{"text": "turn off the timer", "intent": "timer.show", "slots": []}
-{"text": "Kill the timer.", "intent": "timer.show", "slots": []}
 {"text": "how many minutes are left on my timer", "intent": "timer.show", "slots": []}
 {"text": "uh remaining time on the timer", "intent": "timer.show", "slots": []}
-{"text": "Cancel my timer?", "intent": "timer.show", "slots": []}
-{"text": "can you pause my timer", "intent": "timer.show", "slots": []}
-{"text": "please stop the timer", "intent": "timer.show", "slots": []}
 {"text": "How long is the timer going to take?", "intent": "timer.show", "slots": []}
 {"text": "is my timer still running", "intent": "timer.show", "slots": []}
 {"text": "timer status", "intent": "timer.show", "slots": []}
 {"text": "uh how's my timer doing", "intent": "timer.show", "slots": []}
 {"text": "what's the time left on my timer", "intent": "timer.show", "slots": []}
-{"text": "dismiss the timer", "intent": "timer.show", "slots": []}
-{"text": "Cancel the 10 minute timer?", "intent": "timer.show", "slots": []}
-{"text": "stop the pasta timer", "intent": "timer.show", "slots": []}
-{"text": "cancel the timer I just set", "intent": "timer.show", "slots": []}
 {"text": "List my timers.", "intent": "timer.show", "slots": []}
 {"text": "um how much longer on the timer", "intent": "timer.show", "slots": []}
 {"text": "so how long is left", "intent": "timer.show", "slots": []}
 {"text": "Time remaining.", "intent": "timer.show", "slots": []}
-{"text": "clear the timer", "intent": "timer.show", "slots": []}
 {"text": "show timer", "intent": "timer.show", "slots": []}
-{"text": "Stop all timers.", "intent": "timer.show", "slots": []}
-{"text": "delete the timer", "intent": "timer.show", "slots": []}
 {"text": "so how long until my timer rings", "intent": "timer.show", "slots": []}
 {"text": "what's the timer at", "intent": "timer.show", "slots": []}
 {"text": "how much time do I have left on the timer", "intent": "timer.show", "slots": []}
 {"text": "tell me how much time is left", "intent": "timer.show", "slots": []}
 {"text": "Check how long is left on my timer.", "intent": "timer.show", "slots": []}
-{"text": "pause my timers", "intent": "timer.show", "slots": []}
-{"text": "stop the countdown", "intent": "timer.show", "slots": []}
-{"text": "hey cancel the countdown", "intent": "timer.show", "slots": []}
-{"text": "how long is left on the egg timer", "intent": "timer.show", "slots": []}
+{"text": "how long is left on the egg timer", "intent": "timer.show", "slots": [{"type": "label", "text": "egg"}]}
 {"text": "how long left", "intent": "timer.show", "slots": []}
 {"text": "How much longer?", "intent": "timer.show", "slots": []}
 {"text": "any timers running", "intent": "timer.show", "slots": []}
-{"text": "hold the timer", "intent": "timer.show", "slots": []}
-{"text": "Cancel mi timer?", "intent": "timer.show", "slots": []}
-{"text": "uh how much time left on el timer", "intent": "timer.show", "slots": []}
-{"text": "get rid of the timer", "intent": "timer.show", "slots": []}
 {"text": "See my running timers.", "intent": "timer.show", "slots": []}
 {"text": "whats left on my timer", "intent": "timer.show", "slots": []}
-{"text": "end the timer", "intent": "timer.show", "slots": []}
+{"text": "um cancel the timer", "intent": "timer.control", "slots": []}
+{"text": "Stop the timer.", "intent": "timer.control", "slots": []}
+{"text": "pause the timer", "intent": "timer.control", "slots": []}
+{"text": "Delete my timers.", "intent": "timer.control", "slots": []}
+{"text": "Stop my timer.", "intent": "timer.control", "slots": []}
+{"text": "cancel all timers", "intent": "timer.control", "slots": []}
+{"text": "Hey cancel the timer.", "intent": "timer.control", "slots": []}
+{"text": "turn off the timer", "intent": "timer.control", "slots": []}
+{"text": "Kill the timer.", "intent": "timer.control", "slots": []}
+{"text": "Cancel my timer?", "intent": "timer.control", "slots": []}
+{"text": "can you pause my timer", "intent": "timer.control", "slots": []}
+{"text": "please stop the timer", "intent": "timer.control", "slots": []}
+{"text": "dismiss the timer", "intent": "timer.control", "slots": []}
+{"text": "Cancel the 10 minute timer?", "intent": "timer.control", "slots": [{"type": "duration", "text": "10 minute"}]}
+{"text": "stop the pasta timer", "intent": "timer.control", "slots": [{"type": "label", "text": "pasta"}]}
+{"text": "cancel the timer I just set", "intent": "timer.control", "slots": []}
+{"text": "clear the timer", "intent": "timer.control", "slots": []}
+{"text": "Stop all timers.", "intent": "timer.control", "slots": []}
+{"text": "delete the timer", "intent": "timer.control", "slots": []}
+{"text": "pause my timers", "intent": "timer.control", "slots": []}
+{"text": "stop the countdown", "intent": "timer.control", "slots": []}
+{"text": "hey cancel the countdown", "intent": "timer.control", "slots": []}
+{"text": "hold the timer", "intent": "timer.control", "slots": []}
+{"text": "get rid of the timer", "intent": "timer.control", "slots": []}
+{"text": "end the timer", "intent": "timer.control", "slots": []}
 {"text": "Start the stopwatch.", "intent": "stopwatch.start", "slots": []}
 {"text": "start a stopwatch", "intent": "stopwatch.start", "slots": []}
 {"text": "um stopwatch go", "intent": "stopwatch.start", "slots": []}
@@ -1034,7 +1019,6 @@
 {"text": "reset my stopwatch", "intent": "stopwatch.stop", "slots": []}
 {"text": "Stop the stopwatch will you.", "intent": "stopwatch.stop", "slots": []}
 {"text": "stop the stopwatch ya", "intent": "stopwatch.stop", "slots": []}
-{"text": "para the stopwatch", "intent": "stopwatch.stop", "slots": []}
 {"text": "hey detén the stopwatch", "intent": "stopwatch.stop", "slots": []}
 {"text": "and stop the stopwatch", "intent": "stopwatch.stop", "slots": []}
 {"text": "stop the stopwatch now please", "intent": "stopwatch.stop", "slots": []}
@@ -1081,11 +1065,10 @@
 {"text": "Remind me about football practice at 5:30 today", "intent": "reminder.create", "slots": [{"type": "task", "text": "football practice"}, {"type": "datetime", "text": "at 5:30 today"}]}
 {"text": "Hey, remind me to buy flowers for Ana before 6", "intent": "reminder.create", "slots": [{"type": "task", "text": "buy flowers for Ana"}, {"type": "datetime", "text": "6"}]}
 {"text": "remind me every weekday at 7 15 to wake the kids", "intent": "reminder.create", "slots": [{"type": "recurrence", "text": "every weekday"}, {"type": "datetime", "text": "at 7 15"}, {"type": "task", "text": "wake the kids"}]}
-{"text": "Remind me to buy leche y huevos tomorrow at 6 pm", "intent": "reminder.create", "slots": [{"type": "task", "text": "buy leche y huevos"}, {"type": "datetime", "text": "tomorrow at 6 pm"}]}
 {"text": "Like, remind me on the first of the month to pay the rent", "intent": "reminder.create", "slots": [{"type": "datetime", "text": "on the first of the month"}, {"type": "task", "text": "pay the rent"}]}
 {"text": "Remind me to go for a run every other day at 6:30 am", "intent": "reminder.create", "slots": [{"type": "task", "text": "go for a run"}, {"type": "recurrence", "text": "every other day"}, {"type": "datetime", "text": "at 6:30 am"}]}
 {"text": "remind me in ten minutes to flip the burgers", "intent": "reminder.create", "slots": [{"type": "datetime", "text": "in ten minutes"}, {"type": "task", "text": "flip the burgers"}]}
-{"text": "Remind me when I get home to put the laundry in", "intent": "reminder.create", "slots": [{"type": "task", "text": "put the laundry in"}]}
+{"text": "Remind me when I get home to put the laundry in", "intent": "reminder.create", "slots": [{"type": "trigger", "text": "I get home"}, {"type": "task", "text": "put the laundry in"}]}
 {"text": "remind me to text my brother happy birthday tomorrow at nine", "intent": "reminder.create", "slots": [{"type": "task", "text": "text my brother happy birthday"}, {"type": "datetime", "text": "tomorrow at nine"}]}
 {"text": "Um, remind me to take the chicken out of the freezer at 4 this afternoon", "intent": "reminder.create", "slots": [{"type": "task", "text": "take the chicken out of the freezer"}, {"type": "datetime", "text": "at 4 this afternoon"}]}
 {"text": "Remind me in two hours to check the oven", "intent": "reminder.create", "slots": [{"type": "datetime", "text": "in two hours"}, {"type": "task", "text": "check the oven"}]}
@@ -1112,8 +1095,6 @@
 {"text": "remind me every sunday at seven in the evening to put the bins out and check that the recycling is sorted and the garden waste is in the green bin because the collection is early on monday and last time they skipped us", "intent": "reminder.create", "slots": [{"type": "recurrence", "text": "every sunday"}, {"type": "datetime", "text": "at seven in the evening"}, {"type": "task", "text": "put the bins out and check that the recycling is sorted and the garden waste is in the green bin because the collection is early on monday and last time they skipped us"}]}
 {"text": "um remind me on friday at four thirty to pick up the dry cleaning and then swing by the pharmacy for the allergy pills and stop at the market for tomatoes and basil because we're having the neighbours over for dinner tonight", "intent": "reminder.create", "slots": [{"type": "datetime", "text": "on friday at four thirty"}, {"type": "task", "text": "pick up the dry cleaning and then swing by the pharmacy for the allergy pills and stop at the market for tomatoes and basil because we're having the neighbours over for dinner tonight"}]}
 {"text": "remind me on monday morning to email the landlord about the leaking tap in the bathroom and ask when someone can come to fix it", "intent": "reminder.create", "slots": [{"type": "datetime", "text": "on monday morning"}, {"type": "task", "text": "email the landlord about the leaking tap in the bathroom and ask when someone can come to fix it"}]}
-{"text": "remind me to llamar al dentista tomorrow morning", "intent": "reminder.create", "slots": [{"type": "task", "text": "llamar al dentista"}, {"type": "datetime", "text": "tomorrow morning"}]}
-{"text": "set a recordatorio to call the dentist on friday at ten", "intent": "reminder.create", "slots": [{"type": "task", "text": "call the dentist"}, {"type": "datetime", "text": "on friday at ten"}]}
 {"text": "What reminders do I have?", "intent": "reminder.list", "slots": []}
 {"text": "Um, show my reminders", "intent": "reminder.list", "slots": []}
 {"text": "list my reminders", "intent": "reminder.list", "slots": []}
@@ -1440,7 +1421,6 @@
 {"text": "Add call with the insurance agent tomorrow at 1", "intent": "calendar.create", "slots": [{"type": "event_title", "text": "call with the insurance agent"}, {"type": "datetime", "text": "tomorrow at 1"}]}
 {"text": "schedule a meeting with the design team and the two contractors next wednesday at ten for two hours in the big conference room on the third floor to go over the new floor plans and finalize the budget", "intent": "calendar.create", "slots": [{"type": "event_title", "text": "meeting with the design team and the two contractors"}, {"type": "datetime", "text": "next wednesday at ten"}, {"type": "duration", "text": "two hours"}, {"type": "location", "text": "big conference room on the third floor"}]}
 {"text": "add dinner with my parents and my sister's family to my calendar on saturday the twenty first at seven thirty at the italian place near the harbor for three hours and then we'll probably walk down to the beach", "intent": "calendar.create", "slots": [{"type": "event_title", "text": "dinner with my parents and my sister's family"}, {"type": "datetime", "text": "on saturday the twenty first at seven thirty"}, {"type": "location", "text": "italian place near the harbor"}, {"type": "duration", "text": "three hours"}]}
-{"text": "add a meeting con Marta tomorrow at three to my calendar", "intent": "calendar.create", "slots": [{"type": "event_title", "text": "meeting con marta"}, {"type": "datetime", "text": "tomorrow at three"}]}
 {"text": "What's on my calendar today?", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "today"}]}
 {"text": "what do i have tomorrow", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "tomorrow"}]}
 {"text": "When's my next meeting?", "intent": "calendar.query", "slots": []}
@@ -1455,7 +1435,6 @@
 {"text": "What do I have coming up?", "intent": "calendar.query", "slots": []}
 {"text": "Do I have any appointments this afternoon?", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "this afternoon"}]}
 {"text": "what is on my calendar on the 15th", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "on the 15th"}]}
-{"text": "Open my calendar", "intent": "app.open", "slots": [{"type": "app_name", "text": "calendar"}]}
 {"text": "What's my schedule like next Tuesday?", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "next Tuesday"}]}
 {"text": "hey anything on my calendar tonight", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "tonight"}]}
 {"text": "What time is my next meeting?", "intent": "calendar.query", "slots": []}
@@ -1491,7 +1470,6 @@
 {"text": "What am I doing on Sunday?", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "on Sunday"}]}
 {"text": "Any meetings tomorrow?", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "tomorrow"}]}
 {"text": "whats on my calendar", "intent": "calendar.query", "slots": []}
-{"text": "What's my day look like today?", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "today"}]}
 {"text": "How does my Monday look?", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "Monday"}]}
 {"text": "hey what do i have scheduled from 3 to 5 today", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "from 3 to 5 today"}]}
 {"text": "Is anything on my calendar for tonight?", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "tonight"}]}
@@ -1502,10 +1480,11 @@
 {"text": "so tell me my schedule", "intent": "calendar.query", "slots": []}
 {"text": "Do I have any events on Friday morning?", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "on Friday morning"}]}
 {"text": "Pull up my calendar for December", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "December"}]}
-{"text": "when is my next meeting with the team", "intent": "calendar.query", "slots": []}
+{"text": "when is my next meeting with the team", "intent": "calendar.query", "slots": [{"type": "event_title", "text": "meeting with the team"}]}
 {"text": "Show me today's calendar", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "today's"}]}
 {"text": "what meetings do i have on monday at 9", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "monday at 9"}]}
 {"text": "So, what's the schedule for this afternoon?", "intent": "calendar.query", "slots": [{"type": "datetime", "text": "this afternoon"}]}
+{"text": "Open my calendar", "intent": "app.open", "slots": [{"type": "app_name", "text": "calendar"}]}
 {"text": "Open WhatsApp", "intent": "app.open", "slots": [{"type": "app_name", "text": "whatsapp"}]}
 {"text": "Open spotify.", "intent": "app.open", "slots": [{"type": "app_name", "text": "spotify"}]}
 {"text": "launch the Uber app", "intent": "app.open", "slots": [{"type": "app_name", "text": "uber"}]}
@@ -1557,8 +1536,6 @@
 {"text": "open maps", "intent": "app.open", "slots": [{"type": "app_name", "text": "maps"}]}
 {"text": "open X", "intent": "app.open", "slots": [{"type": "app_name", "text": "x"}]}
 {"text": "open the Airbnb app please", "intent": "app.open", "slots": [{"type": "app_name", "text": "airbnb"}]}
-{"text": "can you please open Instagram por favor", "intent": "app.open", "slots": [{"type": "app_name", "text": "instagram"}]}
-{"text": "open the app de Uber gracias", "intent": "app.open", "slots": [{"type": "app_name", "text": "uber"}]}
 {"text": "Launch signal.", "intent": "app.open", "slots": [{"type": "app_name", "text": "signal"}]}
 {"text": "open the settings", "intent": "app.open", "slots": [{"type": "app_name", "text": "settings"}]}
 {"text": "i need to open my calendar", "intent": "app.open", "slots": [{"type": "app_name", "text": "calendar"}]}
@@ -1638,8 +1615,6 @@
 {"text": "Take a picture, please.", "intent": "camera.open", "slots": [{"type": "camera_mode", "text": "picture"}]}
 {"text": "Open camera app", "intent": "camera.open", "slots": []}
 {"text": "I'd like to take a photo", "intent": "camera.open", "slots": [{"type": "camera_mode", "text": "photo"}]}
-{"text": "take una foto of the cake", "intent": "camera.open", "slots": [{"type": "camera_mode", "text": "foto"}]}
-{"text": "Record un video of the concert.", "intent": "camera.open", "slots": [{"type": "camera_mode", "text": "video"}]}
 {"text": "open the cámara", "intent": "camera.open", "slots": []}
 {"text": "hey um open the camera", "intent": "camera.open", "slots": []}
 {"text": "open the front camera please", "intent": "camera.open", "slots": [{"type": "camera_mode", "text": "front"}]}
@@ -1703,7 +1678,6 @@
 {"text": "uh flashlight on", "intent": "device.flashlight", "slots": [{"type": "on_off", "text": "on"}]}
 {"text": "Torch on, please.", "intent": "device.flashlight", "slots": [{"type": "on_off", "text": "on"}]}
 {"text": "Enable torch.", "intent": "device.flashlight", "slots": [{"type": "on_off", "text": "enable"}]}
-{"text": "turn on the flashlight por favor", "intent": "device.flashlight", "slots": [{"type": "on_off", "text": "on"}]}
 {"text": "turn on the linterna please", "intent": "device.flashlight", "slots": [{"type": "on_off", "text": "on"}]}
 {"text": "i dropped my keys turn on the flashlight so i can find them", "intent": "device.flashlight", "slots": [{"type": "on_off", "text": "on"}]}
 {"text": "Hey could you turn the flashlight off now.", "intent": "device.flashlight", "slots": [{"type": "on_off", "text": "off"}]}
@@ -1778,7 +1752,6 @@
 {"text": "increase ringer volume", "intent": "device.volume", "slots": [{"type": "volume_stream", "text": "ringer"}]}
 {"text": "decrease the alarm volume", "intent": "device.volume", "slots": [{"type": "volume_stream", "text": "alarm"}]}
 {"text": "Make the ringer louder.", "intent": "device.volume", "slots": [{"type": "volume_stream", "text": "ringer"}]}
-{"text": "turn the volume up por favor", "intent": "device.volume", "slots": []}
 {"text": "set the volumen to 50 percent", "intent": "device.volume", "slots": [{"type": "level", "text": "50 percent"}]}
 {"text": "the volume is too low can you raise it", "intent": "device.volume", "slots": []}
 {"text": "Hey um turn it up a bit.", "intent": "device.volume", "slots": []}
@@ -1903,8 +1876,6 @@
 {"text": "Shut off do not disturb.", "intent": "device.dnd", "slots": [{"type": "on_off", "text": "off"}]}
 {"text": "switch off dnd", "intent": "device.dnd", "slots": [{"type": "on_off", "text": "off"}]}
 {"text": "Do Not Disturb until Monday", "intent": "device.dnd", "slots": [{"type": "datetime", "text": "monday"}]}
-{"text": "turn on do not disturb por una hora", "intent": "device.dnd", "slots": [{"type": "on_off", "text": "on"}, {"type": "duration", "text": "una hora"}]}
-{"text": "Turn on do not disturb hasta las 8.", "intent": "device.dnd", "slots": [{"type": "on_off", "text": "on"}, {"type": "datetime", "text": "las 8"}]}
 {"text": "i need some quiet turn on do not disturb for three hours", "intent": "device.dnd", "slots": [{"type": "on_off", "text": "on"}, {"type": "duration", "text": "three hours"}]}
 {"text": "Do not disturb.", "intent": "device.dnd", "slots": []}
 {"text": "dnd", "intent": "device.dnd", "slots": []}
@@ -1922,7 +1893,6 @@
 {"text": "so like do not disturb for an hour", "intent": "device.dnd", "slots": [{"type": "duration", "text": "an hour"}]}
 {"text": "Um enable dnd for two hours.", "intent": "device.dnd", "slots": [{"type": "on_off", "text": "enable"}, {"type": "duration", "text": "two hours"}]}
 {"text": "hey dnd off", "intent": "device.dnd", "slots": [{"type": "on_off", "text": "off"}]}
-{"text": "do not disturb hasta las ocho", "intent": "device.dnd", "slots": [{"type": "datetime", "text": "las ocho"}]}
 {"text": "Brightness up.", "intent": "device.brightness", "slots": []}
 {"text": "brightness down", "intent": "device.brightness", "slots": []}
 {"text": "increase the brightness", "intent": "device.brightness", "slots": []}
@@ -1979,8 +1949,6 @@
 {"text": "darken the screen", "intent": "device.brightness", "slots": []}
 {"text": "i'm in the dark turn the screen brightness down", "intent": "device.brightness", "slots": []}
 {"text": "put the brightness at 90", "intent": "device.brightness", "slots": [{"type": "level", "text": "90"}]}
-{"text": "set brightness al 50%", "intent": "device.brightness", "slots": [{"type": "level", "text": "50%"}]}
-{"text": "dim the screen por favor", "intent": "device.brightness", "slots": []}
 {"text": "set the brillo to 50 percent", "intent": "device.brightness", "slots": [{"type": "level", "text": "50 percent"}]}
 {"text": "Turn the brightness down.", "intent": "device.brightness", "slots": []}
 {"text": "Brightness to 100 percent.", "intent": "device.brightness", "slots": [{"type": "level", "text": "100 percent"}]}
@@ -2056,7 +2024,6 @@
 {"text": "Turn on location services.", "intent": "device.panel", "slots": [{"type": "on_off", "text": "on"}, {"type": "setting", "text": "location services"}]}
 {"text": "turn off cellular data", "intent": "device.panel", "slots": [{"type": "on_off", "text": "off"}, {"type": "setting", "text": "cellular data"}]}
 {"text": "turn on battery saver mode", "intent": "device.panel", "slots": [{"type": "on_off", "text": "on"}, {"type": "setting", "text": "battery saver mode"}]}
-{"text": "turn on the wifi por favor", "intent": "device.panel", "slots": [{"type": "on_off", "text": "on"}, {"type": "setting", "text": "wifi"}]}
 {"text": "Like can you turn on bluetooth.", "intent": "device.panel", "slots": [{"type": "on_off", "text": "on"}, {"type": "setting", "text": "bluetooth"}]}
 {"text": "Turn on Wi-Fi.", "intent": "device.panel", "slots": [{"type": "on_off", "text": "on"}, {"type": "setting", "text": "wi-fi"}]}
 {"text": "turn on my mobile data please", "intent": "device.panel", "slots": [{"type": "on_off", "text": "on"}, {"type": "setting", "text": "mobile data"}]}
@@ -2125,7 +2092,6 @@
 {"text": "Check the battery level, please.", "intent": "device.battery", "slots": []}
 {"text": "how much battery have I got left", "intent": "device.battery", "slots": []}
 {"text": "whats my battery at", "intent": "device.battery", "slots": []}
-{"text": "tell me my battery level por favor", "intent": "device.battery", "slots": []}
 {"text": "how much batería do I have left", "intent": "device.battery", "slots": []}
 {"text": "Yo how much battery is left.", "intent": "device.battery", "slots": []}
 {"text": "do I have enough battery to get home", "intent": "device.battery", "slots": []}
@@ -2187,8 +2153,6 @@
 {"text": "hit next", "intent": "media.control", "slots": [{"type": "media_action", "text": "next"}]}
 {"text": "Hit skip.", "intent": "media.control", "slots": [{"type": "media_action", "text": "skip"}]}
 {"text": "Next song, please.", "intent": "media.control", "slots": [{"type": "media_action", "text": "next"}]}
-{"text": "pause the music por favor", "intent": "media.control", "slots": [{"type": "media_action", "text": "pause"}]}
-{"text": "skip this song por favor", "intent": "media.control", "slots": [{"type": "media_action", "text": "skip"}]}
 {"text": "Stop the music for a second.", "intent": "media.control", "slots": [{"type": "media_action", "text": "stop"}]}
 {"text": "stop music", "intent": "media.control", "slots": [{"type": "media_action", "text": "stop"}]}
 {"text": "stop the audio", "intent": "media.control", "slots": [{"type": "media_action", "text": "stop"}]}
@@ -2202,7 +2166,6 @@
 {"text": "uh resume the song", "intent": "media.control", "slots": [{"type": "media_action", "text": "resume"}]}
 {"text": "hey stop the music", "intent": "media.control", "slots": [{"type": "media_action", "text": "stop"}]}
 {"text": "skip it", "intent": "media.control", "slots": [{"type": "media_action", "text": "skip"}]}
-{"text": "stop the música", "intent": "media.control", "slots": [{"type": "media_action", "text": "stop"}]}
 {"text": "Play music.", "intent": "media.play", "slots": []}
 {"text": "play some music", "intent": "media.play", "slots": []}
 {"text": "play some jazz", "intent": "media.play", "slots": [{"type": "media_query", "text": "jazz"}]}
@@ -2258,8 +2221,6 @@
 {"text": "play the Stranger Things soundtrack", "intent": "media.play", "slots": [{"type": "media_query", "text": "stranger things soundtrack"}]}
 {"text": "Play Billie Eilish.", "intent": "media.play", "slots": [{"type": "media_query", "text": "billie eilish"}]}
 {"text": "Play something.", "intent": "media.play", "slots": []}
-{"text": "play some Shakira por favor", "intent": "media.play", "slots": [{"type": "media_query", "text": "shakira"}]}
-{"text": "Play despacito en spotify.", "intent": "media.play", "slots": [{"type": "media_query", "text": "despacito"}, {"type": "app_name", "text": "spotify"}]}
 {"text": "i feel like listening to some jazz", "intent": "media.play", "slots": [{"type": "media_query", "text": "jazz"}]}
 {"text": "can you put on some Fleetwood Mac", "intent": "media.play", "slots": [{"type": "media_query", "text": "fleetwood mac"}]}
 {"text": "can you play Rihanna on Spotify please", "intent": "media.play", "slots": [{"type": "media_query", "text": "rihanna"}, {"type": "app_name", "text": "spotify"}]}
@@ -2276,7 +2237,6 @@
 {"text": "play some salsa", "intent": "media.play", "slots": [{"type": "media_query", "text": "salsa"}]}
 {"text": "play my morning playlist", "intent": "media.play", "slots": [{"type": "media_query", "text": "morning playlist"}]}
 {"text": "Play the weeknd.", "intent": "media.play", "slots": [{"type": "media_query", "text": "the weeknd"}]}
-{"text": "play the new album de rosalía on spotify", "intent": "media.play", "slots": [{"type": "media_query", "text": "new album de rosalía"}, {"type": "app_name", "text": "spotify"}]}
 {"text": "what time is it", "intent": "info.time", "slots": []}
 {"text": "time", "intent": "info.time", "slots": []}
 {"text": "what's the time", "intent": "info.time", "slots": []}
@@ -2337,8 +2297,6 @@
 {"text": "what time is it in amsterdam", "intent": "info.time", "slots": [{"type": "place", "text": "amsterdam"}]}
 {"text": "hey whats the time", "intent": "info.time", "slots": []}
 {"text": "what time is it in LA", "intent": "info.time", "slots": [{"type": "place", "text": "la"}]}
-{"text": "What time is it en barcelona?", "intent": "info.time", "slots": [{"type": "place", "text": "barcelona"}]}
-{"text": "what time is it en lima", "intent": "info.time", "slots": [{"type": "place", "text": "lima"}]}
 {"text": "like what time is it in bogotá", "intent": "info.time", "slots": [{"type": "place", "text": "bogotá"}]}
 {"text": "uh what time is it in chicago", "intent": "info.time", "slots": [{"type": "place", "text": "chicago"}]}
 {"text": "What time is it in hawaii?", "intent": "info.time", "slots": [{"type": "place", "text": "hawaii"}]}
@@ -2347,7 +2305,6 @@
 {"text": "So what's the time in edinburgh", "intent": "info.time", "slots": [{"type": "place", "text": "edinburgh"}]}
 {"text": "time now", "intent": "info.time", "slots": []}
 {"text": "what is the time in taipei", "intent": "info.time", "slots": [{"type": "place", "text": "taipei"}]}
-{"text": "what time is it en Tokyo", "intent": "info.time", "slots": [{"type": "place", "text": "tokyo"}]}
 {"text": "What's the date today?", "intent": "info.date", "slots": []}
 {"text": "what is today's date", "intent": "info.date", "slots": [{"type": "datetime", "text": "today's"}]}
 {"text": "what day is it", "intent": "info.date", "slots": []}
@@ -2418,6 +2375,10 @@
 {"text": "what's the date on monday", "intent": "info.date", "slots": [{"type": "datetime", "text": "on monday"}]}
 {"text": "What day is father's day", "intent": "info.date", "slots": [{"type": "datetime", "text": "father's day"}]}
 {"text": "What day does the 2nd fall on?", "intent": "info.date", "slots": [{"type": "datetime", "text": "the 2nd"}]}
+{"text": "How many days until christmas?", "intent": "info.date", "slots": [{"type": "datetime", "text": "christmas"}]}
+{"text": "how many days until my birthday", "intent": "info.date", "slots": [{"type": "datetime", "text": "my birthday"}]}
+{"text": "how many weeks until summer", "intent": "info.date", "slots": [{"type": "datetime", "text": "summer"}]}
+{"text": "What's my day look like today?", "intent": "info.briefing", "slots": []}
 {"text": "What's 15% of 80?", "intent": "calc.evaluate", "slots": [{"type": "expression", "text": "15% of 80"}]}
 {"text": "what is 12 times 8", "intent": "calc.evaluate", "slots": [{"type": "expression", "text": "12 times 8"}]}
 {"text": "calculate 45 plus 38", "intent": "calc.evaluate", "slots": [{"type": "expression", "text": "45 plus 38"}]}
@@ -2481,7 +2442,6 @@
 {"text": "Subtract 19 from 100.", "intent": "calc.evaluate", "slots": [{"type": "expression", "text": "19 from 100"}]}
 {"text": "What's 30 percent of 90", "intent": "calc.evaluate", "slots": [{"type": "expression", "text": "30 percent of 90"}]}
 {"text": "Uh what's 13 times 4.", "intent": "calc.evaluate", "slots": [{"type": "expression", "text": "13 times 4"}]}
-{"text": "what's 8 por 9", "intent": "calc.evaluate", "slots": [{"type": "expression", "text": "8 por 9"}]}
 {"text": "What's 24 plus 36", "intent": "calc.evaluate", "slots": [{"type": "expression", "text": "24 plus 36"}]}
 {"text": "What's the square root of 400", "intent": "calc.evaluate", "slots": [{"type": "expression", "text": "the square root of 400"}]}
 {"text": "calculate twelve times cuatro", "intent": "calc.evaluate", "slots": [{"type": "expression", "text": "twelve times cuatro"}]}
@@ -2548,6 +2508,9 @@
 {"text": "how many centimeters is 4 inches", "intent": "convert.units", "slots": [{"type": "unit_to", "text": "centimeters"}, {"type": "quantity", "text": "4"}, {"type": "unit_from", "text": "inches"}]}
 {"text": "convert 90 degrees fahrenheit to degrees celsius", "intent": "convert.units", "slots": [{"type": "quantity", "text": "90"}, {"type": "unit_from", "text": "degrees fahrenheit"}, {"type": "unit_to", "text": "degrees celsius"}]}
 {"text": "convert 5 kilómetros to miles", "intent": "convert.units", "slots": [{"type": "quantity", "text": "5"}, {"type": "unit_from", "text": "kilómetros"}, {"type": "unit_to", "text": "miles"}]}
+{"text": "what's twenty euros in dollars", "intent": "convert.units", "slots": [{"type": "quantity", "text": "twenty"}, {"type": "unit_from", "text": "euros"}, {"type": "unit_to", "text": "dollars"}]}
+{"text": "convert 50 dollars to pounds", "intent": "convert.units", "slots": [{"type": "quantity", "text": "50"}, {"type": "unit_from", "text": "dollars"}, {"type": "unit_to", "text": "pounds"}]}
+{"text": "what's the exchange rate for the yen", "intent": "convert.units", "slots": [{"type": "unit_from", "text": "yen"}]}
 {"text": "search for cheap flights to Rome", "intent": "web.search", "slots": [{"type": "search_query", "text": "cheap flights to rome"}]}
 {"text": "google best pizza recipe", "intent": "web.search", "slots": [{"type": "search_query", "text": "best pizza recipe"}]}
 {"text": "Look up how to tie a tie", "intent": "web.search", "slots": [{"type": "search_query", "text": "how to tie a tie"}]}
@@ -2617,6 +2580,152 @@
 {"text": "okay so I've been trying to figure out why my laptop keeps shutting down randomly even when the battery is full and it's not hot so can you search for why does my laptop shut down by itself when the battery is fully charged", "intent": "web.search", "slots": [{"type": "search_query", "text": "why does my laptop shut down by itself when the battery is fully charged"}]}
 {"text": "I'm planning a trip to portugal in the spring with my kids and I don't really know where to start so please look up family friendly things to do in lisbon and porto in april", "intent": "web.search", "slots": [{"type": "search_query", "text": "family friendly things to do in lisbon and porto in april"}]}
 {"text": "look up the best tortilla de patatas recipe", "intent": "web.search", "slots": [{"type": "search_query", "text": "best tortilla de patatas recipe"}]}
+{"text": "What is the best alarm clock to buy?", "intent": "web.search", "slots": [{"type": "search_query", "text": "What is the best alarm clock to buy"}]}
+{"text": "why do alarm clocks make me so anxious", "intent": "web.search", "slots": [{"type": "search_query", "text": "why do alarm clocks make me so anxious"}]}
+{"text": "how long should I boil an egg for", "intent": "web.search", "slots": [{"type": "search_query", "text": "how long should I boil an egg for"}]}
+{"text": "what's a good song to wake up to", "intent": "web.search", "slots": [{"type": "search_query", "text": "what's a good song to wake up to"}]}
+{"text": "Why do phones get hot?", "intent": "web.search", "slots": [{"type": "search_query", "text": "Why do phones get hot"}]}
+{"text": "How do you play the piano?", "intent": "web.search", "slots": [{"type": "search_query", "text": "How do you play the piano"}]}
+{"text": "why is the sky blue", "intent": "web.search", "slots": [{"type": "search_query", "text": "why is the sky blue"}]}
+{"text": "why is the ocean salty", "intent": "web.search", "slots": [{"type": "search_query", "text": "why is the ocean salty"}]}
+{"text": "Why are there seven days in a week?", "intent": "web.search", "slots": [{"type": "search_query", "text": "Why are there seven days in a week"}]}
+{"text": "why do we have leap years", "intent": "web.search", "slots": [{"type": "search_query", "text": "why do we have leap years"}]}
+{"text": "how do i fix my broken phone screen", "intent": "web.search", "slots": [{"type": "search_query", "text": "how do i fix my broken phone screen"}]}
+{"text": "how do i reset my router", "intent": "web.search", "slots": [{"type": "search_query", "text": "how do i reset my router"}]}
+{"text": "How do i turn on my tv?", "intent": "web.search", "slots": [{"type": "search_query", "text": "How do i turn on my tv"}]}
+{"text": "how do i use a microwave", "intent": "web.search", "slots": [{"type": "search_query", "text": "how do i use a microwave"}]}
+{"text": "how do i set up a smart tv", "intent": "web.search", "slots": [{"type": "search_query", "text": "how do i set up a smart tv"}]}
+{"text": "how do I change a tire", "intent": "web.search", "slots": [{"type": "search_query", "text": "how do I change a tire"}]}
+{"text": "How do i program my thermostat?", "intent": "web.search", "slots": [{"type": "search_query", "text": "How do i program my thermostat"}]}
+{"text": "how do i connect my printer to the wifi", "intent": "web.search", "slots": [{"type": "search_query", "text": "how do i connect my printer to the wifi"}]}
+{"text": "how do you boil an egg", "intent": "web.search", "slots": [{"type": "search_query", "text": "how do you boil an egg"}]}
+{"text": "how do I tie a tie", "intent": "web.search", "slots": [{"type": "search_query", "text": "how do I tie a tie"}]}
+{"text": "How do i cook rice?", "intent": "web.search", "slots": [{"type": "search_query", "text": "How do i cook rice"}]}
+{"text": "how do i make pancakes", "intent": "web.search", "slots": [{"type": "search_query", "text": "how do i make pancakes"}]}
+{"text": "give me a recipe for lasagna", "intent": "web.search", "slots": [{"type": "search_query", "text": "recipe for lasagna"}]}
+{"text": "What should i cook for dinner?", "intent": "web.search", "slots": [{"type": "search_query", "text": "What should i cook for dinner"}]}
+{"text": "what's the best phone", "intent": "web.search", "slots": [{"type": "search_query", "text": "what's the best phone"}]}
+{"text": "which is better android or iphone", "intent": "web.search", "slots": [{"type": "search_query", "text": "which is better android or iphone"}]}
+{"text": "Which phone should i buy?", "intent": "web.search", "slots": [{"type": "search_query", "text": "Which phone should i buy"}]}
+{"text": "what's the best pizza topping", "intent": "web.search", "slots": [{"type": "search_query", "text": "what's the best pizza topping"}]}
+{"text": "what's the price of gold", "intent": "web.search", "slots": [{"type": "search_query", "text": "what's the price of gold"}]}
+{"text": "How much does a plane ticket cost?", "intent": "web.search", "slots": [{"type": "search_query", "text": "How much does a plane ticket cost"}]}
+{"text": "how much is a tesla", "intent": "web.search", "slots": [{"type": "search_query", "text": "how much is a tesla"}]}
+{"text": "how long does it take to fly to australia", "intent": "web.search", "slots": [{"type": "search_query", "text": "how long does it take to fly to australia"}]}
+{"text": "how do you spell necessary", "intent": "web.search", "slots": [{"type": "search_query", "text": "how do you spell necessary"}]}
+{"text": "what's another word for happy", "intent": "web.search", "slots": [{"type": "search_query", "text": "what's another word for happy"}]}
+{"text": "What rhymes with orange?", "intent": "web.search", "slots": [{"type": "search_query", "text": "What rhymes with orange"}]}
+{"text": "uh how do i boil an egg", "intent": "web.search", "slots": [{"type": "search_query", "text": "how do i boil an egg"}]}
+{"text": "Um how do i cook pasta.", "intent": "web.search", "slots": [{"type": "search_query", "text": "how do i cook pasta"}]}
+{"text": "uh how do i fix my wifi router", "intent": "web.search", "slots": [{"type": "search_query", "text": "how do i fix my wifi router"}]}
+{"text": "what's the history of alarm clocks", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "alarm clocks"}]}
+{"text": "who invented the stopwatch", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "stopwatch"}]}
+{"text": "how does a kitchen timer work", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "kitchen timer"}]}
+{"text": "who invented the alarm clock", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "alarm clock"}]}
+{"text": "when was the alarm clock invented", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "alarm clock"}]}
+{"text": "How do alarm clocks work?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "alarm clocks"}]}
+{"text": "Who invented the telephone?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "telephone"}]}
+{"text": "when was the first phone call made", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "first phone call"}]}
+{"text": "what was the first mobile phone", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "first mobile phone"}]}
+{"text": "Who invented the smartphone?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "smartphone"}]}
+{"text": "history of the cell phone", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "cell phone"}]}
+{"text": "how does a phone signal work", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "phone signal"}]}
+{"text": "how many people own a smartphone in the world", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "smartphone"}]}
+{"text": "who invented the radio", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "radio"}]}
+{"text": "Who wrote the song bohemian rhapsody?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "bohemian rhapsody"}]}
+{"text": "who sang yesterday", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "yesterday"}]}
+{"text": "what year did the beatles break up", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "the beatles"}]}
+{"text": "How many members are in blackpink?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "blackpink"}]}
+{"text": "what is jazz", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "jazz"}]}
+{"text": "what's the difference between jazz and blues", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "jazz and blues"}]}
+{"text": "who invented the guitar", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "guitar"}]}
+{"text": "what is the longest song ever recorded", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "longest song ever recorded"}]}
+{"text": "what's the capital of france", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "france"}]}
+{"text": "what is the capital of australia", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "australia"}]}
+{"text": "How tall is the Eiffel tower?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Eiffel tower"}]}
+{"text": "How tall is mount everest?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "mount everest"}]}
+{"text": "how far away is the moon", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "moon"}]}
+{"text": "how far is the sun from the earth", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "sun"}]}
+{"text": "How big is the pacific ocean?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "pacific ocean"}]}
+{"text": "how deep is the ocean", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "ocean"}]}
+{"text": "what is the population of india", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "india"}]}
+{"text": "How many countries are in africa?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "africa"}]}
+{"text": "how many people live in tokyo", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "tokyo"}]}
+{"text": "what's the biggest country in the world", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "biggest country in the world"}]}
+{"text": "what's the longest river in the world", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "longest river in the world"}]}
+{"text": "who was the first person on the moon", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "first person on the moon"}]}
+{"text": "Who is the president of brazil?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "brazil"}]}
+{"text": "who is the prime minister of canada", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "canada"}]}
+{"text": "who won the world cup in 2010", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "world cup in 2010"}]}
+{"text": "Who won the game last night?", "intent": "knowledge.query", "slots": []}
+{"text": "what was the score of the lakers game", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "lakers"}]}
+{"text": "what's the score of the match", "intent": "knowledge.query", "slots": []}
+{"text": "when is the next world cup", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "world cup"}]}
+{"text": "How did real madrid do yesterday?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "real madrid"}]}
+{"text": "who won the super bowl", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "super bowl"}]}
+{"text": "what's in the news today", "intent": "knowledge.query", "slots": []}
+{"text": "what's the latest news", "intent": "knowledge.query", "slots": []}
+{"text": "give me the headlines", "intent": "knowledge.query", "slots": []}
+{"text": "what's happening in the world", "intent": "knowledge.query", "slots": []}
+{"text": "How does the weather forecast work?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "weather forecast"}]}
+{"text": "What causes rain?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "rain"}]}
+{"text": "how are clouds formed", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "clouds"}]}
+{"text": "how do hurricanes form", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "hurricanes"}]}
+{"text": "What is the speed of light?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "speed of light"}]}
+{"text": "what is photosynthesis", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "photosynthesis"}]}
+{"text": "what is gravity", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "gravity"}]}
+{"text": "How does a battery work?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "battery"}]}
+{"text": "who discovered electricity", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "electricity"}]}
+{"text": "what's the history of the stopwatch", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "stopwatch"}]}
+{"text": "who invented the calendar", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "calendar"}]}
+{"text": "how many days are in a year", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "year"}]}
+{"text": "What is a timer in computer science?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "timer in computer science"}]}
+{"text": "what's the meaning of life", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "life"}]}
+{"text": "is there life on mars", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "life on mars"}]}
+{"text": "do aliens exist", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "aliens"}]}
+{"text": "who is taylor swift", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "taylor swift"}]}
+{"text": "who is elon musk", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "elon musk"}]}
+{"text": "When was google founded?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "google"}]}
+{"text": "what is bitcoin", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "bitcoin"}]}
+{"text": "what is the stock price of apple", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "apple"}]}
+{"text": "how's the stock market", "intent": "knowledge.query", "slots": []}
+{"text": "How long do cats live?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "cats"}]}
+{"text": "how many legs does a spider have", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "spider"}]}
+{"text": "what do pandas eat", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "pandas"}]}
+{"text": "what's the biggest animal", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "biggest animal"}]}
+{"text": "What is the tallest building in the world?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "tallest building in the world"}]}
+{"text": "what is the meaning of the word serendipity", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "serendipity"}]}
+{"text": "what is a haiku", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "haiku"}]}
+{"text": "um what's the capital of spain", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "spain"}]}
+{"text": "Uh who invented the telephone.", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "telephone"}]}
+{"text": "so how tall is the eiffel tower", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "eiffel tower"}]}
+{"text": "like what's the history of music", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "music"}]}
+{"text": "whos the president of the united states", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "united states"}]}
+{"text": "Who is the richest person in the world?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "richest person in the world"}]}
+{"text": "Weather balloon history.", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "Weather balloon"}]}
+{"text": "the history of maps", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "maps"}]}
+{"text": "How are babies made?", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "babies"}]}
+{"text": "um who wrote hamlet", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "hamlet"}]}
+{"text": "uh what's the capital of italy", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "italy"}]}
+{"text": "so how far is the moon", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "moon"}]}
+{"text": "Hey how tall is the empire state building.", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "empire state building"}]}
+{"text": "like how many people live in china", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "china"}]}
+{"text": "well what's the meaning of life", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "life"}]}
+{"text": "So who invented the phone.", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "phone"}]}
+{"text": "um who won the football game last night", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "football"}]}
+{"text": "eh what's the history of the telephone", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "telephone"}]}
+{"text": "so what's the biggest planet", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "biggest planet"}]}
+{"text": "uh who is the king of england", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "england"}]}
+{"text": "um what is the history of the mobile phone", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "mobile phone"}]}
+{"text": "my daughter has a school project about the roman empire and she wants to know why it fell and who the last emperor was and whether it really collapsed overnight or slowly over centuries so can you explain it to us", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "roman empire"}]}
+{"text": "oh how do alarms work in a submarine", "intent": "knowledge.query", "slots": [{"type": "search_query", "text": "alarms"}]}
+{"text": "translate hello into french", "intent": "translate.text", "slots": [{"type": "search_query", "text": "hello"}, {"type": "language", "text": "french"}]}
+{"text": "how do you say thank you in japanese", "intent": "translate.text", "slots": [{"type": "search_query", "text": "thank you"}, {"type": "language", "text": "japanese"}]}
+{"text": "Translate this sentence to german.", "intent": "translate.text", "slots": [{"type": "language", "text": "german"}]}
+{"text": "how do you say good morning in italian", "intent": "translate.text", "slots": [{"type": "search_query", "text": "good morning"}, {"type": "language", "text": "italian"}]}
+{"text": "hey translate good night into spanish", "intent": "translate.text", "slots": [{"type": "search_query", "text": "good night"}, {"type": "language", "text": "spanish"}]}
+{"text": "translate into french the whole sentence I would like a table for four people at eight o'clock on friday near the window if possible and please make sure it is a quiet area away from the kitchen", "intent": "translate.text", "slots": [{"type": "language", "text": "french"}, {"type": "search_query", "text": "I would like a table for four people at eight o'clock on friday near the window if possible and please make sure it is a quiet area away from the kitchen"}]}
+{"text": "hey cardo what does gracias mean in english", "intent": "translate.text", "slots": [{"type": "search_query", "text": "gracias"}, {"type": "language", "text": "english"}]}
 {"text": "What's the weather like in Madrid tomorrow?", "intent": "weather.query", "slots": [{"type": "place", "text": "madrid"}, {"type": "datetime", "text": "tomorrow"}]}
 {"text": "Will it rain today.", "intent": "weather.query", "slots": [{"type": "datetime", "text": "today"}]}
 {"text": "Is it going to rain this weekend?", "intent": "weather.query", "slots": [{"type": "datetime", "text": "this weekend"}]}
@@ -2678,7 +2787,6 @@
 {"text": "Uh is it going to be windy tomorrow", "intent": "weather.query", "slots": [{"type": "datetime", "text": "tomorrow"}]}
 {"text": "Weather in cape town.", "intent": "weather.query", "slots": [{"type": "place", "text": "cape town"}]}
 {"text": "So what will the weather be in vancouver on friday?", "intent": "weather.query", "slots": [{"type": "place", "text": "vancouver"}, {"type": "datetime", "text": "on friday"}]}
-{"text": "What's the weather en sevilla.", "intent": "weather.query", "slots": [{"type": "place", "text": "sevilla"}]}
 {"text": "is it hot outside", "intent": "weather.query", "slots": []}
 {"text": "what's the temperature in miami now", "intent": "weather.query", "slots": [{"type": "place", "text": "miami"}, {"type": "datetime", "text": "now"}]}
 {"text": "what's the weather like in lagos tomorrow", "intent": "weather.query", "slots": [{"type": "place", "text": "lagos"}, {"type": "datetime", "text": "tomorrow"}]}
@@ -2816,7 +2924,6 @@
 {"text": "Take me to the city centre", "intent": "maps.directions", "slots": [{"type": "destination", "text": "city centre"}]}
 {"text": "like what's the way to the library", "intent": "maps.directions", "slots": [{"type": "destination", "text": "library"}]}
 {"text": "navigate to la plaza mayor by bus", "intent": "maps.directions", "slots": [{"type": "destination", "text": "plaza mayor"}, {"type": "travel_mode", "text": "bus"}]}
-{"text": "how do I get to el aeropuerto by car", "intent": "maps.directions", "slots": [{"type": "destination", "text": "aeropuerto"}, {"type": "travel_mode", "text": "car"}]}
 {"text": "Help", "intent": "cardo.help", "slots": []}
 {"text": "What can you do?", "intent": "cardo.help", "slots": []}
 {"text": "what can you do for me", "intent": "cardo.help", "slots": []}
@@ -3210,8 +3317,6 @@
 {"text": "good morning how are you", "intent": "chitchat.greeting", "slots": []}
 {"text": "Yo whats up.", "intent": "chitchat.greeting", "slots": []}
 {"text": "ey hi", "intent": "chitchat.greeting", "slots": []}
-{"text": "hola how are you", "intent": "chitchat.greeting", "slots": []}
-{"text": "Hola cardo how are you.", "intent": "chitchat.greeting", "slots": []}
 {"text": "Thanks", "intent": "chitchat.thanks", "slots": []}
 {"text": "Thank you.", "intent": "chitchat.thanks", "slots": []}
 {"text": "Thanks a lot!", "intent": "chitchat.thanks", "slots": []}
@@ -3274,7 +3379,6 @@
 {"text": "thanks a ton", "intent": "chitchat.thanks", "slots": []}
 {"text": "Thank u.", "intent": "chitchat.thanks", "slots": []}
 {"text": "thanks amigo", "intent": "chitchat.thanks", "slots": []}
-{"text": "thanks a lot cardo muchas gracias", "intent": "chitchat.thanks", "slots": []}
 {"text": "Who are you?", "intent": "chitchat.identity", "slots": []}
 {"text": "who are you exactly", "intent": "chitchat.identity", "slots": []}
 {"text": "who is this", "intent": "chitchat.identity", "slots": []}
@@ -3348,103 +3452,18 @@
 {"text": "Who trained you?", "intent": "chitchat.identity", "slots": []}
 {"text": "who came up with you", "intent": "chitchat.identity", "slots": []}
 {"text": "who's talking", "intent": "chitchat.identity", "slots": []}
-{"text": "what's the history of alarm clocks", "intent": "out_of_scope", "slots": []}
-{"text": "who invented the stopwatch", "intent": "out_of_scope", "slots": []}
-{"text": "how does a kitchen timer work", "intent": "out_of_scope", "slots": []}
-{"text": "What is the best alarm clock to buy?", "intent": "out_of_scope", "slots": []}
-{"text": "why do alarm clocks make me so anxious", "intent": "out_of_scope", "slots": []}
-{"text": "how long should I boil an egg for", "intent": "out_of_scope", "slots": []}
-{"text": "Tell me a joke about alarm clocks.", "intent": "out_of_scope", "slots": []}
-{"text": "what's a good song to wake up to", "intent": "out_of_scope", "slots": []}
-{"text": "who invented the alarm clock", "intent": "out_of_scope", "slots": []}
-{"text": "when was the alarm clock invented", "intent": "out_of_scope", "slots": []}
-{"text": "How do alarm clocks work?", "intent": "out_of_scope", "slots": []}
-{"text": "Who invented the telephone?", "intent": "out_of_scope", "slots": []}
-{"text": "when was the first phone call made", "intent": "out_of_scope", "slots": []}
-{"text": "what was the first mobile phone", "intent": "out_of_scope", "slots": []}
-{"text": "Who invented the smartphone?", "intent": "out_of_scope", "slots": []}
-{"text": "history of the cell phone", "intent": "out_of_scope", "slots": []}
-{"text": "how does a phone signal work", "intent": "out_of_scope", "slots": []}
-{"text": "Why do phones get hot?", "intent": "out_of_scope", "slots": []}
-{"text": "how many people own a smartphone in the world", "intent": "out_of_scope", "slots": []}
-{"text": "who invented the radio", "intent": "out_of_scope", "slots": []}
-{"text": "Who wrote the song bohemian rhapsody?", "intent": "out_of_scope", "slots": []}
-{"text": "who sang yesterday", "intent": "out_of_scope", "slots": []}
-{"text": "what year did the beatles break up", "intent": "out_of_scope", "slots": []}
-{"text": "How many members are in blackpink?", "intent": "out_of_scope", "slots": []}
-{"text": "what is jazz", "intent": "out_of_scope", "slots": []}
-{"text": "what's the difference between jazz and blues", "intent": "out_of_scope", "slots": []}
-{"text": "who invented the guitar", "intent": "out_of_scope", "slots": []}
-{"text": "How do you play the piano?", "intent": "out_of_scope", "slots": []}
-{"text": "what is the longest song ever recorded", "intent": "out_of_scope", "slots": []}
-{"text": "what's the capital of france", "intent": "out_of_scope", "slots": []}
-{"text": "what is the capital of australia", "intent": "out_of_scope", "slots": []}
-{"text": "How tall is the Eiffel tower?", "intent": "out_of_scope", "slots": []}
-{"text": "How tall is mount everest?", "intent": "out_of_scope", "slots": []}
-{"text": "how far away is the moon", "intent": "out_of_scope", "slots": []}
-{"text": "how far is the sun from the earth", "intent": "out_of_scope", "slots": []}
-{"text": "How big is the pacific ocean?", "intent": "out_of_scope", "slots": []}
-{"text": "how deep is the ocean", "intent": "out_of_scope", "slots": []}
-{"text": "what is the population of india", "intent": "out_of_scope", "slots": []}
-{"text": "How many countries are in africa?", "intent": "out_of_scope", "slots": []}
-{"text": "how many people live in tokyo", "intent": "out_of_scope", "slots": []}
-{"text": "what's the biggest country in the world", "intent": "out_of_scope", "slots": []}
-{"text": "what's the longest river in the world", "intent": "out_of_scope", "slots": []}
-{"text": "who was the first person on the moon", "intent": "out_of_scope", "slots": []}
-{"text": "Who is the president of brazil?", "intent": "out_of_scope", "slots": []}
-{"text": "who is the prime minister of canada", "intent": "out_of_scope", "slots": []}
-{"text": "who won the world cup in 2010", "intent": "out_of_scope", "slots": []}
-{"text": "Who won the game last night?", "intent": "out_of_scope", "slots": []}
-{"text": "what was the score of the lakers game", "intent": "out_of_scope", "slots": []}
-{"text": "what's the score of the match", "intent": "out_of_scope", "slots": []}
-{"text": "when is the next world cup", "intent": "out_of_scope", "slots": []}
-{"text": "How did real madrid do yesterday?", "intent": "out_of_scope", "slots": []}
-{"text": "who won the super bowl", "intent": "out_of_scope", "slots": []}
-{"text": "what's in the news today", "intent": "out_of_scope", "slots": []}
-{"text": "what's the latest news", "intent": "out_of_scope", "slots": []}
-{"text": "give me the headlines", "intent": "out_of_scope", "slots": []}
-{"text": "what's happening in the world", "intent": "out_of_scope", "slots": []}
-{"text": "How does the weather forecast work?", "intent": "out_of_scope", "slots": []}
-{"text": "why is the sky blue", "intent": "out_of_scope", "slots": []}
-{"text": "why is the ocean salty", "intent": "out_of_scope", "slots": []}
-{"text": "What causes rain?", "intent": "out_of_scope", "slots": []}
-{"text": "how are clouds formed", "intent": "out_of_scope", "slots": []}
-{"text": "how do hurricanes form", "intent": "out_of_scope", "slots": []}
-{"text": "What is the speed of light?", "intent": "out_of_scope", "slots": []}
-{"text": "what is photosynthesis", "intent": "out_of_scope", "slots": []}
-{"text": "what is gravity", "intent": "out_of_scope", "slots": []}
-{"text": "How does a battery work?", "intent": "out_of_scope", "slots": []}
-{"text": "who discovered electricity", "intent": "out_of_scope", "slots": []}
-{"text": "what's the history of the stopwatch", "intent": "out_of_scope", "slots": []}
-{"text": "who invented the calendar", "intent": "out_of_scope", "slots": []}
-{"text": "Why are there seven days in a week?", "intent": "out_of_scope", "slots": []}
-{"text": "why do we have leap years", "intent": "out_of_scope", "slots": []}
-{"text": "how many days are in a year", "intent": "out_of_scope", "slots": []}
-{"text": "How many days until christmas?", "intent": "out_of_scope", "slots": []}
-{"text": "how many days until my birthday", "intent": "out_of_scope", "slots": []}
-{"text": "how many weeks until summer", "intent": "out_of_scope", "slots": []}
-{"text": "What is a timer in computer science?", "intent": "out_of_scope", "slots": []}
-{"text": "how do i fix my broken phone screen", "intent": "out_of_scope", "slots": []}
-{"text": "how do i reset my router", "intent": "out_of_scope", "slots": []}
-{"text": "How do i turn on my tv?", "intent": "out_of_scope", "slots": []}
-{"text": "how do i use a microwave", "intent": "out_of_scope", "slots": []}
-{"text": "how do i set up a smart tv", "intent": "out_of_scope", "slots": []}
-{"text": "how do I change a tire", "intent": "out_of_scope", "slots": []}
-{"text": "How do i program my thermostat?", "intent": "out_of_scope", "slots": []}
-{"text": "how do i connect my printer to the wifi", "intent": "out_of_scope", "slots": []}
-{"text": "how do you boil an egg", "intent": "out_of_scope", "slots": []}
-{"text": "how do I tie a tie", "intent": "out_of_scope", "slots": []}
-{"text": "How do i cook rice?", "intent": "out_of_scope", "slots": []}
-{"text": "how do i make pancakes", "intent": "out_of_scope", "slots": []}
-{"text": "give me a recipe for lasagna", "intent": "out_of_scope", "slots": []}
-{"text": "What should i cook for dinner?", "intent": "out_of_scope", "slots": []}
-{"text": "translate hello into french", "intent": "out_of_scope", "slots": []}
-{"text": "how do you say thank you in japanese", "intent": "out_of_scope", "slots": []}
-{"text": "Translate this sentence to german.", "intent": "out_of_scope", "slots": []}
-{"text": "how do you say good morning in italian", "intent": "out_of_scope", "slots": []}
-{"text": "what's twenty euros in dollars", "intent": "out_of_scope", "slots": []}
-{"text": "convert 50 dollars to pounds", "intent": "out_of_scope", "slots": []}
-{"text": "what's the exchange rate for the yen", "intent": "out_of_scope", "slots": []}
+{"text": "Tell me a joke about alarm clocks.", "intent": "chitchat.joke", "slots": []}
+{"text": "Tell me a joke.", "intent": "chitchat.joke", "slots": []}
+{"text": "tell me something funny", "intent": "chitchat.joke", "slots": []}
+{"text": "make me laugh", "intent": "chitchat.joke", "slots": []}
+{"text": "Say something funny.", "intent": "chitchat.joke", "slots": []}
+{"text": "hey tell me a joke", "intent": "chitchat.joke", "slots": []}
+{"text": "Um tell me a joke.", "intent": "chitchat.joke", "slots": []}
+{"text": "Jokes.", "intent": "chitchat.joke", "slots": []}
+{"text": "oh tell me a funny joke", "intent": "chitchat.joke", "slots": []}
+{"text": "flip a coin", "intent": "chitchat.random", "slots": []}
+{"text": "roll a dice", "intent": "chitchat.random", "slots": []}
+{"text": "Pick a number between one and ten.", "intent": "chitchat.random", "slots": []}
 {"text": "Turn on the living room lights.", "intent": "out_of_scope", "slots": []}
 {"text": "turn off the tv", "intent": "out_of_scope", "slots": []}
 {"text": "set the thermostat to 21 degrees", "intent": "out_of_scope", "slots": []}
@@ -3467,8 +3486,6 @@
 {"text": "tweet that i'm hungry", "intent": "out_of_scope", "slots": []}
 {"text": "post a photo on facebook", "intent": "out_of_scope", "slots": []}
 {"text": "update my facebook status", "intent": "out_of_scope", "slots": []}
-{"text": "Make a facetime call to mom.", "intent": "out_of_scope", "slots": []}
-{"text": "start a video call with ana", "intent": "out_of_scope", "slots": []}
 {"text": "take a screenshot", "intent": "out_of_scope", "slots": []}
 {"text": "Turn on auto rotate.", "intent": "out_of_scope", "slots": []}
 {"text": "turn on auto brightness", "intent": "out_of_scope", "slots": []}
@@ -3477,10 +3494,6 @@
 {"text": "uninstall instagram", "intent": "out_of_scope", "slots": []}
 {"text": "update my phone", "intent": "out_of_scope", "slots": []}
 {"text": "Back up my photos.", "intent": "out_of_scope", "slots": []}
-{"text": "Tell me a joke.", "intent": "out_of_scope", "slots": []}
-{"text": "tell me something funny", "intent": "out_of_scope", "slots": []}
-{"text": "make me laugh", "intent": "out_of_scope", "slots": []}
-{"text": "Say something funny.", "intent": "out_of_scope", "slots": []}
 {"text": "tell me a story", "intent": "out_of_scope", "slots": []}
 {"text": "sing me a song", "intent": "out_of_scope", "slots": []}
 {"text": "Sing happy birthday.", "intent": "out_of_scope", "slots": []}
@@ -3497,16 +3510,9 @@
 {"text": "do you sleep", "intent": "out_of_scope", "slots": []}
 {"text": "Do you have feelings?", "intent": "out_of_scope", "slots": []}
 {"text": "what do you think of the iphone", "intent": "out_of_scope", "slots": []}
-{"text": "what's the best phone", "intent": "out_of_scope", "slots": []}
-{"text": "which is better android or iphone", "intent": "out_of_scope", "slots": []}
-{"text": "Which phone should i buy?", "intent": "out_of_scope", "slots": []}
-{"text": "what's the best pizza topping", "intent": "out_of_scope", "slots": []}
 {"text": "is pineapple on pizza good", "intent": "out_of_scope", "slots": []}
 {"text": "should i quit my job", "intent": "out_of_scope", "slots": []}
 {"text": "Should i text my ex?", "intent": "out_of_scope", "slots": []}
-{"text": "what's the meaning of life", "intent": "out_of_scope", "slots": []}
-{"text": "is there life on mars", "intent": "out_of_scope", "slots": []}
-{"text": "do aliens exist", "intent": "out_of_scope", "slots": []}
 {"text": "I love you", "intent": "out_of_scope", "slots": []}
 {"text": "I love you cardo.", "intent": "out_of_scope", "slots": []}
 {"text": "you're awesome", "intent": "out_of_scope", "slots": []}
@@ -3518,79 +3524,23 @@
 {"text": "i'm tired", "intent": "out_of_scope", "slots": []}
 {"text": "i can't sleep", "intent": "out_of_scope", "slots": []}
 {"text": "what's the point", "intent": "out_of_scope", "slots": []}
-{"text": "flip a coin", "intent": "out_of_scope", "slots": []}
-{"text": "roll a dice", "intent": "out_of_scope", "slots": []}
-{"text": "Pick a number between one and ten.", "intent": "out_of_scope", "slots": []}
-{"text": "who is taylor swift", "intent": "out_of_scope", "slots": []}
-{"text": "who is elon musk", "intent": "out_of_scope", "slots": []}
-{"text": "When was google founded?", "intent": "out_of_scope", "slots": []}
-{"text": "what is bitcoin", "intent": "out_of_scope", "slots": []}
-{"text": "what is the stock price of apple", "intent": "out_of_scope", "slots": []}
-{"text": "how's the stock market", "intent": "out_of_scope", "slots": []}
-{"text": "what's the price of gold", "intent": "out_of_scope", "slots": []}
-{"text": "How much does a plane ticket cost?", "intent": "out_of_scope", "slots": []}
-{"text": "how much is a tesla", "intent": "out_of_scope", "slots": []}
-{"text": "how long does it take to fly to australia", "intent": "out_of_scope", "slots": []}
-{"text": "How long do cats live?", "intent": "out_of_scope", "slots": []}
-{"text": "how many legs does a spider have", "intent": "out_of_scope", "slots": []}
-{"text": "what do pandas eat", "intent": "out_of_scope", "slots": []}
-{"text": "what's the biggest animal", "intent": "out_of_scope", "slots": []}
-{"text": "What is the tallest building in the world?", "intent": "out_of_scope", "slots": []}
-{"text": "what is the meaning of the word serendipity", "intent": "out_of_scope", "slots": []}
-{"text": "how do you spell necessary", "intent": "out_of_scope", "slots": []}
-{"text": "what's another word for happy", "intent": "out_of_scope", "slots": []}
-{"text": "What rhymes with orange?", "intent": "out_of_scope", "slots": []}
-{"text": "what is a haiku", "intent": "out_of_scope", "slots": []}
 {"text": "write me a poem", "intent": "out_of_scope", "slots": []}
 {"text": "Write an essay about dogs.", "intent": "out_of_scope", "slots": []}
 {"text": "write a song about summer", "intent": "out_of_scope", "slots": []}
 {"text": "draw me a cat", "intent": "out_of_scope", "slots": []}
-{"text": "um what's the capital of spain", "intent": "out_of_scope", "slots": []}
-{"text": "Uh who invented the telephone.", "intent": "out_of_scope", "slots": []}
-{"text": "so how tall is the eiffel tower", "intent": "out_of_scope", "slots": []}
-{"text": "like what's the history of music", "intent": "out_of_scope", "slots": []}
-{"text": "hey tell me a joke", "intent": "out_of_scope", "slots": []}
-{"text": "Um tell me a joke.", "intent": "out_of_scope", "slots": []}
-{"text": "uh how do i boil an egg", "intent": "out_of_scope", "slots": []}
-{"text": "whos the president of the united states", "intent": "out_of_scope", "slots": []}
-{"text": "Who is the richest person in the world?", "intent": "out_of_scope", "slots": []}
 {"text": "the moon", "intent": "out_of_scope", "slots": []}
 {"text": "pizza", "intent": "out_of_scope", "slots": []}
-{"text": "Weather balloon history.", "intent": "out_of_scope", "slots": []}
 {"text": "phone", "intent": "out_of_scope", "slots": []}
 {"text": "alarm clock", "intent": "out_of_scope", "slots": []}
-{"text": "Jokes.", "intent": "out_of_scope", "slots": []}
 {"text": "wibble wobble", "intent": "out_of_scope", "slots": []}
 {"text": "blue", "intent": "out_of_scope", "slots": []}
 {"text": "Banana.", "intent": "out_of_scope", "slots": []}
-{"text": "the history of maps", "intent": "out_of_scope", "slots": []}
 {"text": "call of duty", "intent": "out_of_scope", "slots": []}
-{"text": "How are babies made?", "intent": "out_of_scope", "slots": []}
-{"text": "um who wrote hamlet", "intent": "out_of_scope", "slots": []}
-{"text": "uh what's the capital of italy", "intent": "out_of_scope", "slots": []}
-{"text": "so how far is the moon", "intent": "out_of_scope", "slots": []}
-{"text": "Hey how tall is the empire state building.", "intent": "out_of_scope", "slots": []}
-{"text": "like how many people live in china", "intent": "out_of_scope", "slots": []}
-{"text": "oh tell me a funny joke", "intent": "out_of_scope", "slots": []}
-{"text": "well what's the meaning of life", "intent": "out_of_scope", "slots": []}
-{"text": "Um how do i cook pasta.", "intent": "out_of_scope", "slots": []}
-{"text": "uh how do i fix my wifi router", "intent": "out_of_scope", "slots": []}
-{"text": "hey translate good night into spanish", "intent": "out_of_scope", "slots": []}
-{"text": "So who invented the phone.", "intent": "out_of_scope", "slots": []}
-{"text": "um who won the football game last night", "intent": "out_of_scope", "slots": []}
-{"text": "eh what's the history of the telephone", "intent": "out_of_scope", "slots": []}
 {"text": "um order me a coffee", "intent": "out_of_scope", "slots": []}
 {"text": "Uh book a table for four.", "intent": "out_of_scope", "slots": []}
 {"text": "hey buy me a ticket to london", "intent": "out_of_scope", "slots": []}
-{"text": "oh how do alarms work in a submarine", "intent": "out_of_scope", "slots": []}
 {"text": "Um tell me something interesting.", "intent": "out_of_scope", "slots": []}
-{"text": "so what's the biggest planet", "intent": "out_of_scope", "slots": []}
-{"text": "uh who is the king of england", "intent": "out_of_scope", "slots": []}
-{"text": "um what is the history of the mobile phone", "intent": "out_of_scope", "slots": []}
 {"text": "Hey post this to twitter.", "intent": "out_of_scope", "slots": []}
-{"text": "my daughter has a school project about the roman empire and she wants to know why it fell and who the last emperor was and whether it really collapsed overnight or slowly over centuries so can you explain it to us", "intent": "out_of_scope", "slots": []}
 {"text": "I was reading an article yesterday about how to negotiate a better salary when you change jobs and one of the tips was to never give the first number so what do you think is the best way to approach that conversation", "intent": "out_of_scope", "slots": []}
 {"text": "can you tell me a long story about a dragon who is afraid of fire and goes on an adventure with a little knight to find the lost kingdom of the clouds because my son can't sleep and he asked for it", "intent": "out_of_scope", "slots": []}
-{"text": "translate into french the whole sentence I would like a table for four people at eight o'clock on friday near the window if possible and please make sure it is a quiet area away from the kitchen", "intent": "out_of_scope", "slots": []}
 {"text": "order me a large pizza with mushrooms and olives from the place on the corner and have it delivered to the house around seven thirty and pay with the card on file and add a tip for the driver", "intent": "out_of_scope", "slots": []}
-{"text": "hey cardo what does gracias mean in english", "intent": "out_of_scope", "slots": []}

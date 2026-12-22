@@ -23,3 +23,8 @@ final evaluation only.
 Slot text is matched on the normalized text (`cardo_nlu.normalize.normalize`), on whole words, first
 occurrence wins. Load with `cardo_nlu.heldout.load_heldout("en" | "es")`, which returns word-level BIO
 `Example`s.
+
+## Language
+
+Each file has one language only. Sentences that mixed English and Spanish grammar were removed, because the user
+fixes the language and the recogniser never produces them.
