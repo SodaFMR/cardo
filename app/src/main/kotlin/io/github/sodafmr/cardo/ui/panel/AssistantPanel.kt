@@ -89,6 +89,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import io.github.sodafmr.cardo.R
+import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.brain.schema.Card
 import io.github.sodafmr.cardo.brain.schema.UiAction
 import io.github.sodafmr.cardo.ui.flower.CardoFlower
@@ -160,6 +161,9 @@ internal fun dockSize(width: Dp, height: Dp): Dp = when {
  */
 private val SheetOverlap = Space.M
 
+@Composable
+private fun PanelIn(lang: Lang?, content: @Composable () -> Unit) = InLanguage(lang) { PanelTheme(content) }
+
 /** [AssistantPanel] with the flower pinned to fixed frames ([flowerFrame] maps the live state to a frame) for tests. */
 @Composable
 internal fun AssistantPanelContent(
@@ -172,7 +176,7 @@ internal fun AssistantPanelContent(
     onUndo: () -> Unit = {},
     onBloomTap: () -> Unit = {},
     flowerFrame: ((FlowerState) -> FlowerFrame)? = null,
-) = PanelTheme {
+) = PanelIn(state.lang) {
     val visible = state.phase != PanelPhase.Hidden
     var typeBarRequested by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(visible) { if (!visible) typeBarRequested = false }

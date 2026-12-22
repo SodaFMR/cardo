@@ -192,6 +192,14 @@ class AssistantPanelTest {
         assertTrue("$question must be inside $sheet", question.top >= sheet.top && question.bottom <= sheet.bottom)
     }
 
+    /** The phone is in English and Cardo in Spanish. */
+    @Test
+    fun beforeTheAnswerThePanelIsAlreadyInCardosLanguage() {
+        setPanel(PanelUiState(PanelPhase.Listening, lang = Lang.ES))
+        rule.onNodeWithText("Te escucho…").assertIsDisplayed()
+        rule.onNodeWithContentDescription("Escribir a Cardo").assertIsDisplayed()
+    }
+
     /** An error always says so, even when the response has no text: reduced motion has no folding bloom to show it. */
     @Test
     fun errorWithBlankReplyStillSaysSo() {
