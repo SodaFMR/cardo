@@ -11,6 +11,8 @@ A private voice assistant for Android, in English and Spanish. Your voice is pro
 
 Say "Hey Cardo" (or "Oye Cardo" in Spanish), use the assistant gesture, or type. A thistle bloom opens at the bottom of the screen and Cardo handles calls, messages, alarms, timers, reminders, notes, calendar, apps, music, maps and phone settings. When something is missing it asks one short question, and it confirms before it sends a message or dials a number you dictated.
 
+Cardo also opens creations, which are small apps that run inside it. It comes with five: a bill splitter, a workout log, a quiz, a shopping list and a month of habits. You can add others from a file, keep up to 20 versions of each one and put them on the home screen. They have no internet and cannot see anything else on the phone. Cardo Offline does not have them.
+
 The app starts in English. You can choose Spanish on the first screen or in settings.
 
 Requires Android 12 or newer on a 64-bit ARM phone.
@@ -47,6 +49,7 @@ Both can be installed at the same time. Reminders, notes and settings do not mov
 | Calls, messages, alarms, calendar and the other actions | Done |
 | Car voice button over Bluetooth, use alongside Android Auto | Built, not tried in a car yet |
 | Spoken answers from the internet | Done |
+| Creations, small apps in a closed box | Done |
 | Integration and end-to-end tests | In progress |
 
 A part is marked done when it works in the app. So far everything has been tested on an emulator, not on a real phone.
