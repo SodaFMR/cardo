@@ -330,7 +330,7 @@ class CardoVoicePipeline(
         /** The quick voice check hears this much audio before the hit. */
         internal const val WAKE_CHECK = SAMPLE_RATE * 12 / 10
         internal const val END_SILENCE = SAMPLE_RATE * 6 / 10
-        internal const val SPEECH_WAIT = SAMPLE_RATE * 4
+        internal const val SPEECH_WAIT = SAMPLE_RATE * 5
         internal const val LONGEST_COMMAND = SAMPLE_RATE * 15
         private const val DOUBT_LIMIT = SAMPLE_RATE * 2
         private const val CHECK_LIMIT = SAMPLE_RATE * 5

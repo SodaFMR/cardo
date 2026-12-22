@@ -131,10 +131,10 @@ class CardoVoicePipelineTest {
     }
 
     @Test
-    fun `the phrase alone waits four seconds for a command`() = runTest {
-        val said = Run(this, Script(0f to 2.0, PHRASE to 0.8, HIT to 0.02, 0f to 2.0, TIMER to 1.0, 0f to 1.0))
+    fun `the phrase alone waits five seconds for a command`() = runTest {
+        val said = Run(this, Script(0f to 2.0, PHRASE to 0.8, HIT to 0.02, 0f to 4.8, TIMER to 1.0, 0f to 1.0))
         said.pipeline.start(said.script)
-        val silent = Run(this, Script(0f to 2.0, PHRASE to 0.8, HIT to 0.02, 0f to 6.0))
+        val silent = Run(this, Script(0f to 2.0, PHRASE to 0.8, HIT to 0.02, 0f to 7.0))
         silent.pipeline.start(silent.script)
         runCurrent()
         assertEquals("set a timer", (said.results.last() as VoiceEvent.Transcribed).text)
