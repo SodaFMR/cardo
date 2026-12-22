@@ -1,0 +1,407 @@
+Llama a mamá
+Llama a mamá en altavoz
+Llama a mi padre al móvil
+Llama a Sara al trabajo
+Llama a mi hermana
+Llama a Juan
+Llama al doctor Pérez
+Llama al dentista
+Llama a mi mujer al fijo de casa
+Llama a mi hermano
+Devuelve la llamada
+Vuelve a llamarle
+Rellama al último número
+Vuelve a marcar el último número
+¿Quién me ha llamado?
+¿Quién me llamó la última vez?
+¿Tengo llamadas perdidas?
+Muéstrame las llamadas perdidas
+Llama al 555 0132
+Llama al número 6 5 5 5 0 1 4 8
+Marca el 112
+Ponlo en altavoz
+Activa el altavoz
+Llama a Miguel en altavoz
+Llama a la abuela al móvil
+Haz una llamada a Emilia
+Quiero llamar a Álex
+¿Puedes llamar a Lucía por mí?
+Llama a Pedro a casa
+Llama a la farmacia
+Cuelga
+Dile a Ana que llego tarde
+Manda un mensaje a papá diciendo que llego a casa a las ocho
+Dile a Sara que voy de camino
+Escribe a mamá felicidades
+Mándale un mensaje a Juan que la reunión se ha movido a las tres
+Envía un mensaje a Emilia diciendo gracias por la cena
+Mándale un mensaje a mi mujer diciendo te quiero
+Escribe a Miguel si vienes esta noche
+Manda un mensaje a Laura diciendo que estoy fuera
+Escribe a Pedro que no puedo ir
+Lee mis mensajes
+Lee mis mensajes nuevos
+¿Tengo mensajes nuevos?
+Lee mis SMS
+¿Qué me ha escrito Sara?
+Lee el último mensaje de papá
+Responde que sí
+Responde que te llamo luego
+Contesta a Marcos que me parece bien
+Contéstale con vale
+Envíalo
+Sí, envíalo
+No lo envíes
+Cambia el mensaje
+Léemelo otra vez
+Repite el mensaje
+Manda un WhatsApp a Lucía diciendo que ya estoy aquí
+Escribe por WhatsApp a mamá que llegaré tarde
+Mándale un WhatsApp a Carlos diciendo nos vemos a las siete
+Envía un mensaje de Telegram a Ana diciendo gracias
+Dile a Pedro por Signal que salgo ahora
+¿Tengo mensajes de WhatsApp?
+Lee mis mensajes de WhatsApp
+Responde por WhatsApp que voy de camino
+Escribe un correo a mi jefe
+Redacta un correo para Sara sobre el presupuesto
+Manda un correo a Marcos diciendo que el informe está listo
+Nuevo correo para recursos humanos
+Envía un email a papá con las fotos
+Despiértame mañana a las 7
+Despiértame a las seis y media
+Pon una alarma a las 6 de la mañana
+Pon una alarma mañana a las 7 y cuarto
+Pon una alarma a las cinco y media
+Pon una alarma a las 8 de lunes a viernes
+Pon una alarma todos los lunes a las 9
+Programa una alarma recurrente a las 6:45 entre semana
+Pon una alarma que se llame gimnasio a las 5 de la tarde
+Pon una alarma con la etiqueta trabajo a las 7:30
+Alarma para las 10 de la noche
+Crea una alarma para el mediodía
+Despiértame dentro de 8 horas
+Muéstrame mis alarmas
+¿Qué alarmas tengo?
+¿Cuándo es mi próxima alarma?
+¿A qué hora suena mi alarma?
+Desactiva la alarma de las 7
+Borra todas mis alarmas
+Cancela la alarma de mañana
+Quita la alarma del gimnasio
+Pon un temporizador de diez minutos
+Pon un temporizador de cinco minutos
+Temporizador de 20 minutos
+Inicia un temporizador de hora y media
+Pon un temporizador de 45 segundos
+Pon un temporizador de 3 minutos
+Pon un temporizador de 2 horas
+Pon un temporizador llamado pasta de 12 minutos
+Pon un temporizador de 15 minutos para la colada
+¿Cuánto tiempo queda en el temporizador?
+Muéstrame los temporizadores
+Cancela el temporizador
+Para el temporizador
+Pausa el temporizador
+Reanuda el temporizador
+Inicia el cronómetro
+Para el cronómetro
+Reinicia el cronómetro
+Recuérdame a las 5 comprar leche
+Recuérdame mañana llamar a Pedro
+Recuérdame sacar la basura esta noche
+Recuérdame dentro de 20 minutos mirar el horno
+Recuérdame a las 9 de la mañana enviar la factura
+Recuérdame el viernes pagar el alquiler
+Recuérdame regar las plantas todos los domingos
+Recuérdame dentro de una hora llamar al banco
+Recuérdame mañana por la mañana llevar el paraguas
+Recuérdame recoger a los niños a las 3:30
+Recuérdame el próximo lunes lo del dentista
+Recuérdame esta tarde llamar a la abuela
+Crea un recordatorio para comprar flores a las 4
+Crea un recordatorio para renovar el pasaporte
+Añade un recordatorio para dar de comer al gato a las 6
+Muéstrame mis recordatorios
+¿Cuáles son mis recordatorios?
+Enséñame los recordatorios de hoy
+¿Qué recordatorios tengo mañana?
+Borra el recordatorio de la leche
+Cancela el recordatorio de llamar a Pedro
+Marca el recordatorio como hecho
+Pospón el recordatorio diez minutos
+Pospónlo una hora
+Haz una nota
+Apunta que la clave del wifi es 1234
+Toma nota: comprar huevos y pan
+Crea una nota llamada lista de la compra
+Apunta que el aparcamiento es el B12
+Anota que la combinación de mi taquilla es 4 7 2
+Añade una nota que diga llamar al fontanero el lunes
+Guarda una nota: la reunión es a las diez
+Nota para mí: traer el cargador
+Nueva nota sobre el viaje a Lisboa
+Apunta que el cumpleaños de Ana es el día 14
+Abre mis notas
+Muéstrame mis notas
+Abre la nota de la lista de la compra
+Lee mi última nota
+¿Qué escribí en mi última nota?
+Crea un evento para cenar con María el viernes a las 8
+Añade una reunión con Tomás mañana a las 10
+Programa una cita con el dentista el martes a las 4 de la tarde
+Pon comida con papá en mi calendario el domingo a la una
+Crea un evento llamado reunión de equipo a las 2 de la tarde
+Añade la fiesta de cumpleaños de Lucía el sábado a las 6
+Nuevo evento: médico, jueves a las 9:30
+Agenda una llamada con el cliente el próximo miércoles a las 11
+Añade al calendario la función del colegio el día 20
+¿Qué tengo mañana?
+¿Qué tengo hoy?
+¿Qué hay hoy en mi calendario?
+¿Qué tengo en la agenda mañana?
+¿Qué tengo el viernes?
+¿Cuándo es mi próxima reunión?
+¿Cuál es mi próxima cita?
+¿Tengo algo esta tarde?
+¿Estoy libre el sábado?
+¿Qué tengo el lunes por la mañana?
+¿Qué eventos tengo esta semana?
+Muéstrame el calendario de mañana
+Abre Spotify
+Abre la cámara
+Abre YouTube
+Abre Maps
+Abre WhatsApp
+Abre Gmail
+Abre Chrome
+Abre Instagram
+Abre la calculadora
+Abre los ajustes
+Abre la tienda de aplicaciones
+Abre Netflix
+Abre Telegram
+Ve a mis fotos
+Abre el reloj
+Abre Google Fotos
+Abre la aplicación del tiempo
+Abre Uber
+Abre Signal
+Abre Duolingo
+Abre Waze
+Abre el gestor de archivos
+Haz una foto
+Hazme un selfie
+Hazme una foto
+Graba un vídeo
+Empieza a grabar un vídeo
+Hazme una autofoto
+Abre la cámara frontal
+Enciende la linterna
+Apaga la linterna
+Linterna encendida
+Apaga el flash
+Activa la linterna
+Sube el volumen
+Baja el volumen
+Más volumen
+Menos volumen
+Pon el volumen al 50 por ciento
+Pon el volumen al máximo
+Volumen máximo
+Silencia el volumen
+Silencia el móvil
+Quita el silencio
+Pon el volumen del timbre al 30 por ciento
+Sube el volumen multimedia
+Baja el volumen de la alarma
+Pon el volumen de la alarma a la mitad
+Pon el móvil en silencio
+Pon el móvil en vibración
+Pon el móvil en modo normal
+Cambia a modo silencio
+Activa el modo vibración
+Activa No molestar
+Desactiva No molestar
+Activa el modo no molestar
+Quita el modo no molestar
+No molestar activado
+Activa no molestar hasta las 8 de la mañana
+Sube el brillo
+Haz la pantalla más brillante
+Baja el brillo de la pantalla
+Pon el brillo al 20 por ciento
+Pon el brillo al máximo
+Reduce el brillo
+¿Cuánta batería me queda?
+¿Cuál es el nivel de batería?
+¿Qué porcentaje de batería tengo?
+¿Cómo está la batería?
+¿Se está cargando el móvil?
+Apaga el wifi
+Enciende el wifi
+Activa el Bluetooth
+Desactiva el Bluetooth
+Activa el wifi
+Apaga el Bluetooth
+Activa los datos móviles
+Desactiva los datos móviles
+Activa el modo avión
+Desactiva el modo avión
+Pon el modo avión
+Activa el modo oscuro
+Cambia al modo oscuro
+Desactiva el modo oscuro
+Activa el ahorro de batería
+Activa el modo de ahorro de energía
+Desactiva el ahorro de batería
+Activa la ubicación
+Desactiva la localización
+Activa el NFC
+Desactiva el NFC
+Abre los ajustes del wifi
+Abre los ajustes de Bluetooth
+Conéctame a una red wifi
+Pausa la música
+Pon la música
+Reanuda la música
+Siguiente canción
+Salta esta canción
+Salta
+Canción anterior
+Pon la canción anterior
+Para la música
+Deja de reproducir
+Pon algo de Coldplay
+Pon Rosalía en Spotify
+Pon mi lista de entrenamiento
+Pon un poco de jazz
+Pon Bohemian Rhapsody
+Pon el álbum El mal querer
+Pon música lo-fi en Spotify
+Pon música relajante
+Pon mi Descubrimiento semanal en Spotify
+Pon el nuevo disco de Alejandro Sanz
+Pon podcasts
+Pausa
+Continúa
+¿Qué suena ahora?
+Pon mi lista en aleatorio
+¿Qué hora es?
+¿Qué hora tengo?
+¿Qué hora es en Tokio?
+¿Qué hora es en Nueva York?
+¿Qué hora es ahora mismo en Londres?
+¿Qué hora es en Sídney?
+¿A qué fecha estamos?
+¿Qué día es hoy?
+¿En qué día de la semana estamos?
+¿Qué fecha será mañana?
+¿Qué día cae Navidad este año?
+¿Qué día de la semana es el 25?
+¿Cuánto es el 15% de 80?
+¿Cuánto es el 20 por ciento de 150?
+¿Cuánto es 12 por 13?
+¿Cuánto es 144 entre 12?
+¿Cuál es la raíz cuadrada de 169?
+¿Cuánto es 2 elevado a 10?
+¿Cuánto es 7 al cuadrado?
+¿Cuánto es 18 más 27?
+¿Cuánto es 100 menos 37?
+Calcula el 15 por ciento de propina sobre 64 euros
+Divide 90 euros entre 4 personas
+¿Cuánto es 3 al cubo?
+¿Cuántos centímetros son 5 pulgadas?
+Convierte 10 millas a kilómetros
+Convierte 100 grados Fahrenheit a Celsius
+¿Cuántas onzas hay en una libra?
+Convierte 5 kilos a libras
+¿Cuántos litros hay en un galón?
+¿Cuántos pies hay en una milla?
+Convierte 30 grados Celsius a Fahrenheit
+¿Cuántas cucharadas hay en una taza?
+¿Cuántos minutos hay en 3 horas?
+Convierte 50 euros a dólares
+¿Cuántos metros son 100 yardas?
+¿Qué tiempo hace en Madrid?
+¿Qué tiempo hace hoy?
+¿Va a llover mañana?
+¿Qué tiempo va a hacer este fin de semana?
+¿Qué temperatura hace fuera?
+¿Necesito paraguas hoy?
+¿Qué tiempo hará mañana en París?
+Busca en internet la mejor pizzería cerca de mí
+Busca una receta de tortitas
+Busca en Google cómo hacer el nudo de la corbata
+Busca la capital de Australia
+¿Quién ganó el partido del Barça anoche?
+¿Cómo va el partido del Real Madrid?
+¿Cuándo es la próxima carrera de Fórmula 1?
+¿Quién es el presidente de Francia?
+¿Cuánto mide el Everest?
+¿Cuántos años tiene Antonio Banderas?
+¿A cuánto está el cambio de euros a dólares?
+¿Cuánto vale un euro en libras?
+¿Cuánto vale el dólar en yenes?
+¿A cuánto está el bitcoin?
+Busca una farmacia cerca de aquí
+Busca cafeterías cercanas
+Enséñame restaurantes italianos cerca
+¿Dónde está la gasolinera más cercana?
+Busca en el mapa la Torre Eiffel
+Busca un supermercado por aquí
+Llévame a casa
+Dame indicaciones para ir al aeropuerto
+Cómo llegar a la calle Alcalá 221
+¿Cómo llego a la estación de tren?
+¿Cuánto se tarda andando al parque?
+Llévame al trabajo en transporte público
+Ruta en coche a casa de la abuela
+Indicaciones a pie al museo
+¿A qué distancia está Barcelona?
+¿Cómo está el tráfico para volver a casa?
+Enséñame la ruta al hospital
+Muéstrame las rutas de autobús al centro
+Cancela
+Déjalo
+Olvídalo
+Para
+Cancela eso
+No, cancela
+Sí
+No
+Sí, por favor
+Repítelo
+Repite eso
+¿Qué has dicho?
+¿Qué puedes hacer?
+¿Qué te puedo pedir?
+Ayuda
+¿Quién eres?
+¿Cómo te llamas?
+Gracias
+Muchas gracias
+Hola
+Buenos días
+Buenas noches
+¿Cómo estás?
+Cuéntame un chiste
+¿Me estás escuchando?
+¿Qué tal?
+Eres genial
+Déjalo, he cambiado de idea
+Ese no
+El segundo
+El primero
+Móvil
+Trabajo
+Casa
+Hazlo otra vez
+Deshaz eso
+Inténtalo otra vez
+Más alto
+Apágalo
+Enciéndelo
+Ábrelo
+Llámale
+Dile que llegaré tarde

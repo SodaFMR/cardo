@@ -4,4 +4,4 @@
 // consume it like any external AAR, so classes and JNI libs land in the app and in androidTest APKs.
 configurations.create("default")
 
-artifacts.add("default", file("$rootDir/third_party/sherpa-onnx-static-2.0.1.aar"))
+artifacts.add("default", file("$rootDir/third_party/sherpa-onnx-static-2.0.4.aar"))

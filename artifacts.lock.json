@@ -2,10 +2,130 @@
   "artifacts": [
     {
       "name": "sherpa-onnx-static",
-      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.1/sherpa-onnx-static-link-onnxruntime-2.0.1.aar",
-      "sha256": "07e042d97f3a6bd5b7fe74d4eef0513dc01a714b16c15a903250095aba43a575",
-      "dest": "third_party/sherpa-onnx-static-2.0.1.aar",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-static-link-onnxruntime-2.0.4.aar",
+      "sha256": "0a8a733aeec4da28f0a22375606ee1c7d8b9c7125babd707a9a0d4e3a3975087",
+      "dest": "third_party/sherpa-onnx-static-2.0.4.aar",
       "license": "Apache-2.0"
+    },
+    {
+      "name": "silero-vad",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx",
+      "sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6",
+      "dest": "voice/src/main/assets/voice/silero_vad.onnx",
+      "license": "MIT"
+    },
+    {
+      "name": "speaker-embedding",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx",
+      "sha256": "53cab20ba8f2eb2f6e2d89ecc18e88ef3222169b61b4419cbc13666744a4574b",
+      "dest": "voice/src/main/assets/voice/speaker.onnx",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "words-en",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet_tdt_transducer_110m-en-36000-int8.tar.bz2",
+      "sha256": "f628312e9fdf8686374cb01a69425c41732529d540860311f16f37cbc32cfe9b",
+      "dest": "voice/src/main/assets/voice/en/words",
+      "license": "CC-BY-4.0",
+      "files": {
+        "encoder.int8.onnx": {
+          "path": "./sherpa-onnx-nemo-parakeet_tdt_transducer_110m-en-36000-int8/encoder.int8.onnx",
+          "sha256": "0f35509ddeb9b39002fb077d979a9fe74f06eb0bc4dd5c34f512f82e5111d657"
+        },
+        "decoder.int8.onnx": {
+          "path": "./sherpa-onnx-nemo-parakeet_tdt_transducer_110m-en-36000-int8/decoder.int8.onnx",
+          "sha256": "f7c331c5504c2e593c76ed22b728e3f554af6c4a383dde862e719ced08b1da19"
+        },
+        "joiner.int8.onnx": {
+          "path": "./sherpa-onnx-nemo-parakeet_tdt_transducer_110m-en-36000-int8/joiner.int8.onnx",
+          "sha256": "bf7dff69e9f2cdbe9943d70da358f38b361c115ba0105bae7e908e0d6ec782f6"
+        },
+        "tokens.txt": {
+          "path": "./sherpa-onnx-nemo-parakeet_tdt_transducer_110m-en-36000-int8/tokens.txt",
+          "sha256": "450e56bd2f036fe5b6aa821865838cc5aa9d8b0106134ce9a9ba0664abe6cd10"
+        }
+      }
+    },
+    {
+      "name": "words-es",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-fast-conformer-transducer-es-1424-int8.tar.bz2",
+      "sha256": "d6d29ffd560c366da1b177b71e79d8733a9a9910dd1ace282d9bfae94e056210",
+      "dest": "voice/src/main/assets/voice/es/words",
+      "license": "CC-BY-4.0",
+      "files": {
+        "encoder.int8.onnx": {
+          "path": "./sherpa-onnx-nemo-fast-conformer-transducer-es-1424-int8/encoder.int8.onnx",
+          "sha256": "17bde3c5005f7a9d0614336ea13db7d2c3c1c4efcacfa380e962b36d768b907e"
+        },
+        "decoder.int8.onnx": {
+          "path": "./sherpa-onnx-nemo-fast-conformer-transducer-es-1424-int8/decoder.int8.onnx",
+          "sha256": "e759e0c04faa31526c34a96927bd8c69574e9b5e83360559b4f924be98f89f0e"
+        },
+        "joiner.int8.onnx": {
+          "path": "./sherpa-onnx-nemo-fast-conformer-transducer-es-1424-int8/joiner.int8.onnx",
+          "sha256": "78f941bcda8d7e3d43b89a8fd805a8e77e99d06bde4c6ceedc9ec423ee4d04bd"
+        },
+        "tokens.txt": {
+          "path": "./sherpa-onnx-nemo-fast-conformer-transducer-es-1424-int8/tokens.txt",
+          "sha256": "6191b4853e3654f053c42f6fd184ca53b402987aefdd6ff6baa68034d803ee85"
+        }
+      }
+    },
+    {
+      "name": "speech-en-bundle",
+      "url": "https://huggingface.co/rxdtech/pocket-tts-onnx/resolve/b473c0a1cefab01ec8239121f650a24a1f0a2d74/onnx/english_2026-10/bundle.json",
+      "sha256": "ac34ea96b3ea45a50b4f983f2378784be38779a090547f10a2709444e8a04b3d",
+      "dest": "voice/src/main/assets/voice/en/speech/bundle.json",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "speech-en-tokenizer",
+      "url": "https://huggingface.co/rxdtech/pocket-tts-onnx/resolve/b473c0a1cefab01ec8239121f650a24a1f0a2d74/onnx/english_2026-10/tokenizer.model",
+      "sha256": "d461765ae179566678c93091c5fa6f2984c31bbe990bf1aa62d92c64d91bc3f6",
+      "dest": "voice/src/main/assets/voice/en/speech/tokenizer.model",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "speech-en-text-conditioner",
+      "url": "https://huggingface.co/rxdtech/pocket-tts-onnx/resolve/b473c0a1cefab01ec8239121f650a24a1f0a2d74/onnx/english_2026-10/text_conditioner_int8.onnx",
+      "sha256": "a4625e5c27f5615884159a55870d8ba7de25dc330c7d2406b889598b93fefb90",
+      "dest": "voice/src/main/assets/voice/en/speech/text_conditioner_int8.onnx",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "speech-en-flow-lm-main",
+      "url": "https://huggingface.co/rxdtech/pocket-tts-onnx/resolve/b473c0a1cefab01ec8239121f650a24a1f0a2d74/onnx/english_2026-10/flow_lm_main_int8.onnx",
+      "sha256": "7ff11f5d6d9910ad55d7f0db3a1e059207b73b70158a80472e69ae95b176b33f",
+      "dest": "voice/src/main/assets/voice/en/speech/flow_lm_main_int8.onnx",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "speech-en-flow-lm-flow",
+      "url": "https://huggingface.co/rxdtech/pocket-tts-onnx/resolve/b473c0a1cefab01ec8239121f650a24a1f0a2d74/onnx/english_2026-10/flow_lm_flow_int8.onnx",
+      "sha256": "3dd781ee5abee9e195320bf0106bebd6372a852b3b36352524ee78b40554635d",
+      "dest": "voice/src/main/assets/voice/en/speech/flow_lm_flow_int8.onnx",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "speech-en-mimi-decoder",
+      "url": "https://huggingface.co/rxdtech/pocket-tts-onnx/resolve/b473c0a1cefab01ec8239121f650a24a1f0a2d74/onnx/english_2026-10/mimi_decoder_int8.onnx",
+      "sha256": "3630450a3297a101792a6ac66619ebc70ab916b265e6220c2afaef8b1673f925",
+      "dest": "voice/src/main/assets/voice/en/speech/mimi_decoder_int8.onnx",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "speech-es",
+      "url": "https://huggingface.co/rhasspy/piper-voices/resolve/97f2183611472245675bc257b5849a85ad0e853e/es/es_ES/carlfm/medium/es_ES-carlfm-medium.onnx",
+      "sha256": "3daa45b7a637b68b2e36b4b195febd35ae5abc44388331a0af9bc4c377bb9c66",
+      "dest": "voice/src/main/assets/voice/es/speech/voice.onnx",
+      "license": "MIT"
+    },
+    {
+      "name": "speech-es-config",
+      "url": "https://huggingface.co/rhasspy/piper-voices/resolve/97f2183611472245675bc257b5849a85ad0e853e/es/es_ES/carlfm/medium/es_ES-carlfm-medium.onnx.json",
+      "sha256": "34db96ea78ea8e9fa087e399bb5900a716bfaa43c7ec084fe6bf85368ea7bcbc",
+      "dest": "voice/src/main/assets/voice/es/speech/voice.onnx.json",
+      "license": "MIT"
     }
   ]
 }

@@ -1,0 +1,622 @@
+[
+  {
+    "name": "sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01",
+    "kind": "kws",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/kws-models/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01.tar.bz2",
+    "sha256": "f170013b4716e41b62b9bfd809687c207cef798ef9bc6534d524e17af9b6561a",
+    "license": "Apache-2.0",
+    "langs": [
+      "en"
+    ],
+    "size_bytes": 17626723,
+    "note": "English open-vocabulary zipformer KWS, fp32"
+  },
+  {
+    "name": "sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01-mobile",
+    "kind": "kws",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/kws-models/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01-mobile.tar.bz2",
+    "sha256": "2e6ac2577310bfa2f4b6b5fab0478b868c9d0b2cb2c51b3e13b50581b588864d",
+    "license": "Apache-2.0",
+    "langs": [
+      "en"
+    ],
+    "size_bytes": 15667804,
+    "note": "English KWS, mobile (int8 encoder) build"
+  },
+  {
+    "name": "sherpa-onnx-kws-zipformer-zh-en-3M-2025-12-20",
+    "kind": "kws",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/kws-models/sherpa-onnx-kws-zipformer-zh-en-3M-2025-12-20.tar.bz2",
+    "sha256": "68447f4fbc67e70eee3a93961f36e81e98f47aef73ce7e7ca00885c6cd3616a6",
+    "license": "Apache-2.0",
+    "langs": [
+      "en",
+      "zh"
+    ],
+    "size_bytes": 32885699,
+    "note": "Chinese+English KWS, newest release"
+  },
+  {
+    "name": "silero_vad",
+    "kind": "vad",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx",
+    "sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6",
+    "license": "MIT",
+    "langs": [
+      "en",
+      "es"
+    ],
+    "size_bytes": 643854,
+    "note": "Silero VAD as packaged by sherpa-onnx"
+  },
+  {
+    "name": "sherpa-onnx-whisper-tiny",
+    "kind": "asr",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-tiny.tar.bz2",
+    "sha256": "c46116994e539aa165266d96b325252728429c12535eb9d8b6a2b10f129e66b1",
+    "license": "MIT",
+    "langs": [
+      "en",
+      "es"
+    ],
+    "size_bytes": 116204861,
+    "note": "Whisper tiny multilingual (fp32+int8 inside)"
+  },
+  {
+    "name": "sherpa-onnx-whisper-base",
+    "kind": "asr",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-base.tar.bz2",
+    "sha256": "911b2083efd7c0dca2ac3b358b75222660dc09fb716d64fbfc417ba6c99ff3de",
+    "license": "MIT",
+    "langs": [
+      "en",
+      "es"
+    ],
+    "size_bytes": 207557382,
+    "note": "Whisper base multilingual (fp32+int8 inside)"
+  },
+  {
+    "name": "sherpa-onnx-whisper-small",
+    "kind": "asr",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.tar.bz2",
+    "sha256": "486a46afbb7ba798507190ffe02fea2dd726049af212e774537efac6afb210a6",
+    "license": "MIT",
+    "langs": [
+      "en",
+      "es"
+    ],
+    "size_bytes": 639387718,
+    "note": "Whisper small multilingual (fp32+int8 inside)"
+  },
+  {
+    "name": "sherpa-onnx-nemo-canary-180m-flash-en-es-de-fr-int8",
+    "kind": "asr",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-canary-180m-flash-en-es-de-fr-int8.tar.bz2",
+    "sha256": "7a38ed8b13f014ad632b09ff8d22e0c6f1359dd046af9235d281dfae841b9ab9",
+    "license": "CC-BY-4.0",
+    "langs": [
+      "en",
+      "es"
+    ],
+    "size_bytes": 153692328,
+    "note": "NeMo Canary 180M Flash, int8"
+  },
+  {
+    "name": "sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8",
+    "kind": "asr",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2",
+    "sha256": "5793d0fd397c5778d2cf2126994d58e9d56b1be7c04d13c7a15bb1b4eafb16bf",
+    "license": "CC-BY-4.0",
+    "langs": [
+      "en",
+      "es"
+    ],
+    "size_bytes": 487170055,
+    "note": "Parakeet-TDT 0.6B v3, 25 European languages, int8"
+  },
+  {
+    "name": "sherpa-onnx-nemo-fast-conformer-ctc-en-de-es-fr-14288-int8",
+    "kind": "asr",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-fast-conformer-ctc-en-de-es-fr-14288-int8.tar.bz2",
+    "sha256": "ea7434ecff117272a70b8a60b70cfc2f04b9b07553aa0ecb91065b69c7b91ec5",
+    "license": "CC-BY-4.0",
+    "langs": [
+      "en",
+      "es"
+    ],
+    "size_bytes": 102875642,
+    "note": "NeMo FastConformer CTC en/de/es/fr, int8"
+  },
+  {
+    "name": "sherpa-onnx-nemo-fast-conformer-ctc-be-de-en-es-fr-hr-it-pl-ru-uk-20k-int8",
+    "kind": "asr",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-fast-conformer-ctc-be-de-en-es-fr-hr-it-pl-ru-uk-20k-int8.tar.bz2",
+    "sha256": "2116eebbfc923ee3332a244e8c933ccc1b7e6783070f7bf842d0b5fc64f6ae33",
+    "license": "CC-BY-4.0",
+    "langs": [
+      "en",
+      "es"
+    ],
+    "size_bytes": 102261698,
+    "note": "NeMo FastConformer CTC 11 languages, int8"
+  },
+  {
+    "name": "sherpa-onnx-nemo-parakeet_tdt_ctc_110m-en-36000-int8",
+    "kind": "asr",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet_tdt_ctc_110m-en-36000-int8.tar.bz2",
+    "sha256": "17f945007b52ccd8b7200ffc7c5652e9e8e961dfdf479cefcabd06cf5703630b",
+    "license": "CC-BY-4.0",
+    "langs": [
+      "en"
+    ],
+    "size_bytes": 104337827,
+    "note": "English-only specialist, int8 (pair with an ES specialist)"
+  },
+  {
+    "name": "sherpa-onnx-nemo-fast-conformer-ctc-es-1424-int8",
+    "kind": "asr",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-fast-conformer-ctc-es-1424-int8.tar.bz2",
+    "sha256": "75053ea480a95eb9df7831cf085e016dbde34fb99d017a85faec964bef395b6f",
+    "license": "CC-BY-4.0",
+    "langs": [
+      "es"
+    ],
+    "size_bytes": 103489263,
+    "note": "Spanish-only specialist, int8 (pair with an EN specialist)"
+  },
+  {
+    "name": "vosk-model-small-en-us-0.15",
+    "kind": "asr",
+    "url": "https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip",
+    "sha256": "30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498",
+    "license": "Apache-2.0",
+    "langs": [
+      "en"
+    ],
+    "size_bytes": 41205931,
+    "note": "Vosk small EN baseline (not sherpa-onnx)"
+  },
+  {
+    "name": "vosk-model-small-es-0.42",
+    "kind": "asr",
+    "url": "https://alphacephei.com/vosk/models/vosk-model-small-es-0.42.zip",
+    "sha256": "09b239888f633ef2f0b4e09736e3d9936acfd810bc65d53fad45261762c6511f",
+    "license": "Apache-2.0",
+    "langs": [
+      "es"
+    ],
+    "size_bytes": 39817833,
+    "note": "Vosk small ES baseline (not sherpa-onnx)"
+  },
+  {
+    "name": "kokoro-multi-lang-v1_0",
+    "kind": "tts",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2",
+    "sha256": "60703707bc05ccd48d60e1eb723f38b07d6e474795a0b6a588d7220400e0f7a4",
+    "license": "Apache-2.0",
+    "langs": [
+      "en",
+      "es"
+    ],
+    "size_bytes": 349886476,
+    "note": "Kokoro v1.0 multi-lang (EN + ES voices among others)"
+  },
+  {
+    "name": "vits-piper-en_US-libritts_r-medium",
+    "kind": "tts",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-libritts_r-medium.tar.bz2",
+    "sha256": "10dc268f3e371696d721486123e2705a9fc1faa113491979fde4d88dba1f1b1c",
+    "license": "CC-BY-4.0",
+    "langs": [
+      "en"
+    ],
+    "size_bytes": 82038311,
+    "note": "Piper en_US, 904 speakers"
+  },
+  {
+    "name": "vits-piper-en_US-libritts-high",
+    "kind": "tts",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-libritts-high.tar.bz2",
+    "sha256": "d9d35056703fd38ed38e95c202a50f603fefdc8a92a7b6332c4f1a41616eac72",
+    "license": "CC-BY-4.0",
+    "langs": [
+      "en"
+    ],
+    "size_bytes": 131033598,
+    "note": "Piper en_US, 904 speakers"
+  },
+  {
+    "name": "vits-piper-en_GB-aru-medium",
+    "kind": "tts",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_GB-aru-medium.tar.bz2",
+    "sha256": "15b6e7a545d899167a688a054b95730ec8cdfd35d27d00bab1dc5234c4a451a0",
+    "license": "CC-BY-4.0",
+    "langs": [
+      "en"
+    ],
+    "size_bytes": 80309222,
+    "note": "Piper en_GB, 12 speakers"
+  },
+  {
+    "name": "vits-piper-en_GB-alba-medium",
+    "kind": "tts",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_GB-alba-medium.tar.bz2",
+    "sha256": "fcd45962906933eec4431d3688f7d74aaac8713c87c6717f91fd3b23463aa1a1",
+    "license": "CC-BY-4.0",
+    "langs": [
+      "en"
+    ],
+    "size_bytes": 67212349,
+    "note": "Piper en_GB"
+  },
+  {
+    "name": "vits-piper-en_GB-vctk-medium",
+    "kind": "tts",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_GB-vctk-medium.tar.bz2",
+    "sha256": "abafd35bdab0a72a3c6b947228ae3cccdf3624db83313c77d1abb5cbc75e1f64",
+    "license": "CC-BY-4.0",
+    "langs": [
+      "en"
+    ],
+    "size_bytes": 80488085,
+    "note": "Piper en_GB, 109 speakers"
+  },
+  {
+    "name": "vits-piper-en_US-reza_ibrahim-medium",
+    "kind": "tts",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-reza_ibrahim-medium.tar.bz2",
+    "sha256": "025f5702bf39722782937aef5bc4ff9a1ef67fb0f1d0c0952c9c4ead25be19cc",
+    "license": "CC0-1.0",
+    "langs": [
+      "en"
+    ],
+    "size_bytes": 67214755,
+    "note": "Piper en_US"
+  },
+  {
+    "name": "vits-piper-en_US-kathleen-low",
+    "kind": "tts",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-kathleen-low.tar.bz2",
+    "sha256": "3dd0adaf077e19de32876608c3ac3d4a0a46a6f06310cc7a5633b3b47d762cde",
+    "license": "CC0-1.0",
+    "langs": [
+      "en"
+    ],
+    "size_bytes": 67118360,
+    "note": "Piper en_US"
+  },
+  {
+    "name": "vits-piper-en_US-joe-medium",
+    "kind": "tts",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-joe-medium.tar.bz2",
+    "sha256": "261b903a1fb2ce621e2b5b14233cd41223c3b9f9590f896c11daee4df22d9bd3",
+    "license": "CC0-1.0",
+    "langs": [
+      "en"
+    ],
+    "size_bytes": 67169394,
+    "note": "Piper en_US"
+  },
+  {
+    "name": "vits-piper-en_US-sam-medium",
+    "kind": "tts",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-sam-medium.tar.bz2",
+    "sha256": "7bcfcf73d7eb3dc7d2cba41ef4b1474d08819b581bafa9e9200821d607b74639",
+    "license": "Apache-2.0",
+    "langs": [
+      "en"
+    ],
+    "size_bytes": 67249919,
+    "note": "Piper en_US"
+  },
+  {
+    "name": "vits-piper-es_ES-davefx-medium",
+    "kind": "tts",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-es_ES-davefx-medium.tar.bz2",
+    "sha256": "a3f6beb54a9cb893279f72978a22f807a4d9fc9c7848157b524d5cc7b7f58b22",
+    "license": "CC0-1.0",
+    "langs": [
+      "es"
+    ],
+    "size_bytes": 67184952,
+    "note": "Piper es_ES"
+  },
+  {
+    "name": "vits-piper-es_ES-sharvard-medium",
+    "kind": "tts",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-es_ES-sharvard-medium.tar.bz2",
+    "sha256": "b30a7a83df0518f0ee1c7039506648cade99f1f9b498fc49ed2ced2e2536bb5a",
+    "license": "CC-BY-3.0",
+    "langs": [
+      "es"
+    ],
+    "size_bytes": 80318184,
+    "note": "Piper es_ES, 2 speakers"
+  },
+  {
+    "name": "sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-160ms-int8-2026-06-11",
+    "kind": "asr",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-160ms-int8-2026-06-11.tar.bz2",
+    "sha256": "a81909a1780d84cff16d73c15e13e67d9d81d8839faf14870d507d8499f7a61a",
+    "license": "OpenMDW-1.1",
+    "langs": [
+      "en",
+      "es"
+    ],
+    "size_bytes": 475273363,
+    "note": "Nemotron 3.5, multilingual streaming, 160 ms chunks, int8"
+  },
+  {
+    "name": "sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11",
+    "kind": "asr",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11.tar.bz2",
+    "sha256": "c6bf5e0df765f9d5b43bc9e0536d4b4b3e7d40bdf5ecf13e45f134c51c05ae3a",
+    "license": "OpenMDW-1.1",
+    "langs": [
+      "en",
+      "es"
+    ],
+    "size_bytes": 475271763,
+    "note": "Nemotron 3.5, multilingual streaming, 560 ms chunks, int8"
+  },
+  {
+    "name": "sherpa-onnx-nemotron-speech-streaming-en-0.6b-160ms-int8-2026-04-25",
+    "kind": "asr",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemotron-speech-streaming-en-0.6b-160ms-int8-2026-04-25.tar.bz2",
+    "sha256": "0ae73a41cd51599dc7cac9ac083d9d35de53d762ca45923505fde47a3751814b",
+    "license": "NVIDIA-Open-Model-License",
+    "langs": [
+      "en"
+    ],
+    "size_bytes": 463945198,
+    "note": "Nemotron English streaming, 160 ms chunks, int8"
+  },
+  {
+    "name": "sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25",
+    "kind": "asr",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25.tar.bz2",
+    "sha256": "78e2b79fcf7271553a74402a76b771b09ea40117a39566a79f52235b23db6358",
+    "license": "NVIDIA-Open-Model-License",
+    "langs": [
+      "en"
+    ],
+    "size_bytes": 463945051,
+    "note": "Nemotron English streaming, 560 ms chunks, int8"
+  },
+  {
+    "name": "sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-streaming-560ms",
+    "kind": "asr",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-streaming-560ms.tar.bz2",
+    "sha256": "dd2c2698f102eafbf0ee54bdfd7cd842ec00fa6cf2475cbbb048887f794ff52e",
+    "license": "NVIDIA-Open-Model-License",
+    "langs": [
+      "en"
+    ],
+    "size_bytes": 501360769,
+    "note": "Parakeet unified English streaming, 560 ms chunks, int8"
+  },
+  {
+    "name": "sherpa-onnx-nemo-streaming-fast-conformer-transducer-en-480ms-int8",
+    "kind": "asr",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-streaming-fast-conformer-transducer-en-480ms-int8.tar.bz2",
+    "sha256": "da93061cbf7b708b6b65976f70b29f519be29df750d8cdcabf98c65645930f13",
+    "license": "CC-BY-4.0",
+    "langs": [
+      "en"
+    ],
+    "size_bytes": 105913204,
+    "note": "FastConformer 115M English streaming transducer, 480 ms, int8"
+  },
+  {
+    "name": "sherpa-onnx-nemo-streaming-fast-conformer-transducer-en-80ms-int8",
+    "kind": "asr",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-streaming-fast-conformer-transducer-en-80ms-int8.tar.bz2",
+    "sha256": "7bd33a914e93370a1ba9c2066d9e841bdcad8613fa2a00537c1ae15d851a14d8",
+    "license": "CC-BY-4.0",
+    "langs": [
+      "en"
+    ],
+    "size_bytes": 102813625,
+    "note": "FastConformer 115M English streaming transducer, 80 ms, int8"
+  },
+  {
+    "name": "sherpa-onnx-streaming-zipformer-en-kroko-2025-08-06",
+    "kind": "asr",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-streaming-zipformer-en-kroko-2025-08-06.tar.bz2",
+    "sha256": "c8676e5ff9ac2a85296e53ee0fd4d5fb1db6770e7a7647166eeafe349ade6834",
+    "license": "CC-BY-SA-4.0",
+    "langs": [
+      "en"
+    ],
+    "size_bytes": 57267600,
+    "note": "Kroko community English streaming zipformer"
+  },
+  {
+    "name": "sherpa-onnx-streaming-zipformer-es-kroko-2025-08-06",
+    "kind": "asr",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-streaming-zipformer-es-kroko-2025-08-06.tar.bz2",
+    "sha256": "31b2230a95d23290b308b393da930015a4b2105cb3abb9367aed35f7fcf29cf1",
+    "license": "CC-BY-SA-4.0",
+    "langs": [
+      "es"
+    ],
+    "size_bytes": 124394665,
+    "note": "Kroko community Spanish streaming zipformer"
+  },
+  {
+    "name": "sherpa-onnx-nemo-fast-conformer-transducer-es-1424-int8",
+    "kind": "asr",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-fast-conformer-transducer-es-1424-int8.tar.bz2",
+    "sha256": "d6d29ffd560c366da1b177b71e79d8733a9a9910dd1ace282d9bfae94e056210",
+    "license": "CC-BY-4.0",
+    "langs": [
+      "es"
+    ],
+    "size_bytes": 107246685,
+    "note": "FastConformer 115M Spanish transducer (non-streaming), int8"
+  },
+  {
+    "name": "sherpa-onnx-nemo-fast-conformer-transducer-en-de-es-fr-14288-int8",
+    "kind": "asr",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-fast-conformer-transducer-en-de-es-fr-14288-int8.tar.bz2",
+    "sha256": "69416bd0845a8c1e78a110e7a6434fcf94af0c0c905d4d4d288e42d7b013af74",
+    "license": "CC-BY-4.0",
+    "langs": [
+      "en",
+      "es"
+    ],
+    "size_bytes": 106902947,
+    "note": "FastConformer 115M en/de/es/fr transducer (non-streaming), int8"
+  },
+  {
+    "name": "sherpa-onnx-nemo-parakeet_tdt_transducer_110m-en-36000-int8",
+    "kind": "asr",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet_tdt_transducer_110m-en-36000-int8.tar.bz2",
+    "sha256": "f628312e9fdf8686374cb01a69425c41732529d540860311f16f37cbc32cfe9b",
+    "license": "CC-BY-4.0",
+    "langs": [
+      "en"
+    ],
+    "size_bytes": 108035095,
+    "note": "Parakeet TDT 110M English transducer head (non-streaming), int8"
+  },
+  {
+    "name": "sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int8",
+    "kind": "asr",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-redux-int8.tar.bz2",
+    "sha256": "6f76c0ff70de59cc4f23fa046a7449e6d7448ac6473496e923b2a65afe4dba32",
+    "license": "unverified",
+    "langs": [
+      "en",
+      "es"
+    ],
+    "size_bytes": 327703955,
+    "note": "Parakeet TDT 0.6B redux (non-streaming), int8"
+  },
+  {
+    "name": "sherpa-onnx-moonshine-base-en-quantized-2026-02-27",
+    "kind": "asr",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-moonshine-base-en-quantized-2026-02-27.tar.bz2",
+    "sha256": "43232c1d13013d37317163baec3135bd771a186a4356f28c889bab453bb0e891",
+    "license": "MIT",
+    "langs": [
+      "en"
+    ],
+    "size_bytes": 111266225,
+    "note": "Moonshine v2 base English (non-streaming), quantised"
+  },
+  {
+    "name": "sherpa-onnx-cohere-transcribe-2.0-nano-int8",
+    "kind": "asr",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-cohere-transcribe-2.0-nano-int8.tar.bz2",
+    "sha256": "9ebcb7a6e2717f685111d515e39e872bc54e9c2bd45c2b16a52e8b619b9cafb3",
+    "license": "Apache-2.0",
+    "langs": [
+      "en",
+      "es"
+    ],
+    "size_bytes": 515904224,
+    "note": "Cohere Transcribe 2.0 nano (non-streaming), int8"
+  },
+  {
+    "name": "kokoro-int8-multi-lang-v1_0",
+    "kind": "tts",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-multi-lang-v1_0.tar.bz2",
+    "sha256": "72c347230107ef8a31098ec4d468a605244beef5f1ed00db97efa13518800653",
+    "license": "Apache-2.0",
+    "langs": [
+      "en",
+      "es"
+    ],
+    "size_bytes": 132353410,
+    "note": "Kokoro v1.0 int8"
+  },
+  {
+    "name": "matcha-icefall-en_US-ljspeech",
+    "kind": "tts",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/matcha-icefall-en_US-ljspeech.tar.bz2",
+    "sha256": "717def62b56028ff489cbc84c769b177c861467ee79684982901a784d539260c",
+    "license": "Public-Domain",
+    "langs": [
+      "en"
+    ],
+    "size_bytes": 76739781,
+    "note": "Matcha-TTS trained on LJSpeech"
+  },
+  {
+    "name": "kitten-mini-en-v0_8",
+    "kind": "tts",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kitten-mini-en-v0_8.tar.bz2",
+    "sha256": "518f9b130320f690d5b5476df77bde4215fca67773cda16710318e5081234b9d",
+    "license": "Apache-2.0",
+    "langs": [
+      "en"
+    ],
+    "size_bytes": 67547594,
+    "note": "Kitten TTS mini 0.8"
+  },
+  {
+    "name": "sherpa-onnx-pocket-tts-int8-2026-01-26",
+    "kind": "tts",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-pocket-tts-int8-2026-01-26.tar.bz2",
+    "sha256": "f4da7c7bd465f7b91e89191487fe90504396a51d6f0bcf94d0787633e2657293",
+    "license": "CC-BY-4.0",
+    "langs": [
+      "en"
+    ],
+    "size_bytes": 98337865,
+    "note": "Pocket TTS English, int8"
+  },
+  {
+    "name": "3dspeaker_speech_campplus_sv_en_voxceleb_16k",
+    "kind": "speaker",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_en_voxceleb_16k.onnx",
+    "sha256": "98daf9bcf1c8abf3db374fec4c27a5eda7c58705bb3f180d057b085a72a88bb5",
+    "license": "Apache-2.0",
+    "langs": [
+      "en",
+      "es"
+    ],
+    "size_bytes": 29596979,
+    "note": "3D-Speaker CAM++, VoxCeleb"
+  },
+  {
+    "name": "3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced",
+    "kind": "speaker",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx",
+    "sha256": "53cab20ba8f2eb2f6e2d89ecc18e88ef3222169b61b4419cbc13666744a4574b",
+    "license": "Apache-2.0",
+    "langs": [
+      "en",
+      "es"
+    ],
+    "size_bytes": 28281165,
+    "note": "3D-Speaker CAM++, Mandarin and English"
+  },
+  {
+    "name": "wespeaker_en_voxceleb_resnet34_LM",
+    "kind": "speaker",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/wespeaker_en_voxceleb_resnet34_LM.onnx",
+    "sha256": "ce2c5db3fb2c438f1d58de35577c951bc27ea0d41ef74968de4a480a1a59e39b",
+    "license": "CC-BY-4.0",
+    "langs": [
+      "en",
+      "es"
+    ],
+    "size_bytes": 26530589,
+    "note": "WeSpeaker ResNet34 large-margin"
+  },
+  {
+    "name": "wespeaker_en_voxceleb_CAM++_LM",
+    "kind": "speaker",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/wespeaker_en_voxceleb_CAM++_LM.onnx",
+    "sha256": "0be5daa2973ccf935ff75016ac908e78a2b8bba6b0d92a4d51474a6f4e767704",
+    "license": "CC-BY-4.0",
+    "langs": [
+      "en",
+      "es"
+    ],
+    "size_bytes": 29281678,
+    "note": "WeSpeaker CAM++ large-margin"
+  }
+]

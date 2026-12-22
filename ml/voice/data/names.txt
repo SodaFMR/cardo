@@ -1,0 +1,51 @@
+# language | text. Contact names in commands, a third of them from the other language.
+en|Call Emily Watson
+en|Call Dr. Patel
+en|Text Michael that I'm on my way
+en|Send a message to Priya
+en|Call Siobhan
+en|Phone Nathaniel Brooks
+en|Call Chloe at work
+en|Message Dmitri about dinner
+en|Call Grandma Ruth
+en|Remind me to call Oliver tomorrow
+en|Add a meeting with Harriet at noon
+en|Call Xavier Bennett
+en|Text Aaliyah happy birthday
+en|Call Jack Thornton on speaker
+en|Send Hannah the address
+en|Call José
+en|Call Javier Hernández
+en|Text Begoña that I'm late
+en|Call María José
+en|Message Íñigo
+en|Call Guillermo Ortega
+en|Navigate to Calle Alcalá
+en|Play Rosalía
+en|Play Alejandro Sanz
+en|Call Lucía Fernández
+es|Llama a Begoña
+es|Llama a María José Fernández
+es|Escribe a Íñigo que llego tarde
+es|Manda un mensaje a Guillermo
+es|Llama a la doctora Echevarría
+es|Llama a Montserrat Puig
+es|Dile a Joaquín que ya salgo
+es|Llama a Xoán
+es|Recuérdame llamar a Yolanda mañana
+es|Añade una reunión con Gonzalo a las doce
+es|Llama a Paqui al trabajo
+es|Manda un wasap a Rocío
+es|Llama a Sergio Villanueva
+es|Escribe a Nuria feliz cumpleaños
+es|Llama a Aitor Zubizarreta
+es|Llama a Michael
+es|Llama a Jennifer Smith
+es|Escribe a Kevin que voy de camino
+es|Llama a William Johnson
+es|Manda un mensaje a Ashley
+es|Pon música de Coldplay
+es|Pon Billie Eilish
+es|Pon una canción de Michael Jackson
+es|Abre WhatsApp
+es|Pon Shape of You

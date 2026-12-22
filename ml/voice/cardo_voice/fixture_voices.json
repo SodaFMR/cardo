@@ -1,0 +1,51 @@
+[
+  {
+    "name": "vits-piper-es_MX-ald-medium",
+    "kind": "tts",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-es_MX-ald-medium.tar.bz2",
+    "sha256": "c60cf7bc853eb01a875fba0756523fecf9d9f46c763b19785d223fc981fb4fb6",
+    "license": "Unlicense",
+    "langs": [
+      "es"
+    ],
+    "size_bytes": 67196497,
+    "note": "Piper es_MX; public-domain dedication (Unlicense)"
+  },
+  {
+    "name": "vits-piper-es_ES-carlfm-x_low",
+    "kind": "tts",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-es_ES-carlfm-x_low.tar.bz2",
+    "sha256": "15585c5add2ab1915ce69e8c966c7c9fb0b6afb21f9b92f18110fda5a4787f99",
+    "license": "Public-Domain",
+    "langs": [
+      "es"
+    ],
+    "size_bytes": 26520563,
+    "note": "Piper es_ES x_low; public domain"
+  },
+  {
+    "name": "vits-piper-es_AR-daniela-high",
+    "kind": "tts",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-es_AR-daniela-high.tar.bz2",
+    "sha256": "71cbf6b7f646ab74f3c51336151abef41e6c54467ac929ffdb19ed706a07dd7b",
+    "license": "CC-BY-SA-4.0",
+    "langs": [
+      "es"
+    ],
+    "size_bytes": 115562134,
+    "note": "Piper es_AR high; share-alike (fixture-only)"
+  },
+  {
+    "name": "sherpa-onnx-supertonic-3-tts-int8-2026-05-11",
+    "kind": "tts",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2",
+    "sha256": "82fa96f91c4ef8abaae3a14a3f4153facf88bed821d1f7331cec2700f432c427",
+    "license": "OpenRAIL-M",
+    "langs": [
+      "en",
+      "es"
+    ],
+    "size_bytes": 128774318,
+    "note": "Supertonic 3, 10 voice styles, 31 languages; weights OpenRAIL-M, code MIT (fixture-only)"
+  }
+]
