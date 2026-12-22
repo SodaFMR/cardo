@@ -17,7 +17,9 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 import kotlin.math.abs
+import kotlin.math.sin
 
 /**
  * Runs [FlowerAnimator] on virtual time: a [MonotonicFrameClock] that ticks every [FRAME_MS] of the test
@@ -269,6 +271,71 @@ class FlowerAnimatorTest {
         assertFalse(animator.present)
         frames.cancel()
     }
+
+    /**
+     * Not a check: with `CARDO_FLOWER_FRAMES=<dir>` set, plays every state on the real animator and writes what the
+     * renderer would be given, every other frame, as JSON (see `FlowerUniformsTest.writesStillsWhenAsked`).
+     */
+    @Test
+    fun writesClipsWhenAsked() {
+        val dir = System.getenv("CARDO_FLOWER_FRAMES") ?: return
+        val (width, height) = frameSize()
+        val lod = FlowerLod.forSize(minOf(width, height))
+        val out = FloatArray(FlowerUniforms.SIZE)
+        // Syllables in bursts with pauses between words, like speech.
+        fun voice(ms: Long): Float {
+            val t = ms / 1000f
+            val syllable = abs(sin(t * 9.4f)) * (0.55f + 0.45f * sin(t * 2.3f + 1f))
+            return (syllable * if (sin(t * 1.1f) > -0.55f) 1f else 0.1f).coerceIn(0f, 1f)
+        }
+        // Each clip: the states played before recording starts, then the recorded ones, with how long each lasts.
+        val clips = listOf(
+            Clip("appear", emptyList(), listOf(FlowerState.Appear to 1600L)),
+            Clip("listening", listOf(FlowerState.Appear to 1500L), listOf(FlowerState.Listening to 3200L)),
+            Clip("listening_quiet", listOf(FlowerState.Appear to 1500L), listOf(FlowerState.Listening to 3200L), loudness = 0.15f),
+            Clip("thinking", listOf(FlowerState.Appear to 1200L, FlowerState.Listening to 1200L), listOf(FlowerState.Thinking to 3000L)),
+            Clip("speaking", listOf(FlowerState.Appear to 1200L, FlowerState.Thinking to 1200L), listOf(FlowerState.Speaking to 3200L)),
+            Clip("success", listOf(FlowerState.Appear to 1500L), listOf(FlowerState.Success to 1600L)),
+            Clip("error", listOf(FlowerState.Appear to 1200L, FlowerState.Listening to 800L), listOf(FlowerState.Error to 1600L)),
+            Clip("dismiss", listOf(FlowerState.Appear to 1500L), listOf(FlowerState.Dismiss to 1000L)),
+            Clip(
+                "session",
+                emptyList(),
+                listOf(
+                    FlowerState.Appear to 1200L, FlowerState.Listening to 2600L, FlowerState.Thinking to 2000L,
+                    FlowerState.Speaking to 2400L, FlowerState.Success to 1400L, FlowerState.Dismiss to 900L,
+                ),
+            ),
+        )
+        File(dir).mkdirs()
+        for (clip in clips) flowerTest { animator ->
+            val frames = mutableListOf<String>()
+            launch { animator.runFrames { clip.loudness * voice(currentTime) } }
+            var recording = false
+            for ((state, ms) in clip.before + listOf(null to 0L) + clip.recorded) {
+                if (state == null) {
+                    recording = true
+                    continue
+                }
+                launch { animator.animateTo(state) }
+                repeat((ms / FRAME_MS).toInt()) { n ->
+                    advanceTimeBy(FRAME_MS)
+                    if (recording && n % 2 == 0) {
+                        FlowerUniforms.fill(animator, width, height, lod, out)
+                        frames += frameJson("%s_%03d".format(clip.name, frames.size), lod, out)
+                    }
+                }
+            }
+            File(dir, clip.name + ".json").writeText(frames.joinToString(",\n", "[", "]"))
+        }
+    }
+
+    private class Clip(
+        val name: String,
+        val before: List<Pair<FlowerState, Long>>,
+        val recorded: List<Pair<FlowerState, Long>>,
+        val loudness: Float = 0.9f,
+    )
 
     // --- harness -------------------------------------------------------------------------------------
 

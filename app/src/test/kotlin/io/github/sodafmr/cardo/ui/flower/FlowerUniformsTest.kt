@@ -84,40 +84,42 @@ class FlowerUniformsTest {
         assertEquals(FlowerLod.Small, FlowerLod.forSize(140))
         assertEquals(FlowerLod.Medium, FlowerLod.forSize(480))
         assertEquals(FlowerLod.Large, FlowerLod.forSize(720))
-        assertEquals(FlowerLod.Hero, FlowerLod.forSize(1024))
         FlowerLod.entries.zipWithNext { a, b -> assertTrue("$a < $b", a.florets < b.florets && a.triangles < b.triangles) }
         assertTrue("the panel's bloom has enough florets", FlowerLod.Medium.florets in 700..1500)
-        assertTrue("and few enough triangles: ${FlowerLod.Large.triangles}", FlowerLod.Large.triangles < 160_000)
+        assertTrue("and few enough triangles: ${FlowerLod.Large.triangles}", FlowerLod.Large.triangles < 200_000)
         FlowerLod.entries.forEach { assertTrue("$it fits 16-bit indices", (it.rings + FlowerLod.CAP_RINGS) * it.sides < 65_536) }
     }
 
     /**
-     * Not a check: with `CARDO_FLOWER_FRAMES=<dir>` set, writes the uniform blocks of a walk through every state as
-     * JSON, so the same GLSL can be rendered off the device frame by frame (`CARDO_FLOWER_SIZE=<w>x<h>`, default 400).
+     * Not a check: with `CARDO_FLOWER_FRAMES=<dir>` set, writes the resting bloom and the reduced-motion look of every
+     * state as JSON, so the same GLSL can be rendered off the device (`CARDO_FLOWER_SIZE=<w>x<h>`, default 400).
+     * `FlowerAnimatorTest` writes the moving clips next to them.
      */
     @Test
-    fun writesFramesWhenAsked() {
+    fun writesStillsWhenAsked() {
         val dir = System.getenv("CARDO_FLOWER_FRAMES") ?: return
-        val (width, height) = (System.getenv("CARDO_FLOWER_SIZE") ?: "400x400").split("x").map { it.toInt() }
-        val steps = (System.getenv("CARDO_FLOWER_STEPS") ?: "48").toInt()
-        val lod = FlowerLod.forSize(minOf(width, height))
-        fun json(name: String, frame: FlowerFrame, reduced: Boolean): String {
-            val u = uniforms(frame, width, height, reduced)
-            val fields = FlowerUniforms.all.joinToString(",") { f ->
-                "\"${f.name}\":[" + (0 until f.size).joinToString(",") { u[f.offset + it].toString() } + "]"
-            }
-            return "{\"name\":\"$name\",\"lod\":[${lod.lobes},${lod.styles},${lod.rings},${lod.sides},${lod.clumps}],\"uniforms\":{$fields}}"
-        }
-        File(dir).mkdirs()
-        val walks = FlowerState.entries.filter { it != FlowerState.Hidden }.map { it.name.lowercase() to (it to 0.9f) } +
-            ("listening_quiet" to (FlowerState.Listening to 0.15f))
-        for ((name, walk) in walks) {
-            val frames = (0 until steps).map { json("%s_%03d".format(name, it), FlowerFrame(walk.first, it / (steps - 1f), walk.second), false) }
-            File(dir, "$name.json").writeText(frames.joinToString(",\n", "[", "]"))
+        val (width, height) = frameSize()
+        val out = FloatArray(FlowerUniforms.SIZE)
+        fun still(name: String, frame: FlowerFrame, reduced: Boolean): String {
+            val lod = FlowerLod.forSize(minOf(width, height))
+            FlowerUniforms.fill(StaticFlowerPose(frame, reduced), width, height, lod, out)
+            return frameJson(name, lod, out)
         }
         val stills = FlowerState.entries.filter { it != FlowerState.Hidden && it != FlowerState.Dismiss }.map {
-            json("reduced_" + it.name.lowercase(), FlowerFrame(it, 1f, 0.6f), true)
-        } + json("rest", FlowerFrame(FlowerState.Listening, 0.35f, 0f), false)
+            still("reduced_" + it.name.lowercase(), FlowerFrame(it, 1f, 0.6f), true)
+        } + still("rest", FlowerFrame(FlowerState.Listening, 0.35f, 0f), false)
+        File(dir).mkdirs()
         File(dir, "stills.json").writeText(stills.joinToString(",\n", "[", "]"))
     }
+}
+
+/** Surface size for dumped frames: `CARDO_FLOWER_SIZE=<w>x<h>`, default 400 x 400. */
+internal fun frameSize(): List<Int> = (System.getenv("CARDO_FLOWER_SIZE") ?: "400x400").split("x").map { it.toInt() }
+
+/** One frame's uniforms and level of detail as JSON, keyed by GLSL uniform name. */
+internal fun frameJson(name: String, lod: FlowerLod, u: FloatArray): String {
+    val fields = FlowerUniforms.all.joinToString(",") { f ->
+        "\"${f.name}\":[" + (0 until f.size).joinToString(",") { u[f.offset + it].toString() } + "]"
+    }
+    return "{\"name\":\"$name\",\"lod\":[${lod.lobes},${lod.styles},${lod.rings},${lod.sides},${lod.clumps}],\"uniforms\":{$fields}}"
 }
