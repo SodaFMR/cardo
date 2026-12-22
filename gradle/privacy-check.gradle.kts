@@ -12,6 +12,9 @@
 //  provePrivacyCheck          runs the offline rules on the online variant and expects them to fail, so a check
 //                             that stopped finding anything does not pass unnoticed.
 //  provePrivacyRules          the same for each way around the rules in gradle/privacy/fixtures.
+//  verifyNoKeys               reads the sources, and `verifyApkPrivacy` the finished APK, for anything with the shape of a
+//                             key, a token or a client secret. Whoever uses an AI brings their own account.
+//  proveKeyShapes             runs those shapes on the made-up examples in gradle/privacy/key-shapes.txt.
 //
 // It reads names: of classes, methods, native functions and the ones written in strings. Code that puts a name together
 // while it runs is out of reach of any such check. Against that, every library is pinned to a hash
@@ -26,6 +29,92 @@ import javax.xml.parsers.DocumentBuilderFactory
 import org.w3c.dom.Element
 
 val privacyLists = rootProject.file("gradle/privacy")
+
+/** The shape of the keys, tokens and secrets of the services Cardo can use, and of the most common ones besides. */
+object KeyShapes {
+    private val shapes = mapOf(
+        "OpenAI key" to "sk-(?:proj|svcacct|admin)-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{32,}",
+        "Claude key" to "sk-ant-[A-Za-z0-9]+-[A-Za-z0-9_-]{20,}",
+        "OpenRouter key" to "sk-or-(?:v\\d+-)?[A-Za-z0-9]{32,}",
+        "Google key" to "AIza[A-Za-z0-9_-]{35}",
+        "Google client secret" to "GOCSPX-[A-Za-z0-9_-]{20,}",
+        "GitHub token" to "gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{30,}",
+        "AWS key" to "(?:AKIA|ASIA)[A-Z0-9]{16}",
+        "Slack token" to "xox[abeoprs]-[A-Za-z0-9-]{20,}",
+        "signed token" to "eyJ[A-Za-z0-9_-]{10,}\\.eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{16,}",
+        "private key" to "-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----",
+        "client secret" to "(?i:client[_-]?secret)[\"']?\\s*[:=,]\\s*[\"'][^\"'\\s$\\{<]{12,}[\"']",
+        "token in a header" to "Bearer [A-Za-z0-9_.-]{32,}",
+    ).mapValues { (_, shape) -> Regex("(?<![A-Za-z0-9])(?:$shape)") }
+
+    /** The kinds of key in [text]. Never the text itself, because the output of a build is public. */
+    fun find(text: String): List<String> = shapes.filterValues { it.containsMatchIn(text) }.keys.toList()
+
+    /** The same in a binary file, with one or two bytes for each letter. */
+    fun find(bytes: ByteArray): List<String> =
+        (find(String(bytes, Charsets.ISO_8859_1)) + find(String(bytes.filter { it != 0.toByte() }.toByteArray(), Charsets.ISO_8859_1))).distinct()
+}
+
+/** Reads every text file of the repository. */
+abstract class VerifyNoKeysTask : DefaultTask() {
+    @get:InputFiles @get:PathSensitive(PathSensitivity.RELATIVE) abstract val sources: ConfigurableFileCollection
+
+    @get:Internal abstract val root: DirectoryProperty
+
+    @get:OutputFile abstract val done: RegularFileProperty
+
+    @TaskAction
+    fun verify() {
+        val problems = sources.files.sorted().flatMap { file ->
+            KeyShapes.find(file.readText(Charsets.ISO_8859_1)).map { "  - ${file.relativeTo(root.get().asFile).invariantSeparatorsPath} holds the shape of: $it" }
+        }
+        if (problems.isNotEmpty()) throw GradleException("No key, token or client secret may be in the repository:\n" + problems.joinToString("\n"))
+        done.get().asFile.writeText("${sources.files.size} files\n")
+    }
+}
+
+/** The examples have no real shape until they are read: `{24}` stands for that many letters and digits. */
+abstract class ProveKeyShapesTask : DefaultTask() {
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE) abstract val examples: RegularFileProperty
+
+    @TaskAction
+    fun verify() {
+        val (found, passed) = examples.get().asFile.readLines().filter { it.isNotBlank() && !it.startsWith("#") }
+            .partition { it.startsWith("key ") }.let { (keys, others) -> keys.map { it.removePrefix("key ") } to others.map { it.removePrefix("not ") } }
+        require(found.size >= 12 && passed.size >= 5) { "only ${found.size} examples of keys and ${passed.size} of other texts" }
+        fun real(example: String) = Regex("\\{(\\d+)}").replace(example) { size -> LETTERS.repeat(9).take(size.groupValues[1].toInt()) }
+        val problems = found.map(::real).flatMap { text ->
+            listOfNotNull(
+                "a key passed: ${text.take(12)}…".takeIf { KeyShapes.find("val x = \"$text\"").isEmpty() },
+                "a key in an APK passed: ${text.take(12)}…".takeIf { KeyShapes.find("\u0001$text\u0000".toByteArray(Charsets.UTF_16LE)).isEmpty() },
+            )
+        } + passed.map(::real).filter { KeyShapes.find(it).isNotEmpty() }.map { "not a key: $it" }
+        if (problems.isNotEmpty()) throw GradleException(problems.joinToString("\n"))
+    }
+
+    private companion object {
+        const val LETTERS = "A1B2C3D4E5F6G7H8"
+    }
+}
+
+val verifyNoKeys = tasks.register("verifyNoKeys", VerifyNoKeysTask::class.java) {
+    group = "verification"
+    description = "Fails if the repository holds anything with the shape of a key"
+    root.set(rootProject.layout.projectDirectory)
+    sources.from(
+        rootProject.fileTree(rootProject.projectDir) {
+            exclude("**/build/**", "**/.git/**", "**/.git", "**/.gradle/**", "**/.kotlin/**", "**/.idea/**", "local.properties")
+            exclude("**/*.onnx", "**/*.so", "**/*.png", "**/*.jpg", "**/*.webp", "**/*.wav", "**/*.ogg", "**/*.ttf", "**/*.otf", "**/*.jar", "**/*.keystore", "**/*.jks")
+        }.filter { it.length() < 4 * 1024 * 1024 }, // Models and voices are data for the phone, and `verifyApkPrivacy` reads them in the APK.
+    )
+    done.set(layout.buildDirectory.file("no-keys.txt"))
+}
+val proveKeyShapes = tasks.register("proveKeyShapes", ProveKeyShapesTask::class.java) {
+    group = "verification"
+    description = "Runs the shapes of keys on made-up examples and fails if one passes"
+    examples.set(privacyLists.resolve("key-shapes.txt"))
+}
+tasks.matching { it.name == "check" }.configureEach { dependsOn(verifyNoKeys, proveKeyShapes) }
 
 /** What both checks look for, shared as plain task inputs. */
 abstract class PrivacyRulesTask : DefaultTask() {
@@ -59,6 +148,27 @@ abstract class PrivacyRulesTask : DefaultTask() {
         // The compiler writes the name of a type into the message of a failed cast.
         types + types.mapNotNull(::forbiddenName).map { "the name $it" }
     }
+
+    /** The one class that may listen for the answer of a sign-in in the browser, and the types it needs for that. */
+    @get:Internal
+    val loopbackClass = "io/github/sodafmr/cardo/net/ai/Loopback"
+
+    @get:Internal
+    val loopbackTypes = setOf("java/net/ServerSocket", "java/net/Socket", "java/net/InetAddress")
+
+    /**
+     * All it may do with them: listen on an address written as numbers, and read and answer who comes. There is no way in
+     * here to call anybody or to look up a name, in that class or in any other.
+     */
+    @get:Internal
+    val loopbackCalls = setOf(
+        "java/net/ServerSocket.<init>(IILjava/net/InetAddress;)", "java/net/ServerSocket.accept()", "java/net/ServerSocket.close()",
+        "java/net/ServerSocket.isClosed()", "java/net/ServerSocket.getLocalPort()", "java/net/InetAddress.getByAddress([B)",
+        "java/net/Socket.getInputStream()", "java/net/Socket.getOutputStream()", "java/net/Socket.setSoTimeout(I)", "java/net/Socket.close()",
+    )
+
+    /** What `:net` may do in the class [name]. Opening an address is counted apart. */
+    fun allowedInNet(name: String, what: String) = what in typesOfNet || (name == loopbackClass && what in loopbackTypes)
 
     @get:Internal
     val networkCalls = setOf("java/net/URL.openConnection", "java/net/URL.openStream", "java/net/URL.getContent")
@@ -101,7 +211,8 @@ abstract class PrivacyRulesTask : DefaultTask() {
     fun isForbidden(type: String) = (networkTypes + handOffTypes).any { if (it.endsWith("/")) type.startsWith(it) else type == it }
 
     /** [call] is `owner.name(parameters)`. */
-    fun isForbiddenCall(call: String) = call.substringBefore('(') in networkCalls || addressCalls.matches(call)
+    fun isForbiddenCall(call: String) = call.substringBefore('(') in networkCalls || addressCalls.matches(call) ||
+        (call.substringBefore('.') in loopbackTypes && call.substringBefore(')') + ")" !in loopbackCalls)
 
     /** A class we look for, written in a text, in either spelling: what `Class.forName` would need. */
     fun forbiddenName(text: String): String? = text.replace('.', '/').let { t -> networkTypes.firstOrNull { it in t } }
@@ -200,7 +311,7 @@ abstract class VerifyPrivacyTask : PrivacyRulesTask() {
     /** One permission per line, `${applicationId}` for the ID and ` maxSdk=N` where the manifest limits it. */
     @get:InputFile @get:PathSensitive(PathSensitivity.NONE) abstract val permissionsFile: RegularFileProperty
 
-    /** The offline list, to assert that the online one adds INTERNET and nothing else. */
+    /** The offline list, to assert that the online one adds only [onlineOnly]. */
     @get:InputFile @get:PathSensitive(PathSensitivity.NONE) abstract val offlinePermissionsFile: RegularFileProperty
 
     @get:InputFile @get:PathSensitive(PathSensitivity.NONE) abstract val networkSecurityConfig: RegularFileProperty
@@ -224,6 +335,10 @@ abstract class VerifyPrivacyTask : PrivacyRulesTask() {
         "ACCESS_NETWORK_STATE", "ACCESS_WIFI_STATE", "CHANGE_NETWORK_STATE", "CHANGE_WIFI_STATE",
         "ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION", "ACCESS_BACKGROUND_LOCATION",
     ).map { "android.permission.$it" }
+
+    /** What only the app that can go online asks for. */
+    @get:Internal
+    val onlineOnly = setOf("android.permission.INTERNET")
 
     @get:Internal
     val telemetryPattern = Regex("(?i)(telemetry|analytics|crashlytics|firebase|sentry|bugsnag|appcenter)")
@@ -293,8 +408,8 @@ abstract class VerifyPrivacyTask : PrivacyRulesTask() {
         (found - listed).forEach { problems += "permission: $it is in the manifest and not in ${permissionsFile.get().asFile.name}" }
         (listed - found).forEach { problems += "permission: $it is in ${permissionsFile.get().asFile.name} and not in the manifest" }
         found.filter { it.substringBefore(' ') in forbiddenPermissions }.forEach { problems += "permission: $it is never allowed" }
-        val extra = if (offline.get()) emptySet() else setOf("android.permission.INTERNET")
-        if (listed != offlineList + extra) problems += "permission: the lists differ in something other than INTERNET"
+        val extra = if (offline.get()) emptySet() else onlineOnly
+        if (listed != offlineList + extra) problems += "permission: the lists differ in something other than ${onlineOnly.joinToString()}"
         return problems
     }
 
@@ -362,7 +477,7 @@ abstract class VerifyPrivacyTask : PrivacyRulesTask() {
             val allowed = classAllowlist[hit.component.split(':').take(2).joinToString(":")].orEmpty().keys
             when {
                 allowed.any(hit.className::startsWith) -> true
-                hit.component == "project :net" && !offline.get() -> hit.what in typesOfNet || hit.what in networkCalls
+                hit.component == "project :net" && !offline.get() -> allowedInNet(hit.className, hit.what) || hit.what in networkCalls
                 else -> false
             }
         }.map { "class: ${it.className} (${it.component}) uses ${it.what}" }.toMutableList()
@@ -457,10 +572,12 @@ abstract class VerifyApkPrivacyTask : PrivacyRulesTask() {
             for (entry in zip.entries().asSequence().filterNot { it.isDirectory }) {
                 val dex = entry.name.endsWith(".dex")
                 val library = entry.name.endsWith(".so")
-                if (!dex && !library && !entry.name.startsWith("res/") && entry.name != "resources.arsc") continue
                 val bytes = zip.getInputStream(entry).readBytes()
+                KeyShapes.find(bytes).forEach { problems += "key: ${apk.name} holds the shape of a key in ${entry.name}: $it" }
+                if (!dex && !library && !entry.name.startsWith("res/") && entry.name != "resources.arsc") continue
                 if (dex) {
-                    forbiddenInDex(bytes).filterNot { !offline.get() && (it in typesOfNet || it == "java/net/URL.openConnection") }
+                    // The names of our classes are gone here, but what may be done with a socket is the same for all of them.
+                    forbiddenInDex(bytes).filterNot { !offline.get() && (allowedInNet(loopbackClass, it) || it == "java/net/URL.openConnection") }
                         .forEach { problems += "dex: ${apk.name} uses $it" }
                 }
                 if (library) nativeProblem(entry.name, bytes)?.let(problems::add)
@@ -480,8 +597,24 @@ abstract class ProvePrivacyRulesTask : PrivacyRulesTask() {
     @TaskAction
     fun verify() {
         val classes = fixtures.asFileTree.files.filter { it.extension == "class" }
-        require(classes.size >= 9) { "only ${classes.size} fixtures were compiled" }
-        fail(classes.filter { findings(it.readBytes(), ours = true).isEmpty() }.map { "proof: ${it.name} passed" })
+        require(classes.size >= 11) { "only ${classes.size} fixtures were compiled" }
+        val problems = classes.flatMap { file ->
+            val found = findings(file.readBytes(), ours = true)
+            // Once as code of the app, and once as code of `:net`, where some of it is allowed.
+            listOfNotNull(
+                "proof: ${file.name} passed".takeIf { found.isEmpty() },
+                "proof: ${file.name} passed in :net".takeIf { found.all { allowedInNet(nameOf(file), it) } },
+            )
+        }
+        // The class that may listen, doing two things it may not.
+        val listener = classes.single { nameOf(it) == loopbackClass }
+        val missed = setOf("java/net/Socket.<init>", "java/net/InetAddress.getByName") - findings(listener.readBytes(), ours = true).filterNot { allowedInNet(loopbackClass, it) }.toSet()
+        fail(problems + missed.map { "proof: $it passed in $loopbackClass" })
+    }
+
+    private fun nameOf(file: File): String {
+        val path = file.invariantSeparatorsPath.removeSuffix(".class")
+        return if (path.endsWith("/$loopbackClass")) loopbackClass else path.substringAfterLast('/')
     }
 }
 
@@ -525,7 +658,7 @@ val registerPrivacyCheck: (Map<String, Any>) -> List<TaskProvider<out Task>> = {
     tasks.named("check") { dependsOn(verify) }
     // No APK/AAB is produced (nor assembled/installed) unless the check passes.
     tasks.matching { it.name == "package$cap" || it.name == "assemble$cap" || it.name == "bundle$cap" }
-        .configureEach { dependsOn(verify) }
+        .configureEach { dependsOn(verify, verifyNoKeys) }
 
     if (value("release")) {
         val verifyApk = tasks.register("verifyApkPrivacy$cap", VerifyApkPrivacyTask::class.java) {

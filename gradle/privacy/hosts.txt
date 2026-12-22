@@ -1,6 +1,10 @@
+api.anthropic.com
 api.open-meteo.com
+api.openai.com
+auth.openai.com
 en.wikipedia.org
 es.wikipedia.org
 geocoding-api.open-meteo.com
+openrouter.ai
 www.ecb.europa.eu
 www.wikidata.org
