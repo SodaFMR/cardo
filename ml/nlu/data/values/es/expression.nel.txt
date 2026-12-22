@@ -1,4 +1,4 @@
-# expression.nel (ES): expression values that do not start with "el"; used after "de". Assembler fix M7.
+# expression.nel (ES): expression values that do not start with "el"; used after "de".
 2 más 2
 dos más dos
 5 + 7

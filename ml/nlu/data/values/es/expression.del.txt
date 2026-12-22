@@ -1,4 +1,4 @@
-# expression.del (ES): expression values that start with "el", article stripped; used after "del" (the contracted article is outside the span, G1). Assembler fix M7.
+# expression.del (ES): expression values that start with "el", article stripped; used after "del" (the contracted article is outside the span, G1).
 15 por ciento de 80
 15% de 80
 20% de 150

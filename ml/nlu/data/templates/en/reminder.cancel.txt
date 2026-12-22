@@ -1,4 +1,4 @@
-# reminder.cancel (EN) - domain B2. also covers delete / mark done
+# reminder.cancel (EN) also covers delete / mark done
 cancel the reminder to {task}
 cancel my reminder to {task}
 cancel the reminder about {task.noun}
@@ -67,15 +67,128 @@ please delete the reminder for {datetime.bare}
 please cancel my reminder
 um cancel the reminder to {task}
 hey delete the reminder about {task.noun}
-# code-switched (fix round 1)
-cancel el reminder to {task}
-cancel the recordatorio for {datetime.bare}
-delete my reminder de {task.noun}
-cancel that recordatorio
-borra the reminder to {task}
-cancel the reminder para {datetime.bare}
-# long preambles (fix round 1)
+# long preambles
 sorry to bother you but it's been one of those days and I really need you to delete the reminder
 okay so I've got a really busy week and I keep forgetting things so can you cancel the reminder about {task.noun}
 so I was just talking to a friend of mine and she said I should ask you to cancel reminder
 ok so I was thinking about it and honestly I just need you to delete my last reminder
+get {task.item} off our {list_name.shop} list
+take {task.item} from our {list_name.shop} list
+remove {task.item} off my {list_name.shop} list
+strike {task.item} from my {list_name.shop} list
+remove {task.item} from the {list_name.shop} list
+strike {task.item} off my {list_name.shop} list
+get {task.item} off the {list_name.shop} list
+get {task.item} from my {list_name.shop} list
+scratch {task.item} off the {list_name.shop} list
+remove {task.item} from our {list_name.shop} list
+delete {task.item} from my {list_name.shop} list
+take {task.item} from my {list_name.shop} list
+strike {task.item} off our {list_name.shop} list
+delete {task.item} from our {list_name.shop} list
+delete {task.item} from the {list_name.shop} list
+remove {task.item} from my {list_name.shop} list
+scratch {task.item} from my {list_name.shop} list
+cross {task.item} from our {list_name.shop} list
+strike {task.item} off the {list_name.shop} list
+scratch {task.item} off our {list_name.shop} list
+cross {task.item} from my {list_name} list
+delete {task.item} off the {list_name} list
+take {task.item} from my {list_name} list
+remove {task.item} from my {list_name} list
+remove {task.item} off my {list_name} list
+take {task.item} off my {list_name} list
+delete {task.item} from my {list_name} list
+take {task.item} from the {list_name} list
+delete {task.item} off my {list_name} list
+remove {task.item} off the {list_name} list
+delete {task.item} from the {list_name} list
+remove {task.item} from the {list_name} list
+take {task.item} off my list
+remove {task.item} from the list
+cross {task.item} from my list
+delete {task.item} from the list
+delete {task.item} off the list
+remove {task.item} off the list
+delete {task.item} off my list
+remove {task.item} from my list
+I picked up {task.bought}
+I've already got {task.bought}
+I've bought {task.bought}
+I've already got the {task.bought}
+we've got {task.bought}
+we already have {task.bought}
+we've got the {task.bought}
+I bought the {task.bought}
+I've bought the {task.bought}
+I picked up the {task.bought}
+I've bought {task.bought}, remove it from my list
+I already got {task.bought}, take it off my list
+we already have the {task.bought}, remove it from my list
+I bought the {task.bought}, take it off my {list_name.shop} list
+I already got the {task.bought}, remove it from my {list_name.shop} list
+I bought {task.bought}, remove it from my list
+we already have {task.bought}, take it off my list
+I already got the {task.bought}, remove it from the {list_name.shop} list
+check {task.item} from my {list_name} list
+cross {task.item} off my {list_name} list
+tick off {task.item} on my {list_name} list
+check off {task.item} from the {list_name} list
+check {task.item} from the {list_name} list
+check off {task.item} on the {list_name.shop} list
+check off {task.item} on my {list_name.shop} list
+tick off {task.item} on my {list_name.shop} list
+check off {task.item} from the {list_name.shop} list
+tick off {task.item} from the {list_name.shop} list
+tick off {task.item} from my {list_name.shop} list
+empty my {list_name} list
+erase my {list_name} list
+wipe the {list_name} list
+delete the {list_name} list
+empty the {list_name} list
+delete my {list_name} list
+clear the {list_name} list
+erase the {list_name} list
+erase everything on the list
+reset my list
+erase everything on my list
+delete my list
+clear the list
+reset the list
+delete everything from my {list_name} list
+delete everything from the {list_name} list
+delete everything on the {list_name} list
+delete everything on my {list_name} list
+we don't need {task.item} , take it off the {list_name.shop} list
+we don't need {task.item} anymore, take it off the {list_name.shop} list
+we don't need {task.item} , take it off the list
+we don't need {task.item} anymore, take it off the list
+we don't need {task.item} any more, remove it
+I don't need {task.item} anymore, take it off the list
+I don't need {task.item} any more, remove it
+I don't need {task.item} any more, cross it off
+mark the {task.bought} as completed
+mark {task.bought} as done
+tick the {task.bought} as done
+check the {task.bought} off
+tick {task.bought} as bought
+check the {task.bought} as bought
+mark my task to {task} as completed
+set the task to {task} as finished
+set my task to {task} as done
+mark my task to {task} as finished
+mark the task to {task} as finished
+set my task to {task} as completed
+mark my task to {task} as done
+set the task to {task} as completed
+I finished {task.chore}, cross it off
+I finished the task {task.chore}, mark it as done
+I finished the task {task.chore}, check it off
+I've done the task {task.chore}, check it off
+I finished {task.chore}, check it off
+could you take {task.item} off my {list_name.shop} list
+please remove {task.item} off the {list_name.shop} list
+could you take {task.item} off the {list_name.shop} list
+can you take {task.item} from my {list_name.shop} list
+could you remove {task.item} from the {list_name.shop} list
+um take {task.item} off the {list_name.shop} list

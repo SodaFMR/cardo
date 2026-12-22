@@ -105,19 +105,7 @@ disculpa, ¿puedes repetir?
 ¿qué me decías?
 ¿qué estabas diciendo?
 ¿qué decías?
-# code-switched
-what?
-¿puedes repetir that?
-repeat please
-otra vez, please
-say that again
-¿qué? what was that
-# code-switched (fix round 1)
-repite please
-¿cómo? what
-dilo otra vez please
-¿qué dijiste? say again
-# it1: peticiones de repetir en más marcos (no te oigo, se cortó)
+# peticiones de repetir en más marcos (no te oigo, se cortó)
 ¿perdón, qué?
 ¿cómo dice?
 ¿cómo dice usted?

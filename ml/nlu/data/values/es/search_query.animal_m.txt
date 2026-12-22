@@ -1,0 +1,35 @@
+# search_query.animal_m (ES)
+elefante
+guepardo
+hipopótamo
+rinoceronte
+gorila
+oso polar
+oso pardo
+canguro
+koala
+panda
+perezoso
+perro
+gato
+hámster
+loro
+halcón
+colibrí
+tiburón
+delfín
+cocodrilo
+caballo
+lobo
+león
+tigre
+camello
+pingüino
+calamar gigante
+ornitorrinco
+mamut
+pulpo
+erizo
+toro
+galápago
+lince ibérico

@@ -107,14 +107,7 @@ dnd
 {on_off.verb} dnd
 {on_off.verb} dnd durante {duration}
 {on_off.verb} dnd hasta {datetime.bare}
-do not disturb
-# code-switched (fix round 1)
-{on_off.verb} no molestar please
-no molestar for {duration}
-no molestar hasta {datetime.bare} please
-{on_off.pon} el móvil en no molestar please
-no molestar until {datetime.bare}
-# date ranges, self-corrections, regional (fix round 1)
+# date ranges, self-corrections, regional
 {on_off.verb} no molestar {datetime.range}
 no molestar {datetime.range}
 {on_off.pon} el móvil en no molestar {datetime.range}

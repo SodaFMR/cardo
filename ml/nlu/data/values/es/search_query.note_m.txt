@@ -1,0 +1,32 @@
+# search_query.note_m (ES)
+wifi
+garaje
+coche
+seguro
+seguro del coche
+viaje
+viaje a italia
+cumpleaños
+proyecto
+trabajo
+médico
+dentista
+cole
+colegio
+fontanero
+electricista
+alquiler
+código de la alarma
+código de la puerta
+gimnasio
+jardín
+menú
+presupuesto
+vuelo
+hotel
+piso
+préstamo
+regalo de mamá
+número de la taquilla
+pasaporte
+perro

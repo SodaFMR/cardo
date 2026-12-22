@@ -40,7 +40,7 @@ P_POLITE = 0.1  # prepend please / por favor, or append thanks / gracias
 P_LONG_EXTENSION = 0.05  # extend a free-text slot with further values joined by "and" / "y"
 P_STRIP_ACCENTS = 0.05  # Spanish only: written accents dropped, as typed or by some ASR ("callate"); ñ stays
 
-# Free-text slot types that may be extended with more dictated content (controller ruling R13).
+# Free-text slot types that may be extended with more dictated content.
 EXTENDABLE_SLOTS = ("message_body", "note_text", "task")
 # A long extension adds one more value, and a third one with this probability.
 P_LONG_THIRD_VALUE = 0.5
@@ -48,11 +48,6 @@ P_LONG_THIRD_VALUE = 0.5
 # instead of at a span edge.
 P_FILLER_INSIDE_DICTATED = 0.15
 P_SECOND_FILLER = 0.2
-# Share of politeness noise that uses the other language's word ("cancela la alarma please"), only on
-# utterances of at least this many words, so one code-switched politeness word never decides the majority
-# language (LABELING.md §2) and stops being a language cue on its own.
-P_POLITE_OTHER_LANG = 0.15
-MIN_WORDS_FOR_OTHER_LANG_POLITE = 3
 
 FILLERS = {
     "en": [["um"], ["uh"], ["like"], ["so"], ["well"], ["hey"], ["you", "know"]],
@@ -379,14 +374,10 @@ def insert_fillers(tokens: Tokens, span_types: SpanTypes, lang: str, rng: random
 
 
 def add_politeness(tokens: Tokens, lang: str, rng: random.Random) -> tuple[Tokens, bool]:
-    """Prepend please / por favor or append thanks / gracias, unless the utterance already has one.
-
-    On longer utterances the word is sometimes the other language's (``P_POLITE_OTHER_LANG``)."""
+    """Prepend please / por favor or append thanks / gracias, unless the utterance already has one."""
     present = " ".join(w for t in tokens for w in _words(t.surface))
     if any(p in present for p in ("please", "por favor", "thanks", "gracias", "porfa")):
         return tokens, False
-    if len(present.split()) >= MIN_WORDS_FOR_OTHER_LANG_POLITE and rng.random() < P_POLITE_OTHER_LANG:
-        lang = "en" if lang == "es" else "es"
     if rng.random() < 0.5:
         words = rng.choice(POLITE_PREFIX[lang])
         if tokens and tokens[0].surface[:1].isupper():

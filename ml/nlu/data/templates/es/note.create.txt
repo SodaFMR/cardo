@@ -1,4 +1,4 @@
-# note.create (ES) - domain B2. note_text.fact = statement usable after "apunta que"
+# note.create (ES) note_text.fact = statement usable after "apunta que"
 apunta que {note_text.fact}
 apúntame que {note_text.fact}
 anota que {note_text.fact}
@@ -69,16 +69,7 @@ este apunta que {note_text.fact}
 pues anota {note_text}
 a ver apunta {note_text}
 oye toma una nota {note_text}
-apunta en mis notes que {note_text.fact}
-# code-switched (fix round 1)
-guarda una note {note_text}
-apunta en mis notes {note_text}
-haz una note {note_text}
-apunta que {note_text.fact}, thanks
-toma nota {note_text} please
-anota en mis notes {note_text}
-# long preambles (fix round 1)
+# long preambles
 pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que toma nota: {note_text}
-oye mira estaba pensando una cosa y la verdad es que necesito que guarda una note {note_text}
 bueno perdona que te moleste, ya sé que es una tontería pero anota esto {note_text}
 vale pues estoy a punto de salir de casa y no quiero olvidarme así que toma nota que {note_text.fact}

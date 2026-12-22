@@ -1,0 +1,40 @@
+# datetime.holiday (ES)
+navidad
+Navidad
+nochebuena
+nochevieja
+reyes
+el día de reyes
+Halloween
+semana santa
+Semana Santa
+san valentín
+el día de la madre
+el día del padre
+el viernes santo
+el domingo de resurrección
+el lunes de pascua
+el miércoles de ceniza
+carnaval
+san juan
+la feria de abril
+san fermín
+las fallas
+el día de la constitución
+la inmaculada
+el día de la hispanidad
+todos los santos
+el día de muertos
+el black friday
+el año nuevo chino
+el ramadán
+el día del trabajador
+el día de la mujer
+el día del libro
+sant jordi
+el solsticio de verano
+el puente de diciembre
+el corpus
+la virgen del pilar
+san isidro
+año nuevo

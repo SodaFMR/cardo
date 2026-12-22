@@ -1,0 +1,102 @@
+# search_query.phrase (ES)
+hola
+buenos días
+buenas noches
+buenas tardes
+gracias
+muchas gracias
+por favor
+adiós
+hasta luego
+hasta mañana
+nos vemos mañana
+te quiero
+te echo de menos
+perdona
+perdón
+lo siento
+feliz cumpleaños
+feliz navidad
+feliz año nuevo
+buena suerte
+salud
+enhorabuena
+dónde está el baño
+dónde está el hotel
+dónde está el hospital más cercano
+cuánto cuesta
+cuánto vale esto
+no hablo inglés
+habla usted español
+no entiendo
+puede ayudarme
+necesito un médico
+llame a una ambulancia
+me he perdido
+una mesa para dos por favor
+la cuenta por favor
+me trae la carta
+soy vegetariano
+soy alérgica a los cacahuetes
+tengo una reserva
+a qué hora cierran
+a qué hora es el desayuno
+está lejos
+gire a la izquierda
+siga todo recto
+me gustaría un café
+una cerveza por favor
+dos billetes por favor
+ida y vuelta
+cómo te llamas
+me llamo Laura
+encantado
+encantado de conocerte
+cómo estás
+estoy bien gracias
+soy de España
+de dónde eres
+tengo hambre
+tengo sed
+estoy cansado
+está delicioso
+es demasiado caro
+puedo pagar con tarjeta
+tienen wifi
+cuál es la clave del wifi
+he perdido el pasaporte
+no ha llegado mi maleta
+la habitación está sucia
+no funciona el aire acondicionado
+llego en diez minutos
+llego tarde
+espérame
+llámame mañana
+recuérdamelo luego
+apaga la alarma
+pon un temporizador
+mándame un mensaje
+pon música
+abre la puerta
+cierra la ventana
+gato
+perro
+agua
+pan
+precioso
+amigo
+amor
+estación de tren
+mariposa
+hoy hace muy buen tiempo
+me duele la cabeza
+me duele aquí
+busco una farmacia
+nos puede hacer una foto
+cuándo sale el próximo tren
+está ocupado este asiento
+quédese con el cambio
+que tenga un buen día
+que te mejores
+solo estoy mirando
+lo tienen en una talla menos

@@ -1,4 +1,4 @@
-# note_text.fact (ES): full statements usable after 'apunta que'. Domain B2
+# note_text.fact (ES): full statements usable after 'apunta que'
 Carlos calza el 37
 Emma tiene alergia al marisco
 Juan calza el 44

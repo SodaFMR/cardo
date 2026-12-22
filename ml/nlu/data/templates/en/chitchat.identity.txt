@@ -97,17 +97,7 @@ am I speaking to a human
 am I speaking to a machine
 who is Cardo
 who's Cardo
-# code-switched
-¿quién eres?
-who are you, tú
-what's tu nombre
-quién eres you
-are you un robot
-who made you, quién te hizo
-# code-switched (fix round 1)
-what's your nombre
-what are you exactly qué eres
-# it1: identity questions in more frames
+# identity questions in more frames
 who are you anyway
 who are you again
 and who are you

@@ -1,4 +1,4 @@
-# calendar.create (EN) - domain B2. event_title.a = starts with consonant sound, .an = vowel sound, plain = no article needed
+# calendar.create (EN) event_title.a = starts with consonant sound, .an = vowel sound, plain = no article needed
 schedule a {event_title.a} {datetime}
 schedule an {event_title.an} {datetime}
 schedule {event_title} {datetime}
@@ -75,21 +75,12 @@ so I need to schedule a {event_title.a} {datetime}
 I need to schedule a {event_title.a} {datetime}
 I want to add {event_title} to my calendar {datetime}
 I'd like to book an {event_title.an} {datetime}
-schedule {event_title} {datetime} por favor
-# code-switched (fix round 1)
-schedule a {event_title.a} {datetime} en {location}
-add {event_title} to my calendario {datetime}
-schedule {event_title} para {datetime.bare}
-schedule {event_title} {datetime} por {duration.event}
-oye schedule a {event_title.a} {datetime}
-put {event_title} in my calendar para {datetime.bare}
-schedule an {event_title.an} {datetime} en la {location.the}
-# date ranges, self-corrections, regional (fix round 1)
+# date ranges, self-corrections, regional
 schedule {event_title} {datetime.range}
 add {event_title} to my calendar {datetime.range}
 put {event_title} on my calendar {datetime.range}
 create an event called {event_title} {datetime.range}
-# long preambles (fix round 1)
+# long preambles
 sorry to bother you but it's been one of those days and I really need you to schedule an {event_title.an} {datetime}
 okay so I've got a really busy week and I keep forgetting things so can you add a {event_title.a} to my calendar {datetime}
 so I was just talking to a friend of mine and she said I should ask you to schedule {event_title} {datetime} for {duration.event}

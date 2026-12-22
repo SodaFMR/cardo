@@ -1,4 +1,4 @@
-# calendar.query (EN) - domain B2. "next" is a keyword, not a datetime
+# calendar.query (EN) "next" is a keyword, not a datetime
 what's on my calendar
 what's on my calendar {datetime}
 what's on my calendar for {datetime.bare}
@@ -89,14 +89,7 @@ upcoming events
 upcoming meetings
 upcoming appointments
 whats on my calendar {datetime}
-# code-switched (fix round 1)
-what's on my calendario
-what's on my calendario {datetime}
-do I have algo {datetime}
-any eventos {datetime}
-what do I have para {datetime.bare}
-when is mi next meeting
-# date ranges, self-corrections, regional (fix round 1)
+# date ranges, self-corrections, regional
 what's on my calendar {datetime.range}
 what do I have {datetime.range}
 do I have anything {datetime.range}
@@ -105,7 +98,7 @@ any meetings {datetime.range}
 am I free {datetime.range}
 what events do I have {datetime.range}
 what's my schedule {datetime.range}
-# it1: show/see/check the calendar, how does my day look
+# show/see/check the calendar, how does my day look
 show my calendar
 show me my calendar
 show me the calendar
@@ -122,11 +115,76 @@ what does my calendar say
 what does my calendar look like
 how does my calendar look
 how's my calendar looking
-how does my day look
 how does my week look
-what does my day look like
 how busy am I
 am I busy
-how busy is my day
 how does {datetime.day} look for me
 what's my schedule like {datetime.day}
+when is my {event_title.appt} meeting
+when is the {event_title.appt} appointment
+when is the {event_title.appt} lesson
+what time is my {event_title.appt} lesson
+what time is the {event_title.appt} meeting
+what time is the {event_title.appt} lesson
+what time is my {event_title.appt} class
+what time is the {event_title.appt} class
+what time is my {event_title.appt} appointment
+when is the {event_title.appt} meeting
+when is my {event_title.appt} class
+what time is the {event_title.appt} appointment
+what time is my {event_title.appt} meeting
+when is the {event_title.appt} class
+when's the {event_title.whole}
+what time is my {event_title.whole}
+what time's my {event_title.whole}
+when is my {event_title.whole}
+when is the {event_title.whole}
+what time's the {event_title.whole}
+when's my {event_title.whole}
+what time is the {event_title.whole}
+which day is my {event_title.appt} appointment
+which day is the {event_title.appt} appointment
+what day is the {event_title.whole}
+what day is the {event_title.appt} appointment
+what day is my {event_title.whole}
+what day is my {event_title.appt} appointment
+which day is my {event_title.whole}
+which day is the {event_title.whole}
+have I got an {event_title.whole} {datetime}
+have I got the {event_title.whole} {datetime}
+do I have an {event_title.whole} {datetime}
+have I got a {event_title.whole} {datetime}
+do I have the {event_title.whole} {datetime}
+do I have a {event_title.whole} {datetime}
+when do I have the {event_title.whole}
+when do I have my {event_title.appt} appointment
+when do I have my {event_title.whole}
+what time do I have the {event_title.whole}
+what time do I have the {event_title.appt} appointment
+what time do I have my {event_title.whole}
+when do I have the {event_title.appt} appointment
+what time do I have my {event_title.appt} appointment
+when does the {event_title.whole} end
+what time does the {event_title.whole} begin
+when does the {event_title.whole} finish
+when does the {event_title.whole} begin
+what time does the {event_title.whole} start
+what time does my {event_title.whole} end
+remind me when my {event_title.whole}
+where is the {event_title.whole} is
+how long is the {event_title.whole} is
+remind me when the {event_title.appt} appointment is
+where is the {event_title.appt} appointment is
+remind me when the {event_title.appt} appointment
+where is the {event_title.appt} appointment
+how long is my {event_title.whole}
+find the {event_title.appt} appointment on my calendar
+show me my {event_title.appt} appointment on my calendar
+look up the {event_title.appt} appointment in my calendar
+show me the {event_title.appt} appointment in my calendar
+find the {event_title.appt} appointment in my calendar
+find my {event_title.appt} appointment on my calendar
+is my {event_title.appt} appointment {datetime}
+is my {event_title.whole} {datetime}
+is the {event_title.whole} {datetime}
+is the {event_title.appt} appointment {datetime}

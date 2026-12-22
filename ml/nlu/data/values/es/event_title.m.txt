@@ -1,4 +1,4 @@
-# event_title.m (ES): masculine nouns, used after "un". Domain B2
+# event_title.m (ES): masculine nouns, used after "un"
 almuerzo con Marta
 almuerzo con el equipo
 café con Emma

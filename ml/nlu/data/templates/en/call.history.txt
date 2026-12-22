@@ -1,158 +1,235 @@
-# call.history (EN): show or read the call log
-show my call history
+# call.history (EN)
 show my recent calls
-show me my recent calls
-show the call log
-show me the call log
-open the call log
-open call history
-open my call history
-open my recent calls
+show my calls
+view my last calls
+see my last calls
 read my call log
-read my call history
 read my recent calls
-read out my recent calls
-who called me
-who called me today
-who called me last
-who called me earlier
-who called me yesterday
-who called me last night
-who called
-who just called
-who just called me
-who was that call from
-who was the last call from
-who rang me
-who phoned me
-who tried to call me
-who has called me recently
-who has been calling me
-who's been calling me
-did anyone call
-did anyone call me
-did anyone call me today
-did someone call me
-did I get any calls
-did I get any calls today
-did mom call me
-did my boss call
-did ana call me
-was there a call for me
-any missed calls
-any missed calls today
-any calls I missed
-any calls while I was away
-do I have any missed calls
-do I have missed calls
-do I have any missed calls today
-have I missed any calls
-have I missed any calls today
-how many missed calls do I have
-how many calls did I miss
-what calls did I miss
-what calls did I miss today
-what are my recent calls
-what was my last call
-what was the last call I got
-show missed calls
-show me my missed calls
-show my missed calls
+open my calls
+read out my last calls
+see my call history
+view my calls
+check my calls
+list the recent calls
+read my last calls
+view the call log
+list my last calls
+check the call log
+view missed calls
+check missed calls
 read my missed calls
+show me the missed calls
+show me the calls I missed
 read me my missed calls
-list my calls
-list recent calls
-list missed calls
+read out missed calls
+read me missed calls
+check the missed calls
+read missed calls
+view the missed calls
+read out the calls I missed
+read me the calls I missed
 list my missed calls
+check the calls I missed
+show me missed calls
+my missed calls
+incoming calls
 recent calls
 call history
-call log
+my recent calls
 missed calls
-check my missed calls
-check my call log
-check my call history
-tell me who called
-tell me my missed calls
-tell me who called me today
-let me see my call history
-can you read my call history
-could you show me the call log
-can you show me my missed calls?
-show incoming calls
-show outgoing calls
-show my last calls
+outgoing calls
+call log
+who just called earlier
+who called yesterday
+who called while I was out today
+who rang me
+who called earlier
+who called me yesterday
+who was calling
+who just called last night
+who called me today
+who rang last night
+who was calling this morning
+who just rang today
+who was that yesterday
+who just called yesterday
+who phoned
+who just rang
+who was calling yesterday
+who called while I was out
+who phoned last night
+who rang me today
+who was it that called
+who did I just call
+who was the last call from
+who was that call from
 who did I call last
-# code-switched (fix round 1)
-who called me hoy
-show my llamadas perdidas
-any llamadas perdidas
-did anyone call me hoy
-show me mis recent calls
-list my llamadas
-# it1: did/has X called — the name is not a slot (call.history carries none)
-did Hannah call
-did the dentist call
-did Dr. Patel call
-did the dentist call me today
-did Ella call me today
-did my wife call me today
-did Hannah call earlier
-did my brother call earlier
-did the dentist call earlier
-has Noah called
-has my boss called
-has my dad called
-has my husband called me
-has my brother called me
-has my sister called me
-has Ryan called today
-has Ava called today
-has my husband called today
-did my dad try to call me
-did Olivia try to call me
-did Hannah try to call me
-did Mike ring me
-did my mom ring me
-did James ring me
-did I miss a call from Dr. Patel
-did I miss a call from my husband
-did I miss a call from Liam
-did I get a call from Chris
-did I get a call from Ryan
-did I get a call from Emma
-any calls from Ava
-any calls from Lily
-any calls from Hannah
-any missed calls from Ryan
-any missed calls from Zoe
-any missed calls from Ava
-were there any calls from Ryan
-were there any calls from my dad
-were there any calls from Ava
-have I had a call from Tom
-have I had a call from grandma
-have I had a call from my brother
-when did James call
-when did Emma call
-when did my boss call
-when did Liam last call me
-when did Jake last call me
-when did Ava last call me
-how many times did Tom call
-how many times did my wife call
-how many times did Hannah call
-show calls from Chloe
-show calls from Hannah
-show calls from Noah
-show me the calls from grandma
-show me the calls from my boss
-show me the calls from my brother
-missed calls from Jake
-missed calls from Ryan
-missed calls from Mike
-did my sister phone
-did Tom phone
-did Megan phone
-has James tried to reach me by phone
-has Hannah tried to reach me by phone
-has Ryan tried to reach me by phone
+who was the last person to call me
+do I have any missed calls
+do I have any calls yesterday
+did I get any missed calls while I was away
+any missed calls while I was away
+were there any calls
+did I get any missed calls yesterday
+any missed calls this morning
+are there any calls today
+did I get any calls today
+have I got any calls today
+have I got any calls this morning
+do I have any calls this morning
+are there any missed calls while I was away
+have I got any calls yesterday
+did someone call
+did anybody called
+did anybody ring
+has anybody called me
+has anybody ring
+has anybody call me
+has anyone called me
+did anybody call
+has anybody called
+has anybody phoned
+how many calls did I get today
+how many calls did I miss
+how many missed calls do I have
+how many people called me
+how many missed calls are there
+which calls did I get today
+which calls did I miss this morning
+what calls did I get yesterday
+what calls did I get this morning
+what calls did I get
+which calls did I get
+what calls did I miss today
+which calls did I miss
+did I miss a call
+have I missed any calls
+did I miss any calls
+have I missed a call
+tell me who called me
+tell me who has called
+tell me who rang
+tell me who called
+tell me who I missed a call from
+can you check my call history
+I want to see my call history
+I want to show me my missed calls
+I want to check my call history
+please check my missed calls
+please check my recent calls
+can you see my missed calls
+let me check my missed calls
+did someone from school call
+did anyone from school call
+did anyone from work call
+did someone from work call
+did someone from the bank call
+did {contact} phone
+did {contact} call me
+did {contact} phone me
+did {contact} call today
+did {contact} call earlier
+did {contact} call
+did {contact} call yesterday
+did {contact} call back
+did {contact} ring
+did {contact} try to call me
+did {contact} ring me
+did {contact} call this morning
+did my {contact.relation} call
+did my {contact.relation} call this morning
+did my {contact.relation} phone
+did my {contact.relation} call me
+did my {contact.relation} ring me
+did my {contact.relation} ring
+did my {contact.relation} call back
+did my {contact.relation} call today
+did my {contact.relation} try to call me
+did the {contact.role} call today
+did the {contact.role} call me
+did the {contact.role} call
+did the {contact.role} ring
+did the {contact.role} call back
+did the {contact.role} phone
+has {contact} been calling me
+has {contact} called back
+has {contact} called today
+has {contact} tried to call me
+has {contact} called me
+has {contact} phoned
+has {contact} called
+has {contact} rung
+has my {contact.relation} called today
+has my {contact.relation} called
+has my {contact.relation} rung
+has my {contact.relation} called back
+has my {contact.relation} tried to call me
+has my {contact.relation} phoned
+has my {contact.relation} called me
+are there any missed calls from {contact}
+do I have any missed calls from {contact}
+have I got any missed calls from {contact}
+were there any calls from {contact}
+have I got any calls from {contact}
+do I have any calls from {contact}
+are there any calls from {contact}
+were there any missed calls from {contact}
+any calls from {contact}
+any missed calls from {contact}
+were there any missed calls from my {contact.relation}
+any calls from my {contact.relation}
+were there any calls from my {contact.relation}
+do I have any missed calls from my {contact.relation}
+any missed calls from my {contact.relation}
+do I have any calls from my {contact.relation}
+did I get a call from {contact}
+was there a call from {contact}
+is there a missed call from {contact}
+did I miss a call from {contact}
+have I had a call from {contact}
+did I miss a call from my {contact.relation}
+have I had a call from my {contact.relation}
+did I get a call from my {contact.relation}
+when did {contact} ring
+when did {contact} last call
+when did {contact} call me
+when did {contact} ring me
+when did {contact} phone
+when did {contact} call
+when did {contact} last call me
+when did my {contact.relation} last call
+when did my {contact.relation} ring
+when did my {contact.relation} call
+when did my {contact.relation} call me
+when did my {contact.relation} last call me
+how many times did {contact} ring
+how many times did {contact} call
+how many times did {contact} phone
+how many times did {contact} call me
+check calls from {contact}
+check missed calls from {contact}
+list calls from {contact}
+show the calls from {contact}
+show me missed calls from {contact}
+show me the calls from {contact}
+list missed calls from {contact}
+show missed calls from {contact}
+show me calls from {contact}
+show me the missed calls from {contact}
+missed calls from {contact}
+calls from {contact}
+when did I last speak to {contact}
+when did I last phone {contact}
+when did I last ring {contact}
+when did I last call {contact}
+when was the last time {contact} called
+when was the last time {contact} called me
+was that {contact} calling
+was that {contact} who called
+was that {contact} on the phone
+tell me if {contact} rang
+tell me if {contact} has called
+tell me if {contact} called
+um did {contact} call
+um did {contact} call me
+so I was just talking to a friend of mine and she said I should ask you to show me my missed calls

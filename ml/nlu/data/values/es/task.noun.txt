@@ -1,4 +1,4 @@
-# task.noun (ES): noun phrases for 'recuérdame lo de {task.noun}' / 'recordatorio de {task.noun}'. Domain B2
+# task.noun (ES): noun phrases for 'recuérdame lo de {task.noun}' / 'recordatorio de {task.noun}'
 la cita con el dentista
 la cita del dentista
 la cita con el médico

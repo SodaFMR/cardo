@@ -1,0 +1,29 @@
+# search_query.team (EN)
+Real Madrid
+Barcelona
+Manchester United
+Manchester City
+Liverpool
+Chelsea
+Arsenal
+Tottenham
+Juventus
+Inter Milan
+AC Milan
+Bayern Munich
+PSG
+Ajax
+Boca Juniors
+River Plate
+Atlético Madrid
+Sevilla
+Valencia
+Everton
+Newcastle
+Aston Villa
+Celtic
+Rangers
+Spain
+Argentina
+Brazil
+England

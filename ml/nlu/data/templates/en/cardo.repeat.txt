@@ -74,20 +74,7 @@ run that by me again
 run that again
 can you say that one more time
 can you speak up
-# code-switched
-what, otra vez
-can you repeat eso
-say it otra vez
-repite that please
-¿cómo? what was that
-otra vez please
-# code-switched (fix round 1)
-say that again por favor
-what? cómo
-repeat eso
-come again repite
-can you repeat that otra vez
-# it1: repeat requests in many frames (pardon/beg pardon, didn't catch, cut out)
+# repeat requests in many frames (pardon/beg pardon, didn't catch, cut out)
 I beg your pardon
 beg your pardon
 sorry, pardon

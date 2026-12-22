@@ -1,0 +1,177 @@
+# cardo.settings (EN)
+switch the language
+set your settings
+switch your wake phrase
+switch the voice
+change the assistant language
+change the wake word
+change the language
+switch your language
+change the voice
+set the assistant language
+switch the wake phrase
+change your wake phrase
+set your voice
+set the wake word
+set the settings
+set your wake phrase
+change the language to english
+set the language to spanish
+switch the language to english
+change your language to spanish
+change the language to spanish
+switch your language to english
+set the language to english
+switch the language to spanish
+set your language to spanish
+set your language to english
+talk to me in spanish
+speak english
+answer me in spanish
+from now on speak spanish
+reply in english
+from now on speak english
+talk to me in english
+reply in spanish
+speak spanish
+talk in spanish
+answer me in english
+switch to english
+can you switch to spanish
+I want you to answer in english
+I want you to switch to spanish
+could you speak english
+please answer in spanish
+voice settings
+language settings
+change your language
+change language
+which languages can you use, change it
+use another language
+speak another language
+retrain my voice
+train my voice
+learn my voice again
+set up my voice
+record my voice again
+re-record my voice again
+register my voice
+set up my voice again
+retrain my voice again
+train my voice again
+register my voice again
+relearn my voice
+enroll my voice
+record my voice
+remove my voiceprint
+forget my voice data
+erase my voice data
+remove what you know about my voice
+erase my voiceprint
+delete my voice data
+remove my voice profile
+remove my voice
+clear what you know about my voice
+erase what you know about my voice
+I want to train my voice
+I want to record my voice again
+start voice training
+redo the voice setup
+I want to teach you my voice
+teach you my voice
+voice training
+do the voice training again
+only answer me
+don't listen to anyone else
+recognise only my voice
+stop responding to other people
+only respond to my voice
+only obey my voice
+don't answer strangers
+only listen to me
+you're not recognizing my voice, learn it again
+you keep missing my voice, retrain it
+you don't recognise my voice
+set another wake phrase
+change a new wake word
+pick another wake word
+change a new voice
+pick a different voice
+change a different wake word
+use a different wake word
+pick a different wake word
+I want to call you with another word
+use a different name to wake you
+turn off the wake word
+stop listening for hey Cardo
+disable the wake word
+turn on the wake word
+change the word that wakes you
+enable hey Cardo
+change your name
+quit searching online
+stop using the web
+stop going online
+quit connecting to the internet
+stop using the internet
+quit using the web
+stop connecting to the internet
+stop searching online
+quit using the internet
+quit going online
+work offline
+only work offline
+don't look things up online
+go offline
+switch to offline mode
+never go online
+don't go online
+don't use the internet
+use offline mode
+stay offline
+disable web answers
+turn off online answers
+let yourself use the internet
+enable web answers
+allow yourself to go online
+turn on online answers
+you can use the internet
+allow online answers
+open your options
+take me to your settings
+go to the Cardo options
+go to Cardo's settings
+show your options
+bring up the assistant settings
+take me to your options
+open Cardo's settings
+show your settings
+show me Cardo's settings
+assistant settings
+your preferences
+Cardo settings
+your settings
+settings for Cardo
+your configuration
+I want to change your settings
+I'd like to change your settings
+can I customise you
+let me change the way you talk
+I'd like to adjust your settings
+use only what's on the phone
+set up my ai account
+connect an ai account
+change the ai you use
+connect my chatgpt account
+use a different ai
+use a female voice
+use a male voice
+talk slower
+speak more slowly
+speak faster
+sound different
+um open your settings
+um change your language
+hey change your voice
+hey speak spanish
+hey learn my voice

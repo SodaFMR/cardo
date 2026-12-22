@@ -1,4 +1,4 @@
-# event_title.f (ES): feminine nouns, used after "una". Domain B2
+# event_title.f (ES): feminine nouns, used after "una"
 reunión con Juan
 reunión con Sara
 reunión de equipo

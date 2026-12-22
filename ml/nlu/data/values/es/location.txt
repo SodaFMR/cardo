@@ -1,4 +1,4 @@
-# location (ES): no article (or article part of the name). Domain B2
+# location (ES): no article (or article part of the name)
 casa
 casa de Ana
 casa de mis padres

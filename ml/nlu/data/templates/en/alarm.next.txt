@@ -50,14 +50,7 @@ when am I waking up tomorrow
 when do I need to get up
 will my alarm go off tomorrow
 what time will the alarm wake me up
-# code-switched (fix round 1)
-when is mi next alarm
-when does the alarma ring
-cuándo is my next alarm
-do I have an alarma set
-what time is my próxima alarm
-is there an alarm para mañana
-# it1: alarm questions that mention a time (no slots)
+# alarm questions that mention a time (no slots)
 is my alarm set for 6 am
 is my alarm set for seven tomorrow
 is there an alarm at 7:15

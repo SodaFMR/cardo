@@ -1,0 +1,31 @@
+# datetime.calde (ES)
+mañana
+mañana
+hoy
+hoy
+esta tarde
+las 5
+las cinco
+las 10
+las diez y media
+mañana a las 9
+la semana que viene
+pasado mañana
+esta noche
+las tres de la tarde
+las 4 y media
+las once
+mañana por la tarde
+mañana por la mañana
+este viernes
+este mediodía
+las 12
+las seis
+las doce y cuarto
+esta semana
+las 9:30
+la una
+las dos
+hoy a las siete
+este sábado
+las cuatro de la tarde

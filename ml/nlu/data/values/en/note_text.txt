@@ -1,4 +1,4 @@
-# note_text (EN): dictated note content, fragments or statements; usable after 'write down', 'take a note'. Domain B2
+# note_text (EN): dictated note content, fragments or statements; usable after 'write down', 'take a note'
 a list of things to do before the baby arrives finish the nursery install the car seat pack the hospital bag
 anna's new phone number is 555 0187 and she moved to the apartment on elm street
 apps to download duolingo strava headspace
@@ -285,7 +285,7 @@ water the plants on sunday
 we need to talk to the neighbors about the noise
 wine for dinner a rioja or a malbec
 write a thank you note to aunt rose
-# long dictation (25-40 words, fix round 1)
+# long dictation
 recipe for the pasta sauce fry two chopped onions and four cloves of garlic until soft and then add the tomatoes and a pinch of sugar and don't forget to taste it before serving
 notes about the road trip book the car for six days and reserve the table at the seafood place and check whether the museum is open on monday and the passports expire in march so check that too
 from the call with the supplier we need to hire two more people in the spring and the budget for that comes out of the marketing line and put the next meeting in the calendar for the same time

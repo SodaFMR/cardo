@@ -202,16 +202,10 @@ play on {app_name.music}
 can you play {app_name.music}
 could you play {app_name.music}
 hey play {app_name.music}
-# code-switched (fix round 1)
-play some {media_query.genre} en {app_name.music}
-play algo de {media_query.artist}
-play mi {media_query.playlist} en {app_name.music}
-play música en {app_name.music}
-play {media_query} por favor
-# date ranges, self-corrections, regional (fix round 1)
+# date ranges, self-corrections, regional
 stick on some {media_query.genre}
 chuck on some {media_query.genre}
-# long preambles (fix round 1)
+# long preambles
 okay so I've got a really busy week and I keep forgetting things so can you play {app_name.music}
 so I was just talking to a friend of mine and she said I should ask you to play some songs
 ok so I was thinking about it and honestly I just need you to play {media_query} on {app_name.music} please

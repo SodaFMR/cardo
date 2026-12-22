@@ -99,17 +99,7 @@ modo de uso
 ¿qué puedes hacer sin conexión?
 ¿puedes decirme qué sabes hacer?
 ¿me puedes decir qué sabes hacer?
-# code-switched
-help
-what can you do
-ayuda, help me
-¿qué can you do?
-no sé qué decir, help
-# code-switched (fix round 1)
-¿qué puedes hacer? like what
-ayúdame please
-cómo te uso, help
-# it1: peticiones de ayuda en más marcos
+# peticiones de ayuda en más marcos
 échame una mano
 ¿me echas una mano?
 necesito que me ayudes

@@ -1,4 +1,4 @@
-# task.noun_nel (ES): task.noun values that do not start with "el"; used after "de". Assembler fix M7.
+# task.noun_nel (ES): task.noun values that do not start with "el"; used after "de".
 la cita con el dentista
 la cita del dentista
 la cita con el médico

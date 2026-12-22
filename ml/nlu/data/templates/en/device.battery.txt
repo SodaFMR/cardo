@@ -195,15 +195,9 @@ battery percentage please
 battery status please
 the battery level please
 check the battery level please
-# code-switched (fix round 1)
-how much batería do I have
-what's my battery level ahora
-battery level por favor
-how's the batería
-how much carga queda
-# date ranges, self-corrections, regional (fix round 1)
+# date ranges, self-corrections, regional
 how much battery have I got left
-# it1: battery sufficiency/charging questions
+# battery sufficiency/charging questions
 do I have enough battery for today
 do I have enough charge for the trip
 is my battery enough to last the day
@@ -228,5 +222,3 @@ what percentage is my phone at
 what percent is my phone
 is my battery going to make it
 will my phone make it through the day
-# it1: code-switch
-dime my battery level please

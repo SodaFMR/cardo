@@ -108,21 +108,7 @@ vamos
 vamos allá
 hecho
 trato hecho
-# code-switched
-yes
-yeah
-yes, dale
-sí, go ahead
-vale, yes please
-okay, vale
-sure, claro
-sí, please
-# code-switched (fix round 1)
-sí, yes
-dale, sure
-vale, ok
-claro que yes
-# it1: afirmaciones cortas, coloquiales y regionales
+# afirmaciones cortas, coloquiales y regionales
 sí, sí
 sí, sí, claro
 sí, sí, hazlo

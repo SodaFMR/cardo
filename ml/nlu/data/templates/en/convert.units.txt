@@ -388,26 +388,12 @@ what's {quantity.fused_data_b} in {unit_to.data_a}
 {quantity.fused_data_b} in {unit_to.data_a}
 how many {unit_to.data_b} are in {quantity.fused_data_a}
 how many {unit_to.data_a} are in {quantity.fused_data_b}
-convierte {quantity} {unit_from.temp_a} to {unit_to.temp_b}
-convierte {quantity} {unit_from.temp_b} to {unit_to.temp_a}
-convierte {quantity} {unit_from.time_a} to {unit_to.time_b}
-convierte {quantity} {unit_from.time_b} to {unit_to.time_a}
-convierte {quantity} {unit_from.area_a} to {unit_to.area_b}
-convierte {quantity} {unit_from.area_b} to {unit_to.area_a}
 convert {quantity} {unit_from.speed_a} a {unit_to.speed_b}
 convert {quantity} {unit_from.speed_b} a {unit_to.speed_a}
 convert {quantity} {unit_from.data_a} a {unit_to.data_b}
 convert {quantity} {unit_from.data_b} a {unit_to.data_a}
 convert {quantity} {unit_from.length_a} a {unit_to.length_b}
 convert {quantity} {unit_from.length_b} a {unit_to.length_a}
-how many {unit_to.time_b} son {quantity} {unit_from.time_a}
-how many {unit_to.time_a} son {quantity} {unit_from.time_b}
-how many {unit_to.area_b} son {quantity} {unit_from.area_a}
-how many {unit_to.area_a} son {quantity} {unit_from.area_b}
-how many {unit_to.mass_b} son {quantity} {unit_from.mass_a}
-how many {unit_to.mass_a} son {quantity} {unit_from.mass_b}
-convert {quantity} {unit_from.length_a} to {unit_to.length_b} por favor
-convert {quantity} {unit_from.length_b} to {unit_to.length_a} por favor
 what is {quantity} degrees in {unit_to.temp_a}
 what is {quantity} degrees in {unit_to.temp_b}
 it's {quantity} {unit_from.temp_a} outside what's that in {unit_to.temp_b}
@@ -452,8 +438,85 @@ convert {quantity} {unit_from.temp_a} to {unit_to.temp_b} please
 convert {quantity} {unit_from.temp_b} to {unit_to.temp_a} please
 convert {quantity} {unit_from.time_a} to {unit_to.time_b} please
 convert {quantity} {unit_from.time_b} to {unit_to.time_a} please
-# code-switched (fix round 1)
-how many {unit_to.length_b} son {quantity} {unit_from.length_a}
-convert {quantity} {unit_from.temp_a} to {unit_to.temp_b} por favor
-how many {unit_to.volume_b} are {quantity} {unit_from.volume_a} en total
-convert {quantity} {unit_from.speed_a} para {unit_to.speed_b}
+change {quantity.money} {unit_from.cur} in {unit_to.cur}
+convert {quantity.money} {unit_from.cur} to {unit_to.cur}
+change {quantity.money} {unit_from.cur} to {unit_to.cur}
+change {quantity.money} {unit_from.cur} into {unit_to.cur}
+convert {quantity.money} {unit_from.cur} in {unit_to.cur}
+exchange {quantity.money} {unit_from.cur} to {unit_to.cur}
+exchange {quantity.money} {unit_from.cur} into {unit_to.cur}
+convert {quantity.money} {unit_from.cur} into {unit_to.cur}
+exchange {quantity.money} {unit_from.cur} in {unit_to.cur}
+what's {quantity.money} {unit_from.cur} in {unit_to.cur}
+what is {quantity.money} {unit_from.cur} in {unit_to.cur}
+how much is {quantity.money} {unit_from.cur} in {unit_to.cur}
+how much are {quantity.money} {unit_from.cur} in {unit_to.cur}
+how many {unit_to.cur} is {quantity.money} {unit_from.cur}
+how many {unit_to.cur} are there in {quantity.money} {unit_from.cur}
+how many {unit_to.cur} do I get for {quantity.money} {unit_from.cur}
+how many {unit_to.cur} for {quantity.money} {unit_from.cur}
+how many {unit_to.cur} are {quantity.money} {unit_from.cur}
+{quantity.money} {unit_from.cur} to {unit_to.cur}
+{quantity.money} {unit_from.cur} in {unit_to.cur} please
+{quantity.money} {unit_from.cur} into {unit_to.cur}
+{quantity.money} {unit_from.cur} into {unit_to.cur} please
+{quantity.money} {unit_from.cur} to {unit_to.cur} please
+{quantity.money} {unit_from.cur} in {unit_to.cur}
+how much is {quantity.one} {unit_from.cur1} in {unit_to.cur}
+how much is {quantity.one} {unit_from.cur1} worth in {unit_to.cur}
+how many {unit_to.cur} in {quantity.one} {unit_from.cur1}
+how many {unit_to.cur} to {quantity.one} {unit_from.cur1}
+how many {unit_to.cur} is {quantity.one} {unit_from.cur1}
+what is the {unit_from.cur1} to {unit_to.cur1} exchange rate
+check the {unit_from.cur1} to {unit_to.cur1} exchange rate
+check the {unit_from.cur1} to {unit_to.cur1} rate
+show me the {unit_from.cur1} to {unit_to.cur1} exchange rate
+what's the {unit_from.cur1} to {unit_to.cur1} conversion
+what's the {unit_from.cur1} to {unit_to.cur1} rate
+tell me the {unit_from.cur1} to {unit_to.cur1} conversion rate
+show me the {unit_from.cur1} to {unit_to.cur1} conversion rate
+what's the {unit_from.cur1} to {unit_to.cur1} conversion rate
+check the {unit_from.cur1} to {unit_to.cur1} conversion rate
+what is the {unit_from.cur1} to {unit_to.cur1} rate
+what's the {unit_from.cur1} to {unit_to.cur1} exchange rate
+tell me the {unit_from.cur1} to {unit_to.cur1} exchange rate
+tell me the {unit_from.cur1} to {unit_to.cur1} conversion
+what's the exchange rate of the {unit_from.cur1}
+tell me the exchange rate of the {unit_from.cur1}
+what is the exchange rate for the {unit_from.cur1}
+check the exchange rate for the {unit_from.cur1}
+what is the exchange rate of the {unit_from.cur1}
+check the exchange rate of the {unit_from.cur1}
+what's the exchange rate for the {unit_from.cur1}
+tell me the exchange rate for the {unit_from.cur1}
+what's the exchange rate between {unit_from.cur1} and the {unit_to.cur1}
+what's the exchange rate between the {unit_from.cur1} and the {unit_to.cur1}
+what's the exchange rate from {unit_from.cur1} to the {unit_to.cur1}
+what's the exchange rate from the {unit_from.cur1} to the {unit_to.cur1}
+what's the exchange rate between {unit_from.cur1} to the {unit_to.cur1}
+what is the exchange rate from {unit_from.cur1} to the {unit_to.cur1}
+what's the exchange rate between the {unit_from.cur1} to the {unit_to.cur1}
+what is the exchange rate from the {unit_from.cur1} to the {unit_to.cur1}
+what's the {unit_from.cur1} today
+how's the {unit_from.cur1} doing against the {unit_to.cur1}
+how is the {unit_from.cur1} at today
+how is the {unit_from.cur1} worth in {unit_to.cur}
+what's the {unit_from.cur1} trading at
+how's the {unit_from.cur1} at today
+where's the {unit_from.cur1} at today
+how's the {unit_from.cur1} today
+how much is the {unit_from.cur1} against the {unit_to.cur1}
+how much is the {unit_from.cur1} right now
+how much is the {unit_from.cur1} worth
+how much is the {unit_from.cur1} worth today
+how much is the {unit_from.cur1} today
+{unit_from.cur1} exchange rate
+exchange rate {unit_from.cur1} to {unit_to.cur1}
+is the {unit_from.cur1} up against the {unit_to.cur1}
+{unit_from.cur1} to {unit_to.cur1} rate
+please convert {quantity.money} {unit_from.cur} into {unit_to.cur}
+can you convert {quantity.money} {unit_from.cur} into {unit_to.cur}
+can you convert {quantity.money} {unit_from.cur} to {unit_to.cur}
+please convert {quantity.money} {unit_from.cur} to {unit_to.cur}
+could you convert {quantity.money} {unit_from.cur} to {unit_to.cur}
+um how much is {quantity.money} {unit_from.cur} in {unit_to.cur}

@@ -1,4 +1,4 @@
-# task (EN): base-form verb phrases for 'remind me to {task}'. Domain B2
+# task (EN): base-form verb phrases for 'remind me to {task}'
 thank john for his help
 set the thermostat
 vacuum the living room
@@ -897,7 +897,7 @@ water the garden
 register for the marathon
 water the tomatoes
 organize my desk
-# long dictation (25-40 words, fix round 1)
+# long dictation
 call the plumber about the leak in the kitchen and after that return the library books that are overdue and text Sarah that I'll be late if it takes too long
 send the report to the client and then call the legal team to double check the new clauses and don't forget to back up all the files before I leave
 change the sheets on all the beds and then vacuum the stairs and wipe down the kitchen counters and write the grocery list for the weekend

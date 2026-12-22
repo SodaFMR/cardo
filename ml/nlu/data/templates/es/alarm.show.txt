@@ -1,110 +1,87 @@
 # alarm.show (ES)
-muéstrame mis alarmas
-muéstrame las alarmas
-enséñame las alarmas
-enséñame mis alarmas
-muestra mis alarmas
-muestra las alarmas
-muestra todas mis alarmas
-ver alarmas
-ver mis alarmas
-lista de alarmas
-lista mis alarmas
-qué alarmas tengo
-qué alarmas tengo puestas
-qué alarmas hay
-cuáles son mis alarmas
-mis alarmas
-alarmas
-abre las alarmas
-abre mis alarmas
-revisa mis alarmas
-comprueba mis alarmas
+revisa todas mis alarmas
+muestra todas las alarmas
+comprueba todas mis alarmas
+lee todas las alarmas
+ver todas las alarmas
+ver todas mis alarmas
 dime mis alarmas
-dime qué alarmas tengo
+déjame ver las alarmas
+necesito ver las alarmas
+quiero ver mis alarmas
+enseña mis alarmas
+déjame ver todas mis alarmas
+abre mis alarmas
+quiero ver las alarmas
+necesito ver mis alarmas
+lista todas las alarmas
+revisa mis alarmas
 léeme las alarmas
-cancela mi alarma
-cancela la alarma
-cancela todas las alarmas
-cancela mis alarmas
-cancélame la alarma
-borra la alarma
-borra mi alarma
-borra todas las alarmas
-bórrame la alarma
-elimina la alarma
-elimina mis alarmas
-quita la alarma
-quita todas las alarmas
-quita el despertador
-apaga la alarma
-apaga mi alarma
-apaga todas las alarmas
-apaga el despertador
-apágame la alarma
-desactiva la alarma
-desactiva mis alarmas
-desactiva todas las alarmas
-desactívame la alarma
-anula la alarma
-descarta la alarma
-cambia la alarma
-cambia mi alarma
-modifica la alarma
+muestra mis alarmas
+necesito ver todas las alarmas
+qué alarmas están activas
+qué alarmas hay
+qué alarmas tengo puestas
+qué alarmas están puestas
+qué alarmas hay puestas
+qué alarmas tengo
+qué alarmas he puesto
+qué alarmas tengo activas
+qué alarmas tengo programadas
+cuántas alarmas he puesto
+cuáles son mis alarmas
+cuántas alarmas hay puestas
+cuántas alarmas tengo
+cuántas alarmas tengo activas
+cuáles son las alarmas que tengo
+mis alarmas por favor
+alarmas
+mis alarmas
+lista de alarmas
+las alarmas
+la lista de alarmas
+todas las alarmas
+abre mi lista de alarmas
+abre la lista de alarmas
+dime la lista de alarmas
+muéstrame mi lista de alarmas
+ver mi lista de alarmas
+léeme la lista de alarmas
+ver la lista de alarmas
+léeme mi lista de alarmas
 edita la alarma
-quiero cambiar la alarma
-quiero borrar una alarma
-quiero cancelar mi alarma
+abrir la alarma
+edita las alarmas
+déjame editar mis alarmas
+déjame editar las alarmas
+edita mis alarmas
+editar las alarmas
+abrir mi alarma
+abrir las alarmas
+abre mi alarma
+administra mis alarmas
+llévame a mis alarmas
+quiero gestionar las alarmas
+ve a mis alarmas
 gestiona mis alarmas
-detén la alarma
-para la alarma
-¿puedes cancelar mi alarma?
-puedes borrar la alarma por favor
-por favor apaga la alarma
-quita la alarma de las 7
-borra la alarma de mañana
-cancela la alarma de las siete y media
-elimina la alarma del lunes
-cancela la alarma que acabo de poner
-# code-switched (fix round 1)
-muéstrame mis alarms
-cancela mi alarm
-borra la alarm
-apaga the alarma
-lista mis alarmas por favor
-desactiva mis alarms
-# date ranges, self-corrections, regional (fix round 1)
-mostrame mis alarmas
-cancelá mi alarma
-# long preambles (fix round 1)
-oye pues tengo una semana muy liada y siempre se me olvidan las cosas así que cancela mi alarm
-pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que cancela mi alarma
-oye mira estaba pensando una cosa y la verdad es que necesito que cancela la alarma de las siete y media
-bueno perdona que te moleste, ya sé que es una tontería pero muéstrame mis alarmas
-# it1: gestionar una alarma existente nombrada por su hora (sin slots)
-apaga la alarma de las 7
-apaga la alarma de las seis y cuarto
-apaga mi alarma de mañana
-desactiva la alarma de las ocho
-desactiva la alarma de mañana
-quita la alarma de las 7:45
-quita la alarma de mañana por la mañana
-cancela la alarma de las nueve
-cancela mi alarma de las 6
-cancela la alarma del sábado
-borra la alarma de las cinco y media
-elimina la alarma de las 10
-elimina mi alarma de las siete
-cambia la alarma de las 8
-modifica la alarma de las siete
-muéstrame la alarma de mañana
-enséñame las alarmas del fin de semana
-vuelve a activar la alarma de las 7
-activa otra vez mi alarma de las 6
-para la alarma de las 8:20
-silencia la alarma de las 5
-# it1: code-switch (verbo inglés, mayoría española)
-cancel la alarma de mañana
-delete la alarma de las siete
-turn off la alarma del sábado
-show me mis alarmas de la semana
+me puedes decir mis alarmas
+me puedes decir las alarmas que tengo
+podrías enseñarme mis alarmas
+me puedes enseñarme las alarmas que tengo
+puedes leerme las alarmas que tengo
+puedes mostrarme las alarmas que tengo
+me puedes enseñarme mis alarmas
+me puedes leerme mis alarmas
+dime qué alarmas tengo
+tengo varias alarmas puestas
+dime las alarmas que he puesto
+dime cuántas alarmas tengo
+tengo más de una alarma
+oye enséñame las alarmas
+oye dime mis alarmas
+oye qué alarmas tengo
+pues dime qué alarmas hay
+pues enséñame mis alarmas
+qué tengo en la lista de alarmas
+qué hay en mi lista de alarmas
+oye mira estaba pensando una cosa y la verdad es que necesito que me digas qué alarmas tengo puestas

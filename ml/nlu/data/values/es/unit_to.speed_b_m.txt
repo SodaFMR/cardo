@@ -1,2 +1,2 @@
-# unit_to.speed_b_m (ES): masculine unit_to values of the speed split, side B; for "cuántos/cuántas". Assembler fix M2.
+# unit_to.speed_b_m (ES): masculine unit_to values of the speed split, side B; for "cuántos/cuántas".
 nudos

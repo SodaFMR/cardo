@@ -1,4 +1,4 @@
-# quantity.fused_speed_b (ES): quantity.fused_speed values on side B of the speed split; the from/to sides of a template never share a unit. Assembler fix M2.
+# quantity.fused_speed_b (ES): quantity.fused_speed values on side B of the speed split; the from/to sides of a template never share a unit.
 60mph
 30mph
 50mph

@@ -1,4 +1,4 @@
-# quantity.fused_volume_a (EN): quantity.fused_volume values on side A of the volume split; the from/to sides of a template never share a unit. Assembler fix M2.
+# quantity.fused_volume_a (EN): quantity.fused_volume values on side A of the volume split; the from/to sides of a template never share a unit.
 2l
 500ml
 1.5l

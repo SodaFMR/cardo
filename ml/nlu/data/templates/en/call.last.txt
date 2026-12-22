@@ -66,9 +66,3 @@ could you please redial the last number
 I missed a call can you call back
 I need to call back the last call
 let's call that number back
-# code-switched (fix round 1)
-redial el último number
-call back el último
-call the last número
-redial please ahora
-call back la última llamada

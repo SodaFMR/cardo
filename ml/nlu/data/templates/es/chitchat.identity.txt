@@ -111,17 +111,7 @@ necesito saber quién eres
 ¿hablo con una máquina?
 ¿hablo con una persona?
 ¿hablo con una IA?
-# code-switched
-who are you, ¿quién eres?
-¿cómo te llamas? what's your name
-are you un robot
-¿eres un robot, are you AI?
-what's tu nombre
-# code-switched (fix round 1)
-¿quién eres, who are you?
-¿eres un robot, really?
-¿qué eres exactly?
-# it1: preguntas de identidad en más marcos
+# preguntas de identidad en más marcos
 ¿y tú quién eres?
 ¿quién eres, Cardo?
 ¿cuál es tu nombre, por cierto?

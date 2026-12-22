@@ -1,4 +1,4 @@
-# unit_to.area_b_f (ES): fasculine/feminine unit_to values of the area split, side B; for "cuántos/cuántas". Assembler fix M2.
+# unit_to.area_b_f (ES): feminine unit_to values of the area split, side B; for "cuántos/cuántas".
 millas cuadradas
 yardas cuadradas
 pulgadas cuadradas

@@ -73,25 +73,94 @@ llama a mi {contact.relation} a su {number_label}
 dale un toque a {contact} al {number_label.al}
 marca el {number_label.al} de {contact}
 call a mi {contact.relation}
-llama a {contact} please
-please llama a {contact}
-llama a {contact} now
-# code-switched (fix round 1)
-llama a {contact} al {number_label.al} please
-llámale a {contact} now
-llama a mi {contact.relation} on speaker
-hazle un call a {contact}
-llama a {contact} right now
-llama a {contact} a su {number_label} please
-# date ranges, self-corrections, regional (fix round 1)
+# date ranges, self-corrections, regional
 llama a ana no espera {contact}
 llama a mamá perdón {contact}
 llama a pedro no digo {contact}
 llamá a {contact}
 llamale a {contact}
 llamá a mi {contact.relation}
-# long preambles (fix round 1)
+# long preambles
 oye mira estaba pensando una cosa y la verdad es que necesito que llámale al {number_label.al} de {contact}
 bueno perdona que te moleste, ya sé que es una tontería pero llama a {contact} al número de {number_label.num}
-vale pues estoy a punto de salir de casa y no quiero olvidarme así que llama a {contact} please
 mira a ver, hoy ha sido uno de esos días y de verdad necesito que llama a {contact} en altavoz
+llámale a {contact} en {messaging_app.call}
+llama a {contact} en {messaging_app.call}
+llámale a {contact} usando {messaging_app.call}
+marca a {contact} con {messaging_app.call}
+llámale a {contact} por {messaging_app.call}
+llámale a {contact} desde {messaging_app.call}
+marca a {contact} en {messaging_app.call}
+marca a {contact} por {messaging_app.call}
+llama a {contact} por {messaging_app.call}
+telefonea a {contact} por {messaging_app.call}
+telefonea a {contact} con {messaging_app.call}
+llámale a {contact} con {messaging_app.call}
+marca a {contact} desde {messaging_app.call}
+llama a {contact} usando {messaging_app.call}
+telefonea a {contact} usando {messaging_app.call}
+llama a {contact} con {messaging_app.call}
+llámale a mi {contact.relation} desde {messaging_app.call}
+llámale a mi {contact.relation} usando {messaging_app.call}
+llama a mi {contact.relation} desde {messaging_app.call}
+llama a mi {contact.relation} con {messaging_app.call}
+llámale a mi {contact.relation} por {messaging_app.call}
+llama a mi {contact.relation} por {messaging_app.call}
+llama a mi {contact.relation} usando {messaging_app.call}
+llámale a mi {contact.relation} con {messaging_app.call}
+inicia una llamada de {messaging_app.call} a {contact}
+empieza una llamada de {messaging_app.call} con {contact}
+haz una llamada de {messaging_app.call} con {contact}
+hazle una llamada de {messaging_app.call} con {contact}
+hazle una llamada de {messaging_app.call} a {contact}
+haz una llamada de {messaging_app.call} a {contact}
+empieza una llamada de {messaging_app.call} a {contact}
+inicia una llamada de {messaging_app.call} con {contact}
+haz una llamada por {messaging_app.call} a {contact}
+hazle una llamada por {messaging_app.call} a {contact}
+quiero hacer una videollamada a {contact}
+haz una videollamada a {contact}
+empieza una videollamada a {contact}
+quiero hacer una videollamada con {contact}
+hazme una videollamada con {contact}
+inicia una videollamada con {contact}
+ponme una videollamada con {contact}
+hazme una videollamada a {contact}
+empieza una videollamada con {contact}
+haz una videollamada con {contact}
+quiero una videollamada a {contact}
+quiero una videollamada con {contact}
+inicia una videollamada a {contact}
+ponme una videollamada a {contact}
+inicia una videollamada a mi {contact.relation}
+quiero hacer una videollamada a mi {contact.relation}
+hazme una videollamada con mi {contact.relation}
+quiero hacer una videollamada con mi {contact.relation}
+inicia una videollamada con mi {contact.relation}
+haz una videollamada a mi {contact.relation}
+haz una videollamada con mi {contact.relation}
+hazme una videollamada a mi {contact.relation}
+inicia una videollamada con {contact} por {messaging_app.call}
+hazme una videollamada a {contact} por {messaging_app.call}
+haz una videollamada con {contact} por {messaging_app.call}
+inicia una videollamada a {contact} por {messaging_app.call}
+hazme una videollamada con {contact} por {messaging_app.call}
+haz una videollamada a {contact} por {messaging_app.call}
+videollamada a {contact}
+videollamada con {contact}
+videollamada a mi {contact.relation}
+videollamada con mi {contact.relation}
+hazle un {messaging_app.callnoun} a {contact}
+haz un {messaging_app.callnoun} a {contact}
+videollama a {contact}
+podrías hacer una videollamada con {contact} por {messaging_app.call}
+podrías llamar a {contact} por {messaging_app.call}
+podrías hacer una videollamada a {contact} por {messaging_app.call}
+necesito hacer una videollamada con {contact} por {messaging_app.call}
+quiero llamar a {contact} por {messaging_app.call}
+puedes hacer una videollamada con {contact}
+llama de nuevo a {contact}
+llama otra vez a {contact}
+llama rápido a {contact}
+contacta por teléfono con {contact}
+haz una llamada a {contact} por {messaging_app.call}

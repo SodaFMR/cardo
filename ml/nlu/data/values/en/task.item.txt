@@ -1,0 +1,104 @@
+# task.item (EN)
+milk
+eggs
+bread
+butter
+cheese
+bananas
+apples
+oranges
+tomatoes
+onions
+potatoes
+garlic
+lettuce
+carrots
+rice
+pasta
+flour
+sugar
+salt
+olive oil
+coffee
+tea
+orange juice
+yogurt
+ham
+chicken
+ground beef
+salmon
+tuna
+honey
+jam
+peanut butter
+cereal
+chocolate
+cookies
+ice cream
+beer
+red wine
+sparkling water
+toilet paper
+paper towels
+dish soap
+laundry detergent
+bleach
+shampoo
+toothpaste
+deodorant
+razor blades
+batteries
+light bulbs
+trash bags
+cat food
+dog food
+diapers
+baby wipes
+aspirin
+band aids
+sunscreen
+candles
+wrapping paper
+birthday cake
+new notebook
+printer ink
+stamps
+screwdriver
+nails
+white paint
+tent pegs
+sleeping bag
+phone charger
+passport
+swimsuit
+headphones
+scarf for mom
+lego set
+dune
+the shining
+inception
+frozen pizza
+lemons
+avocados
+almond milk
+oat milk
+tortillas
+sour cream
+mushrooms
+spinach
+strawberries
+half a dozen eggs
+two bottles of water
+kilo of rice
+six beers
+gluten free bread
+new socks
+hair ties
+tin foil
+cling film
+pint of milk
+washing powder
+bin bags
+crisps
+biscuits
+nappies

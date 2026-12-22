@@ -160,20 +160,14 @@ how do I {travel_mode.verb} {destination.home}
 navigate a {destination}
 directions a {destination}
 take me a {destination}
-# code-switched (fix round 1)
-directions to {destination} por favor
-take me to {destination} por favor
-navigate {destination.home} por favor
-directions to {destination} en {travel_mode.by}
-how do I get to {destination} ahora
-# date ranges, self-corrections, regional (fix round 1)
+# date ranges, self-corrections, regional
 directions to the airport no wait to {destination}
-# long preambles (fix round 1)
+# long preambles
 sorry to bother you but it's been one of those days and I really need you to take me to {destination} by {travel_mode.by}
 okay so I've got a really busy week and I keep forgetting things so can you directions to {destination} please
 so I was just talking to a friend of mine and she said I should ask you to directions to the airport no wait to {destination}
 ok so I was thinking about it and honestly I just need you to navigate {destination.home}
-# it1: directions/navigation to the nearest/closest X (proximity words outside the span)
+# directions/navigation to the nearest/closest X (proximity words outside the span)
 take me to the nearest {destination.near}
 take me to the closest {destination.near}
 directions to the closest {destination.near}

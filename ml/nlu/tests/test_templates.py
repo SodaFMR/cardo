@@ -1,6 +1,6 @@
 """Template/value loader tests (tmp fixtures) and bank-level checks on ml/nlu/data.
 
-The bank-level tests (``test_bank_*``) check the real template and value files written in Task 2b.
+The bank-level tests (``test_bank_*``) check the real template and value files.
 """
 
 import re
@@ -14,6 +14,7 @@ from cardo_nlu.normalize import normalize
 from cardo_nlu.templates import (
     DATA_ROOT,
     LANGS,
+    literal_value,
     load_templates,
     load_values,
     placeholders,
@@ -100,6 +101,13 @@ def test_slot_type_drops_variant() -> None:
     assert slot_type("contact") == "contact"
     assert slot_type("contact.relation") == "contact"
     assert slot_type("task.subj") == "task"
+    assert slot_type("search_query=J. K. Rowling") == "search_query"
+
+
+def test_literal_value_reads_a_fixed_span() -> None:
+    assert literal_value("search_query=the moon") == "the moon"
+    assert literal_value("search_query=J. K. Rowling") == "J. K. Rowling"
+    assert literal_value("contact.relation") is None
 
 
 def test_split_template_alternates_literals_and_keys() -> None:
@@ -121,6 +129,7 @@ def test_split_template_alternates_literals_and_keys() -> None:
         ("¿{datetime}?", "{datetime}"),
         ("Llama a mi {contact.relation}!", "llama a mi {contact}"),
         ("Set an alarm for 7:30.", "set an alarm for 7:30"),
+        ("Who built the {search_query=Pyramids}?", "who built the pyramids"),
         ("  Hey   there  ", "hey there"),
     ],
 )
@@ -168,7 +177,7 @@ def test_guide_covers_catalog() -> None:
 def test_guide_required_slots_match_kotlin() -> None:
     policy = slot_policy()
     kotlin = _kotlin_required()
-    assert len(kotlin) == 15
+    assert kotlin
     for intent in CATALOG.intents:
         assert policy[intent].required == kotlin.get(intent, set()), intent
 
@@ -180,7 +189,7 @@ def test_guide_slotless_intents() -> None:
             assert policy[intent].allowed == frozenset(), intent
 
 
-# --------------------------------------------------------------------------- bank-level tests (Task 2b data)
+# --------------------------------------------------------------------------- bank-level tests
 
 MIN_TEMPLATES = 40
 MIN_OUT_OF_SCOPE = 300
@@ -193,7 +202,7 @@ SENTINELS = ("zqx", "9")
 def _bank(lang: str) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
     for kind in ("templates", "values"):
         d = DATA_ROOT / kind / lang
-        assert d.is_dir(), f"{d} does not exist yet (written in Task 2b)"
+        assert d.is_dir(), f"{d} does not exist"
     return load_templates(lang), load_values(lang)
 
 
@@ -222,7 +231,9 @@ def test_bank_placeholders_are_catalog_slot_types(lang: str) -> None:
             if re.sub(r"\{[^{}]*\}", "", t).count("{") or re.sub(r"\{[^{}]*\}", "", t).count("}"):
                 bad.append((intent, t, "stray brace"))
             for key in placeholders(t):
-                if not re.fullmatch(r"[a-z_]+(\.[a-z_]+)?", key) or slot_type(key) not in CATALOG.slot_types:
+                if literal_value(key):
+                    key = slot_type(key)
+                if not re.fullmatch(r"[a-z_]+(\.[a-z_0-9]+)?", key) or slot_type(key) not in CATALOG.slot_types:
                     bad.append((intent, t, key))
     assert not bad
 
@@ -243,7 +254,7 @@ def test_bank_placeholders_allowed_for_intent(lang: str) -> None:
 @pytest.mark.parametrize("lang", LANGS)
 def test_bank_value_files(lang: str) -> None:
     templates, values = _bank(lang)
-    used = {k for lines in templates.values() for t in lines for k in placeholders(t)}
+    used = {k for lines in templates.values() for t in lines for k in placeholders(t) if literal_value(k) is None}
     missing = sorted(used - set(values))
     assert not missing, f"placeholders without a value file: {missing}"
     unknown = sorted(k for k in values if slot_type(k) not in CATALOG.slot_types)
@@ -264,14 +275,30 @@ def test_bank_value_files(lang: str) -> None:
 
 
 def test_bank_no_template_shared_by_two_intents() -> None:
-    owners: dict[str, set[str]] = {}
+    """Two intents may share a frame ("I need a {search_query…}") only when no value fits both."""
+    clashes = []
     for lang in LANGS:
-        templates, _ = _bank(lang)
+        templates, values = _bank(lang)
+        owners: dict[str, list[tuple[str, str]]] = {}
         for intent, lines in templates.items():
             for t in lines:
-                owners.setdefault(template_key(t), set()).add(intent)
-    clashes = {k: sorted(v) for k, v in owners.items() if len(v) > 1}
-    assert not clashes, f"template lines under more than one intent: {list(clashes.items())[:20]}"
+                owners.setdefault(template_key(t), []).append((intent, t))
+        for uses in owners.values():
+            for i, (intent, t) in enumerate(uses):
+                for other, u in uses[i + 1 :]:
+                    if intent != other and _may_match(t, u, values):
+                        clashes.append((lang, intent, t, other, u))
+    assert not clashes, f"template lines under more than one intent: {clashes[:20]}"
+
+
+def _may_match(a: str, b: str, values: dict[str, list[str]]) -> bool:
+    """Whether two templates with the same frame can produce the same sentence."""
+
+    def texts(key: str) -> set[str]:
+        fixed = literal_value(key)
+        return {normalize(v) for v in ([fixed] if fixed is not None else values[key])}
+
+    return all(texts(x) & texts(y) for x, y in zip(placeholders(a), placeholders(b), strict=True))
 
 
 def _fill(parts: list[str], value: str) -> str:

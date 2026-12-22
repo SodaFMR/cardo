@@ -1,0 +1,36 @@
+# search_query.things_m (ES)
+agujeros negros
+volcanes
+terremotos
+tornados
+antibióticos
+cromosomas
+genes
+icebergs
+cometas
+huracanes
+vikingos
+aztecas
+mayas
+incas
+romanos
+visigodos
+egipcios
+samuráis
+dinosaurios
+mamíferos
+carbohidratos
+triglicéridos
+eclipses
+rayos
+fósiles
+virus
+glaciares
+tsunamis
+agujeros de gusano
+números primos
+imanes
+coches eléctricos
+microplásticos
+paneles solares
+aminoácidos

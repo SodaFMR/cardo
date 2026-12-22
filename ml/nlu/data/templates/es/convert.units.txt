@@ -410,26 +410,6 @@ pasa {quantity.fused_data_a} a {unit_to.data_b}
 pasa {quantity.fused_data_b} a {unit_to.data_a}
 ¿a cuánto equivalen {quantity.fused_data_a} en {unit_to.data_b}?
 ¿a cuánto equivalen {quantity.fused_data_b} en {unit_to.data_a}?
-convert {quantity} {unit_from.mass_a} a {unit_to.mass_b}
-convert {quantity} {unit_from.mass_b} a {unit_to.mass_a}
-convert {quantity} {unit_from.temp_a} a {unit_to.temp_b}
-convert {quantity} {unit_from.temp_b} a {unit_to.temp_a}
-convert {quantity} {unit_from.time_a} a {unit_to.time_b}
-convert {quantity} {unit_from.time_b} a {unit_to.time_a}
-convierte {quantity} {unit_from.volume_a} to {unit_to.volume_b}
-convierte {quantity} {unit_from.volume_b} to {unit_to.volume_a}
-convierte {quantity} {unit_from.speed_a} to {unit_to.speed_b}
-convierte {quantity} {unit_from.speed_b} to {unit_to.speed_a}
-convierte {quantity} {unit_from.data_a} to {unit_to.data_b}
-convierte {quantity} {unit_from.data_b} to {unit_to.data_a}
-¿cuánto son {quantity} {unit_from.temp_a} in {unit_to.temp_b}?
-¿cuánto son {quantity} {unit_from.temp_b} in {unit_to.temp_a}?
-¿cuánto son {quantity} {unit_from.time_a} in {unit_to.time_b}?
-¿cuánto son {quantity} {unit_from.time_b} in {unit_to.time_a}?
-¿cuánto son {quantity} {unit_from.area_a} in {unit_to.area_b}?
-¿cuánto son {quantity} {unit_from.area_b} in {unit_to.area_a}?
-pasa {quantity} {unit_from.length_a} a {unit_to.length_b} please
-pasa {quantity} {unit_from.length_b} a {unit_to.length_a} please
 hoy hacen {quantity} {unit_from.temp_a} ¿cuánto es eso en {unit_to.temp_b}?
 hoy hacen {quantity} {unit_from.temp_b} ¿cuánto es eso en {unit_to.temp_a}?
 el horno está a {quantity} {unit_from.temp_a} ¿cuánto es en {unit_to.temp_b}?
@@ -457,8 +437,103 @@ muéstrame {quantity} {unit_from.area_a} en {unit_to.area_b}
 muéstrame {quantity} {unit_from.area_b} en {unit_to.area_a}
 muéstrame {quantity} {unit_from.mass_a} en {unit_to.mass_b}
 muéstrame {quantity} {unit_from.mass_b} en {unit_to.mass_a}
-# code-switched (fix round 1)
-convierte {quantity} {unit_from.length_a} to {unit_to.length_b}
-convierte {quantity} {unit_from.temp_a} a {unit_to.temp_b} please
-pasa {quantity} {unit_from.mass_a} to {unit_to.mass_b}
-¿a cuánto equivalen {quantity} {unit_from.volume_a} in {unit_to.volume_b}?
+pásame {quantity.money} {unit_from.cur} en {unit_to.cur}
+cámbiame {quantity.money} {unit_from.cur} en {unit_to.cur}
+cambia {quantity.money} {unit_from.cur} en {unit_to.cur}
+pásame {quantity.money} {unit_from.cur} a {unit_to.cur}
+convierte {quantity.money} {unit_from.cur} a {unit_to.cur}
+cambia {quantity.money} {unit_from.cur} a {unit_to.cur}
+conviérteme {quantity.money} {unit_from.cur} a {unit_to.cur}
+cámbiame {quantity.money} {unit_from.cur} a {unit_to.cur}
+pasa {quantity.money} {unit_from.cur} en {unit_to.cur}
+convierte {quantity.money} {unit_from.cur} en {unit_to.cur}
+pasa {quantity.money} {unit_from.cur} a {unit_to.cur}
+conviérteme {quantity.money} {unit_from.cur} en {unit_to.cur}
+cuánto son {quantity.money} {unit_from.cur} en {unit_to.cur}
+cuántos son {quantity.money} {unit_from.cur} en {unit_to.cur}
+cuánto es {quantity.money} {unit_from.cur} en {unit_to.cur}
+a cuánto equivalen {quantity.money} {unit_from.cur} en {unit_to.cur}
+cuántos {unit_to.curm} me dan por {quantity.money} {unit_from.cur}
+cuántos {unit_to.curm} equivalen a {quantity.money} {unit_from.cur}
+cuántos {unit_to.curm} son {quantity.money} {unit_from.cur}
+cuántos {unit_to.curm} hay en {quantity.money} {unit_from.cur}
+cuántas {unit_to.curf} me dan por {quantity.money} {unit_from.cur}
+cuántas {unit_to.curf} son {quantity.money} {unit_from.cur}
+{quantity.money} {unit_from.cur} en {unit_to.cur}
+{quantity.money} {unit_from.cur} a {unit_to.cur}
+cuánto es {quantity.un1} {unit_from.curm1} en {unit_to.cur}
+cuánto vale {quantity.un1} {unit_from.curm1} en {unit_to.cur}
+cuánto es {quantity.una1} {unit_from.curf1} en {unit_to.cur}
+cuánto vale {quantity.una1} {unit_from.curf1} en {unit_to.cur}
+cuántos {unit_to.curm} vale {quantity.un1} {unit_from.curm1}
+cuántos {unit_to.curm} hay en {quantity.un1} {unit_from.curm1}
+cuántos {unit_to.curm} es {quantity.un1} {unit_from.curm1}
+cuántos {unit_to.curm} son {quantity.un1} {unit_from.curm1}
+cuál es el cambio del {unit_from.curm1} al {unit_to.curm1}
+a cuánto está el tipo de cambio del {unit_from.curm1} al {unit_to.curm1}
+mira el cambio del {unit_from.curm1} al {unit_to.curm1}
+cuál es el tipo de cambio del {unit_from.curm1} al {unit_to.curm1}
+dime el tipo de cambio del {unit_from.curm1} al {unit_to.curm1}
+cómo está el cambio del {unit_from.curm1} al {unit_to.curm1}
+dime el cambio del {unit_from.curm1} al {unit_to.curm1}
+mira el tipo de cambio del {unit_from.curm1} al {unit_to.curm1}
+cómo está el tipo de cambio del {unit_from.curm1} al {unit_to.curm1}
+a cuánto está el cambio del {unit_from.curm1} al {unit_to.curm1}
+cómo está el cambio del {unit_from.curm1} a la {unit_to.curf1}
+cuál es el cambio del {unit_from.curm1} a la {unit_to.curf1}
+cómo está el tipo de cambio del {unit_from.curm1} a la {unit_to.curf1}
+dime el tipo de cambio del {unit_from.curm1} a la {unit_to.curf1}
+dime el cambio del {unit_from.curm1} a la {unit_to.curf1}
+cuál es el tipo de cambio del {unit_from.curm1} a la {unit_to.curf1}
+cuál es el tipo de cambio de la {unit_from.curf1} al {unit_to.curm1}
+dime el cambio de la {unit_from.curf1} al {unit_to.curm1}
+cuál es el cambio de la {unit_from.curf1} al {unit_to.curm1}
+cómo está el cambio de la {unit_from.curf1} al {unit_to.curm1}
+dime el tipo de cambio de la {unit_from.curf1} al {unit_to.curm1}
+cómo está el tipo de cambio de la {unit_from.curf1} al {unit_to.curm1}
+cómo está el tipo de cambio del {unit_from.curm1}
+dime la cotización del {unit_from.curm1} hoy
+cuál es el cambio del {unit_from.curm1}
+cuál es el tipo de cambio del {unit_from.curm1}
+dime el cambio del {unit_from.curm1}
+cuál es la cotización del {unit_from.curm1} hoy
+dime la cotización del {unit_from.curm1}
+cómo está el cambio del {unit_from.curm1} hoy
+cuánto está el {unit_from.curm1}
+cómo va el {unit_from.curm1}
+cómo va el {unit_from.curm1} hoy
+cuánto está el {unit_from.curm1} hoy
+cuánto vale el {unit_from.curm1}
+a cuánto está el {unit_from.curm1} hoy
+a cuánto está el {unit_from.curm1}
+a cómo está el {unit_from.curm1} hoy
+a cuánto está la {unit_from.curf1}
+cómo va la {unit_from.curf1}
+cuánto vale la {unit_from.curf1}
+cuánto vale la {unit_from.curf1} hoy
+cómo va la {unit_from.curf1} hoy
+cuánto vale el {unit_from.curm1} en {unit_to.curm1}
+cuánto vale el {unit_from.curm1} frente al {unit_to.curm1}
+a cuánto está el {unit_from.curm1} frente al {unit_to.curm1}
+a cuánto está el {unit_from.curm1} respecto al {unit_to.curm1}
+a cuánto está el {unit_from.curm1} en {unit_to.curm1}
+cuánto vale el {unit_from.curm1} contra el {unit_to.curm1}
+a cuánto está el {unit_from.curm1} contra el {unit_to.curm1}
+cuánto vale el {unit_from.curm1} respecto al {unit_to.curm1}
+cambio del {unit_from.curm1} al {unit_to.curm1}
+cambio {unit_from.curm1} a {unit_to.curm1}
+cambio {unit_from.curm1} al {unit_to.curm1}
+cambio del {unit_from.curm1} a {unit_to.curm1}
+cambio de {unit_from.curm1} al {unit_to.curm1}
+cambio de {unit_from.curm1} a {unit_to.curm1}
+tipo de cambio {unit_from.curm1} {unit_to.curm1}
+cotización {unit_from.curm1} {unit_to.curm1}
+podrías convertir {quantity.money} {unit_from.cur} a {unit_to.cur}
+quiero convertir {quantity.money} {unit_from.cur} a {unit_to.cur}
+podrías pasar {quantity.money} {unit_from.cur} a {unit_to.cur}
+podrías cambiar {quantity.money} {unit_from.cur} a {unit_to.cur}
+necesito pasar {quantity.money} {unit_from.cur} a {unit_to.cur}
+necesito convertir {quantity.money} {unit_from.cur} a {unit_to.cur}
+si cambio {quantity.money} {unit_from.cur} cuántos {unit_to.curm} me dan
+eh cuánto son {quantity.money} {unit_from.cur} en {unit_to.cur}
+oye pasa {quantity.money} {unit_from.cur} a {unit_to.cur}

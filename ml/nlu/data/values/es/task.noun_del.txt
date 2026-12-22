@@ -1,4 +1,4 @@
-# task.noun_del (ES): task.noun values that start with "el", article stripped; used after "del" (the contracted article is outside the span, G1). Assembler fix M7.
+# task.noun_del (ES): task.noun values that start with "el", article stripped; used after "del" (the contracted article is outside the span, G1).
 partido de fútbol
 partido de los niños
 vuelo a Chicago

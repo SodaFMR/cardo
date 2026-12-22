@@ -80,16 +80,7 @@ no lo creo
 no creo
 no, no creo
 eso no
-# code-switched
-no, thanks
-no gracias, thanks
-no, I'm good
-mejor no, thanks
-# code-switched (fix round 1)
-mejor no, nope
-no gracias, I'm good
-no quiero, thanks
-# it1: negaciones cortas, coloquiales y correcciones
+# negaciones cortas, coloquiales y correcciones
 que no
 te he dicho que no
 he dicho que no

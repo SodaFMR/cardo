@@ -1,0 +1,887 @@
+# knowledge.query (ES)
+quién es {search_query.person}
+quién fue {search_query.person}
+quién era {search_query.person}
+dime algo sobre {search_query.person}
+cuéntame algo de {search_query.person}
+qué me puedes contar de {search_query.person}
+háblame de {search_query.person}
+cuéntame quién es {search_query.person}
+qué sabes de {search_query.person}
+quiero saber de {search_query.person}
+dame información sobre {search_query.person}
+de qué murió {search_query.person}
+qué hizo {search_query.person}
+a qué se dedica {search_query.person}
+en qué equipo juega {search_query.person}
+está vivo {search_query.person}
+sigue vivo {search_query.person}
+de dónde es {search_query.person}
+cuántos hijos tiene {search_query.person}
+cuándo murió {search_query.person}
+qué inventó {search_query.person}
+cuántos años tiene {search_query.person}
+qué edad tiene {search_query.person}
+por qué es famoso {search_query.person}
+cómo murió {search_query.person}
+cuándo nació {search_query.person}
+con quién está casado {search_query.person}
+cuánto dinero tiene {search_query.person}
+cuánto mide {search_query.person}
+qué escribió {search_query.person}
+dónde nació {search_query.person}
+dime la altura de {search_query.person}
+cuál era la fortuna de {search_query.person}
+cuál es la fecha de nacimiento de {search_query.person}
+dime el patrimonio de {search_query.person}
+cuál es la fortuna de {search_query.person}
+cuál era la obra más conocida de {search_query.person}
+dime la última película de {search_query.person}
+cuál era la edad de {search_query.person}
+dime la fortuna de {search_query.person}
+dime el nombre real de {search_query.person}
+cuál es el patrimonio de {search_query.person}
+cuál era la nacionalidad de {search_query.person}
+quién es el marido de {search_query.person}
+cómo se llama el hijo de {search_query.person}
+quién es la pareja de {search_query.person}
+quién es la mujer de {search_query.person}
+cómo se llama la madre de {search_query.person}
+quién es el padre de {search_query.person}
+cuándo es el cumpleaños de {search_query.person}
+quién es el autor de {search_query.book}
+quién escribió {search_query.book}
+quién es la autora de {search_query.book}
+quién escribió la novela {search_query.book}
+quién escribió el libro {search_query.book}
+cuándo se escribió {search_query.book}
+cuándo se publicó {search_query.book}
+cuántas páginas tiene {search_query.book}
+de qué va {search_query.book}
+de qué trata {search_query.book}
+quién escribió {search_query.song}
+quién cantaba {search_query.song}
+quién compuso {search_query.song}
+quién canta {search_query.song}
+quién cantó {search_query.song}
+quién canta la canción {search_query.song}
+quién compuso la canción {search_query.song}
+quién protagoniza {search_query.film}
+quién es el protagonista de {search_query.film}
+quién dirigió {search_query.film}
+quién es el director de {search_query.film}
+quién actúa en {search_query.film}
+quién hizo {search_query.film}
+quién sale en {search_query.film}
+de qué va {search_query.film}
+cuándo salió {search_query.film}
+cuánto dura {search_query.film}
+de qué año es {search_query.film}
+cuándo se estrenó {search_query.film}
+está bien {search_query.film}
+de qué trata {search_query.film}
+cuántos óscar ganó {search_query.film}
+quién sale en la película {search_query.film}
+quién dirigió la película {search_query.film}
+quién hizo la {search_query.painting_f}
+quién pintó la {search_query.painting_f}
+quién pintó {search_query.painting_n}
+quién pintó el {search_query.painting_m}
+quién hizo {search_query.painting_n}
+quién hizo el {search_query.painting_m}
+cuál es el prefijo de {search_query.country}
+cuál es el clima de {search_query.country}
+cuál es el pib de {search_query.country}
+cuál es la capital de {search_query.country}
+cuál es la superficie de {search_query.country}
+cuál es la moneda de {search_query.country}
+cuál es la bandera de {search_query.country}
+cuál es el plato típico de {search_query.country}
+cuál es el salario medio de {search_query.country}
+cuál es la religión de {search_query.country}
+cuál es la población de {search_query.country}
+cuál es el idioma oficial de {search_query.country}
+quién es la presidenta de {search_query.country}
+quién es el primer ministro de {search_query.country}
+quién es el rey de {search_query.country}
+quién es el presidente de {search_query.country}
+quién es el jefe de estado de {search_query.country}
+quién gobierna {search_query.country}
+háblame de {search_query.country}
+en qué continente está {search_query.country}
+cuántos habitantes tiene {search_query.country}
+qué se come en {search_query.country}
+qué moneda usan en {search_query.country}
+qué idioma se habla en {search_query.country}
+cómo es de grande {search_query.country}
+con qué países limita {search_query.country}
+qué lengua hablan en {search_query.country}
+cuánta gente vive en {search_query.country}
+es seguro viajar a {search_query.country}
+háblame de {search_query.city}
+cuándo se fundó {search_query.city}
+cuánta gente vive en {search_query.city}
+en qué país está {search_query.city}
+qué altitud tiene {search_query.city}
+cuántos habitantes tiene {search_query.city}
+cuál es la población de {search_query.city}
+en qué provincia está {search_query.city}
+quién es el alcalde de {search_query.city}
+cuál es la historia de {search_query.city}
+cuánto se tardó en construir la {search_query.landmark_f}
+qué es el {search_query.landmark_m}
+quién diseñó la {search_query.landmark_f}
+cuándo se construyó el {search_query.landmark_m}
+quién construyó la {search_query.landmark_f}
+qué altura tiene el {search_query.landmark_m}
+quién construyó el {search_query.landmark_m}
+quién diseñó el {search_query.landmark_m}
+cuántos años tiene el {search_query.landmark_m}
+cuándo se construyó la {search_query.landmark_f}
+qué altura tiene la {search_query.landmark_f}
+háblame de el {search_query.landmark_m}
+de qué está hecho el {search_query.landmark_m}
+de qué está hecha la {search_query.landmark_f}
+cuál es la altura del {search_query.landmark_m}
+la historia de la {search_query.landmark_f}
+cuál es la altura de la {search_query.landmark_f}
+la historia del {search_query.landmark_m}
+dónde están las {search_query.landmark_fp}
+cuántos años tienen las {search_query.landmark_fp}
+quién construyó las {search_query.landmark_fp}
+háblame de las {search_query.landmark_fp}
+qué son las {search_query.landmark_fp}
+cuánto ocupa la {search_query.natural_f}
+cuánto mide el {search_query.natural_m}
+dónde nace el {search_query.natural_m}
+dónde está la {search_query.natural_f}
+cuánto mide la {search_query.natural_f}
+qué profundidad tiene el {search_query.natural_m}
+dónde desemboca el {search_query.natural_m}
+cuánto ocupa el {search_query.natural_m}
+cómo es de grande la {search_query.natural_f}
+dónde desemboca la {search_query.natural_f}
+háblame de el {search_query.natural_m}
+dónde está el {search_query.natural_m}
+qué profundidad tiene la {search_query.natural_f}
+háblame de la {search_query.natural_f}
+quién subió por primera vez a {search_query.mountain}
+quién subió por primera vez a el {search_query.mountain}
+cómo es de alto {search_query.mountain}
+dónde está {search_query.mountain}
+cómo es de alto el {search_query.mountain}
+dónde está el {search_query.mountain}
+quién escaló primero el {search_query.mountain}
+qué altura tiene el {search_query.mountain}
+cuánto mide {search_query.mountain}
+qué altura tiene {search_query.mountain}
+quién escaló primero {search_query.mountain}
+cuánto mide el {search_query.mountain}
+cuánto dura un día en {search_query.planet}
+cuántos años tiene {search_query.planet}
+hay agua en {search_query.planet}
+hay vida en {search_query.planet}
+qué es {search_query.planet}
+cómo es de grande {search_query.planet}
+cuánto dura un año en {search_query.planet}
+háblame de {search_query.planet}
+cuánto se tarda en llegar a {search_query.planet}
+qué temperatura hace en {search_query.planet}
+a qué distancia está {search_query.planet}
+cuántas lunas tiene {search_query.planet}
+de qué está hecho el {search_query.astro_m}
+de qué está hecha la {search_query.astro_f}
+a qué distancia está el {search_query.astro_m}
+a qué distancia está la {search_query.astro_f}
+de qué está hecho la {search_query.astro_f}
+qué temperatura tiene la {search_query.astro_f}
+qué tamaño tiene la {search_query.astro_f}
+qué temperatura tiene el {search_query.astro_m}
+cuántos años tiene el {search_query.astro_m}
+qué tamaño tiene el {search_query.astro_m}
+cómo cazan los {search_query.animals_m}
+cómo se reproducen los {search_query.animals_m}
+dónde viven los {search_query.animals_m}
+cuánto viven los {search_query.animals_m}
+cuánto corren los {search_query.animals_m}
+de qué se alimentan los {search_query.animals_m}
+están en peligro de extinción los {search_query.animals_m}
+cuánto duermen los {search_query.animals_m}
+qué comen los {search_query.animals_m}
+son peligrosos los {search_query.animals_m}
+a qué velocidad corren los {search_query.animals_m}
+son peligrosas las {search_query.animals_f}
+cuánto duermen las {search_query.animals_f}
+qué comen las {search_query.animals_f}
+cómo se comunican las {search_query.animals_f}
+cómo se reproducen las {search_query.animals_f}
+de qué se alimentan las {search_query.animals_f}
+cuánto viven las {search_query.animals_f}
+son venenosas las {search_query.animals_f}
+dónde viven las {search_query.animals_f}
+cuántos dientes tiene una {search_query.animal_f}
+qué come un {search_query.animal_m}
+cuánto mide un {search_query.animal_m}
+cuánto vive un {search_query.animal_m}
+cuántos huevos pone un {search_query.animal_m}
+cuánto pesa una {search_query.animal_f}
+cuánto mide una {search_query.animal_f}
+a qué velocidad corre un {search_query.animal_m}
+cuántos huevos pone una {search_query.animal_f}
+a qué velocidad corre una {search_query.animal_f}
+háblame de la {search_query.concept_f}
+cuál es la definición de la {search_query.concept_f}
+qué es la {search_query.concept_f}
+quién descubrió la {search_query.concept_f}
+explícame la {search_query.concept_f}
+qué significa la {search_query.concept_f}
+defíneme la {search_query.concept_f}
+para qué sirve la {search_query.concept_f}
+cómo funciona la {search_query.concept_f}
+explícame el {search_query.concept_m}
+háblame de el {search_query.concept_m}
+en qué consiste el {search_query.concept_m}
+define el {search_query.concept_m}
+quién inventó el {search_query.concept_m}
+qué es el {search_query.concept_m}
+cómo funciona el {search_query.concept_m}
+qué significa el {search_query.concept_m}
+defíneme {search_query.concept_n}
+qué sabes de {search_query.concept_n}
+qué significa {search_query.concept_n}
+qué es {search_query.concept_n}
+explícame qué es {search_query.concept_n}
+qué provoca la {search_query.concept_f}
+qué causa el {search_query.concept_m}
+qué provoca el {search_query.concept_m}
+qué produce la {search_query.concept_f}
+qué causa la {search_query.concept_f}
+qué produce el {search_query.concept_m}
+qué es un {search_query.thing_m}
+qué es una {search_query.thing_f}
+para qué sirve un {search_query.thing_m}
+cómo se usa un {search_query.thing_m}
+sabes qué es un {search_query.thing_m}
+dime qué es un {search_query.thing_m}
+cómo funciona un {search_query.thing_m}
+explícame qué es un {search_query.thing_m}
+de qué está hecho un {search_query.thing_m}
+sabes qué es una {search_query.thing_f}
+cómo se usa una {search_query.thing_f}
+para qué sirve una {search_query.thing_f}
+explícame qué es una {search_query.thing_f}
+cómo se forma una {search_query.thing_f}
+cómo funciona una {search_query.thing_f}
+dime qué es una {search_query.thing_f}
+cómo funcionan los {search_query.things_m}
+explícame los {search_query.things_m}
+qué causa los {search_query.things_m}
+háblame de los {search_query.things_m}
+qué son los {search_query.things_m}
+cómo se forman los {search_query.things_m}
+explícame las {search_query.things_f}
+qué hacen las {search_query.things_f}
+cómo funcionan las {search_query.things_f}
+qué son las {search_query.things_f}
+háblame de las {search_query.things_f}
+cómo se forman las {search_query.things_f}
+cuándo se inventó el {search_query.invention_m}
+dónde se inventó el {search_query.invention_m}
+quién inventó el {search_query.invention_m}
+a quién se le ocurrió el {search_query.invention_m}
+cómo se inventó el {search_query.invention_m}
+cuál es la historia de el {search_query.invention_m}
+cuándo se inventó la {search_query.invention_f}
+a quién se le ocurrió la {search_query.invention_f}
+dónde se inventó la {search_query.invention_f}
+quién inventó la {search_query.invention_f}
+cuál es la historia de la {search_query.invention_f}
+cómo se inventó la {search_query.invention_f}
+define {search_query.word}
+qué es eso de la palabra {search_query.word}
+qué es eso de {search_query.word}
+qué quiere decir {search_query.word}
+define la palabra {search_query.word}
+qué quiere decir la palabra {search_query.word}
+qué significa la palabra {search_query.word}
+qué significa {search_query.word}
+dame la definición de {search_query.word}
+cuál es el significado de {search_query.word}
+definición de {search_query.word}
+búscame el significado de {search_query.word}
+significado de {search_query.word}
+cuándo acaba el {search_query.event_m}
+quién ha ganado más veces la {search_query.event_f}
+dónde se celebra la {search_query.event_f}
+cuándo es el {search_query.event_m}
+quién va ganando la {search_query.event_f}
+dónde se celebra el {search_query.event_m}
+cuándo empieza el {search_query.event_m}
+quién ganó la {search_query.event_f}
+cada cuánto es la {search_query.event_f}
+quién va ganando el {search_query.event_m}
+quién ha ganado más veces el {search_query.event_m}
+quién ganó el {search_query.event_m}
+cada cuánto es el {search_query.event_m}
+cuándo acaba la {search_query.event_f}
+cuándo empieza la {search_query.event_f}
+cuándo es la {search_query.event_f}
+cuándo es el próximo {search_query.event_m}
+dónde será el próximo {search_query.event_m}
+quién ganó el último {search_query.event_m}
+dónde será la próxima {search_query.event_f}
+cuándo es la próxima {search_query.event_f}
+quién ganó la última {search_query.event_f}
+cuándo son los {search_query.event_mp}
+dónde son los {search_query.event_mp}
+cuándo empiezan las {search_query.event_fp}
+quién ganó los {search_query.event_mp}
+cuándo empiezan los {search_query.event_mp}
+dónde son las {search_query.event_fp}
+cuándo son las {search_query.event_fp}
+quién ganó las {search_query.event_fp}
+ganó el {search_query.team}
+cómo quedó el {search_query.team}
+cómo va la {search_query.team_f}
+cuándo juega el {search_query.team}
+dónde juega el {search_query.team}
+cuándo juega la {search_query.team_f}
+ha perdido el {search_query.team}
+juega hoy el {search_query.team}
+cómo va el {search_query.team}
+cómo ha quedado la {search_query.team_f}
+ha perdido la {search_query.team_f}
+juega hoy la {search_query.team_f}
+a qué hora juega la {search_query.team_f}
+cómo ha quedado el {search_query.team}
+cómo quedó la {search_query.team_f}
+ganó la {search_query.team_f}
+cómo va el resultado del partido del {search_query.team}
+cómo va el marcador del {search_query.team}
+cuál es el marcador del partido del {search_query.team}
+cuál fue el resultado del partido del {search_query.team}
+cuál es el marcador del {search_query.team}
+cómo va el marcador del partido del {search_query.team}
+cuál fue el marcador del partido del {search_query.team}
+cuál fue el resultado del {search_query.team}
+quién entrena del {search_query.team}
+cuándo es el próximo partido del {search_query.team}
+quién es el entrenador del {search_query.team}
+cuántas ligas tiene el {search_query.team}
+quién es el entrenador el {search_query.team}
+resultado del {search_query.team}
+resultado el {search_query.team}
+cuántos puntos tiene el {search_query.team}
+cómo están las acciones de {search_query.company}
+a cuánto están las acciones de {search_query.company}
+cómo cotizan las acciones de {search_query.company}
+cuánto valen las acciones de {search_query.company}
+cómo van las acciones de {search_query.company}
+dónde está la sede de {search_query.company}
+cuándo se fundó {search_query.company}
+cuál es la cotización de {search_query.company}
+cuánto cotiza {search_query.company}
+ha subido {search_query.company}
+cuántos empleados tiene {search_query.company}
+quién es el ceo de {search_query.company}
+de quién es {search_query.company}
+a qué se dedica {search_query.company}
+quién fundó {search_query.company}
+cuánto vale la acción de {search_query.company}
+quién es el dueño de {search_query.company}
+cómo va lo de la {search_query.newsf}
+noticias de la {search_query.newsf}
+hay noticias de {search_query.newsn}
+novedades de el {search_query.newsm}
+dame las noticias sobre los {search_query.newsmp}
+noticias de las {search_query.newsfp}
+qué dicen de las {search_query.newsfp}
+qué pasa con los {search_query.newsmp}
+qué dicen de los {search_query.newsmp}
+qué ha pasado con el {search_query.newsm}
+qué se sabe de el {search_query.newsm}
+qué hay de nuevo sobre el {search_query.newsm}
+novedades de {search_query.newsn}
+cómo va lo de los {search_query.newsmp}
+qué se sabe de las {search_query.newsfp}
+últimas noticias sobre los {search_query.newsmp}
+cuál es el {search_query.superl_m}
+cuál es la {search_query.superl_f}
+dime la {search_query.superl_f}
+dime cuál es el {search_query.superl_m}
+dime cuál es la {search_query.superl_f}
+sabes cuál es la {search_query.superl_f}
+sabes cuál es el {search_query.superl_m}
+dime el {search_query.superl_m}
+quién es la {search_query.superlwho_f}
+quién fue la {search_query.superlwho_f}
+quién es el {search_query.superlwho_m}
+quién fue el {search_query.superlwho_m}
+cuánto duró el {search_query.history_m}
+quién ganó la {search_query.history_f}
+quién ganó el {search_query.history_m}
+cuándo empezó la {search_query.history_f}
+cuánto duró la {search_query.history_f}
+por qué ocurrió el {search_query.history_m}
+qué fue el {search_query.history_m}
+explícame la {search_query.history_f}
+cuándo terminó la {search_query.history_f}
+qué causó la {search_query.history_f}
+explícame el {search_query.history_m}
+en qué año fue el {search_query.history_m}
+cuándo fue la {search_query.history_f}
+háblame de el {search_query.history_m}
+en qué año fue la {search_query.history_f}
+cuándo terminó el {search_query.history_m}
+en qué año acabó la {search_query.history_f}
+cuándo empezó el {search_query.history_m}
+cuándo acabó la {search_query.history_f}
+en qué año se produjo el {search_query.history_m}
+en qué año se produjo la {search_query.history_f}
+en qué año empezó la {search_query.history_f}
+cuándo fue el {search_query.history_m}
+diferencia entre {search_query.pair}
+en qué se diferencian entre {search_query.pair}
+qué diferencia hay entre {search_query.pair}
+cuál es la diferencia entre {search_query.pair}
+cuál es la diferencia entre la {search_query.pair_la}
+cuál es la diferencia entre un {search_query.pair_un}
+cuál es la diferencia entre una {search_query.pair_una}
+cuál es la diferencia entre el {search_query.pair_el}
+háblame de {search_query.myth}
+qué sabes de {search_query.myth}
+quién era {search_query.myth}
+existió {search_query.myth}
+quién es {search_query.myth}
+existe {search_query.myth}
+has visto el {search_query.myth_m}
+dónde vive la {search_query.myth_f}
+qué es la {search_query.myth_f}
+has visto la {search_query.myth_f}
+dónde vive el {search_query.myth_m}
+qué es el {search_query.myth_m}
+existen las {search_query.myth_fp}
+existen los {search_query.myth_mp}
+cuánto azúcar tiene una {search_query.food_f}
+cuántas calorías tiene una {search_query.food_f}
+cuántos hidratos tiene un {search_query.food_m}
+cuánto azúcar tiene un {search_query.food_m}
+cuántos hidratos tiene una {search_query.food_f}
+engorda una {search_query.food_f}
+cuántas calorías tiene un {search_query.food_m}
+engorda un {search_query.food_m}
+de dónde viene el {search_query.foodn_m}
+cuántas calorías tiene el {search_query.foodn_m}
+cuánta cafeína tiene el {search_query.foodn_m}
+cuánta proteína tiene el {search_query.foodn_m}
+tiene lactosa el {search_query.foodn_m}
+de qué está hecho el {search_query.foodn_m}
+lleva alcohol el {search_query.foodn_m}
+tiene gluten el {search_query.foodn_m}
+tiene lactosa la {search_query.foodn_f}
+cuántas calorías tiene la {search_query.foodn_f}
+qué lleva la {search_query.foodn_f}
+de qué está hecha la {search_query.foodn_f}
+de dónde viene la {search_query.foodn_f}
+tiene gluten la {search_query.foodn_f}
+cuánta proteína tiene la {search_query.foodn_f}
+quién inventó la {search_query.foodn_f}
+cuéntame las noticias
+qué ha pasado hoy
+titulares de hoy
+qué es noticia hoy
+las noticias
+dime las noticias del día
+qué ha pasado hoy en el mundo
+qué pasa en el mundo
+qué noticias hay
+noticias por favor
+alguna noticia
+últimas noticias
+los titulares
+dame las noticias
+cuáles son los titulares
+ponme las noticias
+cómo está el mundo
+qué dicen las noticias
+léeme las noticias
+noticias de hoy
+noticias
+cómo van los mercados
+qué tal los mercados
+cómo está la bolsa
+cómo va la bolsa
+cómo ha cerrado la bolsa
+ha bajado la bolsa hoy
+cómo va el ibex
+la bolsa hoy
+cómo ha cerrado wall street
+ha subido la bolsa
+quién ganó anoche
+resultados de la jornada
+qué partidos hay esta noche
+resultados de fútbol
+hay partido hoy
+noticias de deportes
+resultados de hoy
+quién ganó ayer
+quién ganó el partido
+quién juega esta noche
+qué partidos hay hoy
+hemos ganado
+resultados deportivos
+cómo va el partido
+cómo ha quedado el partido
+hay fútbol esta noche
+quién juega hoy
+qué ocurrió hoy en la historia
+efemérides de hoy
+qué pasó un día como hoy
+quién nació en {search_query.year}
+qué acontecimientos hubo en {search_query.year}
+qué pasó en {search_query.year}
+qué ocurrió en {search_query.year}
+qué pasó en el {search_query.year_el}
+qué pasó en los {search_query.year_los}
+qué ocurrió en los {search_query.year_los}
+qué ocurrió en el {search_query.year_el}
+eh quién es {search_query.person}
+eh quién era {search_query.person}
+oye quién es {search_query.person}
+oye quién fue {search_query.person}
+pues nada, estaba hablando con una amiga y no nos acordábamos de quién es {search_query.person}
+cómo funciona un {search_query=despertador}
+cómo funciona un {search_query=reloj de arena}
+quién inventó el {search_query=despertador}
+quién inventó el {search_query=reloj}
+cuándo se inventó el {search_query=despertador}
+cuál es la historia del {search_query=despertador}
+qué es una {search_query=alarma de incendios}
+qué es el {search_query=modo snooze}
+qué significa {search_query=posponer la alarma}
+cómo funciona un {search_query=cronómetro}
+qué es la {search_query=técnica Pomodoro}
+cuántos minutos tiene un {search_query=día}
+cuántos segundos tiene una {search_query=hora}
+cuántas horas tiene una {search_query=semana}
+cuánto mide una {search_query=maratón}
+cuál es el {search_query=récord del mundo de los cien metros}
+quién tiene el {search_query=récord de maratón}
+quién inventó el {search_query=cronómetro}
+qué es un {search_query=huso horario}
+cómo funcionan los {search_query=husos horarios}
+cuándo es el {search_query=cambio de hora}
+cuál es la diferencia horaria entre {search_query=Madrid y Nueva York}
+cuál es la diferencia horaria entre {search_query=México y España}
+en qué huso horario está {search_query=Chicago}
+qué significa {search_query=GMT}
+qué significa {search_query=a.m.}
+qué es la {search_query=hora militar}
+qué es el {search_query=tiempo}
+cuál es el significado del {search_query=tiempo}
+cuántos días tiene un {search_query=año bisiesto}
+cómo funcionan las {search_query=confirmaciones de lectura}
+quién inventó el {search_query=teléfono}
+quién inventó el {search_query=teléfono móvil}
+cuál fue el {search_query=primer mensaje de texto de la historia}
+qué significa {search_query=SMS}
+qué significa {search_query=CC} en un correo
+cuál es el prefijo de {search_query=España}
+cuál es el prefijo de {search_query=México}
+cuál es el {search_query=número de emergencias en Europa}
+cuál es el {search_query=número de emergencias en Argentina}
+cómo se llama un grupo de {search_query=cuervos}
+qué es un {search_query=call center}
+qué hace un {search_query=centro de llamadas}
+qué es una {search_query=cabina telefónica}
+cuántos teléfonos hay en el {search_query=mundo}
+quién canta {search_query=Bohemian Rhapsody}
+quién cantaba {search_query=Yesterday}
+quién escribió {search_query=Imagine}
+quién compuso las {search_query=Cuatro Estaciones}
+quién es el {search_query=rey del pop}
+quién es el {search_query=artista más escuchado}
+quién ganó el {search_query=Grammy al mejor álbum}
+quién ganó {search_query=Eurovisión} el año pasado
+cuándo se separaron los {search_query=Beatles}
+cuántos álbumes sacó {search_query=Queen}
+cuántas canciones ha escrito {search_query=Taylor Swift}
+cuántos miembros tiene {search_query=BTS}
+cuál es la {search_query=canción más larga del mundo}
+cuál es el {search_query=álbum más vendido de la historia}
+qué es el {search_query=jazz}
+cuál es la diferencia entre el {search_query=jazz y el blues}
+qué es una {search_query=sinfonía}
+qué significa {search_query=allegro}
+qué instrumento es el {search_query=violonchelo}
+cuántas cuerdas tiene una {search_query=guitarra}
+cuál es el {search_query=concierto más ruidoso de la historia}
+cuál es el {search_query=pódcast más escuchado}
+quién ganó el {search_query=Óscar a la mejor película}
+quién dirigió {search_query=Titanic}
+quién hace de {search_query=Batman}
+cómo funciona el {search_query=GPS}
+quién inventó el {search_query=GPS}
+cuál es la capital de {search_query=Australia}
+cuál es la capital de {search_query=Canadá}
+cuál es la capital de {search_query=Perú}
+cuál es el {search_query=río más largo del mundo}
+cuál es la {search_query=montaña más alta del mundo}
+cuál es la {search_query=ciudad más grande de Brasil}
+cuál es el {search_query=país más grande del mundo}
+cuál es el {search_query=país más pequeño del mundo}
+cuánto mide la {search_query=Torre Eiffel}
+cuánto mide el {search_query=Everest}
+qué profundidad tiene el {search_query=océano Pacífico}
+cuánto mide {search_query=Texas}
+cuántos países hay en {search_query=África}
+cuánta gente vive en {search_query=Tokio}
+cuánta gente vive en la {search_query=Ciudad de México}
+cuántos habitantes tiene {search_query=España}
+qué idioma se habla en {search_query=Brasil}
+qué moneda usan en {search_query=Japón}
+dónde está {search_query=Tombuctú}
+dónde está el {search_query=Kilimanjaro}
+dónde está el {search_query=Sahara}
+de dónde viene la {search_query=pizza}
+de dónde viene el {search_query=café}
+dónde viven los {search_query=pingüinos}
+quién construyó la {search_query=Muralla China}
+quién construyó las {search_query=pirámides}
+cuándo se construyó la {search_query=Torre Eiffel}
+cuándo se construyó el {search_query=Coliseo}
+cuál es la historia de {search_query=Roma}
+cuál es la historia de {search_query=Madrid}
+cuál es la historia del {search_query=Imperio romano}
+existe la {search_query=Atlántida}
+qué causa los {search_query=atascos}
+cómo se forma la {search_query=lluvia}
+cómo se forman las {search_query=nubes}
+cómo se nombran los {search_query=huracanes}
+cómo se forma un {search_query=tornado}
+qué causa los {search_query=truenos}
+qué causa los {search_query=relámpagos}
+qué causa la {search_query=nieve}
+qué es un {search_query=monzón}
+qué es {search_query=El Niño}
+qué es una {search_query=ola de calor}
+cuál es la temperatura del {search_query=sol}
+cuál es la {search_query=temperatura más alta registrada}
+cuál es el {search_query=lugar más frío de la Tierra}
+cuál es la {search_query=ciudad más lluviosa del mundo}
+cuál es el {search_query=lugar más ventoso del planeta}
+cuál es la temperatura media de la {search_query=Antártida}
+quién inventó el {search_query=termómetro}
+quién inventó el {search_query=paraguas}
+quién inventó la {search_query=previsión del tiempo}
+existe el {search_query=cambio climático}
+qué es el {search_query=calentamiento global}
+qué es el {search_query=efecto invernadero}
+cuál es la época de lluvias en la {search_query=India}
+qué es un {search_query=arcoíris}
+háblame de los {search_query=huracanes}
+háblame de los {search_query=tornados}
+háblame de la {search_query=Edad de Hielo}
+qué es el {search_query=método Cornell}
+cómo funciona la {search_query=memoria}
+qué es la {search_query=memoria a corto plazo}
+cuál es la historia del {search_query=calendario}
+quién inventó el {search_query=calendario}
+quién inventó el {search_query=calendario gregoriano}
+qué es un {search_query=año fiscal}
+cuánto dura la {search_query=batería de un móvil}
+cómo funciona una {search_query=linterna}
+quién inventó la {search_query=linterna}
+qué es un {search_query=lumen}
+qué tan brillante es el {search_query=sol}
+qué es el {search_query=bluetooth}
+cómo funciona el {search_query=bluetooth}
+qué es el {search_query=wifi}
+cómo funciona el {search_query=wifi}
+qué es el {search_query=modo avión}
+qué es un {search_query=punto de acceso}
+qué es el {search_query=NFC}
+qué es el {search_query=modo oscuro}
+qué significa {search_query=no molestar}
+cuántos decibelios tiene una {search_query=conversación normal}
+cuántos decibelios tiene un {search_query=avión}
+cuánto vale el {search_query=Bitcoin}
+cuánto cuesta un {search_query=Bitcoin} hoy
+cuál es el precio de las acciones de {search_query=Apple}
+cuál es el precio del {search_query=oro}
+cuál es el precio del {search_query=petróleo}
+qué significa {search_query=bonjour}
+qué significa {search_query=carpe diem}
+qué significa {search_query=hasta la vista}
+cuál es la definición de {search_query=serendipia}
+qué significa {search_query=ubicuo}
+qué significa {search_query=ironía}
+cuál es el significado del {search_query=amor}
+cuál es la {search_query=palabra más larga del español}
+qué es {search_query=pi}
+cuál es el valor de {search_query=pi}
+cuál es el dígito cien de {search_query=pi}
+es {search_query=siete} un número primo
+cuál es el {search_query=siguiente número primo después del noventa y siete}
+cuál es el {search_query=siguiente número de la secuencia dos cuatro ocho}
+qué es la {search_query=sucesión de Fibonacci}
+qué es un {search_query=exponente}
+qué dice el {search_query=teorema de Pitágoras}
+cuál es la {search_query=fórmula del área de un círculo}
+cuál es la {search_query=fórmula del volumen de una esfera}
+quién inventó la {search_query=calculadora}
+quién inventó el {search_query=álgebra}
+quién inventó el {search_query=cero}
+quién descubrió {search_query=América}
+quién descubrió la {search_query=gravedad}
+quién descubrió la {search_query=penicilina}
+quién inventó la {search_query=bombilla}
+quién inventó {search_query=internet}
+quién inventó el {search_query=avión}
+quién inventó la {search_query=imprenta}
+quién inventó la {search_query=rueda}
+quién inventó la {search_query=pizza}
+quién inventó el {search_query=chocolate}
+quién pintó la {search_query=Mona Lisa}
+quién pintó la {search_query=Capilla Sixtina}
+quién escribió {search_query=Hamlet}
+quién escribió {search_query=Don Quijote}
+quién escribió {search_query=Harry Potter}
+quién escribió {search_query=Cien años de soledad}
+quién fue el {search_query=primer hombre en la Luna}
+quién fue el {search_query=primer presidente de Estados Unidos}
+quién es el presidente de {search_query=Francia}
+quién es el presidente de {search_query=México}
+quién es el presidente de {search_query=Argentina}
+quién es la {search_query=persona más rica del mundo}
+quién es el {search_query=hombre más alto del mundo}
+quién es la {search_query=persona más vieja del mundo}
+quién es {search_query=Shakira}
+quién es {search_query=Cristiano Ronaldo}
+quién es {search_query=Elon Musk}
+quién es {search_query=Albert Einstein}
+quién fue {search_query=Napoleón}
+quién fue {search_query=Cleopatra}
+quién fue {search_query=Julio César}
+quién ganó el {search_query=Mundial de 2018}
+quién ganó el {search_query=Mundial de 2022}
+quién ganó la {search_query=Champions}
+quién ganó el {search_query=Nobel de física}
+quién ganó las {search_query=elecciones}
+cuántos años tiene {search_query=Shakira}
+cuántos años tiene {search_query=Messi}
+cuántos años tiene el {search_query=universo}
+cuántos años tiene la {search_query=Tierra}
+cómo quedó el partido del {search_query=Madrid}
+cómo quedó el {search_query=Barça}
+cuál es el resultado del partido
+cuánto va el partido
+cuándo es el próximo partido del {search_query=Barcelona}
+cuándo es el próximo {search_query=Mundial}
+cuándo son los próximos {search_query=Juegos Olímpicos}
+cuáles son las últimas noticias
+cuáles son las noticias de hoy
+qué es tendencia
+qué es tendencia en Twitter
+qué está pasando en el mundo
+cuál es la noticia principal de hoy
+cómo va la {search_query=economía}
+cuántas patas tiene una {search_query=araña}
+cuántos planetas hay en el {search_query=sistema solar}
+cuántos huesos tiene el {search_query=cuerpo humano}
+cuántos dientes tiene un {search_query=adulto}
+cuántos corazones tiene un {search_query=pulpo}
+cuántas lunas tiene {search_query=Júpiter}
+cuántos países hay en el {search_query=mundo}
+cuántos estados tiene {search_query=Estados Unidos}
+cuántos jugadores tiene un {search_query=equipo de fútbol}
+cuántos minutos dura un {search_query=partido de fútbol}
+cuántos anillos tiene la {search_query=bandera olímpica}
+cuántas teclas tiene un {search_query=piano}
+cuántas letras tiene el {search_query=abecedario}
+cuánto mide {search_query=Michael Jordan}
+cuánto mide la {search_query=Estatua de la Libertad}
+cuánto mide una {search_query=jirafa}
+cuánto pesa un {search_query=elefante}
+a qué velocidad corre un {search_query=guepardo}
+a qué velocidad viaja la {search_query=luz}
+a qué velocidad va el {search_query=sonido}
+qué tan caliente está el {search_query=sol}
+qué temperatura tiene la {search_query=lava}
+qué temperatura hace en el {search_query=espacio}
+cuánto viven los {search_query=elefantes}
+cuánto viven los {search_query=perros}
+cuánto mide la {search_query=Muralla China}
+cuánto mide el {search_query=Nilo}
+cómo vuela un {search_query=avión}
+cómo vuelan los {search_query=pájaros}
+cómo funcionan los {search_query=imanes}
+cómo funciona la {search_query=electricidad}
+cómo funciona {search_query=internet}
+cómo funcionan las {search_query=vacunas}
+cómo respiran los {search_query=peces}
+cómo hacen miel las {search_query=abejas}
+qué causa el {search_query=hipo}
+qué causa los {search_query=terremotos}
+qué causa las {search_query=mareas}
+qué causa la {search_query=inflación}
+qué es la {search_query=fotosíntesis}
+qué es la {search_query=gravedad}
+qué es un {search_query=agujero negro}
+qué es el {search_query=ADN}
+qué es un {search_query=átomo}
+qué es la {search_query=velocidad de la luz}
+qué es la {search_query=tabla periódica}
+cuál es el punto de ebullición del {search_query=agua}
+cuál es el punto de congelación del {search_query=agua}
+cuál es el {search_query=océano más grande}
+cuál es el {search_query=animal más grande}
+cuál es el {search_query=planeta más pequeño}
+cuál es la {search_query=estrella más cercana a la Tierra}
+cuál es el {search_query=planeta más grande del sistema solar}
+cuál es el {search_query=edificio más alto del mundo}
+cuál es la {search_query=ciudad más antigua del mundo}
+cuál es el {search_query=puente más largo del mundo}
+qué es la {search_query=democracia}
+qué es el {search_query=capitalismo}
+qué es el {search_query=comunismo}
+qué es la {search_query=cadena de bloques}
+qué es el {search_query=Bitcoin}
+qué es el {search_query=aprendizaje automático}
+qué es la {search_query=inteligencia artificial}
+cuál es la diferencia entre un {search_query=virus y una bacteria}
+cuál es la diferencia entre {search_query=tiempo y clima}
+cuál es la diferencia entre un {search_query=cocodrilo y un caimán}
+cuál es la diferencia entre una {search_query=rana y un sapo}
+cuál es la capital de {search_query=Francia}
+cuál es el {search_query=desierto más grande del mundo}
+cuál es el plato nacional de {search_query=España}
+cuál es el himno nacional de {search_query=México}
+en qué año terminó la {search_query=Segunda Guerra Mundial}
+en qué año se hundió el {search_query=Titanic}
+en qué año se fundó {search_query=Google}
+en qué año cayó el {search_query=Muro de Berlín}
+qué pasó en {search_query=1492}
+qué pasó con los {search_query=dinosaurios}
+qué pasó con el {search_query=Imperio romano}
+cuándo llegó el {search_query=hombre a la Luna}
+cuándo cayó el {search_query=Imperio romano}
+cuándo se fundó {search_query=Google}
+cuándo salió el {search_query=primer iPhone}
+cuándo se fundó {search_query=Spotify}
+cuándo es el próximo {search_query=eclipse solar}
+cuándo es la próxima {search_query=luna llena}
+cuándo es el próximo {search_query=año bisiesto}
+es plana la {search_query=Tierra}
+es {search_query=Plutón} un planeta
+es el {search_query=tomate} una fruta
+es la {search_query=ballena} un pez
+hay vida en {search_query=otros planetas}
+hay agua en {search_query=Marte}
+existen los {search_query=fantasmas}
+son inteligentes los {search_query=delfines}
+son insectos las {search_query=arañas}
+ven los {search_query=gatos} en la oscuridad
+pueden dormir los {search_query=peces}
+pueden volar los {search_query=pingüinos}
+quién pintó {search_query=Las Meninas}

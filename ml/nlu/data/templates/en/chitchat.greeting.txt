@@ -93,18 +93,7 @@ ahoy
 cheers
 hi, it's me
 hello, it's me
-# code-switched
-hola
-hola, how are you
-hi, qué tal
-hey, buenos días
-buenas, good morning
-hello, ¿qué tal?
-# code-switched (fix round 1)
-hello buenas
-good morning buenos días
-how are you cómo estás
-# it1: casual/slang greetings and how-are-you frames
+# casual/slang greetings and how-are-you frames
 hey hey
 hi hi
 heyo
@@ -190,8 +179,3 @@ good morning everyone
 hi everybody
 hello everybody
 hey everyone
-# it1: code-switch (Spanish greeting word, English majority)
-hola, how's it going
-hola, good morning
-buenas, how are you doing
-hola there, what's up

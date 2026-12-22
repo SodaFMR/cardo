@@ -1,4 +1,4 @@
-# unit_to.energy_b (ES): unit_to.energy values on side B of the energy split; the from/to sides of a template never share a unit. Assembler fix M2.
+# unit_to.energy_b (ES): unit_to.energy values on side B of the energy split; the from/to sides of a template never share a unit.
 kilocalorías
 kilojulios
 kcal

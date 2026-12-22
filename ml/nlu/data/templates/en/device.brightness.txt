@@ -165,9 +165,3 @@ dim the screen to {level}
 dim the display to {level}
 dim the screen to {level} brightness
 brighten the screen to {level}
-# code-switched (fix round 1)
-set the brightness al {level}
-brightness up un poco
-turn the brillo to {level}
-lower the brightness un poco
-set the brightness to {level} por favor

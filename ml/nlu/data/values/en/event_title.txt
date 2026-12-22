@@ -1,4 +1,4 @@
-# event_title (EN): works with no article. Domain B2
+# event_title (EN): works with no article
 meeting with john
 meeting with sarah
 team meeting

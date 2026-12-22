@@ -1,4 +1,4 @@
-# task.noun (EN): noun phrases for 'remind me about {task.noun}'. Domain B2
+# task.noun (EN): noun phrases for 'remind me about {task.noun}'
 the dentist
 the dentist appointment
 my dentist appointment

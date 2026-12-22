@@ -75,26 +75,85 @@ call my {contact.relation} on {number_label.mobile}
 call my {contact.relation} at {number_label.at}
 can you call {contact} on {number_label.mobile} please
 could you ring {contact} on the {number_label} number
-can you call {contact} ahora mismo
-call {contact} ahora
-# code-switched (fix round 1)
-call my {contact.relation} por favor
-call {contact} al {number_label.mobile}
-call {contact} on su {number_label}
-hey call {contact} ahora
-give {contact} una llamada
-call mi {contact.relation} please
-call {contact} ya
-ring my {contact.relation} ahorita
-# date ranges, self-corrections, regional (fix round 1)
+# date ranges, self-corrections, regional
 call ana no wait {contact}
 call mom I mean {contact}
 uh call pedro no actually {contact}
 call john sorry {contact}
 give {contact} a bell
 ring my {contact.relation} on {number_label.mobile}
-# long preambles (fix round 1)
+# long preambles
 ok so I was thinking about it and honestly I just need you to call my {contact.relpos} {number_label} number
 hey so um I know this is probably a silly thing to ask but could you please call {contact} right now
 right so I'm about to head out the door and I just remembered, so please call {contact} please
 sorry to bother you but it's been one of those days and I really need you to ring {contact}
+phone {contact} with {messaging_app.call}
+dial {contact} through {messaging_app.call}
+call {contact} using {messaging_app.call}
+dial {contact} with {messaging_app.call}
+ring {contact} via {messaging_app.call}
+phone {contact} through {messaging_app.call}
+dial {contact} using {messaging_app.call}
+call {contact} over {messaging_app.call}
+dial {contact} over {messaging_app.call}
+dial {contact} via {messaging_app.call}
+phone {contact} over {messaging_app.call}
+call {contact} through {messaging_app.call}
+phone {contact} using {messaging_app.call}
+phone {contact} on {messaging_app.call}
+call {contact} on {messaging_app.call}
+call {contact} via {messaging_app.call}
+phone my {contact.relation} through {messaging_app.call}
+phone my {contact.relation} using {messaging_app.call}
+phone my {contact.relation} over {messaging_app.call}
+ring my {contact.relation} over {messaging_app.call}
+ring my {contact.relation} through {messaging_app.call}
+phone my {contact.relation} on {messaging_app.call}
+call my {contact.relation} via {messaging_app.call}
+call my {contact.relation} on {messaging_app.call}
+start a {messaging_app.call} call to {contact}
+place a {messaging_app.call} call with {contact}
+make a {messaging_app.call} call with {contact}
+start a {messaging_app.call} call with {contact}
+make a {messaging_app.call} call to {contact}
+place a {messaging_app.call} call to {contact}
+{messaging_app.call} call {contact}
+{messaging_app.callverb} {contact}
+{messaging_app.callverb} my {contact.relation}
+use {messaging_app.call} to call {contact}
+use {messaging_app.call} and call {contact}
+open {messaging_app.call} to call {contact}
+open {messaging_app.call} and call {contact}
+do a video call with {contact}
+make a video call to {contact}
+videocall {contact}
+video call {contact}
+start a video call with {contact}
+video chat with {contact}
+video chat with my {contact.relation}
+start a video call with my {contact.relation}
+make a video call to my {contact.relation}
+video call my {contact.relation}
+start a video call with {contact} on {messaging_app.call}
+video call {contact} using {messaging_app.call}
+video call {contact} over {messaging_app.call}
+video call {contact} on {messaging_app.call}
+start a video call with {contact} using {messaging_app.call}
+start a video call with {contact} over {messaging_app.call}
+please call {contact} on {messaging_app.call}
+can you video call {contact} on {messaging_app.call}
+can you call {contact} on {messaging_app.call}
+please video call {contact} on {messaging_app.call}
+could you video call {contact} on {messaging_app.call}
+could you call {contact} on {messaging_app.call}
+phone {contact} back
+dial up {contact}
+speed dial {contact}
+put me through to {contact}
+get me {contact} on the phone
+ring {contact} back
+connect me with {contact}
+call {contact} quickly
+call {contact} again
+call {contact} please, it's urgent
+call {contact} when you can

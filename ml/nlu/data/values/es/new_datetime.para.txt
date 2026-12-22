@@ -1,0 +1,102 @@
+# new_datetime.para (ES)
+las 5
+las 6
+las 7
+las 8
+las 9
+las 10
+las cinco
+las seis
+las siete
+las ocho
+las nueve
+las seis y media
+las siete y media
+las ocho y media
+las siete menos cuarto
+las ocho menos cuarto
+las seis y cuarto
+las 7:30
+las 6:45
+las 8:15
+las 5:30
+las 9 de la mañana
+las siete de la mañana
+las ocho de la tarde
+las 10 de la noche
+la una
+la una y media
+las doce
+las 11
+las cuatro y media
+mañana
+mañana a las 8
+mañana a las siete
+las seis y diez
+las 7 y 20
+las ocho y cinco
+pasado mañana
+las nueve menos diez
+las 6 am
+mediodía
+mañana a las 9
+mañana a las siete y media
+pasado mañana a las 8
+el lunes
+el lunes a las siete
+el viernes a las 6
+el sábado a las diez
+el domingo por la mañana
+la semana que viene
+mañana por la tarde
+hoy a las cinco
+esta noche a las diez
+el martes a las 7:15
+el jueves
+el miércoles a las ocho
+el 15 a las nueve
+el día siguiente
+el lunes que viene
+las 7 del viernes
+mañana temprano
+el próximo martes
+las ocho de mañana
+el fin de semana
+la mañana del sábado
+el jueves a las ocho menos cuarto
+la una de la tarde
+las cuatro
+las cuatro de la tarde
+las 20:30
+las 18:00
+las 12:15
+las doce y media
+las tres
+las 3 y cuarto
+las dos menos diez
+el martes
+el miércoles
+el jueves a las cinco
+el viernes por la tarde
+el sábado por la mañana
+el 3 de abril
+el 12 de mayo a las diez
+el uno de junio
+el mes que viene
+el próximo viernes
+el próximo lunes a las nueve
+la semana siguiente
+el lunes 14
+esta tarde
+esta tarde a las siete
+esta noche
+dentro de dos semanas
+el 28
+finales de mes
+el domingo a mediodía
+mañana al mediodía
+pasado mañana por la tarde
+el viernes a la misma hora
+las once de la mañana
+las siete de la tarde del jueves
+el miércoles que viene a las 4

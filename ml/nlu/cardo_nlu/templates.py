@@ -12,6 +12,9 @@ A template is plain text with ``{key}`` placeholders. ``key`` is a slot type (``
 type plus a variant (``{contact.relation}``). A variant draws its values from
 ``values/<lang>/contact.relation.txt`` but is labelled with the slot type, so a template can ask for the
 value forms that fit its grammar. Values are slot spans exactly as LABELING.md defines them.
+
+``{type=text}`` is a fixed span written in the template itself (``who built the {search_query=pyramids}``),
+for sentences whose wording only fits one value.
 """
 
 import re
@@ -57,9 +60,15 @@ def placeholders(template: str) -> list[str]:
     return PLACEHOLDER.findall(template)
 
 
+def literal_value(key: str) -> str | None:
+    """The text of a fixed span (``search_query=pyramids`` → ``pyramids``), or None for a drawn value."""
+    _, sep, text = key.partition("=")
+    return text if sep else None
+
+
 def slot_type(key: str) -> str:
     """The slot type a placeholder key is labelled with (``contact.relation`` → ``contact``)."""
-    return key.split(".", 1)[0]
+    return key.partition("=")[0].partition(".")[0]
 
 
 def split_template(template: str) -> list[str]:
@@ -68,9 +77,15 @@ def split_template(template: str) -> list[str]:
 
 
 def template_key(template: str) -> str:
-    """Normalized template with placeholders kept as ``{slot_type}``, for duplicate detection."""
-    parts = split_template(template)
-    pieces = ["{" + slot_type(p) + "}" if i % 2 else normalize(p) for i, p in enumerate(parts)]
+    """Normalized template with placeholders kept as ``{slot_type}``, for duplicate detection.
+
+    Fixed spans keep their text, since two templates may differ only in it."""
+
+    def piece(key: str) -> str:
+        text = literal_value(key)
+        return "{" + slot_type(key) + "}" if text is None else normalize(text)
+
+    pieces = [piece(p) if i % 2 else normalize(p) for i, p in enumerate(split_template(template))]
     return " ".join(p for p in pieces if p)
 
 

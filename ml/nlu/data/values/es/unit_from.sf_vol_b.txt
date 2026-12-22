@@ -1,4 +1,4 @@
-# unit_from.sf_vol_b (ES): unit_from.sf_vol values on side B of the volume split; the from/to sides of a template never share a unit. Assembler fix M2.
+# unit_from.sf_vol_b (ES): unit_from.sf_vol values on side B of the volume split; the from/to sides of a template never share a unit.
 taza
 cucharada
 cucharadita

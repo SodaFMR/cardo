@@ -51,8 +51,6 @@ what's the hour in {place}
 what time is it in {place} right now please
 what's the clock say in {place}
 tell me the current time in {place}
-what time is it en {place}
-what's la hora in {place}
 what time is it in {place} like now
 tell me the time over in {place} real quick
 whats the time in {place}
@@ -60,15 +58,9 @@ what time is it down in {place}
 what time is it up in {place}
 what time is it out in {place}
 what time is it there in {place}
-# code-switched (fix round 1)
-what time es it
-qué time is it in {place}
-what's the hora in {place}
-what time is it ahora
-time in {place} por favor
-# date ranges, self-corrections, regional (fix round 1)
+# date ranges, self-corrections, regional
 what time is it in rome no wait in {place}
-# it1: search verb + time question (§5.11: info.time wins)
+# search verb + time question (info.time wins)
 google the time in {place}
 look up the local time in {place}
 search for the time in {place}

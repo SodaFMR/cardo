@@ -1,4 +1,4 @@
-# unit_to.mass_a_m (ES): masculine unit_to values of the mass split, side A; for "cuántos/cuántas". Assembler fix M2.
+# unit_to.mass_a_m (ES): masculine unit_to values of the mass split, side A; for "cuántos/cuántas".
 kilos
 kilogramos
 gramos

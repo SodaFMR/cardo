@@ -62,10 +62,3 @@ what's the result of {expression}
 what is the result of {expression}
 what's the total of {expression}
 what is the value of {expression}
-cuánto es {expression}
-what's {expression} en total
-# code-switched (fix round 1)
-calculate {expression} por favor
-how much is {expression} ahora
-what's {expression}, gracias
-calculate {expression} ya

@@ -87,16 +87,7 @@ has my {contact.relation} texted me
 check if {contact} messaged me
 what's the last message from {contact}
 what was the last message from {contact}
-read my messages por favor
-# code-switched (fix round 1)
-read my mensajes
-read my {messaging_app} mensajes
-what did {contact} dijo
-read los mensajes from {contact}
-any nuevos messages
-check my mensajes
-read my messages de {contact}
-# it1: what did X write in the group
+# what did X write in the group
 what did {contact} write in the group
 what's {contact} saying in the group chat
 read me the group chat
@@ -104,3 +95,79 @@ what's new in the group chat
 what did {contact} post in the family group
 read what {contact} wrote in the chat
 what are they saying in the group
+read me my recent {messaging_app.mail}
+show me my recent {messaging_app.mail}
+read my unread {messaging_app.mail}
+read out my recent {messaging_app.mail}
+open my new {messaging_app.mail}
+open my latest {messaging_app.mail}
+read out my unread {messaging_app.mail}
+check my {messaging_app.mail}
+read me my latest {messaging_app.mail}
+show me my unread {messaging_app.mail}
+show me my new {messaging_app.mail}
+check my recent {messaging_app.mail}
+read my recent {messaging_app.mail}
+read my {messaging_app.mail}
+show me my latest {messaging_app.mail}
+open my unread {messaging_app.mail}
+are there any new {messaging_app.mail}
+did I get any new {messaging_app.mail}
+any new {messaging_app.mail}
+do I have any new {messaging_app.mail}
+have I got any new {messaging_app.mail}
+did I get any unread {messaging_app.mail}
+did I get any {messaging_app.mail}
+any {messaging_app.mail}
+have I got any unread {messaging_app.mail}
+do I have any {messaging_app.mail}
+any unread {messaging_app.mail}
+are there any {messaging_app.mail}
+read me the {messaging_app.inbox}
+read the {messaging_app.inbox}
+check the {messaging_app.inbox}
+check my {messaging_app.inbox}
+look at my {messaging_app.inbox}
+read my {messaging_app.inbox}
+show me my {messaging_app.inbox}
+show me the {messaging_app.inbox}
+open the {messaging_app=inbox}
+check the {messaging_app=inbox}
+open my {messaging_app=inbox}
+check my {messaging_app=inbox}
+look in my {messaging_app=inbox}
+how many emails in my {messaging_app.inbox}
+anything new in my {messaging_app.inbox}
+what's in my {messaging_app.inbox}
+is there anything in my {messaging_app.inbox}
+what's new in my {messaging_app.inbox}
+do I have any {messaging_app.mail} from {contact}
+read the {messaging_app.mail} from {contact}
+read me the {messaging_app.mail} from {contact}
+is there any {messaging_app.mail} from {contact}
+any {messaging_app.mail} from {contact}
+read me the latest {messaging_app.mailone} from {contact}
+read me the new {messaging_app.mailone} from {contact}
+read the last {messaging_app.mailone} from {contact}
+read me the last {messaging_app.mailone} from {contact}
+read the latest {messaging_app.mailone} from {contact}
+read the new {messaging_app.mailone} from {contact}
+did {contact} sent me an {messaging_app.mailone}
+has {contact} send me an {messaging_app.mailone}
+has {contact} sent me an {messaging_app.mailone}
+did {contact} send me an {messaging_app.mailone}
+read my last {messaging_app.mailone}
+read my latest {messaging_app.mailone}
+read my newest {messaging_app.mailone}
+read my most recent {messaging_app.mailone}
+how many unread {messaging_app.mail} do I have
+how many new {messaging_app.mail} do I have
+do I have {messaging_app.mail} from my {contact.relation}
+do I have {messaging_app.mail}
+do I have {messaging_app.mail} today
+could you read my {messaging_app.mail}
+can you check my {messaging_app.mail}
+please check my {messaging_app.mail}
+could you check my {messaging_app.mail}
+can you read my {messaging_app.mail}
+what does the {messaging_app.mailone} from {contact} say

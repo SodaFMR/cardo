@@ -1,0 +1,9 @@
+# search_query.planet_the (EN)
+moon
+sun
+earth
+sun
+moon
+Milky Way
+International Space Station
+North Star

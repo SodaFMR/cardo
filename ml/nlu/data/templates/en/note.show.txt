@@ -1,4 +1,4 @@
-# note.show (EN) - domain B2. no slots. Cardo's own notes (never a named notes app)
+# note.show (EN) no slots. Cardo's own notes (never a named notes app)
 show me my notes
 show my notes
 show notes
@@ -81,9 +81,64 @@ I'd like to see my notes
 I'd like to hear my last note
 I need to see my notes
 I want to read my notes
-# code-switched (fix round 1)
-open mis notes
-show me mis notas
-read my notas
-show the notes que guardé
-open my notas please
+get the notes for the {search_query.note}
+read me the notes on {search_query.note}
+find my notes for {search_query.note}
+show me my notes about the {search_query.note}
+pull up the notes for {search_query.note}
+find my note about {search_query.note}
+read me the note for the {search_query.note}
+get the notes about the {search_query.note}
+look for my note for the {search_query.note}
+read my note about the {search_query.note}
+get my notes about {search_query.note}
+open my note about {search_query.note}
+find my note about the {search_query.note}
+pull up my note about the {search_query.note}
+get the notes on the {search_query.note}
+pull up the note for the {search_query.note}
+search my notes for {search_query.note}
+look in my notes for {search_query.note}
+search in my notes for {search_query.note}
+check my notes for {search_query.note}
+look through my notes for {search_query.note}
+what did I note down on {search_query.note}
+what did I note on the {search_query.note}
+what did I jot down about {search_query.note}
+what did I note about {search_query.note}
+what did I jot down on the {search_query.note}
+what did I note down about the {search_query.note}
+what did I note on {search_query.note}
+what did I write about {search_query.note}
+what did I write on {search_query.note}
+what did I write on the {search_query.note}
+have I got anything in my notes on {search_query.note}
+have I got a note about the {search_query.note}
+are there a note about {search_query.note}
+do I have any notes on the {search_query.note}
+are there a note about the {search_query.note}
+do I have anything in my notes on {search_query.note}
+is there any notes on the {search_query.note}
+do I have a note on {search_query.note}
+what does my note say about {search_query.note}
+what does my note say about the {search_query.note}
+what do my notes say about {search_query.note}
+what do my notes say about the {search_query.note}
+can you read my note on {search_query.note}
+please read my note on {search_query.note}
+please show me my note on the {search_query.note}
+can you read my note about the {search_query.note}
+please find my note on {search_query.note}
+where's my note with the {search_query.note}
+where's my note on the {search_query.note}
+where's my note on {search_query.note}
+where's the note on {search_query.note}
+where's the note about {search_query.note}
+um find my note about {search_query.note}
+find the {search_query.note} note
+open the {search_query.note} note
+search notes
+find a note
+find one of my notes
+look for a note
+search my notes

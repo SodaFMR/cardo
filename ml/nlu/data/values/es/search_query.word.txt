@@ -1,0 +1,77 @@
+# search_query.word (ES)
+gato
+perro
+casa
+agua
+pan
+leche
+mariposa
+ventana
+silla
+mesa
+cuchara
+cuchillo
+tenedor
+paraguas
+coche
+tren
+aeropuerto
+playa
+sol
+luna
+amigo
+hermano
+amor
+felicidad
+libro
+colegio
+profesor
+fresa
+manzana
+pollo
+pescado
+queso
+cerveza
+vino
+café
+desayuno
+cena
+hospital
+policía
+llave
+puerta
+baño
+gracias
+hola
+adiós
+por favor
+suerte
+salud
+feliz cumpleaños
+buenas noches
+perdón
+sí
+mañana
+ayer
+lunes
+azul
+rojo
+grande
+cansado
+hambre
+comer
+dormir
+destornillador
+semáforo
+ardilla
+piña
+ajo
+alergia
+dolor de cabeza
+recibo
+cuenta
+vecino
+nieve
+ascensor
+abuela
+cuchara de madera

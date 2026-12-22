@@ -1,0 +1,56 @@
+# label.alarm (EN)
+gym
+gym
+weekday
+weekday
+weekend
+work
+school
+wake up
+wake-up
+medication
+pills
+workout
+running
+yoga
+early
+school run
+swimming
+flight
+airport
+church
+class
+lecture
+night shift
+shift
+insulin
+vitamins
+baby
+feeding
+dog
+dog walk
+bus
+train
+meeting
+holiday
+first
+second
+backup
+nap
+laundry
+weekends
+weekdays
+antibiotics
+meditation
+study
+prayer
+breakfast
+training
+bin day
+market
+fishing
+golf
+football practice
+water the plants
+standup
+daily

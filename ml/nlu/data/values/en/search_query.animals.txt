@@ -1,0 +1,45 @@
+# search_query.animals (EN)
+dogs
+cats
+elephants
+lions
+tigers
+penguins
+dolphins
+whales
+sharks
+octopuses
+giraffes
+zebras
+kangaroos
+koalas
+pandas
+polar bears
+wolves
+foxes
+owls
+eagles
+parrots
+flamingos
+snakes
+crocodiles
+turtles
+frogs
+bees
+ants
+spiders
+scorpions
+butterflies
+mosquitoes
+bats
+camels
+gorillas
+chimpanzees
+sloths
+hedgehogs
+squirrels
+rabbits
+horses
+cows
+jellyfish
+sea horses

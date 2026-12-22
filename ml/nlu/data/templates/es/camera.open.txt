@@ -161,12 +161,6 @@ necesito la cámara {camera_mode.lens}
 ¿puedes abrir la cámara {camera_mode.lens}?
 ¿me abres la cámara {camera_mode.lens}?
 oye abre la cámara {camera_mode.lens}
-# code-switched (fix round 1)
-abre la camera
-abre la cámara please
-hazme un {camera_mode.masc} please
-quiero tomar una {camera_mode.fem} now
-abre la camera {camera_mode.lens}
-# date ranges, self-corrections, regional (fix round 1)
+# date ranges, self-corrections, regional
 abrí la cámara
 sacame una {camera_mode.fem}

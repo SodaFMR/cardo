@@ -165,23 +165,13 @@ indicaciones
 dame indicaciones
 cómo llego
 cómo llegar
-cómo llego a {destination} please
-llévame to {destination}
-# code-switched (fix round 1)
-llévame a {destination} please
-navega a {destination} now
-ruta a {destination} please
-quiero {travel_mode.verb} a {destination} please
-indicaciones para llegar a {destination} please
-# date ranges, self-corrections, regional (fix round 1)
+# date ranges, self-corrections, regional
 llévame al aeropuerto no espera a {destination}
 llevame a {destination}
-# long preambles (fix round 1)
-mira a ver, hoy ha sido uno de esos días y de verdad necesito que navega a {destination} now
+# long preambles
 oye pues tengo una semana muy liada y siempre se me olvidan las cosas así que llévame al aeropuerto no espera a {destination}
 pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que navega a {destination} en {travel_mode.en}
-oye mira estaba pensando una cosa y la verdad es que necesito que llévame a {destination} please
-# it1: indicaciones/navegación al X más cercano (proximidad fuera del span)
+# indicaciones/navegación al X más cercano (proximidad fuera del span)
 llévame al {destination.near_m} más cercano
 llévame a la {destination.near_f} más cercana
 ¿cómo llego al {destination.near_m} más cercano?

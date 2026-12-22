@@ -1,4 +1,4 @@
-# unit_from.area_b (ES): unit_from.area values on side B of the area split; the from/to sides of a template never share a unit. Assembler fix M2.
+# unit_from.area_b (ES): unit_from.area values on side B of the area split; the from/to sides of a template never share a unit.
 pies cuadrados
 acres
 millas cuadradas

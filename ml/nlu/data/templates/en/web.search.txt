@@ -108,19 +108,76 @@ searching for {search_query}
 web {search_query}
 internet search {search_query}
 online search for {search_query}
-buscar {search_query} on google
-search en google {search_query}
-look up {search_query} en internet
-google {search_query} por favor
-# code-switched (fix round 1)
-search for {search_query} en google
-search {search_query} en internet
-look up {search_query} por favor
-search for {search_query} por favor
-# date ranges, self-corrections, regional (fix round 1)
+# date ranges, self-corrections, regional
 search for cats no wait {search_query}
-# long preambles (fix round 1)
+# long preambles
 okay so I've got a really busy week and I keep forgetting things so can you search google for {search_query}
 so I was just talking to a friend of mine and she said I should ask you to google for {search_query}
-ok so I was thinking about it and honestly I just need you to search {search_query} en internet
 hey so um I know this is probably a silly thing to ask but could you please search for {search_query} please
+{search_query.ask}
+please {search_query.ask}
+so {search_query.ask}
+um {search_query.ask}
+hey {search_query.ask}
+okay {search_query.ask}
+tell me {search_query.askind}
+find out {search_query.askind}
+I wonder {search_query.askind}
+I want to know {search_query.askind}
+please tell me {search_query.askind}
+I was wondering {search_query.askind}
+can you tell me {search_query.askind}
+any idea {search_query.askind}
+do you know {search_query.askind}
+could you tell me {search_query.askind}
+I'd like to know {search_query.askind}
+{search_query.why}
+so {search_query.why}
+um {search_query.why}
+okay {search_query.why}
+hey {search_query.why}
+{search_query.how}
+{search_query.price}
+{search_query.best}
+{search_query.wordq}
+{search_query.yesno}
+recommend me a {search_query.reco}
+could you recommend a {search_query.reco}
+suggest a {search_query.reco}
+can you recommend a {search_query.reco}
+recommend a {search_query.reco}
+give me a {search_query.recipe}
+I'm looking for a {search_query.recipe}
+do you have a {search_query.recipe}
+I need a {search_query.recipe}
+show me a {search_query.recipe}
+I want a {search_query.recipe}
+look for a {search_query.recipe}
+find me a {search_query.recipe}
+{search_query.recipe}
+search {search_query.ask}
+google {search_query.ask}
+look up {search_query.ask}
+search for {search_query.ask}
+search the web for the {search_query.topicthe}
+google the {search_query.topicthe}
+search the web for {search_query.topicthe}
+look online for {search_query.topicthe}
+look up the {search_query.topicthe}
+search online for the {search_query.topicthe}
+search for {search_query.topicthe}
+google {search_query.topicthe}
+look online for the {search_query.topicthe}
+search for the {search_query.topicthe}
+google {search_query.person}
+look up {search_query.person}
+look online for {search_query.person}
+search for {search_query.person}
+search the web for {search_query.person}
+search online for {search_query.person}
+check online when {search_query=won the election}
+look online who {search_query=won the election}
+look online when {search_query=won the election}
+see online who {search_query=won the election}
+check on the internet who {search_query=won the election}
+check online who {search_query=won the election}

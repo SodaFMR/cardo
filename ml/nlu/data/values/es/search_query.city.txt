@@ -1,0 +1,73 @@
+# search_query.city (ES)
+París
+Londres
+Roma
+Madrid
+Barcelona
+Sevilla
+Valencia
+Bilbao
+Zaragoza
+Málaga
+Murcia
+Granada
+Córdoba
+Toledo
+Salamanca
+Santander
+Oviedo
+Vigo
+Pamplona
+Cádiz
+Lisboa
+Oporto
+Berlín
+Viena
+Praga
+Atenas
+Dublín
+Ámsterdam
+Bruselas
+Oslo
+Estocolmo
+Varsovia
+Budapest
+Estambul
+Moscú
+El Cairo
+Nairobi
+Dubái
+Bombay
+Pekín
+Shanghái
+Tokio
+Kioto
+Seúl
+Bangkok
+Singapur
+Sídney
+Nueva York
+Los Ángeles
+Chicago
+Miami
+Ciudad de México
+Guadalajara
+Bogotá
+Medellín
+Lima
+Quito
+Santiago de Chile
+Buenos Aires
+Montevideo
+La Paz
+Caracas
+La Habana
+Río de Janeiro
+Venecia
+Florencia
+Nápoles
+Marrakech
+Teruel
+Cuenca
+Soria
+Ibiza

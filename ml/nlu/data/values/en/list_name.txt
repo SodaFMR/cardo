@@ -1,0 +1,74 @@
+# list_name (EN)
+shopping
+shopping
+shopping
+shopping
+grocery
+grocery
+groceries
+to-do
+to-do
+to do
+to do
+todo
+packing
+packing
+christmas
+christmas
+gift
+gifts
+birthday
+reading
+movie
+wish
+weekend
+holiday
+chores
+work
+work
+errands
+camping
+party
+cleaning
+school
+hardware store
+pharmacy
+supermarket
+costco
+baby
+garden
+house
+home
+travel
+vacation
+trip
+books
+films
+watch
+bucket
+dinner
+barbecue
+office
+project
+goals
+moving
+recipes
+wedding
+guest
+kids
+family
+costco
+ikea
+target
+walmart
+tesco
+holiday packing
+christmas present
+weekly shopping
+gym
+beach
+DIY
+summer
+things to do
+books to read
+movies to watch

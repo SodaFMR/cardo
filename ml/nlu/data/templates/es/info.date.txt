@@ -58,14 +58,57 @@ pues qué día de la semana es {datetime.infodate}
 ¿a qué fecha estamos {datetime}?
 ¿qué día va a ser {datetime}?
 ¿qué día es {datetime}?
-what day es {datetime.infodate}
-¿qué día is {datetime.infodate}?
 ¿es laborable {datetime.infodate}?
 ¿qué día de la semana tenemos hoy?
 ¿qué día tenemos hoy?
-# code-switched (fix round 1)
-¿qué fecha es today?
-¿qué día es today?
-¿qué día es {datetime.infodate} this year?
-dime la date
-¿qué fecha es {datetime} please?
+cuántas semanas quedan para {datetime.until}
+cuántos días quedan para {datetime.until}
+cuántas semanas faltan para {datetime.until}
+cuánto tiempo falta para {datetime.until}
+cuánto queda para {datetime.until}
+cuánto tiempo queda para {datetime.until}
+cuántos días faltan para {datetime.until}
+cuántos meses faltan para {datetime.until}
+cuánto falta para {datetime.until}
+cuánto falta hasta {datetime.until}
+cuántos días quedan hasta {datetime.until}
+cuánto queda hasta {datetime.until}
+cuántos días hay hasta {datetime.until}
+en qué fecha cae {datetime.holiday} este año
+qué fecha es {datetime.holiday} este año
+cuándo es {datetime.holiday} este año
+en qué fecha cae {datetime.holiday}
+qué día es {datetime.holiday} este año
+cuándo es {datetime.holiday}
+en qué fecha es {datetime.holiday} este año
+qué día es {datetime.holiday}
+qué día cae {datetime.holiday}
+qué fecha es {datetime.holiday}
+en qué fecha es {datetime.holiday}
+cuándo cae {datetime.holiday}
+cuándo cae {datetime.holiday} este año
+qué día cae {datetime.holiday} este año
+cuánto tiempo ha pasado desde {datetime.past}
+cuántos días han pasado desde {datetime.past}
+cuánto ha pasado desde {datetime.past}
+cuánto hace desde {datetime.past}
+faltan muchos días para {datetime.until}
+queda mucho para {datetime.until}
+falta mucho para {datetime.until}
+sabes cuántos días faltan para {datetime.until}
+dime cuántos días quedan para {datetime.until}
+me dices cuántos días quedan para {datetime.until}
+me dices cuántos días faltan para {datetime.until}
+dime cuántos días faltan para {datetime.until}
+oye cuánto falta para {datetime.until}
+oye cuántos días faltan para {datetime.until}
+eh cuándo es {datetime.holiday}
+cuenta atrás para {datetime.until} en días
+qué mes es
+este año es bisiesto
+es año bisiesto
+qué año es
+en qué mes estamos
+en qué semana estamos
+qué número de semana es
+en qué año estamos

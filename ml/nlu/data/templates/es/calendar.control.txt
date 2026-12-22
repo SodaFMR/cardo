@@ -1,0 +1,256 @@
+# calendar.control (ES)
+quita mi {event_title.wf}
+elimina la {event_title.wf}
+suprime mi {event_title.wf}
+suprime la {event_title.wf}
+cancela la {event_title.wf}
+elimina mi {event_title.wf}
+anula la {event_title.wf}
+borra la {event_title.wf}
+anula mi {event_title.wf}
+borra mi {event_title.wf}
+quita la {event_title.wf}
+cancela mi {event_title.wf}
+suprime mi {event_title.wm}
+suprime el {event_title.wm}
+quita mi {event_title.wm}
+quita el {event_title.wm}
+borra mi {event_title.wm}
+elimina mi {event_title.wm}
+elimina el {event_title.wm}
+anula mi {event_title.wm}
+cancela mi {event_title.wm}
+cancela el {event_title.wm}
+anula el {event_title.wm}
+borra el {event_title.wm}
+quita la cita del {event_title.quien_m}
+cancela la cita con el {event_title.quien_m}
+anula la cita de {event_title.citade}
+borra mi cita de {event_title.citade}
+elimina la cita del {event_title.quien_m}
+quita la cita con la {event_title.quien_f}
+anula la cita del {event_title.quien_m}
+cancela la cita de la {event_title.quien_f}
+elimina mi cita de {event_title.citade}
+cancela mi cita con el {event_title.quien_m}
+borra la cita de {event_title.citade}
+quita la cita de la {event_title.quien_f}
+elimina la cita de {event_title.citade}
+borra mi cita con el {event_title.quien_m}
+anula mi cita de la {event_title.quien_f}
+anula la cita con la {event_title.quien_f}
+cancela el {event_title.wm} del {datetime.caldel}
+elimina el {event_title.wm} del {datetime.caldel}
+borra la {event_title.wf} del {datetime.caldel}
+borra el {event_title.wm} del {datetime.caldel}
+anula la {event_title.wf} del {datetime.caldel}
+quita la {event_title.wf} de {datetime.calde}
+elimina el {event_title.wm} de {datetime.calde}
+quita la {event_title.wf} del {datetime.caldel}
+elimina la {event_title.wf} de {datetime.calde}
+anula la {event_title.wf} de {datetime.calde}
+cancela el {event_title.wm} de {datetime.calde}
+quita el {event_title.wm} del {datetime.caldel}
+cancela la cita con el {event_title.quien_m} de {datetime.calde}
+cancela mi cita con el {event_title.quien_m} de {datetime.calde}
+quita mi cita con el {event_title.quien_m} de {datetime.calde}
+quita la cita con el {event_title.quien_m} del {datetime.caldel}
+quita la cita de {event_title.citade} del {datetime.caldel}
+cancela mi cita con la {event_title.quien_f} de {datetime.calde}
+cancela mi cita de {event_title.citade} del {datetime.caldel}
+borra la cita de {event_title.citade} de {datetime.calde}
+aplaza la {event_title.wf} {new_datetime.a}
+cambia la {event_title.wf} {new_datetime.a}
+traslada la {event_title.wf} {new_datetime.a}
+aplaza mi {event_title.wf} {new_datetime.a}
+reprograma mi {event_title.wf} {new_datetime.a}
+pasa la {event_title.wf} para {new_datetime.para}
+retrasa la {event_title.wf} {new_datetime.a}
+adelanta la {event_title.wf} para {new_datetime.para}
+pospón mi {event_title.wf} para {new_datetime.para}
+reprograma la {event_title.wf} {new_datetime.a}
+pospón mi {event_title.wf} {new_datetime.a}
+pospón la {event_title.wf} para {new_datetime.para}
+retrasa mi {event_title.wf} para {new_datetime.para}
+pasa mi {event_title.wf} {new_datetime.a}
+mueve mi {event_title.wf} {new_datetime.a}
+cambia mi {event_title.wf} {new_datetime.a}
+pospón la {event_title.wf} {new_datetime.a}
+traslada mi {event_title.wf} para {new_datetime.para}
+reprograma la {event_title.wf} para {new_datetime.para}
+traslada la {event_title.wf} para {new_datetime.para}
+cambia el {event_title.wm} para {new_datetime.para}
+pasa mi {event_title.wm} {new_datetime.a}
+mueve mi {event_title.wm} {new_datetime.a}
+aplaza el {event_title.wm} para {new_datetime.para}
+mueve el {event_title.wm} para {new_datetime.para}
+reprograma el {event_title.wm} {new_datetime.a}
+aplaza mi {event_title.wm} para {new_datetime.para}
+aplaza mi {event_title.wm} {new_datetime.a}
+retrasa el {event_title.wm} para {new_datetime.para}
+mueve mi {event_title.wm} para {new_datetime.para}
+adelanta mi {event_title.wm} {new_datetime.a}
+retrasa mi {event_title.wm} {new_datetime.a}
+traslada mi {event_title.wm} {new_datetime.a}
+reprograma mi {event_title.wm} para {new_datetime.para}
+traslada el {event_title.wm} {new_datetime.a}
+retrasa el {event_title.wm} {new_datetime.a}
+retrasa mi {event_title.wm} para {new_datetime.para}
+pospón el {event_title.wm} para {new_datetime.para}
+pospón mi {event_title.wm} para {new_datetime.para}
+cambia mi {event_title.wm} para {new_datetime.para}
+adelanta mi cita con el {event_title.quien_m} para {new_datetime.para}
+pasa la cita con la {event_title.quien_f} {new_datetime.a}
+adelanta mi cita con la {event_title.quien_f} para {new_datetime.para}
+pasa la cita con la {event_title.quien_f} para {new_datetime.para}
+aplaza mi cita del {event_title.quien_m} para {new_datetime.para}
+mueve la cita con la {event_title.quien_f} para {new_datetime.para}
+aplaza mi cita de {event_title.citade} {new_datetime.a}
+cambia la cita con el {event_title.quien_m} {new_datetime.a}
+pasa la cita del {event_title.quien_m} {new_datetime.a}
+mueve la cita del {event_title.quien_m} {new_datetime.a}
+mueve la cita de {event_title.citade} {new_datetime.a}
+adelanta mi cita de {event_title.citade} para {new_datetime.para}
+adelanta mi cita con la {event_title.quien_f} {new_datetime.a}
+aplaza la cita con el {event_title.quien_m} {new_datetime.a}
+retrasa la cita del {event_title.quien_m} para {new_datetime.para}
+cambia mi cita con la {event_title.quien_f} {new_datetime.a}
+aplaza la {event_title.wf} hasta {new_datetime.para}
+pospón el {event_title.wm} hasta {new_datetime.para}
+aplaza el {event_title.wm} hasta {new_datetime.para}
+retrasa la {event_title.wf} hasta {new_datetime.para}
+pospón la {event_title.wf} hasta {new_datetime.para}
+retrasa el {event_title.wm} hasta {new_datetime.para}
+atrasa la {event_title.wf} {new_datetime.dayshift}
+mueve el {event_title.wm} {new_datetime.dayshift}
+mueve la cita con el {event_title.quien_m} {new_datetime.dayshift}
+adelanta el {event_title.wm} {new_datetime.dayshift}
+atrasa el {event_title.wm} {new_datetime.dayshift}
+retrasa el {event_title.wm} {new_datetime.dayshift}
+aplaza el {event_title.wm} {new_datetime.dayshift}
+adelanta la {event_title.wf} {new_datetime.dayshift}
+pospón la {event_title.wf} {new_datetime.dayshift}
+pospón la cita con el {event_title.quien_m} {new_datetime.dayshift}
+atrasa la cita con el {event_title.quien_m} {new_datetime.dayshift}
+aplaza la {event_title.wf} {new_datetime.dayshift}
+adelanta la cita con el {event_title.quien_m} {new_datetime.dayshift}
+retrasa la {event_title.wf} {new_datetime.dayshift}
+cambia la {event_title.wf} del {datetime.caldel} para {new_datetime.para}
+mueve el {event_title.wm} del {datetime.caldel} para {new_datetime.para}
+mueve la {event_title.wf} del {datetime.caldel} {new_datetime.a}
+pasa la {event_title.wf} de {datetime.calde} {new_datetime.a}
+mueve la {event_title.wf} de {datetime.calde} {new_datetime.a}
+pasa el {event_title.wm} del {datetime.caldel} para {new_datetime.para}
+mueve el {event_title.wm} del {datetime.caldel} {new_datetime.a}
+cambia la {event_title.wf} de {datetime.calde} {new_datetime.a}
+quita la cita del {datetime.caldel}
+elimina mi reunión de {datetime.calde}
+elimina la cita de {datetime.calde}
+borra mi cita de {datetime.calde}
+quita la reunión del {datetime.caldel}
+borra mi reunión de {datetime.calde}
+quita mi cita de {datetime.calde}
+borra mi cita del {datetime.caldel}
+cancela mi cita del {datetime.caldel}
+anula mi cita de {datetime.calde}
+elimina mi cita de {datetime.calde}
+anula la cita del {datetime.caldel}
+cancela la cita del {datetime.caldel}
+anula la reunión del {datetime.caldel}
+anula el evento de {datetime.calde}
+cancela el evento del {datetime.caldel}
+cancela el evento de {datetime.calde}
+elimina el evento de {datetime.calde}
+borra el evento de {datetime.calde}
+quita el evento de {datetime.calde}
+cambia mi reunión de {datetime.calde} para {new_datetime.para}
+cambia la cita de {datetime.calde} para {new_datetime.para}
+mueve la reunión del {datetime.caldel} para {new_datetime.para}
+aplaza la reunión de {datetime.calde} para {new_datetime.para}
+mueve mi reunión de {datetime.calde} para {new_datetime.para}
+pasa la reunión de {datetime.calde} {new_datetime.a}
+pasa la cita del {datetime.caldel} para {new_datetime.para}
+cambia la reunión del {datetime.caldel} {new_datetime.a}
+cambia la cita del {datetime.caldel} {new_datetime.a}
+cambia mi reunión del {datetime.caldel} para {new_datetime.para}
+cambia la cita para {new_datetime.para}
+aplaza mi reunión {new_datetime.a}
+mueve la cita para {new_datetime.para}
+pasa mi cita para {new_datetime.para}
+mueve la reunión para {new_datetime.para}
+pasa la reunión para {new_datetime.para}
+pasa mi reunión para {new_datetime.para}
+aplaza mi reunión para {new_datetime.para}
+elimina el evento
+elimina esa reunión
+borra ese evento
+aplaza esa reunión
+cambia la cita
+aplaza ese evento
+mueve esa reunión
+cambia ese evento
+quita toda la agenda de {datetime.calde}
+quita toda la agenda del {datetime.caldel}
+borra todas las citas de {datetime.calde}
+borra todo lo que tengo de {datetime.calde}
+vacía toda la agenda del {datetime.caldel}
+quita todo lo que tengo de {datetime.calde}
+quita todas las citas de {datetime.calde}
+borra mis citas del {datetime.caldel}
+borra mi próxima reunión
+aplaza mi próxima reunión
+aplaza mi próxima cita
+cancela mi próxima reunión
+borra mi próxima cita
+me gustaría mover la {event_title.wf}
+me gustaría cambiar la cita de {event_title.citade}
+puedes mover la cita con el {event_title.quien_m}
+quiero anular la cita de {event_title.citade}
+me gustaría aplazar la cita de {event_title.citade}
+podrías cancelar la cita de {event_title.citade}
+necesito cancelar la {event_title.wf}
+podrías cambiar la {event_title.wf}
+podrías cancelar la {event_title.wf}
+tengo que aplazar la cita con el {event_title.quien_m}
+puedes cambiar la {event_title.wf} para {new_datetime.para}
+podrías mover el {event_title.wm} {new_datetime.a}
+necesito pasar el {event_title.wm} {new_datetime.a}
+puedes mover la {event_title.wf} {new_datetime.a}
+podrías pasar el {event_title.wm} para {new_datetime.para}
+podrías mover el {event_title.wm} para {new_datetime.para}
+necesito cambiar el {event_title.wm} para {new_datetime.para}
+quiero pasar la {event_title.wf} {new_datetime.a}
+elimina el {event_title.wm} de mi agenda
+saca {event_title.nodet} de mi agenda
+quita {event_title.nodet} de la agenda
+quita el {event_title.wm} de la agenda
+elimina el {event_title.wm} del calendario
+elimina {event_title.nodet} del calendario
+elimina la {event_title.wf} de mi agenda
+saca la {event_title.wf} de mi calendario
+saca {event_title.nodet} del calendario
+elimina {event_title.nodet} de mi calendario
+no voy a ir a la {event_title.wf}, cancélala
+no puedo ir al {event_title.wm}, anúlalo
+no puedo ir al {event_title.wm}, bórralo
+no puedo ir a la {event_title.wf}, quítalo de la agenda
+no voy a ir a la {event_title.wf}, anúlalo
+al final no voy al {event_title.wm}, anúlalo
+se ha cancelado el {event_title.wm}, bórralo de la agenda
+se cancela la {event_title.wf}, quítalo del calendario
+han cancelado el {event_title.wm}, quítalo del calendario
+han cancelado el {event_title.wm}, bórralo de la agenda
+se ha cancelado el {event_title.wm}, bórralo
+han cancelado la {event_title.wf}, bórralo de la agenda
+han cambiado el {event_title.wm} para {new_datetime.para}
+se ha pasado la {event_title.wf} {new_datetime.a}
+han cambiado la {event_title.wf} para {new_datetime.para}
+han movido la {event_title.wf} {new_datetime.a}
+se ha pasado el {event_title.wm} {new_datetime.a}
+han movido el {event_title.wm} {new_datetime.a}
+oye cancela la {event_title.wf}
+oye cambia la {event_title.wf}
+eh mueve el {event_title.wm}
+eh anula el {event_title.wm}
+pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que cancela la cita con el {event_title.quien_m}
+oye mira estaba pensando una cosa y la verdad es que necesito que muevas la {event_title.wf} {new_datetime.a}

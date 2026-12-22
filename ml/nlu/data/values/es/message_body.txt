@@ -268,7 +268,7 @@ oye quieres que comamos mañana sobre las doce hay un sitio nuevo cerca de la of
 por favor recuerda recoger a los niños del colegio a las tres y media y empieza con la cena si todavía no he llegado
 mucha suerte en el examen de hoy sé que has estudiado mucho y seguro que te va genial
 el fontanero viene mañana a las nueve así que alguien tiene que estar en casa para abrirle
-# long dictation (25-40 words, fix round 1)
+# long dictation
 hola soy yo hay muchísimo tráfico en la circunvalación así que llego tarde y también me estoy quedando sin batería así que igual desaparezco un rato así que empezad sin mí y guardadme un sitio
 hola soy yo estuve pensando en la comida familiar podría ser el sábado en vez del domingo pero solo si comemos antes de las seis por el partido y por cierto gracias por ayudarme con los niños la semana pasada
 por si acaso lo de la presentación he terminado las diapositivas pero los gráficos todavía no cuadran así que revísalos antes de las nueve no espera mejor mañana por la mañana y lo junto antes de comer

@@ -58,13 +58,3 @@ necesito devolver una llamada
 oye devuelve la llamada
 perdí una llamada devuélvela
 tengo que devolver una llamada
-# code-switched (fix round 1)
-vuelve a llamar al último number
-devuelve la call
-vuelve a llamar al último número please
-devuélvele la call
-return la llamada
-# it1: code-switch (verbo inglés, mayoría española)
-redial el último número
-call back a la última llamada
-call a quien me llamó

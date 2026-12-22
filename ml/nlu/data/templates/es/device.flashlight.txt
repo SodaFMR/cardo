@@ -78,11 +78,7 @@ dame un poco de luz
 modo linterna
 no veo nada {on_off.verb} la linterna
 está muy oscuro {on_off.verb} la linterna
-# code-switched (fix round 1)
-¿puedes {on_off.inf} la flashlight?
-la flashlight {on_off.part_f}
-{on_off.verb} la linterna please
-# it1: clítico femenino solo (la linterna implícita)
+# clítico femenino solo (la linterna implícita)
 {on_off.clitic_fl}
 {on_off.clitic_fl} ya
 {on_off.clitic_fl}, porfa

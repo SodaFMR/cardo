@@ -1,3 +1,3 @@
-# unit_from.sf_area_b (ES): unit_from.sf_area values on side B of the area split; the from/to sides of a template never share a unit. Assembler fix M2.
+# unit_from.sf_area_b (ES): unit_from.sf_area values on side B of the area split; the from/to sides of a template never share a unit.
 milla cuadrada
 yarda cuadrada

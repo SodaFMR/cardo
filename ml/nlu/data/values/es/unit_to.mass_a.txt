@@ -1,4 +1,4 @@
-# unit_to.mass_a (ES): unit_to.mass values on side A of the mass split; the from/to sides of a template never share a unit. Assembler fix M2.
+# unit_to.mass_a (ES): unit_to.mass values on side A of the mass split; the from/to sides of a template never share a unit.
 kilos
 kilogramos
 kg

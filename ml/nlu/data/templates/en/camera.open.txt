@@ -90,12 +90,4 @@ can you open the {camera_mode.lens} camera
 could you open the {camera_mode.lens} camera
 camera {camera_mode.lens}
 i want to use the {camera_mode.lens} camera
-take a foto
 open camera and take a {camera_mode.shot}
-# code-switched (fix round 1)
-open la camera
-open the cámara
-take una {camera_mode.shot}
-i want to take a {camera_mode.shot} ahora
-open the camera por favor
-camera en {camera_mode.mode} mode

@@ -96,11 +96,3 @@ map {search_query.mapspl} near me
 pin the nearest {search_query.maps}
 show me where {search_query.mapsname} is
 show me where the nearest {search_query.maps} is
-dónde is the nearest {search_query.maps}
-find a {search_query.maps} cerca
-# code-switched (fix round 1)
-find a {search_query.maps} cerca de aquí
-find {search_query.mapspl} near me por favor
-find {search_query.mapsname} por aquí
-find {search_query.mapsarea} en el mapa
-show me {search_query.mapspl} cerca de mí

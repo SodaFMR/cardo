@@ -1,4 +1,4 @@
-# unit_from.s_time_b (EN): unit_from.s_time values on side B of the time split; the from/to sides of a template never share a unit. Assembler fix M2.
+# unit_from.s_time_b (EN): unit_from.s_time values on side B of the time split; the from/to sides of a template never share a unit.
 day
 minute
 month

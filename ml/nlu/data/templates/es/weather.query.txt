@@ -1,4 +1,4 @@
-# weather.query (ES); {datetime.date} = B1's datetime values
+# weather.query (ES); {datetime.date} = date-like datetime values
 ¿qué tiempo hace?
 ¿qué tiempo hace hoy?
 ¿qué tiempo hace {datetime.date}?
@@ -113,24 +113,14 @@ a ver qué tiempo hace {datetime}
 este qué tiempo hace en {place}
 pues cómo está el clima {datetime.part}
 dime si va a llover {datetime.date}
-¿qué tiempo hace in {place}?
-what's el clima en {place}
-¿cómo está el weather en {place}?
-# code-switched (fix round 1)
-¿qué weather hace en {place}?
-¿qué clima hace in {place}?
-el weather en {place} {datetime.part}
-dime el forecast {datetime}
-¿qué tiempo hace {datetime.date} please?
-# date ranges, self-corrections, regional (fix round 1)
+# date ranges, self-corrections, regional
 ¿qué tiempo va a hacer {datetime.range}?
 ¿qué tiempo hará en {place} {datetime.range}?
 el tiempo {datetime.range}
 ¿va a llover {datetime.range}?
 previsión del tiempo {datetime.range}
 ¿qué tiempo hace en París no digo en {place}?
-# long preambles (fix round 1)
-bueno perdona que te moleste, ya sé que es una tontería pero dime el forecast {datetime}
+# long preambles
 vale pues estoy a punto de salir de casa y no quiero olvidarme así que dime si va a llover {datetime.date}
 mira a ver, hoy ha sido uno de esos días y de verdad necesito que dime el tiempo {datetime.part}
 oye pues tengo una semana muy liada y siempre se me olvidan las cosas así que dime qué tiempo hace en {place}

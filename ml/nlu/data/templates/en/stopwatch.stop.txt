@@ -48,13 +48,7 @@ that's enough stop the stopwatch
 stop the chronometer
 pause the chronometer
 reset the chronometer
-# code-switched (fix round 1)
-stop the cronómetro
-pause the stopwatch ahora
-reset the cronómetro
-stop el stopwatch please
-pause the cronómetro ya
-# it1: a few more stop/pause stopwatch frames
+# a few more stop/pause stopwatch frames
 I'm done, stop the stopwatch
 done, stop the stopwatch
 hit stop on the stopwatch
@@ -65,5 +59,3 @@ quit the stopwatch
 hold the stopwatch
 put the stopwatch on pause
 stopwatch to zero
-# it1: code-switch (Spanish verb, English majority)
-para the stopwatch now

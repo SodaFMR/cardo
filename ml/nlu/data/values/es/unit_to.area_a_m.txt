@@ -1,4 +1,4 @@
-# unit_to.area_a_m (ES): masculine unit_to values of the area split, side A; for "cuántos/cuántas". Assembler fix M2.
+# unit_to.area_a_m (ES): masculine unit_to values of the area split, side A; for "cuántos/cuántas".
 metros cuadrados
 kilómetros cuadrados
 centímetros cuadrados

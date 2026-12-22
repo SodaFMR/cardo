@@ -1,0 +1,165 @@
+# timer.control (ES)
+cancela la cuenta atrás
+pausa la cuenta atrás
+quita el temporizador
+quita la cuenta atrás
+detén el temporizador
+silencia mi temporizador
+desactiva la cuenta atrás
+anula el temporizador
+anula mi temporizador
+reinicia mi temporizador
+quita mi temporizador
+apaga la cuenta atrás
+corta la cuenta atrás
+para el temporizador
+termina la cuenta atrás
+detén la cuenta atrás
+corta el temporizador
+reanuda la cuenta atrás
+anula la cuenta atrás
+termina mi temporizador
+elimina el temporizador que acabo de poner
+pausa todos mis temporizadores
+borra el temporizador que acabo de poner
+quita los dos temporizadores
+apaga todos mis temporizadores
+cancela los dos temporizadores
+borra todos mis temporizadores
+apaga todos los temporizadores
+desactiva todos los temporizadores
+cancela el temporizador que acabo de poner
+pausa los dos temporizadores
+elimina ese temporizador
+pausa el temporizador de {label.noun}
+reanuda el temporizador de {label.noun}
+para el temporizador de {label.noun}
+detén el temporizador de {label.noun}
+apaga el temporizador de {label.noun}
+continúa el temporizador de {label.noun}
+reinicia el temporizador de {label.noun}
+cancela el temporizador de {label.noun}
+anula el temporizador de {label.noun}
+quita el temporizador de {label.noun}
+borra el temporizador de {label.noun}
+elimina el temporizador de {label.noun}
+reanuda el temporizador de {duration.adj}
+apaga el temporizador de {duration.adj}
+desactiva el temporizador de {duration.adj}
+anula el temporizador de {duration.adj}
+reinicia el temporizador de {duration.adj}
+para el temporizador de {duration.adj}
+detén el temporizador de {duration.adj}
+quita el temporizador de {duration.adj}
+pausa el temporizador de {duration.adj}
+borra el temporizador de {duration.adj}
+elimina el temporizador de {duration.adj}
+cancela el temporizador de {duration.adj}
+cancela el temporizador del {label.m}
+pausa el temporizador del {label.m}
+quita el temporizador del {label.m}
+reanuda el temporizador del {label.m}
+borra el temporizador del {label.m}
+para el temporizador del {label.m}
+borra el temporizador de la {label.f}
+para el temporizador de la {label.f}
+pausa el temporizador de la {label.f}
+quita el temporizador de la {label.f}
+cancela el temporizador de la {label.f}
+cancela el temporizador llamado {label.noun}
+borra el temporizador llamado {label.noun}
+para el temporizador llamado {label.noun}
+ponle {duration.amount} al temporizador de {label.noun}
+ponle {duration.amount} al temporizador del {label.m}
+agrega {duration.amount} al temporizador de {label.noun}
+súmale {duration.amount} al temporizador de {label.noun}
+dale {duration.amount} al temporizador de {label.noun}
+súmale {duration.amount} más al temporizador
+agrega {duration.amount} más al temporizador
+agrega {duration.amount} al temporizador del {label.m}
+añade {duration.amount} al temporizador de {label.noun}
+añade {duration.amount} más al temporizador
+suma {duration.amount} al temporizador
+pon {duration.amount} más al temporizador
+suma {duration.amount} más al temporizador
+ponle {duration.amount} al temporizador
+pon {duration.amount} al temporizador
+pon {duration.amount} al temporizador del {label.m}
+suma otros {duration.numes}
+suma otros {duration.numes} al temporizador
+ponle otros {duration.numes} al temporizador
+añade otros {duration.numes}
+dale otros {duration.numes}
+añade otros {duration.numes} al temporizador
+dale otros {duration.numes} al temporizador
+agrega otros {duration.numes} al temporizador
+dame {duration.numes} más
+ponle {duration.numes} más
+dame {duration.numes} más al temporizador
+ponle {duration.numes} más al temporizador
+añade {duration.numes} más al temporizador
+añade {duration.numes} más
+alarga el temporizador de {label.noun} {duration.amount}
+extiende el temporizador de {label.noun} {duration.amount}
+extiende el temporizador {duration.amount}
+aumenta el temporizador de {label.noun} {duration.amount}
+alarga el temporizador {duration.amount}
+amplía el temporizador de {label.noun} {duration.amount}
+amplía el temporizador {duration.amount}
+aumenta el temporizador {duration.amount}
+quítale {duration.amount} al temporizador de {label.noun}
+réstale {duration.amount} al temporizador de {label.noun}
+resta {duration.amount} al temporizador
+quita {duration.amount} al temporizador de {label.noun}
+réstale {duration.amount} al temporizador
+quita {duration.amount} al temporizador
+quítale {duration.amount} al temporizador
+resta {duration.amount} al temporizador de {label.noun}
+pon el temporizador de {label.noun} a {duration.amount}
+cambia el temporizador a {duration.amount}
+pasa el temporizador a {duration.amount}
+pasa el temporizador de {label.noun} a {duration.amount}
+cambia el temporizador de {label.noun} a {duration.amount}
+ajusta el temporizador de {label.noun} a {duration.amount}
+necesito cancelar el temporizador de {label.noun}
+podrías pausar el temporizador de {label.noun}
+necesito borrar el temporizador
+puedes cancelar el temporizador de {duration.adj}
+puedes cancelar el temporizador de {label.noun}
+podrías quitar el temporizador de {label.noun}
+podrías pausar el temporizador de {duration.adj}
+podrías cancelar el temporizador
+necesito borrar el temporizador de {duration.adj}
+necesito pausar el temporizador de {label.noun}
+quiero parar el temporizador de {duration.adj}
+puedes cancelar el temporizador
+ya no hace falta el temporizador de {duration.adj}
+ya no hace falta el temporizador
+ya no necesito el temporizador de {label.noun}
+ya no quiero el temporizador de {duration.adj}
+ya no quiero el temporizador de {label.noun}
+para la cuenta atrás un momento
+pausa la cuenta atrás un momento
+para la cuenta atrás
+para el temporizador, ya está
+que siga el temporizador
+ya puedes parar el temporizador
+empieza otra vez el temporizador
+retoma el temporizador
+reactiva el temporizador
+vuelve a empezar el temporizador
+sigue con el temporizador
+oye cancela el temporizador de {label.noun}
+oye quita el temporizador
+oye quita el temporizador de {duration.adj}
+oye cancela el temporizador
+oye para el temporizador de {duration.adj}
+eh para el temporizador
+eh pausa el temporizador
+oye mira estaba pensando una cosa y la verdad es que necesito que canceles el temporizador de {label.noun}
+vale pues estoy a punto de salir de casa y no quiero olvidarme así que para el temporizador de {duration.adj}
+para el timer de {label.noun}
+pausa el timer de {duration.adj}
+quita el timer de {label.noun}
+para el timer de {duration.adj}
+cancela el timer de {label.noun}

@@ -1,0 +1,77 @@
+# search_query.word (EN)
+cat
+dog
+house
+water
+bread
+milk
+butterfly
+window
+chair
+table
+spoon
+knife
+fork
+umbrella
+car
+train
+airport
+beach
+sun
+moon
+friend
+brother
+love
+happiness
+book
+school
+teacher
+strawberry
+apple
+chicken
+fish
+cheese
+beer
+wine
+coffee
+breakfast
+dinner
+hospital
+police
+key
+door
+bathroom
+thank you
+hello
+goodbye
+please
+good luck
+cheers
+happy birthday
+good night
+sorry
+yes
+no
+never mind
+tomorrow
+yesterday
+monday
+blue
+red
+big
+tired
+hungry
+to eat
+to sleep
+screwdriver
+traffic light
+squirrel
+pineapple
+garlic
+allergy
+headache
+receipt
+bill
+neighbour
+snow
+elevator

@@ -1,0 +1,38 @@
+# new_datetime (EN)
+at 5
+at 6 pm
+at half past four
+at noon
+at ten in the morning
+tomorrow
+tomorrow at 3
+tomorrow morning
+tomorrow afternoon
+on friday
+on monday at 10
+friday at 5
+next week
+next monday
+next thursday at 4
+thursday
+wednesday morning
+saturday at noon
+the 15th
+on the 20th
+march 3rd
+the day after tomorrow
+tonight at 8
+this evening
+later today
+next month
+sunday afternoon
+on tuesday at quarter past two
+at eleven thirty
+in the afternoon
+an hour later
+an hour earlier
+half an hour later
+15 minutes earlier
+two days later
+a week later
+a day earlier

@@ -86,9 +86,3 @@ turn {on_off.particle} the phone flashlight
 turn {on_off.particle} the phone's flashlight
 put {on_off.particle} the flashlight
 could you {on_off.verb} the torch
-# code-switched (fix round 1)
-flashlight {on_off.particle} por favor
-turn {on_off.particle} la linterna
-turn the linterna {on_off.particle}
-{on_off.verb} the linterna
-{on_off.verb} la flashlight

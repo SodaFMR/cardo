@@ -1,0 +1,38 @@
+# search_query.invention_m (ES)
+teléfono
+cine
+avión
+ordenador
+microscopio
+telescopio
+coche
+frigorífico
+papel
+lápiz
+bolígrafo
+paraguas
+cepillo de dientes
+piano
+violín
+marcapasos
+láser
+termómetro
+ascensor
+submarino
+autogiro
+futbolín
+chupachups
+tren
+helicóptero
+internet
+velcro
+walkman
+ratón del ordenador
+ajedrez
+fútbol
+baloncesto
+microondas
+dinamita de Nobel
+sacacorchos
+globo aerostático
+helado

@@ -1,4 +1,4 @@
-# note_text.fact (EN): full statements usable after 'note that'. Domain B2
+# note_text.fact (EN): full statements usable after 'note that'
 aunt linda is allergic to shellfish
 aunt linda's flight lands at 9:05
 aunt linda's phone number is 612 345 678

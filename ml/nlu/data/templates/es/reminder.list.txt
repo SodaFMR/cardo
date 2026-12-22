@@ -1,4 +1,4 @@
-# reminder.list (ES) - domain B2
+# reminder.list (ES)
 ¿cuáles son mis recordatorios?
 ¿cuáles son mis recordatorios {datetime}?
 ¿cuáles son mis recordatorios para {datetime.bare}?
@@ -74,16 +74,106 @@ a ver mis recordatorios
 ¿qué tengo que recordar {datetime}?
 ¿qué hay en mi lista de recordatorios?
 ¿qué hay en mi lista de recordatorios {datetime}?
-dime qué reminders tengo {datetime}
-muéstrame mis reminders
-# code-switched (fix round 1)
-cuáles son mis reminders {datetime}
-qué reminders tengo {datetime}
-lista mis recordatorios for {datetime.bare}
-dime mis reminders para {datetime.bare}
-# date ranges, self-corrections, regional (fix round 1)
+# date ranges, self-corrections, regional
 ¿cuáles son mis recordatorios {datetime.range}?
 muéstrame mis recordatorios {datetime.range}
 lista mis recordatorios {datetime.range}
 ¿qué recordatorios tengo {datetime.range}?
 dime mis recordatorios {datetime.range}
+ver la lista de la {list_name.la}
+qué queda en la lista de la {list_name.la}
+dime la lista de la {list_name.la}
+abre la lista de la {list_name.la}
+léeme la lista de la {list_name.la}
+quiero ver la lista de la {list_name.la}
+qué falta en la lista de la {list_name.la}
+qué hay en la lista de la {list_name.la}
+qué tengo en la lista de la {list_name.la}
+muéstrame la lista de la {list_name.la}
+enséñame la lista de la {list_name.la}
+lee la lista de la {list_name.la}
+revisa la lista de la {list_name.la}
+muéstrame la lista del {list_name.del}
+ver la lista del {list_name.del}
+abre la lista del {list_name.del}
+enséñame la lista del {list_name.del}
+léeme la lista del {list_name.del}
+lee la lista del {list_name.del}
+qué tengo en la lista del {list_name.del}
+dime la lista del {list_name.del}
+qué hay en la lista del {list_name.del}
+dime la lista de {list_name.de}
+lee mi lista de {list_name.de}
+enséñame la lista de {list_name.de}
+qué tengo en la lista de {list_name.de}
+léeme la lista de {list_name.de}
+muéstrame mi lista de {list_name.de}
+qué hay en mi lista de {list_name.de}
+qué tengo en mi lista de {list_name.de}
+abre la lista de {list_name.de}
+abre mi lista de {list_name.de}
+qué hay en la lista de {list_name.de}
+enséñame mi lista de {list_name.de}
+dime mi lista de {list_name.de}
+lee la lista de {list_name.de}
+muéstrame la lista de {list_name.de}
+léeme mi lista de {list_name.de}
+abre la lista
+dime mi lista
+qué tengo en la lista
+qué hay en mi lista
+qué tengo en mi lista
+muéstrame la lista
+léeme la lista
+qué queda en mi lista
+lee mi lista
+enséñame la lista
+lee la lista
+qué queda en la lista
+puedes enseñarme la lista de la {list_name.la}
+puedes leerme la lista de la {list_name.la}
+me puedes enseñarme la lista de {list_name.de}
+me puedes leerme la lista de {list_name.de}
+puedes leerme la lista de {list_name.de}
+podrías enseñarme la lista de la {list_name.la}
+la lista de la {list_name.compra}
+la lista de la {list_name.compra} por favor
+mi lista de la {list_name.compra} por favor
+mi lista de la {list_name.compra}
+mi lista de {list_name.de}
+muéstrame todas las listas
+enséñame mis listas
+mis listas
+cuántas listas tengo
+abre mis listas
+qué listas tengo
+cuántas cosas hay en la lista de la {list_name.compra}
+cuántas cosas quedan en la lista del {list_name.del}
+cuántas cosas tengo en la lista del {list_name.del}
+cuántas cosas quedan en la lista de la {list_name.compra}
+cuántas cosas tengo en la lista de la {list_name.compra}
+cuántas cosas quedan en la lista
+tengo café en la lista de la {list_name.compra}
+está detergente en la lista de la {list_name.compra}
+he puesto arroz en la lista de la {list_name.compra}
+he puesto pan en la lista de la {list_name.compra}
+hay arroz en la lista de la {list_name.compra}
+está pan en la lista de la {list_name.compra}
+qué cosas tengo que comprar
+qué me falta por comprar
+qué necesito del súper
+qué hay que comprar
+qué tengo que comprar
+qué cosas tengo pendientes hoy
+cuáles son mis tareas hoy
+cuáles son mis tareas
+qué pendientes tengo hoy
+qué tareas me quedan hoy
+tareas pendientes
+dime mis tareas
+qué tengo pendiente hoy
+enséñame mis tareas hoy
+qué tareas tengo
+qué tareas tengo {datetime}
+oye qué hay en la lista de la {list_name.compra}
+eh léeme la lista de {list_name.de}

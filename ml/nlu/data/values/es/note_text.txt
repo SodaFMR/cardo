@@ -1,4 +1,4 @@
-# note_text (ES): dictated note content, fragments or statements; usable after 'apunta', 'anota'. Domain B2
+# note_text (ES): dictated note content, fragments or statements; usable after 'apunta', 'anota'
 Emma tiene alergia al marisco
 Nico quiere la chaqueta azul
 Sara calza el 40
@@ -285,7 +285,7 @@ ver tarifas de móvil más baratas
 vino para la cena un rioja o un malbec
 vitaminas para comprar d3 magnesio omega 3
 voy con Dani el viernes
-# long dictation (25-40 words, fix round 1)
+# long dictation
 la sopa de la abuela poner las alubias en remojo la noche anterior y hervirlas una hora y después añadir las zanahorias y el apio y una hoja de laurel y no olvidar probarla antes de servir
 notas sobre el viaje en coche reservar el coche seis días y la mesa en el restaurante de pescado y comprobar si el museo abre el lunes además acordarse de renovar el seguro antes de irnos
 notas de la reunión han aceptado bajar el precio un cinco por ciento si pedimos antes de que acabe el trimestre y la entrega tardará unas tres semanas y poner la siguiente reunión en el calendario a la misma hora

@@ -62,15 +62,7 @@ no, not him
 no, not her
 no, wrong person
 no that's the wrong number
-# code-switched
-no gracias
-no, thanks, mejor no
-nope, mejor no
-no, no quiero
-nah, déjalo
-# code-switched (fix round 1)
-better not mejor no
-# it1: short/casual negatives, corrections and refusals in many frames
+# short/casual negatives, corrections and refusals in many frames
 nah no
 no, no way
 nope, not now

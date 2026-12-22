@@ -1,4 +1,4 @@
-# event_title.a (EN): consonant-sound count nouns, used after "a". Domain B2
+# event_title.a (EN): consonant-sound count nouns, used after "a"
 meeting with john
 meeting with sarah
 team meeting

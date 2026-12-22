@@ -1,0 +1,16 @@
+# datetime.alarmposs (EN)
+tomorrow's
+today's
+tonight's
+monday's
+tuesday's
+wednesday's
+thursday's
+friday's
+saturday's
+sunday's
+tomorrow morning's
+this morning's
+next monday's
+this weekend's
+friday morning's

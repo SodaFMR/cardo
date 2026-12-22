@@ -1,4 +1,4 @@
-# quantity.fused_temp_a (ES): quantity.fused_temp values on side A of the temp split; the from/to sides of a template never share a unit. Assembler fix M2.
+# quantity.fused_temp_a (ES): quantity.fused_temp values on side A of the temp split; the from/to sides of a template never share a unit.
 20c
 100c
 37c

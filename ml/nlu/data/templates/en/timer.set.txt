@@ -70,9 +70,6 @@ okay set a timer for {duration}
 hey set a timer for {duration}
 um set a timer for {duration}
 uh timer for {duration} please
-set a timer para {duration}
-set a temporizador for {duration}
-timer de {duration} please
 set a timer
 start a timer
 set the timer
@@ -86,19 +83,10 @@ timer please
 start a countdown
 set a countdown
 countdown timer
-# code-switched (fix round 1)
-set a timer de {duration}
-set un timer for {duration}
-start a timer for {duration} por favor
-timer for {duration} para la {label.f}
-okay set a timer called {label} for {duration} ahorita
-ponme a timer for {duration}
-set a timer {duration.short} ya
-# date ranges, self-corrections, regional (fix round 1)
+# date ranges, self-corrections, regional
 set a timer for five minutes no wait {duration}
 timer for 10 minutes I mean {duration}
-# long preambles (fix round 1)
+# long preambles
 sorry to bother you but it's been one of those days and I really need you to set a timer {duration.short} please
-okay so I've got a really busy week and I keep forgetting things so can you start a timer for {duration} por favor
 so I was just talking to a friend of mine and she said I should ask you to set a timer for me for {duration}
 ok so I was thinking about it and honestly I just need you to start a {duration.adj} timer

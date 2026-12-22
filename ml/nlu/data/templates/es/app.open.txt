@@ -80,22 +80,15 @@ andale abre {app_name}
 ándale ábreme {app_name}
 {app_name} ábrelo
 abre {app_name} y ya
-open {app_name} por favor
 abre la app {app_name} porfa
 abre {app_name} en el móvil
 abre {app_name} en el celular
 abre {app_name} en el teléfono
 abre la app de {app_name} en mi móvil
-# code-switched (fix round 1)
-abre {app_name} now
-open la app {app_name}
-lanza {app_name} right now
-abre {app_name} please
-oye abre {app_name} asap
-# date ranges, self-corrections, regional (fix round 1)
+# date ranges, self-corrections, regional
 abrí {app_name}
 abrime {app_name}
-# long preambles (fix round 1)
+# long preambles
 vale pues estoy a punto de salir de casa y no quiero olvidarme así que abre la aplicación de {app_name}
 mira a ver, hoy ha sido uno de esos días y de verdad necesito que abre mi {app_name}
 oye pues tengo una semana muy liada y siempre se me olvidan las cosas así que abre la app de {app_name}

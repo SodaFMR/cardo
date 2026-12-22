@@ -264,7 +264,7 @@ hey do you want to grab lunch tomorrow around noon there's a new place near the 
 please remember to pick up the kids from school at three thirty and start dinner if I'm not home yet
 good luck on your exam today I know you've been studying hard and I'm sure you'll do great
 the plumber is coming at nine tomorrow morning so someone needs to be home to let him in
-# long dictation (25-40 words, fix round 1)
+# long dictation
 hey so I'm stuck behind a bus and I won't make it on time and I haven't even found parking yet so don't wait for me and I'll text you the second I get there
 hi mom just checking in about the weekend I could do saturday instead but only if we eat before six because of the game and oh by the way thanks for helping out with the kids last week
 hey about tomorrow's meeting the room is booked from ten to eleven and I'll bring the projector and the spare cables so please send me your part tonight and I'll merge everything in the morning

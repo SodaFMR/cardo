@@ -55,8 +55,6 @@ let's {media_action.hold} the music
 {media_action.skip} this one
 {media_action.skip} that song
 {media_action.skip} this
-{media_action.skip} ahead
-{media_action.skip} forward
 {media_action.skip} this song please
 please {media_action.skip} this song
 can you {media_action.skip} this song
@@ -130,7 +128,42 @@ i want to go {media_action.dir}
 i want to go {media_action.dir} a song
 i want to go {media_action.dir} one song
 go {media_action.dir} to the song before
-# code-switched (fix round 1)
-{media_action.hold} the música
-{media_action.skip} esta song
-{media_action.bare} ahora
+{media_action.seek} {duration.seek}
+{media_action.seek} {duration.seek} in the song
+{media_action.seek} {duration.seek} in the podcast
+{media_action.seek} {duration.seek} please
+could you {media_action.seek} {duration.seek}
+please {media_action.seek} {duration.seek}
+can you {media_action.seek} {duration.seek}
+{media_action.seekbare} this
+{media_action.seekbare} please
+{media_action.seekbare} a little
+{media_action.seekbare} the video
+{media_action.seekbare} the track
+{media_action.seekbare} the podcast
+{media_action.seekbare} the song
+{media_action.seekbare} a bit
+{media_action.seekbare}
+move {media_action.dirseek} {duration.seek}
+go {media_action.dirseek} {duration.seek}
+go {media_action.dirseek} a little
+go {media_action.dirseek} a bit
+move {media_action.dirseek} a little
+move {media_action.dirseek} a bit
+{media_action.seekphr} a little
+{media_action.seekphr} a bit
+{media_action.seekphr}
+{media_action.loop} this song
+{media_action.loop} this track
+{media_action.loop} this
+{media_action.loop} the song
+um {media_action.seek} {duration.seek}
+hey {media_action.seek} {duration.seek}
+start {media_action.over} the track
+start {media_action.over} the song
+start {media_action.over} this song
+start {media_action.over}
+start the track {media_action.over}
+start the song {media_action.over}
+start this song {media_action.over}
+start the podcast {media_action.over}

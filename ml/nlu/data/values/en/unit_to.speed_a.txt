@@ -1,4 +1,4 @@
-# unit_to.speed_a (EN): unit_to.speed values on side A of the speed split; the from/to sides of a template never share a unit. Assembler fix M2.
+# unit_to.speed_a (EN): unit_to.speed values on side A of the speed split; the from/to sides of a template never share a unit.
 km/h
 kilometers per hour
 meters per second

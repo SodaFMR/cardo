@@ -1,2 +1,2 @@
-# unit_to.speed_b_f (ES): fasculine/feminine unit_to values of the speed split, side B; for "cuántos/cuántas". Assembler fix M2.
+# unit_to.speed_b_f (ES): feminine unit_to values of the speed split, side B; for "cuántos/cuántas".
 millas por hora

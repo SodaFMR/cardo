@@ -1,4 +1,4 @@
-# unit_from.mass_b (EN): unit_from.mass values on side B of the mass split; the from/to sides of a template never share a unit. Assembler fix M2.
+# unit_from.mass_b (EN): unit_from.mass values on side B of the mass split; the from/to sides of a template never share a unit.
 pounds
 lbs
 ounces

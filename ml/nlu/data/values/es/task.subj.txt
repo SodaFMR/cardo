@@ -1,4 +1,4 @@
-# task.subj (ES): clauses after 'recuérdame que' (subjunctive or 'tengo que ...'). Domain B2
+# task.subj (ES): clauses after 'recuérdame que' (subjunctive or 'tengo que ...')
 actualice el calendario familiar
 actualice el software
 actualice la aplicación del móvil
@@ -1124,7 +1124,7 @@ vuelva a intentarlo con el formulario
 vuelva a llamar al banco
 vuelva a llamar al fontanero
 vuelva al médico
-# long dictation (25-40 words, fix round 1)
+# long dictation
 tengo que dejar el paquete en correos y luego hay que ir al banco antes de que cierre para ingresar el cheque y luego tengo que lavar el coche si me da tiempo
 hay que revisar el contrato antes de la reunión y tengo que repasar las cifras una vez más porque la última vez hubo un error y no me puedo olvidar de hacer copia de todos los archivos antes de irme
 tengo que recoger la ropa de la tintorería de camino a casa y después tengo que devolver los libros de la biblioteca que ya están caducados y asegurarme de que me den el ticket de todo

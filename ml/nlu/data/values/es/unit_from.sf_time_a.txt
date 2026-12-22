@@ -1,3 +1,3 @@
-# unit_from.sf_time_a (ES): unit_from.sf_time values on side A of the time split; the from/to sides of a template never share a unit. Assembler fix M2.
+# unit_from.sf_time_a (ES): unit_from.sf_time values on side A of the time split; the from/to sides of a template never share a unit.
 hora
 semana

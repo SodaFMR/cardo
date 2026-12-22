@@ -1,0 +1,36 @@
+# search_query.thing_an (EN)
+atom
+electron
+algorithm
+API
+eclipse
+earthquake
+aurora
+asteroid
+enzyme
+antibiotic
+antibody
+allergy
+electric car
+engine
+elevator
+espresso machine
+MRI
+X-ray
+ultrasound
+index fund
+interest rate
+NFT
+influencer
+oxymoron
+acronym
+adverb
+adjective
+isotope
+ion
+amphibian
+ecosystem
+echo
+iceberg
+oasis
+omelette

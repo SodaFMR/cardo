@@ -1,69 +1,168 @@
-# timer.show (ES): ver y gestionar temporizadores
+# timer.show (ES)
 cuánto tiempo queda en el temporizador
-cuánto tiempo le queda al temporizador
-cuánto queda en el temporizador
-cuánto le queda al temporizador
-cuánto falta para que suene el temporizador
+cuánto falta a el temporizador
+cuánto le queda al el temporizador
+cuánto tiempo falta a el temporizador
+cuánto falta para el temporizador
+cuánto falta al el temporizador
 cuánto falta en el temporizador
+cuánto tiempo le queda para el temporizador
+cuánto queda en el temporizador
+cuánto le queda para el temporizador
+cuánto tiempo falta en el temporizador
+cuánto le queda a el temporizador
+cuánto tiempo queda a el temporizador
+cuánto tiempo le queda al el temporizador
+cuánto queda al el temporizador
+cuánto queda a el temporizador
+cuánto queda para el temporizador
+cuánto tiempo queda al el temporizador
+cuánto tiempo le queda en el temporizador
+cuánto tiempo le queda a el temporizador
+cuánto queda para que suene el temporizador de {label.noun}
+cuánto tiempo queda para que suene el temporizador de {label.noun}
+cuánto queda para que termine el temporizador
+cuánto falta para que acabe el temporizador
+cuánto tiempo queda para que acabe el temporizador
+cuánto le queda para que suene el temporizador de {label.noun}
+cuánto falta para que termine el temporizador
+cuánto tiempo queda para que acabe el temporizador de {label.noun}
+cuánto tiempo queda para que termine el temporizador
+cuánto falta para que termine el temporizador de {label.noun}
+cuánto le queda para que termine el temporizador
+cuánto le queda para que acabe el temporizador de {label.noun}
+cuánto queda para que acabe el temporizador
+cuánto falta para que suene el temporizador
+cuánto le queda al temporizador de {duration.adj}
+cuánto tiempo le queda al temporizador de {duration.adj}
+cuánto le queda al temporizador
+cuánto le falta al temporizador del {label.m}
+cuánto le falta al temporizador
+cuánto le queda al temporizador de {label.noun}
+cuánto le falta al temporizador de {label.noun}
+cuánto tiempo le queda al temporizador de {label.noun}
+cuánto le queda al temporizador del {label.m}
+cuánto tiempo le queda al temporizador
+cuánto le falta al temporizador de {duration.adj}
+cuánto tiempo le queda al temporizador del {label.m}
+cuánto queda del temporizador de {label.noun}
+cuánto falta del temporizador de {label.noun}
+cuánto tiempo queda del temporizador
+cuánto queda del temporizador
+cuánto falta del temporizador de {duration.adj}
+cuánto falta del temporizador
+cuánto tiempo queda del temporizador de {duration.adj}
+cuánto queda del temporizador de {duration.adj}
+cuánto tiempo queda del temporizador de {label.noun}
+cuánto tiempo queda en el temporizador del {label.m}
+cuánto queda para el temporizador del {label.m}
+cuánto tiempo queda para el temporizador del {label.m}
+cuánto falta para el temporizador del {label.m}
+cuánto falta para el temporizador de {duration.adj}
+cuánto queda para el temporizador de {label.noun}
+cuánto falta para el temporizador de {label.noun}
+cuánto falta en el temporizador de {duration.adj}
+cuánto falta en el temporizador de {label.noun}
+cuánto tiempo queda en el temporizador de {label.noun}
+cuánto le falta para el {label.m}
+cuánto le falta al {label.m}
+cuánto le queda al {label.m}
+cuánto le queda para el {label.m}
+cuánto falta al {label.m}
+cuánto falta para el {label.m}
+cuánto queda al {label.m}
+cuánto queda para el {label.m}
+cuánto queda a la {label.f}
+cuánto le falta a la {label.f}
+cuánto falta para la {label.f}
+cuánto falta a la {label.f}
+cuánto le queda a la {label.f}
+cuánto le queda para la {label.f}
+cuántos segundos quedan
+cuántos minutos quedan
+cuánto queda
 cuánto tiempo falta
-cuánto tiempo falta en mi temporizador
-cuánto queda de la cuenta atrás
-cuánto falta de la cuenta atrás
+tiempo restante
+queda mucho
+qué tiempo queda
 cuántos minutos faltan
-tiempo restante del temporizador
-tiempo que queda del temporizador
+falta mucho
+cuánto tiempo queda
+cuánto falta
+en cuánto está el temporizador de {duration.adj}
+por dónde va el temporizador de {duration.adj}
+en cuánto va la cuenta atrás
+cómo va el temporizador de {label.noun}
+por dónde va el temporizador
+cómo va la cuenta atrás
+en cuánto está el temporizador de {label.noun}
+cómo va el temporizador
+por dónde va la cuenta atrás
+cómo va el temporizador de {duration.adj}
+dime el temporizador
+muéstrame el temporizador
+ver mis temporizadores
+ver los temporizadores
+comprueba los temporizadores
+comprueba el temporizador
+muestra mis temporizadores
+mira el temporizador
+abre mis temporizadores
+revisa el temporizador de {label.noun}
+enséñame mis temporizadores
+enséñame el temporizador
+enséñame el temporizador de {label.noun}
+ver el temporizador
 qué temporizadores tengo
 qué temporizadores hay
-qué temporizadores están en marcha
-muestra los temporizadores
-muéstrame mis temporizadores
-enséñame el temporizador
-ver temporizadores
-mis temporizadores
-temporizadores
-estado del temporizador
-revisa el temporizador
-comprueba el temporizador
+cuántos temporizadores tengo puestos
+qué temporizadores tengo en marcha
+cuántos temporizadores tengo
+cuántos temporizadores tengo en marcha
+qué temporizadores tengo puestos
+cuántos temporizadores hay
+qué temporizadores hay activos
+cuántos temporizadores hay activos
+hay un temporizador
+tengo algún temporizador
+hay un temporizador activo
+tengo un temporizador activo
+tengo un temporizador
+tengo algún temporizador puesto
+tengo temporizadores
 tengo algún temporizador en marcha
-hay algún temporizador activo
+está el temporizador de {label.noun} en marcha
 sigue el temporizador en marcha
+sigue el temporizador contando
+sigue el temporizador de {label.noun} contando
+está el temporizador puesto
+está el temporizador de {label.noun} contando
+sigue el temporizador activo
+está el temporizador de {label.noun} activo
 cuándo suena el temporizador
-cancela el temporizador
-cancela mi temporizador
-cancela todos los temporizadores
-borra el temporizador
-borra los temporizadores
-elimina el temporizador
-quita el temporizador
-apaga el temporizador
-desactiva el temporizador
-para el temporizador
-detén el temporizador
-detén la cuenta atrás
-para la cuenta atrás
-cancela la cuenta atrás
-pausa el temporizador
-pausa la cuenta atrás
-reanuda el temporizador
-reinicia el temporizador
-resetea el temporizador
-abre el temporizador
-abre mis temporizadores
-cuánto tiempo falta en la cuenta regresiva
-cancela la cuenta regresiva
+cuándo termina el temporizador de {label.noun}
+a qué hora acaba el temporizador de {label.noun}
+a qué hora termina el temporizador
+cuándo termina el temporizador
+a qué hora va a sonar el temporizador de {label.noun}
+cuándo acaba el temporizador de {label.noun}
+cuándo acaba el temporizador
+ya ha terminado el temporizador
+temporizadores activos
+mis temporizadores
+los temporizadores
+ha sonado ya el temporizador
+estado del temporizador
+temporizadores
+me puedes decirme cuánto queda en el temporizador
+me puedes decirme cuánto falta en el temporizador
+podrías decirme cuánto falta para que suene el temporizador
+me puedes decirme cuánto falta al temporizador de {label.noun}
+podrías decirme cuánto queda para que suene el temporizador
+podrías decirme cuánto queda en el temporizador
+oye cuánto queda al temporizador
+oye cuánto falta al temporizador de {label.noun}
+oye cuánto falta al temporizador
+oye cuánto queda al temporizador de {label.noun}
+eh cuánto queda en el temporizador
 cuánto queda en el timer
-cancela el timer
-para el timer
-¿puedes cancelar el temporizador?
-por favor para el temporizador
-# code-switched (fix round 1)
-cuánto time queda en el timer
-pausa mi timer
-para el temporizador please
-muéstrame mis timers
-cuánto falta en el timer
-# it1: code-switch (verbo inglés, mayoría española)
-pause mi temporizador
-stop la cuenta atrás
-delete todos los temporizadores
-cancel la cuenta atrás de la cocina

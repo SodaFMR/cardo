@@ -6,7 +6,6 @@ from cardo_nlu.normalize import normalize
 @pytest.mark.parametrize(
     "raw, expected",
     [
-        # from the plan
         ("¿Qué hora es?", "qué hora es"),
         ("Set an alarm for 7:30.", "set an alarm for 7:30"),
         ("1,5 kilos", "1,5 kilos"),

@@ -119,19 +119,7 @@ a thousand thanks
 tons of thanks
 thanks, Cardo, you're the best
 bless you, thanks
-# code-switched
-gracias
-thanks, gracias
-thank you, muchas gracias
-gracias, thanks a lot
-muchas gracias, thank you
-thanks mucho
-# code-switched (fix round 1)
-thank you mil gracias
-thanks muchas gracias
-cheers gracias
-thanks a lot, gracias
-# it1: casual/slang thanks and ASR spellings
+# casual/slang thanks and ASR spellings
 thank u
 thank ya
 thankyou

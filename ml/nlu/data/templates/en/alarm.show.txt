@@ -1,123 +1,82 @@
-# alarm.show (EN): show and manage alarms, no slots
-show my alarms
-show me my alarms
-show all my alarms
-show alarms
-what alarms do I have
-what alarms have I set
-what alarms are on
-what alarms are active
-which alarms are set
-list my alarms
-list all alarms
-list the alarms
-open my alarms
-open the alarm list
-check my alarms
-see my alarms
-view my alarms
-view alarms
-let me see my alarms
-can you show me my alarms
-could you show my alarms please
+# alarm.show (EN)
+display all my alarms
 display my alarms
-read out my alarms
-tell me my alarms
+check all the alarms
+list my alarms
+show me the alarms
+which alarms are on
+what alarms are set
+which alarms have I got
+what alarms have I set
+which alarms did I set
+which alarms are turned on
+what alarms are there
+which alarms have I set
+which alarms are set
+what alarms did I set
+which alarms do I have
+what alarms are turned on
+could you show me my alarms
+would you read out my alarms
+could you list my alarms
+please list my alarms
+could you read out my alarms
+let me check my alarms
+I need to check my alarms
+I wanna see my alarms
+I want to see my alarms
+let me see my alarms
+take me to my alarms
+I'd like to see my alarms
+all alarms please
+the alarms
 my alarms
-alarms
+my alarms please
+all alarms
+the alarms please
+bring up the alarm list
+check the alarm list
+open the alarm list
+bring up my alarm list
+show my alarm list
 alarm list
-cancel my alarm
-cancel the alarm
-cancel all alarms
-cancel all my alarms
-cancel that alarm
-delete my alarm
-delete the alarm
-delete all alarms
-delete all my alarms
-remove my alarm
-remove the alarm
-turn off my alarm
-turn off the alarm
-turn off all alarms
-turn my alarm off
-turn the alarm off
-switch off the alarm
-disable my alarm
-disable the alarm
-disable all my alarms
-clear my alarms
-clear all alarms
-get rid of my alarm
-shut off the alarm
-stop the alarm
-dismiss the alarm
-change my alarm
-change the alarm
-edit my alarm
+alarms
+how many alarms have I got
+how many alarms do I have
+how many alarms have I set
+how many alarms are on
+how many alarms are set
+see the alarm
+show me the alarm
 edit the alarm
-modify my alarm
+check the alarm
+see my alarm
+edit my alarm
+show me my alarm
+check my alarm
+let me edit my alarms
+I need to edit my alarms
+I want to edit my alarms
+can I edit my alarms
+go to my alarms
+view my alarms
 manage my alarms
-I want to change my alarm
-I want to delete an alarm
-I want to cancel my alarm
-can you cancel my alarm
-could you delete my alarm please
-please cancel the alarm
-please turn off my alarm
-cancel my 7 am alarm
-delete the alarm for tomorrow
-turn off the 6:30 alarm
-remove my alarm for monday
-cancel the alarm I just set
-# code-switched (fix round 1)
-show me mis alarmas
-cancel mi alarm
-what alarms tengo set
-delete the alarma
-list my alarmas please
-turn off la alarm
-oye delete my alarm
-change mi alarma
-# long preambles (fix round 1)
-okay so I've got a really busy week and I keep forgetting things so can you show alarms
-so I was just talking to a friend of mine and she said I should ask you to cancel all my alarms
-ok so I was thinking about it and honestly I just need you to cancel mi alarm
-hey so um I know this is probably a silly thing to ask but could you please show me my alarms
-# it1: manage an existing alarm named by its time (no slots)
-turn off my 7 am alarm
-turn off the 5:45 alarm
-switch off the 7:30 alarm
-switch off my six o'clock alarm
-cancel my 8 am alarm
-cancel the 6:15 alarm
-cancel tomorrow's alarm
-cancel the alarm for tomorrow
-cancel the alarm for 7
-cancel my alarm at 9:30
-delete the 7 o'clock alarm
-delete my alarm for six forty five
-delete tomorrow morning's alarm
-remove the 10 pm alarm
-remove my alarm for 5
-disable the 6 am alarm
-disable my weekday alarm
-disable tomorrow's alarm
-turn off the alarm for tomorrow morning
-turn off my alarm for saturday
-kill the 7 am alarm
-change my 7 am alarm
-edit the 8 o'clock alarm
-move my 6 am alarm
-show me the 7 am alarm
-open my alarm for tomorrow
-show tomorrow's alarms
-show my alarms for the weekend
-turn my 6 am alarm back on
-re-enable the 7:15 alarm
-stop the 8:20 alarm
-silence the 5 am alarm
-# it1: code-switch (Spanish verb, English majority)
-enséñame the alarms I have
-borra my alarm for tomorrow
-quita the alarm for the morning
+do I have more than one alarm
+tell me what alarms are set
+tell me what alarms I've set
+tell me what alarms I have
+tell me which alarms I have
+tell me which alarms I've set
+what's on my alarm list
+what's in my alarm list
+what does my alarm list look like
+give me my alarms
+give me a list of my alarms
+is there a list of my alarms
+okay so I've got a really busy week and I keep forgetting things so can you show me my alarms
+sorry to bother you but could you please read me all the alarms I've got set
+look at all the alarms I set
+see the alarms I have
+look at all the alarms I have
+look at the alarms I set
+see all the alarms I have

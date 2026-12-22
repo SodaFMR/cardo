@@ -1,4 +1,4 @@
-# location.the (EN): used after "the"; the article is written in the template. Domain B2
+# location.the (EN): used after "the"; the article is written in the template
 office
 gym
 library

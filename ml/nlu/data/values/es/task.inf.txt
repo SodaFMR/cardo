@@ -1,4 +1,4 @@
-# task.inf (ES): infinitive phrases for 'recuérdame {task.inf}'. Domain B2
+# task.inf (ES): infinitive phrases for 'recuérdame {task.inf}'
 acordarme de coger el paraguas
 acordarme de la cartera
 acordarme de las gafas de sol
@@ -870,7 +870,7 @@ volver a intentarlo con el formulario
 volver a llamar al banco
 volver a llamar al fontanero
 volver al médico
-# long dictation (25-40 words, fix round 1)
+# long dictation
 dejar el paquete en correos y luego ir al banco antes de que cierre e ingresar el cheque y avisar a Sara de que llego tarde si tardo demasiado
 mandar el informe al cliente y también poner en copia a mi jefe y adjuntar la hoja de cálculo actualizada y decirle a Miguel que necesito su parte antes del mediodía
 sacar la basura y el reciclaje y comprobar que todas las ventanas están cerradas antes de la tormenta y llamar a mi madre porque la última vez se me olvidó

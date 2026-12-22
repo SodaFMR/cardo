@@ -119,19 +119,7 @@ gracias, máquina
 gracias, tío
 gracias, guapa
 gracias, jefe
-thanks
-thank you
-# code-switched
-thanks, gracias
-gracias, thank you
-muchas gracias, thanks a lot
-thank you, muchas gracias
-gracias, thanks
-# code-switched (fix round 1)
-gracias, cheers
-thanks, gracias por todo
-mil gracias, thanks a lot
-# it1: gracias coloquiales, regionales y grafías de chat
+# gracias coloquiales, regionales y grafías de chat
 graciass
 graciaaas
 grasias amigo

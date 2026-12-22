@@ -1,0 +1,33 @@
+# media_action.seekphr (EN)
+skip ahead
+skip forward
+skip back
+jump back
+jump forward
+jump ahead
+fast forward
+rewind
+skip ahead
+skip forward
+skip back
+jump back
+jump forward
+jump ahead
+fast forward
+rewind
+skip ahead
+skip forward
+skip back
+jump back
+jump forward
+jump ahead
+fast forward
+rewind
+skip ahead
+skip forward
+skip back
+jump back
+jump forward
+jump ahead
+fast forward
+rewind

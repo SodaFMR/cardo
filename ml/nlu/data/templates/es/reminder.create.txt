@@ -1,4 +1,4 @@
-# reminder.create (ES) - domain B2. task.inf = infinitive phrase, task.subj = clause after "que", task.noun = noun phrase after "de/sobre"
+# reminder.create (ES) task.inf = infinitive phrase, task.subj = clause after "que", task.noun = noun phrase after "de/sobre"
 recuérdame {datetime} que {task.subj}
 recuérdame que {task.subj} {datetime}
 recuérdame {task.inf} {datetime}
@@ -68,10 +68,6 @@ recordatorio {recurrence}: {task.inf}
 avísame {recurrence} {datetime.bb_clock} de que {task.subj}
 recuérdame {task.inf}
 recuérdame que {task.subj}
-recuérdame {task.inf} cuando llegue a casa
-recuérdame {task.inf} cuando salga del trabajo
-recuérdame que {task.subj} cuando llegue a la oficina
-recuérdame {task.inf} en cuanto llegue a casa
 pon un recordatorio para {task.inf}
 recordatorio para {task.inf}
 tengo que {task.inf} {datetime}, recuérdamelo
@@ -82,23 +78,212 @@ ponme una alerta {datetime} para {task.inf}
 oye recuérdame {task.inf} {datetime}
 este recuérdame {datetime} que {task.subj}
 pues recuérdame {task.inf} {datetime}
-pon un reminder para {task.inf} {datetime}
-ponme un reminder {datetime} para {task.inf}
-# code-switched (fix round 1)
-recuérdame {task.inf} {datetime} please
-recuérdame {datetime} que {task.subj} please
-recuérdame {task.inf} for {datetime.bare}
-recuérdame {task.inf} {datetime}, ok?
-pon un reminder para {datetime.bare} de {task.inf}
-créame un reminder de {task.noun} {datetime}
-recuérdame lo de {task.noun} {datetime} please
-recuérdame {recurrence} que {task.subj} please
-# date ranges, self-corrections, regional (fix round 1)
+# date ranges, self-corrections, regional
 recuérdame llamar a mamá no perdón {task.inf} {datetime}
 recordame {task.inf} {datetime}
 recordame {datetime} que {task.subj}
-# long preambles (fix round 1)
+# long preambles
 mira a ver, hoy ha sido uno de esos días y de verdad necesito que recuérdame que {task.subj} {datetime}
 oye pues tengo una semana muy liada y siempre se me olvidan las cosas así que recuérdame {task.inf} {datetime} por favor
 pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que recuérdame {task.inf} {recurrence}
-oye mira estaba pensando una cosa y la verdad es que necesito que recuérdame {task.inf} cuando salga del trabajo
+recuérdame {task.inf} después de que {trigger.subj}
+recuérdame {task.inf} en cuanto {trigger.subj}
+recuérdame {task.inf} la próxima vez que {trigger.subj}
+recuérdame {task.inf} cada vez que {trigger.subj}
+recuérdame {task.inf} tan pronto como {trigger.subj}
+recuérdame {task.inf} cuando {trigger.subj}
+en cuanto {trigger.subj} recuérdame {task.inf}
+cuando {trigger.subj} recuérdame {task.inf}
+tan pronto como {trigger.subj} recuérdame {task.inf}
+la próxima vez que {trigger.subj} recuérdame {task.inf}
+la próxima vez que {trigger.subj} recuérdame que {task.subj}
+en cuanto {trigger.subj} recuérdame que {task.subj}
+cuando {trigger.subj} recuérdame que {task.subj}
+recuérdame que {task.subj} cuando {trigger.subj}
+recuérdame que {task.subj} en cuanto {trigger.subj}
+recuérdame que {task.subj} la próxima vez que {trigger.subj}
+recuérdame {task.inf} al {trigger.inf}
+recuérdame {task.inf} nada más {trigger.inf}
+al {trigger.inf} recuérdame que {task.subj}
+al {trigger.inf} recuérdame {task.inf}
+puedes recordarme {task.inf} en cuanto {trigger.subj}
+podrías recordarme {task.inf} en cuanto {trigger.subj}
+me recuerdas {task.inf} en cuanto {trigger.subj}
+puedes recordarme {task.inf} cuando {trigger.subj}
+me recuerdas {task.inf} cuando {trigger.subj}
+podrías recordarme {task.inf} cuando {trigger.subj}
+me puedes recordar {task.inf} en cuanto {trigger.subj}
+me puedes recordar {task.inf} cuando {trigger.subj}
+añade un recordatorio de {task.inf} cuando {trigger.subj}
+ponme un recordatorio para {task.inf} en cuanto {trigger.subj}
+pon un recordatorio para {task.inf} cuando {trigger.subj}
+ponme un recordatorio para {task.inf} cuando {trigger.subj}
+haz un recordatorio para {task.inf} en cuanto {trigger.subj}
+añade un recordatorio de {task.inf} en cuanto {trigger.subj}
+ponme un recordatorio de {task.inf} cuando {trigger.subj}
+añade un recordatorio para {task.inf} cuando {trigger.subj}
+avísame para que cuando {trigger.subj} para {task.inf}
+avísame para que en cuanto {trigger.subj} para {task.inf}
+avísame en cuanto {trigger.subj} para {task.inf}
+avísame cuando {trigger.subj} para {task.inf}
+acuérdame de {task.inf} cuando {trigger.subj}
+haz que me acuerde de {task.inf} en cuanto {trigger.subj}
+hazme acordar de {task.inf} en cuanto {trigger.subj}
+acuérdame de {task.inf} en cuanto {trigger.subj}
+hazme acordar de {task.inf} cuando {trigger.subj}
+haz que me acuerde de {task.inf} cuando {trigger.subj}
+no me dejes olvidar {task.inf} al {trigger.subj}
+no dejes que se me olvide {task.inf} cuando {trigger.subj}
+no dejes que se me olvide {task.inf} al {trigger.subj}
+no me dejes olvidar {task.inf} cuando {trigger.subj}
+que no se me olvide {task.inf} cuando {trigger.subj}
+no me dejes olvidar {task.inf} en cuanto {trigger.subj}
+recuérdame lo de {task.noun_nel} en cuanto {trigger.subj}
+recuérdame lo de {task.noun_nel} cuando {trigger.subj}
+cuando {trigger.subj} recuérdame lo del {task.noun_del}
+cuando {trigger.subj} recuérdame {task.noun}
+oye recuérdame {task.inf} cuando {trigger.subj}
+eh cuando {trigger.subj} recuérdame {task.inf}
+si {trigger.ind} recuérdame {task.inf}
+recuérdame {task.inf} si {trigger.ind}
+pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que recuérdame {task.inf} cuando {trigger.subj}
+vale pues estoy a punto de salir de casa y no quiero olvidarme así que recuérdame {task.inf} en cuanto {trigger.subj}
+apunta {task.item} a la lista de la {list_name.la}
+pon {task.item} en mi lista de la {list_name.la}
+añade {task.item} en mi lista de la {list_name.la}
+apúntame {task.item} a la lista de {list_name.la}
+apúntame {task.item} a mi lista de la {list_name.la}
+apunta {task.item} en mi lista de {list_name.la}
+incluye {task.item} a la lista de {list_name.la}
+anota {task.item} a la lista de {list_name.la}
+anota {task.item} en mi lista de la {list_name.la}
+agrega {task.item} en mi lista de la {list_name.la}
+agrega {task.item} a la lista de {list_name.la}
+anota {task.item} a la lista de la {list_name.la}
+incluye {task.item} a mi lista de {list_name.la}
+apúntame {task.item} a mi lista de {list_name.la}
+apunta {task.item} en la lista de {list_name.la}
+agrega {task.item} a la lista de la {list_name.la}
+ponme {task.item} en mi lista de la {list_name.la}
+añade {task.item} en mi lista de {list_name.la}
+incluye {task.item} a mi lista de la {list_name.la}
+anota {task.item} a mi lista de {list_name.la}
+anota {task.item} en la lista de la {list_name.la}
+incluye {task.item} en la lista de {list_name.la}
+añádeme {task.item} en la lista de {list_name.la}
+mete {task.item} en mi lista de {list_name.la}
+apunta {task.item} a la lista del {list_name.del}
+apunta {task.item} en la lista del {list_name.del}
+anota {task.item} en la lista del {list_name.del}
+pon {task.item} en la lista del {list_name.del}
+mete {task.item} a la lista del {list_name.del}
+agrega {task.item} a la lista del {list_name.del}
+añade {task.item} en la lista del {list_name.del}
+añade {task.item} a la lista del {list_name.del}
+mete {task.item} en la lista del {list_name.del}
+agrega {task.item} en la lista del {list_name.del}
+anota {task.item} a la lista del {list_name.del}
+pon {task.item} a la lista del {list_name.del}
+mete {task.item} en la lista de {list_name.de}
+apunta {task.item} a la lista de {list_name.de}
+mete {task.item} a la lista de {list_name.de}
+pon {task.item} a la lista de {list_name.de}
+apunta {task.item} a mi lista de {list_name.de}
+pon {task.item} en mi lista de {list_name.de}
+agrega {task.item} en la lista de {list_name.de}
+mete {task.item} a mi lista de {list_name.de}
+pon {task.item} a mi lista de {list_name.de}
+añade {task.item} en la lista de {list_name.de}
+añade {task.item} a la lista de {list_name.de}
+agrega {task.item} a la lista de {list_name.de}
+mete {task.item} en mi lista de {list_name.de}
+agrega {task.item} en mi lista de {list_name.de}
+apunta {task.item} en mi lista de {list_name.de}
+añade {task.item} en mi lista de {list_name.de}
+incluye {task.item} en mi lista
+apunta {task.item} en la lista
+anota {task.item} a mi lista
+pon {task.item} en nuestra lista
+mete {task.item} en nuestra lista
+agrega {task.item} a nuestra lista
+anota {task.item} a nuestra lista
+mete {task.item} a mi lista
+apunta {task.item} en mi lista
+pon {task.item} a mi lista
+añade {task.item} en mi lista
+incluye {task.item} a nuestra lista
+incluye {task.item} a la lista
+anota {task.item} en nuestra lista
+agrega {task.item} a mi lista
+anota {task.item} en la lista
+pon {task.items} en la lista de la {list_name.compra}
+apunta {task.items} a la lista de la {list_name.compra}
+pon {task.items} a la lista de la {list_name.compra}
+apunta {task.items} en la lista de la {list_name.compra}
+añade {task.items} en la lista de la {list_name.compra}
+añade {task.items} a la lista de la {list_name.compra}
+añade {task.items} a la lista
+apunta {task.items} en mi lista
+apunta {task.items} a mi lista
+añade {task.items} en mi lista
+pon {task.items} en mi lista
+añade {task.items} a mi lista
+añade {task.inf} en la lista de {list_name.tareas}
+pon {task.inf} en la lista de {list_name.tareas}
+apunta {task.inf} a la lista de {list_name.tareas}
+apunta {task.inf} a mi lista de {list_name.tareas}
+añade {task.inf} a mi lista de {list_name.tareas}
+pon {task.inf} a la lista de {list_name.tareas}
+añade {task.inf} a la lista de {list_name.tareas}
+apunta {task.inf} en mi lista de {list_name.tareas}
+se ha acabado {task.itembare}, añádelo a la lista de la {list_name.compra}
+no queda {task.itembare}, apúntalo en la lista del {list_name.del}
+nos falta {task.itembare}, apúntalo en la lista del {list_name.del}
+necesitamos {task.itembare}, ponlo en la lista del {list_name.del}
+me falta {task.itembare}, añádelo a la lista del {list_name.del}
+me falta {task.itembare}, ponlo en la lista de la {list_name.compra}
+me falta {task.itembare}, apúntalo en la lista de la {list_name.compra}
+se ha acabado {task.itembare}, ponlo en la lista del {list_name.del}
+no queda {task.itembare}, ponlo en la lista de la {list_name.compra}
+se nos ha acabado {task.itembare}, ponlo en la lista de la {list_name.compra}
+podrías apuntar {task.item} en la lista de la {list_name.compra}
+puedes apuntar {task.item} a la lista de la {list_name.compra}
+puedes poner {task.item} en la lista de la {list_name.compra}
+quiero apuntar {task.item} en la lista de la {list_name.compra}
+podrías poner {task.item} en la lista de la {list_name.compra}
+puedes añadir {task.item} en la lista de la {list_name.compra}
+quiero poner {task.item} a la lista de la {list_name.compra}
+necesito poner {task.item} a la lista de la {list_name.compra}
+en la lista de la {list_name.compra} añade {task.item}
+en la lista de la {list_name.compra} apunta {task.item}
+en la lista de la {list_name.compra} pon {task.item}
+a la lista de {list_name.de} añade {task.item}
+a mi lista de {list_name.de} pon {task.item}
+a mi lista de {list_name.de} añade {task.item}
+a la lista de {list_name.de} pon {task.item}
+{task.item} en la lista de la {list_name.compra}
+{task.item} a la lista de la {list_name.compra}
+añade una {task.item_f} a mi lista
+pon la {task.item_f} a mi lista de la {list_name.la}
+mete la {task.item_f} en mi lista
+mete el {task.item_m} a la lista del {list_name.del}
+apunta un {task.item_m} a la lista
+añade el {task.item_m} a la lista del {list_name.del}
+pon el {task.item_m} en la lista
+agrega el {task.item_m} a la lista de la {list_name.la}
+añade la {task.item_f} en la lista
+mete un {task.item_m} a mi lista del {list_name.del}
+apunta también {task.item} a la lista
+apunta también {task.item} en la lista
+añade también {task.item} a la lista
+añade además {task.item} en la lista
+pon además {task.item} a la lista
+pon también {task.item} en la lista
+eh pon {task.item} en la lista de la {list_name.compra}
+eh añade {task.item} en la lista de la {list_name.compra}
+oye apunta {task.item} en la lista del {list_name.del}
+agregá {task.item} en la lista del {list_name.del}
+anotá {task.item} en la lista del {list_name.del}
+poné {task.item} en la lista del {list_name.del}
+nuevo elemento en la lista de la {list_name.compra}: {task.item}
+nuevo elemento en la lista de {list_name.de}: {task.item}

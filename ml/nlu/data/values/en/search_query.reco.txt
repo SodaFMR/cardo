@@ -1,0 +1,34 @@
+# search_query.reco (EN)
+film
+movie
+book
+series
+podcast
+restaurant
+recipe
+hotel
+game
+board game
+video game
+documentary
+comedy
+horror film
+good book
+good film
+good series
+novel
+tv show
+place to eat
+place to visit
+gift for my mother
+present for my wife
+wine for dinner
+laptop for a student
+beach near valencia
+museum in london
+thriller
+children's book
+hike near here
+album
+song to dance to
+workout for beginners

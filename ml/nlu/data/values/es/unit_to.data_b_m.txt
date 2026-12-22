@@ -1,4 +1,4 @@
-# unit_to.data_b_m (ES): masculine unit_to values of the data split, side B; for "cuántos/cuántas". Assembler fix M2.
+# unit_to.data_b_m (ES): masculine unit_to values of the data split, side B; for "cuántos/cuántas".
 kilobytes
 gigabytes
 bits

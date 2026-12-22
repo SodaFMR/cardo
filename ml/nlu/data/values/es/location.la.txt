@@ -1,4 +1,4 @@
-# location.la (ES): feminine places used after "la"; article written in the template. Domain B2
+# location.la (ES): feminine places used after "la"; article written in the template
 oficina
 biblioteca
 universidad

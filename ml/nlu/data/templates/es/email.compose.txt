@@ -79,13 +79,9 @@ por favor manda un correo a {contact}
 oye escribe un correo a {contact}
 pues manda un correo a {contact} sobre {email_subject}
 escribe un email a {contact} por favor
-# code-switched (fix round 1)
-manda un email a {contact} sobre {email_subject}
 escribe un mail a mi {contact.relation}
-manda un email a {contact} con subject {email_subject}
 escríbele un mail a {contact.email}
-draft un email a {contact}
-# long preambles (fix round 1)
+# long preambles
 bueno perdona que te moleste, ya sé que es una tontería pero manda un correo a {contact} con asunto {email_subject}
 vale pues estoy a punto de salir de casa y no quiero olvidarme así que manda un correo a {contact} sobre {email_subject} diciendo que {message_body}
 mira a ver, hoy ha sido uno de esos días y de verdad necesito que manda un correo a {contact} sobre {email_subject}

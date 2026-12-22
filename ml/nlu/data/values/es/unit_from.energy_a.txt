@@ -1,4 +1,4 @@
-# unit_from.energy_a (ES): unit_from.energy values on side A of the energy split; the from/to sides of a template never share a unit. Assembler fix M2.
+# unit_from.energy_a (ES): unit_from.energy values on side A of the energy split; the from/to sides of a template never share a unit.
 calorías
 julios
 vatios hora

@@ -1,4 +1,4 @@
-# unit_to.volume_a_m (ES): masculine unit_to values of the volume split, side A; for "cuántos/cuántas". Assembler fix M2.
+# unit_to.volume_a_m (ES): masculine unit_to values of the volume split, side A; for "cuántos/cuántas".
 litros
 mililitros
 metros cúbicos

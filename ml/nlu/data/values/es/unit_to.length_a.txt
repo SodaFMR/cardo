@@ -1,4 +1,4 @@
-# unit_to.length_a (ES): unit_to.length values on side A of the length split; the from/to sides of a template never share a unit. Assembler fix M2.
+# unit_to.length_a (ES): unit_to.length values on side A of the length split; the from/to sides of a template never share a unit.
 kilómetros
 km
 metros

@@ -95,21 +95,103 @@ búsqueda rápida de {search_query}
 busca rápido {search_query}
 busca algo de {search_query}
 google busca {search_query}
-search {search_query} en google
-busca {search_query} on google
-look up {search_query} en internet
-# code-switched (fix round 1)
-busca {search_query} en google please
-googlea {search_query} please
-búscame {search_query} online
-busca {search_query} please
-# date ranges, self-corrections, regional (fix round 1)
+# date ranges, self-corrections, regional
 busca gatos no perdón {search_query}
 buscá {search_query}
 buscame {search_query}
 googleá {search_query}
-# long preambles (fix round 1)
-oye pues tengo una semana muy liada y siempre se me olvidan las cosas así que búscame {search_query} online
+# long preambles
 pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que busca en google sobre {search_query}
 oye mira estaba pensando una cosa y la verdad es que necesito que busca en la red {search_query}
 bueno perdona que te moleste, ya sé que es una tontería pero busca {search_query}
+{search_query.ask}
+pues {search_query.ask}
+eh {search_query.ask}
+oye {search_query.ask}
+vale {search_query.ask}
+a ver {search_query.ask}
+por favor {search_query.ask}
+sabes {search_query.askind}
+no sé {search_query.askind}
+me gustaría saber {search_query.askind}
+me puedes decir {search_query.askind}
+averigua {search_query.askind}
+me pregunto {search_query.askind}
+dime {search_query.askind}
+podrías decirme {search_query.askind}
+quiero saber {search_query.askind}
+puedes decirme {search_query.askind}
+{search_query.why}
+eh {search_query.why}
+oye {search_query.why}
+pues {search_query.why}
+a ver {search_query.why}
+{search_query.how}
+{search_query.price}
+{search_query.best}
+{search_query.wordq}
+{search_query.yesno}
+sugiéreme un {search_query.reco_m}
+me recomiendas una {search_query.reco_f}
+recomiéndame una {search_query.reco_f}
+recomiéndame un {search_query.reco_m}
+sugiéreme una {search_query.reco_f}
+recomienda un {search_query.reco_m}
+recomienda una {search_query.reco_f}
+puedes recomendarme una {search_query.reco_f}
+necesito una {search_query.recipe}
+necesito la {search_query.recipe}
+tienes la {search_query.recipe}
+pásame una {search_query.recipe}
+enséñame una {search_query.recipe}
+enséñame la {search_query.recipe}
+dame la {search_query.recipe}
+búscame una {search_query.recipe}
+búscame la {search_query.recipe}
+quiero la {search_query.recipe}
+{search_query.recipe}
+googlea {search_query.askind}
+búscame {search_query.askind}
+mira en internet {search_query.askind}
+busca en internet {search_query.askind}
+busca {search_query.askind}
+busca en google {search_query.askind}
+consulta en internet {search_query.topicn}
+mira en internet {search_query.topicn}
+busca {search_query.topicn}
+busca en internet {search_query.topicn}
+busca en la web {search_query.topicn}
+busca en google {search_query.topicn}
+búscame {search_query.topicn}
+búscame la {search_query.topicf}
+mira en internet la {search_query.topicf}
+busca en google la {search_query.topicf}
+mira en internet el {search_query.topicm}
+busca en google el {search_query.topicm}
+busca en internet la {search_query.topicf}
+busca la {search_query.topicf}
+busca en internet el {search_query.topicm}
+busca algo acerca de el {search_query.topicm}
+busca información sobre la {search_query.topicf}
+busca algo acerca de {search_query.topicn}
+infórmate acerca de la {search_query.topicf}
+busca información sobre {search_query.topicn}
+busca datos acerca de {search_query.topicn}
+busca información sobre el {search_query.topicm}
+infórmate sobre el {search_query.topicm}
+busca información de a {search_query.person}
+busca en google {search_query.person}
+busca en google a {search_query.person}
+busca en internet a {search_query.person}
+busca información sobre {search_query.person}
+busca información de {search_query.person}
+busca en internet {search_query.person}
+busca {search_query.person}
+busca a {search_query.person}
+googlea {search_query.person}
+busca información sobre a {search_query.person}
+googlea a {search_query.person}
+mira en internet cuándo {search_query=ganó las elecciones}
+mira en internet quién {search_query=ganó las elecciones}
+busca en internet quién {search_query=ganó las elecciones}
+busca en internet cuándo {search_query=ganó las elecciones}

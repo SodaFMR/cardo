@@ -75,20 +75,7 @@ yes I am
 yeah I'm sure
 I'm sure
 yes, I'm sure
-# code-switched
-sí
-sí, go ahead
-yeah vale
-yes, dale
-vale, yes
-okay, sí
-yes por favor
-# code-switched (fix round 1)
-yes sí
-yeah dale
-sure vale
-ok sí claro
-# it1: short/casual/slang affirmatives in many frames
+# short/casual/slang affirmatives in many frames
 yes indeed
 yes absolutely
 yeah absolutely

@@ -1,0 +1,60 @@
+# search_query.film (ES)
+Titanic
+Avatar
+Tiburón
+Alien
+El padrino
+Pulp Fiction
+Psicosis
+Casablanca
+La guerra de las galaxias
+Star Wars
+Matrix
+Origen
+Interstellar
+Gladiator
+Forrest Gump
+El rey león
+Frozen
+Toy Story
+Parque Jurásico
+E.T.
+Regreso al futuro
+Solo en casa
+Uno de los nuestros
+El club de la lucha
+El resplandor
+Blade Runner
+Parásitos
+La La Land
+Oppenheimer
+Barbie
+Joker
+El caballero oscuro
+Volver
+Todo sobre mi madre
+Mar adentro
+El laberinto del fauno
+Ocho apellidos vascos
+Campeones
+La sociedad de la nieve
+Celda 211
+Abre los ojos
+Los otros
+El orfanato
+Tesis
+As bestas
+Torrente
+El secreto de sus ojos
+Relatos salvajes
+Coco
+Shrek
+Rocky
+Dirty Dancing
+Grease
+Ben-Hur
+La vida es bella
+La lista de Schindler
+Dune
+Roma
+Amanece que no es poco

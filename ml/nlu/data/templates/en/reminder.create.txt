@@ -1,4 +1,4 @@
-# reminder.create (EN) - domain B2. task=verb phrase after "to"; task.noun=noun phrase after "about"
+# reminder.create (EN) task=verb phrase after "to"; task.noun=noun phrase after "about"
 remind me {datetime} to {task}
 remind me to {task} {datetime}
 {datetime} remind me to {task}
@@ -56,10 +56,6 @@ reminder {recurrence} to {task}
 can you remind me {recurrence} to {task}
 please remind me to {task} {recurrence} {datetime.bb_clock}
 remind me to {task}
-remind me to {task} when I get home
-remind me to {task} when I leave work
-remind me to {task} when I get to the office
-remind me to {task} as soon as I get home
 set a reminder to {task}
 reminder to {task}
 remind me about {task.noun}
@@ -70,22 +66,182 @@ remind me to {task} {datetime} or I'll forget
 quick reminder {datetime} to {task}
 set up a reminder to {task} {datetime}
 schedule a reminder to {task} {datetime}
-remind me {datetime} que {task}
-remind me to {task} {datetime} por favor
-set a reminder para {datetime.bare} to {task}
-# code-switched (fix round 1)
-ok remind me {datetime} to {task} pues
-remind me about {task.noun} {datetime} por favor
-oye remind me to {task} {datetime}
-remind me de {task.noun} {datetime}
-remind me {recurrence} to {task} por favor
-remind me to {task} {datetime}, ¿vale?
-hey remind me to {task} {datetime} ¿sí?
-# date ranges, self-corrections, regional (fix round 1)
+# date ranges, self-corrections, regional
 remind me to call dad no wait to {task} {datetime}
 pop a reminder in for {datetime.bare} to {task}
-# long preambles (fix round 1)
+# long preambles
 sorry to bother you but it's been one of those days and I really need you to remind me to {task} {recurrence} {datetime.bb_clock}
-okay so I've got a really busy week and I keep forgetting things so can you remind me to {task} {datetime}, ¿vale?
-so I was just talking to a friend of mine and she said I should ask you to remind me to {task} {datetime} por favor
 ok so I was thinking about it and honestly I just need you to remind me about {task.noun} {datetime}
+remind me to {task} after {trigger}
+remind me to {task} when {trigger}
+remind me to {task} as soon as {trigger}
+remind me to {task} before {trigger}
+remind me to {task} whenever {trigger}
+remind me to {task} the next time {trigger}
+remind me to {task} next time {trigger}
+remind me to {task} once {trigger}
+remind me to {task} if {trigger}
+the next time {trigger} remind me to {task}
+after {trigger} remind me to {task}
+once {trigger} remind me to {task}
+whenever {trigger} remind me to {task}
+when {trigger} remind me to {task}
+next time {trigger} remind me to {task}
+as soon as {trigger} remind me to {task}
+please remind me to {task} when {trigger}
+could you remind me to {task} as soon as {trigger}
+can you remind me to {task} when {trigger}
+please remind me to {task} once {trigger}
+could you remind me to {task} once {trigger}
+can you remind me to {task} next time {trigger}
+could you remind me to {task} when {trigger}
+could you remind me to {task} next time {trigger}
+can you remind me to {task} as soon as {trigger}
+can you remind me to {task} once {trigger}
+add a reminder to {task} next time {trigger}
+create a reminder to {task} next time {trigger}
+set a reminder to {task} as soon as {trigger}
+set a reminder for me to {task} as soon as {trigger}
+add a reminder to {task} once {trigger}
+set a reminder to {task} when {trigger}
+create a reminder to {task} once {trigger}
+set a reminder for me to {task} next time {trigger}
+remind me about {task.noun} as soon as {trigger}
+remind me about {task.noun} next time {trigger}
+remind me about {task.noun} when {trigger}
+remind me about {task.noun} once {trigger}
+as soon as {trigger} remind me about {task.noun}
+when {trigger} remind me about {task.noun}
+once {trigger} remind me about {task.noun}
+don't let me forget to {task} as soon as {trigger}
+don't let me forget to {task} next time {trigger}
+don't let me forget to {task} once {trigger}
+don't let me forget to {task} when {trigger}
+nudge me to {task} when {trigger}
+tell me to {task} as soon as {trigger}
+ping me to {task} when {trigger}
+nudge me to {task} once {trigger}
+tell me to {task} when {trigger}
+ping me to {task} as soon as {trigger}
+reminder to {task} when {trigger}
+when {trigger} tell me to {task}
+um remind me to {task} when {trigger}
+hey as soon as {trigger} remind me to {task}
+hey when {trigger} remind me to {task}
+so I was just talking to a friend of mine and she said I should ask you to remind me to {task} when {trigger}
+remind me when {trigger} to {task}
+add {task.item} to our {list_name} list
+add {task.item} on the {list_name} list
+put {task.item} on our {list_name} list
+include {task.item} to my {list_name} list
+write {task.item} on our {list_name} list
+write {task.item} on my {list_name} list
+stick {task.item} on our {list_name} list
+stick {task.item} to my {list_name} list
+put {task.item} to my {list_name} list
+stick {task.item} on the {list_name} list
+stick {task.item} to the {list_name} list
+write {task.item} to our {list_name} list
+put {task.item} to the {list_name} list
+write {task.item} to the {list_name} list
+stick {task.item} on my {list_name} list
+add {task.item} on my {list_name} list
+include {task.item} on my {list_name} list
+add {task.item} on our {list_name} list
+pop {task.item} to the {list_name} list
+include {task.item} on the {list_name} list
+put {task.item} to the list
+add {task.item} to the list
+put {task.item} on my list
+add {task.item} to our list
+put {task.item} to my list
+put {task.item} on our list
+put {task.item} to our list
+add {task.item} on our list
+add {task.item} on my list
+add {task.item} on the list
+put {task.item} on the list
+add {task.item} to my list
+put {task.item} and {task.item1} on the {list_name.one} list
+put {task.item} and {task.item1} to the {list_name.one} list
+put {task.item} and {task.item1} on my {list_name.one} list
+add {task.item} and {task.item1} to the {list_name.one} list
+add {task.item} and {task.item1} on the {list_name.one} list
+put {task.item} and {task.item1} to my {list_name.one} list
+add {task.item} and {task.item1} to my {list_name.one} list
+add {task.item} and {task.item1} on my {list_name.one} list
+put {task.items} to our {list_name} list
+put {task.items} on our {list_name} list
+put {task.items} on my {list_name} list
+add {task.items} to our {list_name} list
+put {task.items} to the {list_name} list
+add {task.items} on my {list_name} list
+put {task.items} to my {list_name} list
+add {task.items} on our {list_name} list
+add {task.items} to my list
+put {task.items} on my list
+add {task.items} on the list
+put {task.items} to the list
+add {task.items} on my list
+add {task.items} to the list
+put {task.items} on the list
+put {task.items} to my list
+add {task} to my {list_name.todo} list
+please put {task.item} on my {list_name} list
+could you add {task.item} to my {list_name} list
+could you add {task.item} on my {list_name} list
+please add {task.item} on the {list_name} list
+I need you to put {task.item} on my {list_name} list
+I need you to put {task.item} on the {list_name} list
+I need you to put {task.item} to the {list_name} list
+can you put {task.item} to my {list_name} list
+on the {list_name} list add {task.item}
+on my {list_name} list put {task.item}
+to the {list_name} list put {task.item}
+to my {list_name} list put {task.item}
+on the {list_name} list put {task.item}
+{task.item} on the {list_name} list
+{task.item} for my {list_name} list
+{task.item} to my {list_name} list
+{task.item} for the {list_name} list
+{task.item} on my {list_name} list
+{task.item} to the {list_name} list
+I need {task.item}, put it on the {list_name.shop} list
+I need {task.item}, add it to the {list_name.shop} list
+we've run out of {task.item}, put it on the {list_name.shop} list
+I've run out of {task.item}, add it to my {list_name.shop} list
+we're out of {task.item}, put it on the {list_name.shop} list
+I need {task.item}, put it on the list
+we need {task.item}, add it to my list
+we've run out of {task.item}, add it to my list
+we've run out of {task.item}, put it on the list
+I need {task.item}, add it to my list
+add an item on my {list_name} list {task.item}
+add an item to my {list_name} list {task.item}
+new item to my {list_name} list {task.item}
+add an item to the {list_name} list {task.item}
+new item on my {list_name} list {task.item}
+add an item on the {list_name} list {task.item}
+add some {task.item} to the {list_name.shop} list
+add more {task.item} to the {list_name.shop} list
+add {task.item} to the {list_name.shop} list
+add some more {task.item} to the {list_name.shop} list
+um add {task.item} to the {list_name.shop} list
+um put {task.item} to the {list_name.shop} list
+um put {task.item} on the {list_name.shop} list
+um add {task.item} on the {list_name.shop} list
+add my {task.item_a} on my {list_name} list
+add a {task.item_a} on my {list_name} list
+put a {task.item_a} to the {list_name} list
+put a {task.item_a} on my {list_name} list
+add a {task.item_a} to my {list_name} list
+add a new {task.item_a} on the {list_name} list
+put a {task.item_a} to my {list_name} list
+put my {task.item_a} on the {list_name} list
+can you add a {task.item_a} to my {list_name} list
+please add a {task.item_a} to my {list_name} list
+hey put {task.item} on the {list_name} list please
+write down {task.item} in the {list_name.shop} list
+write down {task.item} in my {list_name.shop} list
+add {task.item} in my {list_name.shop} list
+add {task.item} in the {list_name.shop} list

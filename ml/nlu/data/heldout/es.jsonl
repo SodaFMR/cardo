@@ -3462,7 +3462,6 @@
 {"text": "Llévame al aeropuerto en carro.", "intent": "maps.directions", "slots": [{"type": "destination", "text": "aeropuerto"}, {"type": "travel_mode", "text": "carro"}]}
 {"text": "ruta a la oficina", "intent": "maps.directions", "slots": [{"type": "destination", "text": "oficina"}]}
 {"text": "Vamos a casa.", "intent": "maps.directions", "slots": [{"type": "destination", "text": "casa"}]}
-{"text": "cómo llego al airport en bus", "intent": "maps.directions", "slots": [{"type": "destination", "text": "airport"}, {"type": "travel_mode", "text": "bus"}]}
 {"text": "Navega al trabajo.", "intent": "maps.directions", "slots": [{"type": "destination", "text": "trabajo"}]}
 {"text": "eh cómo llego a la playa", "intent": "maps.directions", "slots": [{"type": "destination", "text": "playa"}]}
 {"text": "Pues llévame al hospital más cercano.", "intent": "maps.directions", "slots": [{"type": "destination", "text": "hospital"}]}
@@ -3509,11 +3508,8 @@
 {"text": "dime cómo llegar a la catedral", "intent": "maps.directions", "slots": [{"type": "destination", "text": "catedral"}]}
 {"text": "cómo se va a la facultad a pie", "intent": "maps.directions", "slots": [{"type": "destination", "text": "facultad"}, {"type": "travel_mode", "text": "pie"}]}
 {"text": "pues ruta en coche a la sierra", "intent": "maps.directions", "slots": [{"type": "travel_mode", "text": "coche"}, {"type": "destination", "text": "sierra"}]}
-{"text": "Navega al airport.", "intent": "maps.directions", "slots": [{"type": "destination", "text": "airport"}]}
 {"text": "cómo llego a la clínica", "intent": "maps.directions", "slots": [{"type": "destination", "text": "clínica"}]}
 {"text": "ruta a la plaza de armas en taxi", "intent": "maps.directions", "slots": [{"type": "destination", "text": "plaza de armas"}, {"type": "travel_mode", "text": "taxi"}]}
-{"text": "Llévame al airport.", "intent": "maps.directions", "slots": [{"type": "destination", "text": "airport"}]}
-{"text": "cómo llego al airport en metro", "intent": "maps.directions", "slots": [{"type": "destination", "text": "airport"}, {"type": "travel_mode", "text": "metro"}]}
 {"text": "he aparcado aquí", "intent": "maps.parking", "slots": []}
 {"text": "Recuerda dónde he aparcado.", "intent": "maps.parking", "slots": []}
 {"text": "dónde he aparcado", "intent": "maps.parking", "slots": []}

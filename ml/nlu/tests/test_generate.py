@@ -9,7 +9,15 @@ import pytest
 from cardo_nlu import noise, numwords
 from cardo_nlu.catalog import find_repo_root, load_catalog
 from cardo_nlu.example import Example
-from cardo_nlu.generate import all_heldout_texts, generate, generate_detailed, main, split_train_dev
+from cardo_nlu.generate import (
+    OPEN_INTENTS,
+    all_heldout_texts,
+    generate,
+    generate_detailed,
+    main,
+    split_train_dev,
+    template_weights,
+)
 from cardo_nlu.heldout import load_heldout
 from cardo_nlu.noise import NoiseRates, Tok
 from cardo_nlu.normalize import normalize
@@ -85,7 +93,7 @@ def test_slot_types_are_allowed_for_the_intent(lang: str) -> None:
 def test_intents_are_balanced(lang: str) -> None:
     counts = Counter(ex.intent for ex in sample(lang))
     assert set(counts) == set(CATALOG.intents)
-    assert all(abs(c - N) <= N * 0.05 for c in counts.values()), counts
+    assert all(c == N * OPEN_INTENTS.get(i, 1) for i, c in counts.items()), counts
 
 
 def test_heldout_set_used_by_default_covers_both_languages() -> None:
@@ -100,7 +108,7 @@ def test_no_text_equals_a_heldout_text_of_either_language(lang: str) -> None:
     heldout = all_heldout_texts()
     assert heldout
     texts = [normalize(ex.text) for ex in generate(lang, 60, 7)]
-    assert len(texts) == 60 * len(CATALOG.intents)
+    assert len(texts) == 60 * sum(OPEN_INTENTS.get(i, 1) for i in CATALOG.intents)
     assert not [t for t in texts if t in heldout]
 
 
@@ -154,8 +162,23 @@ def test_values_are_sampled_with_their_repeats(tmp_path: Path) -> None:
 def test_templates_are_sampled_uniformly_within_an_intent(tmp_path: Path) -> None:
     root = _mini_root(tmp_path, {"cardo.yes": ["yes", "sure"], "out_of_scope": [f"unrelated thing {i}" for i in range(200)]}, {})
     out = generate("en", 100, 4, data_root=root, rates=NO_NOISE, heldout=set())
-    assert Counter(ex.intent for ex in out) == {"cardo.yes": 100, "out_of_scope": 100}
+    assert Counter(ex.intent for ex in out) == {"cardo.yes": 100, "out_of_scope": 200}
     assert 25 < sum(ex.text == "yes" for ex in out if ex.intent == "cardo.yes") < 75
+
+
+def test_a_line_that_is_only_a_placeholder_weighs_by_its_values(tmp_path: Path) -> None:
+    values = {"search_query.how": [f"how to {i}" for i in range(40)], "search_query": ["cats"]}
+    root = _mini_root(tmp_path, {"web.search": ["{search_query.how}", "google {search_query}"]}, values)
+    assert template_weights(["{search_query.how}", "google {search_query}", "{search_query=x}"], values) == [10, 1, 1]
+    out = generate("en", 200, 4, data_root=root, rates=NO_NOISE, heldout=set())
+    assert sum(ex.text.startswith("how to") for ex in out) > 300
+
+
+def test_a_fixed_span_is_labelled_like_a_value(tmp_path: Path) -> None:
+    root = _mini_root(tmp_path, {"knowledge.query": ["who built the {search_query=great pyramids}?"]}, {})
+    ex = generate("en", 1, 4, data_root=root, rates=NO_NOISE, heldout=set())[0]
+    assert ex.text == "who built the great pyramids?"
+    assert ex.tags == ["O", "O", "O", "B-search_query", "I-search_query"]
 
 
 def test_repeats_within_an_intent_are_avoided_when_possible(tmp_path: Path) -> None:
@@ -177,7 +200,7 @@ def test_bad_language_is_rejected() -> None:
         generate("fr", 1, 1)
 
 
-def test_default_noise_rates_match_the_brief() -> None:
+def test_default_noise_rates() -> None:
     rates = NoiseRates()
     assert (rates.lower_strip, rates.number_form, rates.filler, rates.drop, rates.stutter, rates.polite) == (
         0.5, 0.5, 0.1, 0.1, 0.03, 0.1,
@@ -242,7 +265,7 @@ def test_split_is_stratified_deterministic_and_leak_free() -> None:
     assert 0.03 < len(dev) / len(examples) < 0.07
     dev_counts = _group_counts(dev)
     assert set(dev_counts) == {(lang, i) for lang in ("EN", "ES") for i in CATALOG.intents}  # every group
-    assert all(1 <= c <= 4 for c in dev_counts.values()), dev_counts  # target is 3 of 60
+    assert all(1 <= c <= 4 * OPEN_INTENTS.get(i, 1) for (_, i), c in dev_counts.items()), dev_counts  # 3 of 60
 
 
 def test_split_moves_repeated_texts_together() -> None:
@@ -258,7 +281,7 @@ def test_cli_writes_train_and_dev(tmp_path: Path) -> None:
     main(["--out", str(out), "--per-intent", "20", "--seed", "3"])
     train = [json.loads(line) for line in (out / "train.jsonl").read_text(encoding="utf-8").splitlines()]
     dev = [json.loads(line) for line in (out / "dev.jsonl").read_text(encoding="utf-8").splitlines()]
-    assert len(train) + len(dev) == 2 * len(CATALOG.intents) * 20
+    assert len(train) + len(dev) == 2 * 20 * sum(OPEN_INTENTS.get(i, 1) for i in CATALOG.intents)
     assert 0.03 < len(dev) / (len(train) + len(dev)) < 0.07
     assert not {(r["lang"], " ".join(r["words"])) for r in dev} & {(r["lang"], " ".join(r["words"])) for r in train}
     assert {r["lang"] for r in train + dev} == {"EN", "ES"}
@@ -409,14 +432,10 @@ def test_filler_and_politeness_vocabularies() -> None:
     assert noise.add_politeness(_tokens("please call ana"), "en", rng)[1] is False
 
 
-def test_politeness_sometimes_switches_language_on_longer_utterances() -> None:
+def test_politeness_never_switches_language() -> None:
     rng = random.Random(1)
     seen = {" ".join(w.surface for w in noise.add_politeness(_tokens("cancela la alarma"), "es", rng)[0]) for _ in range(300)}
-    assert {"por favor cancela la alarma", "cancela la alarma gracias"} <= seen
-    assert {"please cancela la alarma", "cancela la alarma thanks"} & seen
-    assert seen <= {
-        "por favor cancela la alarma", "cancela la alarma gracias", "please cancela la alarma", "cancela la alarma thanks"
-    }  # fmt: skip
+    assert seen == {"por favor cancela la alarma", "cancela la alarma gracias"}
 
 
 def test_strip_accents_keeps_enye_and_slot_membership() -> None:

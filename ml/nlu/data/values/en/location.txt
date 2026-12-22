@@ -1,4 +1,4 @@
-# location (EN): no article. Domain B2
+# location (EN): no article
 home
 work
 starbucks

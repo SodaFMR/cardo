@@ -1,0 +1,35 @@
+# task.itembare (ES)
+leche
+huevos
+pan
+café
+aceite
+papel higiénico
+detergente
+champú
+pasta de dientes
+arroz
+azúcar
+sal
+harina
+mantequilla
+queso
+jamón
+fruta
+tomates
+cebollas
+patatas
+agua
+cerveza
+yogures
+pilas
+bombillas
+pañales
+comida para el gato
+pienso
+lejía
+servilletas
+bolsas de basura
+jabón
+papel de cocina
+cereales

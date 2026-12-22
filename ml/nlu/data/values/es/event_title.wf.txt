@@ -1,0 +1,51 @@
+# event_title.wf (ES)
+reunión con Ana
+reunión con el jefe
+reunión con mi jefa
+reunión de equipo
+reunión de vecinos
+reunión de padres
+reunión con el cliente
+reunión del proyecto
+reunión de presupuesto
+reunión con Juan Pérez
+cena con Ana
+cena
+cena con mis padres
+cena de navidad
+cena de empresa
+comida con Sara
+comida con mi hermana
+comida
+comida familiar
+clase de yoga
+clase de inglés
+clase de piano
+clase de baile
+clase
+entrevista
+entrevista de trabajo
+entrevista con Google
+visita al piso
+visita del fontanero
+fiesta de cumpleaños
+fiesta de Lucía
+boda
+boda de Marta
+barbacoa
+excursión
+excursión a la sierra
+llamada con el cliente
+videollamada con Berlín
+videoconferencia
+presentación
+sesión de fotos
+sesión de fisio
+revisión del coche
+tutoría
+formación
+quedada con los amigos
+graduación
+obra de teatro
+partida de rol
+rueda de prensa

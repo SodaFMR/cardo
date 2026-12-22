@@ -1,4 +1,4 @@
-# calendar.create (ES) - domain B2. event_title.m = masculine nouns (un/el), .f = feminine (una/la), plain = no article
+# calendar.create (ES) event_title.m = masculine nouns (un/el), .f = feminine (una/la), plain = no article
 agenda una {event_title.f} {datetime}
 agenda un {event_title.m} {datetime}
 agenda {event_title} {datetime}
@@ -84,21 +84,11 @@ necesito agendar una {event_title.f} {datetime}
 necesito programar un {event_title.m} {datetime}
 quiero añadir {event_title} a mi calendario {datetime}
 quisiera agendar {event_title} {datetime}
-añade {event_title} a mi calendar {datetime}
-agenda un {event_title.m} en mi calendar {datetime}
-# code-switched (fix round 1)
-agenda {event_title} {datetime} at {location}
-pon {event_title} en mi calendar para {datetime.bare}
-crea un event {datetime} llamado {event_title}
-agenda un {event_title.m} {datetime} en el {location.el} please
-agenda una {event_title.f} {datetime} en la {location.la} please
-# date ranges, self-corrections, regional (fix round 1)
+# date ranges, self-corrections, regional
 agenda {event_title} {datetime.range}
 añade {event_title} a mi calendario {datetime.range}
 crea un evento llamado {event_title} {datetime.range}
 programa {event_title} {datetime.range}
-# long preambles (fix round 1)
-mira a ver, hoy ha sido uno de esos días y de verdad necesito que añade {event_title} a mi calendar {datetime}
+# long preambles
 oye pues tengo una semana muy liada y siempre se me olvidan las cosas así que añade {event_title} a mi agenda {datetime}
 pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que agenda {event_title} {datetime} en {location}
-oye mira estaba pensando una cosa y la verdad es que necesito que agenda un {event_title.m} en mi calendar {datetime}

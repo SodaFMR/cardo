@@ -1,0 +1,37 @@
+# trigger.inf (ES)
+llegar a casa
+llegar a casa
+llegar a casa
+llegar
+llegar al trabajo
+llegar a la oficina
+salir de casa
+salir de casa
+salir del trabajo
+salir del trabajo
+salir
+salir de la oficina
+salir del gimnasio
+volver a casa
+volver del trabajo
+entrar en casa
+entrar en el coche
+subir al coche
+bajar del coche
+aparcar
+aterrizar
+llegar al aeropuerto
+llegar al hotel
+despertarme
+levantarme
+acostarme
+terminar de trabajar
+acabar la reunión
+terminar de comer
+pasar por la farmacia
+llegar al supermercado
+salir de clase
+salir a la calle
+llegar a la estación
+ver a Ana
+hablar con mi jefe

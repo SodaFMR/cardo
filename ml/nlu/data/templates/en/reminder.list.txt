@@ -1,4 +1,4 @@
-# reminder.list (EN) - domain B2
+# reminder.list (EN)
 what are my reminders
 what are my reminders {datetime}
 what are my reminders for {datetime.bare}
@@ -68,16 +68,103 @@ pending reminders
 see my reminders
 view my reminders
 display my reminders
-show me mis recordatorios
-what reminders tengo {datetime}
-# code-switched (fix round 1)
-what are my recordatorios {datetime}
-list mis reminders
-show my recordatorios
-what are my reminders para {datetime.bare}
-# date ranges, self-corrections, regional (fix round 1)
+# date ranges, self-corrections, regional
 what are my reminders {datetime.range}
 show my reminders {datetime.range}
 list my reminders {datetime.range}
 any reminders {datetime.range}
 what reminders do I have {datetime.range}
+what do I have on my {list_name} list
+what's left on my {list_name} list
+what do I have on the {list_name} list
+what else is on our {list_name} list
+what do I have on our {list_name} list
+what have I got on my {list_name} list
+what is on the {list_name} list
+what's on my {list_name} list
+what is on my {list_name} list
+what else is on the {list_name} list
+what's left on our {list_name} list
+what have I got on the {list_name} list
+what's on the {list_name} list
+what have I got on our {list_name} list
+what's on our {list_name} list
+what else is on my {list_name} list
+what's left on the {list_name} list
+what is on our {list_name} list
+show my {list_name} list
+check our {list_name} list
+view the {list_name} list
+bring up my {list_name} list
+see the {list_name} list
+show our {list_name} list
+let me see my {list_name} list
+open my {list_name} list
+tell me the {list_name} list
+show the {list_name} list
+open the {list_name} list
+read me the {list_name} list
+view my {list_name} list
+read my {list_name} list
+check the {list_name} list
+read our {list_name} list
+what do I have on the list
+what's on my list
+what do I have on my list
+what is on my list
+what is on the list
+what's on the list
+open the list
+show the list
+show me the list
+check the list
+read me my list
+show me my list
+check my list
+read my list
+can you read me my {list_name} list
+could you show me my {list_name} list
+can you read me the {list_name} list
+could you show me the {list_name} list
+please read me the {list_name} list
+can you show me my {list_name} list
+is toothpaste on my {list_name.shop} list
+is cheese on my {list_name.shop} list
+is milk on my {list_name.shop} list
+is bread on the {list_name.shop} list
+is cheese on the {list_name.shop} list
+is milk on the {list_name.shop} list
+the {list_name} list please
+the {list_name} list
+my {list_name} list please
+my {list_name} list
+show all my lists
+what lists have I got
+open my lists
+show me my lists
+what lists do I have
+my lists
+how many items are on my {list_name} list
+how many things are on my {list_name} list
+how many items are on the {list_name} list
+how many things are on the {list_name} list
+what do I need from the shop
+what do I need to get
+what do I have to buy
+what do I need to buy
+what do I need to buy on my {list_name.shop} list
+what do I need to get on my {list_name.shop} list
+what do I have on my {list_name.shop} list
+what tasks do I have
+what do I still have to do today
+show me my tasks today
+pending tasks
+what are my tasks
+my tasks today
+what tasks do I have today
+list my tasks
+what to-dos do I have {datetime}
+what tasks do I have {datetime}
+um what's on my {list_name} list
+um what's on the {list_name} list
+hey read me my {list_name} list

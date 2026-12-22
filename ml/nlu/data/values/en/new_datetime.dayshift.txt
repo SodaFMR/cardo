@@ -1,0 +1,31 @@
+# new_datetime.dayshift (EN)
+a day later
+a day earlier
+two days later
+a week later
+one week later
+two weeks later
+a week earlier
+one day earlier
+three days later
+a couple of days later
+an hour later
+an hour earlier
+half an hour later
+15 minutes later
+30 minutes earlier
+two hours later
+a month later
+one hour earlier
+ten minutes later
+two hours earlier
+a few days later
+one day later
+three weeks later
+a fortnight later
+45 minutes later
+20 minutes earlier
+four days later
+a couple of hours later
+a quarter of an hour later
+half an hour earlier

@@ -1,0 +1,835 @@
+# knowledge.query (EN)
+who was {search_query.person}
+who is {search_query.person}
+tell me about {search_query.person}
+who exactly is {search_query.person}
+what do you know about {search_query.person}
+I want to know about {search_query.person}
+give me some information about {search_query.person}
+what can you tell me about {search_query.person}
+talk to me about {search_query.person}
+how tall is {search_query.person}
+what's the net worth of {search_query.person}
+what is the age of {search_query.person}
+what's the real name of {search_query.person}
+how old is {search_query.person}
+how rich is {search_query.person}
+what age is {search_query.person}
+how much is the net worth of {search_query.person}
+what nationality is {search_query.person}
+what is {search_query.person} famous for
+what did {search_query.person} invent
+what did {search_query.person} do
+how many children does {search_query.person} have
+is {search_query.person} married
+what team does {search_query.person} play for
+where is {search_query.person} from
+is {search_query.person} still alive
+what is {search_query.person} known for
+when was {search_query.person} born
+how did {search_query.person} die
+where was {search_query.person} born
+where does {search_query.person} come from
+when did {search_query.person} die
+who is {search_query.person} married to
+what did {search_query.person} write
+what is {search_query.personposs} real name
+what's {search_query.personposs} best known work
+what is {search_query.personposs} date of birth
+what's {search_query.personposs} date of birth
+what is {search_query.personposs} latest film
+what is {search_query.personposs} full name
+what's {search_query.personposs} full name
+what is {search_query.personposs} birthday
+what's {search_query.personposs} latest film
+what's {search_query.personposs} height
+when's {search_query.personposs} birthday
+who is {search_query.personposs} mother
+who is {search_query.personposs} husband
+who is {search_query.personposs} partner
+who is {search_query.personposs} father
+who is {search_query.personposs} wife
+who wrote {search_query.book}
+who is the author of {search_query.book}
+who wrote the book {search_query.book}
+who wrote the novel {search_query.book}
+who wrote the play {search_query.book}
+what's {search_query.book} about
+what is {search_query.book} about
+when was {search_query.book} written
+when was {search_query.book} published
+who originally sang {search_query.song}
+who wrote {search_query.song}
+who sings {search_query.song}
+who sang {search_query.song}
+who recorded {search_query.song}
+who sings the song {search_query.song}
+who wrote the song {search_query.song}
+who acted in {search_query.film}
+who is in {search_query.film}
+who plays the lead in {search_query.film}
+who directed {search_query.film}
+who starred in {search_query.film}
+who produced {search_query.film}
+who made {search_query.film}
+who stars in {search_query.film}
+when did {search_query.film} come out
+how long is {search_query.film}
+is {search_query.film} any good
+what year did {search_query.film} come out
+what's {search_query.film} about
+when was {search_query.film} released
+who directed the film {search_query.film}
+who directed the movie {search_query.film}
+who stars in the film {search_query.film}
+who stars in the movie {search_query.film}
+who made {search_query.painting}
+who created the {search_query.painting}
+who drew the {search_query.painting}
+who created {search_query.painting}
+who drew {search_query.painting}
+who made the {search_query.painting}
+who painted {search_query.painting}
+who painted the {search_query.painting}
+what is the gdp of {search_query.country}
+what's the national dish of {search_query.country}
+what is the area of {search_query.country}
+what is the president of {search_query.country}
+what is the time zone of {search_query.country}
+what's the time zone of {search_query.country}
+what is the king of {search_query.country}
+what is the flag of {search_query.country}
+what is the currency of {search_query.country}
+what's the population of {search_query.country}
+what's the gdp of {search_query.country}
+what's the prime minister of {search_query.country}
+what's the king of {search_query.country}
+what's the average salary of {search_query.country}
+what's the climate of {search_query.country}
+what is the prime minister of {search_query.country}
+what money do they use in {search_query.country}
+how big is the {search_query.country_the}
+is it safe in {search_query.country}
+what countries border {search_query.country}
+what language do they speak in {search_query.country}
+what continent is {search_query.country}
+who governs {search_query.country}
+who runs {search_query.country}
+how many people live in {search_query.country}
+what language is spoken in {search_query.country}
+what currency is used in {search_query.country}
+who is the president of {search_query.country}
+tell me about {search_query.country}
+who is the mayor of {search_query.city}
+how old is {search_query.city}
+what's the population of {search_query.city}
+how many people live in {search_query.city}
+tell me about {search_query.city}
+how big is {search_query.city}
+what's the history of {search_query.city}
+when was {search_query.city} founded
+what is {search_query.city} famous for
+what country is {search_query.city} in
+when was the {search_query.landmark}
+how high is the {search_query.landmark}
+who designed the {search_query.landmark}
+who built the {search_query.landmark}
+how tall is the {search_query.landmark}
+how big is the {search_query.landmark}
+how old is the {search_query.landmark}
+when was the {search_query.landmark} built
+what is the {search_query.landmark}
+how long did it take to build the {search_query.landmark}
+tell me about the {search_query.landmark}
+what's the history of the {search_query.landmark}
+how high is the {search_query.natural}
+how deep is the {search_query.natural}
+tell me about the {search_query.natural}
+how wide is the {search_query.natural}
+how big is the {search_query.natural}
+how long is the {search_query.natural}
+how tall is {search_query.mountain}
+how high is {search_query.mountain}
+who first climbed {search_query.mountain}
+who climbed {search_query.mountain}
+tell me about {search_query.mountain}
+where does the name {search_query.mountain} come from
+how big is {search_query.planet}
+how many moons does {search_query.planet}
+what's the temperature on {search_query.planet}
+how hot is the {search_query.planet_the}
+how far is the {search_query.planet_the}
+how old is {search_query.planet}
+what is {search_query.planet}
+how long is a year on {search_query.planet}
+tell me about {search_query.planet}
+how long is a day on the {search_query.planet_the}
+is there life on {search_query.planet}
+can humans live on {search_query.planet}
+how far away is {search_query.planet}
+has anyone been to the {search_query.planet_the}
+is there water on the {search_query.planet_the}
+what do {search_query.animals} eat
+how long do {search_query.animals} sleep
+where do {search_query.animals} live
+where do {search_query.animals} sleep
+how long do {search_query.animals} live
+how do {search_query.animals} communicate
+how do {search_query.animals} reproduce
+how do {search_query.animals} hunt
+how do {search_query.animals} sleep
+how fast can {search_query.animals} run
+are {search_query.animals} intelligent
+are {search_query.animals} endangered
+are {search_query.animals} dangerous
+are {search_query.animals} mammals
+how many teeth does a {search_query.animal} have
+how long does a {search_query.animal} live
+how much does a {search_query.animal} weigh
+what does a {search_query.animal} eat
+how fast is a {search_query.animal}
+how big is a {search_query.animal}
+tell me about a {search_query.animal}
+what do you know about {search_query.concept}
+explain {search_query.concept}
+what's the meaning of {search_query.concept}
+define {search_query.concept}
+what's the definition of {search_query.concept}
+what's {search_query.concept}
+what does {search_query.concept}
+tell me about {search_query.concept}
+what is {search_query.concept}
+explain how {search_query.concept} works
+what causes {search_query.concept}
+tell me how {search_query.concept} works
+how does {search_query.concept} work
+who discovered {search_query.concept}
+when was {search_query.concept} discovered
+what's a {search_query.thing_a}
+what is a {search_query.thing_a}
+what is a {search_query.thing_a} for
+tell me what a {search_query.thing_a} is
+what's the purpose of a {search_query.thing_a}
+what does a {search_query.thing_a} do
+how do you use a {search_query.thing_a}
+explain what a {search_query.thing_a} is
+how does a {search_query.thing_a} work
+who invented the {search_query.thing_a}
+what is an {search_query.thing_an}
+what's an {search_query.thing_an}
+how does an {search_query.thing_an} work
+who invented the {search_query.thing_an}
+tell me what an {search_query.thing_an} is
+explain what an {search_query.thing_an} is
+what are {search_query.things}
+what causes {search_query.things}
+explain {search_query.things}
+what do you know about the {search_query.things_the}
+tell me about {search_query.things}
+where do {search_query.things} come from
+how do {search_query.things} form
+how do {search_query.things} work
+who invented the {search_query.invention}
+what's the history of the {search_query.invention}
+who came up with the {search_query.invention}
+where was the {search_query.invention} invented
+when was the {search_query.invention} invented
+how was the {search_query.invention} invented
+what does {search_query.word} mean
+what does {search_query.word} stand for
+the definition of {search_query.word}
+the definition of the word {search_query.word}
+give me the definition of {search_query.word}
+the meaning of {search_query.word}
+what's the meaning of the word {search_query.word}
+give me the definition of the word {search_query.word}
+the meaning of the word {search_query.word}
+what's the definition of {search_query.word}
+define {search_query.word}
+when is the {search_query.event}
+when was the last {search_query.event}
+where is the {search_query.event}
+who's winning the {search_query.event}
+where was the last {search_query.event}
+how often is the {search_query.event}
+who won the {search_query.event}
+when does the {search_query.event} end
+where is the {search_query.event} held
+who won the {search_query.event} this year
+when does the {search_query.event} start
+who won the last {search_query.event}
+who won last year's {search_query.event}
+when is the next {search_query.event}
+where is the next {search_query.event}
+who is hosting the next {search_query.event}
+who has won the most {search_query.event}
+did the {search_query.team_the} win yesterday
+did {search_query.team} play today
+did the {search_query.team_the} win last night
+did {search_query.team} play yesterday
+did the {search_query.team_the} lose
+did the {search_query.team_the} win
+how did the {search_query.team_the} play
+how did {search_query.team} do last night
+how did {search_query.team} get on
+how did {search_query.team} do
+have the {search_query.team_the} won today
+have {search_query.team} scored
+have {search_query.team} won
+have {search_query.team} lost
+what time do the {search_query.team_the} play today
+when do the {search_query.team_the} play
+where do {search_query.team} play tomorrow
+what time do {search_query.team} play
+where do the {search_query.team_the} play next
+what time do {search_query.team} play next
+when do {search_query.team} play today
+where do {search_query.team} play
+where do the {search_query.team_the} play today
+when do the {search_query.team_the} play tomorrow
+when do {search_query.team} play next
+what time do the {search_query.team_the} play tomorrow
+who are {search_query.team} playing against
+who are the {search_query.team_the} playing
+who plays for {search_query.team}
+who do the {search_query.team_the} play next
+give me the {search_query.team_the} match result
+what's the {search_query.team} game score
+give me the {search_query.team} score
+what was the {search_query.team_the} game score
+give me the {search_query.team} result
+tell me the {search_query.team} score
+what's the {search_query.team} result
+tell me the {search_query.team_the} result
+tell me the {search_query.team_the} game score
+give me the {search_query.team} game score
+what was the {search_query.team} match result
+tell me the {search_query.team_the} match result
+how's the {search_query.team} game
+how's the {search_query.team} match
+who's winning the {search_query.team} game
+who's winning the {search_query.team} match
+what's the score of the {search_query.team} match
+what's the score of the {search_query.team_the} game
+(when is the next {search_query.team} match|next {search_query.team} game|{search_query.team} score|{search_query.team} result|is {search_query.team} playing today|who is the coach of {search_query.team}|how many titles does {search_query.team} have|who's the manager of {search_query.team})
+(when is the next {search_query.team} game|next {search_query.team} game|{search_query.team} score|{search_query.team} result|is {search_query.team} playing today|who is the coach of {search_query.team}|how many titles does {search_query.team} have|who's the manager of {search_query.team})
+how is {search_query.company} stock
+how are {search_query.company} doing on the stock market
+how is {search_query.company} doing on the stock market
+how are {search_query.company} stock
+how's {search_query.company} shares
+how are {search_query.company} shares
+how are {search_query.company} shares doing
+how is {search_query.company} stock doing
+how's {search_query.company} stock doing
+how's {search_query.company} shares doing
+how's {search_query.company} doing on the stock market
+how are {search_query.company} stock doing
+how is {search_query.company} shares
+how's {search_query.company} stock
+how is {search_query.company} shares doing
+what is {search_query.companyposs} share price
+what is {search_query.companyposs} stock price
+what's the {search_query.companyposs} stock price
+what's {search_query.companyposs} market value
+what's the {search_query.companyposs} market value
+what is the {search_query.companyposs} stock at
+what's {search_query.companyposs} stock at
+what is {search_query.companyposs} stock at
+what's {search_query.companyposs} stock price
+what is the {search_query.companyposs} share price
+what is the {search_query.companyposs} market value
+what's the {search_query.companyposs} stock at
+what is {search_query.companyposs} market value
+what's {search_query.companyposs} share price
+what's the stock price of {search_query.company}
+how much is a share of {search_query.company}
+who founded {search_query.company}
+how big is {search_query.company}
+who runs {search_query.company}
+who is the ceo of {search_query.company}
+what's the share price of {search_query.company}
+who owns {search_query.company}
+is {search_query.company} up today
+when was {search_query.company} founded
+what does {search_query.company} do
+where is {search_query.company} based
+latest news about the {search_query.newstopic}
+any news about the {search_query.newstopic}
+news on {search_query.newstopic}
+is there any news on the {search_query.newstopic}
+news on the {search_query.newstopic}
+give me the news about the {search_query.newstopic}
+what's happening with the {search_query.newstopic}
+give me the news about {search_query.newstopic}
+what's the news on {search_query.newstopic}
+what's new with the {search_query.newstopic}
+what's new with {search_query.newstopic}
+what's the latest on {search_query.newstopic}
+latest news about {search_query.newstopic}
+what's the news on the {search_query.newstopic}
+any news about {search_query.newstopic}
+what's going on with {search_query.newstopic}
+do you know the {search_query.superl}
+which is the {search_query.superl}
+what is the {search_query.superl}
+tell me the {search_query.superl}
+what's the {search_query.superl}
+who is the {search_query.superlwho}
+who was the {search_query.superlwho}
+who fought in the {search_query.history}
+who won the {search_query.history}
+what was the {search_query.history}
+tell me about the {search_query.history}
+what caused the {search_query.history}
+when was the {search_query.history}
+how did the {search_query.history} start
+why did the {search_query.history} happen
+when did the {search_query.history} end
+when did the {search_query.history} begin
+how long did the {search_query.history} last
+what year did the {search_query.history} end
+what year did the {search_query.history} start
+what year was the {search_query.history}
+what year did the {search_query.history} happen
+what's the difference between {search_query.pair}
+what's the difference between a {search_query.pair_a}
+difference between a {search_query.pair_a}
+what is the difference between a {search_query.pair_a}
+difference between {search_query.pair}
+tell me about {search_query.myth}
+what is the {search_query.myth_the}
+who is the {search_query.myth_the}
+who believes in {search_query.myth}
+is {search_query.myth} real
+does {search_query.myth} exist
+what's the story of {search_query.myth}
+how many calories are in a {search_query.food}
+how many carbs are in a {search_query.food}
+how many carbs does a {search_query.food} have
+how many calories does a {search_query.food} have
+how much sugar is in {search_query.foodn}
+how many calories are in {search_query.foodn}
+is there gluten in {search_query.foodn}
+is there lactose in {search_query.foodn}
+how much protein is in {search_query.foodn}
+how much caffeine is in {search_query.foodn}
+what's in {search_query.foodn}
+what is {search_query.foodn} made of
+who invented {search_query.foodn}
+where does {search_query.foodn} come from
+news please
+any news today
+give me the news
+today's news
+what's going on in the world
+the headlines please
+breaking news
+what's new in the world
+what are the headlines
+any news
+what's in the news
+news
+what's making headlines
+read the news
+play the news headlines
+today's headlines
+latest news
+what happened in the world today
+tell me the news
+what's the news
+how did wall street close
+how's the market
+are stocks down today
+stock market today
+is the market up
+how are stocks doing
+how did the markets do today
+how is the market doing
+how's the stock market
+who won the game last night
+today's results
+any football tonight
+sports news
+did we win
+what games are on today
+who won last night
+what matches are on tonight
+live scores
+football results
+baseball scores
+sports results
+who's playing today
+what's the score of the game
+who won yesterday
+who won the match
+what happened on this day
+who was born in {search_query.year}
+what was going on in {search_query.year}
+what major events happened in {search_query.year}
+what happened today in history
+what happened in {search_query.year}
+um who is {search_query.person}
+um what is {search_query.person}
+hey who is {search_query.person}
+hey who was {search_query.person}
+so I was just talking to a friend of mine and we were wondering who {search_query.person} is
+how do {search_query=alarm clocks} work
+how does an {search_query=alarm clock} work
+who invented the {search_query=alarm clock}
+what's the history of {search_query=alarm clocks}
+when was the {search_query=alarm clock} invented
+what is a {search_query=smoke alarm}
+how loud is a {search_query=fire alarm}
+what's the {search_query=loudest alarm clock in the world}
+what is a {search_query=snooze button} for
+what does {search_query=snooze} mean
+how does a {search_query=kitchen timer} work
+what is the {search_query=Pomodoro technique}
+how long is a {search_query=marathon}
+what's the {search_query=world record for the 100 meters}
+who holds the {search_query=marathon record}
+how fast was {search_query=Usain Bolt}
+who invented the {search_query=stopwatch}
+who invented the {search_query=clock}
+when was the {search_query=clock} invented
+what is a {search_query=time zone}
+how do {search_query=time zones} work
+when does {search_query=daylight saving time} start
+when do the {search_query=clocks} change
+what's the time difference between {search_query=New York and London}
+what time zone is {search_query=Chicago} in
+what is {search_query=UTC}
+what does {search_query=GMT} stand for
+what does {search_query=a.m.} mean
+what is {search_query=military time}
+what is the meaning of {search_query=time}
+how does {search_query=time travel} work
+is {search_query=time travel} possible
+what's a {search_query=leap second}
+how many days are in a {search_query=leap year}
+who invented the {search_query=telephone}
+who invented the {search_query=mobile phone}
+when was the {search_query=first phone call} made
+what does {search_query=SMS} stand for
+what does {search_query=cc} mean in an email
+what's the area code for {search_query=Chicago}
+what's the country code for {search_query=Spain}
+what is the {search_query=emergency number in Europe}
+what is the {search_query=emergency number in Australia}
+what do you call a group of {search_query=crows}
+what is a {search_query=call center}
+what does a {search_query=call center} do
+what's a {search_query=phone booth}
+who sings {search_query=Bohemian Rhapsody}
+who sang {search_query=Yesterday}
+who wrote {search_query=Imagine}
+who wrote {search_query=Hey Jude}
+who composed the {search_query=Four Seasons}
+who is the {search_query=king of pop}
+who is the {search_query=most streamed artist}
+who won the {search_query=Grammy for best album}
+who won the {search_query=Eurovision} last year
+when did the {search_query=Beatles} break up
+how many albums did {search_query=Queen} make
+how many songs has {search_query=Taylor Swift} written
+how many members are in {search_query=BTS}
+what's the {search_query=longest song ever}
+what's the {search_query=best-selling album of all time}
+what is {search_query=jazz}
+what's the difference between {search_query=jazz and blues}
+what is a {search_query=symphony}
+what does {search_query=allegro} mean
+what instrument is a {search_query=cello}
+how many strings does a {search_query=guitar} have
+what is the {search_query=loudest concert ever}
+how loud is a {search_query=rock concert}
+what's the {search_query=most popular podcast}
+what is the {search_query=most viewed video on YouTube}
+who won the {search_query=Oscar for best picture}
+who directed {search_query=Titanic}
+who plays {search_query=Batman}
+how does {search_query=GPS} work
+who invented {search_query=GPS}
+who invented the {search_query=map}
+what's the capital of {search_query=Australia}
+what's the capital of {search_query=Canada}
+what is the capital of {search_query=Peru}
+what's the {search_query=longest river in the world}
+what's the {search_query=tallest mountain in the world}
+what's the {search_query=biggest city in Brazil}
+what's the {search_query=largest country in the world}
+what's the {search_query=smallest country in the world}
+how tall is the {search_query=Eiffel Tower}
+how tall is {search_query=Mount Everest}
+how deep is the {search_query=Pacific Ocean}
+how big is {search_query=Texas}
+how many countries are in {search_query=Africa}
+how many people live in {search_query=Tokyo}
+how many people live in {search_query=Mexico City}
+what's the population of {search_query=Spain}
+what language do they speak in {search_query=Brazil}
+what currency do they use in {search_query=Japan}
+where did {search_query=pizza} come from
+where does {search_query=coffee} come from
+where do {search_query=penguins} live
+who built the {search_query=Great Wall of China}
+who built the {search_query=pyramids}
+when was the {search_query=Eiffel Tower} built
+when was the {search_query=Colosseum} built
+what's the history of {search_query=Rome}
+what's the history of {search_query=Madrid}
+what is the history of the {search_query=Roman empire}
+is {search_query=Atlantis} real
+what causes {search_query=traffic jams}
+how does {search_query=rain} form
+how do {search_query=clouds} form
+how are {search_query=hurricanes} named
+how is a {search_query=tornado} formed
+what causes {search_query=thunder}
+what causes {search_query=lightning}
+what causes {search_query=snow}
+what is a {search_query=monsoon}
+what is {search_query=El Niño}
+what is a {search_query=heat wave}
+what is the temperature of the {search_query=sun}
+what's the {search_query=hottest temperature ever recorded}
+what's the {search_query=coldest place on earth}
+what's the {search_query=rainiest city in the world}
+what's the {search_query=windiest place on earth}
+what's the average temperature in {search_query=Antarctica}
+who invented the {search_query=weather forecast}
+who invented the {search_query=thermometer}
+who invented the {search_query=umbrella}
+is {search_query=climate change} real
+what is {search_query=global warming}
+what's the {search_query=greenhouse effect}
+what's the rainy season in {search_query=India}
+what is a {search_query=rainbow}
+tell me about {search_query=hurricanes}
+tell me about {search_query=tornadoes}
+tell me about the {search_query=Ice Age}
+what's the {search_query=Cornell note-taking method}
+how does {search_query=memory} work
+what is {search_query=short-term memory}
+what is a {search_query=calendar year}
+what's the history of the {search_query=calendar}
+who invented the {search_query=calendar}
+who invented the {search_query=Gregorian calendar}
+what is a {search_query=fiscal year}
+how long does a {search_query=phone battery} last
+how does a {search_query=flashlight} work
+who invented the {search_query=flashlight}
+what's a {search_query=lumen}
+how bright is the {search_query=sun}
+how bright is a {search_query=full moon}
+what is {search_query=Bluetooth}
+how does {search_query=Bluetooth} work
+what is {search_query=Wi-Fi}
+what does {search_query=Wi-Fi} stand for
+how does {search_query=Wi-Fi} work
+what is {search_query=airplane mode}
+what is a {search_query=hotspot}
+what is {search_query=NFC}
+what is {search_query=dark mode}
+what is {search_query=do not disturb}
+what does {search_query=vibrate} mean
+how loud is a {search_query=jet engine}
+how loud is a {search_query=whisper}
+what's the price of {search_query=Bitcoin}
+how much is {search_query=Bitcoin} worth
+how much is {search_query=Bitcoin} today
+what's the stock price of {search_query=Apple}
+how is the {search_query=stock market} doing
+how's the {search_query=S&P 500} doing
+what's the price of {search_query=gold}
+what's the price of {search_query=oil}
+what does {search_query=bonjour} mean
+what does {search_query=carpe diem} mean
+what's the definition of {search_query=serendipity}
+what does {search_query=ubiquitous} mean
+what does {search_query=irony} mean
+what's the meaning of {search_query=love}
+what's the {search_query=longest word in English}
+what's the {search_query=most common word in English}
+what is {search_query=pi}
+what's the value of {search_query=pi}
+what's the 100th digit of {search_query=pi}
+is {search_query=seven} a prime number
+what's the {search_query=next prime number after 97}
+what's the {search_query=next number in the sequence two four eight}
+what's the {search_query=Fibonacci sequence}
+what is an {search_query=exponent}
+what's the {search_query=Pythagorean theorem}
+what's the {search_query=formula for the area of a circle}
+what's the {search_query=formula for the volume of a sphere}
+who invented the {search_query=calculator}
+who invented {search_query=algebra}
+who invented {search_query=zero}
+who discovered {search_query=America}
+who discovered {search_query=gravity}
+who discovered {search_query=penicillin}
+who invented the {search_query=light bulb}
+who invented the {search_query=internet}
+who invented the {search_query=airplane}
+who invented the {search_query=printing press}
+who invented the {search_query=wheel}
+who invented {search_query=pizza}
+who invented {search_query=chocolate}
+who painted the {search_query=Mona Lisa}
+who painted the {search_query=Sistine Chapel}
+who wrote {search_query=Hamlet}
+who wrote {search_query=Don Quixote}
+who wrote {search_query=Harry Potter}
+who wrote {search_query=War and Peace}
+who was the {search_query=first man on the moon}
+who was the {search_query=first president of the United States}
+who is the president of {search_query=France}
+who is the prime minister of the {search_query=UK}
+who is the president of {search_query=Mexico}
+who is the {search_query=richest person in the world}
+who is the {search_query=tallest man in the world}
+who is the {search_query=fastest man alive}
+who is the {search_query=oldest person in the world}
+who is {search_query=Taylor Swift}
+who is {search_query=Cristiano Ronaldo}
+who is {search_query=Elon Musk}
+who is {search_query=Albert Einstein}
+who was {search_query=Napoleon}
+who was {search_query=Cleopatra}
+who was {search_query=Julius Caesar}
+who won the {search_query=World Cup in 2018}
+who won the {search_query=World Cup in 2022}
+who won the {search_query=Super Bowl} last year
+who won the {search_query=Champions League}
+who won the {search_query=Nobel Prize in physics}
+who won the {search_query=election}
+who's winning the game
+what was the score of the {search_query=Real Madrid} game
+what's the score of the {search_query=Lakers} game
+what's the score
+who's playing tonight
+when is the next {search_query=Barcelona} match
+when is the next {search_query=World Cup}
+when is the next {search_query=Olympics}
+when is the {search_query=Super Bowl}
+what's the latest news
+what's the news today
+read me the headlines
+what happened today
+what's trending
+what's trending on Twitter
+what's happening in the world
+what is the top story today
+is there any news about the {search_query=election}
+what's going on in {search_query=Ukraine}
+how's the {search_query=economy}
+how many legs does a {search_query=spider} have
+how many planets are in the {search_query=solar system}
+how many bones are in the {search_query=human body}
+how many teeth do {search_query=adults} have
+how many hearts does an {search_query=octopus} have
+how many moons does {search_query=Jupiter} have
+how many countries are in the {search_query=world}
+how many states are in the {search_query=USA}
+how many players are on a {search_query=soccer team}
+how many rings are in the {search_query=Olympic flag}
+how many keys does a {search_query=piano} have
+how many letters are in the {search_query=alphabet}
+how old is the {search_query=universe}
+how old is the {search_query=earth}
+how old is the {search_query=moon}
+how old is {search_query=Madonna}
+how old is {search_query=Tom Hanks}
+how old is the {search_query=Queen}
+how tall is {search_query=Michael Jordan}
+how tall is the {search_query=Statue of Liberty}
+how tall is a {search_query=giraffe}
+how heavy is an {search_query=elephant}
+how fast does a {search_query=cheetah} run
+how fast does {search_query=light} travel
+how fast is the {search_query=speed of sound}
+how hot is the {search_query=sun}
+how hot is {search_query=lava}
+how cold is {search_query=space}
+how long do {search_query=elephants} live
+how long do {search_query=dogs} live
+how long is the {search_query=Great Wall}
+how long is the {search_query=Nile}
+how does a {search_query=plane} fly
+how do {search_query=birds} fly
+how do {search_query=magnets} work
+how does {search_query=electricity} work
+how does the {search_query=internet} work
+how do {search_query=vaccines} work
+how do {search_query=airplanes} stay in the air
+how do {search_query=fish} breathe
+how do {search_query=bees} make honey
+what causes {search_query=hiccups}
+what causes {search_query=earthquakes}
+what causes a {search_query=rainbow}
+what causes the {search_query=tides}
+what causes {search_query=inflation}
+what is {search_query=photosynthesis}
+what is {search_query=gravity}
+what is a {search_query=black hole}
+what is {search_query=DNA}
+what is an {search_query=atom}
+what is the speed of {search_query=light}
+what is the {search_query=periodic table}
+what is the boiling point of {search_query=water}
+what is the freezing point of {search_query=water}
+what is the {search_query=largest ocean}
+what is the {search_query=largest animal}
+what is the {search_query=smallest planet}
+what is the {search_query=closest star to the earth}
+what is the {search_query=biggest planet in the solar system}
+what is the {search_query=tallest building in the world}
+what is the {search_query=oldest city in the world}
+what is the {search_query=longest bridge in the world}
+what is {search_query=democracy}
+what is {search_query=capitalism}
+what is {search_query=communism}
+what is {search_query=blockchain}
+what is {search_query=Bitcoin}
+what is {search_query=machine learning}
+what is {search_query=artificial intelligence}
+what is the difference between a {search_query=virus and a bacterium}
+what is the difference between {search_query=weather and climate}
+what is the difference between a {search_query=crocodile and an alligator}
+what's the difference between a {search_query=frog and a toad}
+what's the difference between {search_query=baking soda and baking powder}
+what's the capital of {search_query=France}
+what's the {search_query=biggest desert in the world}
+what's the national animal of {search_query=Scotland}
+what's the national dish of {search_query=Spain}
+what's the national anthem of the {search_query=US}
+what year did {search_query=World War Two} end
+what year did the {search_query=Titanic} sink
+what year was {search_query=Google} founded
+what year did the {search_query=Berlin Wall} fall
+what happened in {search_query=1066}
+what happened to the {search_query=dinosaurs}
+what happened to the {search_query=Roman empire}
+when did the {search_query=Roman empire} fall
+when was {search_query=Google} founded
+when was the {search_query=first iPhone} released
+when was {search_query=Spotify} founded
+when is the next {search_query=solar eclipse}
+when is the next {search_query=full moon}
+when is the next {search_query=leap year}
+when is the next {search_query=bank holiday}
+is the {search_query=earth} flat
+is {search_query=Pluto} a planet
+is a {search_query=tomato} a fruit
+is a {search_query=whale} a fish
+is there life on {search_query=other planets}
+is there water on {search_query=Mars}
+are there {search_query=ghosts}
+are {search_query=dolphins} smart
+are {search_query=spiders} insects
+can {search_query=cats} see in the dark
+can {search_query=fish} sleep
+can {search_query=penguins} fly
+how do {search_query=read receipts} work
+how old is {search_query=Shakira}

@@ -1,4 +1,4 @@
-# location.el (ES): masculine places used after "el"; article written in the template. Domain B2
+# location.el (ES): masculine places used after "el"; article written in the template
 gimnasio
 aeropuerto
 parque

@@ -25,7 +25,6 @@ detén el cronometraje
 cronómetro parar
 cronómetro a cero
 vuelve a poner el cronómetro a cero
-reset del cronómetro
 resetea el crono
 para el crono
 detén el crono
@@ -40,15 +39,7 @@ pues para el cronómetro
 frena el cronómetro
 pará el cronómetro
 parame el cronómetro
-stop al cronómetro
-stop el cronómetro
-detén el stopwatch
-# code-switched (fix round 1)
-para el stopwatch
-stop el cronómetro por favor
-resetea el stopwatch
-pausa el stopwatch ya
-# it1: unas formas más de parar/pausar el cronómetro
+# unas formas más de parar/pausar el cronómetro
 ya terminé, para el cronómetro
 dale a parar en el cronómetro
 cronómetro, para

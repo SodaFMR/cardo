@@ -54,10 +54,3 @@ este responde que {message_body}
 pues contesta que {message_body}
 a ver contesta que {message_body}
 eh contéstale que {message_body}
-contéstale que {message_body} please
-# code-switched (fix round 1)
-contesta saying {message_body}
-contesta ese message con {message_body.short}
-responde con {message_body.short} please
-reply al mensaje con {message_body.short}
-contesta que {message_body} please

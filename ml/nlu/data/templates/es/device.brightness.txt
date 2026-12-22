@@ -188,9 +188,3 @@ este pon el brillo al {level}
 pues pon el brillo al {level}
 a ver pon el brillo al {level}
 venga pon el brillo al {level}
-# code-switched (fix round 1)
-pon el brightness al {level}
-sube el brightness
-baja el brightness un poco
-brightness al {level}
-pon el brillo al {level} please

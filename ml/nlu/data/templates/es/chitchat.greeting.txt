@@ -121,22 +121,7 @@ hey, hola
 ey
 oye, hola
 buen día, ¿cómo estás?
-hello
-hi
-good morning
-# code-switched
-hola, what's up
-buenas, how are you
-hey, ¿qué tal?
-hello, buenos días
-hi, hola
-# code-switched (fix round 1)
-hola, hello
-buenas, hey
-buenos días, good morning
-qué tal, how are you
-hey, buenas tardes
-# it1: saludos coloquiales y regionales (ey, epa, wenas, qué onda)
+# saludos coloquiales y regionales (ey, epa, wenas, qué onda)
 eyy
 epa, qué tal
 épale
@@ -201,7 +186,3 @@ qué tal todo por ahí
 saludos, Cardo
 buenas, Cardo, qué tal
 hola, buenas tardes, Cardo
-# it1: code-switch (saludo con palabra inglesa, mayoría española)
-hey, qué tal estás
-hello, cómo estás hoy
-hi, buenas tardes, qué tal

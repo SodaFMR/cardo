@@ -1,0 +1,83 @@
+# search_query.concept (EN)
+photosynthesis
+gravity
+evolution
+inflation
+democracy
+capitalism
+socialism
+communism
+feminism
+quantum physics
+relativity
+electricity
+magnetism
+radioactivity
+osmosis
+DNA
+cholesterol
+insulin
+dopamine
+serotonin
+diabetes
+asthma
+dementia
+anxiety
+depression
+autism
+malaria
+cancer
+migraine
+climate change
+global warming
+artificial intelligence
+machine learning
+blockchain
+bitcoin
+cryptocurrency
+cloud computing
+encryption
+5G
+nuclear energy
+solar energy
+hydrogen
+oxygen
+carbon dioxide
+helium
+gold
+plastic
+glass
+steel
+penicillin
+vaccination
+meditation
+yoga
+stoicism
+buddhism
+islam
+christianity
+judaism
+hinduism
+baroque music
+flamenco
+jazz
+impressionism
+cubism
+surrealism
+existentialism
+philosophy
+psychology
+thunder
+lightning
+fog
+hail
+acid rain
+erosion
+continental drift
+dark matter
+antimatter
+time dilation
+algebra
+calculus
+trigonometry
+GDP

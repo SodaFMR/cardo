@@ -65,17 +65,3 @@ usa la calculadora para {expression}
 suma esto {expression}
 cálculo {expression}
 cuánto es {expression} más o menos
-what's {expression} en total
-calculate {expression} porfa
-# code-switched (fix round 1)
-¿cuánto es {expression} please?
-calcula {expression} please
-dime cuánto es {expression} please
-calcula {expression} for me
-# it1: code-switch: operador inglés dentro de la expresión
-¿me dices cuánto es {expression.en_ops}?
-¿cuánto es {expression.en_ops}?
-¿cuánto son {expression.en_ops}?
-dime cuánto es {expression.en_ops}
-oye, ¿cuánto es {expression.en_ops}?
-calcúlame {expression.en_ops}

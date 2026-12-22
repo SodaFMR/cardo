@@ -1,4 +1,4 @@
-# unit_to.speed_b (EN): unit_to.speed values on side B of the speed split; the from/to sides of a template never share a unit. Assembler fix M2.
+# unit_to.speed_b (EN): unit_to.speed values on side B of the speed split; the from/to sides of a template never share a unit.
 mph
 miles per hour
 knots

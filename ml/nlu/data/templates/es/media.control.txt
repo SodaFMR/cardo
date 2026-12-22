@@ -162,6 +162,45 @@ vale dale a {media_action.pause}
 oye dale al {media_action.play}
 ¿puedes darle al {media_action.play}?
 dale a {media_action.pause} un momento
-# code-switched (fix round 1)
-{media_action.hold} la music
-dale al {media_action.play} please
+{media_action.seek} {duration.seek}
+{media_action.vuelve} {duration.seek} para atrás
+{media_action.vuelve} {duration.seek}
+{media_action.vuelve} {duration.seek} atrás
+{media_action.vuelve} {duration.seek} hacia atrás
+{media_action.saltar} {duration.seek} hacia delante
+{media_action.saltar} {duration.seek} para adelante
+{media_action.saltar} {duration.seek} adelante
+{media_action.seek} {duration.seek} por favor
+{media_action.seek} {duration.seek} de la canción
+{media_action.seek} {duration.seek} del pódcast
+quiero {media_action.seekinf} {duration.seek}
+puedes {media_action.seekinf} {duration.seek}
+podrías {media_action.seekinf} {duration.seek}
+{media_action.dirseek} {duration.seek}
+{media_action.seek} un poco el pódcast
+{media_action.seek} un poquito la canción
+{media_action.seek} un trozo
+{media_action.seek} un trozo el pódcast
+{media_action.seek} un poco
+{media_action.seek} un trozo la canción
+dale {duration.seek} para {media_action.dirseek}
+mueve {duration.seek} para {media_action.dirseek}
+tira {duration.seek} hacia {media_action.dirseek}
+tira {duration.seek} para {media_action.dirseek}
+tira {duration.seek} {media_action.dirseek}
+ve {duration.seek} {media_action.dirseek}
+mueve {duration.seek} {media_action.dirseek}
+ve {duration.seek} para {media_action.dirseek}
+{media_action.loop} el tema
+{media_action.loop} este tema
+{media_action.loop} la última canción
+{media_action.loop} la canción
+{media_action.loop} esta canción
+pon la canción {media_action.over}
+pon esta canción {media_action.over}
+ponla {media_action.over}
+empieza la canción {media_action.over}
+oye {media_action.seek} {duration.seek}
+eh {media_action.seek} {duration.seek}
+dale {media_action.dirseek}
+tira {media_action.dirseek}

@@ -1,4 +1,4 @@
-# info.date (EN); {datetime.infodate} = date-like spans (d1 variant of B1's datetime), {datetime.infoposs} = today's / tomorrow's
+# info.date (EN); {datetime.infodate} = date-like spans , {datetime.infoposs} = today's / tomorrow's
 what's the date
 what is the date
 what's the date today
@@ -63,9 +63,73 @@ what day's today
 what's the date for {datetime.infodate}
 which day will {datetime.infodate} be on
 what day do we have today
-# code-switched (fix round 1)
-what's the date hoy
-what day is it hoy
-what's the fecha
-what day is {datetime.infodate} este año
-what's the date {datetime} por favor
+how much time till {datetime.until}
+how many sleeps until {datetime.until}
+how many weeks until {datetime.until}
+how much time until {datetime.until}
+how many weeks before {datetime.until}
+how many days to {datetime.until}
+how many months till {datetime.until}
+how many nights until {datetime.until}
+how long until {datetime.until}
+how many nights before {datetime.until}
+how long till {datetime.until}
+how many months to {datetime.until}
+how many nights till {datetime.until}
+how many nights to {datetime.until}
+how many weeks till {datetime.until}
+how many days until {datetime.until}
+how many months before {datetime.until}
+how many months until {datetime.until}
+how many sleeps till {datetime.until}
+how many days till {datetime.until}
+how many days left before {datetime.until}
+how many days are there till {datetime.until}
+how many days do we have till {datetime.until}
+how many days do we have before {datetime.until}
+how many days do we have to {datetime.until}
+how many days are left before {datetime.until}
+how many days do we have until {datetime.until}
+how many days left till {datetime.until}
+how many days are there until {datetime.until}
+how many days left to {datetime.until}
+when is {datetime.holiday}
+when's {datetime.holiday}
+what day is {datetime.holiday}
+what date is {datetime.holiday}
+on what day is {datetime.holiday}
+what date is {datetime.holiday} this year
+on what day is {datetime.holiday} this year
+which day is {datetime.holiday}
+which day is {datetime.holiday} this year
+what day is {datetime.holiday} this year
+when does {datetime.holiday} fall
+what day does {datetime.holiday} fall
+when does {datetime.holiday} fall this year
+what day does {datetime.holiday} fall this year
+how long since {datetime.past}
+how long has it been since {datetime.past}
+how many days has it been since {datetime.past}
+how many days since {datetime.past}
+days until {datetime.until}
+time until {datetime.until}
+countdown to {datetime.until}
+days left until {datetime.until}
+days till {datetime.until}
+do you know how many days until {datetime.until}
+can you tell me how many days until {datetime.until}
+can you tell me how many days till {datetime.until}
+do you know how many days till {datetime.until}
+tell me how many days till {datetime.until}
+tell me how many days until {datetime.until}
+um how many days until {datetime.until}
+how far away is {datetime.holiday}
+how far off is {datetime.holiday}
+is it a leap year
+what month is it
+what year is it
+what week number is it
+what week is it
+what's the year
+what month are we in
+what week of the year is it

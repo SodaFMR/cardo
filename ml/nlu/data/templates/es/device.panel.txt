@@ -149,9 +149,3 @@ necesito {on_off.inf} {setting}
 tengo que {on_off.inf} {setting}
 me gustaría {on_off.inf} {setting}
 me gustaría {on_off.inf} el {setting.m}
-# code-switched (fix round 1)
-{on_off.verb} el {setting.m} please
-{on_off.verb} la {setting.f} now
-{on_off.verb} los {setting.pl} please
-el {setting.m} {on_off.part_m} please
-abre los settings de la {setting.f}

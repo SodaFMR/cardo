@@ -118,8 +118,3 @@ activa el timbre
 pon el timbre
 activa el tono de llamada
 quiero que suene el teléfono
-# code-switched (fix round 1)
-pon el phone a {ringer_mode.vib}
-modo {ringer_mode.noun} please
-{ringer_mode.verb} el phone
-vuelve al modo {ringer_mode.state} please

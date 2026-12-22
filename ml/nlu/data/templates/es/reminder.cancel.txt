@@ -1,4 +1,4 @@
-# reminder.cancel (ES) - domain B2. also covers borrar / eliminar / marcar como hecho
+# reminder.cancel (ES) also covers borrar / eliminar / marcar como hecho
 cancela el recordatorio de {task.inf}
 cancela mi recordatorio de {task.inf}
 cancela el recordatorio de {task.noun_nel}
@@ -82,18 +82,120 @@ cancela el recordatorio de {task.inf} por favor
 oye borra el recordatorio de {task.noun_nel}
 oye borra el recordatorio del {task.noun_del}
 este cancela el recordatorio para {datetime.bare}
-cancela el reminder de {task.inf}
-borra el reminder para {datetime.bare}
-# code-switched (fix round 1)
-borra el reminder de {task.noun}
-cancela el recordatorio for {datetime.bare}
-cancela el reminder {datetime}
-borra ese reminder
-quita el reminder de {task.inf} please
-# date ranges, self-corrections, regional (fix round 1)
+# date ranges, self-corrections, regional
 cancelá el recordatorio de {task.inf}
-# long preambles (fix round 1)
+# long preambles
 mira a ver, hoy ha sido uno de esos días y de verdad necesito que borra el recordatorio
 oye pues tengo una semana muy liada y siempre se me olvidan las cosas así que cancela el recordatorio de {task.inf} por favor
-pues nada, estaba hablando con una amiga y me dijo que te lo pidiera, así que borra el reminder de {task.noun}
 oye mira estaba pensando una cosa y la verdad es que necesito que cancela mi recordatorio
+quita {task.item} de la lista de la {list_name.la}
+borra {task.item} de la lista de la {list_name.la}
+saca {task.item} de la lista de la {list_name.la}
+elimina {task.item} de la lista de la {list_name.la}
+tacha {task.item} de la lista de la {list_name.la}
+elimina {task.item} de la lista del {list_name.del}
+quita {task.item} de la lista del {list_name.del}
+borra {task.item} de la lista del {list_name.del}
+saca {task.item} de la lista del {list_name.del}
+tacha {task.item} de la lista del {list_name.del}
+elimina {task.item} de mi lista de {list_name.de}
+quita {task.item} de la lista de {list_name.de}
+quita {task.item} de mi lista de {list_name.de}
+borra {task.item} de la lista de {list_name.de}
+tacha {task.item} de la lista de {list_name.de}
+saca {task.item} de la lista de {list_name.de}
+elimina {task.item} de la lista de {list_name.de}
+saca {task.item} de mi lista de {list_name.de}
+tacha {task.item} de mi lista de {list_name.de}
+borra {task.item} de mi lista de {list_name.de}
+quita {task.item} de la lista
+elimina {task.item} de la lista
+elimina {task.item} de mi lista
+borra {task.item} de mi lista
+saca {task.item} de la lista
+tacha {task.item} de la lista
+borra {task.item} de la lista
+saca {task.item} de mi lista
+tacha {task.item} de mi lista
+quita {task.item} de mi lista
+he comprado {task.itembare}
+ya he comprado los {task.b_mp}
+he comprado las {task.b_fp}
+ya he cogido la {task.b_f}
+ya he cogido los {task.b_mp}
+ya compré {task.itembare}
+ya tengo el {task.b_m}
+ya he comprado {task.itembare}
+ya tenemos el {task.b_m}
+he comprado los {task.b_mp}
+ya tenemos la {task.b_f}
+ya compré el {task.b_m}
+ya compré la {task.b_f}
+he comprado la {task.b_f}
+he comprado los {task.b_mp}, táchalo
+ya he comprado las {task.b_fp}, quítalo de la lista
+ya tenemos los {task.b_mp}, bórralo
+ya tengo las {task.b_fp}, bórralo
+ya he comprado las {task.b_fp}, quítalo
+ya he comprado los {task.b_mp}, táchalo
+ya tenemos las {task.b_fp}, táchalo de la lista de la {list_name.compra}
+ya he comprado los {task.b_mp}, quítalo de la lista
+reinicia la lista de la {list_name.la}
+limpia toda la lista de la {list_name.la}
+elimina la lista de la {list_name.la}
+limpia la lista de la {list_name.la}
+vacía la lista de la {list_name.la}
+borra la lista de la {list_name.la}
+elimina toda la lista de la {list_name.la}
+vacía toda la lista de la {list_name.la}
+borra toda la lista de la {list_name.la}
+reinicia toda la lista de la {list_name.la}
+elimina la lista de {list_name.de}
+borra la lista de {list_name.de}
+vacía mi lista de {list_name.de}
+limpia la lista de {list_name.de}
+elimina mi lista de {list_name.de}
+vacía la lista de {list_name.de}
+borra la lista del {list_name.del}
+vacía la lista del {list_name.del}
+borra la lista
+elimina la lista
+limpia la lista del {list_name.del}
+elimina la lista del {list_name.del}
+quita todo de la lista de la {list_name.compra}
+borra todo lo de la lista de la {list_name.compra}
+quita todo lo de la lista de la {list_name.compra}
+borra todo de la lista de la {list_name.compra}
+tacha los {task.b_mp} como hecho
+tacha los {task.b_mp} como comprado
+pon la {task.b_f} como comprado
+tacha el {task.b_m} como comprado
+tacha la {task.b_f} como hecho
+pon el {task.b_m} como comprado
+marca los {task.b_mp} como hecho
+tacha los {task.b_mp} como completado
+pon la tarea de {task.inf} como completada
+marca la tarea de {task.inf} como completada
+marca la tarea de {task.inf} como hecha
+marca la tarea de {task.inf} como terminada
+pon la tarea de {task.inf} como hecha
+pon la tarea de {task.inf} como terminada
+ya no necesitamos {task.itembare}, quítalo de la lista
+ya no necesito el {task.b_m}, quítalo de la lista
+ya no necesitamos las {task.b_fp}, táchalo
+ya no necesitamos los {task.b_mp}, táchalo
+ya no necesito {task.itembare}, quítalo de la lista
+ya no hace falta el {task.b_m}, quítalo de la lista
+he acabado {task.chore}, táchalo
+ya he hecho {task.chore}, márcalo como hecho
+he acabado {task.chore}, márcalo como hecho
+ya he hecho {task.chore}, quítalo de la lista
+ya he terminado {task.chore}, táchalo
+puedes borrar {task.item} de la lista de la {list_name.compra}
+puedes quitar {task.item} de la lista de la {list_name.compra}
+quiero tachar {task.item} de la lista de la {list_name.compra}
+podrías borrar {task.item} de la lista de la {list_name.compra}
+quiero quitar {task.item} de la lista de la {list_name.compra}
+podrías quitar {task.item} de la lista de la {list_name.compra}
+oye quita {task.item} de la lista
+eh tacha {task.item} de la lista de la {list_name.compra}

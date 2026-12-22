@@ -53,13 +53,7 @@ start the chronometer
 start a chronometer
 start counting up on the stopwatch
 time me with the stopwatch
-# code-switched (fix round 1)
-start the cronómetro
-start the stopwatch ahora
-begin the cronómetro please
-oye start the stopwatch
-start un stopwatch
-# it1: start/resume stopwatch in many frames
+# start/resume stopwatch in many frames
 start the stopwatch for me
 start a stopwatch for me
 start up the stopwatch
@@ -108,6 +102,3 @@ start timing please
 start timing from now
 begin timing now
 start timing right now
-# it1: code-switch (Spanish verb, English majority)
-arranca the stopwatch now
-inicia the stopwatch please

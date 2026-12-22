@@ -126,18 +126,9 @@ cállate ya
 cállate, por favor
 chitón
 chist
-# code-switched
-cancel
-never mind
-forget it
-olvídalo, never mind
-déjalo, forget it
-cancela, please
-# code-switched (fix round 1)
-cancela eso please
-# date ranges, self-corrections, regional (fix round 1)
+# date ranges, self-corrections, regional
 olvidate
-# it1: parar/callar/cancelar coloquial (párale, calla, frena)
+# parar/callar/cancelar coloquial (párale, calla, frena)
 párale
 pará
 pará ya
@@ -171,7 +162,25 @@ suficiente, gracias
 olvida todo
 cancela todo eso
 no, para
-# it1: code-switch (cortesía/palabra inglesa, mayoría española)
-cancela todo, please
-olvídalo, no pasa nada, ok
-déjalo ya, sorry
+vuelve a dejarlo como antes
+deshaz la última acción
+por favor deshazlo
+déjalo como estaba
+revierte el cambio
+deshaz lo último que has hecho
+puedes deshacer eso
+espera, deshaz eso
+uy, deshazlo
+deshazlo
+deshaz lo que has hecho
+revierte eso
+deshaz lo anterior
+deshaz
+deshacer
+no era eso, deshazlo
+deshaz eso
+vuelve atrás lo que has hecho
+deshaz los cambios
+ponlo como estaba
+deshaz el cambio
+puedes deshacerlo

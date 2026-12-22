@@ -86,17 +86,7 @@ could you tell me what you can do
 what are the things you can do
 usage
 instructions
-# code-switched
-ayuda
-help me, ayúdame
-what can you hacer
-qué can you do
-necesito help
-# code-switched (fix round 1)
-help me por favor
-ayuda me
-what can you do por mí
-# it1: help/capability requests in more frames
+# help/capability requests in more frames
 help me out
 help me out please
 help needed

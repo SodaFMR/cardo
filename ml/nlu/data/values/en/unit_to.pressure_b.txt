@@ -1,4 +1,4 @@
-# unit_to.pressure_b (EN): unit_to.pressure values on side B of the pressure split; the from/to sides of a template never share a unit. Assembler fix M2.
+# unit_to.pressure_b (EN): unit_to.pressure values on side B of the pressure split; the from/to sides of a template never share a unit.
 bar
 kilopascals
 millibars

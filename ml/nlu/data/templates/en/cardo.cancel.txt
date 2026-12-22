@@ -95,19 +95,7 @@ no need, forget it
 it doesn't matter
 doesn't matter, forget it
 skip it
-# code-switched
-olvídalo
-never mind, olvídalo
-cancela that
-forget it, déjalo
-cancel, por favor
-déjalo, never mind
-# code-switched (fix round 1)
-cancel eso
-never mind déjalo
-forget it olvídalo
-nada never mind
-# it1: more cancel/abort/stop-talking variants
+# more cancel/abort/stop-talking variants
 abort mission
 abort abort
 abort the request
@@ -145,3 +133,24 @@ forget I said anything
 forget what I said
 cancel the whole thing
 cancel all of it
+revert that
+I didn't mean that, undo it
+undo the last thing
+go back on that
+put it back how it was
+undo the last command
+undo what you did
+can you undo that
+undo that please
+oops, undo that
+please undo that
+undo please
+take that back
+no, undo that
+reverse that
+undo what you just did
+undo it
+undo the last action
+undo
+wait, undo that
+undo this

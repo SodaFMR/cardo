@@ -1,4 +1,4 @@
-# quantity.fused_length_b (ES): quantity.fused_length values on side B of the length split; the from/to sides of a template never share a unit. Assembler fix M2.
+# quantity.fused_length_b (ES): quantity.fused_length values on side B of the length split; the from/to sides of a template never share a unit.
 3mi
 6ft
 26mi

@@ -1,7 +1,8 @@
 """Labelled training-data generator: templates + slot values + ASR-style noise.
 
-``generate(lang, n_per_intent, seed)`` returns exactly ``n_per_intent`` examples per intent (the
-out_of_scope bank is ~30x bigger than the others, so the intent is chosen first, then a template uniformly).
+``generate(lang, n_per_intent, seed)`` returns exactly ``n_per_intent`` examples per intent, twice as many for
+the open-ended ones (``OPEN_INTENTS``). The banks differ a lot in size, so the intent is chosen first, then a
+template: uniformly, except that a line that is nothing but a placeholder counts once per few values.
 Values are drawn uniformly from the value file's lines, repeats included: writers repeat lines as sampling
 weights, so value files are never deduplicated.
 
@@ -23,6 +24,7 @@ import re
 import statistics
 from collections import Counter
 from collections.abc import Collection
+from itertools import accumulate
 from pathlib import Path
 
 from cardo_nlu.example import Example
@@ -40,10 +42,12 @@ from cardo_nlu.noise import (
     tokens_to_example_parts,
 )
 from cardo_nlu.normalize import normalize
-from cardo_nlu.templates import LANGS, load_templates, load_values, slot_type, split_template
+from cardo_nlu.templates import LANGS, literal_value, load_templates, load_values, slot_type, split_template
 
 DEV_FRACTION = 0.05
 DEDUPE_RETRIES = 20  # redraws of a repeated fill within an intent before accepting the repeat
+OPEN_INTENTS = {"knowledge.query": 2, "web.search": 2, "out_of_scope": 2}  # any topic, so more examples
+VALUES_PER_BARE_LINE = 4  # "{search_query.how}": the values are whole sentences, so they weigh like lines
 HELDOUT_RETRIES = 200  # attempts to avoid a held-out text; running out is an error, never a silent leak
 
 _TOKEN = re.compile(r"\S+")
@@ -68,7 +72,8 @@ def fill_template(
             text_parts.append(part)
             owners.extend([None] * len(part))
             continue
-        pool = values[part]
+        fixed = literal_value(part)
+        pool = values[part] if fixed is None else [fixed]
         value = rng.choice(pool)
         stype = slot_type(part)
         if extend and not extended and stype in EXTENDABLE_SLOTS:
@@ -91,6 +96,18 @@ def fill_template(
     if {t.span for t in tokens if t.span is not None} != set(span_types):
         return None
     return tokens, span_types
+
+
+def template_weights(bank: list[str], values: dict[str, list[str]]) -> list[float]:
+    """Sampling weight of every template line (see ``VALUES_PER_BARE_LINE``)."""
+
+    def weight(template: str) -> float:
+        parts = split_template(template)
+        if len(parts) != 3 or parts[0] or parts[2] or literal_value(parts[1]) is not None:
+            return 1.0
+        return max(1.0, len(set(values[parts[1]])) / VALUES_PER_BARE_LINE)
+
+    return [weight(t) for t in bank]
 
 
 def draw_fill(
@@ -162,11 +179,12 @@ def generate_detailed(
     out: list[tuple[Example, frozenset[str]]] = []
     for intent in sorted(templates):
         bank = templates[intent]
+        cum_weights = list(accumulate(template_weights(bank, values)))
         seen_fills: set[str] = set()
-        for _ in range(n_per_intent):
+        for _ in range(n_per_intent * OPEN_INTENTS.get(intent, 1)):
             repeats = 0
             for _attempt in range(HELDOUT_RETRIES):
-                fill = draw_fill(rng.choice(bank), values, lang, rng, rates)
+                fill = draw_fill(rng.choices(bank, cum_weights=cum_weights)[0], values, lang, rng, rates)
                 if fill is None:
                     continue
                 fill_key = " ".join(t.surface for t in fill[0])
@@ -195,7 +213,7 @@ def generate(
     rates: NoiseRates | None = None,
     heldout: Collection[str] | None = None,
 ) -> list[Example]:
-    """``n_per_intent`` labelled examples for every intent that has a template bank in ``lang``."""
+    """``n_per_intent`` labelled examples (more for ``OPEN_INTENTS``) for every intent that has a template bank in ``lang``."""
     detailed = generate_detailed(lang, n_per_intent, seed, data_root=data_root, rates=rates, heldout=heldout)
     return [ex for ex, _ in detailed]
 

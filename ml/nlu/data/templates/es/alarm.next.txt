@@ -45,13 +45,7 @@ hay alguna alarma programada
 hay alguna alarma activa
 hay una alarma para mañana
 ¿sonará mañana la alarma?
-# code-switched (fix round 1)
-cuándo es mi next alarm
-tengo una alarm puesta
-a qué hora suena la alarm
-what time suena mi alarma
-hay alguna alarma set
-# it1: preguntas de alarma que mencionan una hora (sin slots)
+# preguntas de alarma que mencionan una hora (sin slots)
 ¿está puesta la alarma de las 7?
 ¿tengo alarma a las seis y media?
 ¿tengo una alarma a las 8 mañana?

@@ -1,4 +1,4 @@
-# unit_to.data_b (EN): unit_to.data values on side B of the data split; the from/to sides of a template never share a unit. Assembler fix M2.
+# unit_to.data_b (EN): unit_to.data values on side B of the data split; the from/to sides of a template never share a unit.
 kilobytes
 gigabytes
 bits
