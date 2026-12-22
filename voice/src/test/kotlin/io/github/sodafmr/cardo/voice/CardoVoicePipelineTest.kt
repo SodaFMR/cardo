@@ -107,6 +107,7 @@ class CardoVoicePipelineTest {
             override fun close() = Unit
         }
         override val wakeText = WakeText(language)
+        override var lead = FloatArray(0)
     }
 
     private class Run(scope: TestScope, val script: Script) {
@@ -143,6 +144,21 @@ class CardoVoicePipelineTest {
         runCurrent()
         assertEquals("set a timer", (said.results.last() as VoiceEvent.Transcribed).text)
         assertEquals(listOf(VoiceEvent.WakeDetected, VoiceEvent.NoSpeech), silent.results)
+    }
+
+    @Test
+    fun `a sentence with nothing before it starts after some quiet`() = runTest {
+        val asked = Run(this, Script(TIMER to 1.0, 0f to 1.0))
+        val woken = Run(this, Script(0f to 2.0, PHRASE to 0.8, HIT to 0.02, 0f to 2.0, TIMER to 1.0, 0f to 1.0))
+        for (run in listOf(asked, woken)) {
+            run.engines.lead = FloatArray(8000)
+            run.pipeline.start(run.script)
+        }
+        asked.pipeline.captureNow()
+        runCurrent()
+        assertEquals(listOf(8000), asked.engines.seeds)
+        assertEquals("the phrase has the room before it", CardoVoicePipeline.PRE_ROLL, woken.engines.seeds.first())
+        assertEquals("the command after a pause does not", 8000, woken.engines.seeds.last())
     }
 
     @Test

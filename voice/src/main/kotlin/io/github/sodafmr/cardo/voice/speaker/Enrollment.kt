@@ -88,7 +88,7 @@ class Enrollment(
         val block = FloatArray(SAMPLE_RATE / 50)
         engines.endpoint.reset()
         engines.wake.reset()
-        val words = engines.recognizer.open()
+        val words = engines.sentence()
         var size = 0
         var start = -1
         var end = 0
