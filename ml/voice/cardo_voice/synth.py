@@ -160,7 +160,7 @@ def build_voices(root: Path | None = None) -> dict[str, Voice]:
         elif name == SUPERTONIC:
             voices["supertonic/v3"] = Voice("supertonic/v3", "supertonic", name, ("en", "es"), tuple(range(10)),
                                             license=e["license"])
-        elif name.startswith("kokoro"):
+        elif name == "kokoro-multi-lang-v1_0":
             for lang, table in (("en", KOKORO_EN), ("es", KOKORO_ES)):
                 for vn, sid in table.items():
                     vid = f"kokoro/{vn}"

@@ -78,7 +78,7 @@ def download(url: str, dest: Path, algo: str, expected: str | None) -> Path:
     if dest.exists() and (expected is None or _digest(dest, algo) == expected):
         return dest
     part = dest.with_name(dest.name + ".part")
-    req = urllib.request.Request(url, headers={"User-Agent": "cardo-voice-bench"})
+    req = urllib.request.Request(url, headers={"User-Agent": "python"})
     with urllib.request.urlopen(req) as r, open(part, "wb") as out:
         shutil.copyfileobj(r, out, 1 << 20)
     got = _digest(part, algo)

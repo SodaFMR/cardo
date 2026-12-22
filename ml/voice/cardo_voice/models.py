@@ -36,7 +36,7 @@ def sha256_of(path: Path) -> str:
 
 
 def _download(url: str, dest: Path) -> None:
-    req = urllib.request.Request(url, headers={"User-Agent": "cardo-voice-bench"})
+    req = urllib.request.Request(url, headers={"User-Agent": "python"})
     with urllib.request.urlopen(req) as resp, open(dest, "wb") as out:
         shutil.copyfileobj(resp, out, _CHUNK)
 
