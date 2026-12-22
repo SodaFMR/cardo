@@ -6,7 +6,7 @@ import java.util.Locale
 /**
  * Canonical text form used by every parser and matcher in `:brain`.
  *
- * The ML track (P3) mirrors these rules exactly in Python, so keep them literal. Steps, in order:
+ * The model training code mirrors these rules exactly in Python, so keep them literal. Steps, in order:
  *  1. Rule 2 first (in code): `’` (U+2019), `‘` (U+2018) and `´` (U+00B4) become `'`. This runs
  *     before NFKC on purpose: NFKC rewrites `´` to space + U+0301, so afterwards it could no longer
  *     be recognised. `’` and `‘` are NFKC-stable, so for them the order is unobservable.

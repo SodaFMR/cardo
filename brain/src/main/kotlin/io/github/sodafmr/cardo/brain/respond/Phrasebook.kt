@@ -32,7 +32,10 @@ object Phrasebook {
     }
 
     /** All `key.1`, `key.2`, ... variants, in order. */
-    fun variants(key: String, lang: Lang): List<String> = generateSequence(1) { it + 1 }.map { find("$key.$it", lang) }.takeWhile { it != null }.filterNotNull().toList()
+    fun variants(key: String, lang: Lang): List<String> = variantKeys(key, lang).map { get(it, lang) }
+
+    /** The keys of [variants]. */
+    fun variantKeys(key: String, lang: Lang): List<String> = generateSequence(1) { it + 1 }.map { "$key.$it" }.takeWhile { it in table(lang) }.toList()
 
     init {
         // ---- quoting, lists and speech words -----------------------------------------------------------------------
@@ -207,7 +210,7 @@ object Phrasebook {
         p("ask.messaging_app", "Which app: SMS, WhatsApp or Telegram?", "¿Por qué aplicación: SMS, WhatsApp o Telegram?")
         p("ask.email_subject", "What's the subject?", "¿Cuál es el asunto?")
         p("ask.datetime", "What time?", "¿A qué hora?")
-        p("ask.datetime.reminder.create", "When?", "¿Cuándo?")
+        p("ask.datetime.reminder.create", "At what time?", "¿A qué hora?")
         p("ask.datetime.calendar.create", "When?", "¿Cuándo?")
         p("ask.duration", "For how long?", "¿Cuánto tiempo?")
         p("ask.duration.timer.set", "How long should the timer be?", "¿De cuánto tiempo lo pongo?")
@@ -298,6 +301,9 @@ object Phrasebook {
         p("notheard.2", "I still can't make that out. You can type it instead.", "Sigo sin entenderte. Si quieres, escríbelo.")
         p("help", "I can set timers and alarms, call and message people, check your calendar and answer quick questions, all offline. Try “call Ana”, “set a timer for 10 minutes”, “what's on my calendar tomorrow” or “what's 15% of 80”.", "Puedo poner temporizadores y alarmas, llamar y escribir a tus contactos, mirar tu agenda y resolver dudas rápidas, todo sin conexión. Prueba con «llama a Ana», «pon un temporizador de 10 minutos», «qué tengo mañana en la agenda» o «cuánto es el 15% de 80».")
         p("cancelled", "Okay.", "Vale.")
+        p("undo.none", "There's nothing to undo.", "No hay nada que deshacer.")
+        p("joke.1", "x", "x")
+        p("joke.2", "y", "y")
         p("listening", "Yes?", "¿Sí?")
         p("canned.greeting.1", "Hi! What can I do for you?", "¡Hola! ¿En qué puedo ayudarte?")
         p("canned.greeting.2", "Hello! I'm listening.", "¡Hola! Te escucho.")

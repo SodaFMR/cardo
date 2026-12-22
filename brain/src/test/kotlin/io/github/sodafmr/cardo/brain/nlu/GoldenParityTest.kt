@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Assumptions.assumeTrue
 import org.junit.jupiter.api.Test
 
 /**
- * Parity between this runtime and the Python training side, on the artifacts P3 produces in `models/nlu/`
+ * Parity between this runtime and the Python training side, on the artifacts the training produces in `models/nlu/`
  * (found through the `cardo.models.nlu.dir` system property set in `brain/build.gradle.kts`, else
  * `../models/nlu`). Each test skips itself (`assumeTrue`) while its files are absent; P7 makes them present,
  * which makes the tests mandatory there. The golden formats are not fixed by P3 yet; this test reads:

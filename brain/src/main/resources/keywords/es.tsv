@@ -95,6 +95,7 @@ alarm.control	alarma (?:fuera|apagada)
 @amove	(?:cambia|cambiar|cambiame|mueve|mover|mueveme|pasa|pasar|pasame|retrasa|retrasar|adelanta|adelantar)
 alarm.control	{@amove}(?: la| mi) alarma(?: (?<datetime>{@which}))? (?:a|al|para|hasta) (?<newdatetime>.+)
 alarm.control	{@amove}(?: la| mi) alarma (?:de |del )?(?:la |el )?(?<label>.+?) (?:a|al|para|hasta) (?<newdatetime>.+)
+alarm.control	{@amove}(?: la| mi) alarma(?: (?<datetime>{@which}))?
 alarm.control	(?:pospon|posponer|posponla|aplaza|aplazala)(?:(?: la)? alarma)?(?: (?:\d+|{@nw}) minutos)?|(?:dame |dejame )?(?:unos |{@nw} |\d+ )?minutos mas|(?:dejame )?(?:\d+|{@nw}) minutitos mas|dejame dormir(?: un (?:poco|rato|ratito))?(?: mas)?
 alarm.show	(?:(?:muestra|muestrame|ensename|ver|lista|listame|dime|revisa|mira|lee|leeme) )?(?:(?:mis|las|todas las|todas mis) )?alarmas(?: puestas| activas| programadas)?
 alarm.show	que alarmas (?:tengo|hay)(?: puestas| activas)?|tengo (?:alguna alarma|alarmas)(?: puestas| activas)?
@@ -110,6 +111,7 @@ alarm.set	(?:quiero|necesito) (?:una alarma|despertarme)(?: (?<datetime>.+))?
 timer.control	{@tverb}(?: todos)?(?: el| la| los| mi| mis| ese| este)? {@tname}(?: de (?<duration>{@size}))?
 timer.control	{@tverb}(?: el| la| mi)? {@tname} (?:de|del|para|llamado)(?: la| el| los| las)? (?<label>.+)
 timer.control	(?:anade|anadele|agrega|suma|sumale|pon|ponle|dale) (?:otros |otro |otra |otras )?(?<duration>{@span})(?: mas)? (?:al|a la|a el|a mi|en el) {@tname}(?: (?:de|del|para)(?: la| el| los| las)? (?<label>.+))?
+timer.control	(?:anade|agrega|suma|dale)(?: mas)? tiempo (?:al|a la|a el|a mi) {@tname}(?: (?:de|del|para)(?: la| el| los| las)? (?<label>.+))?
 timer.control	(?:alarga|amplia)(?: el| la| mi)? {@tname}(?: (?:de|del|para)(?: la| el| los| las)? (?<label>.+?))? (?<duration>{@span})(?: mas)?
 timer.control	(?:cambia|cambiar|ajusta|deja)(?: el| la| mi)? {@tname}(?: (?:de|del|para)(?: la| el| los| las)? (?<label>.+?))? (?:a|en) (?<duration>{@span})
 timer.show	cuanto (?:tiempo )?(?:le )?(?:queda|falta) (?:al|del|en el|para el) {@tname} (?:de (?<duration>{@size})|(?:de|del|para)(?: la| el| los| las)? (?<label>.+))
@@ -169,6 +171,8 @@ calendar.control	{@evmove}(?: la| el| mi| esa| ese)? {@evnoun}(?: (?<datetime>{@
 calendar.control	{@evmove}(?: la| mi) cita (?:del|con el|con la|en el|en la|de la) (?<eventtitle>(?!las? {@hour}).+?)(?: (?<datetime>{@which}))? (?:a|al|para|hasta) (?<newdatetime>.+)
 calendar.control	{@evmove}(?: la| el| mi| esa| ese)? (?<eventtitle>{@evwith})(?: (?<datetime>{@which}))? (?:a|al|para|hasta) (?<newdatetime>.+)
 contact.query	cuando (?:es el (?:cumple|cumpleanos)|cumple anos)(?: de(?:l| la| el)?)? (?<contact>.+)
+calendar.control	{@evmove}(?: la| el| mi| esa| ese)? {@evnoun}(?: (?<datetime>{@which}))?
+calendar.control	{@evmove}(?: la| mi) cita (?:del|con el|con la|en el|en la|de la) (?<eventtitle>.+?)(?: (?<datetime>{@which}))?
 calendar.query	(?:cuando|a que hora) (?:es|tengo)(?: la| mi)? cita (?:del|con el|con la|en el|en la) (?<eventtitle>.+?)(?: (?<datetime>{@when}))?
 calendar.query	(?:cuando|a que hora) (?:es|tengo)(?: la| el| mi)? (?!proxima\b|proximo\b|siguiente\b)(?<eventtitle>{@evwith})(?: (?<datetime>{@when}))?
 calendar.query	(?:cuando|a que hora) (?:es|tengo)(?: la| el| mi)? (?<eventtitle>dentista|medico|cena|comida|clase|vuelo|tren|entrevista|examen|reunion|cita)(?: (?<datetime>{@when}))?

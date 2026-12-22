@@ -94,6 +94,7 @@ alarm.control	(?:turn|switch)(?: the| my) (?<label>.+?) alarm (?:on|off)
 alarm.control	{@amove}(?: the| my)? alarm from (?<datetime>\S+(?: (?:am|pm|o'clock))?) to (?<newdatetime>.+)
 alarm.control	{@amove}(?: the| my)?(?: (?<datetime>{@which}))? alarm(?: (?<datetime2>{@which}))?(?: back| forward)? (?:to|for|until|till) (?<newdatetime>.+)
 alarm.control	{@amove}(?: the| my) (?<label>.+?) alarm(?: back| forward)? (?:to|for|until|till) (?<newdatetime>.+)
+alarm.control	{@amove}(?: the| my)?(?: (?<datetime>{@which}))? alarm(?: (?<datetime2>{@which}))?
 alarm.control	snooze(?: it| that| for .+)?|(?:(?:give|let) me )?(?:just )?(?:a few|a couple|{@nw}|\d+) more minutes|let me sleep(?: in)?(?: a (?:bit|little)(?: longer| more)?| more| longer)?
 alarm.show	(?:show|list|see|check|open|view|display)(?: me)?(?: all)?(?: my| the| all my)? alarms|what alarms (?:do i have|are set|have i set)|(?:what are )?my alarms|which alarms are (?:on|set)|do i have any alarms(?: set)?|alarms
 alarm.set	(?:set|create|make|add|put|schedule)(?: me)?(?: an?| the| my)?(?: new)? alarm(?: clock)?(?: (?!volume\b|sound\b|tone\b)(?<datetime>.+?))?(?: (?:called|named|labeled|labelled) (?<label>.+))?
@@ -111,6 +112,7 @@ timer.control	{@tverb}(?: the| my) (?<label>.+?) timer
 timer.control	(?:add|put) (?:another )?(?<duration>{@span})(?: more)? (?:to|on|onto|in)(?: the| my)?(?: (?<label>.+?))? timer
 timer.control	(?:give|add) (?:me )?(?<duration>{@span}) more on(?: the| my)?(?: (?<label>.+?))? timer
 timer.control	extend(?: the| my)?(?: (?<label>.+?))? timer (?:by|for) (?<duration>{@span})
+timer.control	(?:add|put)(?: some)?(?: more)? time (?:to|on)(?: the| my)?(?: (?<label>.+?))? timer
 timer.control	(?:change|reset|adjust)(?: the| my)?(?: (?<label>.+?))? timer to (?<duration>.+)
 timer.show	how (?:much time|much longer|long|many minutes) (?:is |are |do i have )?(?:left )?(?:left |remaining |is )?(?:on|for)(?: the| my)? (?:(?<duration>{@size})|(?!(?:the|my)\b)(?<label>.+?)) timer
 timer.show	(?:how's|hows|how is|check|show me)(?: the| my) (?:(?<duration>{@size})|(?<label>.+?)) timer(?: doing| going)?
@@ -169,6 +171,8 @@ calendar.control	{@evmove}(?: the| my| that)? (?<eventtitle>{@evwith})(?: (?<dat
 calendar.control	{@evmove}(?: the| my| that)? (?<datetime>{@which}) {@evnoun}(?: back| forward)? (?:to|until|till|for) (?<newdatetime>.+)
 calendar.control	{@evmove}(?: the| my| that)? {@evnoun}(?: (?<datetime>{@which}))?(?: back| forward)? (?:to|until|till|for) (?<newdatetime>.+)
 calendar.control	{@evmove}(?: the| my)?(?: (?<datetime>{@which}))? (?<eventtitle>.+?) {@evnoun}(?: (?<datetime2>{@which}))?(?: back| forward)? (?:to|until|till|for) (?<newdatetime>.+)
+calendar.control	{@evmove}(?: the| my| that)? {@evnoun}(?: (?<datetime>{@which}))?
+calendar.control	{@evmove}(?: the| my)?(?: (?<datetime>{@which}))? (?<eventtitle>.+?) {@evnoun}(?: (?<datetime2>{@which}))?
 calendar.query	(?:when's|whens|when is|what time is|what time's) (?:my |the )?(?!next\b)(?:(?<eventtitle>{@evwith})|(?<eventtitle2>.+?) {@evnoun})(?: (?<datetime>{@when}))?
 calendar.query	(?:when's|whens|when is|what time is|what time's) my (?!next\b)(?<eventtitle>lunch|dinner|breakfast|class|flight|train|interview|exam)(?: (?<datetime>{@when}))?
 calendar.query	(?:what's|whats|what is) (?:on )?(?:my |the )?(?:calendar|schedule|agenda)(?: (?<datetime>{@when}))?

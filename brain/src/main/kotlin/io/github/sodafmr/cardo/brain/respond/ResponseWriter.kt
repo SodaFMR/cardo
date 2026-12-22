@@ -40,7 +40,7 @@ class ResponseWriter(private val clock: Clock, private val random: Random) {
     // ---- answers -------------------------------------------------------------------------------------------------
 
     /** The answer for something that was done; carries a card where one fits (see the mapping in each branch). */
-    fun done(outcome: Outcome, lang: Lang): Response =
+    fun done(outcome: Outcome, lang: Lang, command: Command? = null): Response =
         when (outcome) {
             is Outcome.CallStarted -> {
                 val name = outcome.name
@@ -363,7 +363,7 @@ class ResponseWriter(private val clock: Clock, private val random: Random) {
      * Explains why something could not be done. [detail] is the name or app kind when known; with a [suggestion] it
      * also asks "Did you mean ...?" and offers `[Confirm, CancelAction]` (a yes re-runs with the suggestion).
      */
-    fun failed(reason: FailReason, detail: String?, lang: Lang, suggestion: String? = null): Response {
+    fun failed(reason: FailReason, detail: String?, lang: Lang, suggestion: String? = null, command: Command? = null): Response {
         val base =
             when {
                 detail.isNullOrBlank() -> t("failed.$reason", lang)
@@ -394,17 +394,28 @@ class ResponseWriter(private val clock: Clock, private val random: Random) {
 
     fun cancelled(lang: Lang): Response = response(lang, t("cancelled", lang))
 
-    /** Greeting, thanks and identity replies, one of several variants chosen with the injected random; any other command gets [help]. */
-    fun canned(command: Command, lang: Lang): Response {
-        val key =
-            when (command) {
-                Greeting -> "canned.greeting"
-                Thanks -> "canned.thanks"
-                Identity -> "canned.identity"
-                else -> return help(lang)
-            }
-        val variants = Phrasebook.variants(key, lang)
-        return response(lang, variants[random.nextInt(variants.size)])
+    fun nothingToUndo(lang: Lang): Response = response(lang, t("undo.none", lang))
+
+    /** Greeting, thanks, identity and joke replies; any other command gets [help]. */
+    fun canned(command: Command, lang: Lang): Response =
+        when (command) {
+            Greeting -> response(lang, vary("canned.greeting", lang))
+            Thanks -> response(lang, vary("canned.thanks", lang))
+            Identity -> response(lang, vary("canned.identity", lang))
+            Joke -> response(lang, vary("joke", lang))
+            else -> help(lang)
+        }
+
+    private val recent = HashMap<String, ArrayDeque<Int>>()
+
+    /** One of the variants of [key], chosen with the injected random among the ones not used lately. */
+    private fun vary(key: String, lang: Lang, vararg args: String): String {
+        val variants = Phrasebook.variantKeys(key, lang)
+        val used = recent.getOrPut(key + lang) { ArrayDeque() }
+        val pick = variants.indices.filter { it !in used }.random(random)
+        used += pick
+        if (used.size > variants.size / 2) used.removeFirst()
+        return t(variants[pick], lang, *args)
     }
 
     private companion object {

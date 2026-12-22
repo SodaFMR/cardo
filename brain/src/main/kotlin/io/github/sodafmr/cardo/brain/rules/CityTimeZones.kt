@@ -35,6 +35,9 @@ object CityTimeZones {
         return lookup(index, key) ?: bare?.let { lookup(index, it) } ?: fuzzy(bare ?: key)
     }
 
+    /** True for the exact name of a city or country, without guessing. */
+    fun knows(place: String): Boolean = lookup(index, Fold.key(place)) != null
+
     private const val FUZZY_ACCEPT = 0.85f
     private const val FUZZY_MIN_SIMILARITY = 0.6
 

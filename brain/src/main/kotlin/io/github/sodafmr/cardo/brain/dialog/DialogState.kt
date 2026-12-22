@@ -6,6 +6,7 @@ import io.github.sodafmr.cardo.brain.schema.Choice
 import io.github.sodafmr.cardo.brain.schema.Command
 import io.github.sodafmr.cardo.brain.schema.FailReason
 import io.github.sodafmr.cardo.brain.schema.Outcome
+import java.time.Instant
 
 /**
  * What [CardoDialog] is waiting for between two calls. `retries` counts the unusable answers to the same question:
@@ -14,6 +15,12 @@ import io.github.sodafmr.cardo.brain.schema.Outcome
 internal sealed interface DialogState {
     /** Nothing pending: the next utterance is a fresh request. */
     data object Idle : DialogState
+
+    /**
+     * An answer was just given and the microphone stays open for a moment. [answered] is what "and tomorrow?" and
+     * "another one" repeat; [undo] is what "undo that" runs, null when nothing was created.
+     */
+    data class FollowUp(val answered: Command, val undo: Turn.Run?) : DialogState
 
     /** A [Turn.Run] was returned; the next call should be [DialogManager.onResult]. */
     data class Running(val command: Command, val chosen: Choice?, val confirmed: Boolean) : DialogState
@@ -29,6 +36,12 @@ internal sealed interface DialogState {
         val normalizedText: String,
         val retries: Int,
     ) : DialogState
+
+    /**
+     * Asked for one more value ([slot]) of a [command] that is already built. [chosen] is the pick to keep; when it is
+     * null the answer itself is passed as the choice, so the executor can tell it was asked for.
+     */
+    data class AwaitingValue(val command: Command, val slot: String, val chosen: Choice?, val retries: Int) : DialogState
 
     /** The executor asked which of [options] for [command]; the pick re-runs [command] with `chosen`. */
     data class AwaitingChoice(val command: Command, val slot: String, val options: List<Choice>, val retries: Int) : DialogState
@@ -51,8 +64,8 @@ internal sealed interface DialogState {
     /** [command] failed for [reason]; offered "Did you mean [suggestion]?". */
     data class OfferingSuggestion(val command: Command, val reason: FailReason, val suggestion: String) : DialogState
 
-    /** The phone must be unlocked first; [DialogManager.onUiAction] with `Unlock` re-runs exactly this. */
-    data class AwaitingUnlock(val command: Command, val chosen: Choice?, val confirmed: Boolean) : DialogState
+    /** The phone must be unlocked first; [DialogManager.onUiAction] with `Unlock` before [until] re-runs exactly this. */
+    data class AwaitingUnlock(val command: Command, val chosen: Choice?, val confirmed: Boolean, val until: Instant) : DialogState
 
     /** Cancelled, or a false wake: every input closes until the next [DialogManager.start]. */
     data object Ended : DialogState

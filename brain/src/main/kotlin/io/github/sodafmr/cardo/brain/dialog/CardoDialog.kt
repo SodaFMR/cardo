@@ -9,6 +9,7 @@ import io.github.sodafmr.cardo.brain.nlu.SlotSpan
 import io.github.sodafmr.cardo.brain.nlu.Understanding
 import io.github.sodafmr.cardo.brain.respond.Phrasebook
 import io.github.sodafmr.cardo.brain.respond.ResponseWriter
+import io.github.sodafmr.cardo.brain.rules.CityTimeZones
 import io.github.sodafmr.cardo.brain.rules.DateTimeParser
 import io.github.sodafmr.cardo.brain.rules.DurationParser
 import io.github.sodafmr.cardo.brain.rules.NumberParser
@@ -19,6 +20,7 @@ import io.github.sodafmr.cardo.brain.text.Fold
 import io.github.sodafmr.cardo.brain.text.TextNormalizer
 import io.github.sodafmr.cardo.brain.text.WakeWord
 import java.time.Clock
+import java.time.Duration
 
 /**
  * The conversation state machine the app drives: [start], then [onUtterance] / [onUiAction] / [onResult]. It never
@@ -36,19 +38,24 @@ import java.time.Clock
  *   question, choice or confirmation) is asked once more, then "not heard" with the Type button while it stays
  *   pending; a third miss gives up.
  * - **Pending turns.** While a question, choice, confirmation or offer is pending, cancel/no cancels, repeat replays,
- *   and a different full command (Review Focus 4) replaces it. A slot answer the slot parser accepts whole ("5
+ *   and a different full command replaces it. A slot answer the slot parser accepts whole ("5
  *   minutes") stays an answer. A free-text answer (message body, note, task, title...) is always the value; only a
  *   full cancel, no or repeat interrupts it.
- * - **Results.** Choices and confirmations keep the turn open; done, permission, unlock and failures end it, except
- *   a failure with a suggestion, which asks "Did you mean ...?". A reply after reading messages targets the last
- *   replyable message read.
+ * - **Results.** Choices and confirmations keep the turn open; permission, unlock and failures end it, except a
+ *   failure with a suggestion, which asks "Did you mean ...?". A reply after reading messages targets the last
+ *   replyable message read. An unlock counts for [UNLOCK_WINDOW]; after that the request is forgotten.
+ * - **After an answer** ([DialogState.FollowUp]) the microphone stays open for a moment, except after a call, music or
+ *   anything that opened a screen. Only a full match counts there, or a television would talk to Cardo: silence and
+ *   everything unclear close without a word. "And tomorrow?" and "and in Cádiz?" repeat a weather, calendar or time
+ *   question, "another one" a joke or a throw, and "undo that" deletes what was just created.
+ * - **Ringing.** A bare "stop" is about the ringing alarm, and "yes" or "no" about the ringing call.
  * - **Language.** The session's language, from start to end.
  * - **Faults.** Anything thrown inside is reported to [onFault] and the turn is [Turn.Close].
  */
 class CardoDialog(
     private val understanding: Understanding,
     private val writer: ResponseWriter,
-    clock: Clock,
+    private val clock: Clock,
     private val onFault: (RuntimeException) -> Unit = {},
 ) : DialogManager {
     private val builder = CommandBuilder(clock)
@@ -59,6 +66,7 @@ class CardoDialog(
     private var needsWake = false
     private var bareWakeWord = false
     private var locked = false
+    private var ringing: Ringing? = null
     private var misses = 0
     private var lastReply: Turn.Reply? = null
     private var lastMessageKey: String? = null
@@ -69,6 +77,7 @@ class CardoDialog(
         needsWake = session.wokenByVoice
         bareWakeWord = session.bareWakeWord
         locked = session.locked
+        ringing = session.ringing
         misses = 0
         lastReply = null
         lastMessageKey = null
@@ -123,11 +132,20 @@ class CardoDialog(
             woke = true
             rest = WakeWord.strip(rest, lang, bare)
         }
-        if (rest.isEmpty()) return if (woke) say(writer.listening(lang), listen = true) else notHeard()
+        if (rest.isEmpty()) {
+            return when {
+                woke -> say(writer.listening(lang), listen = true)
+                state is DialogState.FollowUp -> end()
+                else -> notHeard()
+            }
+        }
 
         val meaning = understanding.interpret(rest, lang)
         val u = Utterance(rest, if (woke) rest else text.trim(), meaning)
+        ringing?.let { kind -> aboutRinging(kind, u)?.let { return it } }
         return when (val s = state) {
+            is DialogState.FollowUp -> followUp(s, u)
+            is DialogState.AwaitingValue -> answerValue(s, u)
             is DialogState.AwaitingSlot -> answerSlot(s, u)
             is DialogState.AwaitingChoice -> answerChoice(s, u)
             is DialogState.AwaitingConfirmation -> answerConfirmation(s, u)
@@ -137,6 +155,79 @@ class CardoDialog(
             is DialogState.OfferingSuggestion -> answerOffer(u) { acceptSuggestion(s) }
             else -> fresh(u)
         }
+    }
+
+    /** What [u] says about the alarm or call that is ringing; null when it is about something else. */
+    private fun aboutRinging(kind: Ringing, u: Utterance): Turn? {
+        val command = u.meaning.command
+        val words = Fold.key(u.text)
+        val toRun =
+            when (kind) {
+                Ringing.ALARM ->
+                    when {
+                        command is ControlAlarm && command.action == AlarmAction.SNOOZE -> command
+                        command is ControlAlarm && command.action != AlarmAction.MOVE && command.action != AlarmAction.ON -> STOP_ALARM
+                        u.says(CANCEL, YES) || words in STOP_WORDS || (command is ControlMedia && command.action in STOP_ACTIONS) -> STOP_ALARM
+                        else -> null
+                    }
+                Ringing.CALL ->
+                    when {
+                        command is ControlCall -> ControlCall(if (command.action == CallAction.ANSWER) CallAction.ANSWER else CallAction.REJECT)
+                        u.says(YES) || command == ReplyMessage(null) -> ControlCall(CallAction.ANSWER)
+                        u.says(CANCEL, NO) || words in STOP_WORDS || (command is ControlMedia && command.action in STOP_ACTIONS) -> ControlCall(CallAction.REJECT)
+                        else -> null
+                    }
+            } ?: return null
+        ringing = null
+        return run(toRun)
+    }
+
+    /** The words right after an answer: see "After an answer" above. */
+    private fun followUp(s: DialogState.FollowUp, u: Utterance): Turn {
+        val words = Fold.key(u.text)
+        val same = s.answered
+        return when {
+            words in AGAIN_WORDS && same is Joke -> tellJoke()
+            words in AGAIN_WORDS && same is PickRandom -> run(same)
+            u.says(CANCEL) && s.undo != null && UNDO.containsMatchIn(words) -> run(s.undo.command, s.undo.chosen, confirmed = true)
+            u.says(CANCEL) && ONLY_UNDO.containsMatchIn(words) -> fresh(u)
+            u.says(CANCEL, YES, NO) -> end()
+            else -> next(same, u.text)?.let { run(it) } ?: if (u.meaning.confidence >= ACT && u.meaning.intent != OUT_OF_SCOPE) fresh(u) else end()
+        }
+    }
+
+    /** [last] asked again for the day or place in "and tomorrow?" or "¿y en Cádiz?"; null when [text] is not that. */
+    private fun next(last: Command, text: String): Command? {
+        if (last !is Weather && last !is QueryCalendar && last !is TellTime) return null
+        val rest = NEXT_ONE.getValue(lang).find(text)?.let { text.substring(it.range.last + 1) } ?: return null
+        val (day, place) = dayAndPlace(rest)
+        return when (last) {
+            is Weather -> if (day == null && place == null) null else last.copy(place = place ?: last.place, range = day ?: last.range)
+            is QueryCalendar -> day?.takeIf { place == null }?.let { QueryCalendar(it, nextOnly = false) }
+            is TellTime -> place?.takeIf { day == null }?.let { TellTime(it) }
+            else -> null
+        }
+    }
+
+    /** The day and the place [text] consists of, in either order; both null when a word is left over. */
+    private fun dayAndPlace(text: String): Pair<DateRange?, String?> {
+        val words = text.split(' ')
+        for (at in 0..words.size) {
+            val head = words.take(at).joinToString(" ")
+            val tail = words.drop(at).joinToString(" ")
+            day(head)?.let { day -> if (tail.isEmpty()) return day to null else place(tail)?.let { return day to it } }
+            day(tail)?.let { day -> place(head)?.let { return day to it } }
+        }
+        return null to place(text)
+    }
+
+    private fun day(text: String): DateRange? =
+        if (text.isEmpty()) null else dates.parseRange(text, lang) ?: dates.parse(text, lang, TimeContext.QUERY)?.takeIf { !it.assumedDate }?.date?.let { DateRange(it, it) }
+
+    /** "In Cádiz" is a place whatever follows (a short name); without the preposition it must be a known city. */
+    private fun place(text: String): String? {
+        val bare = text.replace(IN_PLACE, "")
+        return bare.takeIf { (it != text && it.split(' ').size <= MAX_PLACE_WORDS) || CityTimeZones.knows(it) }
     }
 
     /** A new request, with nothing pending (or replacing what was). */
@@ -159,20 +250,20 @@ class CardoDialog(
     /** Carries out an interpretation that is sure enough. */
     private fun act(m: Interpretation, normalized: String): Turn =
         when (m.intent) {
-            CANCEL -> cancel()
+            CANCEL -> if (ONLY_UNDO.containsMatchIn(Fold.key(normalized))) idle(say(writer.nothingToUndo(lang), listen = false)) else cancel()
             REPEAT -> repeatLast()
             YES, NO -> idle(say(writer.cancelled(lang), listen = false))
-            HELP -> idle(say(writer.help(lang), listen = false))
-            GREETING, THANKS, IDENTITY -> {
-                val chitchat = m.command ?: builder.build(m.intent, m.slots, lang, normalized) ?: Help
-                idle(say(writer.canned(chitchat, lang), listen = false))
-            }
+            HELP -> answer(writer.help(lang), Help)
+            GREETING -> answer(writer.canned(Greeting, lang), Greeting)
+            IDENTITY -> answer(writer.canned(Identity, lang), Identity)
+            JOKE -> tellJoke()
+            THANKS -> idle(say(writer.canned(Thanks, lang), listen = false))
             else -> proceed(m.intent, m.slots, normalized, m.command, previous = null)
         }
 
     /** Asks for the first missing value of [command], or runs it; a null [command] with nothing missing is not heard. */
     private fun proceed(intent: String, slots: List<SlotSpan>, normalized: String, command: Command?, previous: DialogState.AwaitingSlot?): Turn {
-        val missing = if (command == null) missingRequired(intent, slots) else missingSlot(command)
+        val missing = if (command == null) missingRequired(intent, slots) else missingSlot(command, slots)
         return when {
             missing != null -> askSlot(DialogState.AwaitingSlot(intent, missing, slots, normalized, retries = 0), previous)
             command == null -> idle(notHeard())
@@ -208,7 +299,11 @@ class CardoDialog(
         }
 
     private fun answerSlot(s: DialogState.AwaitingSlot, u: Utterance): Turn {
-        val answer = u.text
+        val answer = if (s.slot in LEAD_INS) u.text.replace(LEAD_INS.getValue(s.slot), "") else u.text
+        // "Whenever" for a reminder that already has its day.
+        if (s.slot == "datetime" && s.intent == "reminder.create" && Fold.key(answer) in ANY_TIME) {
+            return fillSlot(s, s.intent, s.slot, if (lang == Lang.EN) "at 9 am" else "a las 9 de la mañana")
+        }
         if (s.slot in FREE_TEXT_SLOTS) {
             // Whatever it sounds like ("call me later", "no worries"), the answer is the value; only a full cancel, no or
             // repeat interrupts it.
@@ -247,11 +342,24 @@ class CardoDialog(
     private fun parses(slot: String, intent: String, answer: String): Boolean =
         when (slot) {
             "duration" -> DurationParser.parse(answer, lang) != null
-            "datetime" -> dates.parse(answer, lang, timeContext(intent)) != null
+            "datetime", "new_datetime" -> dates.parse(answer, lang, timeContext(intent)) != null
             "phone_number" -> PhoneNumberParser.parse(answer, lang) != null
             "quantity" -> NumberParser.parse(answer, lang) != null
             else -> false
         }
+
+    /** The answer to a question about a built command; a message text is free text, any other value gives way to a new command. */
+    private fun answerValue(s: DialogState.AwaitingValue, u: Utterance): Turn {
+        if (s.slot !in FREE_TEXT_SLOTS || u.meaning.confidence >= ACT) interruption(u)?.let { return it }
+        if (s.slot !in FREE_TEXT_SLOTS && u.isNewCommand) return fresh(u)
+        val answer = if (s.slot == "place") u.text.replace(IN_PLACE, "") else u.text
+        return run(filled(s.command, s.slot, answer), s.chosen ?: Choice(id = s.slot, label = answer, detail = null))
+    }
+
+    private fun askValue(next: DialogState.AwaitingValue): Turn {
+        state = next
+        return say(writer.ask(next.slot, next.command.intent, lang), listen = true)
+    }
 
     private fun answerChoice(s: DialogState.AwaitingChoice, u: Utterance): Turn {
         // "The second one" or "the home one" picks, whatever command it sounds like.
@@ -264,6 +372,12 @@ class CardoDialog(
     }
 
     private fun answerConfirmation(s: DialogState.AwaitingConfirmation, u: Utterance): Turn {
+        if (s.command is SendMessage || s.command is ReplyMessage) {
+            CHANGE_IT.getValue(lang).matchEntire(u.text)?.let { said ->
+                val body = said.groupValues[1]
+                return if (body.isEmpty()) askValue(DialogState.AwaitingValue(s.command, "message_body", s.chosen, retries = 0)) else run(filled(s.command, "message_body", body), s.chosen)
+            }
+        }
         interruption(u)?.let { return it }
         if (u.isNewCommand) return fresh(u)
         if (u.says(YES)) return run(s.command, s.chosen, confirmed = true)
@@ -334,7 +448,7 @@ class CardoDialog(
                 }
             UiAction.CancelAction ->
                 when (s) {
-                    DialogState.Idle, is DialogState.Running -> Turn.Close
+                    DialogState.Idle, is DialogState.FollowUp, is DialogState.Running -> Turn.Close
                     is DialogState.AwaitingConsent -> consent(s, false)
                     else -> cancel()
                 }
@@ -350,7 +464,7 @@ class CardoDialog(
             }
             UiAction.Unlock -> {
                 locked = false
-                if (s is DialogState.AwaitingUnlock) run(s.command, s.chosen, s.confirmed) else Turn.Close
+                if (s is DialogState.AwaitingUnlock && !clock.instant().isAfter(s.until)) run(s.command, s.chosen, s.confirmed) else idle(Turn.Close)
             }
             UiAction.Type -> {
                 needsWake = false // the app shows the keyboard; the typed text comes as the next utterance
@@ -366,7 +480,8 @@ class CardoDialog(
             is ActionResult.Done -> {
                 val outcome = result.outcome
                 if (outcome is Outcome.MessagesRead) lastMessageKey = outcome.messages.lastOrNull { it.canReply }?.key
-                say(writer.done(outcome, lang), listen = false)
+                val response = writer.done(outcome, lang, running.command)
+                if (leavesTheTurn(outcome)) say(response, listen = false) else answer(response, running.command, undo(outcome))
             }
             is ActionResult.NeedsChoice -> {
                 if (result.options.isEmpty()) return say(writer.failed(FailReason.ERROR, null, lang), listen = false)
@@ -377,7 +492,7 @@ class CardoDialog(
                 state = DialogState.AwaitingConfirmation(result.command, running.chosen, result.preview, retries = 0)
                 say(writer.confirm(result.command, result.preview, lang), listen = true)
             }
-            is ActionResult.NeedsSlot -> say(writer.ask(result.slot, running.command, lang), listen = true)
+            is ActionResult.NeedsSlot -> askValue(DialogState.AwaitingValue(running.command, result.slot, chosen = null, retries = 0))
             is ActionResult.NeedsPermission ->
                 when {
                     result.permission != CardoPermission.ONLINE -> say(writer.permission(result.permission, lang), listen = false)
@@ -392,13 +507,13 @@ class CardoDialog(
             is ActionResult.Failed -> {
                 val suggestion = result.suggestion?.takeIf { it.isNotBlank() }
                 if (suggestion != null) state = DialogState.OfferingSuggestion(running.command, result.reason, suggestion)
-                say(writer.failed(result.reason, result.detail, lang, suggestion), listen = suggestion != null)
+                say(writer.failed(result.reason, result.detail, lang, suggestion, running.command), listen = suggestion != null)
             }
         }
     }
 
     private fun askUnlock(command: Command, running: DialogState.Running): Turn {
-        state = DialogState.AwaitingUnlock(command, running.chosen, running.confirmed)
+        state = DialogState.AwaitingUnlock(command, running.chosen, running.confirmed, until = clock.instant() + UNLOCK_WINDOW)
         return say(writer.unlock(lang), listen = false)
     }
 
@@ -412,10 +527,18 @@ class CardoDialog(
         return Turn.Run(toRun, chosen, confirmed, consent)
     }
 
-    private fun say(response: Response, listen: Boolean): Turn.Reply {
+    private fun say(response: Response, listen: Boolean, followUp: Boolean = false): Turn.Reply {
         misses = 0
-        return Turn.Reply(response, listen).also { lastReply = it }
+        return Turn.Reply(response, listen, followUp).also { lastReply = it }
     }
+
+    /** Says [response] to [command] and keeps listening for a moment. */
+    private fun answer(response: Response, command: Command, undo: Turn.Run? = null): Turn {
+        state = DialogState.FollowUp(command, undo)
+        return say(response, listen = true, followUp = true)
+    }
+
+    private fun tellJoke() = answer(writer.canned(Joke, lang), Joke)
 
     /** Consecutive misses: the first apologizes, from the second on the reply offers typing. */
     private fun notHeard(atLeast: Int = 1): Turn.Reply {
@@ -486,11 +609,55 @@ class CardoDialog(
         const val GREETING = "chitchat.greeting"
         const val THANKS = "chitchat.thanks"
         const val IDENTITY = "chitchat.identity"
+        const val JOKE = "chitchat.joke"
         val DIALOG_WORDS = setOf(YES, NO, CANCEL, REPEAT)
         val SMALL_TALK = setOf(GREETING, THANKS, IDENTITY, HELP)
 
+        /** How long an unlock still means "go on with what I asked". */
+        val UNLOCK_WINDOW: Duration = Duration.ofSeconds(30)
+
+        val STOP_ALARM = ControlAlarm(AlarmAction.STOP, null, null, null, null, all = false)
+        val STOP_ACTIONS = setOf(MediaAction.STOP, MediaAction.PAUSE)
+
+        // Word sets and patterns below are matched on Fold.key text, except where a value is taken out of it.
+        val STOP_WORDS =
+            setOf(
+                "off", "turn it off", "switch it off", "shut it off", "shut up", "be quiet", "quiet", "silence", "enough", "im up", "im awake", "ignore it",
+                "ya", "ya voy", "calla", "callate", "silencio", "apagala", "apagalo", "parala", "quitala", "quitalo", "ya estoy despierto", "ya estoy despierta", "ignoralo",
+            )
+        val AGAIN_WORDS =
+            setOf(
+                "again", "one more", "one more time", "another", "another one", "do it again", "roll again", "flip again", "more",
+                "otra vez", "una vez mas", "otro", "otra", "otro mas", "otra mas", "uno mas", "de nuevo", "mas",
+            )
+        val ANY_TIME =
+            setOf(
+                "whenever", "any time", "anytime", "it doesnt matter", "doesnt matter", "i dont mind", "you choose",
+                "da igual", "me da igual", "cuando sea", "cuando quieras", "a cualquier hora", "a la que sea", "no importa", "elige tu",
+            )
+
+        /** "Cancel that" also undoes what was just created; "never mind" and "that's all" only close. */
+        val UNDO = Regex("^(?:undo|cancel|scratch|take that back|deshaz|deshacer|cancela)")
+        val ONLY_UNDO = Regex("^(?:undo|scratch|take that back|deshaz|deshacer)")
+
+        val NEXT_ONE =
+            mapOf(
+                Lang.EN to Regex("^(?:and )?(?:what about |how about )|^and "),
+                Lang.ES to Regex("^(?:y )?(?:qué tal|que tal|qué hay de|que hay de|qué pasa con|que pasa con) |^y "),
+            )
+        val CHANGE_IT =
+            mapOf(
+                Lang.EN to Regex("(?:no )?(?:change|edit|correct|redo|rewrite)(?: it| that| the (?:message|text))?(?: to (?:say )?(.+))?"),
+                Lang.ES to Regex("(?:no )?(?:c[aá]mbial[oa]|cambia|cambiar|cambiarlo|corr[ií]gel[oa]|modif[ií]cal[oa]|ed[ií]tal[oa])(?: (?:el mensaje|el texto))?(?: (?:por|a) (.+))?"),
+            )
+        val IN_PLACE = Regex("^(?:(?:i'm|i am|i live|it's|it is|we're|we are|estoy|vivo|es|estamos|vivimos) )?(?:in|for|en|para) ")
+        const val MAX_PLACE_WORDS = 3
+
+        /** Words an answer may start with that are not part of the value. */
+        val LEAD_INS = mapOf("new_datetime" to Regex("^(?:to|for|al|para) "), "language" to Regex("^(?:to|into|in|al|a|en) "))
+
         /** Slots whose answer must parse as a whole value; every other slot takes the answer as said. */
-        val TYPED_SLOTS = setOf("duration", "datetime", "phone_number", "quantity")
+        val TYPED_SLOTS = setOf("duration", "datetime", "new_datetime", "phone_number", "quantity")
 
         /** Slots whose answer is always the value: a new command does not replace them, only a full cancel/no/repeat. */
         val FREE_TEXT_SLOTS = setOf("message_body", "note_text", "task", "event_title", "search_query", "email_subject", "label")
@@ -513,9 +680,9 @@ class CardoDialog(
 
         fun timeContext(intent: String) =
             when (intent) {
-                "alarm.set" -> TimeContext.ALARM
+                "alarm.set", "alarm.control" -> TimeContext.ALARM
                 "reminder.create" -> TimeContext.REMINDER
-                "calendar.create" -> TimeContext.EVENT
+                "calendar.create", "calendar.control" -> TimeContext.EVENT
                 else -> TimeContext.QUERY
             }
 
@@ -525,8 +692,11 @@ class CardoDialog(
                 slots.none { it.type == slot || (slot == "contact" && it.type == "phone_number") }
             }
 
-        /** The first value [command] cannot run without, in the catalog's slot order; a reminder or event needs a time. */
-        fun missingSlot(command: Command): String? =
+        /**
+         * The first value [command] cannot run without, in the catalog's slot order. An event needs a time, and so does a
+         * reminder for a stated day; a reminder with nothing said about when is kept without one.
+         */
+        fun missingSlot(command: Command, slots: List<SlotSpan>): String? =
             when (command) {
                 is CallContact -> "contact".takeIf { command.contact.isNullOrBlank() }
                 is CallNumber -> "phone_number".takeIf { command.digits.isNullOrBlank() }
@@ -534,9 +704,26 @@ class CardoDialog(
                 is ReplyMessage -> "message_body".takeIf { command.body.isNullOrBlank() }
                 is SetAlarm -> "datetime".takeIf { command.time == null }
                 is SetTimer -> "duration".takeIf { command.duration == null }
-                is CreateReminder -> "task".takeIf { command.task.isNullOrBlank() }
+                is ControlAlarm -> "new_datetime".takeIf { command.action == AlarmAction.MOVE && command.newTime == null }
+                is ControlTimer -> "duration".takeIf { (command.action == TimerAction.ADD || command.action == TimerAction.SET) && command.duration == null }
+                is CreateReminder ->
+                    when {
+                        command.task.isNullOrBlank() -> "task"
+                        command.at == null && command.trigger == null && slots.any { it.type == "datetime" || it.type == "recurrence" } -> "datetime"
+                        else -> null
+                    }
                 is CreateNote -> "note_text".takeIf { command.text.isNullOrBlank() }
                 is CreateEvent -> if (command.title.isNullOrBlank()) "event_title" else "datetime".takeIf { command.start == null }
+                is ControlEvent ->
+                    when {
+                        command.title.isNullOrBlank() && command.date == null && command.time == null -> "event_title"
+                        command.action == EventAction.MOVE && command.newDate == null && command.newTime == null -> "new_datetime"
+                        else -> null
+                    }
+                is ShowContact -> "contact".takeIf { command.contact.isNullOrBlank() }
+                is TellDate -> "datetime".takeIf { command.countdown && command.date == null }
+                is AskFact -> "search_query".takeIf { command.topic.isNullOrBlank() && command.aspect != FactAspect.LIVE }
+                is Translate -> if (command.text.isNullOrBlank()) "search_query" else "language".takeIf { command.to.isNullOrBlank() }
                 is OpenApp -> "app_name".takeIf { command.name.isNullOrBlank() }
                 is Calculate -> "expression".takeIf { command.expression.isNullOrBlank() }
                 is ConvertUnits ->
@@ -552,6 +739,37 @@ class CardoDialog(
                 else -> null
             }
 
+        /** [command] with [value] as its [slot]; unchanged when it has no field for it (the executor still gets the answer as the choice). */
+        fun filled(command: Command, slot: String, value: String): Command =
+            when (command) {
+                is SendMessage -> if (slot == "message_body") command.copy(body = value) else command
+                is ReplyMessage -> if (slot == "message_body") command.copy(body = value) else command
+                is Weather -> if (slot == "place") command.copy(place = value) else command
+                is TellTime -> if (slot == "place") command.copy(place = value) else command
+                else -> command
+            }
+
+        /** After these there is nothing to follow: a call, music, or another screen in front of Cardo. */
+        fun leavesTheTurn(outcome: Outcome): Boolean =
+            when (outcome) {
+                is Outcome.CallStarted, is Outcome.CallControlled, is Outcome.HandedOff, is Outcome.AppOpened, is Outcome.PanelOpened, is Outcome.MediaDone, Outcome.Screen -> true
+                is Outcome.AlarmChanged -> outcome.action == AlarmAction.STOP || outcome.action == AlarmAction.SNOOZE
+                else -> false
+            }
+
+        /** What deletes the thing [outcome] just created; null when it created nothing. */
+        fun undo(outcome: Outcome): Turn.Run? {
+            fun run(command: Command, id: Long, label: String) = Turn.Run(command, Choice(id.toString(), label, null), confirmed = true)
+            return when (outcome) {
+                is Outcome.AlarmSet -> run(ControlAlarm(AlarmAction.DELETE, null, null, null, null, all = false), outcome.alarm.id, outcome.alarm.label.orEmpty())
+                is Outcome.TimerSet -> run(ControlTimer(TimerAction.CANCEL, null, null, all = false), outcome.timer.id, outcome.timer.label.orEmpty())
+                is Outcome.ReminderCreated -> run(CancelReminder(null), outcome.id, outcome.task)
+                is Outcome.NoteCreated -> run(Cancel, outcome.id, outcome.text)
+                is Outcome.EventCreated -> run(ControlEvent(EventAction.DELETE, null, null, null, null, null), outcome.id, outcome.title)
+                else -> null
+            }
+        }
+
         /** [command] with the not-found name replaced by [name]; null when it has no such name. */
         fun renamed(command: Command, reason: FailReason, name: String): Command? =
             when (reason) {
@@ -560,6 +778,9 @@ class CardoDialog(
                         is CallContact -> command.copy(contact = name)
                         is SendMessage -> if (command.recipient is Recipient.Contact) command.copy(recipient = Recipient.Contact(name)) else null
                         is ReadMessages -> command.copy(contact = name)
+                        is CallHistory -> command.copy(contact = name)
+                        is ShowContact -> command.copy(contact = name)
+                        is ComposeEmail -> command.copy(recipient = name)
                         else -> null
                     }
                 FailReason.NOT_FOUND_APP -> (command as? OpenApp)?.copy(name = name)

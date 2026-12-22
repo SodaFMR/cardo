@@ -13,6 +13,7 @@ import io.github.sodafmr.cardo.brain.schema.ReplyMessage
 import io.github.sodafmr.cardo.brain.schema.SendMessage
 import io.github.sodafmr.cardo.brain.schema.SetTimer
 import io.github.sodafmr.cardo.brain.text.TextNormalizer
+import java.lang.management.ManagementFactory
 import java.time.Clock
 import java.time.Duration
 import java.time.LocalDateTime
@@ -21,6 +22,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTimeoutPreemptively
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.function.ThrowingSupplier
 
 private val EMPTY_FIELD = Regex("""\w+=(?:null|false|Recurrence\(days=\[]\))(?:, )?""")
 
@@ -377,11 +379,18 @@ class KeywordUnderstandingTest {
             underCaps("", "x ", "cerca de aquí x"), underCaps("llévame a ", "x ", "en y"), underCaps("pon ", "x ", "en y"),
             underCaps("", "qué es ", "x"), underCaps("", "en ", "x"),
         )
+        val threads = ManagementFactory.getThreadMXBean()
         understanding.interpret("warm up", Lang.EN) // load and JIT the rules outside the timed calls
         for (text in en + es) {
             assertTrue(text.split(' ').size in 40..48 && text.length <= 400, "not a near-cap input: '$text'")
             for (lang in Lang.entries) {
-                assertTimeoutPreemptively(Duration.ofMillis(200), { understanding.interpret(text, lang) }) { "'$text' ($lang)" }
+                // Processor time, so that a busy machine does not fail the test; the wall clock only stops a runaway rule.
+                val spent = assertTimeoutPreemptively(Duration.ofSeconds(20), ThrowingSupplier {
+                    val before = threads.currentThreadCpuTime
+                    understanding.interpret(text, lang)
+                    Duration.ofNanos(threads.currentThreadCpuTime - before)
+                }) { "'$text' ($lang)" }
+                assertTrue(spent < Duration.ofMillis(200), "$spent for '$text' ($lang)")
             }
         }
     }

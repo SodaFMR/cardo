@@ -11,7 +11,6 @@ import io.github.sodafmr.cardo.brain.respond.ResponseWriter
 import io.github.sodafmr.cardo.brain.schema.*
 import io.github.sodafmr.cardo.brain.timerSet
 import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -46,24 +45,27 @@ class CardoDialogTest {
 
     private fun reply(response: io.github.sodafmr.cardo.brain.schema.Response, listen: Boolean) = Turn.Reply(response, listen)
 
+    /** An answer that leaves the short listening window open. */
+    private fun followUp(response: io.github.sodafmr.cardo.brain.schema.Response) = Turn.Reply(response, listen = true, followUp = true)
+
     private fun run(command: Command, chosen: Choice? = null, confirmed: Boolean = false) = Turn.Run(command, chosen, confirmed)
 
     private fun minutes(n: Long) = Duration.ofMinutes(n)
 
     private val textMum = SendMessage(Recipient.Contact("mum"), "i'm late", MessagingApp.SMS)
 
-    // ---- the brief's scripted conversations ------------------------------------------------------------------------
+    // ---- scripted conversations ------------------------------------------------------------------------
 
     @Test
-    fun `(a) a Spanish timer runs and its result is answered in Spanish without listening`() {
+    fun `a Spanish timer runs and its result is answered in Spanish`() {
         val d = dialog(lang = Lang.ES)
         assertEquals(run(SetTimer(minutes(10), null)), d.onUtterance("pon un temporizador de diez minutos"))
         val outcome = timerSet(minutes(10), null)
-        assertEquals(reply(expect.done(outcome, Lang.ES), false), d.onResult(ActionResult.Done(outcome)))
+        assertEquals(followUp(expect.done(outcome, Lang.ES)), d.onResult(ActionResult.Done(outcome)))
     }
 
     @Test
-    fun `(b) call Ana, two contacts, the second one`() {
+    fun `call Ana, two contacts, the second one`() {
         val d = dialog()
         val call = CallContact("ana", null, false)
         assertEquals(run(call), d.onUtterance("call Ana"))
@@ -73,7 +75,7 @@ class CardoDialogTest {
     }
 
     @Test
-    fun `(c) a message is read back and a yes sends it confirmed`() {
+    fun `a message is read back and a yes sends it confirmed`() {
         val d = dialog()
         assertEquals(run(textMum), d.onUtterance("text mum I'm late"))
         val preview = Outcome.MessageSent("Mamá", MessagingApp.SMS)
@@ -82,35 +84,35 @@ class CardoDialogTest {
     }
 
     @Test
-    fun `(d) a reminder without a time runs without one`() {
+    fun `a reminder without a time runs without one`() {
         assertEquals(run(CreateReminder("buy milk", null, oneOff)), dialog().onUtterance("remind me to buy milk"))
     }
 
     @Test
-    fun `(e) a new command while a slot is pending switches to it`() {
+    fun `a new command while a slot is pending switches to it`() {
         val d = dialog()
         d.onUtterance("add dentist to my calendar")
         assertEquals(run(SetTimer(minutes(5), null)), d.onUtterance("set a timer for 5 minutes"))
         // The old question is gone: the timer's result is answered normally.
         val outcome = timerSet(minutes(5), null)
-        assertEquals(reply(expect.done(outcome, Lang.EN), false), d.onResult(ActionResult.Done(outcome)))
+        assertEquals(followUp(expect.done(outcome, Lang.EN)), d.onResult(ActionResult.Done(outcome)))
     }
 
     @Test
-    fun `(f) hey cardo alone answers Yes and listens`() {
+    fun `hey cardo alone answers Yes and listens`() {
         assertEquals(reply(expect.listening(Lang.EN), true), dialog(voice = true).onUtterance("hey cardo"))
         assertEquals(reply(expect.listening(Lang.EN), true), dialog(voice = false).onUtterance("Hey Cardo"))
     }
 
     @Test
-    fun `(g) ricardo is not a wake word - out of scope in a gesture session, silent close in a voice session`() {
+    fun `ricardo is not a wake word - out of scope in a gesture session, silent close in a voice session`() {
         val gesture = dialog(voice = false, lang = Lang.ES)
         assertEquals(reply(expect.outOfScope("ricardo dice hola", Lang.ES), true), gesture.onUtterance("ricardo dice hola"))
         assertEquals(Turn.Close, dialog(voice = true, lang = Lang.ES).onUtterance("ricardo dice hola"))
     }
 
     @Test
-    fun `(h) two empty transcripts - the second offers typing`() {
+    fun `two empty transcripts - the second offers typing`() {
         val d = dialog()
         assertEquals(reply(expect.notHeard(1, Lang.EN), true), d.onUtterance(""))
         val second = d.onUtterance("  ")
@@ -121,14 +123,14 @@ class CardoDialogTest {
     }
 
     @Test
-    fun `(i) a 0_7 intent asks between the top two and a pick runs it`() {
+    fun `a 0_7 intent asks between the top two and a pick runs it`() {
         val d = dialog(understanding = fixed("timer or alarm for 5 minutes", 0.7f, "timer.set", "alarm.set", SetTimer(minutes(5), null)))
         assertEquals(reply(expect.askIntent("timer.set", "alarm.set", Lang.EN), true), d.onUtterance("timer or alarm for 5 minutes"))
         assertEquals(run(SetTimer(minutes(5), null)), d.onUiAction(UiAction.Pick(Choice("timer.set", "set a timer", null))))
     }
 
     @Test
-    fun `(j) repeat replays the last reply identically`() {
+    fun `repeat replays the last reply identically`() {
         val d = dialog()
         val asked = d.onUtterance("add dentist to my calendar")
         assertSame(asked, d.onUtterance("repeat"))
@@ -138,7 +140,7 @@ class CardoDialogTest {
     }
 
     @Test
-    fun `(k) never mind during a confirmation cancels, then everything closes until start`() {
+    fun `never mind during a confirmation cancels, then everything closes until start`() {
         val d = dialog()
         d.onUtterance("text mum I'm late")
         d.onResult(ActionResult.NeedsConfirmation(textMum, null))
@@ -149,7 +151,7 @@ class CardoDialogTest {
         assertEquals(run(SetTimer(minutes(5), null)), d.onUtterance("set a timer for 5 minutes"))
     }
 
-    // ---- wake words (R3, R12) --------------------------------------------------------------------------------------
+    // ---- wake words -----------------------------------------------------------------------------------------------
 
     @Test
     fun `repeated wake phrases are all stripped`() {
@@ -211,10 +213,10 @@ class CardoDialogTest {
         assertEquals(reply(expect.notHeard(1, Lang.ES), true), dialog(lang = Lang.ES).onUtterance(""))
     }
 
-    // ---- slots (R5, R9, slot filling) ------------------------------------------------------------------------------
+    // ---- slots -----------------------------------------------------------------------------------------------------
 
     @Test
-    fun `a stated date is kept when the time arrives (R5)`() {
+    fun `a stated date is kept when the time arrives`() {
         val d = dialog(lang = Lang.ES)
         val asked = d.onUtterance("añade dentista a mi calendario mañana")
         assertEquals(reply(expect.ask("datetime", CreateEvent("dentista", null, null, false, null), Lang.ES), true), asked)
@@ -306,13 +308,13 @@ class CardoDialogTest {
     }
 
     @Test
-    fun `a full match with no command and a missing required slot asks for it (R9)`() {
+    fun `a full match with no command and a missing required slot asks for it`() {
         val d = dialog(understanding = fixed("open", 0.9f, "app.open", "out_of_scope", null))
         assertEquals(reply(expect.ask("app_name", OpenApp(null), Lang.EN), true), d.onUtterance("open"))
     }
 
     @Test
-    fun `a full match with no command and nothing missing is not heard (R9)`() {
+    fun `a full match with no command and nothing missing is not heard`() {
         val d = dialog(understanding = fixed("silence it", 0.9f, "device.ringer", "out_of_scope", null))
         assertEquals(reply(expect.notHeard(1, Lang.EN), true), d.onUtterance("silence it"))
     }
@@ -385,7 +387,7 @@ class CardoDialogTest {
         assertEquals(run(Directions("home", TravelMode.DRIVING)), pending("x", Lang.EN, numbers).onUtterance("take me home"))
     }
 
-    // ---- choices and confirmations (R13) ---------------------------------------------------------------------------
+    // ---- choices and confirmations ---------------------------------------------------------------------------------
 
     @Test
     fun `choices match ordinals, number labels, option labels and picks`() {
@@ -435,7 +437,7 @@ class CardoDialogTest {
     }
 
     @Test
-    fun `a choice then a confirmation keeps the chosen option (R13)`() {
+    fun `a choice then a confirmation keeps the chosen option`() {
         val d = dialog()
         val send = SendMessage(Recipient.Contact("ana"), "hello", MessagingApp.SMS)
         assertEquals(run(send), d.onUtterance("text ana hello"))
@@ -457,7 +459,7 @@ class CardoDialogTest {
         assertEquals(run(textMum, confirmed = true), pending().onUtterance("yes please"))
     }
 
-    // ---- Review Focus 4 on every pending kind ----------------------------------------------------------------------
+    // ---- new requests while something is pending -------------------------------------------------------------------
 
     @Test
     fun `a new command replaces a pending choice`() {
@@ -531,7 +533,7 @@ class CardoDialogTest {
         assertEquals(Turn.Close, d.onUtterance("5 minutes"))
     }
 
-    // ---- confidence policy (R8) ------------------------------------------------------------------------------------
+    // ---- confidence ------------------------------------------------------------------------------------------------
 
     @Test
     fun `a low-confidence pick of the second intent builds its command`() {
@@ -613,7 +615,7 @@ class CardoDialogTest {
             IncomingMessage("k2", MessagingApp.WHATSAPP, "WhatsApp", UntrustedText("Ana"), UntrustedText("dinner?"), at, true),
         )
         val outcome = Outcome.MessagesRead(messages)
-        assertEquals(reply(expect.done(outcome, Lang.EN), false), d.onResult(ActionResult.Done(outcome)))
+        assertEquals(followUp(expect.done(outcome, Lang.EN)), d.onResult(ActionResult.Done(outcome)))
         assertEquals(run(ReplyMessage("ok see you", target = "k2")), d.onUtterance("reply ok see you"))
         // Without a read first, the target stays null (the executor picks the latest).
         assertEquals(run(ReplyMessage("ok see you")), dialog().onUtterance("reply ok see you"))
@@ -683,10 +685,10 @@ class CardoDialogTest {
         assertEquals(reply(expect.cancelled(Lang.EN), false), dialog().onUtterance("yes"))
         assertEquals(reply(expect.cancelled(Lang.EN), false), dialog().onUtterance("no"))
         assertEquals(reply(expect.cancelled(Lang.EN), false), dialog().onUtterance("cancel"))
-        assertEquals(reply(expect.help(Lang.EN), false), dialog().onUtterance("what can you do"))
+        assertEquals(followUp(expect.help(Lang.EN)), dialog().onUtterance("what can you do"))
         assertEquals(reply(expect.notHeard(1, Lang.EN), true), dialog().onUtterance("repeat"))
         val hello = dialog().onUtterance("hello") as Turn.Reply
-        assertFalse(hello.listen)
+        assertTrue(hello.followUp)
         assertEquals(Lang.EN, hello.response.lang)
     }
 
