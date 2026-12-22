@@ -4,15 +4,13 @@
     uv run python -m cardo_voice.wake_confirm table --lang es   # recall and false accepts of pairs of thresholds
 
 A hit is read as the app does: 1.6 s before it, then again after every 0.3 s of new audio for at most two seconds, until the text
-starts with the phrase. A score over `certain` opens the panel at once and one between `possible` and `certain` waits for the words. In
-both cases a command is only accepted when the words are there.
+starts with something that sounds like the phrase (`wake_text.py`). A score over `certain` opens the panel at once and one between
+`possible` and `certain` waits for the words, which must then be closer. In both cases a command is only accepted with the words.
 """
 from __future__ import annotations
 
 import argparse
 import json
-import re
-import unicodedata
 from functools import lru_cache
 
 import numpy as np
@@ -22,21 +20,13 @@ from .bench_asr import Recogniser
 from .corpora import FIX
 from .mix import SR
 from .speech_embedding import SPAN, STEP
+from .wake_audit import ASR
 from .wake_data import PHRASE
+from .wake_text import closest
 from .wake_train import OUT, events, scores, when
 
-ASR = {"en": "parakeet-110m-en", "es": "fastconformer-es"}
-OPENERS = {"en": {"hey", "hei", "hay", "hi", "a", "ay"}, "es": {"oye", "oie", "hoy", "oy", "oiga", "o"}}
-NAMES = {"cardo", "kardo", "carto", "karto"}
 LOWEST = 0.2
-
-
-def command(text: str, lang: str, bare: bool) -> bool:
-    """Whether the text starts with the phrase, or with the name when `bare`."""
-    fold = lambda w: "".join(c for c in unicodedata.normalize("NFD", w.lower()) if not unicodedata.combining(c))  # noqa: E731
-    w = [fold(x) for x in re.findall(r"\w+", text)[:3]]
-    starts = ([0] if bare else []) + ([1] if w and w[0] in OPENERS[lang] else [])
-    return any("".join(w[s:s + n]) in NAMES for s in starts for n in (1, 2) if len(w) >= s + n)
+SURE, UNSURE = 2.0, 1.0         # how far the words may be from the phrase after a certain and after a possible hit
 
 
 @lru_cache(maxsize=2)
@@ -59,7 +49,7 @@ def read(lang: str, output: int) -> None:
             texts = []
             for k in range(8):
                 texts.append(rec.text(x[max(0, at - 16 * SR // 10): at + 3 * k * SR // 10])[0])
-                if command(texts[-1], lang, output == 1):
+                if closest(texts[-1], lang, output == 1)[0] <= UNSURE:
                     break
             said[key] = texts
             new += 1
@@ -73,7 +63,7 @@ def read(lang: str, output: int) -> None:
 def table(lang: str, output: int, pairs: list[tuple[float, float]]) -> None:
     said = json.loads((OUT / f"confirm-{lang}-{output}.json").read_text())
     text = PHRASE[lang] if output == 0 else "Cardo"
-    ok = lambda path, row: any(command(t, lang, output == 1) for t in said[f"{path}@{row}"])  # noqa: E731
+    far = lambda path, row: min(closest(t, lang, output == 1)[0] for t in said[f"{path}@{row}"])  # noqa: E731
     print(f"\n{lang} {text}\n| possible | certain | clean | 20 dB | 10 dB | 5 dB | one breath clean | 10 dB | near miss % | "
           "panel /10 h | accepted /10 h | hours |\n|" + "---|" * 12)
     data = scores(lang)
@@ -94,7 +84,7 @@ def table(lang: str, output: int, pairs: list[tuple[float, float]]) -> None:
             rows = [n for n in events(p, LOWEST)]
             # The strongest score close to each hit decides, because the detector goes on listening.
             top = {n: float(p[n:n + 12].max()) for n in rows}
-            words = {n: ok(r["path"], n) for n in rows if top[n] >= low}
+            words = {n: far(r["path"], n) <= (SURE if top[n] >= high else UNSURE) for n in rows if top[n] >= low}
             if name in ("pos", "breath"):
                 hits.setdefault((name, r["snr"]), []).append(any(words[n] for n in words if a <= n <= b))
             elif name == "hard":

@@ -60,18 +60,23 @@ def split(path: Path) -> list[Path]:
 
 
 class Piper:
-    def __init__(self, folder: Path, sid: int = 0, threads: int = 1) -> None:
+    def __init__(self, folder: Path, sid: int = 0, threads: int = 1, whole: bool = False) -> None:
         path = next(folder.glob("*.onnx"))
         self.about = json.loads(Path(f"{path}.json").read_text())
         self.ids = {k: v[0] for k, v in self.about["phoneme_id_map"].items()}
         self.rate = self.about["audio"]["sample_rate"]
+        self.path, self.threads, self.model = path, threads, None
+        if whole:
+            self.model = ort.InferenceSession(path, options(threads))
+            self.sid = {"sid": np.array([sid], np.int64)} if any(i.name == "sid" for i in self.model.get_inputs()) else {}
+            return
         first, second = split(path)
         self.planner = ort.InferenceSession(first, options(threads))
         self.cut = [o.name for o in self.planner.get_outputs()]
         self.sid = {"sid": np.array([sid], np.int64)} if any(i.name == "sid" for i in self.planner.get_inputs()) else {}
         self.decoder = ort.InferenceSession(second, options(threads))
 
-    def plan(self, phonemes: str, speed: float = 1.0) -> list[np.ndarray]:
+    def inputs(self, phonemes: str, speed: float) -> dict[str, np.ndarray]:
         import unicodedata
 
         ids = [1, 0]
@@ -84,7 +89,14 @@ class Piper:
         x = np.array([ids], np.int64)
         i = self.about["inference"]
         scales = np.array([i["noise_scale"], i["length_scale"] / speed, i["noise_w"]], np.float32)
-        return self.planner.run(self.cut, {"input": x, "input_lengths": np.array([len(ids)], np.int64), "scales": scales, **self.sid})
+        return {"input": x, "input_lengths": np.array([len(ids)], np.int64), "scales": scales, **self.sid}
+
+    def say(self, phonemes: str, speed: float = 1.0) -> np.ndarray:
+        """The sentence in one go, with a voice opened as `whole`. Older models cannot be cut."""
+        return self.model.run(None, self.inputs(phonemes, speed))[0].reshape(-1)
+
+    def plan(self, phonemes: str, speed: float = 1.0) -> list[np.ndarray]:
+        return self.planner.run(self.cut, self.inputs(phonemes, speed))
 
     def audio(self, plan: list[np.ndarray], a: int, b: int) -> np.ndarray:
         return self.decoder.run(None, dict(zip(self.cut, [plan[0][:, :, a:b], *plan[1:]])))[0].reshape(-1)

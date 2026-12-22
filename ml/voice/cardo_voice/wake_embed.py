@@ -2,9 +2,10 @@
 
     uv run python -m cardo_voice.wake_embed --part 0/8          # one of eight independent parts, resumable
 
-Speech from `wake_data.py` is placed after 1.2 to 2 s of context, reverberated (OpenSLR 28 room responses), filtered,
-mixed with noise at 0 to 30 dB and scaled; read speech (LibriSpeech train-clean-100, MLS Spanish train) gets the same
-treatment in half of its copies. The DEMAND environments and the speakers of the test fixtures are never used here.
+Speech from `wake_data.py` that the recogniser understood (`wake_audit.py`) is placed after 1.2 to 2 s of context, reverberated
+(OpenSLR 28 room responses), filtered, mixed with noise at 0 to 30 dB and scaled; read speech (LibriSpeech train-clean-100, MLS
+Spanish train) gets the same treatment in half of its copies. The DEMAND environments and the speakers of the test fixtures are never
+used here.
 
 Each output `out/wake/emb/<name>.npz` holds `emb` (float16, one row per 80 ms) and `rows`, one line per sequence:
 (first row, last row, kind, language, first row of the phrase end, last row of the phrase end). Row `n` of a sequence has seen the
@@ -28,6 +29,7 @@ from .mix import SR, active_power, brown_noise, pink_noise
 from .models import OUT_DIR
 from .speech_embedding import SPAN, STEP, load
 from .synth import seed_for
+from .wake_audit import wrong
 from .wake_data import SPEECH
 
 EMB = OUT_DIR / "wake" / "emb"
@@ -151,12 +153,14 @@ def voice_sequences(path: Path, rng: np.random.Generator):
     """(audio, kind, first and last row where the phrase may end) for each augmented copy of a voice file."""
     d = np.load(path)
     ends, meta = d["ends"], json.loads(str(d["meta"]))
-    clips = [d["audio"][a:b].astype(np.float32) / 32768 for a, b in zip([0, *ends[:-1]], ends)]
+    clips, bad = [d["audio"][a:b].astype(np.float32) / 32768 for a, b in zip([0, *ends[:-1]], ends)], wrong(path.stem)
     alone = {k: np.median([len(c) for c, m in zip(clips, meta) if m["kind"] == k] or [0]) for k in ("phrase", "bare")}
-    for clip, m in zip(clips, meta):
+    for i, (clip, m) in enumerate(zip(clips, meta)):
+        if i in bad:
+            continue
         kind = m["kind"]
         for _ in range(COPIES[kind]):
-            factor = rng.uniform(0.92, 1.08)
+            factor = rng.uniform(0.85, 1.18)
             x = speed_change(clip, factor)
             lead, tail = int(rng.uniform(1.2, 2.0) * SR), int(rng.uniform(0.45, 0.7) * SR)
             lo = hi = lead + len(x)
@@ -236,9 +240,7 @@ def run(part: int, parts: int, what: list[str], langs: list[str]) -> None:
     net = load()
     sink = Sink(net)
     if "voices" in what:
-        files = sorted(SPEECH.glob("train-*.npz"))
-        slow = [f for f in files if "-pocket_" in f.name]     # rendered last, so the groups of the others do not depend on them
-        groups = [g[i:i + 40] for g in (sorted(set(files) - set(slow)), slow) for i in range(0, len(g), 40)]
+        groups = [g[i:i + 40] for lang in langs for g in [sorted(SPEECH.glob(f"train-{lang}-*.npz"))] for i in range(0, len(g), 40)]
         for g, group in enumerate(groups):
             name = f"voices-{group[0].stem}"
             if g % parts != part or (EMB / f"{name}.npz").exists():
@@ -275,7 +277,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--part", default="0/1")
     ap.add_argument("--what", nargs="+", default=["voices", "speech", "noise"])
-    ap.add_argument("--lang", nargs="+", default=LANGS, choices=LANGS, help="only for read speech")
+    ap.add_argument("--lang", nargs="+", default=LANGS, choices=LANGS)
     ap.add_argument("--caches", action="store_true", help="only build the noise and room caches")
     a = ap.parse_args()
     if a.caches:
