@@ -35,4 +35,4 @@ apply(from = "gradle/fetch-artifacts.settings.gradle.kts")
 
 rootProject.name = "cardo"
 
-include(":brain", ":voice", ":actions", ":app", ":third-party:sherpa-onnx")
+include(":brain", ":voice", ":actions", ":net-api", ":app", ":third-party:sherpa-onnx")
