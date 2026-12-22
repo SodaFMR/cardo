@@ -273,8 +273,8 @@ class FlowerAnimatorTest {
     }
 
     /**
-     * Not a check: with `CARDO_FLOWER_FRAMES=<dir>` set, plays every state on the real animator and writes what the
-     * renderer would be given, every other frame, as JSON (see `FlowerUniformsTest.writesStillsWhenAsked`).
+     * Not a check: with `CARDO_FLOWER_FRAMES=<dir>` set, plays every state on the real animator at 60 Hz and writes
+     * what the renderer would be given each frame as JSON (see `FlowerUniformsTest.writesStillsWhenAsked`).
      */
     @Test
     fun writesClipsWhenAsked() {
@@ -308,19 +308,22 @@ class FlowerAnimatorTest {
             ),
         )
         File(dir).mkdirs()
-        for (clip in clips) flowerTest { animator ->
+        for (clip in clips) flowerTest(hz = 60) { animator ->
             val frames = mutableListOf<String>()
             launch { animator.runFrames { clip.loudness * voice(currentTime) } }
             var recording = false
+            var frame = 0L
             for ((state, ms) in clip.before + listOf(null to 0L) + clip.recorded) {
                 if (state == null) {
                     recording = true
                     continue
                 }
                 launch { animator.animateTo(state) }
-                repeat((ms / FRAME_MS).toInt()) { n ->
-                    advanceTimeBy(FRAME_MS)
-                    if (recording && n % 2 == 0) {
+                val until = currentTime + ms
+                while (currentTime < until) {
+                    frame++
+                    advanceTimeBy(frame * 1000 / 60 - currentTime)
+                    if (recording) {
                         FlowerUniforms.fill(animator, width, height, lod, out)
                         frames += frameJson("%s_%03d".format(clip.name, frames.size), lod, out)
                     }
@@ -339,16 +342,24 @@ class FlowerAnimatorTest {
 
     // --- harness -------------------------------------------------------------------------------------
 
-    private class VirtualFrameClock(private val scheduler: TestCoroutineScheduler) : MonotonicFrameClock {
+    /** Ticks every [FRAME_MS], or on the millisecond nearest each frame of [hz] when given. */
+    private class VirtualFrameClock(private val scheduler: TestCoroutineScheduler, private val hz: Int?) : MonotonicFrameClock {
         override suspend fun <R> withFrameNanos(onFrame: (frameTimeNanos: Long) -> R): R {
-            delay(FRAME_MS)
+            if (hz == null) {
+                delay(FRAME_MS)
+            } else {
+                val now = scheduler.currentTime
+                var frame = now * hz / 1000 + 1
+                while (frame * 1000 / hz <= now) frame++
+                delay(frame * 1000 / hz - now)
+            }
             return onFrame(scheduler.currentTime * 1_000_000L)
         }
     }
 
-    private fun flowerTest(reducedMotion: Boolean = false, body: suspend TestScope.(FlowerAnimator) -> Unit) {
+    private fun flowerTest(reducedMotion: Boolean = false, hz: Int? = null, body: suspend TestScope.(FlowerAnimator) -> Unit) {
         val scheduler = TestCoroutineScheduler()
-        runTest(StandardTestDispatcher(scheduler) + VirtualFrameClock(scheduler)) {
+        runTest(StandardTestDispatcher(scheduler) + VirtualFrameClock(scheduler, hz)) {
             val animator = FlowerAnimator(reducedMotion)
             body(animator)
             coroutineContext[Job]?.children?.forEach { it.cancel() }
