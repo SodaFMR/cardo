@@ -21,12 +21,15 @@ import io.github.sodafmr.cardo.ui.icons.CardoIcons
 fun ReminderCard(card: Card.Reminder, modifier: Modifier = Modifier) {
     val formats = rememberPanelFormats()
     PanelCard(modifier) {
-        CardHeader(CardoIcons.Notifications, stringResource(R.string.card_reminder), trailing = formats.relative(card.at))
+        CardHeader(CardoIcons.Notifications, stringResource(R.string.card_reminder), trailing = card.at?.let(formats::relative))
         Text(card.task, style = PanelType.Title, color = PanelPalette.Text, maxLines = 4, overflow = TextOverflow.Ellipsis)
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(CardoIcons.Schedule, contentDescription = null, tint = PanelPalette.Accent, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(8.dp))
-            Text(formats.dayTime(card.at), style = PanelType.Body, color = PanelPalette.Secondary)
+        // A reminder without a time is saved without one, and the reply says so.
+        card.at?.let { at ->
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(CardoIcons.Schedule, contentDescription = null, tint = PanelPalette.Accent, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(formats.dayTime(at), style = PanelType.Body, color = PanelPalette.Secondary)
+            }
         }
     }
 }

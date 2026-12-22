@@ -89,7 +89,7 @@ internal fun TrySaying(modifier: Modifier = Modifier) {
     }
 
     val colors = MaterialTheme.colorScheme
-    val quote = stringResource(R.string.home_try_quote)
+    val quote = stringResource(R.string.quoted)
     val phraseStyle = MaterialTheme.typography.headlineSmall.copy(lineBreak = LineBreak.Heading)
     Column(
         modifier

@@ -48,7 +48,7 @@ class ContrastTest {
         assertEquals(0xFF7B4BD1.toInt(), CardoColors.ThistleViolet.toArgb())
         assertEquals(0xFFC24BC9.toInt(), CardoColors.BloomMagenta.toArgb())
         assertEquals(0xFFB9A2F0.toInt(), CardoColors.Lilac.toArgb())
-        assertEquals(0xFF8FA89A.toInt(), CardoColors.BractSage.toArgb())
+        assertEquals(0xFFE0689F.toInt(), CardoColors.PetalRose.toArgb())
         assertEquals(0xFF0E0B14.toInt(), CardoColors.Night.toArgb())
         assertEquals(0xFFF6F2FB.toInt(), CardoColors.PetalWhite.toArgb())
     }

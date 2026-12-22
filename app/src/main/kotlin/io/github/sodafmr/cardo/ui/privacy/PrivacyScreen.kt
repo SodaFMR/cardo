@@ -73,7 +73,7 @@ fun PrivacyScreen(
             SectionHeader(stringResource(R.string.privacy_permissions_title))
             SectionNote(stringResource(R.string.privacy_permissions_body))
             TileGroup {
-                CardoPermission.entries.forEach { permission ->
+                CardoPermission.entries.filter { it != CardoPermission.ONLINE }.forEach { permission ->
                     tile { shape ->
                         PermissionTile(permission, permissionStatus[permission] == true, onGrant, shape)
                     }
@@ -210,4 +210,7 @@ private val CardoPermission.info: PermissionInfo
         CardoPermission.DND_ACCESS -> PermissionInfo(CardoIcons.DoNotDisturbOn, R.string.permission_dnd, R.string.permission_dnd_why)
         CardoPermission.WRITE_SETTINGS -> PermissionInfo(CardoIcons.Settings, R.string.permission_write_settings, R.string.permission_write_settings_why)
         CardoPermission.EXACT_ALARMS -> PermissionInfo(CardoIcons.Alarm, R.string.permission_exact_alarms, R.string.permission_exact_alarms_why)
+        CardoPermission.ANSWER_CALLS -> PermissionInfo(CardoIcons.PhoneInTalk, R.string.permission_answer_calls, R.string.permission_answer_calls_why)
+        CardoPermission.FULL_SCREEN_ALARMS -> PermissionInfo(CardoIcons.NotificationsActive, R.string.permission_full_screen, R.string.permission_full_screen_why)
+        CardoPermission.ONLINE -> PermissionInfo(CardoIcons.Public, R.string.permission_online, R.string.permission_online_why)
     }

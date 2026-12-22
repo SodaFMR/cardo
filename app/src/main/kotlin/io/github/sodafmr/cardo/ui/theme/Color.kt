@@ -5,12 +5,12 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 
-/** The six Cardo brand tokens (the thistle palette). Everything else in the theme is derived from these. */
+/** The six Cardo brand tokens, all taken from the bloom. Everything else in the theme is derived from these. */
 object CardoColors {
     val ThistleViolet = Color(0xFF7B4BD1)
     val BloomMagenta = Color(0xFFC24BC9)
     val Lilac = Color(0xFFB9A2F0)
-    val BractSage = Color(0xFF8FA89A)
+    val PetalRose = Color(0xFFE0689F)
     val Night = Color(0xFF0E0B14)
     val PetalWhite = Color(0xFFF6F2FB)
 }
@@ -20,7 +20,7 @@ object CardoColors {
  *
  * - primary Thistle Violet with white content (5.6:1)
  * - secondary Bloom Magenta with Night content (4.8:1; white would only reach 4.1:1)
- * - tertiary Bract Sage with Night content
+ * - tertiary a deep Petal Rose with white content (6.3:1)
  */
 internal val CardoLightColorScheme: ColorScheme = lightColorScheme(
     primary = CardoColors.ThistleViolet,
@@ -32,10 +32,10 @@ internal val CardoLightColorScheme: ColorScheme = lightColorScheme(
     onSecondary = CardoColors.Night,
     secondaryContainer = Color(0xFFFADBFC),
     onSecondaryContainer = Color(0xFF3B0040),
-    tertiary = CardoColors.BractSage,
-    onTertiary = CardoColors.Night,
-    tertiaryContainer = Color(0xFFD7E8DD),
-    onTertiaryContainer = Color(0xFF112119),
+    tertiary = Color(0xFFA5336B),
+    onTertiary = Color.White,
+    tertiaryContainer = Color(0xFFFFD8E6),
+    onTertiaryContainer = Color(0xFF3E0421),
     background = CardoColors.PetalWhite,
     onBackground = CardoColors.Night,
     surface = CardoColors.PetalWhite,
@@ -66,7 +66,7 @@ internal val CardoLightColorScheme: ColorScheme = lightColorScheme(
  *
  * - primary Lilac with a deep violet on-colour
  * - secondary a lightened Bloom Magenta (the raw token is too dark for text on Night)
- * - tertiary Bract Sage with a deep green on-colour
+ * - tertiary a pale Petal Rose with a deep rose on-colour
  */
 internal val CardoDarkColorScheme: ColorScheme = darkColorScheme(
     primary = CardoColors.Lilac,
@@ -78,10 +78,10 @@ internal val CardoDarkColorScheme: ColorScheme = darkColorScheme(
     onSecondary = Color(0xFF3B0040),
     secondaryContainer = Color(0xFF7A2C80),
     onSecondaryContainer = Color(0xFFFADBFC),
-    tertiary = CardoColors.BractSage,
-    onTertiary = Color(0xFF10211A),
-    tertiaryContainer = Color(0xFF2F4538),
-    onTertiaryContainer = Color(0xFFD7E8DD),
+    tertiary = Color(0xFFFFB0CF),
+    onTertiary = Color(0xFF541035),
+    tertiaryContainer = Color(0xFF6E2A4B),
+    onTertiaryContainer = Color(0xFFFFD8E6),
     background = CardoColors.Night,
     onBackground = CardoColors.PetalWhite,
     surface = Color(0xFF131019),

@@ -44,7 +44,7 @@ private fun ReminderRow(item: ReminderItem, formats: PanelFormats) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(item.task, style = PanelType.TitleSmall, color = PanelPalette.Text, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(formats.dayTime(item.at), style = PanelType.Caption, color = PanelPalette.Secondary, maxLines = 1)
+                Text(item.at?.let(formats::dayTime) ?: item.list ?: stringResource(R.string.card_reminder_no_time), style = PanelType.Caption, color = PanelPalette.Secondary, maxLines = 1)
                 if (item.repeat.days.isNotEmpty()) {
                     Spacer(Modifier.width(6.dp))
                     Icon(CardoIcons.Repeat, contentDescription = stringResource(R.string.card_repeats), tint = PanelPalette.Secondary, modifier = Modifier.size(14.dp))

@@ -28,6 +28,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
@@ -35,7 +36,7 @@ import io.github.sodafmr.cardo.ui.icons.CardoIcons
 /**
  * The frame of every secondary screen: Petal White (or Night) background, a top bar with the back button and the
  * title, room for a snackbar and a floating button, and the content centred and capped at [MaxContentWidth] so
- * it stays readable on a tablet. Insets are handled here; [content] only adds its own margins.
+ * it stays readable on a tablet; a screen with two panes passes a wider [maxContentWidth]. Insets are handled here; [content] only adds its own margins.
  */
 @Composable
 internal fun CardoScreen(
@@ -45,6 +46,7 @@ internal fun CardoScreen(
     snackbarHost: @Composable () -> Unit = {},
     floatingActionButton: @Composable () -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {},
+    maxContentWidth: Dp = MaxContentWidth,
     content: @Composable () -> Unit,
 ) {
     Scaffold(
@@ -56,7 +58,7 @@ internal fun CardoScreen(
         floatingActionButton = floatingActionButton,
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
-            Box(Modifier.widthIn(max = MaxContentWidth).fillMaxSize()) { content() }
+            Box(Modifier.widthIn(max = maxContentWidth).fillMaxSize()) { content() }
         }
     }
 }

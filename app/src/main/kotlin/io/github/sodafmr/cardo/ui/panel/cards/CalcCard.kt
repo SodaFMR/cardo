@@ -18,7 +18,7 @@ import io.github.sodafmr.cardo.ui.icons.CardoIcons
 @Composable
 fun CalcCard(card: Card.Calc, modifier: Modifier = Modifier) {
     PanelCard(modifier) {
-        CardHeader(CardoIcons.Calculate, stringResource(R.string.card_calculator))
+        CardHeader(CardoIcons.Calculate, stringResource(if (card.rateDate != null) R.string.card_currency else R.string.card_calculator))
         Text(
             card.expression,
             style = PanelType.Title.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, textAlign = TextAlign.End),
@@ -35,5 +35,8 @@ fun CalcCard(card: Card.Calc, modifier: Modifier = Modifier) {
             autoSize = TextAutoSize.StepBased(minFontSize = 20.sp, maxFontSize = PanelType.Big.fontSize),
             modifier = Modifier.fillMaxWidth(),
         )
+        card.rateDate?.let { SourceCredit(stringResource(R.string.credit_rates, rememberPanelFormats().day(it)), ECB_RATES) }
     }
 }
+
+private const val ECB_RATES = "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"

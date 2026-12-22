@@ -1,10 +1,12 @@
 package io.github.sodafmr.cardo.ui.panel
 
 import io.github.sodafmr.cardo.brain.Lang
+import io.github.sodafmr.cardo.brain.schema.AlarmItem
 import io.github.sodafmr.cardo.brain.schema.CallEntry
 import io.github.sodafmr.cardo.brain.schema.Card
 import io.github.sodafmr.cardo.brain.schema.Choice
 import io.github.sodafmr.cardo.brain.schema.DateRange
+import io.github.sodafmr.cardo.brain.schema.DayForecast
 import io.github.sodafmr.cardo.brain.schema.EventItem
 import io.github.sodafmr.cardo.brain.schema.IncomingMessage
 import io.github.sodafmr.cardo.brain.schema.MessagingApp
@@ -12,7 +14,10 @@ import io.github.sodafmr.cardo.brain.schema.NumberLabel
 import io.github.sodafmr.cardo.brain.schema.Recurrence
 import io.github.sodafmr.cardo.brain.schema.ReminderItem
 import io.github.sodafmr.cardo.brain.schema.Response
+import io.github.sodafmr.cardo.brain.schema.Sky
+import io.github.sodafmr.cardo.brain.schema.TimerItem
 import io.github.sodafmr.cardo.brain.schema.UiAction
+import io.github.sodafmr.cardo.brain.schema.UntrustedText
 import java.time.Clock
 import java.time.DayOfWeek
 import java.time.Duration
@@ -32,6 +37,16 @@ internal object PanelSamples {
     private val once = Recurrence(emptySet())
     private fun at(day: Long, h: Int, m: Int): LocalDateTime = today.plusDays(day).atTime(h, m)
 
+    /** A timer of [total] minutes with [left] still to go; [paused] ones have no end. */
+    fun timer(id: Long, total: Long, left: Duration, label: String?, paused: Boolean = false) =
+        TimerItem(id, Duration.ofMinutes(total), left, if (paused) null else clock.instant().plus(left), label)
+
+    private fun day(offset: Long, sky: Sky, min: Int, max: Int, rain: Int?) =
+        DayForecast(today.plusDays(offset), sky, min, max, rain, windKmh = 12, sunrise = LocalTime.of(7, 46), sunset = LocalTime.of(18, 12))
+
+    private fun message(key: String, app: MessagingApp, label: String, sender: String, text: String?, at: LocalDateTime) =
+        IncomingMessage(key, app, label, UntrustedText(sender), text?.let { UntrustedText(it) }, at, true)
+
     /** One sample per card type: the transcript, Cardo's reply and the card, in English and Spanish. */
     class Sample(val transcript: String, val display: String, val card: Card, val buttons: List<UiAction> = emptyList())
 
@@ -47,12 +62,34 @@ internal object PanelSamples {
             "Timer" to Sample(
                 if (es) "Pon un temporizador de diez minutos" else "Set a timer for ten minutes",
                 if (es) "Listo, diez minutos. Empiezo ya." else "Done. Ten minutes, starting now.",
-                Card.Timer(Duration.ofMinutes(10), if (es) "Pasta" else "Pasta"),
+                Card.Timers(listOf(timer(1, 10, Duration.ofSeconds(522), "Pasta"))),
+            ),
+            "Timers" to Sample(
+                if (es) "¿Qué temporizadores tengo?" else "What timers do I have?",
+                if (es) "Tienes tres temporizadores. Al de la pasta le quedan casi nueve minutos." else "You have three timers. Pasta has almost nine minutes left.",
+                Card.Timers(
+                    listOf(
+                        timer(1, 10, Duration.ofSeconds(522), "Pasta"),
+                        timer(2, 45, Duration.ofSeconds(1_930), if (es) "Horno" else "Oven"),
+                        timer(3, 5, Duration.ofSeconds(140), null, paused = true),
+                    ),
+                ),
             ),
             "Alarm" to Sample(
                 if (es) "Despiértame a las siete y media entre semana" else "Wake me up at seven thirty on weekdays",
                 if (es) "Tu alarma está puesta a las 7:30 de lunes a viernes." else "Your alarm is set for 7:30 AM on weekdays.",
                 Card.Alarm(LocalTime.of(7, 30), null, weekdays, if (es) "Gimnasio" else "Gym"),
+            ),
+            "Alarms" to Sample(
+                if (es) "¿Qué alarmas tengo?" else "What alarms do I have?",
+                if (es) "Tienes tres alarmas. La siguiente suena mañana a las 7:30." else "You have three alarms. The next one rings tomorrow at 7:30 AM.",
+                Card.Alarms(
+                    listOf(
+                        AlarmItem(1, LocalTime.of(7, 30), null, weekdays, if (es) "Gimnasio" else "Gym", enabled = true),
+                        AlarmItem(2, LocalTime.of(9, 0), null, Recurrence(setOf(DayOfWeek.SATURDAY, DayOfWeek.SUNDAY)), null, enabled = false),
+                        AlarmItem(3, LocalTime.of(16, 45), today.plusDays(3), once, if (es) "Recoger a Leo" else "Pick up Leo", enabled = true),
+                    ),
+                ),
             ),
             "Contact" to Sample(
                 if (es) "Llama a Ana al móvil" else "Call Ana on her mobile",
@@ -75,9 +112,9 @@ internal object PanelSamples {
                 if (es) "Tienes tres mensajes nuevos." else "You have three new messages.",
                 Card.Messages(
                     listOf(
-                        IncomingMessage("k1", MessagingApp.WHATSAPP, "WhatsApp", "Ana García", if (es) "¿Seguimos con la cena de esta noche?" else "Are we still on for dinner tonight?", at(0, 9, 52), true),
-                        IncomingMessage("k2", MessagingApp.SMS, if (es) "Mensajes" else "Messages", if (es) "Mamá" else "Mum", if (es) "Llámame cuando puedas, nada urgente." else "Call me when you can, nothing urgent.", at(0, 8, 30), true),
-                        IncomingMessage("k3", MessagingApp.TELEGRAM, "Telegram", "Pablo", if (es) "Te paso las fotos del viaje en un rato, son un montón" else "Sending you the trip photos in a bit, there are loads of them", at(-1, 21, 4), true),
+                        message("k1", MessagingApp.WHATSAPP, "WhatsApp", "Ana García", if (es) "¿Seguimos con la cena de esta noche?" else "Are we still on for dinner tonight?", at(0, 9, 52)),
+                        message("k2", MessagingApp.SMS, if (es) "Mensajes" else "Messages", if (es) "Mamá" else "Mum", if (es) "Llámame cuando puedas, nada urgente." else "Call me when you can, nothing urgent.", at(0, 8, 30)),
+                        message("k3", MessagingApp.SMS, if (es) "Mensajes" else "Messages", if (es) "Banco" else "Bank", null, at(-1, 21, 4)),
                     ),
                 ),
             ),
@@ -88,12 +125,13 @@ internal object PanelSamples {
             ),
             "Reminders" to Sample(
                 if (es) "¿Qué recordatorios tengo?" else "What are my reminders?",
-                if (es) "Tienes tres recordatorios." else "You have three reminders.",
+                if (es) "Tienes cuatro recordatorios." else "You have four reminders.",
                 Card.Reminders(
                     listOf(
                         ReminderItem(1, if (es) "Recoger el paquete en correos" else "Pick up the parcel at the post office", at(0, 18, 0), once),
                         ReminderItem(2, if (es) "Llamar al dentista" else "Call the dentist", at(1, 9, 0), once),
                         ReminderItem(3, if (es) "Sacar la basura" else "Take out the bins", at(1, 21, 0), Recurrence(setOf(DayOfWeek.WEDNESDAY))),
+                        ReminderItem(4, if (es) "Tomates" else "Tomatoes", null, once, list = if (es) "Compra" else "Shopping"),
                     ),
                 ),
             ),
@@ -127,15 +165,49 @@ internal object PanelSamples {
                 if (es) "Son 12,68." else "That's 12.68.",
                 Card.Calc(if (es) "15 % de 84,50" else "15% of 84.50", if (es) "12,68" else "12.68"),
             ),
+            "Currency" to Sample(
+                if (es) "¿Cuánto son cien dólares en euros?" else "How much is a hundred dollars in euros?",
+                if (es) "Cien dólares son 92,31 euros." else "A hundred dollars is 92.31 euros.",
+                Card.Calc(if (es) "100 USD" else "100 USD", if (es) "92,31 EUR" else "92.31 EUR", rateDate = today.minusDays(1)),
+            ),
+            "Weather" to Sample(
+                if (es) "¿Qué tiempo hace en Madrid?" else "What's the weather in Madrid?",
+                if (es) "En Madrid hay 18 grados y está poco nuboso. Mañana llueve." else "It's 18 degrees and partly cloudy in Madrid. Rain tomorrow.",
+                Card.Weather(
+                    "Madrid", 18, Sky.PARTLY_CLOUDY,
+                    listOf(
+                        day(0, Sky.PARTLY_CLOUDY, 9, 19, 10),
+                        day(1, Sky.RAIN, 8, 14, 80),
+                        day(2, Sky.DRIZZLE, 7, 13, 45),
+                        day(3, Sky.CLOUDY, 6, 15, null),
+                        day(4, Sky.CLEAR, 4, 17, 0),
+                    ),
+                ),
+            ),
+            "Fact" to Sample(
+                if (es) "¿Cuánto mide el Mulhacén?" else "How tall is Mulhacén?",
+                if (es) "El Mulhacén mide 3479 metros." else "Mulhacén is 3,479 metres tall.",
+                Card.Fact(
+                    "Mulhacén",
+                    if (es) "Con 3479 metros, es la montaña más alta de la península ibérica. Está en Sierra Nevada, en la provincia de Granada."
+                    else "At 3,479 metres it is the highest mountain in the Iberian Peninsula. It stands in the Sierra Nevada, in the province of Granada.",
+                    if (es) "https://es.wikipedia.org/wiki/Mulhac%C3%A9n" else "https://en.wikipedia.org/wiki/Mulhac%C3%A9n",
+                ),
+            ),
+            "Playing" to Sample(
+                if (es) "¿Qué está sonando?" else "What's playing?",
+                if (es) "Suena Gymnopédie No. 1, de Erik Satie." else "This is Gymnopédie No. 1, by Erik Satie.",
+                Card.Info("Gymnopédie No. 1", if (es) "Erik Satie, Música" else "Erik Satie, Music"),
+            ),
             "Info" to Sample(
                 if (es) "¿Cuánta batería me queda?" else "How much battery do I have?",
                 if (es) "Te queda un 82 % de batería, suficiente para el día." else "You're at 82%, plenty for the day.",
                 Card.Info(if (es) "Batería" else "Battery", if (es) "82 %" else "82%"),
             ),
             "Handoff" to Sample(
-                if (es) "¿Qué tiempo hará mañana en Madrid?" else "What's the weather tomorrow in Madrid?",
-                if (es) "Te lo enseño en Weather." else "Here's Weather for that.",
-                Card.Handoff("Weather", if (es) "mañana en Madrid" else "tomorrow in Madrid"),
+                if (es) "Llévame a la estación de Atocha" else "Take me to Atocha station",
+                if (es) "Abro Maps con la ruta." else "Opening Maps with the route.",
+                Card.Handoff("Maps", if (es) "estación de Atocha" else "Atocha station"),
             ),
             "Choices" to Sample(
                 if (es) "Llama a Ana" else "Call Ana",
@@ -172,10 +244,10 @@ internal object PanelSamples {
         return List(count) { i ->
             val (title, hm, place) = pool[i % pool.size]
             val start = today.plusDays((i / 4).toLong()).atTime(hm.first, hm.second)
-            EventItem(title, start, start.plusMinutes(if (i % 3 == 0) 60 else 45), allDay = false, location = place)
+            EventItem(i + 1L, title, start, start.plusMinutes(if (i % 3 == 0) 60 else 45), allDay = false, location = place)
         }.sortedBy { it.start }.let { list ->
             // One all-day event on the first day, as calendars report them.
-            if (count >= 4) listOf(EventItem(if (es) "Cumpleaños de Pablo" else "Pablo's birthday", today.atStartOfDay(), today.plusDays(1).atStartOfDay(), allDay = true, location = null)) + list.dropLast(1) else list
+            if (count >= 4) listOf(EventItem(100, if (es) "Cumpleaños de Pablo" else "Pablo's birthday", today.atStartOfDay(), today.plusDays(1).atStartOfDay(), allDay = true, location = null)) + list.dropLast(1) else list
         }
     }
 }

@@ -20,35 +20,72 @@ val Figtree: FontFamily = FontFamily(
     },
 )
 
-private fun style(size: Int, line: Int, weight: FontWeight, tracking: Double = 0.0) = TextStyle(
+private fun style(size: Int, line: Int, weight: FontWeight, tracking: Double = 0.0, tabular: Boolean = false) = TextStyle(
     fontFamily = Figtree,
     fontWeight = weight,
     fontSize = size.sp,
     lineHeight = line.sp,
     letterSpacing = tracking.sp,
+    fontFeatureSettings = if (tabular) "tnum" else null,
 )
 
-/** Material 3 type scale in Figtree. */
+/**
+ * The one type scale of the app, the panel and the ringing screen: nine sizes, 12 to 56 sp. Numerals that change
+ * while on screen (countdowns, clocks) use tabular figures so they do not jitter.
+ */
+object CardoType {
+    /** Clock faces and countdowns. */
+    val Display = style(56, 60, FontWeight.SemiBold, -1.0, tabular = true)
+
+    /** A result or a value that is the answer. */
+    val Numeral = style(44, 50, FontWeight.SemiBold, -0.5, tabular = true)
+
+    /** The opening line of a first-run step. */
+    val Headline = style(36, 42, FontWeight.SemiBold, -0.25)
+
+    /** The title of a step or of a ringing alarm. */
+    val Title = style(28, 34, FontWeight.SemiBold)
+
+    /** Screen titles and the main line of a card. */
+    val Subtitle = style(22, 28, FontWeight.SemiBold)
+
+    /** What Cardo answers. */
+    val Reply = style(18, 26, FontWeight.Medium)
+    val Body = style(16, 24, FontWeight.Normal, 0.15)
+
+    /** Row titles and buttons. */
+    val BodyStrong = style(16, 22, FontWeight.SemiBold, 0.1)
+
+    /** What the user said. */
+    val Transcript = style(16, 22, FontWeight.Medium, 0.1)
+    val Small = style(14, 20, FontWeight.Normal, 0.2)
+
+    /** Section titles, chips and small buttons. */
+    val Label = style(14, 20, FontWeight.SemiBold, 0.1)
+    val Caption = style(12, 16, FontWeight.Medium, 0.3)
+}
+
+/** The Material slots, each one a step of [CardoType]. */
 val CardoTypography = Typography(
-    displayLarge = style(56, 64, FontWeight.SemiBold, -0.5),
-    displayMedium = style(44, 52, FontWeight.SemiBold, -0.25),
-    displaySmall = style(36, 44, FontWeight.SemiBold),
-    headlineLarge = style(32, 40, FontWeight.SemiBold),
-    headlineMedium = style(28, 36, FontWeight.SemiBold),
-    headlineSmall = style(24, 32, FontWeight.SemiBold),
-    titleLarge = style(22, 28, FontWeight.SemiBold),
-    titleMedium = style(16, 24, FontWeight.SemiBold, 0.1),
-    titleSmall = style(14, 20, FontWeight.SemiBold, 0.1),
-    bodyLarge = style(16, 24, FontWeight.Normal, 0.15),
-    bodyMedium = style(14, 20, FontWeight.Normal, 0.2),
-    bodySmall = style(12, 16, FontWeight.Normal, 0.3),
-    labelLarge = style(14, 20, FontWeight.SemiBold, 0.1),
-    labelMedium = style(12, 16, FontWeight.Medium, 0.4),
-    labelSmall = style(11, 16, FontWeight.Medium, 0.5),
+    displayLarge = CardoType.Display,
+    displayMedium = CardoType.Numeral,
+    displaySmall = CardoType.Headline,
+    headlineLarge = CardoType.Headline,
+    headlineMedium = CardoType.Title,
+    headlineSmall = CardoType.Subtitle,
+    titleLarge = CardoType.Subtitle,
+    titleMedium = CardoType.BodyStrong,
+    titleSmall = CardoType.Label,
+    bodyLarge = CardoType.Body,
+    bodyMedium = CardoType.Small,
+    bodySmall = CardoType.Caption,
+    labelLarge = CardoType.Label,
+    labelMedium = CardoType.Caption,
+    labelSmall = CardoType.Caption,
 )
 
-/** Panel text: what the user said (16 sp, small above the bloom) and what Cardo answers (18 sp). */
+/** Panel text: what the user said (small, above the bloom) and what Cardo answers. */
 object CardoTextStyles {
-    val Transcript: TextStyle = style(16, 22, FontWeight.Medium, 0.1)
-    val Reply: TextStyle = style(18, 26, FontWeight.Medium)
+    val Transcript: TextStyle = CardoType.Transcript
+    val Reply: TextStyle = CardoType.Reply
 }

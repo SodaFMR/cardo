@@ -226,7 +226,7 @@ class AssistantPanelTest {
     @Test
     fun timerCountsDownFromWhenTheCardAppears() {
         val clock = MutableClock(PanelSamples.clock.instant(), PanelSamples.zone)
-        setPanel(PanelUiState(PanelPhase.Result, "Set a timer", Response("Ten minutes.", "", Lang.EN, Card.Timer(Duration.ofMinutes(10), null))), clock)
+        setPanel(PanelUiState(PanelPhase.Result, "Set a timer", Response("Ten minutes.", "", Lang.EN, Card.Timers(listOf(PanelSamples.timer(1, 10, Duration.ofMinutes(10), null))))), clock)
         rule.onNodeWithText("10:00").assertExists()
         clock.now = clock.now.plusSeconds(65)
         rule.mainClock.advanceTimeBy(1_100)

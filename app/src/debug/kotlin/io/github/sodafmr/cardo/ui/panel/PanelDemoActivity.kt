@@ -14,8 +14,10 @@ import androidx.compose.runtime.withFrameNanos
 import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.brain.schema.Card
 import io.github.sodafmr.cardo.brain.schema.Response
+import io.github.sodafmr.cardo.brain.schema.TimerItem
 import kotlinx.coroutines.delay
 import java.time.Duration
+import java.time.Instant
 import kotlin.math.abs
 import kotlin.math.sin
 
@@ -84,6 +86,6 @@ class PanelDemoActivity : ComponentActivity() {
 
     private companion object {
         const val TRANSCRIPT = "Set a timer for ten minutes"
-        val Reply = Response("Ten minutes, starting now.", "", Lang.EN, Card.Timer(Duration.ofMinutes(10), null))
+        val Reply = Response("Ten minutes, starting now.", "", Lang.EN, Card.Timers(listOf(TimerItem(1, Duration.ofMinutes(10), Duration.ofMinutes(10), Instant.now().plusSeconds(600), null))))
     }
 }

@@ -32,7 +32,8 @@ sealed interface Card {
 
     data class Note(val text: String) : Card
 
-    data class Calc(val expression: String, val result: String) : Card
+    /** [rateDate] is set for money: the day of the exchange rate, shown with the credit of its source. */
+    data class Calc(val expression: String, val result: String, val rateDate: LocalDate? = null) : Card
 
     data class Info(val title: String, val value: String) : Card
 

@@ -442,7 +442,7 @@ internal class Answers(private val w: ResponseWriter, private val clock: Clock, 
         val from = Formats.amount(o.value, lang) + " " + Currencies.name(o.from, o.value, lang)
         val to = Formats.amount(result, lang) + " " + Currencies.name(o.to, result, lang)
         val rate = if (o.asOf == today) t("rate.today", lang) else t("rate.day", lang, Formats.shortDate(o.asOf, today, lang))
-        return w.response(lang, t("done.money", lang, from, to, rate), card = Card.Calc(from, to))
+        return w.response(lang, t("done.money", lang, from, to, rate), card = Card.Calc(from, to, o.asOf))
     }
 
     // ---- weather ---------------------------------------------------------------------------------------------------

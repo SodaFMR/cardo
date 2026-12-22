@@ -33,12 +33,12 @@ fun MessagesCard(card: Card.Messages, modifier: Modifier = Modifier) {
 @Composable
 private fun MessageRow(message: IncomingMessage, formats: PanelFormats) {
     Row(Modifier.semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.Top) {
-        Monogram(message.sender, 40.dp)
+        Monogram(message.sender.shown, 40.dp)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    message.sender,
+                    message.sender.shown,
                     style = PanelType.TitleSmall,
                     color = PanelPalette.Text,
                     maxLines = 1,
@@ -53,7 +53,7 @@ private fun MessageRow(message: IncomingMessage, formats: PanelFormats) {
                     maxLines = 1,
                 )
             }
-            Text(message.text, style = PanelType.BodySmall, color = PanelPalette.Reply, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(message.text?.shown ?: stringResource(R.string.card_message_code), style = PanelType.BodySmall, color = PanelPalette.Reply, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
     }
 }

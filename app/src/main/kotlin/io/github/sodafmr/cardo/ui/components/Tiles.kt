@@ -24,6 +24,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import io.github.sodafmr.cardo.ui.theme.Corners
+import io.github.sodafmr.cardo.ui.theme.Space
 
 /*
  * The grouped-list look shared by Settings, Reminders, Notes, Privacy and About, and the same as Home's shortcuts:
@@ -31,11 +33,13 @@ import androidx.compose.ui.unit.dp
  * night violet (dark), with a hairline border.
  */
 
-internal val ScreenMargin = 20.dp
+internal val ScreenMargin = Space.XL
 internal val MaxContentWidth = 560.dp
-private val OuterCorner = 24.dp
-private val InnerCorner = 8.dp
-private val TileGap = 3.dp
+private val OuterCorner = Corners.Card
+private val InnerCorner = Corners.Tight
+
+/** The seam between two tiles of a group: thinner than any spacing step, so the group reads as one object. */
+internal val TileGap = 3.dp
 
 /** A lone tile or a card: all four corners large. */
 internal val CardShape: Shape = RoundedCornerShape(OuterCorner)
@@ -79,12 +83,12 @@ internal fun TileGroup(modifier: Modifier = Modifier, content: TileGroupScope.()
 @Composable
 internal fun SectionHeader(text: String, modifier: Modifier = Modifier, icon: ImageVector? = null) {
     Row(
-        modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 28.dp, bottom = 10.dp),
+        modifier.fillMaxWidth().padding(start = Space.L, end = Space.L, top = Space.Section, bottom = Space.M),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) {
             Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
-            Spacer(Modifier.width(10.dp))
+            Spacer(Modifier.width(Space.S))
         }
         Text(
             text,
@@ -102,6 +106,6 @@ internal fun SectionNote(text: String, modifier: Modifier = Modifier) {
         text,
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+        modifier = modifier.fillMaxWidth().padding(start = Space.L, end = Space.L, bottom = Space.M),
     )
 }

@@ -1,22 +1,17 @@
 package io.github.sodafmr.cardo.settings
 
+import io.github.sodafmr.cardo.actions.SearchEngine
 import io.github.sodafmr.cardo.brain.Lang
-import java.util.Locale
 
 enum class ListeningMode { ALWAYS, SCREEN_ON_OR_CHARGING, CHARGING_ONLY, OFF }
 
 enum class SensitivityPref { LOW, NORMAL, HIGH }
-
-enum class LanguageMode { AUTO, FIXED }
 
 enum class VoiceFeedback { AUTOMATIC, ALWAYS, NEVER }
 
 enum class LockRule { ALLOW, CONFIRM, UNLOCK }
 
 enum class LockGroup { CALLS, MESSAGES, CALENDAR, REMINDERS_NOTES, APPS }
-
-/** Spanish when the device language is Spanish, English otherwise. */
-fun defaultPrimaryLang(locale: Locale): Lang = if (locale.language == "es") Lang.ES else Lang.EN
 
 val DefaultLockRules: Map<LockGroup, LockRule> = mapOf(
     LockGroup.CALLS to LockRule.ALLOW,
@@ -26,12 +21,22 @@ val DefaultLockRules: Map<LockGroup, LockRule> = mapOf(
     LockGroup.APPS to LockRule.UNLOCK,
 )
 
+/**
+ * @param lang the one language Cardo listens, speaks and shows its screens in. English until the user picks.
+ * @param onboardingStep the name of the setup step to come back to, while setup is not finished.
+ * @param bareWakeWord also wake on "Cardo" alone, without "Hey" or "Oye".
+ * @param onlyMyVoice answer the wake phrase only when the enrolled voice says it.
+ * @param sendWithoutConfirming send a dictated message without reading it back first.
+ * @param musicApp the package of the app that plays music when none is named.
+ */
 data class CardoPrefs(
+    val lang: Lang = Lang.EN,
     val onboardingDone: Boolean = false,
+    val onboardingStep: String? = null,
     val listeningMode: ListeningMode = ListeningMode.ALWAYS,
     val sensitivity: SensitivityPref = SensitivityPref.NORMAL,
-    val languageMode: LanguageMode = LanguageMode.AUTO,
-    val primaryLang: Lang = defaultPrimaryLang(Locale.getDefault()),
+    val bareWakeWord: Boolean = false,
+    val onlyMyVoice: Boolean = true,
     val voiceEn: String? = null,
     val voiceEs: String? = null,
     val speechRate: Float = 1.0f,
@@ -40,8 +45,23 @@ data class CardoPrefs(
     val earcons: Boolean = true,
     val haptics: Boolean = true,
     val readMessages: Boolean = false,
+    val sendWithoutConfirming: Boolean = false,
     val calendarId: Long? = null,
+    val searchEngine: SearchEngine = SearchEngine.DUCKDUCKGO,
+    val homeCity: String? = null,
+    val homeAddress: String? = null,
+    val workAddress: String? = null,
+    val musicApp: String? = null,
     val historyEnabled: Boolean = false,
     val lowBatteryPause: Boolean = true,
-    val searchUrlPrefix: String = "https://duckduckgo.com/?q=",
-)
+) {
+    /** The voice chosen for [lang]; null is the default one. */
+    val voice: String? get() = if (lang == Lang.ES) voiceEs else voiceEn
+}
+
+/** The longest place name or address Cardo keeps. */
+const val MAX_PLACE_LENGTH = 120
+
+/** A place typed by the user: trimmed, one line, at most [MAX_PLACE_LENGTH] characters; null when nothing is left. */
+fun cleanPlace(raw: String): String? =
+    raw.filterNot { it.isISOControl() }.trim().replace(Regex("\\s+"), " ").take(MAX_PLACE_LENGTH).trim().ifEmpty { null }

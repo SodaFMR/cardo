@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import io.github.sodafmr.cardo.actions.SearchEngine
 import io.github.sodafmr.cardo.brain.Lang
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -18,11 +19,13 @@ import kotlinx.coroutines.flow.map
 private val Context.cardoDataStore: DataStore<Preferences> by preferencesDataStore(name = "cardo_prefs")
 
 private object Keys {
+    val lang = stringPreferencesKey("lang")
     val onboardingDone = booleanPreferencesKey("onboarding_done")
+    val onboardingStep = stringPreferencesKey("onboarding_step")
     val listeningMode = stringPreferencesKey("listening_mode")
     val sensitivity = stringPreferencesKey("sensitivity")
-    val languageMode = stringPreferencesKey("language_mode")
-    val primaryLang = stringPreferencesKey("primary_lang")
+    val bareWakeWord = booleanPreferencesKey("bare_wake_word")
+    val onlyMyVoice = booleanPreferencesKey("only_my_voice")
     val voiceEn = stringPreferencesKey("voice_en")
     val voiceEs = stringPreferencesKey("voice_es")
     val speechRate = floatPreferencesKey("speech_rate")
@@ -30,10 +33,15 @@ private object Keys {
     val earcons = booleanPreferencesKey("earcons")
     val haptics = booleanPreferencesKey("haptics")
     val readMessages = booleanPreferencesKey("read_messages")
+    val sendWithoutConfirming = booleanPreferencesKey("send_without_confirming")
     val calendarId = longPreferencesKey("calendar_id")
     val historyEnabled = booleanPreferencesKey("history_enabled")
     val lowBatteryPause = booleanPreferencesKey("low_battery_pause")
-    val searchUrlPrefix = stringPreferencesKey("search_url_prefix")
+    val searchEngine = stringPreferencesKey("search_engine")
+    val homeCity = stringPreferencesKey("home_city")
+    val homeAddress = stringPreferencesKey("home_address")
+    val workAddress = stringPreferencesKey("work_address")
+    val musicApp = stringPreferencesKey("music_app")
 
     /** One string key per lock group, so a new group never invalidates stored rules. */
     fun lock(group: LockGroup) = stringPreferencesKey("lock_${group.name}")
@@ -45,11 +53,13 @@ private inline fun <reified E : Enum<E>> Preferences.enumOrNull(key: Preferences
 private fun Preferences.toCardoPrefs(): CardoPrefs {
     val d = CardoPrefs()
     return CardoPrefs(
+        lang = enumOrNull<Lang>(Keys.lang) ?: d.lang,
         onboardingDone = this[Keys.onboardingDone] ?: d.onboardingDone,
+        onboardingStep = this[Keys.onboardingStep],
         listeningMode = enumOrNull<ListeningMode>(Keys.listeningMode) ?: d.listeningMode,
         sensitivity = enumOrNull<SensitivityPref>(Keys.sensitivity) ?: d.sensitivity,
-        languageMode = enumOrNull<LanguageMode>(Keys.languageMode) ?: d.languageMode,
-        primaryLang = enumOrNull<Lang>(Keys.primaryLang) ?: d.primaryLang,
+        bareWakeWord = this[Keys.bareWakeWord] ?: d.bareWakeWord,
+        onlyMyVoice = this[Keys.onlyMyVoice] ?: d.onlyMyVoice,
         voiceEn = this[Keys.voiceEn],
         voiceEs = this[Keys.voiceEs],
         speechRate = this[Keys.speechRate] ?: d.speechRate,
@@ -60,10 +70,15 @@ private fun Preferences.toCardoPrefs(): CardoPrefs {
         earcons = this[Keys.earcons] ?: d.earcons,
         haptics = this[Keys.haptics] ?: d.haptics,
         readMessages = this[Keys.readMessages] ?: d.readMessages,
+        sendWithoutConfirming = this[Keys.sendWithoutConfirming] ?: d.sendWithoutConfirming,
         calendarId = this[Keys.calendarId],
         historyEnabled = this[Keys.historyEnabled] ?: d.historyEnabled,
         lowBatteryPause = this[Keys.lowBatteryPause] ?: d.lowBatteryPause,
-        searchUrlPrefix = this[Keys.searchUrlPrefix] ?: d.searchUrlPrefix,
+        searchEngine = enumOrNull<SearchEngine>(Keys.searchEngine) ?: d.searchEngine,
+        homeCity = this[Keys.homeCity],
+        homeAddress = this[Keys.homeAddress],
+        workAddress = this[Keys.workAddress],
+        musicApp = this[Keys.musicApp],
     )
 }
 
@@ -75,11 +90,13 @@ private fun <T> MutablePreferences.setOrRemove(
 }
 
 private fun MutablePreferences.write(p: CardoPrefs) {
+    this[Keys.lang] = p.lang.name
     this[Keys.onboardingDone] = p.onboardingDone
+    setOrRemove(Keys.onboardingStep, p.onboardingStep)
     this[Keys.listeningMode] = p.listeningMode.name
     this[Keys.sensitivity] = p.sensitivity.name
-    this[Keys.languageMode] = p.languageMode.name
-    this[Keys.primaryLang] = p.primaryLang.name
+    this[Keys.bareWakeWord] = p.bareWakeWord
+    this[Keys.onlyMyVoice] = p.onlyMyVoice
     setOrRemove(Keys.voiceEn, p.voiceEn)
     setOrRemove(Keys.voiceEs, p.voiceEs)
     this[Keys.speechRate] = p.speechRate
@@ -90,10 +107,15 @@ private fun MutablePreferences.write(p: CardoPrefs) {
     this[Keys.earcons] = p.earcons
     this[Keys.haptics] = p.haptics
     this[Keys.readMessages] = p.readMessages
+    this[Keys.sendWithoutConfirming] = p.sendWithoutConfirming
     setOrRemove(Keys.calendarId, p.calendarId)
     this[Keys.historyEnabled] = p.historyEnabled
     this[Keys.lowBatteryPause] = p.lowBatteryPause
-    this[Keys.searchUrlPrefix] = p.searchUrlPrefix
+    this[Keys.searchEngine] = p.searchEngine.name
+    setOrRemove(Keys.homeCity, p.homeCity)
+    setOrRemove(Keys.homeAddress, p.homeAddress)
+    setOrRemove(Keys.workAddress, p.workAddress)
+    setOrRemove(Keys.musicApp, p.musicApp)
 }
 
 class SettingsRepository internal constructor(private val store: DataStore<Preferences>) {

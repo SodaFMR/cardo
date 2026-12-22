@@ -76,7 +76,7 @@ private fun DesignSheet() {
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 listOf(
-                    "Bract Sage" to CardoColors.BractSage,
+                    "Petal Rose" to CardoColors.PetalRose,
                     "Night" to CardoColors.Night,
                     "Petal White" to CardoColors.PetalWhite,
                 ).forEach { (n, c) -> Swatch(n, c, Modifier.weight(1f)) }

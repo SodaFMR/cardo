@@ -12,8 +12,9 @@ import io.github.sodafmr.cardo.brain.schema.UiAction
 @Composable
 fun CardHost(card: Card, modifier: Modifier = Modifier, onUiAction: (UiAction) -> Unit = {}) {
     when (card) {
-        is Card.Timer -> TimerCard(card, modifier)
+        is Card.Timers -> TimersCard(card, modifier)
         is Card.Alarm -> AlarmCard(card, modifier)
+        is Card.Alarms -> AlarmsCard(card, modifier)
         is Card.Contact -> ContactCard(card, modifier)
         is Card.Message -> MessageCard(card, modifier)
         is Card.Messages -> MessagesCard(card, modifier)
@@ -24,6 +25,8 @@ fun CardHost(card: Card, modifier: Modifier = Modifier, onUiAction: (UiAction) -
         is Card.Note -> NoteCard(card, modifier)
         is Card.Calc -> CalcCard(card, modifier)
         is Card.Info -> InfoCard(card, modifier)
+        is Card.Weather -> WeatherCard(card, modifier)
+        is Card.Fact -> FactCard(card, modifier)
         is Card.Handoff -> HandoffCard(card, modifier)
         is Card.Choices -> ChoicesCard(card, onPick = { onUiAction(UiAction.Pick(it)) }, modifier = modifier)
     }

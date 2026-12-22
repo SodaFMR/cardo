@@ -17,6 +17,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -39,7 +40,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -48,6 +48,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -57,10 +58,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.Paint
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
@@ -76,152 +75,208 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import io.github.sodafmr.cardo.R
+import io.github.sodafmr.cardo.net.NetMode
 import io.github.sodafmr.cardo.settings.ListeningMode
+import io.github.sodafmr.cardo.ui.components.ActionTile
+import io.github.sodafmr.cardo.ui.components.CardShape
 import io.github.sodafmr.cardo.ui.components.HeroFlower
-import io.github.sodafmr.cardo.ui.components.NoInternetBadge
+import io.github.sodafmr.cardo.ui.components.ModeBadge
+import io.github.sodafmr.cardo.ui.components.ScreenMargin
+import io.github.sodafmr.cardo.ui.components.TileGap
 import io.github.sodafmr.cardo.ui.components.cardoCardColor
-import io.github.sodafmr.cardo.ui.components.isLightTheme
+import io.github.sodafmr.cardo.ui.components.cardoTileBorder
+import io.github.sodafmr.cardo.ui.components.tileShape
 import io.github.sodafmr.cardo.ui.flower.FlowerFrame
 import io.github.sodafmr.cardo.ui.flower.FlowerState
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
 import io.github.sodafmr.cardo.ui.panel.cards.PanelPalette
+import io.github.sodafmr.cardo.ui.theme.CardoType
 import io.github.sodafmr.cardo.ui.theme.LocalReducedMotion
+import io.github.sodafmr.cardo.ui.theme.Space
 
 /**
- * What Home shows. P7 builds it from the settings and the wake-word service.
+ * What Home shows. Its host builds it from the settings, the permissions and the wake listener.
  *
- * @param listening the user's listening switch (on unless the listening mode is Off).
- * @param listeningMode when Cardo listens while the switch is on; anything but Always is spelled out under the status.
- * @param pausedReason why listening is paused right now although the switch is on ("During a call"), already
- *   localized; null while Cardo is really listening.
+ * @param status what listening is really doing, see [homeStatus].
+ * @param listeningMode when Cardo listens; anything but Always is spelled out under the status.
+ * @param bareWakeWord the wake phrase is "Cardo" alone.
+ * @param modes what this app can offer; with only [NetMode.OFFLINE] the badge says it has no internet permission.
+ * @param mode what the user chose to let out of the phone, null while undecided.
  * @param isDefaultAssistant false shows a banner that leads to the digital-assistant setting.
  * @param upcomingReminders how many reminders are still to come (shown on the Reminders tile).
+ * @param nextAlarm when the next alarm rings ("tomorrow, 7:30"), already written out; null when none is set.
+ * @param runningTimers how many timers are counting down.
  */
 @Immutable
 data class HomeUiState(
-    val listening: Boolean,
-    val listeningMode: ListeningMode,
-    val pausedReason: String?,
-    val isDefaultAssistant: Boolean,
-    val upcomingReminders: Int,
+    val status: HomeStatus,
+    val listeningMode: ListeningMode = ListeningMode.ALWAYS,
+    val bareWakeWord: Boolean = false,
+    val modes: Set<NetMode> = setOf(NetMode.OFFLINE, NetMode.ONLINE_ANSWERS),
+    val mode: NetMode? = null,
+    val isDefaultAssistant: Boolean = true,
+    val upcomingReminders: Int = 0,
+    val nextAlarm: String? = null,
+    val runningTimers: Int = 0,
 )
 
+/** What Home asks of its host. */
+interface HomeCallbacks {
+    /** The listening switch. */
+    fun setListening(on: Boolean)
+
+    /** Ask for the microphone, which listening needs. */
+    fun allowMicrophone()
+
+    /** The bloom was tapped: open the assistant. */
+    fun talk()
+
+    fun openClock()
+
+    fun openReminders()
+
+    fun openNotes()
+
+    fun openSettings()
+
+    /** The badge: what Cardo sends and to whom. */
+    fun openPrivacy()
+
+    /** The banner: choose Cardo as the digital assistant. */
+    fun fixAssistant()
+}
+
 /** The pieces of Home that other screens can share an element with (navigation attaches the transitions). */
-enum class HomeElement { Hero, Reminders, Notes, Settings }
+enum class HomeElement { Hero, Clock, Reminders, Notes, Settings }
 
 internal object HomeTags {
     const val LISTENING = "home_listening"
+    const val ALLOW_MIC = "home_allow_mic"
     const val ASSISTANT_BANNER = "home_assistant_banner"
     const val TRY_SAYING = "home_try_saying"
-    const val PRIVACY = "home_privacy"
+    const val BADGE = "home_badge"
     const val HERO = "home_hero"
+    const val TILE_CLOCK = "home_tile_clock"
     const val TILE_REMINDERS = "home_tile_reminders"
     const val TILE_NOTES = "home_tile_notes"
     const val TILE_SETTINGS = "home_tile_settings"
 }
 
 /**
- * Where users land every time they open Cardo. Stateless: [state] says what to show and every tap goes to a callback.
- * Host it inside [io.github.sodafmr.cardo.ui.theme.CardoTheme]; it follows light/dark.
+ * Where users land every time they open Cardo. Stateless: [state] says what to show and every tap goes to
+ * [callbacks]. Host it inside [io.github.sodafmr.cardo.ui.theme.CardoTheme]; it follows light and dark.
  *
- * Top to bottom, in one scrolling column (so long Spanish and 200% text never clip):
- * - "Cardo" and the "No internet permission" badge (opens the privacy settings);
- * - the flower: alive and flowing while Cardo is listening (its florets follow [level]), greyed and still-ish while
- *   listening is off or paused;
- * - the listening status, which is also the switch: "Listening for “Cardo”" with the mode or the pause reason under it;
+ * - "Cardo" and the badge of what may leave the phone (opens what Cardo sends);
+ * - the bloom: alive while Cardo is listening (its florets follow [level]), greyed and nearly still while it is
+ *   not; tapping it opens the assistant;
+ * - the listening status, which is also the switch, and says what is really happening: listening and for what
+ *   phrase, paused and why, off, or without the microphone (with the button that asks for it);
  * - a calm banner while Cardo is not the default assistant;
- * - the "Try saying…" carousel;
- * - shortcuts to Reminders (with the count), Notes and Settings.
+ * - the "Try saying" carousel;
+ * - shortcuts to alarms and timers, reminders, notes and settings.
  *
- * @param level live microphone level 0..1 for the flower, read every frame.
+ * A narrow window is one scrolling column, so long text and 200 % sizes never clip. A wide one (a phone on its side,
+ * an open foldable, a tablet) has two columns: the bloom and the status, and beside them the examples and shortcuts.
+ *
+ * @param level live microphone level 0..1 for the bloom, read every frame.
  * @param sharedElement a modifier for each [HomeElement] container, so navigation can attach shared-element
- *   transitions from a tile (or the flower) to its screen.
+ *   transitions from a tile (or the bloom) to its screen.
  */
 @Composable
 fun HomeScreen(
     state: HomeUiState,
     level: () -> Float,
-    onToggleListening: (Boolean) -> Unit,
-    onOpenReminders: () -> Unit,
-    onOpenNotes: () -> Unit,
-    onOpenSettings: () -> Unit,
-    onOpenPrivacy: () -> Unit,
-    onFixAssistant: () -> Unit,
+    callbacks: HomeCallbacks,
     modifier: Modifier = Modifier,
     sharedElement: @Composable (HomeElement) -> Modifier = { Modifier },
-) = HomeScreenContent(
-    state, level, onToggleListening, onOpenReminders, onOpenNotes, onOpenSettings, onOpenPrivacy, onFixAssistant,
-    modifier, sharedElement, flowerFrame = null,
-)
+) = HomeScreenContent(state, level, callbacks, modifier, sharedElement, flowerFrame = null)
 
-/** [HomeScreen] with the flower pinned to [flowerFrame] (screenshots); null animates it. */
+/** [HomeScreen] with the bloom pinned to [flowerFrame] (screenshots); null animates it. */
 @Composable
 internal fun HomeScreenContent(
     state: HomeUiState,
     level: () -> Float,
-    onToggleListening: (Boolean) -> Unit,
-    onOpenReminders: () -> Unit,
-    onOpenNotes: () -> Unit,
-    onOpenSettings: () -> Unit,
-    onOpenPrivacy: () -> Unit,
-    onFixAssistant: () -> Unit,
+    callbacks: HomeCallbacks,
     modifier: Modifier = Modifier,
     sharedElement: @Composable (HomeElement) -> Modifier = { Modifier },
     flowerFrame: FlowerFrame? = null,
 ) {
-    val awake = state.listening && state.pausedReason == null
-    Box(
+    BoxWithConstraints(
         modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .windowInsetsPadding(WindowInsets.safeDrawing),
         contentAlignment = Alignment.TopCenter,
     ) {
-        Column(
-            Modifier
-                .widthIn(max = MaxContentWidth)
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(start = Margin, end = Margin, top = 8.dp, bottom = 32.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            TopBar(onOpenPrivacy)
-            BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                Hero(awake, level, flowerFrame, heroSize(maxWidth, LocalDensity.current.fontScale), sharedElement(HomeElement.Hero).testTag(HomeTags.HERO))
+        val fontScale = LocalDensity.current.fontScale
+        val hero: @Composable (Dp) -> Unit = { size ->
+            Hero(state.status.listening, level, flowerFrame, size, sharedElement(HomeElement.Hero).testTag(HomeTags.HERO), callbacks::talk)
+        }
+        if (maxWidth >= TwoColumnWidth) {
+            val heroSize = heroSize(maxWidth / 2, maxHeight, fontScale)
+            Column(
+                Modifier.widthIn(max = TwoColumnMax).fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = Space.XXL, end = Space.XXL, top = Space.S, bottom = Space.Section),
+            ) {
+                TopBar(state, callbacks::openPrivacy)
+                Row(horizontalArrangement = Arrangement.spacedBy(Space.Section)) {
+                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                        hero(heroSize)
+                        ListeningCard(state, callbacks)
+                        AssistantBanner(visible = !state.isDefaultAssistant, onFix = callbacks::fixAssistant)
+                    }
+                    Column(Modifier.weight(1f).padding(top = Space.L)) {
+                        TrySaying()
+                        Spacer(Modifier.height(Space.XXL))
+                        Shortcuts(state, callbacks, sharedElement)
+                    }
+                }
             }
-            ListeningCard(state, onToggleListening)
-            AssistantBanner(visible = !state.isDefaultAssistant, onFix = onFixAssistant)
-            Spacer(Modifier.height(SectionGap))
-            TrySaying()
-            Spacer(Modifier.height(SectionGap))
-            Shortcuts(state.upcomingReminders, onOpenReminders, onOpenNotes, onOpenSettings, sharedElement)
+        } else {
+            val heroSize = heroSize(maxWidth - ScreenMargin * 2, maxHeight, fontScale)
+            Column(
+                Modifier
+                    .widthIn(max = OneColumnMax)
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .padding(start = ScreenMargin, end = ScreenMargin, top = Space.S, bottom = Space.Section),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                TopBar(state, callbacks::openPrivacy)
+                hero(heroSize)
+                ListeningCard(state, callbacks)
+                AssistantBanner(visible = !state.isDefaultAssistant, onFix = callbacks::fixAssistant)
+                Spacer(Modifier.height(Space.XXL))
+                TrySaying()
+                Spacer(Modifier.height(Space.XXL))
+                Shortcuts(state, callbacks, sharedElement)
+            }
         }
     }
 }
 
+private val TwoColumnWidth = 720.dp
+private val TwoColumnMax = 1040.dp
+private val OneColumnMax = 560.dp
+
 // --- top bar -----------------------------------------------------------------------------------------
 
-/** The wordmark and the privacy badge; at large text sizes the badge wraps under the wordmark. */
+/** The wordmark and the badge; at large text sizes the badge wraps under the wordmark. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun TopBar(onOpenPrivacy: () -> Unit) {
+private fun TopBar(state: HomeUiState, onOpenPrivacy: () -> Unit) {
     FlowRow(
-        Modifier.fillMaxWidth().padding(bottom = 4.dp),
+        Modifier.fillMaxWidth().padding(bottom = Space.XS),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(Space.XS),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             stringResource(R.string.app_name),
-            style = MaterialTheme.typography.headlineSmall,
+            style = CardoType.Subtitle,
             color = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier.padding(end = 16.dp).semantics { heading() },
+            modifier = Modifier.padding(end = Space.L).semantics { heading() },
         )
-        NoInternetBadge(
-            Modifier.testTag(HomeTags.PRIVACY),
-            onClickLabel = stringResource(R.string.home_privacy_open),
-            onClick = onOpenPrivacy,
-        )
+        ModeBadge(state.modes, state.mode, Modifier.testTag(HomeTags.BADGE), onClickLabel = stringResource(R.string.badge_open), onClick = onOpenPrivacy)
     }
 }
 
@@ -231,10 +286,10 @@ private fun TopBar(onOpenPrivacy: () -> Unit) {
  * The hero flower. While Cardo listens it is the live listening bloom (idle flow, florets following the microphone).
  * While listening is off or paused it goes dormant: it keeps its gentle flow (a plant at rest, not a frozen image),
  * stops reacting to sound, loses most of its colour and settles a little smaller, on a slow spring (a fade under
- * reduced motion), so "not listening" reads at a glance without words.
+ * reduced motion), so "not listening" reads at a glance without words. Tapping it opens the assistant.
  */
 @Composable
-private fun Hero(awake: Boolean, level: () -> Float, frame: FlowerFrame?, size: Dp, modifier: Modifier) {
+private fun Hero(awake: Boolean, level: () -> Float, frame: FlowerFrame?, size: Dp, modifier: Modifier, onTalk: () -> Unit) {
     val reduced = LocalReducedMotion.current
     val dormancy by animateFloatAsState(
         if (awake) 0f else 1f,
@@ -246,7 +301,14 @@ private fun Hero(awake: Boolean, level: () -> Float, frame: FlowerFrame?, size: 
         level = if (awake) level else Silent,
         frame = frame,
         size = size,
-        modifier = modifier,
+        // The whole bloom opens the assistant; it has no ripple, the panel rising from it is the answer.
+        modifier = modifier.clip(CircleShape).clickable(
+            interactionSource = remember { MutableInteractionSource() },
+            indication = null,
+            onClickLabel = stringResource(R.string.home_talk),
+            role = Role.Button,
+            onClick = onTalk,
+        ),
         haloStrength = { 1f - DORMANT_HALO_FADE * dormancy },
         flowerModifier = Modifier
             .graphicsLayer {
@@ -295,64 +357,70 @@ private val DormantFilters: Array<ColorFilter> = Array(21) { i ->
  * The hero takes most of the width, but stays short enough that the status and examples sit close below it. With
  * large text the words matter more than the picture, so the flower steps back.
  */
-private fun heroSize(width: Dp, fontScale: Float): Dp =
-    if (fontScale >= LARGE_TEXT_SCALE) min(width * 0.5f, 176.dp) else min(width * 0.7f, 248.dp)
+private fun heroSize(width: Dp, height: Dp, fontScale: Float): Dp =
+    if (fontScale >= LARGE_TEXT_SCALE) min(width * 0.5f, 176.dp) else min(min(width * 0.7f, height * 0.6f), 248.dp)
 
 private const val LARGE_TEXT_SCALE = 1.5f
 
 // --- listening status --------------------------------------------------------------------------------
 
 /**
- * The status is the switch: one row, one TalkBack stop ("Listening for Cardo, Only while charging, switch, on").
- * - Listening: "Listening for “Cardo”" and, unless the mode is Always, when it listens ("Only while charging").
- * - Paused although the switch is on: "Listening paused" and the reason, which replaces the mode.
- * - Off: "Listening is off" and how to turn it back on.
+ * The status is the switch: one row, one TalkBack stop ("Listening for Hey Cardo, Only while the phone is charging,
+ * switch, on"). It says what is really happening: the phrase Cardo listens for and when, why it is paused, that it is
+ * off, or that nothing is listening. Without the microphone permission the row asks for it and has no switch.
  * Changes are announced politely, so an automatic pause during a call is heard too.
  */
 @Composable
-private fun ListeningCard(state: HomeUiState, onToggle: (Boolean) -> Unit) {
+private fun ListeningCard(state: HomeUiState, callbacks: HomeCallbacks) {
     val colors = MaterialTheme.colorScheme
     val reduced = LocalReducedMotion.current
-    val awake = state.listening && state.pausedReason == null
-    val title = stringResource(
-        when {
-            !state.listening -> R.string.home_off_title
-            state.pausedReason != null -> R.string.home_paused_title
-            else -> R.string.home_listening_title
-        },
-    )
-    val detail = when {
-        !state.listening -> stringResource(R.string.home_off_body)
-        state.pausedReason != null -> state.pausedReason
-        else -> stringResource(
-            when (state.listeningMode) {
+    val status = state.status
+    val wakePhrase = stringResource(if (state.bareWakeWord) R.string.wake_word_bare else R.string.wake_phrase)
+    val title = when (status) {
+        HomeStatus.LISTENING -> stringResource(R.string.home_listening_title, wakePhrase)
+        HomeStatus.OFF -> stringResource(R.string.home_off_title)
+        HomeStatus.NEEDS_MICROPHONE -> stringResource(R.string.home_needs_mic_title)
+        HomeStatus.NOT_RUNNING -> stringResource(R.string.home_not_running_title)
+        else -> stringResource(R.string.home_paused_title)
+    }
+    val detail = stringResource(
+        when (status) {
+            HomeStatus.LISTENING -> when (state.listeningMode) {
                 ListeningMode.SCREEN_ON_OR_CHARGING -> R.string.home_listening_screen_on_or_charging
                 ListeningMode.CHARGING_ONLY -> R.string.home_listening_charging_only
                 ListeningMode.ALWAYS, ListeningMode.OFF -> R.string.home_listening_always
-            },
-        )
-    }
-    val colorSpec: FiniteAnimationSpec<Color> = if (reduced) tween(REDUCED_FADE_MS) else spring(stiffness = Spring.StiffnessMediumLow)
-    val border by animateColorAsState(
-        if (awake) colors.primary.copy(alpha = 0.45f) else cardBorder(),
-        colorSpec,
-        label = "listeningBorder",
+            }
+            HomeStatus.PAUSED_CHARGER -> R.string.home_paused_charger
+            HomeStatus.PAUSED_SCREEN -> R.string.home_paused_screen
+            HomeStatus.PAUSED_BATTERY -> R.string.home_paused_battery
+            HomeStatus.PAUSED_CALL -> R.string.home_paused_call
+            HomeStatus.PAUSED_BUSY -> R.string.home_paused_busy
+            HomeStatus.OFF -> R.string.home_off_body
+            HomeStatus.NEEDS_MICROPHONE -> R.string.home_needs_mic_body
+            HomeStatus.NOT_RUNNING -> R.string.home_not_running_body
+        },
     )
+    val colorSpec: FiniteAnimationSpec<Color> = if (reduced) tween(REDUCED_FADE_MS) else spring(stiffness = Spring.StiffnessMediumLow)
+    val border by animateColorAsState(if (status.listening) colors.primary.copy(alpha = 0.45f) else cardoTileBorder(), colorSpec, label = "listeningBorder")
+    val needsMic = status == HomeStatus.NEEDS_MICROPHONE
+    val action = stringResource(R.string.home_needs_mic_action)
     Row(
         Modifier
             .fillMaxWidth()
             .clip(CardShape)
             .background(cardoCardColor(colors))
             .border(1.dp, border, CardShape)
-            .toggleable(value = state.listening, role = Role.Switch, onValueChange = onToggle)
+            .then(
+                if (needsMic) Modifier.clickable(onClickLabel = action, role = Role.Button, onClick = callbacks::allowMicrophone).testTag(HomeTags.ALLOW_MIC)
+                else Modifier.toggleable(value = status.wanted, role = Role.Switch, onValueChange = callbacks::setListening).testTag(HomeTags.LISTENING),
+            )
             .semantics { liveRegion = LiveRegionMode.Polite }
-            .testTag(HomeTags.LISTENING)
             .heightIn(min = 72.dp)
-            .padding(start = 16.dp, end = 20.dp, top = 14.dp, bottom = 14.dp),
+            .padding(start = Space.L, end = Space.XL, top = Space.M, bottom = Space.M),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        MicMedallion(awake)
-        Spacer(Modifier.width(14.dp))
+        MicMedallion(status.listening)
+        Spacer(Modifier.width(Space.L))
         AnimatedContent(
             targetState = title to detail,
             modifier = Modifier.weight(1f),
@@ -366,14 +434,18 @@ private fun ListeningCard(state: HomeUiState, onToggle: (Boolean) -> Unit) {
             label = "status",
         ) { (t, d) ->
             Column {
-                Text(t, style = MaterialTheme.typography.titleMedium.copy(lineBreak = LineBreak.Heading), color = colors.onSurface)
-                Spacer(Modifier.height(2.dp))
-                Text(d, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+                Text(t, style = CardoType.BodyStrong.copy(lineBreak = LineBreak.Heading), color = colors.onSurface)
+                Spacer(Modifier.height(Space.Hair))
+                Text(d, style = CardoType.Small, color = colors.onSurfaceVariant)
             }
         }
-        Spacer(Modifier.width(12.dp))
-        // The row is the toggle; the switch only shows its state.
-        Switch(checked = state.listening, onCheckedChange = null)
+        Spacer(Modifier.width(Space.M))
+        if (needsMic) {
+            Icon(CardoIcons.ChevronForward, contentDescription = null, tint = colors.onSurfaceVariant, modifier = Modifier.size(24.dp))
+        } else {
+            // The row is the toggle; the switch only shows its state.
+            Switch(checked = status.wanted, onCheckedChange = null)
+        }
     }
 }
 
@@ -420,43 +492,34 @@ private fun AssistantBanner(visible: Boolean, onFix: () -> Unit) {
         exit = if (reduced) fadeOut(tween(REDUCED_FADE_MS)) else fadeOut(spring(stiffness = Spring.StiffnessMedium)) + shrinkVertically(SizeSpring),
     ) {
         val colors = MaterialTheme.colorScheme
-        Column(
+        Row(
             Modifier
-                .padding(top = 12.dp)
+                .padding(top = Space.M)
                 .fillMaxWidth()
                 .clip(CardShape)
                 .background(cardoCardColor(colors))
-                .border(1.dp, cardBorder(), CardShape)
+                .border(1.dp, cardoTileBorder(), CardShape)
                 .clickable(role = Role.Button, onClick = onFix)
                 .semantics(mergeDescendants = true) {}
                 .testTag(HomeTags.ASSISTANT_BANNER)
-                .padding(start = 16.dp, end = 20.dp, top = 16.dp, bottom = 18.dp),
+                .padding(start = Space.L, end = Space.XL, top = Space.L, bottom = Space.L),
+            verticalAlignment = Alignment.Top,
         ) {
-            Row(verticalAlignment = Alignment.Top) {
-                Box(Modifier.size(44.dp).clip(CircleShape).background(PanelPalette.PrimaryGradient), contentAlignment = Alignment.Center) {
-                    Icon(CardoIcons.Assistant, contentDescription = null, tint = PanelPalette.OnPrimary, modifier = Modifier.size(22.dp))
-                }
-                Spacer(Modifier.width(14.dp))
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        stringResource(R.string.home_assistant_banner_title),
-                        style = MaterialTheme.typography.titleMedium.copy(lineBreak = LineBreak.Heading),
-                        color = colors.onSurface,
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    Text(stringResource(R.string.home_assistant_banner_body), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
-                    Spacer(Modifier.height(14.dp))
-                    // Looks like a button; the whole card is the click target.
-                    Box(
-                        Modifier
-                            .heightIn(min = 40.dp)
-                            .clip(CircleShape)
-                            .background(PanelPalette.PrimaryGradient)
-                            .padding(horizontal = 20.dp, vertical = 10.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(stringResource(R.string.home_assistant_banner_action), style = MaterialTheme.typography.labelLarge, color = PanelPalette.OnPrimary)
-                    }
+            Box(Modifier.size(44.dp).clip(CircleShape).background(PanelPalette.PrimaryGradient), contentAlignment = Alignment.Center) {
+                Icon(CardoIcons.Assistant, contentDescription = null, tint = PanelPalette.OnPrimary, modifier = Modifier.size(22.dp))
+            }
+            Spacer(Modifier.width(Space.L))
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.home_assistant_banner_title), style = CardoType.BodyStrong.copy(lineBreak = LineBreak.Heading), color = colors.onSurface)
+                Spacer(Modifier.height(Space.XS))
+                Text(stringResource(R.string.home_assistant_banner_body), style = CardoType.Small, color = colors.onSurfaceVariant)
+                Spacer(Modifier.height(Space.M))
+                // Looks like a button; the whole card is the click target.
+                Box(
+                    Modifier.heightIn(min = 40.dp).clip(CircleShape).background(PanelPalette.PrimaryGradient).padding(horizontal = Space.XL, vertical = Space.S),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(stringResource(R.string.home_assistant_banner_action), style = CardoType.Label, color = PanelPalette.OnPrimary)
                 }
             }
         }
@@ -468,101 +531,40 @@ private val SizeSpring = spring(dampingRatio = 0.9f, stiffness = Spring.Stiffnes
 // --- shortcuts ---------------------------------------------------------------------------------------
 
 /**
- * Reminders, Notes and Settings as one segmented group: separate tiles (each its own button and shared-element
- * container) with large outer corners and tight inner ones, so they read as a set.
+ * Alarms and timers, reminders, notes and settings as one segmented group: separate tiles (each its own button and
+ * shared-element container) with large outer corners and tight inner ones, so they read as a set. The first two say
+ * what is coming up.
  */
 @Composable
-private fun Shortcuts(
-    upcoming: Int,
-    onOpenReminders: () -> Unit,
-    onOpenNotes: () -> Unit,
-    onOpenSettings: () -> Unit,
-    sharedElement: @Composable (HomeElement) -> Modifier,
-) {
+private fun Shortcuts(state: HomeUiState, callbacks: HomeCallbacks, sharedElement: @Composable (HomeElement) -> Modifier) {
     val colors = MaterialTheme.colorScheme
+    val clock = when {
+        state.runningTimers > 0 -> pluralStringResource(R.plurals.home_clock_timers, state.runningTimers, state.runningTimers)
+        state.nextAlarm != null -> stringResource(R.string.home_clock_next, state.nextAlarm)
+        else -> stringResource(R.string.home_clock_none)
+    }
+    val reminders =
+        if (state.upcomingReminders > 0) pluralStringResource(R.plurals.home_reminders_upcoming, state.upcomingReminders, state.upcomingReminders)
+        else stringResource(R.string.home_reminders_none)
     Column(verticalArrangement = Arrangement.spacedBy(TileGap)) {
-        Tile(
-            icon = CardoIcons.Notifications,
-            title = stringResource(R.string.home_reminders),
-            subtitle = if (upcoming > 0) pluralStringResource(R.plurals.home_reminders_upcoming, upcoming, upcoming) else stringResource(R.string.home_reminders_none),
-            iconFill = colors.secondaryContainer,
-            iconTint = colors.onSecondaryContainer,
-            shape = TopTileShape,
-            onClick = onOpenReminders,
-            modifier = sharedElement(HomeElement.Reminders).testTag(HomeTags.TILE_REMINDERS),
+        ActionTile(
+            CardoIcons.Alarm, stringResource(R.string.home_clock), clock, tileShape(0, 4), callbacks::openClock,
+            sharedElement(HomeElement.Clock).testTag(HomeTags.TILE_CLOCK),
         )
-        Tile(
-            icon = CardoIcons.StickyNote,
-            title = stringResource(R.string.home_notes),
-            subtitle = stringResource(R.string.home_notes_body),
-            iconFill = colors.tertiaryContainer,
-            iconTint = colors.onTertiaryContainer,
-            shape = MiddleTileShape,
-            onClick = onOpenNotes,
-            modifier = sharedElement(HomeElement.Notes).testTag(HomeTags.TILE_NOTES),
+        ActionTile(
+            CardoIcons.Notifications, stringResource(R.string.home_reminders), reminders, tileShape(1, 4), callbacks::openReminders,
+            sharedElement(HomeElement.Reminders).testTag(HomeTags.TILE_REMINDERS),
+            iconFill = colors.secondaryContainer, iconTint = colors.onSecondaryContainer,
         )
-        Tile(
-            icon = CardoIcons.Settings,
-            title = stringResource(R.string.home_settings),
-            subtitle = stringResource(R.string.home_settings_body),
-            iconFill = colors.primaryContainer,
-            iconTint = colors.onPrimaryContainer,
-            shape = BottomTileShape,
-            onClick = onOpenSettings,
-            modifier = sharedElement(HomeElement.Settings).testTag(HomeTags.TILE_SETTINGS),
+        ActionTile(
+            CardoIcons.StickyNote, stringResource(R.string.home_notes), stringResource(R.string.home_notes_body), tileShape(2, 4), callbacks::openNotes,
+            sharedElement(HomeElement.Notes).testTag(HomeTags.TILE_NOTES),
+            iconFill = colors.tertiaryContainer, iconTint = colors.onTertiaryContainer,
+        )
+        ActionTile(
+            CardoIcons.Settings, stringResource(R.string.home_settings), stringResource(R.string.home_settings_body), tileShape(3, 4), callbacks::openSettings,
+            sharedElement(HomeElement.Settings).testTag(HomeTags.TILE_SETTINGS),
+            iconFill = colors.surfaceVariant, iconTint = colors.onSurfaceVariant,
         )
     }
 }
-
-/** One shortcut: tinted glyph, title, a line of detail and a chevron. At least 72 dp tall; TalkBack reads it as one button. */
-@Composable
-private fun Tile(
-    icon: ImageVector,
-    title: String,
-    subtitle: String,
-    iconFill: Color,
-    iconTint: Color,
-    shape: Shape,
-    onClick: () -> Unit,
-    modifier: Modifier,
-) {
-    val colors = MaterialTheme.colorScheme
-    Row(
-        modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(cardoCardColor(colors))
-            .border(1.dp, cardBorder(), shape)
-            .clickable(role = Role.Button, onClick = onClick)
-            .semantics(mergeDescendants = true) {}
-            .heightIn(min = 72.dp)
-            .padding(start = 16.dp, end = 12.dp, top = 12.dp, bottom = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(Modifier.size(44.dp).clip(CircleShape).background(iconFill), contentAlignment = Alignment.Center) {
-            Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(22.dp))
-        }
-        Spacer(Modifier.width(14.dp))
-        Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.titleMedium, color = colors.onSurface)
-            Spacer(Modifier.height(2.dp))
-            Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
-        }
-        Spacer(Modifier.width(8.dp))
-        Icon(CardoIcons.ChevronForward, contentDescription = null, tint = colors.onSurfaceVariant, modifier = Modifier.size(24.dp))
-    }
-}
-
-// --- shared look -------------------------------------------------------------------------------------
-
-@Composable
-private fun cardBorder(): Color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = if (isLightTheme) 0.6f else 0.5f)
-
-private val Margin = 20.dp
-private val SectionGap = 24.dp
-private val MaxContentWidth = 560.dp
-private val CardShape = RoundedCornerShape(24.dp)
-private val TileGap = 3.dp
-private val TopTileShape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp, bottomStart = 8.dp, bottomEnd = 8.dp)
-private val MiddleTileShape = RoundedCornerShape(8.dp)
-private val BottomTileShape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 24.dp, bottomEnd = 24.dp)

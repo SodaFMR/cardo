@@ -27,6 +27,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
+import io.github.sodafmr.cardo.ui.theme.Space
 
 /** Title and an optional line under it, the text block of every tile. */
 @Composable
@@ -34,13 +35,13 @@ internal fun TileText(title: String, body: String?, modifier: Modifier = Modifie
     Column(modifier) {
         Text(title, style = MaterialTheme.typography.titleMedium, color = titleColor)
         if (body != null) {
-            Spacer(Modifier.height(2.dp))
+            Spacer(Modifier.height(Space.Hair))
             Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
 
-/** A navigation or action row: tinted glyph, title, a line of detail, optional chevron. */
+/** A navigation or action row: tinted glyph, title, a line of detail, optional chevron. [iconFill] and [iconTint] replace the violet of the glyph. */
 @Composable
 internal fun ActionTile(
     icon: ImageVector,
@@ -51,8 +52,12 @@ internal fun ActionTile(
     modifier: Modifier = Modifier,
     destructive: Boolean = false,
     trailing: ImageVector? = CardoIcons.ChevronForward,
+    iconFill: Color? = null,
+    iconTint: Color? = null,
 ) {
     val colors = MaterialTheme.colorScheme
+    val fill = iconFill ?: if (destructive) colors.errorContainer else colors.primaryContainer
+    val tint = iconTint ?: if (destructive) colors.onErrorContainer else colors.onPrimaryContainer
     Row(
         modifier
             .fillMaxWidth()
@@ -60,19 +65,16 @@ internal fun ActionTile(
             .clickable(role = Role.Button, onClick = onClick)
             .semantics(mergeDescendants = true) {}
             .heightIn(min = 72.dp)
-            .padding(start = 16.dp, end = 12.dp, top = 12.dp, bottom = 12.dp),
+            .padding(start = Space.L, end = Space.M, top = Space.M, bottom = Space.M),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(
-            Modifier.size(44.dp).clip(CircleShape).background(if (destructive) colors.errorContainer else colors.primaryContainer),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(icon, contentDescription = null, tint = if (destructive) colors.onErrorContainer else colors.onPrimaryContainer, modifier = Modifier.size(22.dp))
+        Box(Modifier.size(44.dp).clip(CircleShape).background(fill), contentAlignment = Alignment.Center) {
+            Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(22.dp))
         }
-        Spacer(Modifier.width(14.dp))
+        Spacer(Modifier.width(Space.L))
         TileText(title, body, Modifier.weight(1f))
         if (trailing != null) {
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(Space.S))
             Icon(trailing, contentDescription = null, tint = colors.onSurfaceVariant, modifier = Modifier.size(24.dp))
         }
     }

@@ -82,6 +82,7 @@ private enum class Day(val label: Int) {
     Today(R.string.day_today),
     Tomorrow(R.string.day_tomorrow),
     Later(R.string.reminders_later),
+    NoDate(R.string.reminders_no_date),
 }
 
 /**
@@ -116,10 +117,11 @@ fun RemindersScreen(
 
     val groups = items
         .filter { it.id !in removals.hidden }
-        .sortedBy { it.at }
+        .sortedWith(compareBy(nullsLast()) { it.at })
         .groupBy {
-            val days = ChronoUnit.DAYS.between(formats.today, it.at.toLocalDate())
+            val days = it.at?.let { at -> ChronoUnit.DAYS.between(formats.today, at.toLocalDate()) }
             when {
+                days == null -> Day.NoDate
                 days <= 0 -> Day.Today
                 days == 1L -> Day.Tomorrow
                 else -> Day.Later
@@ -248,8 +250,11 @@ private fun LazyItemScope.ReminderRow(
                 )
                 Spacer(Modifier.height(4.dp))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    val showDay = day == Day.Later || item.at.toLocalDate().isBefore(formats.today)
-                    Detail(CardoIcons.Schedule, if (showDay) formats.dayTime(item.at) else formats.time(item.at.toLocalTime()))
+                    item.at?.let { at ->
+                        val showDay = day == Day.Later || at.toLocalDate().isBefore(formats.today)
+                        Detail(CardoIcons.Schedule, if (showDay) formats.dayTime(at) else formats.time(at.toLocalTime()))
+                    }
+                    item.list?.let { Detail(CardoIcons.Label, it) }
                     if (item.repeat.days.isNotEmpty()) Detail(CardoIcons.Repeat, repeatSummary(item.repeat, formats.locale))
                 }
             }

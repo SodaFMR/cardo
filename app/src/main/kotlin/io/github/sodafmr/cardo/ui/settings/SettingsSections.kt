@@ -28,12 +28,15 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
@@ -44,7 +47,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -59,11 +64,15 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.sodafmr.cardo.R
+import io.github.sodafmr.cardo.settings.MAX_PLACE_LENGTH
+import io.github.sodafmr.cardo.settings.cleanPlace
 import io.github.sodafmr.cardo.ui.components.TileText
 import io.github.sodafmr.cardo.ui.components.cardoDialogColor
 import io.github.sodafmr.cardo.ui.components.cardoTile
@@ -119,7 +128,7 @@ internal fun SwitchTile(
     }
 }
 
-/** A setting with one current value, changed in a dialog: title, the value in violet, a chevron. */
+/** A setting with one current value, changed in a dialog: title, the value in violet, a chevron. [quiet] greys the value when it is a hint for something not set yet. */
 @Composable
 internal fun ValueTile(
     title: String,
@@ -128,6 +137,7 @@ internal fun ValueTile(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    quiet: Boolean = false,
 ) {
     val colors = MaterialTheme.colorScheme
     Row(
@@ -143,7 +153,7 @@ internal fun ValueTile(
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.titleMedium, color = colors.onSurface)
             Spacer(Modifier.height(2.dp))
-            Text(value, style = MaterialTheme.typography.bodyMedium, color = if (enabled) colors.primary else colors.onSurfaceVariant)
+            Text(value, style = MaterialTheme.typography.bodyMedium, color = if (enabled && !quiet) colors.primary else colors.onSurfaceVariant)
         }
         Spacer(Modifier.width(8.dp))
         Icon(CardoIcons.ChevronForward, contentDescription = null, tint = colors.onSurfaceVariant, modifier = Modifier.size(24.dp))
@@ -385,7 +395,7 @@ internal fun <T> OptionDialog(
     }
 }
 
-/** A yes/no question about something that cannot be undone; the confirming button is in the error colour. */
+/** A yes/no question. When what it confirms cannot be undone ([destructive]), the confirming button is in the error colour. */
 @Composable
 internal fun ConfirmDialog(
     title: String,
@@ -393,6 +403,7 @@ internal fun ConfirmDialog(
     confirmLabel: String,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
+    destructive: Boolean = true,
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -402,10 +413,67 @@ internal fun ConfirmDialog(
         title = { Text(title) },
         text = { Text(body) },
         confirmButton = {
-            TextButton(onClick = onConfirm) { Text(confirmLabel, color = MaterialTheme.colorScheme.error) }
+            TextButton(onClick = onConfirm, modifier = Modifier.testTag(CONFIRM_TAG)) { Text(confirmLabel, color = if (destructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary) }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+        },
+    )
+}
+
+/** The confirming button of a [ConfirmDialog]. */
+internal const val CONFIRM_TAG = "dialog_confirm"
+
+internal object TextDialogTags {
+    const val FIELD = "text_dialog_field"
+    const val SAVE = "text_dialog_save"
+    const val REMOVE = "text_dialog_remove"
+}
+
+/**
+ * One line of text to keep (a city, an address). Save hands back the cleaned text, or null when nothing is left;
+ * Remove, shown while there is a stored value, hands back null. Text over [MAX_PLACE_LENGTH] characters is refused
+ * with a line that says so, and what is saved is cleaned by [cleanPlace].
+ */
+@Composable
+internal fun TextDialog(title: String, value: String?, onSave: (String?) -> Unit, onDismiss: () -> Unit) {
+    var text by rememberSaveable(value) { mutableStateOf(value.orEmpty()) }
+    val tooLong = text.length > MAX_PLACE_LENGTH
+    val save = { if (!tooLong) onSave(cleanPlace(text)) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        shape = RoundedCornerShape(28.dp),
+        containerColor = cardoDialogColor(MaterialTheme.colorScheme),
+        tonalElevation = 0.dp,
+        title = { Text(title) },
+        text = {
+            OutlinedTextField(
+                value = text,
+                onValueChange = { text = it.replace("\n", " ") },
+                singleLine = true,
+                isError = tooLong,
+                supportingText = if (tooLong) {
+                    { Text(stringResource(R.string.settings_place_too_long, MAX_PLACE_LENGTH)) }
+                } else {
+                    null
+                },
+                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { save() }),
+                modifier = Modifier.fillMaxWidth().testTag(TextDialogTags.FIELD),
+            )
+        },
+        confirmButton = {
+            TextButton(onClick = save, enabled = !tooLong, modifier = Modifier.testTag(TextDialogTags.SAVE)) { Text(stringResource(R.string.notes_save)) }
+        },
+        dismissButton = {
+            Row {
+                if (value != null) {
+                    TextButton(onClick = { onSave(null) }, modifier = Modifier.testTag(TextDialogTags.REMOVE)) {
+                        Text(stringResource(R.string.settings_place_remove), color = MaterialTheme.colorScheme.error)
+                    }
+                }
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+            }
         },
     )
 }

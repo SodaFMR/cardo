@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -23,6 +24,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.padding
 import io.github.sodafmr.cardo.R
+import io.github.sodafmr.cardo.brain.schema.AlarmItem
 import io.github.sodafmr.cardo.brain.schema.Card
 import io.github.sodafmr.cardo.brain.schema.Recurrence
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
@@ -63,6 +65,56 @@ fun AlarmCard(card: Card.Alarm, modifier: Modifier = Modifier) {
         if (days.isNotEmpty()) DayChips(card.repeat, formats)
     }
 }
+
+/** Alarms shown before "+N more". */
+private const val ALARMS_SHOWN = 5
+
+/**
+ * Every alarm Cardo keeps, the next to ring first: the time, what it is called or when it repeats, and whether it is
+ * off. An alarm that is off is dimmed and says so in words.
+ */
+@Composable
+fun AlarmsCard(card: Card.Alarms, modifier: Modifier = Modifier) {
+    val formats = rememberPanelFormats()
+    PanelCard(modifier) {
+        CardHeader(CardoIcons.Alarm, stringResource(R.string.card_alarms))
+        CardList(card.items, max = ALARMS_SHOWN, emptyText = stringResource(R.string.card_no_alarms)) { AlarmRow(it, formats) }
+    }
+}
+
+@Composable
+private fun AlarmRow(alarm: AlarmItem, formats: PanelFormats) {
+    val (face, period) = formats.clockFace(alarm.time)
+    val schedule = alarmSchedule(alarm, formats)
+    val off = stringResource(R.string.card_alarm_off)
+    val description = listOfNotNull(formats.time(alarm.time), alarm.label, schedule, off.takeUnless { alarm.enabled }).joinToString(", ")
+    Row(
+        Modifier.clearAndSetSemantics { contentDescription = description }.alpha(if (alarm.enabled) 1f else 0.6f),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Row(Modifier.weight(1f), verticalAlignment = Alignment.Bottom) {
+            Text(face, style = PanelType.Title.copy(fontFeatureSettings = "tnum"), color = PanelPalette.Text, maxLines = 1, modifier = Modifier.alignByBaseline())
+            if (period != null) {
+                Spacer(Modifier.width(4.dp))
+                Text(period, style = PanelType.Caption, color = PanelPalette.Secondary, maxLines = 1, modifier = Modifier.alignByBaseline())
+            }
+        }
+        Spacer(Modifier.width(12.dp))
+        Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            alarm.label?.let { Text(it, style = PanelType.Label, color = PanelPalette.Text, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            Text(if (alarm.enabled) schedule else off, style = PanelType.Caption, color = PanelPalette.Secondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
+
+/** "Weekdays", "Mon, Wed", or the day it rings ("Tomorrow", "Sat, Nov 7"). */
+@Composable
+internal fun alarmSchedule(alarm: AlarmItem, formats: PanelFormats): String =
+    if (alarm.repeat.days.isNotEmpty()) {
+        repeatSummary(alarm.repeat, formats.locale)
+    } else {
+        formats.day(nextRing(Card.Alarm(alarm.time, alarm.date, alarm.repeat, alarm.label), formats.now).toLocalDate())
+    }
 
 @Composable
 private fun DayChips(repeat: Recurrence, formats: PanelFormats) {

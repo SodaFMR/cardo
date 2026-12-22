@@ -55,6 +55,8 @@ import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.brain.schema.MessagingApp
 import io.github.sodafmr.cardo.brain.schema.NumberLabel
 import io.github.sodafmr.cardo.ui.theme.CardoColors
+import io.github.sodafmr.cardo.ui.theme.CardoType
+import io.github.sodafmr.cardo.ui.theme.Corners
 import io.github.sodafmr.cardo.ui.theme.Figtree
 import kotlinx.coroutines.delay
 import java.time.Clock
@@ -114,31 +116,21 @@ internal object PanelPalette {
     val ControlBorder = Color.White.copy(alpha = 0.16f)
 }
 
-/** Panel type: Figtree, sized for glanceability. Numerals use tabular figures so countdowns do not jitter. */
+/** The steps of [CardoType] the cards use, under the names the cards know them by. */
 internal object PanelType {
-    private fun style(size: Int, line: Int, weight: FontWeight, tracking: Double = 0.0, tabular: Boolean = false) = TextStyle(
-        fontFamily = Figtree,
-        fontWeight = weight,
-        fontSize = size.sp,
-        lineHeight = line.sp,
-        letterSpacing = tracking.sp,
-        fontFeatureSettings = if (tabular) "tnum" else null,
-    )
-
-    val Header = style(14, 20, FontWeight.SemiBold, 0.1)
-    val Title = style(20, 26, FontWeight.SemiBold)
-    val TitleSmall = style(16, 22, FontWeight.SemiBold)
-    val Body = style(17, 24, FontWeight.Normal)
-    val BodySmall = style(15, 21, FontWeight.Normal)
-    val Caption = style(13, 18, FontWeight.Medium, 0.1)
-    val Label = style(14, 20, FontWeight.SemiBold, 0.1)
-    val Button = style(16, 22, FontWeight.SemiBold, 0.1)
-    val Huge = style(56, 60, FontWeight.SemiBold, -1.0, tabular = true)
-    val Big = style(44, 50, FontWeight.SemiBold, -0.5, tabular = true)
-    val Large = style(32, 38, FontWeight.SemiBold, -0.25, tabular = true)
+    val Header = CardoType.Label
+    val Title = CardoType.Subtitle
+    val TitleSmall = CardoType.BodyStrong
+    val Body = CardoType.Body
+    val BodySmall = CardoType.Small
+    val Caption = CardoType.Caption
+    val Label = CardoType.Label
+    val Button = CardoType.BodyStrong
+    val Huge = CardoType.Display
+    val Big = CardoType.Numeral
 }
 
-internal val CardShape = RoundedCornerShape(24.dp)
+internal val CardShape = RoundedCornerShape(Corners.Card)
 internal val CardPadding = PaddingValues(20.dp)
 
 /** The frosted card: semi-transparent night violet, a 1 dp hairline, 24 dp corners. */
@@ -204,7 +196,7 @@ internal fun Monogram(name: String, size: Dp, modifier: Modifier = Modifier, sha
     ) {
         Text(
             initials(name),
-            style = TextStyle(fontFamily = Figtree, fontWeight = FontWeight.SemiBold, fontSize = (size.value * 0.38f).sp),
+            style = if (size >= 56.dp) CardoType.Subtitle else CardoType.BodyStrong,
             color = PanelPalette.OnPrimary,
             maxLines = 1,
         )
@@ -355,6 +347,9 @@ internal class PanelFormats(private val res: Resources, val locale: Locale, val 
         }
     }
 
+    /** "18°": the unit is the one of the country, and the spoken answer names it. */
+    fun degrees(value: Int): String = res.getString(R.string.degrees, value)
+
     fun numberLabel(label: NumberLabel): String = res.getString(
         when (label) {
             NumberLabel.MOBILE -> R.string.number_mobile
@@ -369,6 +364,7 @@ internal class PanelFormats(private val res: Resources, val locale: Locale, val 
         MessagingApp.WHATSAPP -> "WhatsApp"
         MessagingApp.TELEGRAM -> "Telegram"
         MessagingApp.SIGNAL -> "Signal"
+        MessagingApp.EMAIL -> res.getString(R.string.app_email)
         MessagingApp.ANY -> res.getString(R.string.app_any)
     }
 
