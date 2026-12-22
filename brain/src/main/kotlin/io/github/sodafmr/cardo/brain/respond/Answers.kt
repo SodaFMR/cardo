@@ -44,7 +44,8 @@ internal class Answers(private val w: ResponseWriter, private val clock: Clock, 
                 val alarm = outcome.alarm
                 val whenText = Formats.scheduleFor(alarm.time, alarm.date, alarm.repeat, today, lang)
                 val card = Card.Alarm(alarm.time, alarm.date, alarm.repeat, alarm.label)
-                w.response(lang, if (alarm.label == null) w.vary("done.alarm", lang, whenText) else t("done.alarm.label", lang, whenText, alarm.label), card = card)
+                val text = if (alarm.label == null) w.vary("done.alarm", lang, whenText) else t("done.alarm.label", lang, whenText, alarm.label)
+                w.response(lang, if (outcome.silent) text + " " + t("done.alarm.silent", lang) else text, card = card)
             }
             is Outcome.NextAlarmIs -> {
                 val at = outcome.at ?: return w.response(lang, t("done.nextalarm.none", lang))
@@ -97,7 +98,8 @@ internal class Answers(private val w: ResponseWriter, private val clock: Clock, 
             is Outcome.PanelOpened -> {
                 // The user asked to switch it, and Android leaves that last tap to them.
                 val asked = (command as? OpenPanel)?.desired
-                w.response(lang, t(if (asked == null) "done.panel" else "done.panel.tap", lang, t("panel.${outcome.setting}", lang)))
+                val switched = outcome.switched?.let { Phrasebook.find("done.panel.${outcome.setting}.${if (it) "on" else "off"}", lang) }
+                w.response(lang, switched ?: t(if (asked == null) "done.panel" else "done.panel.tap", lang, t("panel.${outcome.setting}", lang)))
             }
             is Outcome.Battery -> {
                 val value = "${outcome.percent}%" + if (outcome.charging) ", " + t("card.charging", lang) else ""

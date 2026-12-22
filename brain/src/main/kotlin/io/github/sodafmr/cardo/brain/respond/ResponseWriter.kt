@@ -136,8 +136,8 @@ class ResponseWriter(private val clock: Clock, private val random: Random, regio
     /**
      * Reads back what is about to happen. Messages read the body and recipient (the recipient from [preview]'s
      * `MessageSent` when there is one), a number call reads the number, an event reads title, day and time (for a
-     * change, those of [preview]'s `EventChanged`); any other command gets a generic "Do you want to ...?". Always
-     * `[Confirm, CancelAction]`.
+     * change, those of [preview]'s `EventChanged`), and a question Cardo cannot answer offline names the app it would open;
+     * any other command gets a generic "Do you want to ...?". Always `[Confirm, CancelAction]`.
      */
     fun confirm(command: Command, preview: Outcome?, lang: Lang): Response {
         val sent = preview as? Outcome.MessageSent
@@ -154,6 +154,7 @@ class ResponseWriter(private val clock: Clock, private val random: Random, regio
             command is CreateEvent && !command.title.isNullOrBlank() && command.start != null ->
                 confirmEvent("confirm.event", command.title, if (command.allDay) Formats.day(command.start.toLocalDate(), today, lang, on = true) else Formats.whenText(command.start, today, lang, on = true), lang)
             command is ControlEvent && preview is Outcome.EventChanged -> confirmEvent("confirm.event.${preview.action}", UntrustedText(preview.event.title).shown, answers.eventWhen(preview.event, lang), lang)
+            preview is Outcome.HandedOff -> response(lang, t("confirm.handoff", lang, preview.appLabel), buttons = confirmButtons)
             else -> response(lang, t("confirm.generic", lang, intentPhrase(command.intent, lang)), buttons = confirmButtons)
         }
     }

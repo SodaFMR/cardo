@@ -21,7 +21,8 @@ sealed interface Outcome {
 
     data class MessagesRead(val messages: List<IncomingMessage>) : Outcome
 
-    data class AlarmSet(val alarm: AlarmItem) : Outcome
+    /** [silent] = the phone's alarm volume is at zero, so nobody would hear it. */
+    data class AlarmSet(val alarm: AlarmItem, val silent: Boolean = false) : Outcome
 
     data class NextAlarmIs(val at: LocalDateTime?) : Outcome
 
@@ -65,7 +66,8 @@ sealed interface Outcome {
 
     data class DeviceChanged(val setting: DeviceSetting, val on: Boolean? = null, val percent: Int? = null, val ringer: RingerMode? = null) : Outcome
 
-    data class PanelOpened(val setting: SettingPanel) : Outcome
+    /** [switched] is the new state when Cardo could change it itself and no panel was needed. */
+    data class PanelOpened(val setting: SettingPanel, val switched: Boolean? = null) : Outcome
 
     data class Battery(val percent: Int, val charging: Boolean) : Outcome
 
@@ -153,6 +155,9 @@ sealed interface ActionResult {
  *
  * [label] is a proper name (contact/app/reminder text, language-neutral); language-dependent words come from
  * [numberLabel], which Brain localizes.
+ *
+ * Contact rows carry their kind (`contact:12`, `phone:34`, `email:56`), and an event its start (`78@1766394000000`), which
+ * tells apart the days of one that repeats.
  */
 data class Choice(val id: String, val label: String, val detail: String?, val numberLabel: NumberLabel? = null)
 
@@ -168,8 +173,10 @@ enum class FailReason { NOT_FOUND_CONTACT, NOT_FOUND_APP, NOT_FOUND, NO_HANDLER_
 /**
  * Executors own `NeedsConfirmation` (they hold the resolved readback: recipient name, number) for CallNumber,
  * SendMessage, ReplyMessage and ControlEvent. An emergency number is never placed: it opens the dialer with the
- * number filled in ([Outcome.HandedOff]). Executors never return `NeedsUnlock`; the lock-screen policy is applied by a
- * wrapper executor in `:app`. Values the dialog can see are missing (e.g. an event without a time) are asked before
+ * number filled in ([Outcome.HandedOff]). The lock-screen policy is applied by a wrapper executor in `:app`; an executor
+ * returns `NeedsUnlock` only when it finds out on the way that it has to open another app or ask for the online consent.
+ * With `NeedsConfirmation` and a [Outcome.HandedOff] as preview it asks before opening the browser for somebody who keeps
+ * Cardo offline. Values the dialog can see are missing (e.g. an event without a time) are asked before
  * `Run`, never confirmed by executors; [ActionResult.NeedsSlot] is for the ones only the executor knows about.
  *
  * "Undo that" arrives as the matching command with the id of what was just created as `chosen` and `confirmed = true`:

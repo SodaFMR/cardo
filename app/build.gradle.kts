@@ -1,6 +1,8 @@
 import java.util.Properties
 
+import com.android.build.api.artifact.ScopedArtifact
 import com.android.build.api.artifact.SingleArtifact
+import com.android.build.api.variant.ScopedArtifacts
 
 plugins {
     alias(libs.plugins.android.application)
@@ -10,10 +12,41 @@ plugins {
 apply(from = rootProject.file("gradle/privacy-check.gradle.kts"))
 
 @Suppress("UNCHECKED_CAST")
-val registerPrivacyCheck = extra["registerPrivacyCheck"] as (String, Provider<RegularFile>) -> Unit
+val registerPrivacyCheck = extra["registerPrivacyCheck"] as (Map<String, Any>) -> List<TaskProvider<Task>>
+
+@Suppress("UNCHECKED_CAST")
+val projectJarsOf = extra["projectJarsOf"] as (Task) -> ListProperty<RegularFile>
+
+@Suppress("UNCHECKED_CAST")
+val projectDirectoriesOf = extra["projectDirectoriesOf"] as (Task) -> ListProperty<Directory>
+
 androidComponents {
     onVariants { variant ->
-        registerPrivacyCheck(variant.name, variant.artifacts.get(SingleArtifact.MERGED_MANIFEST))
+        val classJars = variant.runtimeConfiguration.incoming.artifactView {
+            attributes.attribute(ArtifactTypeDefinition.ARTIFACT_TYPE_ATTRIBUTE, "android-classes-jar")
+        }.artifacts
+        registerPrivacyCheck(
+            mapOf(
+                "name" to variant.name,
+                "flavor" to variant.flavorName.orEmpty(),
+                "baseName" to "${variant.flavorName}-${variant.buildType}",
+                "release" to (variant.buildType == "release"),
+                "applicationId" to variant.applicationId,
+                "mergedManifest" to variant.artifacts.get(SingleArtifact.MERGED_MANIFEST),
+                "nativeLibraries" to variant.artifacts.get(SingleArtifact.MERGED_NATIVE_LIBS),
+                "apk" to variant.artifacts.get(SingleArtifact.APK),
+                "libraries" to classJars.resolvedArtifacts.map { jars ->
+                    jars.map { jar ->
+                        val id = jar.id.componentIdentifier
+                        "${if (id is ProjectComponentIdentifier) "project ${id.projectPath}" else id.displayName}|${jar.file}"
+                    }.sorted()
+                },
+                "libraryFiles" to classJars.artifactFiles,
+            ),
+        ).forEach { task ->
+            variant.artifacts.forScope(ScopedArtifacts.Scope.PROJECT).use(task)
+                .toGet(ScopedArtifact.CLASSES, projectJarsOf, projectDirectoriesOf)
+        }
     }
 }
 
@@ -28,6 +61,21 @@ android {
         // scripts/release.sh passes these on the command line; plain builds get the dev defaults.
         versionCode = (providers.gradleProperty("cardoVersionCode").orNull ?: "1").toInt()
         versionName = providers.gradleProperty("cardoVersionName").orNull ?: "0.1.0-dev"
+    }
+
+    // Two apps from one codebase. "Cardo Offline" has no internet permission and no network code. Separate IDs
+    // keep an update from turning one into the other, which would add the permission without asking.
+    flavorDimensions += "network"
+    productFlavors {
+        create("online") {
+            dimension = "network"
+            isDefault = true
+        }
+        create("offline") {
+            dimension = "network"
+            applicationIdSuffix = ".offline"
+            versionNameSuffix = "-offline"
+        }
     }
 
     // Release signing comes from ~/.cardo-keys/keystore.properties (created by scripts/release.sh, never
@@ -51,6 +99,10 @@ android {
         }
         release {
             signingConfig = releaseSigning
+            isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // Its rules keep the telemetry client. proguard-rules.pro keeps what the native code needs.
+            optimization.keepRules { ignoreFrom("com.microsoft.onnxruntime:onnxruntime-android") }
             ndk { abiFilters += "arm64-v8a" }
         }
     }
@@ -77,6 +129,8 @@ dependencies {
     implementation(project(":brain"))
     implementation(project(":voice"))
     implementation(project(":actions"))
+    implementation(project(":net-api"))
+    "onlineImplementation"(project(":net"))
     implementation(libs.onnxruntime.android)
 
     implementation(platform(libs.androidx.compose.bom))
