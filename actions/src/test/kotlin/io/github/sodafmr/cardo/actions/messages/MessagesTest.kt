@@ -102,7 +102,8 @@ class MessagesTest : ActionsTest() {
         val long = "a".repeat(200)
         done<Outcome.MessageSent>(SendMessage(toAna, long, MessagingApp.ANY))
         assertEquals(listOf(160, 40), sms.lastSentMultipartTextMessageParams.parts.map { it.length })
-        // It is asked anyway for a stranger and on a locked phone.
+        // It is asked anyway for a name that only sounds alike, for a stranger and on a locked phone.
+        assertTrue(run(SendMessage(Recipient.Contact("Anna"), "Hola", MessagingApp.ANY)) is ActionResult.NeedsConfirmation)
         val stranger = SendMessage(Recipient.Number("612345678"), "Hola", MessagingApp.SMS)
         assertEquals(ActionResult.NeedsConfirmation(stranger, Outcome.MessageSent(null, MessagingApp.SMS)), run(stranger))
         locked = true

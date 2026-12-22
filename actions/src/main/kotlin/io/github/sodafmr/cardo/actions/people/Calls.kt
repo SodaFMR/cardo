@@ -56,9 +56,10 @@ internal class Calls(private val env: ActionEnv, private val people: People, pri
         if (app != null && app != MessagingApp.SMS && app != MessagingApp.ANY && !isEmergency(phone.digits)) {
             return Done(Outcome.HandedOff(messengers.openChat(app, phone.digits, null) ?: fail(FailReason.NOT_SUPPORTED), contact.name))
         }
-        if (!opensDialer(phone.digits) && isPremium(phone.digits, env.country)) {
-            if (env.isLocked()) stop(ActionResult.NeedsUnlock(command))
-            if (!confirmed) return ActionResult.NeedsConfirmation(command, Outcome.CallStarted(contact.name, phone.digits, null, premium = true))
+        val premium = !opensDialer(phone.digits) && isPremium(phone.digits, env.country)
+        if (premium && env.isLocked()) stop(ActionResult.NeedsUnlock(command))
+        if (!confirmed && (premium || !people.saidAsWritten(query, contact, chosen))) {
+            return ActionResult.NeedsConfirmation(command, Outcome.CallStarted(contact.name, phone.digits, null, premium))
         }
         return place(phone.digits, command.speaker, contact.name, phone.label.takeIf { contact.phones.size > 1 })
     }

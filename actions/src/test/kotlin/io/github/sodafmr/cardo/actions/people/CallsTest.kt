@@ -51,6 +51,15 @@ class CallsTest : ActionsTest() {
     }
 
     @Test
+    fun `a name that only sounds alike is read out before the call`() {
+        val command = CallContact("Anna", null, false)
+        assertEquals(ActionResult.NeedsConfirmation(command, Outcome.CallStarted("Ana Pérez", "600111222", null)), run(command))
+        assertEquals(emptyList<String>(), placed)
+        done<Outcome.CallStarted>(command, confirmed = true)
+        assertEquals(listOf("600111222"), placed)
+    }
+
+    @Test
     fun `the sound is let go of before the call starts`() {
         val seen = mutableListOf<Int>()
         beforeCall = { seen += placed.size }

@@ -42,9 +42,7 @@ internal class People(private val env: ActionEnv, private val source: ContactSou
     fun find(query: String, chosen: Choice?, has: (Contact) -> Boolean): Contact {
         val book = book()
         chosen?.let { byChoice(it, book)?.let { found -> return found } }
-        val family = book.family.entries.groupBy({ Fold.key(it.value) }, { it.key })
-        val candidates = book.contacts.map { Candidate(it, listOf(it.name) + it.nicknames, family[Fold.key(it.name)].orEmpty().toSet()) }
-        val scored = EntityMatcher(candidates, env.lang()).match(query, limit = 20)
+        val scored = EntityMatcher(candidates(book), env.lang()).match(query, limit = 20)
         // "Ana" is the contact called Ana, when there is one, and not also Ana López.
         val bar = if (scored.firstOrNull()?.score == 1f) 1f else SURE
         val sure = scored.filter { it.score >= bar }.map { it.item }.distinctBy { Fold.key(it.name) to it.phones.map(PhoneEntry::digits) }
@@ -54,6 +52,18 @@ internal class People(private val env: ActionEnv, private val source: ContactSou
             stop(ActionResult.NeedsChoice("contact", useful.take(MAX_CHOICES).map { Choice("$CONTACT${it.id}", it.name, it.phones.firstOrNull()?.digits ?: it.emails.firstOrNull()?.address) }))
         }
         return useful.single()
+    }
+
+    /**
+     * True when the user picked [contact] or said a name of theirs as it is written. A recogniser writes many names wrong, so
+     * one that only sounds alike is good enough to find somebody, and is read out before anything reaches that person.
+     */
+    fun saidAsWritten(query: String, contact: Contact, chosen: Choice?): Boolean =
+        chosen != null || EntityMatcher(candidates(book()).filter { it.item.id == contact.id }, env.lang()).match(query).any { it.score > SURE }
+
+    private fun candidates(book: AddressBook): List<Candidate<Contact>> {
+        val family = book.family.entries.groupBy({ Fold.key(it.value) }, { it.key })
+        return book.contacts.map { Candidate(it, listOf(it.name) + it.nicknames, family[Fold.key(it.name)].orEmpty().toSet()) }
     }
 
     private fun byChoice(chosen: Choice, book: AddressBook): Contact? {

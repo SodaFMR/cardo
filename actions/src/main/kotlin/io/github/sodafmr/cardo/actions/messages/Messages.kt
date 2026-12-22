@@ -38,11 +38,12 @@ internal class Messages(private val env: ActionEnv, private val people: People, 
         val recipient = command.recipient ?: stop(ActionResult.NeedsSlot("contact"))
         val body = command.body?.ifBlank { null } ?: stop(ActionResult.NeedsSlot("message_body"))
         val contact = (recipient as? Recipient.Contact)?.let { who -> people.find(who.name, chosen) { it.phones.isNotEmpty() } }
+        val surely = contact != null && people.saidAsWritten((recipient as Recipient.Contact).name, contact, chosen)
         val app = command.app
         if (app == MessagingApp.EMAIL) return email(ComposeEmail((recipient as? Recipient.Contact)?.name, null, body), chosen)
 
         openThread(contact, app)?.let { thread ->
-            if (mustAsk(confirmed, known = true)) return ActionResult.NeedsConfirmation(command, Outcome.MessageSent(contact?.name, thread.message.app))
+            if (mustAsk(confirmed, known = surely)) return ActionResult.NeedsConfirmation(command, Outcome.MessageSent(contact?.name, thread.message.app))
             reply(thread, body)
             return Done(Outcome.MessageSent(contact?.name, thread.message.app))
         }
@@ -61,7 +62,7 @@ internal class Messages(private val env: ActionEnv, private val people: People, 
         if (parts > MAX_PARTS) fail(FailReason.INVALID_VALUE)
         val name = contact?.name ?: people.nameOf(digits)
         val sent = Outcome.MessageSent(name, MessagingApp.SMS, parts = parts)
-        if (mustAsk(confirmed, known = name != null)) return ActionResult.NeedsConfirmation(command, sent)
+        if (mustAsk(confirmed, known = if (contact != null) surely else name != null)) return ActionResult.NeedsConfirmation(command, sent)
         if (!sms.send(digits, body)) fail(FailReason.ERROR)
         return Done(sent)
     }
@@ -104,7 +105,7 @@ internal class Messages(private val env: ActionEnv, private val people: People, 
 
     private val StoredMessage.addressee get() = group ?: message.sender.shown
 
-    /** The user can switch the question off, for people in the address book and while the phone is unlocked. */
+    /** The user can switch the question off, for people in the address book whose name was well heard, and while the phone is unlocked. */
     private fun mustAsk(confirmed: Boolean, known: Boolean) = !confirmed && !(env.settings.sendWithoutConfirming && known && !env.isLocked())
 
     fun email(command: ComposeEmail, chosen: Choice?): ActionResult {
