@@ -14,8 +14,10 @@
     <application
         android:name=".CardoApp"
         android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
         android:label="Cardo"
-        android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:theme="@style/Theme.Cardo">
 
         <!-- onnxruntime-android's telemetry initializer; removed so the telemetry client never starts.
              `tools:node="remove"` matches on android:name; the authority is informational. -->
