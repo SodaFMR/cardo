@@ -61,6 +61,7 @@ class VoiceModels(context: Context, val language: VoiceLanguage) : ListeningEngi
                     modelType = "nemo_transducer",
                     numThreads = 2,
                 ),
+                language,
             ).also { opened += it }
         } catch (e: Throwable) {
             close()

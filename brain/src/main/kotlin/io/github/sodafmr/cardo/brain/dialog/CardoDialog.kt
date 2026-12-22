@@ -242,6 +242,10 @@ class CardoDialog(
     /** A new request, with nothing pending (or replacing what was). */
     private fun fresh(u: Utterance): Turn {
         val m = u.meaning
+        // "Open the settings", without saying whose, means those of the phone.
+        PHONE_SETTINGS.matchEntire(Fold.key(u.text))?.let {
+            return act(m.copy(intent = "app.open", confidence = 1f, command = OpenApp(it.groupValues[1])), u.text)
+        }
         return when {
             m.intent == OUT_OF_SCOPE || m.intent !in IntentCatalog.ids || m.confidence < ASK -> {
                 state = DialogState.OfferingWebSearch(u.original)
@@ -624,6 +628,7 @@ class CardoDialog(
         const val THANKS = "chitchat.thanks"
         const val IDENTITY = "chitchat.identity"
         const val JOKE = "chitchat.joke"
+        val PHONE_SETTINGS = Regex("""(?:open|abre|abreme|abrir)(?: the| los)? (settings|ajustes)""")
         val DIALOG_WORDS = setOf(YES, NO, CANCEL, REPEAT)
         val SMALL_TALK = setOf(GREETING, THANKS, IDENTITY, HELP)
 

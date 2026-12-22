@@ -39,14 +39,15 @@ Both can be installed at the same time. Reminders, notes and settings do not mov
 | Part | State |
 | --- | --- |
 | Project base, command schema, assistant registration, CI | Done |
-| Understanding rules, dates, numbers, contact matching, conversation | Built, in review |
-| Trained language model (English and Spanish) | In training |
-| Wake word, speech recognition and voice | In progress |
-| Bloom animation, panel, onboarding, settings, reminders and notes | In progress |
-| Calls, messages, alarms, calendar and the other actions | Not started |
-| Car voice button over Bluetooth, use alongside Android Auto | Not started |
-| Spoken answers from the internet | Not started |
-| Integration and end-to-end tests | Not started |
+| Understanding rules, dates, numbers, contact matching, conversation | Done |
+| Trained language model (English and Spanish) | Done |
+| Wake word | Works, a better model is in training |
+| Speech recognition and voice | Done |
+| Bloom animation, panel, onboarding, settings, reminders and notes | Done |
+| Calls, messages, alarms, calendar and the other actions | Done |
+| Car voice button over Bluetooth, use alongside Android Auto | Built, not tried in a car yet |
+| Spoken answers from the internet | Done |
+| Integration and end-to-end tests | In progress |
 
 A part is marked done when it works in the app. So far everything has been tested on an emulator, not on a real phone.
 

@@ -744,8 +744,8 @@ private class Scan(
 
     /** "7", "seven thirty", "a las siete y media", "a las ocho menos cuarto", "7 45", "seven oh five". */
     private fun matchHour(i: Int): Int? {
-        // "730", and "seven hundred thirty", which is how a recogniser may write "seven thirty".
-        numRun(i, 100..1259)?.takeIf { it.value % 100 < 60 && at(it.next) !in w.minuteWords }?.let {
+        // "730", and "seven hundred thirty", which is how a recogniser may write "seven thirty". "Seven hundred" is a number.
+        numRun(i, 100..1259)?.takeIf { it.value % 100 in 1..59 && at(it.next) !in w.minuteWords }?.let {
             setHour(HourSpec(it.value / 100, it.value % 100, 0, explicit = false))
             return it.next
         }

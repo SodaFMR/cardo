@@ -10,6 +10,7 @@ import com.k2fsa.sherpa.onnx.SpeakerEmbeddingExtractor
 import com.k2fsa.sherpa.onnx.SpeakerEmbeddingExtractorConfig
 import com.k2fsa.sherpa.onnx.Vad
 import com.k2fsa.sherpa.onnx.VadModelConfig
+import io.github.sodafmr.cardo.voice.VoiceLanguage
 import io.github.sodafmr.cardo.voice.audio.SAMPLE_RATE
 import java.util.concurrent.Executors
 import java.util.concurrent.Future
@@ -61,7 +62,7 @@ class SileroEndpointDetector(assets: AssetManager, model: String) : EndpointDete
  * [NEW_AUDIO] and gives the words while the user speaks. Reading has its own thread and never delays the microphone. When the user
  * stops, the last reading usually has all the speech already and [SpeechRecognizer.Utterance.finish] returns at once.
  */
-class RereadingRecognizer(assets: AssetManager, model: OfflineModelConfig) : SpeechRecognizer {
+class RereadingRecognizer(assets: AssetManager, model: OfflineModelConfig, private val language: VoiceLanguage) : SpeechRecognizer {
     private val recognizer = OfflineRecognizer(
         assets,
         OfflineRecognizerConfig(featConfig = FeatureConfig(sampleRate = SAMPLE_RATE, featureDim = 80), modelConfig = model),
@@ -95,7 +96,7 @@ class RereadingRecognizer(assets: AssetManager, model: OfflineModelConfig) : Spe
                 try {
                     stream.acceptWaveform(heard, SAMPLE_RATE)
                     recognizer.decode(stream)
-                    text = joined(recognizer.getResult(stream).text.trim())
+                    text = corrected(recognizer.getResult(stream).text.trim(), language)
                 } finally {
                     stream.release()
                     heard.fill(0f)
@@ -133,8 +134,13 @@ class RereadingRecognizer(assets: AssetManager, model: OfflineModelConfig) : Spe
 
 private val APART = Regex("""\b(to) (morrow|night)\b""", RegexOption.IGNORE_CASE)
 
-/** The English model sometimes writes these words in two, and "to morrow" would no longer be a day. */
-internal fun joined(text: String) = APART.replace(text, "$1$2")
+private val WIFE = Regex("""\bwife\b""", RegexOption.IGNORE_CASE)
+
+/** The English model sometimes writes "to morrow", which would no longer be a day, and the Spanish one writes "wife" for "wifi". */
+internal fun corrected(text: String, language: VoiceLanguage) = when (language) {
+    VoiceLanguage.EN -> APART.replace(text, "$1$2")
+    VoiceLanguage.ES -> WIFE.replace(text, "wifi")
+}
 
 class SherpaSpeakerEmbedder(assets: AssetManager, model: String, override val modelId: String) : SpeakerEmbedder {
     private val extractor = SpeakerEmbeddingExtractor(

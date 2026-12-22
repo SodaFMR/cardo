@@ -587,7 +587,7 @@
     <string name="about_version">Versión %1$s</string>
     <string name="about_tagline">Un asistente de voz privado que vive en tu móvil.</string>
     <string name="about_open_title">Libre y de código abierto</string>
-    <string name="about_open_body">Cardo tiene licencia Apache-2.0. Lee el código, compílalo tú mismo y comprueba cada promesa que hace.</string>
+    <string name="about_open_body">Cardo tiene licencia Apache-2.0. Puedes leer el código y compilarlo por tu cuenta.</string>
     <string name="about_license_badge">Apache-2.0</string>
     <string name="about_source_code">Código fuente</string>
     <string name="about_source_url">github.com/SodaFMR/cardo</string>

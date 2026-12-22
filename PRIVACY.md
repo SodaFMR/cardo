@@ -41,3 +41,8 @@ Nothing of Cardo goes into Android's cloud backup or into the copy to a new phon
 ## Permissions
 
 The exact list of each app is in [`gradle/privacy/`](gradle/privacy), and the build fails if an APK asks for anything else. Cardo asks for each one when you first need it, and works without the ones you refuse.
+
+Two of them need a word:
+
+- **Bluetooth** is only for the voice button of a car. When you press it, Cardo uses the microphone and speakers of the car until the answer ends. It does not look for devices around you and does not keep which car it was.
+- **Notification access** lets Cardo read you your messages when you ask. It takes them from the notifications of messaging apps, and from any other app only if you turn it on in Settings. They stay in memory for up to 24 hours and are never written to storage. Clearing Cardo's data in Settings removes them at once.
