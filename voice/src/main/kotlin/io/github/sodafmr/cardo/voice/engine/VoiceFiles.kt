@@ -28,10 +28,17 @@ internal fun voiceOptions(threads: Int) = OrtSession.SessionOptions().apply {
     addConfigEntry("session.intra_op.allow_spinning", "0")
 }
 
-/** Cuts [text] into sentences, and those that do not [fit] at commas or, at worst, between words. */
+/**
+ * What a voice says in one go: as many whole sentences of [text] as [fit], because each one sounds better after the one before. A
+ * sentence that does not fit is cut at commas or, at worst, between words.
+ */
 internal fun sentences(text: String, fit: (String) -> Boolean): List<String> = text.split(SENTENCE_END).filter { it.isNotBlank() }
     .flatMap { cut(it.trim(), fit) }
     .map { line -> FIRST_LETTER.replace(line) { it.value.uppercase() }.let { if (it.last().isLetterOrDigit()) "$it." else it } }
+    .fold(emptyList()) { said, next ->
+        val together = said.lastOrNull()?.let { "$it $next" }
+        if (together != null && fit(together)) said.dropLast(1) + together else said + next
+    }
 
 private fun cut(text: String, fit: (String) -> Boolean): List<String> {
     if (fit(text)) return listOf(text)
