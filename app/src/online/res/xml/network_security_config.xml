@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the hosts below, always encrypted. The build fails if this list and gradle/privacy/hosts.txt differ,
+     and a test compares that file with the hosts in the code. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors />
+    </base-config>
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="false">api.open-meteo.com</domain>
+        <domain includeSubdomains="false">en.wikipedia.org</domain>
+        <domain includeSubdomains="false">es.wikipedia.org</domain>
+        <domain includeSubdomains="false">geocoding-api.open-meteo.com</domain>
+        <domain includeSubdomains="false">www.ecb.europa.eu</domain>
+        <domain includeSubdomains="false">www.wikidata.org</domain>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>

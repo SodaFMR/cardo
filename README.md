@@ -23,7 +23,14 @@ Requires Android 12 or newer on a 64-bit ARM phone.
 - Reminders, notes and settings stay in the app's private storage.
 - Some questions, such as the weather, need the internet. Cardo asks before it goes online for the first time and sends only the city or search term to a short list of public services. It never sends your voice, contacts, messages or calendar. You can switch this off in settings, and everything else keeps working.
 
-The online part is not built yet, so the app in `main` still has no internet permission.
+There are two apps:
+
+| App | Application ID | Internet |
+| --- | --- | --- |
+| Cardo | `io.github.sodafmr.cardo` | Off until you accept it. Only the hosts in [`gradle/privacy/hosts.txt`](gradle/privacy/hosts.txt), always encrypted |
+| Cardo Offline | `io.github.sodafmr.cardo.offline` | No internet permission and no network code |
+
+Both can be installed at the same time. Reminders, notes and settings do not move from one to the other. [`gradle/privacy/`](gradle/privacy) lists the exact permissions of each app, and the build fails if an APK asks for anything else.
 
 ## Status
 
@@ -53,6 +60,8 @@ A part is marked done when it works in the app. So far everything has been teste
 | `:brain` | Commands, understanding, rules, name matching and conversation, in plain Kotlin |
 | `:voice` | Microphone, wake word, speech recognition and speech |
 | `:actions` | What each command does on the phone |
+| `:net-api` | What the app may ask the internet for, without any network code |
+| `:net` | The only code that connects. It is not part of Cardo Offline |
 | `:app` | Assistant service, screens, bloom and settings |
 | `ml/` | Python tools for training and benchmarks, not shipped |
 
@@ -62,7 +71,7 @@ Speech runs on [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) and the lang
 
 When the first release is out:
 
-1. Download the APK from [the latest release](https://github.com/SodaFMR/cardo/releases/latest) and open it.
+1. Download the APK of Cardo or Cardo Offline from [the latest release](https://github.com/SodaFMR/cardo/releases/latest) and open it.
 2. Choose Cardo under Settings, Apps, Default apps, Digital assistant app.
 3. Set Cardo's battery use to Unrestricted so it can hear the wake word with the screen off.
 
@@ -86,8 +95,8 @@ You need JDK 17 and the Android SDK with platform `android-37.0` and build-tools
 The first build downloads sherpa-onnx and checks its hash.
 
 - `scripts/emulator.sh start|stop` runs the test emulator.
-- `scripts/set-assistant.sh` makes Cardo the default assistant on the connected device.
-- `scripts/release.sh <version>` builds, signs and checks an APK. Add `--publish` to create the GitHub release. The signing key lives in `~/.cardo-keys/`, outside the repository. Back it up, because without it installed copies cannot be updated.
+- `scripts/set-assistant.sh` makes Cardo the default assistant on the connected device. Pass `io.github.sodafmr.cardo.offline` for Cardo Offline.
+- `scripts/release.sh <version>` builds, signs and checks both APKs. Add `--publish` to create the GitHub release. The signing key lives in `~/.cardo-keys/`, outside the repository. Back it up, because without it installed copies cannot be updated.
 
 ## Contributing
 

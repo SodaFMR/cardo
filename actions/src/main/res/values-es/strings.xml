@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alarm">Alarma</string>
+    <string name="alarm_missed">Alarma perdida a las %1$s</string>
+    <string name="timer">Temporizador</string>
+    <string name="timer_done">Tiempo terminado</string>
+    <string name="timer_missed">Un temporizador terminó a las %1$s</string>
+    <string name="paused">En pausa, quedan %1$s</string>
+    <string name="stopwatch">Cronómetro</string>
+    <string name="reminder">Recordatorio</string>
+    <string name="stop">Parar</string>
+    <string name="snooze">Posponer 10 minutos</string>
+    <string name="one_more_minute">1 minuto más</string>
+    <string name="pause">Pausar</string>
+    <string name="resume">Reanudar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="done">Hecho</string>
+    <string name="channel_ringing">Alarmas y temporizadores sonando</string>
+    <string name="channel_ringing_aloud">Alarmas y temporizadores con sonido propio</string>
+    <string name="channel_reminders">Recordatorios</string>
+    <string name="channel_running">Temporizadores y cronómetro en marcha</string>
+    <string name="channel_missed">Alarmas perdidas</string>
+    <string name="listener_name">Cardo te lee los mensajes</string>
+</resources>
