@@ -42,7 +42,7 @@ internal class Messages(private val env: ActionEnv, private val people: People, 
         if (app == MessagingApp.EMAIL) return email(ComposeEmail((recipient as? Recipient.Contact)?.name, null, body), chosen)
 
         openThread(contact, app)?.let { thread ->
-            if (mustAsk(confirmed, known = true)) return ActionResult.NeedsConfirmation(command, Outcome.MessageSent(contact?.name, thread.message.app))
+            if (mustAsk(confirmed, known = !command.drafted)) return ActionResult.NeedsConfirmation(command, Outcome.MessageSent(contact?.name, thread.message.app))
             reply(thread, body)
             return Done(Outcome.MessageSent(contact?.name, thread.message.app))
         }
@@ -61,7 +61,7 @@ internal class Messages(private val env: ActionEnv, private val people: People, 
         if (parts > MAX_PARTS) fail(FailReason.INVALID_VALUE)
         val name = contact?.name ?: people.nameOf(digits)
         val sent = Outcome.MessageSent(name, MessagingApp.SMS, parts = parts)
-        if (mustAsk(confirmed, known = name != null)) return ActionResult.NeedsConfirmation(command, sent)
+        if (mustAsk(confirmed, known = name != null && !command.drafted)) return ActionResult.NeedsConfirmation(command, sent)
         if (!sms.send(digits, body)) fail(FailReason.ERROR)
         return Done(sent)
     }
@@ -70,7 +70,7 @@ internal class Messages(private val env: ActionEnv, private val people: People, 
         env.require(CardoPermission.NOTIFICATION_ACCESS)
         val waiting = MessageStore.unread(env.clock.instant()) { it.isFrom(command.app) }
         val wanted = command.contact?.let { name ->
-            EntityMatcher(waiting.map { Candidate(it, listOfNotNull(it.message.sender.shown, it.group)) }, env.lang())
+            EntityMatcher(waiting.map { Candidate(it, listOfNotNull(it.message.sender.shown, it.group, it.message.appLabel.takeIf { _ -> it.message.app == MessagingApp.ANY })) }, env.lang())
                 .match(name, limit = waiting.size).filter { it.score >= SURE }.map { it.item }.sortedBy { it.at }
         } ?: waiting
         if (wanted.isEmpty()) fail(FailReason.NOTHING_TO_READ)

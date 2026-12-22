@@ -598,6 +598,8 @@ object Phrasebook {
         // ---- small talk --------------------------------------------------------------------------------------------
         p("outofscope.1", "I can't help with that one. Want me to search the web?", "Con eso no puedo ayudarte. ¿Lo busco en internet?")
         p("outofscope.2", "That's not something I can do. Shall I look it up online?", "Eso no sé hacerlo. ¿Lo miro en internet?")
+        p("offertoask.1", "I don't know that one. Shall I ask your AI?", "Eso no lo sé. ¿Se lo pregunto a tu IA?")
+        p("offertoask.2", "I can't help with that myself. Ask your AI?", "Con eso no puedo ayudarte yo. ¿Le pregunto a tu IA?")
         p("notheard.first.1", "Sorry, I didn't catch that.", "Perdona, no te he entendido.")
         p("notheard.first.2", "Sorry, could you say that again?", "¿Me lo repites?")
         p("notheard.first.3", "I missed that. Say it once more?", "No te he oído bien. ¿Cómo dices?")

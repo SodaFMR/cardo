@@ -319,11 +319,12 @@ private fun PanelContent(
     onUndo: () -> Unit,
 ) {
     val response = state.response
+    val extra = state.extra.takeIf { response == null }
     val reduced = LocalReducedMotion.current
     val density = LocalDensity.current
     val hasReply = !response?.display.isNullOrBlank()
     val status = when {
-        hasReply || typing -> null
+        hasReply || typing || extra != null -> null
         // An error always says so, even when the response carries no text (reduced motion relies on it).
         state.phase == PanelPhase.Error -> stringResource(R.string.panel_error)
         response != null -> null
@@ -340,7 +341,7 @@ private fun PanelContent(
     val reply = response?.display?.takeIf { it.isNotBlank() } ?: status
     // Undo belongs to an answer that is finished: not while Cardo asks for something or reports a failure.
     val undo = state.canUndo && response != null && state.phase != PanelPhase.Error
-    val empty = state.transcript.isBlank() && reply == null && cards.isEmpty() && actions.isEmpty() && !undo
+    val empty = state.transcript.isBlank() && reply == null && cards.isEmpty() && actions.isEmpty() && !undo && extra == null
 
     Column(
         Modifier
@@ -365,7 +366,7 @@ private fun PanelContent(
             // Taps on the sheet are not taps "outside": keep them from dismissing.
             .pointerInput(Unit) { detectTapGestures { } },
     ) {
-        InLanguage(response?.lang) {
+        InLanguage(response?.lang ?: extra?.lang) {
             Column(
                 Modifier
                     .weight(1f, fill = false)
@@ -377,8 +378,9 @@ private fun PanelContent(
                 if (reply != null) {
                     ResponseText(reply, Modifier.padding(top = if (state.transcript.isNotBlank()) Space.XS else Space.L), status = !hasReply)
                 }
+                extra?.Content(Modifier.padding(top = if (state.transcript.isNotBlank()) Space.M else Space.L))
                 // Said nothing yet: something to say, word for word. Not announced, the microphone is open.
-                val silent = !typing && response == null && state.phase == PanelPhase.Listening && state.transcript.isBlank()
+                val silent = !typing && response == null && extra == null && state.phase == PanelPhase.Listening && state.transcript.isBlank()
                 Arriving(silent, EXAMPLE_AFTER_MS, reduced, density, "example") {
                     val examples = stringArrayResource(R.array.try_saying)
                     val example = remember { examples[exampleTurn++ % examples.size] }

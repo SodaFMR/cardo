@@ -23,7 +23,8 @@ data class CallHistory(val missedOnly: Boolean, val contact: String? = null) : C
 
 data class ControlCall(val action: CallAction) : Command { override val intent = "call.control" }
 
-data class SendMessage(val recipient: Recipient?, val body: String?, val app: MessagingApp) : Command { override val intent = "message.send" }
+/** [drafted] = the user did not say these words but only saw them, so it is always read back before it goes. */
+data class SendMessage(val recipient: Recipient?, val body: String?, val app: MessagingApp, val drafted: Boolean = false) : Command { override val intent = "message.send" }
 
 data class ReadMessages(val contact: String?, val app: MessagingApp) : Command { override val intent = "message.read" }
 
