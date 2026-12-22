@@ -18,6 +18,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -68,7 +69,11 @@ class AssistantPanelScreenshotTest {
 
     @Test fun phaseListening() = phase(PanelUiState(PanelPhase.Listening, transcript = "Set a timer for ten"), "listening")
 
-    @Test fun phaseListeningEmpty() = phase(PanelUiState(PanelPhase.Listening), "listening_empty")
+    /** Three seconds of silence: the sheet shows something to say. */
+    @Test fun phaseListeningEmpty() {
+        exampleTurn = 0
+        phase(PanelUiState(PanelPhase.Listening), "listening_empty")
+    }
 
     @Test fun phaseThinking() = phase(PanelUiState(PanelPhase.Thinking, transcript = "What's on my calendar today?"), "thinking")
 
@@ -97,7 +102,7 @@ class AssistantPanelScreenshotTest {
     @Test
     fun phaseErrorWithoutReply() = phase(PanelUiState(PanelPhase.Error, transcript = "Call Pedro"), "error_no_reply")
 
-    /** blurBehind: the system blurs the app behind the window, so the sheet is a lighter tint. */
+    /** blurBehind: the system blurs the app behind the window, and the sheet is smoked glass over it. */
     @Test
     fun blurBehind() {
         val sample = PanelSamples.samples(Lang.EN).getValue("Timer")
@@ -345,7 +350,7 @@ class AssistantPanelScreenshotTest {
         rule.setContent {
             CompositionLocalProvider(LocalPanelClock provides PanelSamples.clock) {
                 Box(Modifier.fillMaxSize()) {
-                    AppBehind(darkApp)
+                    Box(if (state().blurBehind) Modifier.blur(24.dp) else Modifier) { AppBehind(darkApp) }
                     AssistantPanelContent(
                         state = state(),
                         level = { 0.5f },

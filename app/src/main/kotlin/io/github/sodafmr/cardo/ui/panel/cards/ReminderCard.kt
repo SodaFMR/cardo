@@ -26,7 +26,7 @@ fun ReminderCard(card: Card.Reminder, modifier: Modifier = Modifier) {
         // A reminder without a time is saved without one, and the reply says so.
         card.at?.let { at ->
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(CardoIcons.Schedule, contentDescription = null, tint = PanelPalette.Accent, modifier = Modifier.size(18.dp))
+                Icon(CardoIcons.Schedule, contentDescription = null, tint = PanelPalette.Secondary, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(formats.dayTime(at), style = PanelType.Body, color = PanelPalette.Secondary)
             }

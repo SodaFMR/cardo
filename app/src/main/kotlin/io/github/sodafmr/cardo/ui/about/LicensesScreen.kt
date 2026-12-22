@@ -154,12 +154,12 @@ internal fun LicensesContent(
         ) {
             item(key = "intro") { SectionNote(stringResource(R.string.licenses_intro), Modifier.padding(top = Space.XS)) }
             item(key = "data") {
-                SectionHeader(stringResource(R.string.licenses_data_title), icon = CardoIcons.Public)
+                SectionHeader(stringResource(R.string.licenses_data_title))
                 if (online) SectionNote(stringResource(R.string.credit_online_note))
             }
             itemsIndexed(credits, key = { _, credit -> credit.url }) { index, credit -> CreditTile(credit, tileShape(index, credits.size)) }
             item(key = "software") {
-                SectionHeader(stringResource(R.string.licenses_software_title), icon = CardoIcons.Code)
+                SectionHeader(stringResource(R.string.licenses_software_title))
                 if (loaded is Loaded.Entries) SectionNote(stringResource(R.string.licenses_software_note))
             }
             when (val state = loaded) {
@@ -187,7 +187,7 @@ internal fun LicensesContent(
     }
 }
 
-/** A source of data: its name, its terms in violet as the licences below, what Cardo takes from it, and its address. */
+/** A source of data: its name, its terms as the licences below, what Cardo takes from it, and its address. */
 @Composable
 private fun CreditTile(credit: DataCredit, shape: Shape) {
     val colors = MaterialTheme.colorScheme
@@ -200,7 +200,7 @@ private fun CreditTile(credit: DataCredit, shape: Shape) {
             .padding(horizontal = Space.XL, vertical = Space.L),
     ) {
         Text(credit.name, style = CardoType.BodyStrong.copy(lineBreak = LineBreak.Heading), color = colors.onSurface)
-        Text(credit.terms, style = CardoType.Small, color = colors.primary, modifier = Modifier.padding(top = Space.Hair))
+        Text(credit.terms, style = CardoType.Small, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = Space.Hair))
         Text(credit.use, style = CardoType.Body, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = Space.S))
         Text(credit.url, style = CardoType.Small, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = Space.XS))
     }
@@ -249,7 +249,7 @@ private fun LicenseTile(
             Column(Modifier.weight(1f)) {
                 Text(entry.name, style = CardoType.BodyStrong.copy(lineBreak = LineBreak.Heading), color = colors.onSurface)
                 Spacer(Modifier.height(Space.Hair))
-                Text(entry.license, style = CardoType.Small, color = colors.primary)
+                Text(entry.license, style = CardoType.Small, color = colors.onSurfaceVariant)
             }
             Spacer(Modifier.width(Space.S))
             Icon(

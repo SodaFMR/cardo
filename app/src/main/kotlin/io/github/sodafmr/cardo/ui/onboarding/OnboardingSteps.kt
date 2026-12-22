@@ -1,11 +1,8 @@
 package io.github.sodafmr.cardo.ui.onboarding
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,20 +12,17 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
@@ -46,8 +40,12 @@ import io.github.sodafmr.cardo.net.NetMode
 import io.github.sodafmr.cardo.ui.components.HeroFlower
 import io.github.sodafmr.cardo.ui.components.HeroLayout
 import io.github.sodafmr.cardo.ui.components.NoInternetBadge
+import io.github.sodafmr.cardo.ui.components.PillButton
+import io.github.sodafmr.cardo.ui.components.PillLook
+import io.github.sodafmr.cardo.ui.components.RowGlyph
 import io.github.sodafmr.cardo.ui.components.TileGroup
 import io.github.sodafmr.cardo.ui.components.cardoTile
+import io.github.sodafmr.cardo.ui.components.rise
 import io.github.sodafmr.cardo.ui.flower.FlowerFrame
 import io.github.sodafmr.cardo.ui.flower.FlowerState
 import io.github.sodafmr.cardo.ui.icons.CardoIcons
@@ -80,15 +78,16 @@ internal fun languageName(name: String, tag: String): AnnotatedString =
 @Composable
 internal fun WelcomeStep(flowerFrame: ((FlowerState) -> FlowerFrame)?) {
     HeroLayout(hero = { side -> HeroFlower(FlowerState.Appear, level = { 0f }, flowerFrame?.invoke(FlowerState.Appear), side) }) {
-        StepTitle(stringResource(R.string.onboarding_welcome_title), CardoType.Headline)
+        StepTitle(stringResource(R.string.onboarding_welcome_title), modifier = Modifier.rise(0), textAlign = TextAlign.Center)
         Spacer(Modifier.height(Space.M))
-        StepBody(stringResource(R.string.onboarding_welcome_body))
+        StepBody(stringResource(R.string.onboarding_welcome_body), Modifier.rise(1), textAlign = TextAlign.Center)
         Spacer(Modifier.height(Space.XXL))
         Text(
             stringResource(R.string.onboarding_welcome_note),
             style = CardoType.Small,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
+            modifier = Modifier.rise(2),
         )
     }
 }
@@ -124,12 +123,10 @@ private fun Ability(icon: ImageVector, title: Int, example: Int, shape: Shape) {
             .cardoTile(shape)
             .semantics(mergeDescendants = true) {}
             .heightIn(min = 72.dp)
-            .padding(horizontal = Space.L, vertical = Space.M),
+            .padding(horizontal = Space.XL, vertical = Space.M),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(44.dp).clip(CircleShape).background(colors.primaryContainer), contentAlignment = Alignment.Center) {
-            Icon(icon, contentDescription = null, tint = colors.onPrimaryContainer, modifier = Modifier.size(22.dp))
-        }
+        RowGlyph(icon)
         Spacer(Modifier.width(Space.L))
         Column(Modifier.weight(1f)) {
             Text(stringResource(title), style = CardoType.BodyStrong, color = colors.onSurface)
@@ -147,13 +144,12 @@ private fun Ability(icon: ImageVector, title: Int, example: Int, shape: Shape) {
 internal fun ModeStep(modes: Set<NetMode>, chosen: NetMode?, onChoose: (NetMode) -> Unit) {
     StepPage {
         if (modes.size <= 1) {
-            Medallion(CardoIcons.CloudOff)
-            Spacer(Modifier.height(Space.XXL))
+            Spacer(Modifier.height(Space.L))
             StepTitle(stringResource(R.string.onboarding_offline_title))
             Spacer(Modifier.height(Space.M))
             StepBody(stringResource(R.string.onboarding_offline_body))
             Spacer(Modifier.height(Space.XXL))
-            NoInternetBadge()
+            NoInternetBadge(Modifier.align(Alignment.Start))
         } else {
             Spacer(Modifier.height(Space.L))
             StepTitle(stringResource(R.string.onboarding_mode_title))
@@ -196,14 +192,13 @@ internal val NetMode.text: ModeText
 @Composable
 internal fun MicrophoneStep(granted: Boolean, asked: Boolean, onAllow: () -> Unit) {
     StepPage {
-        Medallion(CardoIcons.Mic)
-        Spacer(Modifier.height(Space.XXL))
+        Spacer(Modifier.height(Space.L))
         StepTitle(stringResource(R.string.onboarding_mic_title))
         Spacer(Modifier.height(Space.M))
         StepBody(stringResource(R.string.onboarding_mic_body))
         Spacer(Modifier.height(Space.Section))
         SetupCard(
-            leading = { IconTile(CardoIcons.Mic) },
+            leading = { RowGlyph(CardoIcons.Mic) },
             title = stringResource(R.string.onboarding_mic_card),
             status = stringResource(
                 when {
@@ -222,8 +217,7 @@ internal fun MicrophoneStep(granted: Boolean, asked: Boolean, onAllow: () -> Uni
 @Composable
 internal fun AssistantStep(selected: Boolean, onOpen: () -> Unit) {
     StepPage {
-        Medallion(CardoIcons.Assistant)
-        Spacer(Modifier.height(Space.XXL))
+        Spacer(Modifier.height(Space.L))
         StepTitle(stringResource(R.string.onboarding_assistant_title))
         Spacer(Modifier.height(Space.M))
         StepBody(stringResource(R.string.onboarding_assistant_body))
@@ -252,14 +246,13 @@ internal fun AssistantStep(selected: Boolean, onOpen: () -> Unit) {
 @Composable
 internal fun WakeStep(wakePhrase: String, unrestricted: Boolean, manufacturer: String, onOpen: () -> Unit) {
     StepPage {
-        Medallion(CardoIcons.Hearing)
-        Spacer(Modifier.height(Space.XXL))
+        Spacer(Modifier.height(Space.L))
         StepTitle(stringResource(R.string.onboarding_wake_title))
         Spacer(Modifier.height(Space.M))
         StepBody(stringResource(R.string.onboarding_wake_body, wakePhrase))
         Spacer(Modifier.height(Space.Section))
         SetupCard(
-            leading = { IconTile(CardoIcons.BatteryChargingFull) },
+            leading = { RowGlyph(CardoIcons.BatteryChargingFull) },
             title = stringResource(R.string.onboarding_battery_card),
             status = stringResource(if (unrestricted) R.string.onboarding_battery_unrestricted else R.string.onboarding_battery_restricted),
             done = unrestricted,
@@ -303,22 +296,7 @@ private fun PermissionRow(permission: CardoPermission, granted: Boolean, shape: 
             }
         } else {
             val description = stringResource(R.string.onboarding_permission_allow_description, title)
-            Box(
-                Modifier
-                    .heightIn(min = 48.dp)
-                    .clip(CircleShape)
-                    .clickable(role = Role.Button, onClick = onGrant)
-                    .semantics { contentDescription = description }
-                    .padding(vertical = Space.XS),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    stringResource(R.string.onboarding_permission_allow),
-                    style = CardoType.Label,
-                    color = colors.onPrimaryContainer,
-                    modifier = Modifier.clip(CircleShape).background(colors.primaryContainer).padding(horizontal = Space.L, vertical = Space.S),
-                )
-            }
+            PillButton(stringResource(R.string.onboarding_permission_allow), onGrant, Modifier.semantics { contentDescription = description }, PillLook.Tonal, compact = true)
         }
     }
     Row(
@@ -327,13 +305,11 @@ private fun PermissionRow(permission: CardoPermission, granted: Boolean, shape: 
             .cardoTile(shape)
             .testTag("onboarding_permission_${permission.name.lowercase()}")
             .heightIn(min = 72.dp)
-            .padding(start = Space.L, end = Space.M, top = Space.M, bottom = Space.M),
+            .padding(start = Space.XL, end = Space.M, top = Space.M, bottom = Space.M),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (!stacked) {
-            Box(Modifier.size(44.dp).clip(CircleShape).background(colors.primaryContainer), contentAlignment = Alignment.Center) {
-                Icon(text.icon, contentDescription = null, tint = colors.onPrimaryContainer, modifier = Modifier.size(22.dp))
-            }
+            RowGlyph(text.icon)
             Spacer(Modifier.width(Space.L))
         }
         Column(Modifier.weight(1f)) {
@@ -342,7 +318,7 @@ private fun PermissionRow(permission: CardoPermission, granted: Boolean, shape: 
                 Spacer(Modifier.height(Space.Hair))
                 Text(stringResource(text.why), style = CardoType.Small, color = colors.onSurfaceVariant)
             }
-            if (stacked) state()
+            if (stacked) Box(Modifier.padding(top = Space.M)) { state() }
         }
         if (!stacked) {
             Spacer(Modifier.width(Space.S))
@@ -365,17 +341,17 @@ private val CardoPermission.setupText: PermissionText
 @Composable
 internal fun DoneStep(wakePhrase: String, micGranted: Boolean, flowerFrame: ((FlowerState) -> FlowerFrame)?) {
     HeroLayout(hero = { side -> HeroFlower(FlowerState.Success, level = { 0f }, flowerFrame?.invoke(FlowerState.Success), side) }) {
-        StepTitle(stringResource(R.string.onboarding_done_title), CardoType.Headline)
+        StepTitle(stringResource(R.string.onboarding_done_title), modifier = Modifier.rise(0), textAlign = TextAlign.Center)
         Spacer(Modifier.height(Space.M))
         // Without the microphone the first request is typed, so it has no wake phrase.
-        StepBody(stringResource(if (micGranted) R.string.onboarding_done_body else R.string.onboarding_done_no_mic))
+        StepBody(stringResource(if (micGranted) R.string.onboarding_done_body else R.string.onboarding_done_no_mic), Modifier.rise(1), textAlign = TextAlign.Center)
         Spacer(Modifier.height(Space.M))
         Text(
             stringResource(R.string.quoted, if (micGranted) stringResource(R.string.onboarding_done_example, wakePhrase) else stringResource(R.string.onboarding_done_typed)),
             style = CardoType.Subtitle.copy(lineBreak = LineBreak.Heading),
-            color = MaterialTheme.colorScheme.primary,
+            color = MaterialTheme.colorScheme.onBackground,
             textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.rise(2).fillMaxWidth(),
         )
     }
 }

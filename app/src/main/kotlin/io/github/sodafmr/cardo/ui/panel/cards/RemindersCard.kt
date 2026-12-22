@@ -40,7 +40,7 @@ fun RemindersCard(card: Card.Reminders, modifier: Modifier = Modifier) {
 @Composable
 private fun ReminderRow(item: ReminderItem, formats: PanelFormats) {
     Row(Modifier.semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.Top) {
-        Box(Modifier.padding(top = 1.dp).size(22.dp).border(2.dp, PanelPalette.Accent, CircleShape))
+        Box(Modifier.padding(top = 1.dp).size(22.dp).border(2.dp, PanelPalette.Secondary, CircleShape))
         Spacer(Modifier.width(Space.M))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(item.task, style = PanelType.TitleSmall, color = PanelPalette.Text, maxLines = 2, overflow = TextOverflow.Ellipsis)

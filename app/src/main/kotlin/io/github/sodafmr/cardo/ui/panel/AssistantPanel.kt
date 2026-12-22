@@ -52,6 +52,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -65,6 +66,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.draw.dropShadow
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.center
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
@@ -77,6 +80,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
@@ -95,6 +99,7 @@ import io.github.sodafmr.cardo.ui.panel.cards.CardHost
 import io.github.sodafmr.cardo.ui.panel.cards.InLanguage
 import io.github.sodafmr.cardo.ui.panel.cards.PanelPalette
 import io.github.sodafmr.cardo.ui.theme.CardoColors
+import io.github.sodafmr.cardo.ui.theme.CardoTextStyles
 import io.github.sodafmr.cardo.ui.theme.Corners
 import io.github.sodafmr.cardo.ui.theme.LocalReducedMotion
 import io.github.sodafmr.cardo.ui.theme.Motion
@@ -106,9 +111,9 @@ import io.github.sodafmr.cardo.ui.theme.Space
  * stays visible; the voice session hosts it in its window. Stateless apart from animation and the text being typed.
  *
  * Layout, bottom to top:
- * - the bloom, floating at the bottom centre over a faint violet haze, with the keyboard (bottom-left) and close
+ * - the bloom, floating at the bottom centre over a faint haze of its colour, with the keyboard (bottom-left) and close
  *   (bottom-right) buttons in the corners; while typing, the bloom sinks away and the type bar takes the bottom;
- * - one compact sheet just above the bloom, on its own near-opaque Night fill so its text meets contrast over any
+ * - one compact sheet just above the bloom, on its own near-opaque Coal fill so its text meets contrast over any
  *   app: the transcript in small type, Cardo's reply (both revealed word by word), the result cards and the response
  *   buttons (Send/Call/Yes, Cancel, …) pinned at its foot so they never scroll away. The sheet grows out of the bloom
  *   on the bloom's own spring, and what is in it arrives in reading order. With only a transcript or a status line it
@@ -174,7 +179,7 @@ internal fun AssistantPanelContent(
     val density = LocalDensity.current
     val shown by animateFloatAsState(if (visible) 1f else 0f, if (reduced) tween(CROSSFADE_MS) else Motion.panelSpring, label = "panel")
     val shade by animateFloatAsState(if (visible && !typing) 1f else 0f, if (reduced) tween(CROSSFADE_MS) else Motion.panelSpring, label = "shade")
-    val sheet = CardoColors.Night.copy(alpha = if (state.blurBehind) SheetTint.BLUR else SheetTint.SOLID)
+    val sheet = CardoColors.Coal.copy(alpha = if (state.blurBehind) SheetTint.BLUR else SheetTint.SOLID)
     val openTypeBar = {
         typeBarRequested = true
         onUiAction(UiAction.Type)
@@ -283,6 +288,13 @@ private const val CROSSFADE_MS = 250
 private val SheetMaxWidth = 560.dp
 private val SheetShape = RoundedCornerShape(Corners.Sheet)
 
+/** The edge of the glass, brighter where the light falls on it. */
+private val SheetRim = Brush.verticalGradient(0f to Color.White.copy(alpha = 0.34f), 0.35f to Color.White.copy(alpha = 0.12f), 1f to Color.White.copy(alpha = 0.16f))
+
+/** How long Cardo listens in silence before it shows an example, and which one comes next. */
+internal const val EXAMPLE_AFTER_MS = 2_000L
+internal var exampleTurn = 0
+
 /** How long after one part of an answer the next one starts to arrive. */
 internal const val ARRIVAL_STAGGER_MS = 70L
 
@@ -326,10 +338,17 @@ private fun PanelContent(
             .widthIn(max = SheetMaxWidth)
             .heightIn(max = maxHeight)
             .testTag(PanelTags.CONTENT)
+            .dropShadow(SheetShape) {
+                color = Color.Black
+                radius = 32.dp.toPx()
+                spread = -14.dp.toPx()
+                offset = Offset(0f, 18.dp.toPx())
+                alpha = if (empty) 0f else 0.5f
+            }
             .clip(SheetShape)
             .background(if (empty) Color.Transparent else sheet)
             // Over a dark app the fill alone has no edge.
-            .border(1.dp, if (empty) Color.Transparent else PanelPalette.CardBorder, SheetShape)
+            .then(if (empty) Modifier else Modifier.border(1.dp, SheetRim, SheetShape))
             // The sheet grows upwards out of the bloom as its content arrives, on the bloom's spring. What it holds
             // keeps to its top edge, so the words already there ride up with it and the rest comes into view below.
             .animateContentSize(if (reduced) snap() else SheetSizeSpring, Alignment.TopCenter)
@@ -344,12 +363,19 @@ private fun PanelContent(
                     .verticalScroll(scroll, reverseScrolling = true)
                     .padding(horizontal = SheetPadding),
             ) {
-                if (state.transcript.isNotBlank()) TranscriptText(state.transcript, Modifier.padding(top = Space.M))
+                if (state.transcript.isNotBlank()) TranscriptText(state.transcript, Modifier.padding(top = Space.L))
                 if (reply != null) {
-                    ResponseText(reply, Modifier.padding(top = if (state.transcript.isNotBlank()) Space.S else Space.M), status = !hasReply)
+                    ResponseText(reply, Modifier.padding(top = if (state.transcript.isNotBlank()) Space.XS else Space.L), status = !hasReply)
+                }
+                // Said nothing yet: something to say, word for word. Not announced, the microphone is open.
+                val silent = !typing && response == null && state.phase == PanelPhase.Listening && state.transcript.isBlank()
+                Arriving(silent, EXAMPLE_AFTER_MS, reduced, density, "example") {
+                    val examples = stringArrayResource(R.array.try_saying)
+                    val example = remember { examples[exampleTurn++ % examples.size] }
+                    Text(stringResource(R.string.quoted, example), Modifier.padding(top = Space.XS), PanelPalette.Reply, style = CardoTextStyles.Reply)
                 }
                 CardSlot(cards, reduced, onAction)
-                if (!empty) Spacer(Modifier.height(Space.M))
+                if (!empty) Spacer(Modifier.height(Space.L))
             }
             // The buttons come last, after the cards they act on.
             val after = if (reduced) 0L else (cards.size + 1) * ARRIVAL_STAGGER_MS
@@ -472,7 +498,7 @@ private fun BottomControls(
 }
 
 /**
- * A violet haze where the bloom floats, all that sits between it and the app underneath. It is faint and fades out
+ * A haze of thistle where the bloom floats, all that sits between it and the app underneath. It is faint and fades out
  * well beyond the bloom's box along an eased curve, so it has no edge: on a white screen it reads as the bloom's own
  * light, on a dark one it is not seen.
  */
@@ -494,17 +520,16 @@ private fun Modifier.bloomShade(strength: () -> Float): Modifier = drawWithCache
     }
 }
 
-/** Thistle Violet taken towards Night: a tint, not a grey. */
-private val ShadeTint = Color(0xFF4A2A8C)
+private val ShadeTint = CardoColors.Thistle
 
 /**
- * Night opacity of the sheet, which every line of panel text sits on. `PanelContrastTest` checks all panel text
+ * Opacity of the sheet, which every line of panel text sits on. `PanelContrastTest` checks all panel text
  * colours against it composited over white. The round controls and the type field have opaque fills of their own.
  */
 internal object SheetTint {
-    const val SOLID = 0.92f
+    const val SOLID = 1f
 
-    /** With a real blur behind: lighter, yet the Lilac status line keeps 4.5:1 even if the blur were missing. */
+    /** With a real blur behind: lighter, yet the status line keeps 4.5:1 even if the blur were missing. */
     const val BLUR = 0.8f
 }
 

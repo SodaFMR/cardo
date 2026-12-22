@@ -6,26 +6,40 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import io.github.sodafmr.cardo.R
 
-/** Figtree (SIL OFL 1.1), one bundled variable font; each weight pins the `wght` axis explicitly. */
-val Figtree: FontFamily = FontFamily(
-    listOf(FontWeight.Normal, FontWeight.Medium, FontWeight.SemiBold, FontWeight.Bold).map { weight ->
+/** Between semibold and bold, the weight of every heading. */
+private val Heading = FontWeight(650)
+
+/**
+ * Plus Jakarta Sans (SIL OFL 1.1), one bundled variable font; each weight pins the `wght` axis explicitly. Its ascent and
+ * descent (hhea and OS/2 typo) were changed from 1038/-222 to 1002/-258, so that capitals stand in the middle of a line
+ * and a label in the middle of its button.
+ */
+val CardoFont: FontFamily = FontFamily(
+    listOf(FontWeight.Normal, FontWeight.Medium, FontWeight.SemiBold, Heading, FontWeight.Bold).map { weight ->
         Font(
-            resId = R.font.figtree,
+            resId = R.font.plus_jakarta_sans,
             weight = weight,
             variationSettings = FontVariation.Settings(FontVariation.weight(weight.weight)),
         )
     },
 )
 
+/** Spare line height goes half above and half below, on every line. */
+private val Centred = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
+
+/** [tracking] is a share of the size: large text is set tighter. */
 private fun style(size: Int, line: Int, weight: FontWeight, tracking: Double = 0.0, tabular: Boolean = false) = TextStyle(
-    fontFamily = Figtree,
+    fontFamily = CardoFont,
     fontWeight = weight,
     fontSize = size.sp,
     lineHeight = line.sp,
-    letterSpacing = tracking.sp,
+    lineHeightStyle = Centred,
+    letterSpacing = tracking.em,
     fontFeatureSettings = if (tabular) "tnum" else null,
 )
 
@@ -35,34 +49,34 @@ private fun style(size: Int, line: Int, weight: FontWeight, tracking: Double = 0
  */
 object CardoType {
     /** Clock faces and countdowns. */
-    val Display = style(56, 60, FontWeight.SemiBold, -1.0, tabular = true)
+    val Display = style(56, 60, Heading, -0.04, tabular = true)
 
     /** A result or a value that is the answer. */
-    val Numeral = style(44, 50, FontWeight.SemiBold, -0.5, tabular = true)
+    val Numeral = style(44, 50, Heading, -0.035, tabular = true)
 
     /** The opening line of a first-run step. */
-    val Headline = style(36, 42, FontWeight.SemiBold, -0.25)
+    val Headline = style(36, 40, Heading, -0.035)
 
     /** The title of a step or of a ringing alarm. */
-    val Title = style(28, 34, FontWeight.SemiBold)
+    val Title = style(28, 33, Heading, -0.03)
 
     /** Screen titles and the main line of a card. */
-    val Subtitle = style(22, 28, FontWeight.SemiBold)
+    val Subtitle = style(22, 27, Heading, -0.02)
 
     /** What Cardo answers. */
-    val Reply = style(18, 26, FontWeight.Medium)
-    val Body = style(16, 24, FontWeight.Normal, 0.15)
+    val Reply = style(18, 26, FontWeight.Medium, -0.01)
+    val Body = style(16, 24, FontWeight.Normal)
 
     /** Row titles and buttons. */
-    val BodyStrong = style(16, 22, FontWeight.SemiBold, 0.1)
+    val BodyStrong = style(16, 22, FontWeight.Bold, -0.005)
 
     /** What the user said. */
-    val Transcript = style(16, 22, FontWeight.Medium, 0.1)
-    val Small = style(14, 20, FontWeight.Normal, 0.2)
+    val Transcript = style(16, 22, FontWeight.Medium)
+    val Small = style(14, 20, FontWeight.Normal)
 
     /** Section titles, chips and small buttons. */
-    val Label = style(14, 20, FontWeight.SemiBold, 0.1)
-    val Caption = style(12, 16, FontWeight.Medium, 0.3)
+    val Label = style(14, 20, FontWeight.Bold)
+    val Caption = style(12, 16, FontWeight.Medium)
 }
 
 /** The Material slots, each one a step of [CardoType]. */

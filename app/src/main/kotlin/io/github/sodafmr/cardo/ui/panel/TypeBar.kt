@@ -39,7 +39,7 @@ import io.github.sodafmr.cardo.ui.panel.cards.PanelType
 import io.github.sodafmr.cardo.ui.theme.Corners
 
 /**
- * Type to Cardo: a frosted pill field with a send button, and the close button beside it. It takes focus when it
+ * Type to Cardo: a dark field with a send button, and the close button beside it. It takes focus when it
  * appears (so the keyboard opens) and submits on the send button or the keyboard's Send key. Blank text is ignored;
  * the rest is trimmed.
  */
@@ -62,7 +62,7 @@ fun TypeBar(onSubmit: (String) -> Unit, onClose: () -> Unit, modifier: Modifier 
                 .heightIn(min = ControlSize)
                 .clip(FieldShape)
                 .background(FieldFill)
-                .border(1.dp, PanelPalette.ControlBorder, FieldShape)
+                .border(1.dp, PanelPalette.CardBorder, FieldShape)
                 .padding(start = 20.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -97,4 +97,4 @@ fun TypeBar(onSubmit: (String) -> Unit, onClose: () -> Unit, modifier: Modifier 
 }
 
 private val FieldShape = RoundedCornerShape(Corners.Sheet)
-private val FieldFill = PanelPalette.CardFill
+private val FieldFill = PanelPalette.FieldFill

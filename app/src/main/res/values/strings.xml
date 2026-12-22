@@ -250,13 +250,13 @@
 
     <!-- Voice step: five phrases that teach Cardo the owner’s voice -->
     <string name="voice_title">Teach Cardo your voice</string>
-    <string name="voice_intro_body">Say five short phrases. After that, Cardo answers “%1$s” when it recognises your voice.</string>
-    <string name="voice_intro_privacy">The audio is not kept. The voiceprint stays encrypted on this phone, and you can delete it in Settings.</string>
+    <string name="voice_intro_body">Cardo shows five short phrases, one at a time. Read each one aloud, just as it is written.</string>
+    <string name="voice_intro_after">After that, Cardo answers “%1$s” when it recognises your voice. The audio is not kept. The voiceprint stays encrypted on this phone, and you can delete it in Settings.</string>
     <string name="voice_start">Start</string>
     <string name="voice_not_now">Not now</string>
     <string name="voice_try_again">Try again</string>
     <string name="voice_progress">Phrase %1$d of %2$d</string>
-    <string name="voice_listening">Listening</string>
+    <string name="voice_listening">Read it aloud</string>
     <string name="voice_accepted">Got it</string>
     <string name="voice_saving">Saving your voiceprint</string>
     <string name="voice_problem_quiet">Too quiet</string>
@@ -298,6 +298,9 @@
 
     <!-- Home: “Try saying…” examples (the list itself is in try_saying.xml) -->
     <string name="home_try_saying">Try saying</string>
+    <string name="home_try_tapping">Tap the bloom and say</string>
+    <!-- The wake phrase and what follows it: “Hey Cardo, set a timer for 10 minutes” -->
+    <string name="home_try_after_wake">%1$s, %2$s</string>
     <string name="home_try_next">Show another example</string>
 
     <!-- Home: shortcuts -->
@@ -309,13 +312,12 @@
     <string name="home_reminders_none">Nothing coming up</string>
     <string name="home_clock">Alarms and timers</string>
     <string name="home_clock_none">Nothing set</string>
-    <string name="home_clock_next">Next alarm %1$s</string>
     <plurals name="home_clock_timers">
-        <item quantity="one">%d timer running</item>
-        <item quantity="other">%d timers running</item>
+        <item quantity="one">%d timer</item>
+        <item quantity="other">%d timers</item>
     </plurals>
-    <string name="home_notes_body">What you asked Cardo to write down</string>
-    <string name="home_settings_body">Language, voice, mode and privacy</string>
+    <string name="home_notes_body">What you have dictated</string>
+    <string name="home_settings_body">Language and voice</string>
     <string name="home_notes">Notes</string>
     <string name="home_settings">Settings</string>
 
@@ -361,7 +363,7 @@
     <string name="settings_only_my_voice_needs">Teach Cardo your voice first</string>
     <string name="settings_voice_known">Cardo knows your voice</string>
     <string name="settings_voice_teach">Teach my voice</string>
-    <string name="settings_voice_teach_body">Five short phrases</string>
+    <string name="settings_voice_teach_body">Five short phrases to read aloud</string>
     <string name="settings_voice_repeat">Repeat the voice step</string>
     <string name="settings_voice_repeat_body">Replaces the voiceprint with a new one</string>
     <string name="settings_voice_delete">Delete my voiceprint</string>

@@ -3,11 +3,18 @@ package io.github.sodafmr.cardo.ui.theme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.sodafmr.cardo.ui.components.DangerTone
+import io.github.sodafmr.cardo.ui.components.PlainOnDark
+import io.github.sodafmr.cardo.ui.components.PlainOnLight
+import io.github.sodafmr.cardo.ui.components.ThistleOnDark
+import io.github.sodafmr.cardo.ui.components.ThistleOnLight
 import kotlin.math.pow
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
 
+@RunWith(AndroidJUnit4::class)
 class ContrastTest {
     /** WCAG 2.x relative luminance. */
     private fun luminance(c: Color): Double {
@@ -43,32 +50,36 @@ class ContrastTest {
         "primary/surface" to (s.primary to s.surface),
     )
 
+    /** The button faces, at rest and pressed in, each with what is written on it. */
     @Test
-    fun brandTokensAreExact() {
-        assertEquals(0xFF7B4BD1.toInt(), CardoColors.ThistleViolet.toArgb())
-        assertEquals(0xFFC24BC9.toInt(), CardoColors.BloomMagenta.toArgb())
-        assertEquals(0xFFB9A2F0.toInt(), CardoColors.Lilac.toArgb())
-        assertEquals(0xFFE0689F.toInt(), CardoColors.PetalRose.toArgb())
-        assertEquals(0xFF0E0B14.toInt(), CardoColors.Night.toArgb())
-        assertEquals(0xFFF6F2FB.toInt(), CardoColors.PetalWhite.toArgb())
+    fun wordsOnRaisedFacesPass() = listOf(ThistleOnLight, ThistleOnDark, PlainOnLight, PlainOnDark, DangerTone).forEachIndexed { i, tone ->
+        assertText("face $i", tone.content, tone.face)
+        assertText("sunk face $i", tone.content, tone.sunkFace)
     }
 
+    /** The brand colour is the hue of the bloom's petals, a purple nearer to pink than to blue. */
     @Test
-    fun petalWhiteOnNightPasses() = assertText("PetalWhite/Night", CardoColors.PetalWhite, CardoColors.Night)
+    fun thistleHasTheHueOfTheBloom() {
+        for (c in listOf(CardoColors.Thistle, CardoColors.ThistleLit, CardoColors.ThistlePale)) {
+            val hsv = FloatArray(3).also { android.graphics.Color.colorToHSV(c.toArgb(), it) }
+            assertTrue("hue ${hsv[0]}", hsv[0] in 288f..298f)
+        }
+    }
+
+    /** Everything around it is grey. */
+    @Test
+    fun thePageIsNeutral() {
+        for (c in listOf(CardoLightColorScheme.background, CardoLightColorScheme.surfaceContainerLowest, CardoDarkColorScheme.background, CardoDarkColorScheme.surfaceContainer)) {
+            val channels = listOf(c.red, c.green, c.blue)
+            assertTrue("$c", channels.max() - channels.min() < 0.03f)
+        }
+    }
 
     @Test
     fun lightSchemeTextPairsPass() = textPairs(CardoLightColorScheme).forEach { (n, p) -> assertText("light $n", p.first, p.second) }
 
     @Test
     fun darkSchemeTextPairsPass() = textPairs(CardoDarkColorScheme).forEach { (n, p) -> assertText("dark $n", p.first, p.second) }
-
-    @Test
-    fun surfacesStayNearBrandBackgrounds() {
-        assertEquals(CardoColors.PetalWhite, CardoLightColorScheme.surface)
-        assertEquals(CardoColors.Night, CardoDarkColorScheme.background)
-        assertEquals(CardoColors.PetalWhite, CardoDarkColorScheme.onSurface)
-        assertEquals(CardoColors.Night, CardoLightColorScheme.onSurface)
-    }
 
     @Test
     fun outlinesMeetNonTextContrast() {

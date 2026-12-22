@@ -51,7 +51,7 @@ fun WeatherCard(card: Card.Weather, modifier: Modifier = Modifier) {
             ) {
                 Text(degrees(nowC), style = PanelType.Huge, color = PanelPalette.Text, maxLines = 1)
                 Spacer(Modifier.width(Space.L))
-                Icon(nowSky.icon, contentDescription = null, tint = PanelPalette.Accent, modifier = Modifier.size(32.dp))
+                Icon(nowSky.icon, contentDescription = null, tint = PanelPalette.Text, modifier = Modifier.size(32.dp))
                 Spacer(Modifier.width(Space.S))
                 Text(sky, style = PanelType.Body, color = PanelPalette.Secondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
@@ -75,7 +75,7 @@ private fun DayRow(day: DayForecast, formats: PanelFormats, degrees: (Int) -> St
             Text(rain, style = PanelType.Caption, color = PanelPalette.Secondary, maxLines = 1)
             Spacer(Modifier.width(Space.S))
         }
-        Icon(day.sky.icon, contentDescription = null, tint = PanelPalette.Accent, modifier = Modifier.size(24.dp))
+        Icon(day.sky.icon, contentDescription = null, tint = PanelPalette.Text, modifier = Modifier.size(24.dp))
         Spacer(Modifier.width(Space.M))
         Text(range, style = PanelType.TitleSmall.copy(fontFeatureSettings = "tnum"), color = PanelPalette.Text, maxLines = 1, textAlign = TextAlign.End)
     }

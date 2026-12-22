@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!--
-        Inicio: el carrusel «Prueba a decir». Cada frase es algo que Cardo v1 hace de verdad, dicho como se dice en
+        Inicio: el carrusel “Prueba a decir”. Cada frase es algo que Cardo v1 hace de verdad, dicho como se dice en
         España. Se muestran en orden, una cada 3,5 s, entre comillas (home_try_quote). Menos de unos 40 caracteres.
     -->
     <string-array name="try_saying">

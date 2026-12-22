@@ -94,6 +94,18 @@ class HomeTest {
     }
 
     @Test
+    fun theExampleCanBeReadAloudAsItIsWritten() {
+        show()
+        val example = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>().resources.getStringArray(R.array.try_saying).first()
+        val afterWake = text(R.string.home_try_after_wake, text(R.string.wake_phrase), example.replaceFirstChar(Char::lowercaseChar))
+        rule.onNodeWithTag(HomeTags.TRY_SAYING).assertTextContains(text(R.string.home_try_saying)).assertTextContains(text(R.string.quoted, afterWake))
+        // Nothing listens for the wake phrase: the bloom comes first.
+        state = state.copy(status = HomeStatus.OFF)
+        rule.mainClock.advanceTimeBy(500)
+        rule.onNodeWithTag(HomeTags.TRY_SAYING).assertTextContains(text(R.string.home_try_tapping)).assertTextContains(text(R.string.quoted, example))
+    }
+
+    @Test
     fun theBloomOpensTheAssistantAndTheBadgeOpensPrivacy() {
         show()
         rule.onNodeWithTag(HomeTags.HERO).assertWidthIsAtLeast(120.dp).performClick()
@@ -125,7 +137,7 @@ class HomeTest {
 
     @Test
     fun theFourShortcutsOpenTheirScreens() {
-        show { copy(upcomingReminders = 3, nextAlarm = "Tomorrow, 7:30", runningTimers = 2) }
+        show { copy(upcomingReminders = 3, nextAlarm = "Tomorrow, 7:30") }
         val tiles = listOf(HomeTags.TILE_CLOCK to "clock", HomeTags.TILE_REMINDERS to "reminders", HomeTags.TILE_NOTES to "notes", HomeTags.TILE_SETTINGS to "settings")
         for ((tag, _) in tiles) rule.onNodeWithTag(tag).performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
         assertEquals(tiles.map { it.second }, host.calls)

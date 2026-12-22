@@ -16,7 +16,6 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
@@ -29,7 +28,6 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -42,11 +40,9 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.progressBarRangeInfo
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -56,6 +52,7 @@ import io.github.sodafmr.cardo.ui.components.ActionBar
 import io.github.sodafmr.cardo.ui.components.BarActions
 import io.github.sodafmr.cardo.ui.components.CROSSFADE_MS
 import io.github.sodafmr.cardo.ui.components.FadeSpring
+import io.github.sodafmr.cardo.ui.components.KeyButton
 import io.github.sodafmr.cardo.ui.components.PillLook
 import io.github.sodafmr.cardo.ui.flower.FlowerFrame
 import io.github.sodafmr.cardo.ui.flower.FlowerState
@@ -166,20 +163,9 @@ private val SlideSpring = spring(Motion.panelSpring.dampingRatio, Motion.panelSp
 /** The back button (from the second step on) and the progress line, centred. The language screen shows neither. */
 @Composable
 private fun TopBar(state: OnboardingUiState, first: OnboardingStep, onBack: () -> Unit) {
-    Box(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = Space.M)) {
+    Box(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = Space.XXL)) {
         if (state.step != first) {
-            val label = stringResource(R.string.onboarding_back)
-            Box(
-                Modifier
-                    .align(Alignment.CenterStart)
-                    .size(48.dp)
-                    .clip(CircleShape)
-                    .clickable(role = Role.Button, onClick = onBack)
-                    .semantics { contentDescription = label },
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(CardoIcons.ArrowBack, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
-            }
+            KeyButton(CardoIcons.ArrowBack, stringResource(R.string.onboarding_back), onBack, Modifier.align(Alignment.CenterStart))
         }
         val counted = state.steps.filter { it != OnboardingStep.LANGUAGE }
         val current = counted.indexOf(state.step) + 1
@@ -219,7 +205,7 @@ private fun ProgressLine(current: Int, count: Int, modifier: Modifier = Modifier
  * - The mode step applies the choice on Continue; "Decide later" leaves it open and Cardo asks the first time an
  *   answer needs the internet. An app that offers a single mode only continues.
  * - The microphone and assistant steps never block: until the step is done their own button is the call to action
- *   and Continue is a tonal pill; once done it turns violet.
+ *   and Continue is a tonal pill; once done it turns thistle.
  * - The voice step has its own buttons, see [enrolmentActions].
  * - The wake step continues too, quieter while the battery setting is still to do.
  */

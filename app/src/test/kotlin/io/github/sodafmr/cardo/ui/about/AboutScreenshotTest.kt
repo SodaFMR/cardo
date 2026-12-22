@@ -46,7 +46,7 @@ class AboutScreenshotTest {
     @Test fun licensesOfflineAppEnDark() = licenses("offline_app_en_dark", dark = true, online = false)
     @Config(qualifiers = Devices.TABLET_ES) @Test fun licensesTabletEsLight() = licenses("tablet_es_light")
     @Config(qualifiers = Devices.PHONE, fontScale = 2f) @Test fun licensesFont200En() = licenses("font200_en")
-    @Config(qualifiers = Devices.PHONE_ES, fontScale = 2f) @Test fun licensesFont200EsOpen() = licenses("font200_es_open", dark = true, open = setOf("Figtree"), scrollTo = "Figtree")
+    @Config(qualifiers = Devices.PHONE_ES, fontScale = 2f) @Test fun licensesFont200EsOpen() = licenses("font200_es_open", dark = true, open = setOf("Plus Jakarta Sans"), scrollTo = "Plus Jakarta Sans")
 
     private fun about(variant: String, dark: Boolean = false, scrollTo: String? = null) {
         rule.setContent {

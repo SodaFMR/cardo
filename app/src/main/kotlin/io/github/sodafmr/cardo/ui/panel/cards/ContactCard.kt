@@ -36,7 +36,7 @@ fun ContactCard(card: Card.Contact, modifier: Modifier = Modifier) {
                 Text(
                     buildAnnotatedString {
                         if (label != null) {
-                            withStyle(SpanStyle(color = PanelPalette.Accent)) { append(label) }
+                            withStyle(SpanStyle(color = PanelPalette.Text)) { append(label) }
                             if (number != null) append(separator)
                         }
                         append(number ?: if (label == null) noNumber else "")

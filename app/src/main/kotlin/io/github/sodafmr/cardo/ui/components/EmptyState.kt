@@ -1,7 +1,5 @@
 package io.github.sodafmr.cardo.ui.components
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -13,22 +11,22 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.text.style.LineBreak
 import io.github.sodafmr.cardo.ui.flower.FlowerFrame
 import io.github.sodafmr.cardo.ui.flower.FlowerState
+import io.github.sodafmr.cardo.ui.theme.CardoType
 
 /** The dormant-but-alive resting bloom used as the calm illustration of empty lists (a pinned frame: no animation cost). */
 internal val RestingFlowerFrame = FlowerFrame(FlowerState.Listening, progress = 0.35f, level = 0f)
 
 /**
- * A list with nothing in it: the resting flower, what is missing, one line of why that is fine, and a spoken example
- * in a pill so the way to fill it is obvious ("Cardo, remind me to…"). Centred; when the page is shorter than the
+ * A list with nothing in it: the resting flower, what is missing, one line of why that is fine, and the phrase that
+ * fills it, to be read aloud ("Hey Cardo, remind me to…"). Centred; when the page is shorter than the
  * content (large text) the caller scrolls it.
  */
 @Composable
@@ -59,14 +57,9 @@ internal fun EmptyState(
         Spacer(Modifier.height(20.dp))
         Text(
             example,
-            style = MaterialTheme.typography.titleSmall,
+            style = CardoType.Subtitle.copy(lineBreak = LineBreak.Heading),
             color = colors.onSurface,
             textAlign = TextAlign.Center,
-            modifier = Modifier
-                .clip(CardShape)
-                .background(cardoCardColor(colors))
-                .border(1.dp, cardoTileBorder(), CardShape)
-                .padding(horizontal = 20.dp, vertical = 12.dp),
         )
     }
 }

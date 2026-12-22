@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -32,7 +31,7 @@ import androidx.compose.foundation.shape.CircleShape
 internal const val EVENTS_SHOWN = 5
 
 /**
- * A day's (or a few days') agenda: start and end times in a column, a violet accent rule, then the title and place.
+ * A day's (or a few days') agenda: start and end times in a column, a thistle rule, then the title and place.
  * Spanning several days, rows are grouped under day headings. Shows [EVENTS_SHOWN], then "+N more".
  */
 @Composable

@@ -1,7 +1,6 @@
 package io.github.sodafmr.cardo.ui.reminders
 
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.border
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -55,6 +54,7 @@ import androidx.compose.ui.unit.dp
 import io.github.sodafmr.cardo.R
 import io.github.sodafmr.cardo.brain.schema.ReminderItem
 import io.github.sodafmr.cardo.ui.components.CardoScreen
+import io.github.sodafmr.cardo.ui.components.ChoiceMark
 import io.github.sodafmr.cardo.ui.components.EmptyState
 import io.github.sodafmr.cardo.ui.components.ScreenMargin
 import io.github.sodafmr.cardo.ui.components.SectionHeader
@@ -227,10 +227,10 @@ private fun LazyItemScope.ReminderRow(
                     )
                 }
                 .heightIn(min = 72.dp)
-                .padding(start = 4.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
+                .padding(start = 8.dp, end = 16.dp, top = 12.dp, bottom = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // The round button is the quick way to mark done; its 48 dp target holds a 26 dp ring.
+            // The round button is the quick way to mark done; its 48 dp target holds a small hollow.
             Box(
                 Modifier
                     .size(48.dp)
@@ -239,7 +239,7 @@ private fun LazyItemScope.ReminderRow(
                     .testTag(RemindersTags.check(item.id)),
                 contentAlignment = Alignment.Center,
             ) {
-                Box(Modifier.size(26.dp).border(2.dp, colors.outline, CircleShape))
+                ChoiceMark(selected = false)
             }
             Spacer(Modifier.width(8.dp))
             Column(Modifier.weight(1f)) {

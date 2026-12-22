@@ -319,15 +319,13 @@ private fun PageList(state: SettingsUiState, callbacks: SettingsCallbacks, selec
     }
 }
 
-/** A row of the list. Beside an open page the row of that page is tinted, so the two panes read as one. */
+/** A row of the list. Beside an open page the row of that page is in thistle, so the two panes read as one. */
 @Composable
 private fun PageTile(icon: ImageVector, title: String, body: String, selected: Boolean, shape: Shape, modifier: Modifier, onClick: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
     ActionTile(
         icon, title, body, shape, onClick, modifier,
         trailing = if (selected) null else CardoIcons.ChevronForward,
-        iconFill = if (selected) colors.primary else null,
-        iconTint = if (selected) colors.onPrimary else null,
+        selected = selected,
     )
 }
 
@@ -428,9 +426,9 @@ private fun WakePage(prefs: CardoPrefs, callbacks: SettingsCallbacks) {
     var choosing by rememberSaveable { mutableStateOf(false) }
     Text(
         stringResource(R.string.quoted, stringResource(R.string.wake_phrase)),
-        style = CardoType.Title,
+        style = CardoType.Subtitle,
         color = MaterialTheme.colorScheme.onBackground,
-        modifier = Modifier.padding(start = Space.L, end = Space.L, top = Space.S, bottom = Space.XL),
+        modifier = Modifier.padding(start = Space.XS, end = Space.XS, bottom = Space.XL),
     )
     TileGroup {
         tile { shape ->
