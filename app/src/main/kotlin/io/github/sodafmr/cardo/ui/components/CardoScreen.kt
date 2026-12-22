@@ -6,13 +6,16 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -70,7 +73,9 @@ private fun CardoTopBar(title: String, onBack: () -> Unit, maxWidth: Dp, actions
     val heading: @Composable (Modifier) -> Unit = {
         Text(title, style = if (low) CardoType.Subtitle else CardoType.Title, color = MaterialTheme.colorScheme.onBackground, modifier = it.semantics { heading() })
     }
-    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+    // The frame leaves this to the bar. Without it the back key is under the clock of the phone.
+    val clear = WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
+    Column(Modifier.fillMaxWidth().windowInsetsPadding(clear), horizontalAlignment = Alignment.CenterHorizontally) {
         Row(
             Modifier.widthIn(max = maxWidth).fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = ScreenMargin),
             verticalAlignment = Alignment.CenterVertically,
