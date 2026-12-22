@@ -12,8 +12,8 @@ from cardo_voice import models
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-KINDS = {"kws", "vad", "asr", "tts"}
-TTS_LICENSES = {"CC0-1.0", "CC-BY-3.0", "CC-BY-4.0", "MIT", "Apache-2.0"}
+KINDS = {"kws", "vad", "asr", "tts", "speaker"}
+TTS_LICENSES = {"CC0-1.0", "CC-BY-3.0", "CC-BY-4.0", "MIT", "Apache-2.0", "Public-Domain"}
 
 
 def lines(path: Path) -> list[str]:
@@ -38,7 +38,7 @@ def test_every_candidate_is_well_formed(candidates):
         assert c["url"].startswith("https://"), c["name"]
         assert c["langs"] and set(c["langs"]) <= {"en", "es", "zh"}, c["name"]
         assert isinstance(c["size_bytes"], int) and c["size_bytes"] > 0, c["name"]
-        assert re.fullmatch(r"[A-Za-z0-9._-]+", c["name"]), c["name"]
+        assert re.fullmatch(r"[A-Za-z0-9._+-]+", c["name"]), c["name"]
 
 
 def test_tts_licences_are_eligible(candidates):

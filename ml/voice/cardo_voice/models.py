@@ -116,7 +116,7 @@ def fetch(name: str, *, candidates: list[dict] | None = None, root: Path | None 
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description="Fetch bench candidate models into out/models/")
     ap.add_argument("names", nargs="*", help="candidate names (default: all, or --kind)")
-    ap.add_argument("--kind", choices=["kws", "vad", "asr", "tts"])
+    ap.add_argument("--kind", choices=["kws", "vad", "asr", "tts", "speaker"])
     ap.add_argument("--list", action="store_true", help="list candidates and exit")
     args = ap.parse_args(argv)
     cands = load_candidates()

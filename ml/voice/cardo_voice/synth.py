@@ -412,7 +412,9 @@ class Synth:
         g = so.GenerationConfig()
         g.sid, g.speed = spk.sid, speed / f
         if v.engine == "piper":
-            g.phoneme_codepoints = self.ph.codepoints(v.espeak, text, self._tokens, form="NFD")
+            # An English voice can read Spanish phonemes (the wake training set uses this for more speakers).
+            espeak = "es" if spk.lang == "es" and "es" not in v.langs else v.espeak
+            g.phoneme_codepoints = self.ph.codepoints(espeak, text, self._tokens, form="NFD")
         elif v.engine == "kokoro":
             if spk.lang == "en":
                 g.phoneme_codepoints = self.ph.codepoints(v.espeak, text, self._tokens, form="NFC", kokoro_en=True)
