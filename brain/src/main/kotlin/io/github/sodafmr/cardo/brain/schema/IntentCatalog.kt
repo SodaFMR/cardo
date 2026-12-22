@@ -56,7 +56,7 @@ object IntentCatalog {
         "out_of_scope",
         )
 
-    /** The 31 slot types, in spec order. */
+    /** The 31 slot types, in model label order. */
     val slotTypes: List<String> =
         listOf(
         "contact",
