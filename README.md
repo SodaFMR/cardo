@@ -5,7 +5,7 @@ A private voice assistant for Android, in English and Spanish. Your voice is pro
 [![CI](https://github.com/SodaFMR/cardo/actions/workflows/ci.yml/badge.svg)](https://github.com/SodaFMR/cardo/actions/workflows/ci.yml)
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue.svg)](LICENSE)
 
-> **In development. There is no release yet.** What is in `main` today installs and registers as an assistant, but it does not listen or answer. The first version will appear under [Releases](https://github.com/SodaFMR/cardo/releases).
+> **In development. There is no release yet.** What is in `main` works on an emulator and has not been tried on a real phone. The first version will appear under [Releases](https://github.com/SodaFMR/cardo/releases).
 
 ## What it does
 
@@ -15,7 +15,7 @@ Cardo also opens creations, which are small apps that run inside it. It comes wi
 
 You can connect an AI account of your own (ChatGPT, OpenRouter, OpenAI or Claude). Cardo sends it the requests that it cannot answer by itself and reads you the answer. The AI can also propose reminders, events or messages for you to accept, and write small tools that you ask for. You pay your provider with your own account, and Cardo has no server in between. [docs/your-ai.md](docs/your-ai.md) says how it works.
 
-The app starts in English. You can choose Spanish on the first screen or in settings.
+The app starts in English. You can choose Spanish on the first screen or in settings. Each language has two voices, a woman and a man, and the Spanish ones have the accent of Spain.
 
 Requires Android 12 or newer on a 64-bit ARM phone.
 
@@ -75,7 +75,7 @@ A part is marked done when it works in the app. So far everything has been teste
 | `:app` | Assistant service, screens, bloom and settings |
 | `ml/` | Python tools for training and benchmarks, not shipped |
 
-Speech runs on [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) and ONNX Runtime. The models of both languages are inside the APK, which takes about 570 MB. [`models/LICENSES.md`](models/LICENSES.md) says who made each one and under which licence.
+Speech runs on [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) and ONNX Runtime. The models of both languages are inside the APK, which takes about 650 MB. [`models/LICENSES.md`](models/LICENSES.md) says who made each one and under which licence.
 
 ## Install and update
 
@@ -102,7 +102,7 @@ You need JDK 17 and the Android SDK with platform `android-37.0` and build-tools
 ./gradlew build
 ```
 
-The first build downloads sherpa-onnx and the speech models, about 475 MB, and checks the hash of every file. Release APKs come out unsigned, because only `scripts/release.sh` has the key.
+The first build downloads sherpa-onnx and the speech models, about 540 MB, and checks the hash of every file. Release APKs come out unsigned, because only `scripts/release.sh` has the key.
 
 - `scripts/emulator.sh start|stop` runs the test emulator.
 - `scripts/set-assistant.sh` makes Cardo the default assistant on the connected device. Pass `io.github.sodafmr.cardo.offline` for Cardo Offline.
