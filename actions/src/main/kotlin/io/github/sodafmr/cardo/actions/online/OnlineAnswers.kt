@@ -187,7 +187,8 @@ internal class OnlineAnswers(private val env: ActionEnv, private val services: O
     private fun handOff(command: Command, query: String, reason: HandoffReason?, confirmed: Boolean): ActionResult {
         if (env.isLocked()) stop(ActionResult.NeedsUnlock(command))
         if (reason == HandoffReason.ONLINE_OFF && !confirmed) return ActionResult.NeedsConfirmation(command, web.plan(query, reason))
-        return web.search(query, reason)
+        // Who said yes to that question has just heard the reason.
+        return web.search(query, reason.takeUnless { it == HandoffReason.ONLINE_OFF })
     }
 
     internal companion object {

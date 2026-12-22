@@ -105,7 +105,7 @@ class OnlineAnswersTest : ActionsTest() {
         val command = AskFact("Torre Eiffel", FactAspect.HEIGHT, "how tall is the torre eiffel")
         assertEquals(ActionResult.NeedsConfirmation(command, Outcome.HandedOff("Browser", command.question, HandoffReason.ONLINE_OFF)), run(command))
         assertEquals(emptyList<Intent>(), started)
-        assertEquals(HandoffReason.ONLINE_OFF, done<Outcome.HandedOff>(command, confirmed = true).reason)
+        assertEquals(null, done<Outcome.HandedOff>(command, confirmed = true).reason)
         assertEquals("https://duckduckgo.com/?q=how%20tall%20is%20the%20torre%20eiffel", started.single().dataString)
         assertTrue(run(weather()) is ActionResult.NeedsConfirmation)
         assertTrue(run(AskFact("Betis", FactAspect.LIVE, "how did betis do")) is ActionResult.NeedsConfirmation)
