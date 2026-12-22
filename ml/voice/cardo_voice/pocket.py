@@ -68,7 +68,8 @@ class PocketTts:
     def voice(self, audio24k: np.ndarray) -> dict[str, np.ndarray]:
         """Transformer state primed with a reference recording at 24 kHz mono."""
         emb = self.encoder.run(None, {"audio": audio24k.astype(np.float32).reshape(1, 1, -1)})[0]
-        emb = np.concatenate([self.bos, emb.reshape(1, -1, emb.shape[-1]).astype(np.float32)], axis=1)
+        frames = -(-len(audio24k) // self.meta["samples_per_frame"])  # some encoders put the start mark before the first frame, others do not
+        emb = np.concatenate([self.bos, emb.reshape(1, -1, emb.shape[-1])[:, -frames:].astype(np.float32)], axis=1)
         empty = np.zeros((1, 0, self.latent_dim), np.float32)
         return self._step(self._state(self.meta["flow_lm_state_manifest"]), empty, emb)[2]
 

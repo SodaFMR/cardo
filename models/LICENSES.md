@@ -10,9 +10,20 @@ show these credits, because most of the licences ask for it.
 | `en/words/` | English recognition: Parakeet TDT-CTC 110M, converted to int8 by sherpa-onnx | [NVIDIA](https://huggingface.co/nvidia/parakeet-tdt_ctc-110m) | CC BY 4.0 |
 | `es/words/` | Spanish recognition: FastConformer Hybrid Large, converted to int8 by sherpa-onnx | [NVIDIA](https://huggingface.co/nvidia/stt_es_fastconformer_hybrid_large_pc) | CC BY 4.0 |
 | `en/speech/` | English speech synthesis: Pocket TTS, [converted to ONNX](https://huggingface.co/rxdtech/pocket-tts-onnx) | [Kyutai](https://huggingface.co/kyutai/pocket-tts-without-voice-cloning) | CC BY 4.0 |
-| `en/voice.bin` | The English voice: what Pocket TTS remembers of speaker p339 of VCTK ([`jane`](https://huggingface.co/kyutai/tts-voices/tree/main/vctk)), made with `ml/voice/cardo_voice/pocket_voice.py` | [VCTK, University of Edinburgh](https://datashare.ed.ac.uk/handle/10283/3443) and Kyutai | CC BY 4.0 |
-| `es/speech/` | Spanish speech synthesis: Piper voice [`es_ES-carlfm-medium`](https://huggingface.co/rhasspy/piper-voices/tree/97f2183611472245675bc257b5849a85ad0e853e/es/es_ES/carlfm/medium), trained on LibriVox readings of Galdós and started from a voice with CC0 data | [Piper voices](https://huggingface.co/rhasspy/piper-voices), [recordings](https://github.com/carlfm01/my-speech-datasets) | MIT (the model), public domain (the recordings) |
+| `en/woman.bin` | The English woman: what Pocket TTS remembers of speaker p339 of VCTK ([`jane`](https://huggingface.co/kyutai/tts-voices/tree/main/vctk)), made with `ml/voice/cardo_voice/pocket_voice.py` | [VCTK, University of Edinburgh](https://datashare.ed.ac.uk/handle/10283/3443) and Kyutai | CC BY 4.0 |
+| `es/speech/` | Spanish speech synthesis: the Spanish Pocket TTS, trained again in `ml/voice/training` on speech from Spain. The graphs come from [this conversion to ONNX](https://huggingface.co/CaiThuocLa25/pocket-tts-onnx-web), with the new weights inside. The tokenizer and the audio decoder are unchanged | [Kyutai](https://huggingface.co/kyutai/pocket-tts-without-voice-cloning), this project (the training) | CC BY 4.0 |
+| `es/woman.bin`, `es/man.bin` | The Spanish voices: what Pocket TTS remembers of two voices that do not belong to anybody. Qwen3-TTS made them from a written description | This project | CC BY 4.0 |
 | `en/wake.onnx`, `es/wake.onnx` and their `.state` files | Wake phrase: a small network trained in `ml/voice`, on top of [speech_embedding](https://www.kaggle.com/models/google/speech-embedding) | Google (the embedding), this project (the rest) | Apache-2.0 |
+
+## Data used to train the voices
+
+No recording of a person was used and none of this is in the app.
+
+| Source | Use | Licence |
+|---|---|---|
+| [Qwen3-TTS 1.7B](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) (VoiceDesign and Base) | Made the voices from a description and read the training sentences with them | Apache-2.0 |
+| [Tatoeba](https://tatoeba.org) | Half of the sentences that were read. The rest come from `ml/voice/training/texts.py` | CC BY 2.0 |
+| [wav2vec2-large-xlsr-53-spanish](https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-spanish) | Finds when each word is said | Apache-2.0 |
 
 ## Data used to train the wake phrase models
 

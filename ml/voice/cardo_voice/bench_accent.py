@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import sys
 from collections import Counter
+from collections.abc import Callable
 from pathlib import Path
 
 import numpy as np
@@ -49,12 +50,12 @@ def align(a: list[str], b: list[str]) -> list[tuple[str, str]]:
     return out
 
 
-def main() -> None:
+def listener(folder: Path, device: str = "cpu") -> Callable[[np.ndarray], list[str]]:
+    """The phoneme recogniser: the sounds that it hears in a recording at 16 kHz."""
     import torch
     from transformers import Wav2Vec2Config, Wav2Vec2ForCTC
 
     torch.set_num_threads(4)
-    folder = Path(sys.argv[1])
     net = Wav2Vec2ForCTC(Wav2Vec2Config.from_json_file(folder / "config.json"))
     weights = torch.load(folder / "pytorch_model.bin", map_location="cpu", weights_only=True, mmap=True)
     new = {"weight_g": "parametrizations.weight.original0", "weight_v": "parametrizations.weight.original1"}
@@ -62,17 +63,30 @@ def main() -> None:
         head, _, tail = k.rpartition(".")
         weights[f"{head}.{new[tail]}"] = weights.pop(k)
     net.load_state_dict(weights)
-    net.eval()
+    net.eval().to(device)
     vocab = {v: k for k, v in json.loads((folder / "vocab.json").read_text()).items()}
-    expected = [[c for c in phonemes(x) if c.isalpha()] for x in synth.read_lines(synth.DATA / "tts_es.txt")]
+
+    def hear(x: np.ndarray) -> list[str]:
+        x = (x - x.mean()) / (x.std() + 1e-7)
+        with torch.inference_mode():
+            ids = net(torch.from_numpy(x.astype(np.float32))[None].to(device)).logits[0].argmax(-1).tolist()
+        return [c for t, last in zip(ids, [-1, *ids]) if t != last and not vocab[t].startswith("<") for c in vocab[t].replace("ː", "")]
+
+    return hear
+
+
+def zetas(text: str, said: list[str]) -> Counter:
+    """What was heard in the place of each "z" and soft "c" of a sentence."""
+    return Counter(b for a, b in align([c for c in phonemes(text) if c.isalpha()], said) if a == "θ")
+
+
+def main() -> None:
+    hear = listener(Path(sys.argv[1]))
+    lines = synth.read_lines(synth.DATA / "tts_es.txt")
     for name in sys.argv[2:]:
         heard = Counter()
-        for x, sounds in zip(audio("es", name), expected):
-            x = (x - x.mean()) / (x.std() + 1e-7)
-            with torch.inference_mode():
-                ids = net(torch.from_numpy(x.astype(np.float32))[None]).logits[0].argmax(-1).tolist()
-            said = [c for t, last in zip(ids, [-1, *ids]) if t != last and not vocab[t].startswith("<") for c in vocab[t].replace("ː", "")]
-            heard.update(b for a, b in align(sounds, said) if a == "θ")
+        for x, text in zip(audio("es", name), lines):
+            heard += zetas(text, hear(x))
         n = heard.total()
         (OUT / "es" / name / "accent.json").write_text(json.dumps({"n": n, "heard": heard}, ensure_ascii=False))
         print(f"{name}: θ {heard['θ'] / n:.0%}, s {heard['s'] / n:.0%} of {n}", flush=True)

@@ -270,15 +270,45 @@ uv run python -m cardo_voice.bench_tts render --lang es --system piper2-carlfm
 uv run python -m cardo_voice.bench_questions                         # does the voice raise its tone in a question?
 uv run python -m cardo_voice.piper out/models/hf-piper-es_ES-carlfm-medium   # time to the first audio, and the seams
 uv run python -m cardo_voice.spanish_phonemes                        # our pronunciation rules against espeak-ng
-uv run python -m cardo_voice.pocket_voice en <voice> voice.bin       # the English voice file that ships
+uv run python -m cardo_voice.pocket_voice en <voice> woman.bin       # a voice file like the ones that ship
 ```
 
 `bench_asr`, `bench_speaker` and `bench_tts` have a `table` command. Pocket TTS is not an archive, so it is not in
 `candidates.json`: `artifacts.lock.json` has the address of each file, plus `mimi_encoder.onnx` and `bos_before_voice.npy` from the same
 folder, which are only needed to make a voice. They go in `out/models/pocket-spanish/` and `out/models/pocket-english_2026-10/`.
 
-The Spanish voice is a [Piper voice](https://huggingface.co/rhasspy/piper-voices) from 2026. The `.onnx` and `.onnx.json` files of
-each one go in `out/models/hf-piper-<voice>/`. They start from bases with CC0 or CC BY data; the older copies in the sherpa-onnx
-archives start from a voice with a research licence. `piper.py` cuts the model before its decoder, so that the audio comes in pieces, and
-`spanish_phonemes.py` writes the pronunciation without espeak-ng, which is GPL. Both have a Kotlin twin in `:voice`, and
-`voice/src/test/resources/phonemes_es.tsv` keeps the rules in step (`python -m cardo_voice.spanish_phonemes golden` writes it).
+The Piper voices of 2026 were the Spanish voice of the first versions. The `.onnx` and `.onnx.json` files of each one go in
+`out/models/hf-piper-<voice>/`. They start from bases with CC0 or CC BY data; the older copies in the sherpa-onnx archives start from a voice with a
+research licence. `piper.py` cuts the model before its decoder, so that the audio comes in pieces, and `spanish_phonemes.py` writes the
+pronunciation without espeak-ng, which is GPL. The app no longer has them, and `bench_accent` still uses the pronunciation rules.
+
+## Training the voices
+
+The Spanish voices of the app come from here. A big model reads thousands of sentences with two voices made from a description, a recogniser throws
+away the clips with mistakes or without the accent of Spain, and the small model of the phone learns from the rest. It needs a card with 6 GB and
+about three hours. `W` is a work folder and everything else has these versions:
+
+- [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) 1.7B VoiceDesign and Base, in an environment with `qwen-tts`.
+- [pocket-tts](https://github.com/kyutai-labs/pocket-tts) at `796abfa`, with the packages of its `training/README.md`. With 6 GB,
+  `MimiModel.encode_to_latent` has to work on four clips at a time.
+- `mimi_encoder.onnx` of [this English conversion](https://huggingface.co/rxdtech/pocket-tts-onnx), and the fp32 graphs and the bundle of
+  [this Spanish one](https://huggingface.co/CaiThuocLa25/pocket-tts-onnx-web).
+
+```
+python training/texts_es.py spa.tsv W/texts.txt                      # sentences; spa.tsv is the export of Tatoeba
+python training/voices.py <VoiceDesign> W/takes                      # choose by ear, then W/voices/woman.wav, woman.txt, man.wav, man.txt
+python training/speak.py <Base> W Spanish 80                         # W/speech/
+uv run --with transformers python training/check.py es W/speech/woman W/texts.txt 0/1 <phoneme recogniser>   # and man
+python training/weights.py spanish <revision> mimi_encoder.onnx W/start.safetensors
+cp pocket_tts/config/spanish.yaml W/model.yaml                       # with weights_path: W/start.safetensors
+python training/manifest.py W W/model.yaml
+python -m training.scripts.align_data W/train_raw.jsonl W/train.jsonl --model jonatasgrosman/wav2vec2-large-xlsr-53-spanish   # and valid
+sed 's#WORK#W#; s#STEPS#1800#; s#EVERY#300#' training/finetune.yaml > W/finetune.yaml
+python training/train.py W/finetune.yaml                             # in the folder of pocket-tts, like align_data
+python training/step.py W/run 600 W/600.safetensors                  # the step with the lowest flow_loss in the validation
+python training/export.py W/600.safetensors <fp32> <bundle> mimi_encoder.onnx W/phone
+```
+
+The bundle goes to `voice/src/main/assets/voice/es/speech/` and to `out/models/pocket-spanish/`, where `pocket_voice` finds it to make `woman.bin` and
+`man.bin`. The training starts to copy the
+clips by heart soon. With 6 hours of speech the validation is best at step 600 and with 1.4 hours at step 200.

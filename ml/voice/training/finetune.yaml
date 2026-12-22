@@ -1,0 +1,36 @@
+# Training of the published 6-layer Pocket TTS on speech made by speak.py. WORK is the work folder, STEPS and EVERY come from README.md.
+model_config: WORK/model.yaml
+start_from_pretrained: true
+data:
+  train_jsonl: WORK/train.jsonl
+  valid_jsonl: WORK/valid.jsonl
+  max_duration_sec: 20.0
+  max_voice_prompt_sec: 6.0
+  loader_procs: 2
+flow:
+  type: lsd
+  kwargs: {}
+flow_batch_multiplier: 4
+eos_loss_weight: 0.1
+# The published model has the guidance inside and runs without a null branch.
+text_dropout: 0.0
+voice_dropout: 0.0
+optim:
+  lr: 2e-5
+  muon_lr: 5e-4
+  schedule: cosine
+  warmup_steps: 100
+run_dir: WORK/run
+batch_size: 8  # the most that fits in 6 GB
+grad_accum_steps: 4
+max_steps: STEPS
+ema_decay: 0.99
+log_freq: 50
+valid_freq: EVERY
+ckpt_freq: EVERY
+num_ckpt_keep: 12
+sample_cfg_coef: 1.0
+sample_freq: 100000
+sample_sentences: []
+num_valid_batches: 8
+compile: false

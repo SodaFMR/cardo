@@ -90,7 +90,7 @@
       "license": "CC-BY-4.0",
       "url": "https://huggingface.co/kyutai/pocket-tts-without-voice-cloning",
       "file": "cc-by-4.0.txt",
-      "copyright": "Made by Kyutai. The English voice of Cardo. Converted to ONNX and int8 by rxdtech."
+      "copyright": "Made by Kyutai. The voices of Cardo. The English model was converted to ONNX and int8 by rxdtech, and the Spanish one was trained again for Cardo."
     },
     {
       "name": "VCTK Corpus",
@@ -98,13 +98,6 @@
       "url": "https://datashare.ed.ac.uk/handle/10283/3443",
       "file": "cc-by-4.0.txt",
       "copyright": "Made by the University of Edinburgh. Speaker p339 is the one the English voice of Cardo imitates."
-    },
-    {
-      "name": "Piper voice es_ES-carlfm",
-      "license": "MIT",
-      "url": "https://huggingface.co/rhasspy/piper-voices",
-      "file": "mit.txt",
-      "copyright": "Copyright the Piper authors. The Spanish voice of Cardo, trained on public domain recordings of LibriVox."
     }
   ]
 }
