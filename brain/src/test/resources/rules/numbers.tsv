@@ -1,0 +1,255 @@
+en	5	5
+en	0	0
+en	42	42
+en	007	7
+en	1999	1999
+en	1,500	1500
+en	1,500,000	1500000
+en	1,5	1.5
+en	1.5	1.5
+en	0.25	0.25
+en	3.14159	3.14159
+en	1,500.75	1500.75
+en	12,34	12.34
+en	1,50,000	null
+en	1.2.3	null
+en	1,500,5	null
+en	-3	-3
+en	-2.5	-2.5
+en	+7	7
+en	1.500	1.5
+en	zero	0
+en	one	1
+en	two	2
+en	seven	7
+en	ten	10
+en	eleven	11
+en	thirteen	13
+en	nineteen	19
+en	twenty	20
+en	twenty five	25
+en	twenty-five	25
+en	Twenty-Five.	25
+en	twenty 5	25
+en	thirty-one	31
+en	ninety nine	99
+en	a hundred	100
+en	A hundred	100
+en	one hundred	100
+en	hundred	null
+en	a hundred and five	105
+en	one hundred and twenty three	123
+en	one hundred twenty-three	123
+en	two hundred	200
+en	nine hundred ninety nine	999
+en	5 hundred	500
+en	a thousand	1000
+en	one thousand	1000
+en	two thousand five hundred	2500
+en	twenty one thousand	21000
+en	ten thousand	10000
+en	10 thousand	10000
+en	one thousand nine hundred ninety nine	1999
+en	two thousand and one	2001
+en	a million	1000000
+en	two million	2000000
+en	2 million	2000000
+en	2.5 million	2500000
+en	1.5 thousand	1500
+en	three million five hundred thousand	3500000
+en	a billion	1000000000
+en	thousand	null
+en	two thousand thousand	null
+en	minus three	-3
+en	minus 3	-3
+en	negative 5	-5
+en	minus two point five	-2.5
+en	minus	null
+en	minus minus 3	null
+en	three point one four	3.14
+en	point five	0.5
+en	zero point two five	0.25
+en	two point 5	2.5
+en	ten point zero five	10.05
+en	one point	null
+en	point	null
+en	half	0.5
+en	a half	0.5
+en	quarter	0.25
+en	a quarter	0.25
+en	Half.	0.5
+en	two and a half	2.5
+en	one and a half	1.5
+en	two and half	2.5
+en	twenty five and a half	25.5
+en	three and a quarter	3.25
+en	1.5 and a half	null
+en	and a half	null
+en	first	1
+en	second	2
+en	third	3
+en	fourth	4
+en	fifth	5
+en	sixth	6
+en	seventh	7
+en	eighth	8
+en	ninth	9
+en	tenth	10
+en	1st	1
+en	2nd	2
+en	3rd	3
+en	4th	4
+en	22nd	22
+en	eleventh	null
+en	hello	null
+en	five apples	null
+en	five five	null
+en	twenty thirty	null
+en	ten twenty	null
+en	twenty ten	null
+en	one two three	null
+en	and five	null
+en	five and	null
+en	a	null
+en	a cat	null
+en	the 5	null
+en	5 apples	null
+en	1:30	null
+en	50%	null
+en	five o'clock	null
+en	five and and five	null
+en		null
+en	...	null
+es	1,5	1.5
+es	1.500	1500
+es	1.5	1.5
+es	1.500.000	1500000
+es	1.500,75	1500.75
+es	0,5	0.5
+es	0.500	0.5
+es	12.34	12.34
+es	1,500	1.5
+es	1,50,000	null
+es	1.2.3	null
+es	1.500,5,5	null
+es	-3	-3
+es	-1,5	-1.5
+es	10.000	10000
+es	cero	0
+es	uno	1
+es	un	1
+es	una	1
+es	dos	2
+es	quince	15
+es	dieciseis	16
+es	dieciséis	16
+es	diecinueve	19
+es	veinte	20
+es	veintiuno	21
+es	veintiún	21
+es	veintidós	22
+es	veintitrés	23
+es	veintitres	23
+es	VEINTITRÉS	23
+es	¡Veintitrés!	23
+es	veinticuatro	24
+es	veintinueve	29
+es	treinta	30
+es	treinta y uno	31
+es	treinta y cinco	35
+es	cuarenta y dos	42
+es	noventa y nueve	99
+es	veinte 5	25
+es	cien	100
+es	ciento uno	101
+es	ciento cinco	105
+es	ciento veinte	120
+es	ciento veintitrés	123
+es	doscientos	200
+es	doscientas	200
+es	trescientos cuarenta y cinco	345
+es	novecientos noventa y nueve	999
+es	mil	1000
+es	mil uno	1001
+es	mil novecientos	1900
+es	mil novecientos noventa y nueve	1999
+es	dos mil	2000
+es	2 mil	2000
+es	2 mil quinientos	2500
+es	dos mil quinientos	2500
+es	veintiún mil	21000
+es	cien mil	100000
+es	ciento veinte mil	120000
+es	doscientos mil trescientos cuarenta	200340
+es	un millón	1000000
+es	un millón de	1000000
+es	dos millones	2000000
+es	dos millones de	2000000
+es	2 millones	2000000
+es	2,5 millones	2500000
+es	2.5 millones	2500000
+es	tres millones quinientos mil	3500000
+es	un millón doscientos mil	1200000
+es	mil millones	1000000000
+es	dos mil millones	2000000000
+es	millón	null
+es	de	null
+es	mil de	null
+es	mil mil	null
+es	menos tres	-3
+es	menos 5	-5
+es	menos dos coma cinco	-2.5
+es	negativo cinco	-5
+es	menos	null
+es	tres coma uno cuatro	3.14
+es	coma cinco	0.5
+es	cero coma veinticinco	0.25
+es	dos coma cinco	2.5
+es	tres punto cinco	3.5
+es	uno coma	null
+es	medio	0.5
+es	media	0.5
+es	cuarto	0.25
+es	un cuarto	0.25
+es	dos y medio	2.5
+es	dos y media	2.5
+es	tres y cuarto	3.25
+es	veinticinco y medio	25.5
+es	uno y medio	1.5
+es	y medio	null
+es	primero	1
+es	primera	1
+es	primer	1
+es	segundo	2
+es	segunda	2
+es	tercero	3
+es	tercer	3
+es	tercera	3
+es	quinto	5
+es	sexto	6
+es	séptimo	7
+es	septimo	7
+es	octavo	8
+es	noveno	9
+es	décimo	10
+es	décima	10
+es	1º	1
+es	2ª	2
+es	3er	3
+es	hola	null
+es	cinco manzanas	null
+es	cinco cinco	null
+es	veinte treinta	null
+es	y cinco	null
+es	cinco y	null
+es	y	null
+es	un gato	null
+es	1:30	null
+es	cien cien	null
+es	veintiuno cinco	null
+es	treinta y y cinco	null
+en	2.0 point 5	null
+en	2.00 point 5	null
+en	1.5 million point 5	null
+es	2,0 coma 5	null
+en	1,500 point 5	1500.5

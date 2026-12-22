@@ -12,13 +12,12 @@ data class Interpretation(
     val alternatives: List<Pair<String, Float>>,
     val slots: List<SlotSpan>,
     val command: Command?,
-    val lang: Lang,
 )
 
 /**
- * Stateless; follow-up answers to a pending question ("at 7", "la segunda") are parsed by the dialog manager
+ * Stateless; `lang` is the language chosen in settings. Follow-up answers to a pending question ("at 7", "la segunda") are parsed by the dialog manager
  * with slot parsers, not by Understanding.
  */
 interface Understanding {
-    fun interpret(text: String, langHint: Lang): Interpretation
+    fun interpret(text: String, lang: Lang): Interpretation
 }

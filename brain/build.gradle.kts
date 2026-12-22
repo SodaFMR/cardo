@@ -7,6 +7,8 @@ kotlin {
 }
 
 dependencies {
+    implementation(libs.commons.codec)
+    implementation(libs.kotlinx.serialization.json)
     compileOnly(libs.onnxruntime)
     testImplementation(libs.onnxruntime)
 
@@ -18,4 +20,7 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+    // GoldenParityTest reads the trained model from here (it skips itself when it is absent).
+    systemProperty("cardo.models.nlu.dir", rootProject.file("models/nlu").absolutePath)
+    inputs.files(fileTree(rootProject.file("models/nlu"))).withPropertyName("nluModels").optional()
 }

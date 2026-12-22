@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Usage: set-assistant.sh [package]   (io.github.sodafmr.cardo.offline for Cardo Offline)
 # Makes Cardo the default digital assistant on the connected device/emulator and prints the active service.
 #
 # Verified on the API 37 emulator (cardo-api37, google_apis):
@@ -13,7 +14,7 @@
 set -euo pipefail
 
 ADB=${ADB:-${ANDROID_HOME:-$HOME/Android/Sdk}/platform-tools/adb}
-PKG=io.github.sodafmr.cardo
+PKG=${1:-io.github.sodafmr.cardo}
 
 "$ADB" shell cmd role add-role-holder --user 0 android.app.role.ASSISTANT "$PKG"
 

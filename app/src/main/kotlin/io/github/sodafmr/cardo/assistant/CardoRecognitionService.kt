@@ -5,7 +5,7 @@ import android.speech.RecognitionService
 import android.speech.SpeechRecognizer
 
 /**
- * Required companion of a voice interaction service. Stub until P7 wires in on-device ASR:
+ * Required companion of a voice interaction service. Stub until on-device recognition is wired in:
  * every request fails with [SpeechRecognizer.ERROR_CLIENT].
  */
 class CardoRecognitionService : RecognitionService() {

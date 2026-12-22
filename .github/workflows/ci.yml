@@ -37,6 +37,15 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      # Both apps, debug and release, with their privacy checks and the proof that the check still bites.
       - run: ./gradlew build --stacktrace
 
-      - run: scripts/check-apk-libs.sh app/build/outputs/apk/debug/app-debug.apk
+      - run: for apk in app/build/outputs/apk/*/*/*.apk; do scripts/check-apk-libs.sh "$apk"; done
+
+      # No keystore on the runner, so the release APKs are unsigned: for testers, not for publishing.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cardo-apks
+          path: app/build/outputs/apk/*/*/*.apk
+          if-no-files-found: error
+          retention-days: 14
