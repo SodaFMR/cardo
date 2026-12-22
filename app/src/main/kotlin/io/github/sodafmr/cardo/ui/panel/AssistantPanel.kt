@@ -218,14 +218,7 @@ internal fun AssistantPanelContent(
                 .size(dock)
                 .bloomShade { shade }
                 // A tap where the bloom floats is never a tap "outside". While Cardo listens or works it does nothing.
-                .pointerInput(Unit) { detectTapGestures { } }
-                .clickable(
-                    enabled = state.canInterrupt && !typing,
-                    interactionSource = null,
-                    indication = null,
-                    onClickLabel = stringResource(R.string.panel_talk),
-                    onClick = onBloomTap,
-                ),
+                .pointerInput(Unit) { detectTapGestures { } },
         )
         Column(
             Modifier
@@ -271,6 +264,21 @@ internal fun AssistantPanelContent(
             modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().size(dock).testTag(PanelTags.FLOWER),
             frameOverride = flowerFrame?.invoke(flowerState),
         )
+        // On top of the bloom, because the view it is drawn in keeps every touch from what lies under it.
+        if (state.canInterrupt && !typing) {
+            Box(
+                Modifier
+                    .align(Alignment.BottomCenter)
+                    .navigationBarsPadding()
+                    .size(dock)
+                    .clickable(
+                        interactionSource = null,
+                        indication = null,
+                        onClickLabel = stringResource(R.string.panel_talk),
+                        onClick = onBloomTap,
+                    ),
+            )
+        }
     }
 }
 

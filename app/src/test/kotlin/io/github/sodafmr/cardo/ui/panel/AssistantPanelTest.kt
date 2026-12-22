@@ -1,5 +1,8 @@
 package io.github.sodafmr.cardo.ui.panel
 
+import android.view.TextureView
+import android.view.View
+import android.view.ViewGroup
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -65,7 +68,8 @@ class AssistantPanelTest {
     private val felt = mutableListOf<HapticFeedbackType>()
     private var shown by mutableStateOf(PanelUiState(PanelPhase.Hidden))
 
-    private fun setPanel(state: PanelUiState, clock: Clock = PanelSamples.clock) {
+    /** With [live] the bloom is the view of the app, which takes part in touches, and not a drawing. */
+    private fun setPanel(state: PanelUiState, clock: Clock = PanelSamples.clock, live: Boolean = false) {
         shown = state
         val haptics = object : HapticFeedback {
             override fun performHapticFeedback(hapticFeedbackType: HapticFeedbackType) {
@@ -83,7 +87,7 @@ class AssistantPanelTest {
                         onDismiss = { dismissed++ },
                         onUndo = { undone++ },
                         onBloomTap = { interrupted++ },
-                        flowerFrame = ::frameFor,
+                        flowerFrame = if (live) null else ::frameFor,
                     )
                 }
             }
@@ -244,6 +248,21 @@ class AssistantPanelTest {
         rule.onNodeWithTag(PanelTags.FLOWER).performClick()
         assertEquals(0, dismissed)
     }
+
+    @Test
+    fun aTapReachesTheBloomThroughTheViewItIsDrawnIn() {
+        rule.mainClock.autoAdvance = false
+        setPanel(result("Timer"), live = true)
+        rule.mainClock.advanceTimeBy(3_000)
+        assertTrue("the bloom has its own view", hasFlowerView(rule.activity.window.decorView))
+        rule.onNodeWithTag(PanelTags.FLOWER).performTouchInput { click() }
+        rule.mainClock.advanceTimeBy(500)
+        assertEquals(1, interrupted)
+        assertEquals(0, dismissed)
+    }
+
+    private fun hasFlowerView(view: View): Boolean =
+        view is TextureView || view is ViewGroup && (0 until view.childCount).any { hasFlowerView(view.getChildAt(it)) }
 
     @Test
     fun tappingTheBloomStopsAnAnswerThatIsStillBeingWritten() {
