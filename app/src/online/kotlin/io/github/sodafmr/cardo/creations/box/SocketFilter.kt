@@ -80,12 +80,13 @@ internal object SocketFilter {
         val allow = 12
         val refuse = 13
         val instructions = listOf(
-            // Which processor the call is for, and with it the number of `socket`.
+            // Which processor the call is for, and with it the number of `socket`. Cardo is made for these two, so a call for
+            // another one is never its own.
             load(ARCH),
             unless(AUDIT_ARCH_X86_64, at = 1, otherwise = 4),
             load(CALL),
             jump(SOCKET_X86_64, at = 3, same = 7, other = allow),
-            unless(AUDIT_ARCH_AARCH64, at = 4, otherwise = allow),
+            unless(AUDIT_ARCH_AARCH64, at = 4, otherwise = refuse),
             load(CALL),
             jump(SOCKET_AARCH64, at = 6, same = 7, other = allow),
             // A socket: only the local ones, and of those not the stream ones.

@@ -50,4 +50,12 @@ class SocketFilterTest {
             assertEquals(SocketFilter.SECCOMP_RET_ALLOW, answer(processor, call, domain = 2, type = 1))
         }
     }
+
+    /** A process can also call the kernel in the way of the 32-bit processors, where `socket` has other numbers. */
+    @Test
+    fun `nothing in the way of another processor`() {
+        val i386 = 0x40000003
+        val arm = 0x40000028
+        for (processor in listOf(i386, arm)) for (call in 0..600) assertEquals(refused, answer(processor, call))
+    }
 }
