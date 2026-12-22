@@ -422,9 +422,9 @@ private class Scan(
 
     private fun at(i: Int): String? = t.getOrNull(i)
 
-    /** The longest run of 1-3 tokens at [i] that is an integer inside [range]. */
-    private fun numRun(i: Int, range: IntRange): Num? {
-        for (len in minOf(3, t.size - i) downTo 1) {
+    /** The longest run of up to [longest] tokens at [i] that is an integer inside [range]. */
+    private fun numRun(i: Int, range: IntRange, longest: Int = 3): Num? {
+        for (len in minOf(longest, t.size - i) downTo 1) {
             val sub = t.subList(i, i + len)
             if (sub.first() in w.jointWords || sub.last() in w.jointWords) continue
             val v = try {
@@ -697,7 +697,8 @@ private class Scan(
     }
 
     private fun hourAt(i: Int): Pair<HourSpec, Int>? {
-        val run = numRun(i, 0..23) ?: return null
+        // "Las diez y ocho" is 10:08, although "diez y ocho" alone is eighteen.
+        val run = numRun(i, 0..23, longest = if (startsWith(i, listOf("diez", "y"))) 1 else 3) ?: return null
         val leadingZero = run.next == i + 1 && t[i].length == 2 && t[i][0] == '0' && t[i][1].isDigit()
         return HourSpec(run.value, 0, 0, explicit = leadingZero || run.value == 0 || run.value >= 13) to run.next
     }
