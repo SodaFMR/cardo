@@ -18,8 +18,10 @@ import io.github.sodafmr.cardo.actions.clock.PhoneClock
 import io.github.sodafmr.cardo.actions.clock.RingingLook
 import io.github.sodafmr.cardo.actions.online.OnlineChoices
 import io.github.sodafmr.cardo.assistant.Conversation
+import io.github.sodafmr.cardo.assistant.LockPolicyExecutor
 import io.github.sodafmr.cardo.assistant.VoiceEngine
 import io.github.sodafmr.cardo.assistant.loadUnderstanding
+import io.github.sodafmr.cardo.brain.schema.ActionExecutor
 import io.github.sodafmr.cardo.net.OnlineServices
 import io.github.sodafmr.cardo.settings.CardoPrefs
 import io.github.sodafmr.cardo.settings.SettingsRepository
@@ -55,14 +57,18 @@ class CardoApp : Application() {
     /** The settings as they are stored; null until they have been read, which is never before the first unlock. */
     val prefs: StateFlow<CardoPrefs?> = loaded.asStateFlow()
 
+    private val keyguard by lazy { getSystemService(KeyguardManager::class.java) }
+
     val actions by lazy {
-        val keyguard = getSystemService(KeyguardManager::class.java)
         CardoActions(
             ActionEnv(this, PhoneClock, { current.lang }, ContextLauncher(this), permissions, StoredSettings(), keyguard::isKeyguardLocked),
             online,
             choices,
         )
     }
+
+    /** The way from a spoken or typed command to [actions], which applies the rules of a locked phone. */
+    val executor: ActionExecutor by lazy { LockPolicyExecutor(actions, keyguard::isKeyguardLocked, { current.lockRules }, actions::callee) }
 
     val engine by lazy { VoiceEngine(this, scope) }
     val understanding by lazy { loadUnderstanding(this) }

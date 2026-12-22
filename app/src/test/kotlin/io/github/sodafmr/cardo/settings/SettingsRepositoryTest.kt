@@ -57,10 +57,8 @@ class SettingsRepositoryTest {
         assertEquals(
             mapOf(
                 LockGroup.CALLS to LockRule.ALLOW,
-                LockGroup.MESSAGES to LockRule.UNLOCK,
                 LockGroup.CALENDAR to LockRule.UNLOCK,
                 LockGroup.REMINDERS_NOTES to LockRule.ALLOW,
-                LockGroup.APPS to LockRule.UNLOCK,
             ),
             p.lockRules,
         )
@@ -98,10 +96,8 @@ class SettingsRepositoryTest {
             voiceFeedback = VoiceFeedback.NEVER,
             lockRules = mapOf(
                 LockGroup.CALLS to LockRule.UNLOCK,
-                LockGroup.MESSAGES to LockRule.CONFIRM,
                 LockGroup.CALENDAR to LockRule.ALLOW,
                 LockGroup.REMINDERS_NOTES to LockRule.CONFIRM,
-                LockGroup.APPS to LockRule.ALLOW,
             ),
             earcons = false,
             haptics = false,
@@ -180,7 +176,7 @@ class SettingsRepositoryTest {
             .putString("search_engine", "ALTAVISTA")
             .putString("voice_feedback", "LOUD")
             .putString("lock_CALLS", "MAYBE")
-            .putString("lock_MESSAGES", "CONFIRM")
+            .putString("lock_CALENDAR", "CONFIRM")
             .putString("lock_TELEPORT", "ALLOW")
             .commit()
         val p = read()
@@ -191,7 +187,7 @@ class SettingsRepositoryTest {
         assertEquals(d.searchEngine, p.searchEngine)
         assertEquals(d.voiceFeedback, p.voiceFeedback)
         assertEquals(LockRule.ALLOW, p.lockRules.getValue(LockGroup.CALLS))
-        assertEquals(LockRule.CONFIRM, p.lockRules.getValue(LockGroup.MESSAGES))
+        assertEquals(LockRule.CONFIRM, p.lockRules.getValue(LockGroup.CALENDAR))
         assertEquals(LockGroup.entries.toSet(), p.lockRules.keys)
     }
 

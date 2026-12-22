@@ -398,12 +398,10 @@
     <string name="settings_feedback_never">Never</string>
 
     <!-- Settings: lock screen -->
-    <string name="settings_lock_body">What Cardo may do while the phone is locked. Allow does it. Confirm asks first. Unlock waits for your fingerprint or PIN.</string>
-    <string name="settings_lock_calls">Calls</string>
-    <string name="settings_lock_messages">Messages</string>
-    <string name="settings_lock_calendar">Calendar</string>
-    <string name="settings_lock_reminders_notes">Reminders and notes</string>
-    <string name="settings_lock_apps">Apps</string>
+    <string name="settings_lock_body">While the phone is locked, Cardo does not read out your messages, events, notes, reminders, contacts or calls. It does not send messages, and it opens no app except the camera and your music. You choose the rest. Allow does it. Confirm asks first. Unlock waits for your fingerprint or PIN.</string>
+    <string name="settings_lock_calls">Calls to your contacts</string>
+    <string name="settings_lock_calendar">New events</string>
+    <string name="settings_lock_reminders_notes">New reminders and notes</string>
     <string name="settings_lock_allow">Allow</string>
     <string name="settings_lock_confirm">Confirm</string>
     <string name="settings_lock_unlock">Unlock</string>

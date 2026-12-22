@@ -830,8 +830,6 @@ private val LockRule.labelRes: Int
 private val LockGroup.labelRes: Int
     get() = when (this) {
         LockGroup.CALLS -> R.string.settings_lock_calls
-        LockGroup.MESSAGES -> R.string.settings_lock_messages
         LockGroup.CALENDAR -> R.string.settings_lock_calendar
         LockGroup.REMINDERS_NOTES -> R.string.settings_lock_reminders_notes
-        LockGroup.APPS -> R.string.settings_lock_apps
     }

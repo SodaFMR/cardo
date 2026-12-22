@@ -400,12 +400,10 @@
     <string name="settings_feedback_never">Nunca</string>
 
     <!-- Settings: lock screen -->
-    <string name="settings_lock_body">Lo que Cardo puede hacer con el móvil bloqueado. Permitir lo hace. Confirmar pregunta antes. Desbloquear espera a tu huella o PIN.</string>
-    <string name="settings_lock_calls">Llamadas</string>
-    <string name="settings_lock_messages">Mensajes</string>
-    <string name="settings_lock_calendar">Calendario</string>
-    <string name="settings_lock_reminders_notes">Recordatorios y notas</string>
-    <string name="settings_lock_apps">Aplicaciones</string>
+    <string name="settings_lock_body">Con el móvil bloqueado, Cardo no lee en voz alta tus mensajes, eventos, notas, recordatorios, contactos ni llamadas. Tampoco envía mensajes, y solo abre la cámara y tu música. Lo demás lo eliges tú. Permitir lo hace. Confirmar pregunta antes. Desbloquear espera a tu huella o PIN.</string>
+    <string name="settings_lock_calls">Llamadas a tus contactos</string>
+    <string name="settings_lock_calendar">Eventos nuevos</string>
+    <string name="settings_lock_reminders_notes">Recordatorios y notas nuevos</string>
     <string name="settings_lock_allow">Permitir</string>
     <string name="settings_lock_confirm">Confirmar</string>
     <string name="settings_lock_unlock">Desbloquear</string>

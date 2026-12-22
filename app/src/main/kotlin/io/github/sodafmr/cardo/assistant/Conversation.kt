@@ -202,7 +202,7 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
         }
         // The music or the call takes the sound over, so Cardo lets go of it first.
         if (turn.command is ControlMedia || turn.command is PlayMedia || turn.command is ControlCall) audio.abandonAudioFocusRequest(focus)
-        val result = app.actions.execute(turn.command, turn.chosen, turn.confirmed || turn.consent == false)
+        val result = app.executor.execute(turn.command, turn.chosen, turn.confirmed || turn.consent == false)
         val reply = dialog.onResult(result)
         if (reply is Turn.Reply) {
             val outcome = (result as? ActionResult.Done)?.outcome

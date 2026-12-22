@@ -11,14 +11,13 @@ enum class VoiceFeedback { AUTOMATIC, ALWAYS, NEVER }
 
 enum class LockRule { ALLOW, CONFIRM, UNLOCK }
 
-enum class LockGroup { CALLS, MESSAGES, CALENDAR, REMINDERS_NOTES, APPS }
+/** What the user decides for a locked phone: calling a contact, and writing down something new. The rest is not up for choice. */
+enum class LockGroup { CALLS, CALENDAR, REMINDERS_NOTES }
 
 val DefaultLockRules: Map<LockGroup, LockRule> = mapOf(
     LockGroup.CALLS to LockRule.ALLOW,
-    LockGroup.MESSAGES to LockRule.UNLOCK,
     LockGroup.CALENDAR to LockRule.UNLOCK,
     LockGroup.REMINDERS_NOTES to LockRule.ALLOW,
-    LockGroup.APPS to LockRule.UNLOCK,
 )
 
 /**
