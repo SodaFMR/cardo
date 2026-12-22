@@ -11,7 +11,7 @@ uniform vec4 uCamera;           // tilt x, tilt y, spin, distance
 uniform vec4 uFrame;            // clip scale x, clip scale y, clip offset x, clip offset y
 uniform vec4 uGrow;             // bloom 0..1, fold 0..1, length gain, floret width
 uniform vec4 uMotion;           // flow amplitude, swirl angle, swirl strength, breath
-uniform vec4 uWave;             // level -> length, level -> splay, wave delay to the rim (history samples), pulse softness
+uniform vec4 uWave;             // level -> length, level -> splay, wave delay to the rim (history samples), speaking rings
 uniform float uLevel[HISTORY];  // smoothed level, newest first
 uniform float uLevelShift;      // fraction of a sample elapsed since uLevel[0]
 
@@ -51,6 +51,13 @@ float levelAt(float delay) {
     return mix(uLevel[i], uLevel[i + 1], d - float(i));
 }
 
+// Speaking: rings leave the core at a steady pace, each as strong as the voice was when it set out. 0..1 at distance
+// r from the axis.
+float ringAt(float r) {
+    float crest = 0.5 + 0.5 * sin(r * 10.5 - uTime * 6.3);
+    return uWave.w * crest * crest * (0.35 + 0.65 * levelAt(r * uWave.z));
+}
+
 // The current: a slow field of travelling waves, so neighbours lean together and the lean wanders over the bloom.
 vec2 flow(vec2 p, float t) {
     vec2 w = vec2(0.0);
@@ -75,7 +82,9 @@ Floret floret(int id) {
     float open = clamp(uGrow.x * 1.6 - f * 0.6, 0.0, 1.15);
     open = open * open * (3.0 - 2.0 * min(open, 1.0));
 
-    float level = levelAt(f * uWave.z);
+    // Listening: the voice runs out from the core as crests, not as one swell.
+    float crest = 0.5 + 0.5 * sin(f * 9.0 - uTime * 7.5 + r.x * 0.9);
+    float level = levelAt(f * uWave.z) * mix(1.0, 0.25 + 0.95 * crest, 1.0 - uWave.w);
     float dPhi = abs(fract((phi - uMotion.y) / (2.0 * PI) + 0.5) - 0.5) * 2.0;
     float swirl = uMotion.z * exp(-dPhi * dPhi * 9.0);
 
@@ -128,17 +137,22 @@ vec3 curve(Floret fl, float s) {
     // Resting shape: a soft outward arc and a slight personal curl.
     float arc = (0.04 + 0.22 * fl.f) * (0.6 + 0.8 * fl.rnd.w) * fl.open;
     float curl = (fl.rnd.x - 0.5) * 0.30;
-    // Thinking: florets lean round with the swirl. Error: the tips fold back in.
-    float twist = fl.swirl * 0.45 + uMotion.z * 0.10;
+    // Thinking: the whole bloom winds into a slow spiral and eases back, and leans further where the swirl passes.
+    // Listening: a passing crest parts neighbours to either side. Error: the tips fold back in.
+    float twist = fl.swirl * 0.22 + uMotion.z * (0.62 + 0.20 * sin(uTime * 0.85 - fl.f * 2.2));
+    float part = (step(0.5, fl.rnd.x) - 0.5) * 3.2 * uWave.y * fl.level;
     float fold = uGrow.y * (0.10 + 0.62 * fl.f);
 
     // No floret is quite straight.
-    float wavy = 0.07 * sin(s * (2.5 + 4.0 * fl.rnd.w) + fl.rnd.x * 6.3) * s * fl.open;
+    float wavy = 0.07 * sin(s * (2.0 + 2.6 * fl.rnd.w) + fl.rnd.x * 6.3) * s * fl.open;
     float out_ = (arc + lean - fold) * s2 + 0.05 * fl.level * sin(s * 5.0 - uTime * 7.0 + fl.rnd.x * 6.3) * s
         + wavy * (fl.rnd.y - 0.5) * 2.0;
-    float tan_ = (curl + sway + twist) * s2 + wavy;
+    float tan_ = (curl + sway + twist + part) * s2 + wavy;
     vec3 dir = normalize(fl.axis + fl.eOut * out_ * 0.62 + fl.eTan * tan_ * 0.62);
-    return fl.base + dir * (fl.len * s);
+    vec3 p = fl.base + dir * (fl.len * s);
+    // Speaking: a passing ring lifts the florets and pushes them outward, so it shows as a ripple across the bloom.
+    float ripple = ringAt(length(p.xy)) * s * fl.open;
+    return p + vec3(normalize(p.xy + 1e-4) * 0.055, 0.070) * ripple;
 }
 
 // How wide the floret is at s, as a share of its width: lobes broaden a little towards the top, styles thin out.

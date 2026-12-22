@@ -3,7 +3,7 @@
 in vec3 vNormal;
 in vec3 vModel;
 in vec4 vFloret;   // s, f, random, style
-in vec4 vLight;    // occlusion, level, swirl, pollen share
+in vec4 vLight;    // occlusion, voice light (level and speaking rings), swirl, pollen share
 in vec4 vCurrent;
 
 uniform vec4 uLook;   // glow, desaturate, brighten, alpha

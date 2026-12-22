@@ -5,7 +5,7 @@ layout(location = 0) in vec2 aGrid;  // along the floret (0 base .. 1 top of the
 out vec3 vNormal;   // view space
 out vec3 vModel;    // model space position
 out vec4 vFloret;   // s, f, random, style
-out vec4 vLight;    // occlusion, level, swirl, pollen share
+out vec4 vLight;    // occlusion, voice light (level and speaking rings), swirl, pollen share
 out vec4 vCurrent;  // light current tint and strength
 
 vec4 currents(vec3 p, float t) {
@@ -42,7 +42,8 @@ void main() {
     vNormal = toView(normal);
     vModel = p;
     vFloret = vec4(s, fl.f, fl.rnd.z, fl.style);
-    vLight = vec4(occlusionAt(p, s), fl.level, fl.swirl, fl.pollen);
+    // Speaking: each ring also carries light, by distance from the axis, so it reads as a ring.
+    vLight = vec4(occlusionAt(p, s), fl.level + 3.8 * ringAt(length(p.xy)), fl.swirl, fl.pollen);
     vCurrent = currents(p, uTime);
     gl_Position = toClip(toView(p));
 }

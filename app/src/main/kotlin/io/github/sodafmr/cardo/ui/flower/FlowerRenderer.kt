@@ -9,6 +9,7 @@ import kotlin.math.PI
 import kotlin.math.ln
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.pow
 
 /** The bloom's GLSL, read once from `res/raw`. */
 internal class FlowerShaders(resources: Resources) {
@@ -245,9 +246,14 @@ internal class FlowerRenderer(private val shaders: FlowerShaders) {
         }
     }
 
-    /** One floret: [FlowerLod.rings] rings along the body (0..1) and four more rounding off the tip (1..2). */
+    /**
+     * One floret: [FlowerLod.rings] rings along the body (0..1) and four more rounding off the tip (1..2). A floret
+     * bends more towards its tip, so the rings sit closer together there and long ones stay smooth.
+     */
     private fun mesh(lod: FlowerLod) {
-        val along = FloatArray(lod.rings + CAP.size) { if (it < lod.rings) it / (lod.rings - 1f) else CAP[it - lod.rings] }
+        val along = FloatArray(lod.rings + CAP.size) {
+            if (it < lod.rings) (it / (lod.rings - 1f)).pow(RING_SPACING) else CAP[it - lod.rings]
+        }
         val vertices = direct(along.size * lod.sides * 2 * 4).asFloatBuffer()
         for (s in along) {
             for (k in 0 until lod.sides) vertices.put(s).put((2.0 * PI * k / lod.sides).toFloat())
@@ -337,5 +343,8 @@ internal class FlowerRenderer(private val shaders: FlowerShaders) {
 
         /** Where the rings of the rounded tip sit between the top of the body (1) and the very tip (2). */
         val CAP = floatArrayOf(1.3f, 1.6f, 1.85f, 2f)
+
+        /** Below 1 the rings along a floret crowd towards its tip. */
+        const val RING_SPACING = 0.75f
     }
 }

@@ -16,9 +16,9 @@ import kotlin.math.sin
  * @param width half-width of a floret, in bloom radii
  */
 internal enum class FlowerLod(val lobes: Int, val styles: Int, val rings: Int, val sides: Int, val clumps: Int, val width: Float) {
-    Small(440, 220, 4, 4, 2, 0.0235f),
-    Medium(760, 380, 6, 5, 3, 0.0180f),
-    Large(1000, 500, 7, 6, 4, 0.0160f);
+    Small(440, 220, 5, 4, 2, 0.0235f),
+    Medium(760, 380, 8, 5, 3, 0.0180f),
+    Large(1000, 500, 10, 6, 4, 0.0160f);
 
     val florets get() = lobes + styles
 
@@ -127,12 +127,13 @@ internal object FlowerUniforms {
         out[MOTION + 2] = if (still) 0f else pose.wave
         out[MOTION + 3] = 1f
 
-        // Listening: clear waves that lengthen and open the florets as they run out. Speaking: softer, quicker pulses.
+        // Listening: crests that lengthen and part the florets as they run out. Speaking: rings of light leaving the
+        // core, with hardly any reach.
         val speak = pose.speak
-        out[WAVE] = 0.17f + (0.07f - 0.17f) * speak
-        out[WAVE + 1] = 0.16f + (0.10f - 0.16f) * speak
+        out[WAVE] = 0.26f + (0.05f - 0.26f) * speak
+        out[WAVE + 1] = 0.20f + (0.05f - 0.20f) * speak
         out[WAVE + 2] = 20f + (12f - 20f) * speak
-        out[WAVE + 3] = 0f
+        out[WAVE + 3] = if (still) 0f else speak
         for (i in 0 until FlowerMotion.HISTORY) out[LEVEL + i] = if (still) 0f else pose.levelAgo(i)
         out[LEVEL_SHIFT] = pose.levelShift
 
@@ -159,7 +160,7 @@ internal object FlowerUniforms {
 
         out[GRAIN] = 1.75f
         out[GRAIN + 1] = lod.clumps.toFloat()
-        out[GRAIN + 2] = 5f
+        out[GRAIN + 2] = 0f
         out[GRAIN + 3] = 0f
 
         out[GLOW] = 0.10f + 0.06f * pose.glow + 0.20f * pose.brighten + 0.10f * pose.amplitude

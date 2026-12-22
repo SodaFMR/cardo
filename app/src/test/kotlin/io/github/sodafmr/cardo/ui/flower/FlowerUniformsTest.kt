@@ -86,7 +86,7 @@ class FlowerUniformsTest {
         assertEquals(FlowerLod.Large, FlowerLod.forSize(720))
         FlowerLod.entries.zipWithNext { a, b -> assertTrue("$a < $b", a.florets < b.florets && a.triangles < b.triangles) }
         assertTrue("the panel's bloom has enough florets", FlowerLod.Medium.florets in 700..1500)
-        assertTrue("and few enough triangles: ${FlowerLod.Large.triangles}", FlowerLod.Large.triangles < 200_000)
+        assertTrue("and few enough triangles: ${FlowerLod.Large.triangles}", FlowerLod.Large.triangles < 250_000)
         FlowerLod.entries.forEach { assertTrue("$it fits 16-bit indices", (it.rings + FlowerLod.CAP_RINGS) * it.sides < 65_536) }
     }
 
