@@ -145,7 +145,7 @@ internal object FlowerUniforms {
         out[TINT] = pose.wave * if (still) 0.6f else 0.35f
         out[TINT + 1] = speak * if (still) 0.7f else 0.2f
         out[TINT + 2] = 0.28f
-        out[TINT + 3] = 0.3f
+        out[TINT + 3] = 0.24f
 
         out[HALO] = 1f
         out[HALO + 1] = open
@@ -162,7 +162,7 @@ internal object FlowerUniforms {
         out[GRAIN + 2] = 5f
         out[GRAIN + 3] = 0f
 
-        out[GLOW] = 0.10f + 0.06f * pose.glow + 0.20f * pose.brighten + 0.14f * pose.amplitude
+        out[GLOW] = 0.10f + 0.06f * pose.glow + 0.20f * pose.brighten + 0.10f * pose.amplitude
         out[GLOW + 1] = 0.15f
         out[GLOW + 2] = 0f
         out[GLOW + 3] = 0f

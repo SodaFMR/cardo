@@ -182,9 +182,9 @@ class FlowerAnimatorTest {
         assertEquals(1f, animator.wave, 0.02f)
         val start = animator.swirl
         advanceTimeBy(400)
-        // 0.55 rev/s: 0.4 s moves the swirl 0.22 of a turn.
+        // 0.4 rev/s: 0.4 s moves the swirl 0.16 of a turn.
         val moved = ((animator.swirl - start) % 1f + 1f) % 1f
-        assertEquals(0.22f, moved, 0.03f)
+        assertEquals(0.16f, moved, 0.03f)
         frames.cancel()
     }
 
@@ -297,7 +297,7 @@ class FlowerAnimatorTest {
             Clip("speaking", listOf(FlowerState.Appear to 1200L, FlowerState.Thinking to 1200L), listOf(FlowerState.Speaking to 3200L)),
             Clip("success", listOf(FlowerState.Appear to 1500L), listOf(FlowerState.Success to 1600L)),
             Clip("error", listOf(FlowerState.Appear to 1200L, FlowerState.Listening to 800L), listOf(FlowerState.Error to 1600L)),
-            Clip("dismiss", listOf(FlowerState.Appear to 1500L), listOf(FlowerState.Dismiss to 700L)),
+            Clip("dismiss", listOf(FlowerState.Appear to 1500L), listOf(FlowerState.Dismiss to 500L)),
             Clip(
                 "session",
                 emptyList(),

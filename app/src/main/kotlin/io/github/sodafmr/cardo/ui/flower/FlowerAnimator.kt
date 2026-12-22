@@ -389,7 +389,7 @@ internal object FlowerMotion {
     const val ERROR_DESATURATION = 0.3f
 
     /** The thinking swirl goes round a little under once every two seconds. */
-    const val SWIRL_REV_PER_S = 0.55f
+    const val SWIRL_REV_PER_S = 0.4f
 
     /** Level history kept for the waves: [HISTORY] samples, one every [SAMPLE_S] (0.7 s in all). */
     const val HISTORY = 32

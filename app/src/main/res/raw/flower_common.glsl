@@ -129,7 +129,7 @@ vec3 curve(Floret fl, float s) {
     float arc = (0.04 + 0.22 * fl.f) * (0.6 + 0.8 * fl.rnd.w) * fl.open;
     float curl = (fl.rnd.x - 0.5) * 0.30;
     // Thinking: florets lean round with the swirl. Error: the tips fold back in.
-    float twist = fl.swirl * 0.55 + uMotion.z * 0.10;
+    float twist = fl.swirl * 0.45 + uMotion.z * 0.10;
     float fold = uGrow.y * (0.10 + 0.62 * fl.f);
 
     // No floret is quite straight.
