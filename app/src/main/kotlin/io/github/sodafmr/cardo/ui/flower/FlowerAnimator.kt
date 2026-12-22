@@ -67,7 +67,7 @@ internal interface FlowerPose {
     /** Seconds of idle motion: drives the current the florets bend in, the tilt and the colour drifting inside. */
     val time: Float
 
-    /** 0 = listening (waves run out through the florets), 1 = speaking (soft pulses from the core). */
+    /** 0 = listening (waves run out through the florets), 1 = speaking (rings leave the core). */
     val speak: Float
 
     /** Whole-flower opacity, used for reduced-motion crossfades. */
