@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -57,6 +56,7 @@ import io.github.sodafmr.cardo.ui.components.CROSSFADE_MS
 import io.github.sodafmr.cardo.ui.components.FadeSpring
 import io.github.sodafmr.cardo.ui.components.HeroFlower
 import io.github.sodafmr.cardo.ui.components.HeroLayout
+import io.github.sodafmr.cardo.ui.components.LeadIcon
 import io.github.sodafmr.cardo.ui.components.PillLook
 import io.github.sodafmr.cardo.ui.flower.FlowerFrame
 import io.github.sodafmr.cardo.ui.flower.FlowerState
@@ -305,7 +305,7 @@ private fun Status(text: String, problem: Boolean) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (wrong) {
-                Icon(CardoIcons.ErrorOutline, contentDescription = null, tint = colors.error, modifier = Modifier.size(20.dp))
+                LeadIcon(CardoIcons.ErrorOutline, colors.error, 20.dp)
                 Spacer(Modifier.width(Space.S))
             }
             Text(label, style = CardoType.BodyStrong, color = if (wrong) colors.error else colors.onSurface, textAlign = TextAlign.Center)

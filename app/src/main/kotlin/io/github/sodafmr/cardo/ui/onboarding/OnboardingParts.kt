@@ -64,6 +64,7 @@ import io.github.sodafmr.cardo.ui.components.RowGlyph
 import io.github.sodafmr.cardo.ui.components.Tone
 import io.github.sodafmr.cardo.ui.components.cardoTile
 import io.github.sodafmr.cardo.ui.components.focusRing
+import io.github.sodafmr.cardo.ui.components.onFace
 import io.github.sodafmr.cardo.ui.components.relief
 import io.github.sodafmr.cardo.ui.components.reliefTone
 import io.github.sodafmr.cardo.ui.components.rememberSink
@@ -152,14 +153,16 @@ internal fun ChoiceTile(
     val colors = MaterialTheme.colorScheme
     val reduced = LocalReducedMotion.current
     val source = remember { MutableInteractionSource() }
+    val sunk = rememberSink(source, held = selected)
     val edge by animateColorAsState(if (selected) colors.primary else colors.primary.copy(alpha = 0f), tween(CROSSFADE_MS), label = "edge")
     Column(
         modifier
             .fillMaxWidth()
-            .relief(reliefTone(Tone.Plain), OvalShape, rememberSink(source, held = selected))
+            .relief(reliefTone(Tone.Plain), OvalShape, sunk)
             .border(2.dp, edge, OvalShape)
             .focusRing(source, OvalShape)
             .selectable(selected = selected, interactionSource = source, indication = null, role = Role.RadioButton, onClick = onClick)
+            .onFace(sunk)
             .heightIn(min = 72.dp)
             .padding(horizontal = Space.XL, vertical = Space.L),
         verticalArrangement = Arrangement.Center,

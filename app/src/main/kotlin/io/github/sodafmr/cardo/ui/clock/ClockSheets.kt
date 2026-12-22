@@ -54,6 +54,7 @@ import io.github.sodafmr.cardo.ui.components.SheetDelete
 import io.github.sodafmr.cardo.ui.components.Tone
 import io.github.sodafmr.cardo.ui.components.focusRing
 import io.github.sodafmr.cardo.ui.components.hollowFill
+import io.github.sodafmr.cardo.ui.components.onFace
 import io.github.sodafmr.cardo.ui.components.relief
 import io.github.sodafmr.cardo.ui.components.reliefTone
 import io.github.sodafmr.cardo.ui.components.rememberSink
@@ -195,6 +196,7 @@ private fun DayToggles(days: Set<DayOfWeek>, locale: Locale, onToggle: (DayOfWee
             val on = day in days
             val name = day.getDisplayName(TextStyle.FULL, locale)
             val source = remember(day) { MutableInteractionSource() }
+            val sunk = rememberSink(source, held = on)
             val tone = reliefTone(if (on) Tone.Primary else Tone.Plain)
             Box(
                 Modifier
@@ -211,8 +213,9 @@ private fun DayToggles(days: Set<DayOfWeek>, locale: Locale, onToggle: (DayOfWee
                         .widthIn(max = 44.dp)
                         .fillMaxWidth()
                         .aspectRatio(1f)
-                        .relief(tone, CircleShape, rememberSink(source, held = on))
-                        .focusRing(source, CircleShape),
+                        .relief(tone, CircleShape, sunk)
+                        .focusRing(source, CircleShape)
+                        .onFace(sunk),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(

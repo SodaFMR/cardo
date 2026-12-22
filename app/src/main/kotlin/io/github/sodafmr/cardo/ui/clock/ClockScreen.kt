@@ -15,12 +15,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -54,6 +52,7 @@ import io.github.sodafmr.cardo.ui.components.CardShape
 import io.github.sodafmr.cardo.ui.components.CardoScreen
 import io.github.sodafmr.cardo.ui.components.CardoSwitch
 import io.github.sodafmr.cardo.ui.components.KeyButton
+import io.github.sodafmr.cardo.ui.components.LeadIcon
 import io.github.sodafmr.cardo.ui.components.MaxContentWidth
 import io.github.sodafmr.cardo.ui.components.PillButton
 import io.github.sodafmr.cardo.ui.components.PillLook
@@ -255,8 +254,8 @@ private fun Chip(label: String, description: String, modifier: Modifier = Modifi
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) {
-            Icon(icon, contentDescription = null, tint = colors.onSurface, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(Space.XS))
+            LeadIcon(icon, colors.onSurface, 18.dp)
+            Spacer(Modifier.width(Space.S))
         }
         Text(label, style = CardoType.Label, color = colors.onSurface, maxLines = 1)
     }

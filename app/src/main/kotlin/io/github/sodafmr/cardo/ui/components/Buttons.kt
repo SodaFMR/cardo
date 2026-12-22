@@ -117,7 +117,7 @@ internal fun PillFace(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (icon != null) {
-                Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(20.dp))
+                LeadIcon(icon, content, 20.dp)
                 Spacer(Modifier.width(Space.S))
             }
             Text(label, style = CardoType.BodyStrong, color = content, textAlign = TextAlign.Center)

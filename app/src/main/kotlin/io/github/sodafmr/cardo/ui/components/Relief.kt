@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import io.github.sodafmr.cardo.ui.theme.CardoColors
@@ -59,7 +60,22 @@ internal class ReliefTone(
     val contact: Color,
     /** The shade inside it while it is sunk. */
     val hollow: Color,
-)
+    val height: Height = Height.Key,
+) {
+    /** The same piece sitting in a groove. */
+    fun seated() = ReliefTone(face, sunkFace, content, light, lip, Color.Transparent, contact, hollow, Height.Seated)
+}
+
+/**
+ * How high a piece stands: the [lip] on its lower edge, and how far under it the tight shadow falls. A low sheet only
+ * shades what is under it: rows are stacked, and none may darken the foot of the one above. What sits in a groove
+ * shades it evenly all around, so that it is seen in the middle of it.
+ */
+internal enum class Height(val lip: Dp, val drop: Dp, val blur: Dp) {
+    Key(2.dp, 1.5.dp, 4.dp),
+    Sheet(1.dp, 4.dp, 4.dp),
+    Seated(1.dp, 0.dp, 3.dp),
+}
 
 internal enum class Tone {
     /** Thistle: the one thing to do next, and what has been chosen. */
@@ -119,6 +135,7 @@ internal val SheetOnLight = ReliefTone(
     cast = Color.Transparent,
     contact = Color(0xFF333E44).copy(alpha = 0.18f),
     hollow = Color(0xFF333E44).copy(alpha = 0.30f),
+    height = Height.Sheet,
 )
 
 internal val SheetOnDark = ReliefTone(
@@ -128,6 +145,7 @@ internal val SheetOnDark = ReliefTone(
     cast = Color.Transparent,
     contact = Color.Black.copy(alpha = 0.60f),
     hollow = Color.Black.copy(alpha = 0.60f),
+    height = Height.Sheet,
 )
 
 @Composable
@@ -153,9 +171,8 @@ internal fun Modifier.relief(tone: ReliefTone, shape: Shape, sunk: () -> Float =
     )
     .dropShadow(shape) {
         color = tone.contact
-        radius = 4.dp.toPx()
-        // A low sheet only shades what is under it: rows are stacked, and none may darken the foot of the one above.
-        offset = Offset(0f, (if (tone.cast == Color.Transparent) 4.dp else 1.5.dp).toPx())
+        radius = tone.height.blur.toPx()
+        offset = Offset(0f, tone.height.drop.toPx())
         alpha = 1f - sunk()
     }
     .drawWithCache {
@@ -165,7 +182,7 @@ internal fun Modifier.relief(tone: ReliefTone, shape: Shape, sunk: () -> Float =
     .innerShadow(shape) {
         color = tone.lip
         radius = 0f
-        offset = Offset(0f, -(if (tone.cast == Color.Transparent) SheetLip else LipHeight).toPx())
+        offset = Offset(0f, -tone.height.lip.toPx())
         alpha = 1f - sunk()
     }
     .innerShadow(shape) {
@@ -182,11 +199,7 @@ internal fun Modifier.relief(tone: ReliefTone, shape: Shape, sunk: () -> Float =
     }
 
 /** Keeps what is written on a raised face in the middle of the part above its lip, and takes it down as the face sinks. */
-internal fun Modifier.onFace(sunk: () -> Float): Modifier = offset { IntOffset(0, (-LipHeight.toPx() / 2 * (1f - sunk())).roundToInt()) }
-
-/** The lip of a key, and of a low sheet. */
-internal val LipHeight = 2.dp
-private val SheetLip = 1.dp
+internal fun Modifier.onFace(sunk: () -> Float): Modifier = offset { IntOffset(0, (-Height.Key.lip.toPx() / 2 * (1f - sunk())).roundToInt()) }
 
 /** Leaves slowly and arrives slowly, like something with weight. */
 private val SinkEasing = CubicBezierEasing(0.37f, 0f, 0.2f, 1f)

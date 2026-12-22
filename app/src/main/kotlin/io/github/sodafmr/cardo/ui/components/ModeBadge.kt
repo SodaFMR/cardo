@@ -4,9 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -54,7 +52,7 @@ fun ModeBadge(modes: Set<NetMode>, mode: NetMode?, modifier: Modifier = Modifier
         horizontalArrangement = Arrangement.spacedBy(Space.S),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(if (online) CardoIcons.Public else CardoIcons.WifiOff, contentDescription = null, tint = content, modifier = Modifier.size(18.dp))
+        LeadIcon(if (online) CardoIcons.Public else CardoIcons.WifiOff, content, 18.dp)
         Text(stringResource(label), style = CardoType.Label, color = content)
     }
 }

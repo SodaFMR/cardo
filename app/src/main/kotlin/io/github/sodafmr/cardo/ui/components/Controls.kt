@@ -110,7 +110,7 @@ internal fun CardoSwitch(checked: Boolean, onChange: ((Boolean) -> Unit)?, modif
                     val travel = (SwitchWidth - KnobWidth - KnobGap * 2).toPx()
                     Rect(travel * min(on, back), 0f, travel * max(on, back) + KnobWidth.toPx(), (SwitchHeight - KnobGap * 2).toPx())
                 }
-                .relief(if (isLightTheme || checked) KnobTone else reliefTone(Tone.Plain), CircleShape),
+                .relief(if (isLightTheme || checked) KnobTone else reliefTone(Tone.Plain).seated(), CircleShape),
         )
     }
 }
@@ -134,6 +134,7 @@ internal val KnobTone = ReliefTone(
     cast = Color.Transparent,
     contact = Color.Black.copy(alpha = 0.38f),
     hollow = Color(0xFF333E44).copy(alpha = 0.42f),
+    height = Height.Seated,
 )
 
 /** The mark of an exclusive choice: an empty hollow, or a raised thistle bead sitting in it. */
@@ -142,7 +143,7 @@ internal fun ChoiceMark(selected: Boolean, modifier: Modifier = Modifier) {
     val reduced = LocalReducedMotion.current
     val on by animateFloatAsState(if (selected) 1f else 0f, tween(if (reduced) 0 else SLIDE_MS, easing = FrontEasing), label = "mark")
     Box(modifier.size(26.dp).hollow(CircleShape), contentAlignment = Alignment.Center) {
-        Box(Modifier.graphicsLayer { alpha = on; scaleX = 0.6f + 0.4f * on; scaleY = scaleX }.size(16.dp).relief(reliefTone(Tone.Primary), CircleShape))
+        Box(Modifier.graphicsLayer { alpha = on; scaleX = 0.6f + 0.4f * on; scaleY = scaleX }.size(16.dp).relief(reliefTone(Tone.Primary).seated(), CircleShape))
     }
 }
 
@@ -204,8 +205,7 @@ internal fun <T> Segmented(options: List<Pair<T, String>>, selected: T, onSelect
             }
         }
         Box(Modifier.fillMaxWidth().clip(track).hollow(track).padding(TrackPadding)) {
-            // Lower by half its lip, so that the word stands in the middle of its face.
-            Box(Modifier.placedAt { capsule().translate(0f, LipHeight.toPx() / 2) }.relief(reliefTone(Tone.Primary), if (fits) CircleShape else StackedCapsule))
+            Box(Modifier.placedAt { capsule() }.relief(reliefTone(Tone.Primary).seated(), if (fits) CircleShape else StackedCapsule))
             Box(Modifier.selectableGroup()) { words(true) }
             // The same words in white, shown only through the capsule. The ones underneath are the ones read out.
             Box(
