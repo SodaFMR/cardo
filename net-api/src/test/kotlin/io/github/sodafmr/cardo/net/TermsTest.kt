@@ -29,6 +29,13 @@ class TermsTest {
     }
 
     @Test
+    fun `only the name of a town is a place`() {
+        fun place(text: String) = SafeTerm.place(text) { it == "marta ruiz" }?.text
+        for (town in listOf("Zahara de los Atunes", "l'Hospitalet", "Stoke-on-Trent", "São Paulo", "Sutton Valence")) assertEquals(town, place(town))
+        for (other in listOf("my mother's house", "mi pueblo", "la casa de mi hermana", "ana's", "calle Sol 3", "the clinic where I had the operation", "marta ruiz", "a".repeat(41), "x@y.es", "")) assertNull(place(other), other)
+    }
+
+    @Test
     fun `the whole sentence is not a topic`() {
         assertNull(term("my doctor says I am ill", said = "My doctor says  I am ill"))
     }

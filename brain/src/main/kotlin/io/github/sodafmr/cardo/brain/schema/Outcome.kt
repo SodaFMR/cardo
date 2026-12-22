@@ -9,7 +9,8 @@ import java.time.ZonedDateTime
 
 /** What an executor did, language-free; Brain turns it into words. */
 sealed interface Outcome {
-    data class CallStarted(val name: String?, val digits: String, val label: NumberLabel?) : Outcome
+    /** [premium] = the number costs more than a normal call. */
+    data class CallStarted(val name: String?, val digits: String, val label: NumberLabel?, val premium: Boolean = false) : Outcome
 
     /** Newest first. */
     data class CallHistoryListed(val entries: List<CallEntry>) : Outcome
@@ -17,7 +18,8 @@ sealed interface Outcome {
     /** [name] null = an unknown caller. */
     data class CallControlled(val action: CallAction, val name: String?) : Outcome
 
-    data class MessageSent(val recipientName: String?, val app: MessagingApp) : Outcome
+    /** [appLabel] names an app that is ANY, and [parts] is how many text messages it takes. */
+    data class MessageSent(val recipientName: String?, val app: MessagingApp, val appLabel: String? = null, val parts: Int = 1) : Outcome
 
     data class MessagesRead(val messages: List<IncomingMessage>) : Outcome
 
@@ -46,7 +48,10 @@ sealed interface Outcome {
 
     data class RemindersListed(val reminders: List<ReminderItem>) : Outcome
 
-    data class ReminderCancelled(val task: String, val done: Boolean = false) : Outcome
+    data class ReminderCancelled(val task: String, val done: Boolean = false, val count: Int = 1) : Outcome
+
+    /** What the last command deleted is back. */
+    data object Restored : Outcome
 
     data class NoteCreated(val id: Long, val text: String) : Outcome
 
@@ -109,8 +114,20 @@ sealed interface Outcome {
 
 data class CallEntry(val name: String?, val digits: String, val at: LocalDateTime, val missed: Boolean, val outgoing: Boolean = false)
 
-/** [text] null = a verification code, which Cardo never shows or speaks; the executor drops it before building this. */
-data class IncomingMessage(val key: String, val app: MessagingApp, val appLabel: String, val sender: UntrustedText, val text: UntrustedText?, val at: LocalDateTime, val canReply: Boolean)
+/**
+ * [text] null = a verification code, which Cardo never shows or speaks; the executor drops it before building this.
+ * [matched] false = the sender could not be tied to a contact, so the name is only what the sender chose.
+ */
+data class IncomingMessage(
+    val key: String,
+    val app: MessagingApp,
+    val appLabel: String,
+    val sender: UntrustedText,
+    val text: UntrustedText?,
+    val at: LocalDateTime,
+    val canReply: Boolean,
+    val matched: Boolean = true,
+)
 
 /** [date] is null for a repeating alarm. */
 data class AlarmItem(val id: Long, val time: LocalTime, val date: LocalDate?, val repeat: Recurrence, val label: String?, val enabled: Boolean)
@@ -130,8 +147,8 @@ sealed interface ActionResult {
     /** Which contact / number / app. */
     data class NeedsChoice(val slot: String, val options: List<Choice>) : ActionResult
 
-    /** Read back before acting. */
-    data class NeedsConfirmation(val command: Command, val preview: Outcome?) : ActionResult
+    /** Read back before acting. [chosen] is the one that was read back, so that the "yes" is about that one. */
+    data class NeedsConfirmation(val command: Command, val preview: Outcome?, val chosen: Choice? = null) : ActionResult
 
     /**
      * Only the executor knows this value is missing, such as the home city for the weather. The dialog asks, and runs
@@ -171,7 +188,7 @@ enum class CardoPermission {
 enum class FailReason { NOT_FOUND_CONTACT, NOT_FOUND_APP, NOT_FOUND, NO_HANDLER_APP, NO_NUMBER, NOTHING_TO_READ, NOTHING_TO_REPLY, NOT_SUPPORTED, INVALID_VALUE, ERROR }
 
 /**
- * Executors own `NeedsConfirmation` (they hold the resolved readback: recipient name, number) for CallNumber,
+ * Executors own `NeedsConfirmation` (they hold the resolved readback: recipient name, number) for CallNumber, CallLast,
  * SendMessage, ReplyMessage and ControlEvent. An emergency number is never placed: it opens the dialer with the
  * number filled in ([Outcome.HandedOff]). The lock-screen policy is applied by a wrapper executor in `:app`; an executor
  * returns `NeedsUnlock` only when it finds out on the way that it has to open another app or ask for the online consent.

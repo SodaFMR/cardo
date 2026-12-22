@@ -9,13 +9,13 @@ import android.provider.CalendarContract.Calendars
 import android.provider.CalendarContract.Events
 import android.provider.CalendarContract.Instances
 import io.github.sodafmr.cardo.actions.ActionEnv
-import io.github.sodafmr.cardo.actions.Words
-import io.github.sodafmr.cardo.actions.clock.otherHalf
 import io.github.sodafmr.cardo.actions.fail
 import io.github.sodafmr.cardo.actions.rows
 import io.github.sodafmr.cardo.actions.stop
 import io.github.sodafmr.cardo.actions.text
 import io.github.sodafmr.cardo.brain.Lang
+import io.github.sodafmr.cardo.brain.match.Words
+import io.github.sodafmr.cardo.brain.match.otherHalf
 import io.github.sodafmr.cardo.brain.schema.ActionResult
 import io.github.sodafmr.cardo.brain.schema.ActionResult.Done
 import io.github.sodafmr.cardo.brain.schema.CardoPermission
@@ -110,7 +110,7 @@ class CalendarActions internal constructor(private val env: ActionEnv) {
 
         val old = target.item
         val newTime = if (shifted) command.newTime?.otherHalf() ?: command.newTime else command.newTime
-        val new = if (command.action == EventAction.DELETE) old else moved(old, command.newDate, newTime)
+        val new = if (command.action == EventAction.DELETE) old else moved(old, command.newDate, newTime, command.shift)
         if (!confirmed) {
             // Exactly this one, so that "my next event" is still the same after the "yes".
             val exact = command.copy(title = old.title, date = old.start.toLocalDate(), time = old.start.toLocalTime().takeIf { !old.allDay }, newTime = newTime)
@@ -123,7 +123,8 @@ class CalendarActions internal constructor(private val env: ActionEnv) {
         return if (done) Done(Outcome.EventChanged(command.action, new)) else ActionResult.Failed(FailReason.ERROR)
     }
 
-    private fun moved(old: EventItem, date: LocalDate?, time: LocalTime?): EventItem {
+    private fun moved(old: EventItem, date: LocalDate?, time: LocalTime?, shift: Duration?): EventItem {
+        if (shift != null) return old.copy(start = old.start + shift, end = old.end + shift).also { if (it.start <= env.now) fail(FailReason.INVALID_VALUE) }
         if (date == null && time == null) stop(ActionResult.NeedsSlot("new_datetime"))
         val day = date ?: old.start.toLocalDate()
         if (old.allDay && time == null) return old.copy(start = day.atStartOfDay(), end = day.atStartOfDay() + Duration.between(old.start, old.end))

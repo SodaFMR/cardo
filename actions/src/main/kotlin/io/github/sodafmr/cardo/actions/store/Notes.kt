@@ -2,9 +2,9 @@ package io.github.sodafmr.cardo.actions.store
 
 import io.github.sodafmr.cardo.actions.ActionEnv
 import io.github.sodafmr.cardo.actions.AppScreens
-import io.github.sodafmr.cardo.actions.Words
 import io.github.sodafmr.cardo.actions.fail
 import io.github.sodafmr.cardo.actions.stop
+import io.github.sodafmr.cardo.brain.match.Words
 import io.github.sodafmr.cardo.brain.schema.ActionResult
 import io.github.sodafmr.cardo.brain.schema.ActionResult.Done
 import io.github.sodafmr.cardo.brain.schema.Choice

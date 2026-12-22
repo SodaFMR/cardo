@@ -47,7 +47,7 @@ class ClockReceiver : BroadcastReceiver() {
                 DUE -> id?.let { core.due(it) }
                 STOP -> id?.let { core.stop(listOf(it)) }
                 SNOOZE -> id?.let { core.snooze(listOf(it)) }
-                DONE -> id?.let { Reminders.complete(core, it) }
+                DONE -> id?.let { Reminders.complete(core, listOf(it)) }
                 PAUSE -> id?.let { Timers.pause(core, it) }
                 RESUME -> id?.let { Timers.resume(core, it) }
             }

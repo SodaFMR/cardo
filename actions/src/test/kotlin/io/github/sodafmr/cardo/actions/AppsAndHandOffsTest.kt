@@ -6,9 +6,9 @@ import android.provider.MediaStore
 import android.provider.Settings
 import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.brain.schema.ActionResult
+import io.github.sodafmr.cardo.brain.schema.Calculate
 import io.github.sodafmr.cardo.brain.schema.CameraMode
 import io.github.sodafmr.cardo.brain.schema.CardoPage
-import io.github.sodafmr.cardo.brain.schema.Calculate
 import io.github.sodafmr.cardo.brain.schema.ConvertUnits
 import io.github.sodafmr.cardo.brain.schema.Directions
 import io.github.sodafmr.cardo.brain.schema.FailReason
@@ -27,8 +27,10 @@ import io.github.sodafmr.cardo.brain.schema.WebSearch
 import java.time.LocalDate
 import java.time.LocalTime
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.robolectric.Shadows.shadowOf
 
 class AppsAndHandOffsTest : ActionsTest() {
     // ---- apps ------------------------------------------------------------------------------------------------------
@@ -87,6 +89,23 @@ class AppsAndHandOffsTest : ActionsTest() {
         settings.searchEngine = SearchEngine.STARTPAGE
         done<Outcome.HandedOff>(WebSearch("a b"))
         assertEquals(listOf("https://duckduckgo.com/?q=tacos%20%26%20m%C3%A1s", "https://www.startpage.com/do/search?query=a%20b"), started.map { it.dataString })
+    }
+
+    @Test
+    fun `with several browsers and none chosen, Android asks`() {
+        browser()
+        install("com.other", "Other", accepts(Intent.ACTION_VIEW, scheme = "https", category = Intent.CATEGORY_BROWSABLE))
+        shadowOf(context.packageManager).setShouldShowActivityChooser(true)
+        assertEquals("the app you choose", done<Outcome.HandedOff>(WebSearch("x")).appLabel)
+        assertNull("it goes to nobody in particular", started.single().`package`)
+        lang = Lang.ES
+        assertEquals("la aplicación que elijas", done<Outcome.HandedOff>(WebSearch("x")).appLabel)
+    }
+
+    @Test
+    fun `an app cannot write its label over the sentence`() {
+        install("com.long", "\u202EWhats App\n" + "x".repeat(700))
+        assertEquals("Whats App " + "x".repeat(50), context.appLabel("com.long"))
     }
 
     @Test

@@ -31,7 +31,7 @@ import io.github.sodafmr.cardo.brain.schema.ReadMessages
 import io.github.sodafmr.cardo.brain.schema.Recipient
 import io.github.sodafmr.cardo.brain.schema.ReplyMessage
 import io.github.sodafmr.cardo.brain.schema.SendMessage
-import io.github.sodafmr.cardo.brain.text.Fold
+import java.time.Instant
 
 internal class Messages(private val env: ActionEnv, private val people: People, private val calls: Calls, private val messengers: Messengers, private val sms: SmsSender) {
     suspend fun send(command: SendMessage, chosen: Choice?, confirmed: Boolean): ActionResult {
@@ -42,7 +42,7 @@ internal class Messages(private val env: ActionEnv, private val people: People, 
         if (app == MessagingApp.EMAIL) return email(ComposeEmail((recipient as? Recipient.Contact)?.name, null, body), chosen)
 
         openThread(contact, app)?.let { thread ->
-            if (!confirmed && !env.settings.sendWithoutConfirming) return ActionResult.NeedsConfirmation(command, Outcome.MessageSent(contact?.name, thread.message.app))
+            if (mustAsk(confirmed, known = true)) return ActionResult.NeedsConfirmation(command, Outcome.MessageSent(contact?.name, thread.message.app))
             reply(thread, body)
             return Done(Outcome.MessageSent(contact?.name, thread.message.app))
         }
@@ -57,8 +57,11 @@ internal class Messages(private val env: ActionEnv, private val people: People, 
         }
         if (!sms.works) fail(FailReason.NOT_SUPPORTED)
         env.require(CardoPermission.SMS)
-        val sent = Outcome.MessageSent(contact?.name ?: people.nameOf(digits), MessagingApp.SMS)
-        if (!confirmed && !env.settings.sendWithoutConfirming) return ActionResult.NeedsConfirmation(command, sent)
+        val parts = sms.parts(body)
+        if (parts > MAX_PARTS) fail(FailReason.INVALID_VALUE)
+        val name = contact?.name ?: people.nameOf(digits)
+        val sent = Outcome.MessageSent(name, MessagingApp.SMS, parts = parts)
+        if (mustAsk(confirmed, known = name != null)) return ActionResult.NeedsConfirmation(command, sent)
         if (!sms.send(digits, body)) fail(FailReason.ERROR)
         return Done(sent)
     }
@@ -75,20 +78,34 @@ internal class Messages(private val env: ActionEnv, private val people: People, 
         return Done(Outcome.MessagesRead(wanted.map { it.message }))
     }
 
-    fun reply(command: ReplyMessage, confirmed: Boolean): ActionResult {
+    fun reply(command: ReplyMessage, chosen: Choice?, confirmed: Boolean): ActionResult {
         env.require(CardoPermission.NOTIFICATION_ACCESS)
         val now = env.clock.instant()
-        val target = MessageStore.find(now) { it.reply != null && (command.target == null || it.message.key == command.target) } ?: fail(FailReason.NOTHING_TO_REPLY)
         val body = command.body?.ifBlank { null } ?: stop(ActionResult.NeedsSlot("message_body"))
+        val wanted = command.target ?: chosen?.id
+        val target = if (wanted != null) MessageStore.find(now) { it.reply != null && it.message.key == wanted } else onlyChat(now)
+        if (target == null) fail(FailReason.NOTHING_TO_REPLY)
         // To a group, the answer goes to everybody in it, so its name is the one to read back.
-        val sent = Outcome.MessageSent(target.group ?: target.message.sender.shown, target.message.app)
-        if (!confirmed && !env.settings.sendWithoutConfirming) {
+        val sent = Outcome.MessageSent(target.addressee, target.message.app, target.message.appLabel.takeIf { target.message.app == MessagingApp.ANY })
+        if (mustAsk(confirmed, known = wanted != null && target.group == null && target.message.matched)) {
             // The message is fixed now: one that arrives before the "yes" must not take the answer.
             return ActionResult.NeedsConfirmation(command.copy(target = target.message.key), sent)
         }
         reply(target, body)
         return Done(sent)
     }
+
+    /** For an answer to nothing that was read out. With several chats waiting, it asks which one. */
+    private fun onlyChat(now: Instant): StoredMessage? {
+        val chats = MessageStore.chats(now) { it.reply != null }
+        if (chats.size > 1) stop(ActionResult.NeedsChoice("contact", chats.take(People.MAX_CHOICES).map { Choice(it.message.key, it.addressee, it.message.appLabel) }))
+        return chats.singleOrNull()
+    }
+
+    private val StoredMessage.addressee get() = group ?: message.sender.shown
+
+    /** The user can switch the question off, for people in the address book and while the phone is unlocked. */
+    private fun mustAsk(confirmed: Boolean, known: Boolean) = !confirmed && !(env.settings.sendWithoutConfirming && known && !env.isLocked())
 
     fun email(command: ComposeEmail, chosen: Choice?): ActionResult {
         val address = command.recipient?.let { who -> if ('@' in who) who else people.email(people.find(who, chosen) { it.emails.isNotEmpty() }, chosen)?.address }
@@ -98,17 +115,11 @@ internal class Messages(private val env: ActionEnv, private val people: People, 
         return Done(Outcome.HandedOff(env.open(draft) ?: fail(FailReason.NO_HANDLER_APP, "email"), command.subject))
     }
 
-    /**
-     * A chat with [contact] alone that can be answered from its notification. Being called the same is not enough,
-     * because in most apps people choose the name they show; the number has to match. WhatsApp is the exception, as it
-     * shows the name of the address book or, for a stranger, the number.
-     */
+    /** A chat with [contact] alone that can be answered from its notification. */
     private fun openThread(contact: Contact?, app: MessagingApp): StoredMessage? {
         if (contact == null || app == MessagingApp.SMS || !env.permissions.has(CardoPermission.NOTIFICATION_ACCESS)) return null
         return MessageStore.find(env.clock.instant()) { stored ->
-            stored.reply != null && stored.group == null && stored.isFrom(app) && stored.message.app != MessagingApp.ANY &&
-                (stored.number?.let { number -> contact.phones.any { people.sameNumber(it.digits, number) } }
-                    ?: (stored.message.app == MessagingApp.WHATSAPP && Fold.key(stored.message.sender.shown) == Fold.key(contact.name)))
+            stored.reply != null && stored.group == null && stored.isFrom(app) && stored.message.app != MessagingApp.ANY && stored.sender.isContact(contact, env.country)
         }
     }
 
@@ -126,5 +137,10 @@ internal class Messages(private val env: ActionEnv, private val people: People, 
             fail(FailReason.NOTHING_TO_REPLY) // The app took the notification away.
         }
         MessageStore.markRead(listOf(target.message.key))
+    }
+
+    private companion object {
+        /** A longer one is an email, and each part is paid for. */
+        const val MAX_PARTS = 3
     }
 }

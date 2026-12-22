@@ -2,11 +2,12 @@ package io.github.sodafmr.cardo.actions.clock
 
 import android.content.Context
 import io.github.sodafmr.cardo.actions.ActionEnv
-import io.github.sodafmr.cardo.actions.Words
 import io.github.sodafmr.cardo.actions.fail
 import io.github.sodafmr.cardo.actions.stop
 import io.github.sodafmr.cardo.actions.store.CardoDatabase
 import io.github.sodafmr.cardo.actions.store.Label
+import io.github.sodafmr.cardo.brain.match.Words
+import io.github.sodafmr.cardo.brain.match.Targets
 import io.github.sodafmr.cardo.brain.schema.ActionResult
 import io.github.sodafmr.cardo.brain.schema.ActionResult.Done
 import io.github.sodafmr.cardo.brain.schema.CancelReminder
@@ -48,20 +49,17 @@ class Reminders internal constructor(private val env: ActionEnv, private val cor
         return Done(Outcome.RemindersListed(command.list?.let { inList(it, items) } ?: items))
     }
 
-    internal suspend fun cancel(command: CancelReminder, chosen: Choice?): ActionResult {
-        val all = items()
-        val byId = chosen?.id?.toLongOrNull()?.let { id -> all.filter { it.first.id == id } }
-        val time = command.time
-        val rest = (command.list?.let { list -> inList(list, all.map { it.second }).map { item -> all.first { it.first.id == item.id } } } ?: all)
-            .filter { (_, item) -> command.date == null || item.isIn(DateRange(command.date!!, command.date!!)) }
-            .let { left -> command.query?.let { query -> Words.find(query, left) { it.second.task } } ?: left }
-            .let { left -> if (time == null) left else left.filter { it.second.at?.toLocalTime() == time }.ifEmpty { left.filter { it.second.at != null && it.second.at?.toLocalTime() == time.otherHalf() } } }
-        val matches = byId ?: rest
-        if (matches.isEmpty()) fail(FailReason.NOT_FOUND)
-        if (matches.size > 1) stop(ActionResult.NeedsChoice("task", matches.take(Alarms.MAX_CHOICES).map { (entry, item) -> Choice("${entry.id}", item.task, item.at?.toLocalTime()?.toString()) }))
-        val (entry, item) = matches.single()
-        if (command.done) complete(core, entry.id) else core.remove(entry.id)
-        return Done(Outcome.ReminderCancelled(item.task, command.done))
+    internal suspend fun cancel(command: CancelReminder, chosen: Choice?, confirmed: Boolean): ActionResult {
+        val all = items().map { it.second }
+        val target = Targets.reminders(command, all)
+        val found = chosen?.id?.toLongOrNull()?.let { id -> all.filter { it.id == id } } ?: target.found
+        if (found.isEmpty()) fail(FailReason.NOT_FOUND)
+        if (chosen == null && !confirmed && !target.sure) {
+            if (found.size > 1 && !command.all) stop(ActionResult.NeedsChoice("task", found.take(Alarms.MAX_CHOICES).map { Choice("${it.id}", it.task, it.at?.toLocalTime()?.toString()) }))
+            stop(ActionResult.NeedsConfirmation(command, Outcome.RemindersListed(found), found.singleOrNull()?.let { Choice("${it.id}", it.task, null) }))
+        }
+        if (command.done) complete(core, found.map { it.id }) else core.remove(found.map { it.id })
+        return Done(Outcome.ReminderCancelled(found.first().task, command.done, found.size))
     }
 
     /** For the reminders screen: every open one, the next first and the ones without a time last. Only after the first unlock. */
@@ -71,9 +69,9 @@ class Reminders internal constructor(private val env: ActionEnv, private val cor
             sorted(entries.filter { it.kind == Kind.REMINDER }.mapNotNull { entry -> words[entry.id]?.let { entry to item(entry, it) } }).map { it.second }
         }
 
-    suspend fun complete(id: Long) = complete(core, id)
+    suspend fun complete(id: Long) = complete(core, listOf(id))
 
-    suspend fun delete(id: Long) = core.remove(id)
+    suspend fun delete(id: Long) = core.remove(listOf(id))
 
     private suspend fun items(): List<Pair<Entry, ReminderItem>> {
         val words = CardoDatabase.get(env.context).labels().all().associateBy { it.id }
@@ -94,14 +92,16 @@ class Reminders internal constructor(private val env: ActionEnv, private val cor
 
     internal companion object {
         /** One that repeats goes on to its next day; any other is finished. Also from the button of its notification. */
-        suspend fun complete(core: ClockCore, id: Long) {
-            val entry = core[id] ?: return
-            val wall = entry.wall
+        suspend fun complete(core: ClockCore, ids: List<Long>) {
             val now = core.local(core.now().epoch)
-            // The one that was due has already moved on by itself. Done before its time, today's is skipped.
-            val early = wall != null && wall.toLocalDate() == now.toLocalDate() && wall > now
-            val next = entry.nextRepeat(if (early) wall!! else now)
-            if (next == null) core.remove(id) else core.done(id, next)
+            core.done(
+                ids.mapNotNull { core[it] }.associate { entry ->
+                    val wall = entry.wall
+                    // The one that was due has already moved on by itself. Done before its time, today's is skipped.
+                    val early = wall != null && wall.toLocalDate() == now.toLocalDate() && wall > now
+                    entry.id to entry.nextRepeat(if (early) wall else now)
+                },
+            )
         }
     }
 }

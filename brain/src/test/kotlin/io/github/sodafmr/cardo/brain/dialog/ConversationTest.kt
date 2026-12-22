@@ -188,6 +188,21 @@ class ConversationTest {
     }
 
     @Test
+    fun `undo puts back what was just deleted`() {
+        val deleted = listOf(
+            "delete my 7 am alarm" to Outcome.AlarmChanged(AlarmAction.DELETE, listOf(alarmSet(LocalTime.of(7, 0), tomorrow, oneOff, null).alarm)),
+            "cancel the timer" to Outcome.TimerChanged(TimerAction.CANCEL, listOf(timerSet(Duration.ofMinutes(5), null).timer)),
+            "delete the reminder to buy milk" to Outcome.ReminderCancelled("buy milk", done = false),
+        )
+        for ((request, outcome) in deleted) {
+            val (d, reply) = answered(request, outcome)
+            assertTrue(reply.canUndo, request)
+            assertEquals(Turn.Run(Restore, confirmed = true), d.onUtterance("undo that"), request)
+            assertEquals("It's back.", d.onResult(ActionResult.Done(Outcome.Restored)).speech())
+        }
+    }
+
+    @Test
     fun `closing words never undo`() {
         for (words in listOf("never mind", "that's all", "nothing", "no thanks")) {
             assertEquals(Turn.Close, answered("set a timer for 5 minutes", timerSet(Duration.ofMinutes(5), null)).first.onUtterance(words), words)

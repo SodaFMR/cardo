@@ -5,6 +5,7 @@ import android.net.Uri
 import io.github.sodafmr.cardo.actions.ActionEnv
 import io.github.sodafmr.cardo.actions.appFor
 import io.github.sodafmr.cardo.actions.appLabel
+import io.github.sodafmr.cardo.actions.appToChoose
 import io.github.sodafmr.cardo.actions.fail
 import io.github.sodafmr.cardo.actions.open
 import io.github.sodafmr.cardo.actions.stop
@@ -26,7 +27,7 @@ internal class Web(private val env: ActionEnv) {
 
     /** What [search] would do, without doing it. */
     fun plan(query: String, reason: HandoffReason?): Outcome.HandedOff =
-        Outcome.HandedOff(env.context.appFor(page(query))?.let(env.context::appLabel) ?: fail(FailReason.NO_HANDLER_APP, "browser"), query, reason)
+        Outcome.HandedOff(env.context.appFor(page(query))?.let(env.context::appLabel) ?: env.appToChoose(page(query)) ?: fail(FailReason.NO_HANDLER_APP, "browser"), query, reason)
 
     /** Android has no way to say into which language, so the user picks it in the app that opens. */
     fun translate(command: Translate): ActionResult {

@@ -29,6 +29,7 @@ class IntentCatalogTest {
         CreateReminder(null, null, Recurrence(emptySet())),
         ListReminders(null),
         CancelReminder(null),
+        Restore,
         CreateNote(null),
         ShowNotes(),
         CreateEvent(null, null, null, false, null),
@@ -81,7 +82,8 @@ class IntentCatalogTest {
 
     @Test
     fun `every id is the intent of exactly one Command subclass`() {
-        assertEquals(IntentCatalog.ids, samples.map { it.intent })
+        // Nobody asks for Restore: it is what "undo" becomes after something was deleted.
+        assertEquals(IntentCatalog.ids, samples.filter { it != Restore }.map { it.intent })
     }
 
     @Test

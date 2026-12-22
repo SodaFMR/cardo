@@ -2,9 +2,9 @@ package io.github.sodafmr.cardo.actions.clock
 
 import android.text.format.DateUtils
 import io.github.sodafmr.cardo.actions.ActionEnv
-import io.github.sodafmr.cardo.actions.Words
 import io.github.sodafmr.cardo.actions.fail
 import io.github.sodafmr.cardo.actions.stop
+import io.github.sodafmr.cardo.brain.match.Targets
 import io.github.sodafmr.cardo.brain.schema.ActionResult
 import io.github.sodafmr.cardo.brain.schema.ActionResult.Done
 import io.github.sodafmr.cardo.brain.schema.CardoPermission
@@ -29,36 +29,44 @@ internal class Timers(private val env: ActionEnv, private val core: ClockCore) {
     }
 
     suspend fun show(command: ShowTimers): ActionResult =
-        Done(Outcome.TimersListed(matching(command.label, command.duration).map { it.second }.sortedBy { it.remaining }))
+        Done(Outcome.TimersListed(Targets.timers(ControlTimer(TimerAction.PAUSE, command.label, command.duration, all = true), items().map { it.second }).found.sortedBy { it.remaining }))
 
-    suspend fun control(command: ControlTimer, chosen: Choice?): ActionResult {
+    suspend fun control(command: ControlTimer, chosen: Choice?, confirmed: Boolean): ActionResult {
         val amount = command.duration
-        val changesTime = command.action == TimerAction.ADD || command.action == TimerAction.SET
-        if (changesTime && amount == null) stop(ActionResult.NeedsSlot("duration"))
-        val fitting = matching(command.label, amount.takeIf { !changesTime }).let { all ->
+        if ((command.action == TimerAction.ADD || command.action == TimerAction.SET) && amount == null) stop(ActionResult.NeedsSlot("duration"))
+        val items = items()
+        val able = items.filter { (entry, _) ->
             when (command.action) {
-                TimerAction.PAUSE -> all.filter { it.first.left == null && it.first.id !in core.ringing.value }
-                TimerAction.RESUME -> all.filter { it.first.left != null }
-                else -> all
+                TimerAction.PAUSE -> entry.left == null && entry.id !in core.ringing.value
+                TimerAction.RESUME -> entry.left != null
+                else -> true
             }
         }
-        val matches = chosen?.id?.toLongOrNull()?.let { id -> fitting.filter { it.first.id == id } } ?: fitting
-        val ringing = matches.filter { it.first.id in core.ringing.value }
-        val targets = when {
-            matches.isEmpty() -> fail(FailReason.NOT_FOUND)
-            command.all || matches.size == 1 -> matches
-            ringing.size == 1 -> ringing
-            else -> stop(ActionResult.NeedsChoice("label", matches.take(Alarms.MAX_CHOICES).map { (entry, item) -> Choice("${entry.id}", item.label ?: clock(item.total), clock(item.remaining)) }))
-        }
-        val result = targets.mapNotNull { (entry, item) ->
-            val after = when (command.action) {
-                TimerAction.CANCEL -> return@mapNotNull item.also { core.remove(entry.id) }
-                TimerAction.PAUSE -> pause(core, entry.id)
-                TimerAction.RESUME -> resume(core, entry.id)
-                TimerAction.ADD -> lasting(entry, (item.remaining + amount!!).toMillis())
-                TimerAction.SET -> lasting(entry, amount!!.toMillis())
+        val target = Targets.timers(command, able.map { it.second })
+        var found = chosen?.id?.toLongOrNull()?.let { id -> able.map { it.second }.filter { it.id == id } } ?: target.found
+        if (found.isEmpty()) fail(FailReason.NOT_FOUND)
+        if (chosen == null && !confirmed && !target.sure) {
+            val ringing = found.filter { it.id in core.ringing.value }
+            when {
+                // The one that is sounding has nothing left to lose.
+                !command.all && ringing.size == 1 && command.label == null -> found = ringing
+                found.size > 1 && !command.all -> stop(ActionResult.NeedsChoice("label", found.take(Alarms.MAX_CHOICES).map { Choice("${it.id}", it.label ?: clock(it.total), clock(it.remaining)) }))
+                found.size == 1 || (command.action != TimerAction.PAUSE && command.action != TimerAction.RESUME) ->
+                    stop(ActionResult.NeedsConfirmation(command, Outcome.TimerChanged(command.action, found), found.singleOrNull()?.let { Choice("${it.id}", it.label.orEmpty(), null) }))
             }
-            after?.let { item(it, item.label) }
+        }
+        if (command.action == TimerAction.CANCEL) {
+            core.remove(found.map { it.id })
+            return Done(Outcome.TimerChanged(command.action, found))
+        }
+        val entries = items.associate { it.second.id to it.first }
+        val result = found.mapNotNull { timer ->
+            when (command.action) {
+                TimerAction.PAUSE -> pause(core, timer.id)
+                TimerAction.RESUME -> resume(core, timer.id)
+                TimerAction.ADD -> lasting(entries.getValue(timer.id), (timer.remaining + amount!!).toMillis())
+                else -> lasting(entries.getValue(timer.id), amount!!.toMillis())
+            }?.let { item(it, timer.label) }
         }
         return Done(Outcome.TimerChanged(command.action, result))
     }
@@ -70,10 +78,7 @@ internal class Timers(private val env: ActionEnv, private val core: ClockCore) {
         return core.change(entry.id) { it.copy(total = maxOf(it.total, left), left = if (it.left != null) left else null, moment = if (it.left != null) null else core.now() + left) }
     }
 
-    private suspend fun matching(label: String?, length: Duration?): List<Pair<Entry, TimerItem>> {
-        val all = core.of(Kind.TIMER).map { it to item(it, core.label(it.id)?.text) }.filter { length == null || it.second.total == length }
-        return label?.let { name -> Words.find(name, all) { it.second.label.orEmpty() } } ?: all
-    }
+    private suspend fun items(): List<Pair<Entry, TimerItem>> = core.of(Kind.TIMER).map { it to item(it, core.label(it.id)?.text) }
 
     private fun item(entry: Entry, label: String?): TimerItem = item(core, entry, label)
 

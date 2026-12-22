@@ -21,4 +21,6 @@
     <string name="channel_running">Temporizadores y cronómetro en marcha</string>
     <string name="channel_missed">Alarmas perdidas</string>
     <string name="listener_name">Cardo te lee los mensajes</string>
+    <!-- In the middle of a sentence: "Your draft is open in ...". -->
+    <string name="app_to_choose">la aplicación que elijas</string>
 </resources>

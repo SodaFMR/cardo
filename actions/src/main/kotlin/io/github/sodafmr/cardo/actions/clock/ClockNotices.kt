@@ -52,8 +52,8 @@ internal class ClockNotices(private val context: Context, private val clock: Clo
                 .setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)
                 .apply {
                     if (entry != null) {
-                        addAction(button(words.getString(R.string.stop), ClockReceiver.STOP, entry.id))
-                        addAction(button(words.getString(if (timer) R.string.one_more_minute else R.string.snooze), ClockReceiver.SNOOZE, entry.id))
+                        addAction(button(words.getString(R.string.stop), ClockReceiver.STOP, entry.id, free = true))
+                        addAction(button(words.getString(if (timer) R.string.one_more_minute else R.string.snooze), ClockReceiver.SNOOZE, entry.id, free = true))
                     }
                 }
         return build(label ?: time).setPublicVersion(build(time).build()).build()
@@ -103,8 +103,9 @@ internal class ClockNotices(private val context: Context, private val clock: Clo
     private fun builder(channel: String, words: Context): Notification.Builder =
         Notification.Builder(words, channel).setSmallIcon(R.drawable.ic_clock).setVisibility(Notification.VISIBILITY_PRIVATE)
 
-    private fun button(text: String, action: String, id: Long): Notification.Action =
-        Notification.Action.Builder(null as Icon?, text, ClockReceiver.button(context, action, id)).build()
+    /** Anybody may silence what is ringing. The other buttons are for whoever can unlock the phone. */
+    private fun button(text: String, action: String, id: Long, free: Boolean = false): Notification.Action =
+        Notification.Action.Builder(null as Icon?, text, ClockReceiver.button(context, action, id)).setAuthenticationRequired(!free).build()
 
     private fun time(words: Context, at: Long): String = DateFormat.getTimeFormat(words).apply { timeZone = java.util.TimeZone.getTimeZone(clock.zone) }.format(Date(at))
 

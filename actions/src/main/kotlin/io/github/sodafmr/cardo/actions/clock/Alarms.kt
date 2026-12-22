@@ -5,10 +5,11 @@ import android.content.Intent
 import android.media.AudioManager
 import android.provider.AlarmClock
 import io.github.sodafmr.cardo.actions.ActionEnv
-import io.github.sodafmr.cardo.actions.Words
 import io.github.sodafmr.cardo.actions.fail
 import io.github.sodafmr.cardo.actions.open
 import io.github.sodafmr.cardo.actions.stop
+import io.github.sodafmr.cardo.brain.match.Targets
+import io.github.sodafmr.cardo.brain.match.otherHalf
 import io.github.sodafmr.cardo.brain.schema.ActionResult
 import io.github.sodafmr.cardo.brain.schema.ActionResult.Done
 import io.github.sodafmr.cardo.brain.schema.AlarmAction
@@ -22,9 +23,6 @@ import io.github.sodafmr.cardo.brain.schema.Recurrence
 import io.github.sodafmr.cardo.brain.schema.SetAlarm
 import java.time.LocalDateTime
 import java.time.LocalTime
-
-/** A time said without the half of the day is read as a morning one; this is the other reading. */
-internal fun LocalTime.otherHalf(): LocalTime? = if (hour < 12) plusHours(12) else null
 
 internal class Alarms(private val env: ActionEnv, private val core: ClockCore) {
     suspend fun set(command: SetAlarm): ActionResult {
@@ -54,68 +52,65 @@ internal class Alarms(private val env: ActionEnv, private val core: ClockCore) {
         return Done(Outcome.NextAlarmIs(listOfNotNull(own, system).minOrNull()?.let(core::local)))
     }
 
-    suspend fun control(command: ControlAlarm, chosen: Choice?): ActionResult =
+    suspend fun control(command: ControlAlarm, chosen: Choice?, confirmed: Boolean): ActionResult =
         when (command.action) {
             AlarmAction.STOP -> changed(command, core.stop(ringing()))
             AlarmAction.SNOOZE -> changed(command, core.snooze(ringing()))
-            else -> edit(command, chosen)
+            else -> edit(command, chosen, confirmed)
         }
 
     private fun ringing(): List<Long> = core.ringing.value.ifEmpty { fail(FailReason.NOT_FOUND) }
 
-    private suspend fun edit(command: ControlAlarm, chosen: Choice?): ActionResult {
+    private suspend fun edit(command: ControlAlarm, chosen: Choice?, confirmed: Boolean): ActionResult {
         val items = items()
-        val byId = chosen?.id?.toLongOrNull()?.let { id -> items.filter { it.first.id == id } }
-        val said = command.time != null || command.date != null || command.label != null
-        val time = command.time
-        val rest = items.filter { (entry, item) -> command.date == null || ringsOn(entry, command) }
-            .let { left -> command.label?.let { label -> Words.find(label, left) { it.second.label.orEmpty() } } ?: left }
-        var shifted = false
-        val matches = byId ?: when {
-            time == null -> rest
-            else -> rest.filter { it.second.time == time }.ifEmpty { rest.filter { it.second.time == time.otherHalf() }.also { shifted = it.isNotEmpty() } }
-        }
-        if (matches.isEmpty()) {
+        val target = Targets.alarms(command, items.map { it.second })
+        val found = chosen?.id?.toLongOrNull()?.let { id -> items.map { it.second }.filter { it.id == id } } ?: target.found
+        if (found.isEmpty()) {
             // It may be in the phone's own clock app, from before Cardo had alarms.
             if (command.action == AlarmAction.OFF || command.action == AlarmAction.DELETE) dismissElsewhere(command)?.let { return it }
             fail(FailReason.NOT_FOUND)
         }
-        val targets = when {
-            command.all || matches.size == 1 -> matches
-            said || byId != null -> stop(ActionResult.NeedsChoice("label", matches.take(MAX_CHOICES).map { (entry, item) -> Choice("${entry.id}", item.label ?: "${item.time}", "${item.time}") }))
-            else -> listOf(which(matches, command.action))
-        }
-        val result = when (command.action) {
-            AlarmAction.DELETE -> targets.map { (entry, item) -> item.also { core.remove(entry.id) } }
-            AlarmAction.OFF -> targets.mapNotNull { (entry, item) -> core.change(entry.id) { it.copy(enabled = false, moment = null) }?.let { item(it, item.label) } }
-            AlarmAction.ON -> {
-                env.require(CardoPermission.EXACT_ALARMS, CardoPermission.NOTIFICATIONS_POST)
-                targets.mapNotNull { (entry, item) -> core.change(entry.id) { it.copy(enabled = true, wall = comingUp(it)) }?.let { item(it, item.label) } }
+        if (command.action == AlarmAction.MOVE && command.newTime == null && command.shift == null) stop(ActionResult.NeedsSlot("new_datetime"))
+        val entries = items.associate { it.second.id to it.first }
+        if (chosen == null && !confirmed && !target.sure) {
+            if (found.size > 1 && !command.all) stop(ActionResult.NeedsChoice("label", found.take(MAX_CHOICES).map { Choice("${it.id}", it.label ?: "${it.time}", "${it.time}") }))
+            // Switching several on loses nothing.
+            if (found.size == 1 || command.action != AlarmAction.ON) {
+                val one = found.singleOrNull()
+                val preview = if (command.action == AlarmAction.MOVE) found.map { item(moved(entries.getValue(it.id), it, command), it.label) } else found
+                // The yes is about the times that were read out, so the half of the day is settled here.
+                val asked = if (one == null) command else command.copy(time = one.time, newTime = command.newTime?.let { preview.single().time })
+                stop(ActionResult.NeedsConfirmation(asked, Outcome.AlarmChanged(command.action, preview), one?.let { Choice("${it.id}", it.label.orEmpty(), null) }))
             }
-            AlarmAction.MOVE -> {
-                val asked = command.newTime ?: stop(ActionResult.NeedsSlot("new_datetime"))
-                val new = if (shifted) asked.otherHalf() ?: asked else asked
-                env.require(CardoPermission.EXACT_ALARMS, CardoPermission.NOTIFICATIONS_POST)
-                targets.mapNotNull { (entry, item) -> core.change(entry.id) { it.copy(enabled = true, moment = null, wall = moved(it, new)) }?.let { item(it, item.label) } }
-            }
-            AlarmAction.STOP, AlarmAction.SNOOZE -> emptyList()
         }
-        return Done(Outcome.AlarmChanged(command.action, result))
+        if (command.action == AlarmAction.DELETE) {
+            core.remove(found.map { it.id })
+            return Done(Outcome.AlarmChanged(command.action, found))
+        }
+        if (command.action != AlarmAction.OFF) env.require(CardoPermission.EXACT_ALARMS, CardoPermission.NOTIFICATIONS_POST)
+        val changed = found.mapNotNull { alarm ->
+            core.change(alarm.id) { entry ->
+                when (command.action) {
+                    AlarmAction.OFF -> entry.copy(enabled = false, moment = null)
+                    AlarmAction.ON -> entry.copy(enabled = true, wall = comingUp(entry))
+                    else -> moved(entry, alarm, command)
+                }
+            }?.let { item(it, alarm.label) }
+        }
+        return Done(Outcome.AlarmChanged(command.action, changed))
     }
-
-    /** With nothing to tell them apart: the next one to ring, or the one switched off last when it has to be switched on. */
-    private fun which(among: List<Pair<Entry, AlarmItem>>, action: AlarmAction): Pair<Entry, AlarmItem> {
-        val useful = among.filter { it.first.enabled != (action == AlarmAction.ON) }.ifEmpty { among }
-        return if (action == AlarmAction.ON) useful.last() else useful.minBy { core.next(it.first) ?: Long.MAX_VALUE }
-    }
-
-    private fun ringsOn(entry: Entry, command: ControlAlarm) = if (entry.days.isEmpty()) entry.wall?.toLocalDate() == command.date else command.date!!.dayOfWeek in entry.days
 
     private fun comingUp(entry: Entry): LocalDateTime? = entry.wall?.let { wall -> if (entry.days.isEmpty() && wall > env.now) wall else next(wall.toLocalTime(), entry.days) }
 
-    private fun moved(entry: Entry, time: LocalTime): LocalDateTime {
-        val sameDay = entry.wall?.toLocalDate()?.atTime(time)
-        return if (entry.days.isEmpty() && sameDay != null && sameDay > env.now) sameDay else next(time, entry.days)
+    /** [entry] at its new time, on the same day when that is still to come. */
+    private fun moved(entry: Entry, alarm: AlarmItem, command: ControlAlarm): Entry {
+        val shift = command.shift
+        val wanted = when {
+            shift != null -> (entry.wall ?: LocalDateTime.of(env.today, alarm.time)).plus(shift)
+            // "My 7 o'clock alarm to 8" is about the evening when the alarm is the one at 19:00.
+            else -> command.newTime!!.let { new -> if (!command.about && command.time?.otherHalf() == alarm.time) new.otherHalf() ?: new else new }.let { (entry.wall?.toLocalDate() ?: env.today).atTime(it) }
+        }
+        return entry.copy(enabled = true, moment = null, wall = if (entry.days.isEmpty() && wanted > env.now) wanted else next(wanted.toLocalTime(), entry.days))
     }
 
     /** The first time [time] comes up, on one of [days] when there are any. */

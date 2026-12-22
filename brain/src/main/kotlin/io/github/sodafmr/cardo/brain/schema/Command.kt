@@ -15,7 +15,8 @@ data class CallContact(val contact: String?, val label: NumberLabel?, val speake
 
 data class CallNumber(val digits: String?, val speaker: Boolean) : Command { override val intent = "call.number" }
 
-data class CallLast(val kind: CallLastKind) : Command { override val intent = "call.last" }
+/** [digits] is the number the user was asked about, so that a call that comes in before the yes does not change it. */
+data class CallLast(val kind: CallLastKind, val digits: String? = null) : Command { override val intent = "call.last" }
 
 /** [contact] keeps only that person's calls ("did Ana call me?"). */
 data class CallHistory(val missedOnly: Boolean, val contact: String? = null) : Command { override val intent = "call.history" }
@@ -26,7 +27,7 @@ data class SendMessage(val recipient: Recipient?, val body: String?, val app: Me
 
 data class ReadMessages(val contact: String?, val app: MessagingApp) : Command { override val intent = "message.read" }
 
-/** [target] is the [IncomingMessage.key] to reply to; null = latest replyable. */
+/** [target] is the [IncomingMessage.key] to reply to; null = none was read out, so the executor asks which. */
 data class ReplyMessage(val body: String?, val target: String? = null) : Command { override val intent = "message.reply" }
 
 data class ComposeEmail(val recipient: String?, val subject: String?, val body: String?) : Command { override val intent = "email.compose" }
@@ -38,18 +39,29 @@ data object ShowAlarms : Command { override val intent = "alarm.show" }
 data object NextAlarm : Command { override val intent = "alarm.next" }
 
 /**
- * [time], [date] and [label] identify the alarm (all null = the ringing one, the only one or the next one); [newTime] is
- * for MOVE. A time said without "am" or "in the evening" is read as a morning one: when no alarm matches it, try twelve
- * hours later, and move [newTime] by the same.
+ * [time], [date] and [label] identify the alarm (all null = the ringing one or the only one); [newTime] is for MOVE, or
+ * [shift] when only the difference was said ("half an hour later"; negative is earlier). A time said without "am" or "in
+ * the evening" is read as a morning one: when no alarm matches it, try twelve hours later, and move [newTime] by the
+ * same. With [until] any day from [date] to that one counts; with [about] only the part of the day of [time] was said.
  */
-data class ControlAlarm(val action: AlarmAction, val time: LocalTime?, val date: LocalDate?, val label: String?, val newTime: LocalTime?, val all: Boolean) : Command { override val intent = "alarm.control" }
+data class ControlAlarm(
+    val action: AlarmAction,
+    val time: LocalTime?,
+    val date: LocalDate?,
+    val label: String?,
+    val newTime: LocalTime?,
+    val all: Boolean,
+    val until: LocalDate? = null,
+    val about: Boolean = false,
+    val shift: Duration? = null,
+) : Command { override val intent = "alarm.control" }
 
 data class SetTimer(val duration: Duration?, val label: String?) : Command { override val intent = "timer.set" }
 
 /** [label] or [duration] (the length it was set for) narrow it to one timer. */
 data class ShowTimers(val label: String? = null, val duration: Duration? = null) : Command { override val intent = "timer.show" }
 
-/** [duration] is the amount for ADD and SET; otherwise it identifies the timer by the length it was set for. */
+/** [duration] is the amount for ADD (negative takes time off) and SET; otherwise it identifies the timer by the length it was set for. */
 data class ControlTimer(val action: TimerAction, val label: String?, val duration: Duration?, val all: Boolean) : Command { override val intent = "timer.control" }
 
 data object StartStopwatch : Command { override val intent = "stopwatch.start" }
@@ -61,8 +73,20 @@ data class CreateReminder(val task: String?, val at: LocalDateTime?, val repeat:
 
 data class ListReminders(val range: DateRange?, val list: String? = null) : Command { override val intent = "reminder.list" }
 
-/** [done] = mark as completed instead of deleting. */
-data class CancelReminder(val query: String?, val date: LocalDate? = null, val time: LocalTime? = null, val list: String? = null, val done: Boolean = false) : Command { override val intent = "reminder.cancel" }
+/** [done] = mark as completed instead of deleting. [until] and [about] are as in [ControlAlarm]. */
+data class CancelReminder(
+    val query: String?,
+    val date: LocalDate? = null,
+    val time: LocalTime? = null,
+    val list: String? = null,
+    val done: Boolean = false,
+    val all: Boolean = false,
+    val until: LocalDate? = null,
+    val about: Boolean = false,
+) : Command { override val intent = "reminder.cancel" }
+
+/** Puts back what the last command deleted. It has no words of its own: "undo that" only means this after a deletion. */
+data object Restore : Command { override val intent = "cardo.cancel" }
 
 data class CreateNote(val text: String?) : Command { override val intent = "note.create" }
 
@@ -77,7 +101,7 @@ data class QueryCalendar(val range: DateRange?, val nextOnly: Boolean, val title
  * [title], [date] and [time] identify the event; [newDate] and [newTime] are for MOVE. [title] is as spoken, so match it by
  * its words and not whole. A [time] said without the half of the day is a guess: when nothing matches, try the other.
  */
-data class ControlEvent(val action: EventAction, val title: String?, val date: LocalDate?, val time: LocalTime?, val newDate: LocalDate?, val newTime: LocalTime?) : Command { override val intent = "calendar.control" }
+data class ControlEvent(val action: EventAction, val title: String?, val date: LocalDate?, val time: LocalTime?, val newDate: LocalDate?, val newTime: LocalTime?, val shift: Duration? = null) : Command { override val intent = "calendar.control" }
 
 /** [field] null = the whole contact. */
 data class ShowContact(val contact: String?, val field: ContactField?) : Command { override val intent = "contact.query" }

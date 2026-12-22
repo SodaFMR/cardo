@@ -100,14 +100,14 @@ class ModelUnderstandingTest {
         val model = model { _, _ ->
             output(
                 mapOf("message.send" to 5f),
-                slotTags = mapOf(1 to "B-message_body", 2 to "B-message_body", 4 to "I-contact", 5 to "I-label"),
+                slotTags = mapOf(1 to "B-app_name", 2 to "B-app_name", 4 to "I-contact", 5 to "I-label"),
             )
         }
         val r = understanding(model).interpret("hola llama a mamá", Lang.ES)
         assertEquals(
             listOf(
-                SlotSpan("message_body", "hola", 0, 4),
-                SlotSpan("message_body", "llama", 5, 10),
+                SlotSpan("app_name", "hola", 0, 4),
+                SlotSpan("app_name", "llama", 5, 10),
                 SlotSpan("contact", "ma", 13, 15),
                 SlotSpan("label", "má", 15, 17),
             ),

@@ -116,6 +116,7 @@ abstract class ActionsTest {
         CardoDatabase.close()
         ClockCore.replace(null)
         MessageStore.clear()
+        MessageStore.allowed = { emptySet() }
     }
 
     /** The main thread goes on with its work meanwhile, as on a phone: broadcasts arrive in it. */
@@ -133,6 +134,12 @@ abstract class ActionsTest {
         val result = run(command, chosen, confirmed)
         val outcome = (result as? ActionResult.Done)?.outcome ?: throw AssertionError("$command gave $result")
         return outcome as? T ?: throw AssertionError("$command gave $outcome")
+    }
+
+    /** Checks that [command] asks first, and says yes to what it asked about. */
+    protected inline fun <reified T : Outcome> agreed(command: Command): T {
+        val question = run(command) as? ActionResult.NeedsConfirmation ?: throw AssertionError("$command did not ask")
+        return done(question.command, question.chosen, confirmed = true)
     }
 
     protected fun assertFails(reason: FailReason, command: Command) = assertEquals(reason, (run(command) as? ActionResult.Failed ?: throw AssertionError("$command gave ${run(command)}")).reason)

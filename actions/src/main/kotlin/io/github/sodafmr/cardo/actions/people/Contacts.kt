@@ -1,6 +1,7 @@
 package io.github.sodafmr.cardo.actions.people
 
 import android.content.ContentResolver
+import android.content.Context
 import android.database.ContentObserver
 import android.provider.ContactsContract
 import android.provider.ContactsContract.CommonDataKinds.Email
@@ -12,6 +13,7 @@ import android.provider.ContactsContract.CommonDataKinds.StructuredPostal
 import android.provider.ContactsContract.Data
 import android.telephony.PhoneNumberUtils
 import io.github.sodafmr.cardo.actions.rows
+import io.github.sodafmr.cardo.actions.shownName
 import io.github.sodafmr.cardo.actions.text
 import io.github.sodafmr.cardo.brain.match.Relation
 import io.github.sodafmr.cardo.brain.schema.NumberLabel
@@ -42,7 +44,7 @@ fun interface ContactSource {
 }
 
 /** The phone's address book, read once and again after it changes. */
-class AndroidContacts(private val resolver: ContentResolver) : ContactSource {
+class AndroidContacts internal constructor(private val resolver: ContentResolver) : ContactSource {
     @Volatile private var cached: AddressBook? = null
     private var watching = false
 
@@ -89,7 +91,7 @@ class AndroidContacts(private val resolver: ContentResolver) : ContactSource {
         fun of(kind: String) = rows.filter { it.kind == kind && it.value != null }
         return Contact(
             id = id,
-            name = rows.firstNotNullOfOrNull { it.name }.orEmpty(),
+            name = shownName(rows.firstNotNullOfOrNull { it.name }.orEmpty()),
             nicknames = of(Nickname.CONTENT_ITEM_TYPE).map { it.value!! },
             phones = of(Phone.CONTENT_ITEM_TYPE).map { PhoneEntry(it.id, dialable(it.value!!), label(it.type), it.primary) }.filter { it.digits.any(Char::isDigit) },
             emails = of(Email.CONTENT_ITEM_TYPE).map { EmailEntry(it.id, it.value!!, it.primary) },
@@ -106,10 +108,15 @@ class AndroidContacts(private val resolver: ContentResolver) : ContactSource {
             else -> NumberLabel.OTHER
         }
 
-    private companion object {
-        val KINDS = listOf(StructuredName.CONTENT_ITEM_TYPE, Nickname.CONTENT_ITEM_TYPE, Phone.CONTENT_ITEM_TYPE, Email.CONTENT_ITEM_TYPE, StructuredPostal.CONTENT_ITEM_TYPE, Event.CONTENT_ITEM_TYPE)
-        val OWN_KINDS = listOf(RelationRow.CONTENT_ITEM_TYPE, StructuredPostal.CONTENT_ITEM_TYPE)
-        val RELATIONS = mapOf(
+    companion object {
+        @Volatile private var one: AndroidContacts? = null
+
+        /** One for the whole app, so that the address book is read and kept once. */
+        fun get(context: Context): AndroidContacts = one ?: synchronized(this) { one ?: AndroidContacts(context.applicationContext.contentResolver).also { one = it } }
+
+        private val KINDS = listOf(StructuredName.CONTENT_ITEM_TYPE, Nickname.CONTENT_ITEM_TYPE, Phone.CONTENT_ITEM_TYPE, Email.CONTENT_ITEM_TYPE, StructuredPostal.CONTENT_ITEM_TYPE, Event.CONTENT_ITEM_TYPE)
+        private val OWN_KINDS = listOf(RelationRow.CONTENT_ITEM_TYPE, StructuredPostal.CONTENT_ITEM_TYPE)
+        private val RELATIONS = mapOf(
             RelationRow.TYPE_MOTHER to Relation.MOTHER,
             RelationRow.TYPE_FATHER to Relation.FATHER,
             RelationRow.TYPE_PARTNER to Relation.PARTNER,

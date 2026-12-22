@@ -62,15 +62,15 @@ class ClockDesk internal constructor(private val env: ActionEnv, private val cor
             }
         }
 
-    suspend fun switchAlarm(id: Long, on: Boolean): CardoPermission? = attempt { alarms.control(ControlAlarm(if (on) AlarmAction.ON else AlarmAction.OFF, null, null, null, null, false), one(id)) }
+    suspend fun switchAlarm(id: Long, on: Boolean): CardoPermission? = attempt { alarms.control(ControlAlarm(if (on) AlarmAction.ON else AlarmAction.OFF, null, null, null, null, false), one(id), confirmed = true) }
 
-    suspend fun deleteAlarm(id: Long): CardoPermission? = attempt { alarms.control(ControlAlarm(AlarmAction.DELETE, null, null, null, null, false), one(id)) }
+    suspend fun deleteAlarm(id: Long): CardoPermission? = attempt { alarms.control(ControlAlarm(AlarmAction.DELETE, null, null, null, null, false), one(id), confirmed = true) }
 
     suspend fun startTimer(length: Duration, label: String?): CardoPermission? = attempt { timers.set(SetTimer(length, clean(label))) }
 
     /** Pauses, resumes or cancels a timer, or with [TimerAction.ADD] gives it one more minute. */
     suspend fun changeTimer(id: Long, action: TimerAction): CardoPermission? =
-        attempt { timers.control(ControlTimer(action, null, ClockCore.ONE_MORE.takeIf { action == TimerAction.ADD }, false), one(id)) }
+        attempt { timers.control(ControlTimer(action, null, ClockCore.ONE_MORE.takeIf { action == TimerAction.ADD }, false), one(id), confirmed = true) }
 
     private fun one(id: Long) = Choice("$id", "", null)
 

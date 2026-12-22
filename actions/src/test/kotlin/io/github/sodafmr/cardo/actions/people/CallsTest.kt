@@ -27,6 +27,8 @@ import io.github.sodafmr.cardo.brain.schema.Outcome
 import io.github.sodafmr.cardo.brain.schema.ShowContact
 import java.time.Duration
 import org.junit.Assert.assertEquals
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -147,8 +149,57 @@ class CallsTest : ActionsTest() {
 
         assertEquals(listOf("", "+34600111222"), done<Outcome.CallHistoryListed>(CallHistory(missedOnly = true)).entries.map { it.digits })
         assertEquals(listOf("+34600111222"), done<Outcome.CallHistoryListed>(CallHistory(missedOnly = false, contact = "Ana")).entries.map { it.digits })
-        assertEquals("+34600111222", done<Outcome.CallStarted>(CallLast(CallLastKind.CALL_BACK)).digits)
-        assertEquals("956000111", done<Outcome.CallStarted>(CallLast(CallLastKind.REDIAL)).digits)
+        assertEquals("+34600111222", agreed<Outcome.CallStarted>(CallLast(CallLastKind.CALL_BACK)).digits)
+        assertEquals("956000111", agreed<Outcome.CallStarted>(CallLast(CallLastKind.REDIAL)).digits)
+    }
+
+    @Test
+    fun `calling back asks about the number, and the yes is for that one`() {
+        CallLogProvider.rows.clear()
+        Robolectric.buildContentProvider(CallLogProvider::class.java).create(CallLog.AUTHORITY)
+        fun missed(number: String, name: String?) = CallLogProvider.rows.add(0, arrayOf(number, name, CallLog.Calls.MISSED_TYPE, clock.millis(), CallLog.Calls.PRESENTATION_ALLOWED))
+        // The name kept with the call is not one of the user's contacts.
+        missed("+34806123123", "Mum\u202E" + "x".repeat(700))
+        val question = run(CallLast(CallLastKind.CALL_BACK)) as ActionResult.NeedsConfirmation
+        assertEquals(Outcome.CallStarted(null, "+34806123123", null, premium = true), question.preview)
+        assertEquals(emptyList<String>(), placed)
+        missed("600111222", null)
+        assertEquals("+34806123123", done<Outcome.CallStarted>(question.command, confirmed = true).digits)
+        assertEquals(listOf("+34806123123"), placed)
+        val listed = done<Outcome.CallHistoryListed>(CallHistory(missedOnly = true)).entries.last().name!!
+        assertEquals("Mum" + "x".repeat(57), listed)
+    }
+
+    @Test
+    fun `premium numbers are told apart by country`() {
+        for (number in listOf("806123123", "+34905123123", "0034807123123", "11888", "704123123", "+4490912345")) assertTrue(number, isPremium(number, "ES"))
+        for (number in listOf("600111222", "956000111", "+34600111222", "112", "900100100")) assertFalse(number, isPremium(number, "ES"))
+        assertTrue(isPremium("09098790000", "GB"))
+        assertFalse(isPremium("0912345678", "ES"))
+    }
+
+    @Test
+    fun `a contact with a premium number is asked about, and not called from a locked phone`() {
+        book = AddressBook(listOf(Contact(9, "Tarot", phones = listOf(PhoneEntry(91, "806123123", NumberLabel.OTHER, false)))))
+        val command = CallContact("Tarot", null, false)
+        assertEquals(Outcome.CallStarted("Tarot", "806123123", null, premium = true), (run(command) as ActionResult.NeedsConfirmation).preview)
+        locked = true
+        assertEquals(ActionResult.NeedsUnlock(command), run(command, confirmed = true))
+        assertEquals(emptyList<String>(), placed)
+    }
+
+    @Test
+    fun `whose number it is`() = runBlocking {
+        assertEquals(Callee.EMERGENCY, actions.callee("112"))
+        for (number in listOf("600111222", "+34 600 111 222")) assertEquals(number, Callee.CONTACT, actions.callee(number))
+        for (number in listOf("612345678", "806123123", "*21*600111222#", "")) assertEquals(number, Callee.OTHER, actions.callee(number))
+    }
+
+    @Test
+    fun `an emergency on a locked phone opens Android's emergency dialer`() {
+        locked = true
+        done<Outcome.HandedOff>(CallNumber("112", false))
+        assertEquals("com.android.phone.EmergencyDialer.DIAL" to "tel:112", started.single().let { it.action to it.dataString })
     }
 
     @Test

@@ -16,6 +16,7 @@ import io.github.sodafmr.cardo.brain.schema.Command
 import io.github.sodafmr.cardo.brain.schema.ConvertUnits
 import io.github.sodafmr.cardo.brain.schema.DayForecast
 import io.github.sodafmr.cardo.brain.schema.FactAspect
+import io.github.sodafmr.cardo.brain.schema.FailReason
 import io.github.sodafmr.cardo.brain.schema.HandoffReason
 import io.github.sodafmr.cardo.brain.schema.Outcome
 import io.github.sodafmr.cardo.brain.schema.Sky
@@ -56,7 +57,9 @@ internal class OnlineAnswers(private val env: ActionEnv, private val services: O
 
         val known = Cities.find(place, env.lang())
         // A name that only sounds like a city of the table may be a town that is not in it, so look for the town first.
-        val town = if (known != null && Cities.knows(place)) null else SafeTerm.from(place, said = "", people::isContact)
+        val town = if (known != null && Cities.knows(place)) null else SafeTerm.place(place, people::isContact)
+        // What does not read like a town goes nowhere, not even to the browser. It is asked for once.
+        if (town == null && known == null) return if (chosen?.id == "place") ActionResult.Failed(FailReason.NOT_FOUND) else ActionResult.NeedsSlot("place")
         var answer: NetAnswer = town?.let { ask(command, NetQuery.WeatherInTown(it, languageTag)) } ?: NetAnswer.NotFound
         if (answer == NetAnswer.NotFound && known != null) answer = ask(command, NetQuery.Weather(CityCentre(known.latitude, known.longitude)))
         val forecast = answer as? NetAnswer.Forecast ?: return handOff(command, question, reason(answer), confirmed)

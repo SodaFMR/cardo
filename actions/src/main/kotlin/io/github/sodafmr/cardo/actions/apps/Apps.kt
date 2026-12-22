@@ -9,6 +9,7 @@ import io.github.sodafmr.cardo.actions.appLabel
 import io.github.sodafmr.cardo.actions.fail
 import io.github.sodafmr.cardo.actions.open
 import io.github.sodafmr.cardo.actions.people.SURE
+import io.github.sodafmr.cardo.actions.shownName
 import io.github.sodafmr.cardo.actions.stop
 import io.github.sodafmr.cardo.brain.match.Candidate
 import io.github.sodafmr.cardo.brain.match.EntityMatcher
@@ -62,7 +63,7 @@ internal class Apps(private val env: ActionEnv) {
 
     private fun installed(): List<InstalledApp> =
         packages.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
-            .map { InstalledApp(it.activityInfo.packageName, it.loadLabel(packages).toString()) }
+            .map { InstalledApp(it.activityInfo.packageName, shownName(it.loadLabel(packages).toString())) }
             .distinctBy { it.packageName }
 
     /** "The calendar", "my email": what the app is for, when none is called that. */

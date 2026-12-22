@@ -80,14 +80,44 @@ class ClockCore internal constructor(context: Context, private val clock: Clock 
     /** Changes an entry that may have changed or gone in the meantime. */
     internal suspend fun change(id: Long, by: (Entry) -> Entry): Entry? = whole { store[id]?.let(by)?.also { put(it) } }
 
-    /** This time is done: the notification goes, and it comes back at [next]. */
-    internal suspend fun done(id: Long, next: LocalDateTime) =
+    /** This time is done: the notification goes, and each one comes back at its next time, or is finished when it has none. */
+    internal suspend fun done(next: Map<Long, LocalDateTime?>) =
         whole {
-            notices.cancel(id)
-            store[id]?.let { put(it.copy(wall = next, moment = null)) }
+            keep(next.keys)
+            for ((id, wall) in next) {
+                notices.cancel(id)
+                if (wall == null) drop(id) else store[id]?.let { put(it.copy(wall = wall, moment = null)) }
+            }
         }
 
+    /** Something the user did not set by hand, so there is nothing to undo. */
     internal suspend fun remove(id: Long) = whole { drop(id) }
+
+    internal suspend fun remove(ids: Collection<Long>) =
+        whole {
+            keep(ids)
+            ids.forEach { drop(it) }
+        }
+
+    /** The entries of the last deletion with their words, for "undo that". Only in memory. */
+    private var removed: List<Pair<Entry, Label?>> = emptyList()
+
+    private suspend fun keep(ids: Collection<Long>) {
+        removed = ids.mapNotNull { store[it] }.filter { it.id !in ringing.value }.map { it to label(it.id) }
+    }
+
+    /** Puts back what [remove] or [done] took last. False when there is nothing. */
+    internal suspend fun putBack(): Boolean =
+        whole {
+            val back = removed
+            removed = emptyList()
+            for ((entry, label) in back) {
+                if (label != null) CardoDatabase.get(context).labels().put(label)
+                put(entry)
+                if (entry.due(zone).any { it <= now().epoch }) dueNow(entry.id)
+            }
+            back.isNotEmpty()
+        }
 
     /** Something is due. Called by Android at the time that was asked for, or by [restore] later than that. */
     internal suspend fun due(id: Long) = whole { dueNow(id) }

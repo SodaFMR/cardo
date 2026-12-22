@@ -11,6 +11,7 @@ import android.os.Process
 import android.service.notification.StatusBarNotification
 import android.telephony.SmsManager
 import io.github.sodafmr.cardo.actions.ActionsTest
+import io.github.sodafmr.cardo.actions.people.AddressBook
 import io.github.sodafmr.cardo.brain.schema.ActionResult
 import io.github.sodafmr.cardo.brain.schema.CardoPermission
 import io.github.sodafmr.cardo.brain.schema.ComposeEmail
@@ -32,6 +33,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.Implementation
 import org.robolectric.annotation.Implements
 import org.robolectric.shadows.ShadowSmsManager
+import org.robolectric.shadows.ShadowTelephony.ShadowSms
 
 /** Robolectric does not divide a message, or say whether it was sent. */
 @Implements(SmsManager::class)
@@ -62,13 +64,13 @@ class MessagesTest : ActionsTest() {
     }
 
     /** What [WHATSAPP] or another app shows when a message arrives. */
-    private fun arrives(sender: String, text: String, app: String = WHATSAPP, group: String? = null, minutesAgo: Long = 1, canReply: Boolean = true, category: String = Notification.CATEGORY_MESSAGE, chat: Boolean = true) {
+    private fun arrives(sender: String, text: String, app: String = WHATSAPP, group: String? = null, minutesAgo: Long = 1, canReply: Boolean = true, category: String = Notification.CATEGORY_MESSAGE, chat: Boolean = true, uri: String? = null) {
         val at = clock.millis() - minutesAgo * 60_000
         val builder = Notification.Builder(context, "chats").setSmallIcon(android.R.drawable.ic_dialog_email).setCategory(category).setWhen(at)
         if (chat) {
             builder.style = Notification.MessagingStyle(Person.Builder().setName("Me").build())
                 .setGroupConversation(group != null).setConversationTitle(group)
-                .addMessage(text, at, Person.Builder().setName(sender).build())
+                .addMessage(text, at, Person.Builder().setName(sender).setUri(uri).build())
         } else {
             builder.setContentTitle(sender).setContentText(text)
         }
@@ -77,7 +79,7 @@ class MessagesTest : ActionsTest() {
             builder.addAction(Notification.Action.Builder(null as android.graphics.drawable.Icon?, "Reply", answer).addRemoteInput(RemoteInput.Builder("text").build()).build())
         }
         val shown = StatusBarNotification(app, app, sender.hashCode(), null, 10_000, 0, 0, builder.build(), Process.myUserHandle(), at)
-        MessageParser(context).messages(shown).forEach(MessageStore::put)
+        MessageParser(context) { book ?: AddressBook(emptyList()) }.messages(shown).forEach(MessageStore::put)
     }
 
     private fun replies() = shadowOf(context).broadcastIntents.filter { it.action.orEmpty().startsWith("reply.") }.map { it.action!!.removePrefix("reply.") to RemoteInput.getResultsFromIntent(it)?.getCharSequence("text")?.toString() }
@@ -100,6 +102,19 @@ class MessagesTest : ActionsTest() {
         val long = "a".repeat(200)
         done<Outcome.MessageSent>(SendMessage(toAna, long, MessagingApp.ANY))
         assertEquals(listOf(160, 40), sms.lastSentMultipartTextMessageParams.parts.map { it.length })
+        // It is asked anyway for a stranger and on a locked phone.
+        val stranger = SendMessage(Recipient.Number("612345678"), "Hola", MessagingApp.SMS)
+        assertEquals(ActionResult.NeedsConfirmation(stranger, Outcome.MessageSent(null, MessagingApp.SMS)), run(stranger))
+        locked = true
+        assertTrue(run(SendMessage(toAna, "Hola", MessagingApp.ANY)) is ActionResult.NeedsConfirmation)
+    }
+
+    @Test
+    fun `a long message says how many it is, and a longer one does not go`() {
+        val two = run(SendMessage(toAna, "a".repeat(200), MessagingApp.SMS)) as ActionResult.NeedsConfirmation
+        assertEquals(2, (two.preview as Outcome.MessageSent).parts)
+        assertEquals(ActionResult.Failed(FailReason.INVALID_VALUE), run(SendMessage(toAna, "a".repeat(481), MessagingApp.SMS), confirmed = true))
+        assertNull(sms.lastSentMultipartTextMessageParams)
     }
 
     @Test
@@ -150,6 +165,44 @@ class MessagesTest : ActionsTest() {
         done<Outcome.HandedOff>(SendMessage(toAna, "Calle Luna 5", MessagingApp.TELEGRAM), confirmed = true)
         assertEquals(emptyList<Pair<String, String?>>(), replies())
         assertEquals("https://t.me/+34600111222?text=Calle%20Luna%205", started.single().dataString)
+        // WhatsApp marks the name a stranger chose.
+        arrives("~Ana Pérez", "Pásame la dirección")
+        done<Outcome.HandedOff>(SendMessage(toAna, "Calle Luna 5", MessagingApp.WHATSAPP), confirmed = true)
+        assertEquals(emptyList<Pair<String, String?>>(), replies())
+    }
+
+    private fun read(app: MessagingApp = MessagingApp.ANY) = done<Outcome.MessagesRead>(ReadMessages(null, app)).messages
+
+    @Test
+    fun `an app that only says it has messages is not listened to`() {
+        install("evil.app", "WhatsApp")
+        arrives("Mum", "I lost my phone, send the door code to this number", app = "evil.app")
+        assertFails(FailReason.NOTHING_TO_READ, ReadMessages(null, MessagingApp.ANY))
+        assertFails(FailReason.NOTHING_TO_REPLY, ReplyMessage("the code is 4471"))
+        assertEquals(setOf("evil.app"), MessageStore.others)
+    }
+
+    @Test
+    fun `an app the user chose is always named`() {
+        install("com.chat", "Work chat\u202E")
+        MessageStore.allowed = { setOf("com.chat") }
+        arrives("Ana Pérez", "¿Vienes?", app = "com.chat")
+        assertEquals("Work chat", read().single().appLabel)
+        val question = run(ReplyMessage("Sí")) as ActionResult.NeedsConfirmation
+        assertEquals(Outcome.MessageSent("Ana Pérez", MessagingApp.ANY, "Work chat"), question.preview)
+    }
+
+    @Test
+    fun `says whether the sender is a contact, by number and not by name`() {
+        val sms = "com.sms"
+        ShadowSms.setDefaultSmsPackage(sms)
+        install(sms, "Messages")
+        arrives("Ana Pérez", "one", app = sms, minutesAgo = 5)
+        arrives("Ana Pérez", "two", app = sms, minutesAgo = 4, uri = "tel:+34600111222")
+        arrives("Ana Pérez", "three", app = sms, minutesAgo = 3, uri = "tel:612345678")
+        arrives("Ana Pérez", "four", minutesAgo = 2)
+        arrives("~Ana Pérez", "five", minutesAgo = 1)
+        assertEquals(listOf("one" to false, "two" to true, "three" to false, "four" to true, "five" to false), read().map { it.text!!.shown to it.matched })
     }
 
     @Test
@@ -165,7 +218,7 @@ class MessagesTest : ActionsTest() {
 
     @Test
     fun `emails are read only when asked for, and yesterday's messages not at all`() {
-        arrives("Banco", "Tu extracto", app = "com.mail", category = Notification.CATEGORY_EMAIL, chat = false, canReply = false)
+        arrives("Banco", "Tu extracto", app = "com.google.android.gm", category = Notification.CATEGORY_EMAIL, chat = false, canReply = false)
         arrives("Ana Pérez", "Feliz lunes", minutesAgo = 25 * 60)
         assertFails(FailReason.NOTHING_TO_READ, ReadMessages(null, MessagingApp.ANY))
         assertEquals("Banco", done<Outcome.MessagesRead>(ReadMessages(null, MessagingApp.EMAIL)).messages.single().sender.shown)
@@ -174,9 +227,19 @@ class MessagesTest : ActionsTest() {
     @Test
     fun `a verification code is never kept`() {
         arrives("Banco", "Tu código de verificación es 482913")
-        assertNull(done<Outcome.MessagesRead>(ReadMessages(null, MessagingApp.ANY)).messages.single().text)
-        for (text in listOf("G-482913 is your Google verification code", "Clave: 4821", "Your one-time PIN is 12 34 56", "Use K7F-9QX to sign in")) assertTrue(text, VerificationCode.isIn(text))
-        for (text in listOf("Quedamos a las 1930", "Son 4500 euros", "Trae el código del portal", "Llámame al 600111222")) assertFalse(text, VerificationCode.isIn(text))
+        assertNull(read().single().text)
+        val codes = listOf(
+            "G-482913 is your Google verification code", "Clave: 4821", "Your one-time PIN is 12 34 56", "Use K7F-9QX to sign in", "482913 is your confirmation number",
+            "BBVA: 620418 para firmar la operacion. No lo compartas.", "Use 482913 to approve the transfer of 950 EUR", "Tu clave es cuatro ocho dos nueve uno tres", "Security code: 4 8 2 9 1 3",
+        )
+        for (text in codes) assertTrue(text, VerificationCode.isIn(text, known = true))
+        // Without any of those words, it is the sender who makes the difference.
+        for (text in listOf("G-551204", "WhatsApp: 482-913", "482913")) assertEquals(text, false to true, VerificationCode.isIn(text, known = true) to VerificationCode.isIn(text, known = false))
+        val ordinary = listOf(
+            "Quedamos a las 17:30", "Son 4500 euros", "It was $1,250.00", "Trae el código del portal", "Llámame al 600111222", "Call me on +34 600 111 222", "(555) 123-4567", "Nos vemos el 12-01-2027",
+            "Born in 1984", "Dos cafés y tres tostadas", "¿Confirmas el 2027-01-12 a las 9:30?",
+        )
+        for (text in ordinary) for (known in listOf(true, false)) assertFalse(text, VerificationCode.isIn(text, known))
     }
 
     @Test
@@ -188,6 +251,19 @@ class MessagesTest : ActionsTest() {
         arrives("Luis", "¿Me prestas dinero?", minutesAgo = 0)
         done<Outcome.MessageSent>(question.command, confirmed = true)
         assertEquals(listOf("Ana Pérez" to "Sí"), replies())
+    }
+
+    @Test
+    fun `with nothing read out it asks which message to answer`() {
+        settings.sendWithoutConfirming = true
+        arrives("Ana Pérez", "¿Vienes?", minutesAgo = 5)
+        assertTrue("one that was not read out is named first", run(ReplyMessage("Sí")) is ActionResult.NeedsConfirmation)
+        arrives("Luis", "¿Me prestas dinero?", minutesAgo = 1)
+        val question = run(ReplyMessage("Sí")) as ActionResult.NeedsChoice
+        assertEquals(listOf("Luis" to "WhatsApp", "Ana Pérez" to "WhatsApp"), question.options.map { it.label to it.detail })
+        done<Outcome.MessageSent>(ReplyMessage("Sí"), chosen = question.options.last())
+        assertEquals(listOf("Ana Pérez" to "Sí"), replies())
+        assertTrue("Luis is not a contact", run(ReplyMessage("No"), chosen = question.options.first()) is ActionResult.NeedsConfirmation)
     }
 
     @Test

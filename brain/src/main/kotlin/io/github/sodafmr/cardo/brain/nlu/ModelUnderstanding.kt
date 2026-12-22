@@ -14,7 +14,8 @@ import kotlin.math.exp
  *    `I-x` continues the open span only if it has type x, else starts a new span of type x (lenient BIO);
  *    `O` closes the open span. A piece that is only `▁` (no offset) neither breaks nor extends a span.
  *    A span covers its pieces' offsets, `start` = lowest offset, `end` = highest offset + 1 (exclusive), and
- *    its text is that part of the normalized text, trimmed, with `start`/`end` following the trim;
+ *    its text is that part of the normalized text, trimmed, with `start`/`end` following the trim. A dictated text is
+ *    then taken whole ([Dictation]);
  *  - [CommandBuilder.build] turns intent and slots into the typed command.
  *
  * Never throws: an empty or blank normalized text, an exception from the model, or logits whose shapes (or
@@ -54,7 +55,9 @@ class ModelUnderstanding(
         val confidence = probabilities[ranked[0]].toFloat()
         val alternatives = ranked.take(ALTERNATIVES).map { labels.intents[it] to probabilities[it].toFloat() }
 
-        val slots = decodeSlots(encoding, output.slotLogits, normalized)
+        val read = encoding.offsets.maxOf { it?.last ?: -1 } + 1
+        val slots = Dictation.whole(intent, decodeSlots(encoding, output.slotLogits, normalized), normalized, read)
+            .map { if (it.type in CommandBuilder.DICTATED) it.copy(said = Dictation.asSaid(text, it.text)) else it }
         return Interpretation(intent, confidence, alternatives, slots, builder.build(intent, slots, lang, normalized))
     }
 

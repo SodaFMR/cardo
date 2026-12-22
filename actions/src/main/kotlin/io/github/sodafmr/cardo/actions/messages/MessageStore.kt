@@ -1,21 +1,59 @@
 package io.github.sodafmr.cardo.actions.messages
 
 import android.app.Notification
+import io.github.sodafmr.cardo.actions.people.Contact
+import io.github.sodafmr.cardo.actions.people.sameNumber
 import io.github.sodafmr.cardo.brain.schema.IncomingMessage
 import io.github.sodafmr.cardo.brain.schema.MessagingApp
+import io.github.sodafmr.cardo.brain.text.Fold
 import java.time.Duration
 import java.time.Instant
 
+/** Who an app says a message is from. [number] and [contactId], a row of the address book, are there when the app gives them. */
+internal class Sender(val app: MessagingApp, val name: String, val number: String?, val contactId: Long?) {
+    /**
+     * Whether this is [contact]. Being called the same is not enough, because in most apps people choose the name they
+     * show. WhatsApp is the exception: it shows the name of the address book, and for a stranger the number or the name
+     * they chose with a `~` in front.
+     */
+    fun isContact(contact: Contact, country: String): Boolean =
+        when {
+            contactId != null -> contact.id == contactId
+            number != null -> contact.phones.any { sameNumber(it.digits, number, country) }
+            else -> app == MessagingApp.WHATSAPP && '~' !in name && Fold.key(name) == Fold.key(contact.name)
+        }
+}
+
 /**
  * A message as its notification brought it. [thread] is the notification it came in, [group] the name of the group when it
- * was not sent to the user alone, [number] the sender's when the app gives it, and [reply] the app's own reply button.
+ * was not sent to the user alone, and [reply] the app's own reply button.
  */
-class StoredMessage(val message: IncomingMessage, val at: Instant, val thread: String, val packageName: String, val group: String? = null, val number: String? = null, val reply: Notification.Action? = null)
+class StoredMessage internal constructor(
+    val message: IncomingMessage,
+    val at: Instant,
+    val thread: String,
+    val packageName: String,
+    internal val sender: Sender,
+    val group: String? = null,
+    val reply: Notification.Action? = null,
+)
 
 /** The messages of the last day, in memory only: nothing is written down, and a restart forgets them. */
 object MessageStore {
     private val messages = LinkedHashMap<String, StoredMessage>()
     private val read = HashSet<String>()
+    private val refused = LinkedHashSet<String>()
+
+    /** The apps, besides the ones Cardo knows, whose messages the user wants to hear. */
+    @Volatile var allowed: () -> Set<String> = { emptySet() }
+
+    /** Apps that have shown a message and are not in [allowed], for the user to choose from. */
+    val others: Set<String> @Synchronized get() = refused.toSet()
+
+    @Synchronized
+    internal fun refuse(packageName: String) {
+        refused += packageName
+    }
 
     @Synchronized
     fun put(message: StoredMessage) {
@@ -40,6 +78,10 @@ object MessageStore {
 
     @Synchronized
     fun find(now: Instant, wanted: (StoredMessage) -> Boolean): StoredMessage? = recent(now).lastOrNull(wanted)
+
+    /** The last one of each chat, newest first. */
+    @Synchronized
+    fun chats(now: Instant, wanted: (StoredMessage) -> Boolean): List<StoredMessage> = recent(now).filter(wanted).reversed().distinctBy { it.thread }
 
     @Synchronized
     fun clear() {

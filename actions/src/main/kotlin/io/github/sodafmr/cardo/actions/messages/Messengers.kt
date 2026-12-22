@@ -42,7 +42,13 @@ internal class Messengers(private val env: ActionEnv) {
             MessagingApp.SIGNAL to listOf("org.thoughtcrime.securesms"),
         ).withDefault { emptyList() }
 
-        fun appOf(packageName: String): MessagingApp? = PACKAGES.entries.firstOrNull { packageName in it.value }?.key
+        /** Email is only ever read, so these are not opened. */
+        private val EMAIL = setOf(
+            "com.google.android.gm", "com.microsoft.office.outlook", "com.samsung.android.email.provider", "com.yahoo.mobile.client.android.mail",
+            "ch.protonmail.android", "net.thunderbird.android", "com.fsck.k9", "eu.faircode.email",
+        )
+
+        fun appOf(packageName: String): MessagingApp? = PACKAGES.entries.firstOrNull { packageName in it.value }?.key ?: MessagingApp.EMAIL.takeIf { packageName in EMAIL }
 
         /** For the manifest's list of apps Cardo may see. */
         val packages: List<String> get() = PACKAGES.values.flatten()

@@ -4,6 +4,7 @@ import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.brain.match.Candidate
 import io.github.sodafmr.cardo.brain.match.EntityMatcher
 import io.github.sodafmr.cardo.brain.nlu.CommandBuilder
+import io.github.sodafmr.cardo.brain.nlu.Dictation
 import io.github.sodafmr.cardo.brain.nlu.Interpretation
 import io.github.sodafmr.cardo.brain.nlu.SlotSpan
 import io.github.sodafmr.cardo.brain.nlu.Understanding
@@ -37,8 +38,9 @@ import java.time.Duration
  * - **Questions.** A missing required value (and an unstated time for an event) is asked before running.
  *   The answer is appended to the original text as one more slot and the command rebuilt; typed slots (duration,
  *   time, phone number, quantity) must parse whole, other slots take the answer as said. An unusable answer (to a
- *   question, choice or confirmation) is asked once more, then "not heard" with the Type button while it stays
- *   pending; a third miss gives up.
+ *   question or choice) is asked once more, then "not heard" with the Type button while it stays pending; a third
+ *   miss gives up.
+ * - **Confirmations.** Only a sure and plain yes confirms. Anything unclear is asked once more and then cancels.
  * - **Pending turns.** While a question, choice, confirmation or offer is pending, cancel/no cancels, repeat replays,
  *   and a different full command replaces it. A slot answer the slot parser accepts whole ("5
  *   minutes") stays an answer. A free-text answer (message body, note, task, title...) is always the value; only a
@@ -49,7 +51,7 @@ import java.time.Duration
  * - **After an answer** ([DialogState.FollowUp]) the microphone stays open for a moment, except after a call, music or
  *   anything that opened a screen. Only a full match counts there, or a television would talk to Cardo: silence and
  *   everything unclear close without a word. "And tomorrow?" and "and in Cádiz?" repeat a weather, calendar or time
- *   question, "another one" a joke or a throw, and "undo that" deletes what was just created.
+ *   question, "another one" a joke or a throw, and "undo that" deletes what was just created or puts back what was deleted.
  * - **Ringing.** A bare "stop" is about the ringing alarm, and "yes" or "no" about the ringing call.
  * - **Language.** The session's language, from start to end.
  * - **Faults.** Anything thrown inside is reported to [onFault] and the turn is [Turn.Close].
@@ -116,6 +118,9 @@ class CardoDialog(
     private class Utterance(val text: String, val original: String, val meaning: Interpretation) {
         fun says(vararg intents: String) = meaning.intent in intents && meaning.confidence >= ASK
 
+        /** Surely a yes and nothing but a yes: "he said yes" and "yes dear, I'm coming" are for somebody else. */
+        val isPlainYes get() = meaning.intent == YES && meaning.confidence >= ACT && Fold.key(text) in YES_WORDS
+
         /** A full match for a real command: it replaces whatever was pending. Small talk does not. */
         val isNewCommand: Boolean
             get() = meaning.confidence >= ACT && meaning.intent in IntentCatalog.ids && meaning.intent !in DIALOG_WORDS && meaning.intent !in SMALL_TALK && meaning.intent != OUT_OF_SCOPE
@@ -144,8 +149,8 @@ class CardoDialog(
             }
         }
 
-        val meaning = understanding.interpret(rest, lang)
-        val u = Utterance(rest, if (woke) rest else text.trim(), meaning)
+        val original = if (woke) Dictation.after(text, rest) else text.trim()
+        val u = Utterance(rest, original, understanding.interpret(original, lang))
         ringing?.let { kind -> aboutRinging(kind, u)?.let { return it } }
         return when (val s = state) {
             is DialogState.FollowUp -> followUp(s, u)
@@ -242,7 +247,7 @@ class CardoDialog(
                 state = DialogState.OfferingWebSearch(u.original)
                 say(writer.outOfScope(lang), listen = true)
             }
-            m.confidence < ACT -> {
+            m.confidence < ACT || !builder.supported(m.intent, m.slots, u.text) -> {
                 val second = m.alternatives.map { it.first }.firstOrNull { it != m.intent && it in IntentCatalog.ids } ?: OUT_OF_SCOPE
                 state = DialogState.AwaitingIntent(m, u.text, m.intent, second)
                 say(writer.askIntent(m.intent, second, lang), listen = true)
@@ -312,7 +317,7 @@ class CardoDialog(
             // Whatever it sounds like ("call me later", "no worries"), the answer is the value; only a full cancel, no or
             // repeat interrupts it.
             if (u.meaning.confidence >= ACT) interruption(u)?.let { return it }
-            return fillSlot(s, s.intent, s.slot, answer)
+            return fillSlot(s, s.intent, s.slot, answer, Dictation.asSaid(u.original, answer))
         }
         interruption(u)?.let { return it }
         if (s.slot in TYPED_SLOTS) {
@@ -336,17 +341,18 @@ class CardoDialog(
      * Appends [answer] to the pending text as a [type] span and rebuilds the command. It replaces what was heard for
      * that value before, except a day the answer only adds a time to ("tomorrow", then "at 5").
      */
-    private fun fillSlot(s: DialogState.AwaitingSlot, intent: String, type: String, answer: String): Turn {
+    private fun fillSlot(s: DialogState.AwaitingSlot, intent: String, type: String, answer: String, said: String = answer): Turn {
         val text = if (s.normalizedText.isEmpty()) answer else s.normalizedText + " " + answer
         val earlier = s.slots.filter { it.type != type || (type == "datetime" && dates.parse(it.text + " " + answer, lang, timeContext(intent)) != null) }
-        val slots = earlier + SlotSpan(type, answer, text.length - answer.length, text.length)
+        val slots = earlier + SlotSpan(type, answer, text.length - answer.length, text.length, said)
         return proceed(intent, slots, text, builder.build(intent, slots, lang, text), previous = s)
     }
 
     private fun parses(slot: String, intent: String, answer: String): Boolean =
         when (slot) {
             "duration" -> DurationParser.parse(answer, lang) != null
-            "datetime", "new_datetime" -> dates.parse(answer, lang, timeContext(intent)) != null
+            "datetime" -> dates.parse(answer, lang, timeContext(intent)) != null
+            "new_datetime" -> builder.isNewTime(answer, lang, timeContext(intent))
             "phone_number" -> PhoneNumberParser.parse(answer, lang) != null
             "quantity" -> NumberParser.parse(answer, lang) != null
             else -> false
@@ -356,7 +362,7 @@ class CardoDialog(
     private fun answerValue(s: DialogState.AwaitingValue, u: Utterance): Turn {
         if (s.slot !in FREE_TEXT_SLOTS || u.meaning.confidence >= ACT) interruption(u)?.let { return it }
         if (s.slot !in FREE_TEXT_SLOTS && u.isNewCommand) return fresh(u)
-        val answer = if (s.slot == "place") u.text.replace(IN_PLACE, "") else u.text
+        val answer = if (s.slot == "place") u.text.replace(IN_PLACE, "") else Dictation.asSaid(u.original, u.text)
         return run(filled(s.command, s.slot, answer, lang), s.chosen ?: Choice(id = s.slot, label = answer, detail = null))
     }
 
@@ -379,19 +385,21 @@ class CardoDialog(
         if (s.command is SendMessage || s.command is ReplyMessage) {
             CHANGE_IT.getValue(lang).matchEntire(u.text)?.let { said ->
                 val body = said.groupValues[1]
-                return if (body.isEmpty()) askValue(DialogState.AwaitingValue(s.command, "message_body", s.chosen, retries = 0)) else run(filled(s.command, "message_body", body, lang), s.chosen)
+                return if (body.isEmpty()) askValue(DialogState.AwaitingValue(s.command, "message_body", s.chosen, retries = 0)) else run(filled(s.command, "message_body", Dictation.asSaid(u.original, body), lang), s.chosen)
             }
         }
         interruption(u)?.let { return it }
         if (u.isNewCommand) return fresh(u)
-        if (u.says(YES)) return run(s.command, s.chosen, confirmed = true)
-        return missed(s.retries + 1, s.copy(retries = s.retries + 1)) { writer.confirm(s.command, s.preview, lang) }
+        if (u.isPlainYes) return run(s.command, s.chosen, confirmed = true)
+        if (s.retries > 0) return cancel()
+        state = s.copy(retries = 1)
+        return say(writer.confirmAgain(s.command, s.preview, lang), listen = true)
     }
 
     /** Only "cancel" drops the question; a plain "no" is an answer to keep, and the command goes on without the internet. */
     private fun answerConsent(s: DialogState.AwaitingConsent, u: Utterance): Turn =
         when {
-            u.says(YES) -> consent(s, true)
+            u.isPlainYes -> consent(s, true)
             u.says(NO) -> consent(s, false)
             else -> interruption(u)
                 ?: if (u.isNewCommand) fresh(u) else missed(s.retries + 1, s.copy(retries = s.retries + 1)) { writer.permission(CardoPermission.ONLINE, lang) }
@@ -493,7 +501,7 @@ class CardoDialog(
                 say(writer.askChoice(result.slot, result.options, lang), listen = true)
             }
             is ActionResult.NeedsConfirmation -> {
-                state = DialogState.AwaitingConfirmation(result.command, running.chosen, result.preview, retries = 0)
+                state = DialogState.AwaitingConfirmation(result.command, result.chosen ?: running.chosen, result.preview, retries = 0)
                 say(writer.confirm(result.command, result.preview, lang), listen = true)
             }
             is ActionResult.NeedsSlot -> askValue(DialogState.AwaitingValue(running.command, result.slot, chosen = null, retries = 0))
@@ -622,6 +630,8 @@ class CardoDialog(
         /** How long an unlock still means "go on with what I asked". */
         val UNLOCK_WINDOW: Duration = Duration.ofSeconds(30)
 
+        val RESTORE = Turn.Run(Restore, chosen = null, confirmed = true)
+
         val STOP_ALARM = ControlAlarm(AlarmAction.STOP, null, null, null, null, all = false)
         val STOP_ACTIONS = setOf(MediaAction.STOP, MediaAction.PAUSE)
 
@@ -630,6 +640,13 @@ class CardoDialog(
             setOf(
                 "off", "turn it off", "switch it off", "shut it off", "shut up", "be quiet", "quiet", "silence", "enough", "im up", "im awake", "ignore it",
                 "ya", "ya voy", "calla", "callate", "silencio", "apagala", "apagalo", "parala", "quitala", "quitalo", "ya estoy despierto", "ya estoy despierta", "ignoralo",
+            )
+        val YES_WORDS =
+            setOf(
+                "yes", "yes please", "yeah", "yea", "yep", "yup", "sure", "sure thing", "ok", "okay", "okey", "ok then", "correct", "right", "thats right", "exactly", "do it", "yes do it",
+                "go ahead", "yes go ahead", "confirm", "confirmed", "absolutely", "of course", "send it", "yes send it", "alright", "all right", "sounds good", "affirmative", "definitely", "perfect",
+                "si", "si por favor", "vale", "claro", "claro que si", "si claro", "por supuesto", "de acuerdo", "correcto", "exacto", "eso es", "hazlo", "si hazlo", "adelante", "si adelante",
+                "confirmo", "confirmar", "venga", "sip", "perfecto", "afirmativo", "mandalo", "si mandalo", "envialo", "si envialo",
             )
         val AGAIN_WORDS =
             setOf(
@@ -710,7 +727,7 @@ class CardoDialog(
                 is ReplyMessage -> "message_body".takeIf { command.body.isNullOrBlank() }
                 is SetAlarm -> "datetime".takeIf { command.time == null }
                 is SetTimer -> "duration".takeIf { command.duration == null }
-                is ControlAlarm -> "new_datetime".takeIf { command.action == AlarmAction.MOVE && command.newTime == null }
+                is ControlAlarm -> "new_datetime".takeIf { command.action == AlarmAction.MOVE && command.newTime == null && command.shift == null }
                 is ControlTimer -> "duration".takeIf { (command.action == TimerAction.ADD || command.action == TimerAction.SET) && command.duration == null }
                 is CreateReminder ->
                     when {
@@ -723,7 +740,7 @@ class CardoDialog(
                 is ControlEvent ->
                     when {
                         command.title.isNullOrBlank() && command.date == null && command.time == null -> "event_title"
-                        command.action == EventAction.MOVE && command.newDate == null && command.newTime == null -> "new_datetime"
+                        command.action == EventAction.MOVE && command.newDate == null && command.newTime == null && command.shift == null -> "new_datetime"
                         else -> null
                     }
                 is ShowContact -> "contact".takeIf { command.contact.isNullOrBlank() }
@@ -763,7 +780,7 @@ class CardoDialog(
                 else -> false
             }
 
-        /** What deletes the thing [outcome] just created; null when it created nothing. */
+        /** What deletes the thing [outcome] just created, or puts back what it deleted; null when it did neither. */
         fun undo(outcome: Outcome): Turn.Run? {
             fun run(command: Command, id: Long, label: String) = Turn.Run(command, Choice(id.toString(), label, null), confirmed = true)
             return when (outcome) {
@@ -771,6 +788,9 @@ class CardoDialog(
                 is Outcome.TimerSet -> run(ControlTimer(TimerAction.CANCEL, null, null, all = false), outcome.timer.id, outcome.timer.label.orEmpty())
                 is Outcome.ReminderCreated -> run(CancelReminder(null), outcome.id, outcome.task)
                 is Outcome.NoteCreated -> run(Cancel, outcome.id, outcome.text)
+                is Outcome.AlarmChanged -> RESTORE.takeIf { outcome.action == AlarmAction.DELETE }
+                is Outcome.TimerChanged -> RESTORE.takeIf { outcome.action == TimerAction.CANCEL }
+                is Outcome.ReminderCancelled -> RESTORE
                 is Outcome.EventCreated -> run(ControlEvent(EventAction.DELETE, null, null, null, null, null), outcome.id, outcome.title)
                 else -> null
             }

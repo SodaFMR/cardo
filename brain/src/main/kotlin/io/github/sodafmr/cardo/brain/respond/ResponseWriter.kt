@@ -145,22 +145,52 @@ class ResponseWriter(private val clock: Clock, private val random: Random, regio
             command is SendMessage && !command.body.isNullOrBlank() -> {
                 val recipient = sent?.recipientName ?: command.recipient?.let { recipientText(it, false, lang) }
                 val spokenRecipient = sent?.recipientName ?: command.recipient?.let { recipientText(it, true, lang) }
-                val app = sent?.app ?: command.app
-                messageReadback("confirm.message", command.body, recipient, spokenRecipient, app, lang)
+                messageReadback("confirm.message", command.body, recipient, spokenRecipient, sent ?: Outcome.MessageSent(null, command.app), lang)
             }
-            command is ReplyMessage && !command.body.isNullOrBlank() -> messageReadback("confirm.reply", command.body, sent?.recipientName, sent?.recipientName, sent?.app ?: MessagingApp.ANY, lang)
+            command is ReplyMessage && !command.body.isNullOrBlank() -> messageReadback("confirm.reply", command.body, sent?.recipientName, sent?.recipientName, sent ?: Outcome.MessageSent(null, MessagingApp.ANY), lang)
+            preview is Outcome.CallStarted && (preview.premium || command !is CallNumber) -> confirmCall(preview, lang)
             command is CallNumber && !command.digits.isNullOrBlank() ->
                 response(lang, t("confirm.call", lang, Formats.digits(command.digits, false, lang)), t("confirm.call", lang, Formats.digits(command.digits, true, lang)), buttons = confirmButtons)
             command is CreateEvent && !command.title.isNullOrBlank() && command.start != null ->
                 confirmEvent("confirm.event", command.title, if (command.allDay) Formats.day(command.start.toLocalDate(), today, lang, on = true) else Formats.whenText(command.start, today, lang, on = true), lang)
             command is ControlEvent && preview is Outcome.EventChanged -> confirmEvent("confirm.event.${preview.action}", UntrustedText(preview.event.title).shown, answers.eventWhen(preview.event, lang), lang)
+            preview is Outcome.AlarmChanged && command is ControlAlarm -> confirmAlarm(command, preview.alarms, lang)
+            preview is Outcome.TimerChanged && command is ControlTimer -> confirmTimer(command, preview.timers, lang)
+            preview is Outcome.RemindersListed && command is CancelReminder -> confirmReminder(command, preview.reminders, lang)
             preview is Outcome.HandedOff -> response(lang, t("confirm.handoff", lang, preview.appLabel), buttons = confirmButtons)
             else -> response(lang, t("confirm.generic", lang, intentPhrase(command.intent, lang)), buttons = confirmButtons)
         }
     }
 
+    /** The question of [confirm] after an answer that was neither a yes nor a no. */
+    fun confirmAgain(command: Command, preview: Outcome?, lang: Lang): Response =
+        confirm(command, preview, lang).let { it.copy(display = t("confirm.again", lang, it.display), speech = t("confirm.again", lang, it.speech)) }
+
     private fun confirmEvent(key: String, title: String, whenText: String, lang: Lang) =
         response(lang, t(key, lang, quote(title, lang, false), whenText), t(key, lang, title, whenText), buttons = confirmButtons)
+
+    /** [alarms] as they are, except for a MOVE, where they are as they would be. */
+    private fun confirmAlarm(command: ControlAlarm, alarms: List<AlarmItem>, lang: Lang): Response {
+        val one = alarms.singleOrNull() ?: return response(lang, t("confirm.alarm.${command.action}.other", lang, alarms.size.toString()), buttons = confirmButtons)
+        val schedule = Formats.scheduleFor(one.time, one.date, one.repeat, today, lang)
+        val text = if (command.action == AlarmAction.MOVE) t("confirm.alarm.MOVE", lang, Formats.ofTime(command.time ?: one.time, lang), schedule) else t("confirm.alarm.${command.action}", lang, schedule)
+        return response(lang, text, buttons = confirmButtons)
+    }
+
+    private fun confirmTimer(command: ControlTimer, timers: List<TimerItem>, lang: Lang): Response {
+        val one = timers.singleOrNull() ?: return response(lang, t("confirm.timer.other.${command.action}", lang, timers.size.toString()), buttons = confirmButtons)
+        val amount = command.duration
+        val less = command.action == TimerAction.ADD && amount?.isNegative == true
+        val key = "confirm.timer.${command.action}" + if (less) ".less" else ""
+        return response(lang, t(key, lang, one.label ?: Formats.duration(one.total, lang), Formats.duration(amount?.abs() ?: one.total, lang)), buttons = confirmButtons)
+    }
+
+    private fun confirmReminder(command: CancelReminder, reminders: List<ReminderItem>, lang: Lang): Response {
+        val key = if (command.done) "confirm.reminder.done" else "confirm.reminder"
+        val one = reminders.singleOrNull() ?: return response(lang, t("$key.other", lang, reminders.size.toString()), buttons = confirmButtons)
+        val at = one.at ?: return response(lang, t(key, lang, quote(one.task, lang, false)), t(key, lang, one.task), buttons = confirmButtons)
+        return confirmEvent("$key.at", one.task, answers.reminderWhen(at, one.repeat, lang), lang)
+    }
 
     private fun recipientText(recipient: Recipient, spoken: Boolean, lang: Lang) =
         when (recipient) {
@@ -168,13 +198,22 @@ class ResponseWriter(private val clock: Clock, private val random: Random, regio
             is Recipient.Number -> Formats.digits(recipient.digits, spoken, lang)
         }
 
-    private fun messageReadback(key: String, body: String, recipient: String?, spokenRecipient: String?, app: MessagingApp, lang: Lang): Response {
+    private fun confirmCall(call: Outcome.CallStarted, lang: Lang): Response {
+        if (!call.premium && call.name != null) return response(lang, t("confirm.call.contact", lang, call.name), buttons = confirmButtons)
+        val key = if (call.premium) "confirm.call.premium" else "confirm.call"
+        return response(lang, t(key, lang, Formats.digits(call.digits, false, lang)), t(key, lang, Formats.digits(call.digits, true, lang)), buttons = confirmButtons)
+    }
+
+    /** " on WhatsApp", or the name of an app that Cardo does not know by itself. */
+    internal fun onApp(sent: Outcome.MessageSent, lang: Lang): String = if (sent.app == MessagingApp.ANY && sent.appLabel == null) "" else t("app.on.${sent.app}", lang, sent.appLabel.orEmpty())
+
+    private fun messageReadback(key: String, body: String, recipient: String?, spokenRecipient: String?, sent: Outcome.MessageSent, lang: Lang): Response {
         fun text(spoken: Boolean): String {
             val who = if (spoken) spokenRecipient else recipient
-            val tail = (who?.let { t("to.person", lang, it) }.orEmpty() + if (who != null) t("app.on.$app", lang) else "")
-            return t(key, lang, if (spoken) spokenBody(body, lang) else quote(body, lang, false), tail)
+            val question = t(key, lang, if (spoken) spokenBody(body, lang) else quote(body, lang, false), who?.let { t("to.person", lang, it) }.orEmpty() + onApp(sent, lang))
+            return if (sent.parts > 1) t("confirm.message.parts", lang, question, sent.parts.toString()) else question
         }
-        val card = if (key == "confirm.message") Card.Message(recipient.orEmpty(), body, app) else null
+        val card = if (key == "confirm.message") Card.Message(recipient.orEmpty(), body, sent.app) else null
         return response(lang, text(false), text(true), card, confirmButtons)
     }
 

@@ -48,40 +48,58 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
     fun guessedTime(slots: List<SlotSpan>, lang: Lang, normalizedText: String): Boolean =
         Builder(Slots(slots, normalizedText), lang).datetime(TimeContext.EVENT)?.inferred == true
 
+    /**
+     * Whether the sentence has a word, outside its slots, that asks for a call or for something to go. Without one, the
+     * intent alone is not enough to do either: what it cannot undo has to have been said.
+     */
+    fun supported(intent: String, slots: List<SlotSpan>, normalizedText: String): Boolean {
+        val context = Slots(slots, normalizedText).context
+        return when (intent) {
+            "call.contact", "call.last" -> CALLING.containsMatchIn(context)
+            "reminder.cancel" -> hasPhrase(context, REMOVING) || hasPhrase(context, DONE)
+            else -> true // The rest have no action without their word, or are read back.
+        }
+    }
+
+    /** Whether [text] is a new time for something, or how much to move it by. */
+    fun isNewTime(text: String, lang: Lang, context: TimeContext): Boolean =
+        dates.parse(text, lang, context) != null || DurationParser.parse(text.replace(DIRECTION, "").trim(), lang) != null
+
     private inner class Builder(private val s: Slots, private val lang: Lang) {
         fun build(intent: String): Command? = when (intent) {
-            "call.contact" -> CallContact(s.text("contact"), s.pick("number_label", NUMBER_LABELS), speaker(), s.pick("messaging_app", CALLING_APPS))
+            "call.contact" -> CallContact(contact(), s.pick("number_label", NUMBER_LABELS), speaker(), s.pick("messaging_app", CALLING_APPS))
             "call.number" -> CallNumber(phone(), speaker())
             "call.last" -> CallLast(if (s.contextHas(REDIAL)) CallLastKind.REDIAL else CallLastKind.CALL_BACK)
-            "call.history" -> CallHistory(s.contextHas(MISSED), s.text("contact"))
+            "call.history" -> CallHistory(s.contextHas(MISSED), contact())
             "call.control" -> s.find(CALL_ACTIONS)?.let { ControlCall(it) }
-            "message.send" -> SendMessage(recipient(), s.text("message_body")?.let { Emoji.insert(it, lang) }, s.pick("messaging_app", MESSAGING_APPS) ?: MessagingApp.SMS)
-            "message.read" -> ReadMessages(s.text("contact"), s.pick("messaging_app", INBOXES) ?: MessagingApp.ANY)
-            "message.reply" -> ReplyMessage(s.text("message_body")?.let { Emoji.insert(it, lang) })
-            "email.compose" -> ComposeEmail(s.text("contact"), s.text("email_subject"), s.text("message_body"))
+            "message.send" -> SendMessage(recipient(), body(), s.pick("messaging_app", MESSAGING_APPS) ?: MessagingApp.SMS)
+            "message.read" -> ReadMessages(contact(), s.pick("messaging_app", INBOXES) ?: MessagingApp.ANY)
+            "message.reply" -> ReplyMessage(body())
+            "email.compose" -> ComposeEmail(contact(), s.said("email_subject"), body())
             "alarm.set" -> alarm()
-            "alarm.show" -> ShowAlarms
+            // "Edit my alarm" shows them when there is nothing to change it to.
+            "alarm.show" -> if (s.contextHas(EDIT) && s.text("new_datetime") != null) alarmControl() else ShowAlarms
             "alarm.next" -> NextAlarm
             "alarm.control" -> alarmControl()
             "timer.set" -> SetTimer(duration(), s.text("label"))
             "timer.show" -> ShowTimers(s.text("label"), duration())
-            "timer.control" -> s.find(TIMER_ACTIONS)?.let { ControlTimer(it, s.text("label"), duration(), s.contextHas(ALL)) }
+            "timer.control" -> timerControl()
             "stopwatch.start" -> StartStopwatch
             "stopwatch.stop" -> StopStopwatch
             "reminder.create" -> reminder()
             "reminder.list" -> ListReminders(range(), listName())
-            "reminder.cancel" -> datetime(TimeContext.REMINDER).let { CancelReminder(s.text("task"), statedDate(it), it?.time, listName(), s.contextHas(DONE)) }
-            "note.create" -> CreateNote(s.text("note_text"))
+            "reminder.cancel" -> cancelReminder()
+            "note.create" -> CreateNote(s.said("note_text"))
             "note.show" -> ShowNotes(s.text("search_query"))
             "calendar.create" -> event()
             "calendar.query" -> QueryCalendar(range(), s.contextHas(NEXT), s.text("event_title"), datetime(TimeContext.EVENT)?.takeIf { !it.partOfDay }?.time)
             "calendar.control" -> eventControl()
-            "contact.query" -> ShowContact(s.text("contact"), s.find(CONTACT_FIELDS))
+            "contact.query" -> ShowContact(contact(), s.find(CONTACT_FIELDS))
             "app.open" -> OpenApp(s.text("app_name"))
             "camera.open" -> OpenCamera(s.pick("camera_mode", CAMERA_MODES) ?: CameraMode.PHOTO)
             "device.flashlight" -> Flashlight(toggle() ?: Toggle.TOGGLE)
             "device.volume" -> volume()
-            "device.ringer" -> s.pick("ringer_mode", RINGER_MODES)?.let { Ringer(it) }
+            "device.ringer" -> ringer()
             "device.dnd" -> dnd()
             "device.brightness" -> brightness()
             "device.panel" -> s.pick("setting", SETTINGS)?.let { OpenPanel(it, toggle()) }
@@ -97,7 +115,8 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
             "web.search" -> WebSearch(s.text("search_query"))
             "knowledge.query" -> AskFact(s.text("search_query"), s.find(FACT_ASPECTS) ?: FactAspect.SUMMARY, s.normalized)
             "translate.text" -> Translate(s.text("search_query"), s.text("language"))
-            "weather.query" -> Weather(s.text("place"), range(), s.find(WEATHER_ASPECTS) ?: WeatherAspect.GENERAL)
+            // A whole sentence taken for a place is not one, and must not be looked up.
+            "weather.query" -> Weather(s.text("place")?.takeIf { it != s.normalized }, range(), s.find(WEATHER_ASPECTS) ?: WeatherAspect.GENERAL)
             "maps.search" -> MapsSearch(s.text("search_query"))
             "maps.directions" -> Directions(s.text("destination"), s.pick("travel_mode", TRAVEL_MODES) ?: TravelMode.DRIVING)
             "maps.parking" -> Parking(s.find(PARKING_ACTIONS) ?: ParkingAction.FIND)
@@ -120,9 +139,14 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
 
         private fun phone(): String? = s.text("phone_number")?.let { PhoneNumberParser.parse(it, lang) }
 
+        /** "Ella's address" is about Ella. */
+        private fun contact(): String? = s.text("contact")?.let { if (lang == Lang.EN) it.replace(OWNER, "") else it }
+
         /** A parsed phone number wins; otherwise the contact name. */
         private fun recipient(): Recipient? =
-            phone()?.let { Recipient.Number(it) } ?: s.text("contact")?.let { Recipient.Contact(it) }
+            phone()?.let { Recipient.Number(it) } ?: contact()?.let { Recipient.Contact(it) }
+
+        private fun body(): String? = s.said("message_body")?.let { Emoji.insert(it, lang) }
 
         private fun toggle(): Toggle? = s.pick("on_off", TOGGLES)
 
@@ -138,7 +162,7 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
         fun datetime(context: TimeContext, strip: List<String> = emptyList()): DateTimeValue? {
             val whenText = s.joined("datetime")?.replace(POSSESSIVE, "$1")?.let { removePhrases(it, strip) }?.ifBlank { null }
             val recurrence = s.joined("recurrence")
-            val together = listOfNotNull(whenText, recurrence).joinToString(" ")
+            val together = listOfNotNull(whenText, recurrence).joinToString(" ").let { if (it == "la mañana") "por la mañana" else it }
             if (together.isEmpty()) return null
             dates.parse(together, lang, context)?.let { return it }
             // The two phrases may not combine into one sentence; read them apart and merge the days.
@@ -191,22 +215,66 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
             return listOf(time, time.plusHours(12)).minBy { abs(it.toSecondOfDay() - old.toSecondOfDay()) }
         }
 
+        /** "Cancel my alarms" is all of them, like "cancel all my alarms". */
+        private fun several() = s.contextHas(ALL) || s.contextHas(PLURALS)
+
+        /** What identifies an alarm or a reminder was said and cannot be read: any other one would be the wrong one. */
+        private fun unread(type: String, value: Any?) = value == null && s.text(type) != null
+
         private fun alarmControl(): ControlAlarm? {
-            val action = s.find(ALARM_ACTIONS) ?: return null
+            val text = newTimeText()
+            // A new time says it all: "set my 7:30 alarm to go off at 8", "make it half an hour earlier".
+            val action = s.find(ALARM_ACTIONS).let { if (text == null || it == AlarmAction.SNOOZE) it else AlarmAction.MOVE } ?: return null
             // Alarms are mostly for the morning, so an hour without am/pm names that one.
             val which = datetime(TimeContext.ALARM)?.let { morning(it, s.joined("datetime")) }
-            val target = s.text("new_datetime")?.let { text -> dates.parse(text, lang, TimeContext.ALARM)?.let { if (which?.time == null) morning(it, text) else it } }
-            return ControlAlarm(action, which?.time, statedDate(which), s.text("label"), newTime(target, which?.time), s.contextHas(ALL))
+            val days = daysOf(which)
+            if (which == null && unread("datetime", days)) return null
+            val shift = text?.let { shift(it) }
+            val target = text?.takeIf { shift == null }?.let { dates.parse(it, lang, TimeContext.ALARM)?.let { at -> if (which?.time == null) morning(at, it) else at } }
+            return ControlAlarm(action, which?.time, days?.start, s.text("label"), newTime(target, which?.time), several(), last(days), which?.partOfDay == true, shift)
+        }
+
+        /** "Al viernes" and "a mañana" are Friday and tomorrow. */
+        private fun newTimeText(): String? = s.text("new_datetime")?.replace(TO_THE, "el ")?.replace(TO_DAY, "")
+
+        /** "An hour later", "media hora antes", or a length alone, which goes the way the verb says. Never a time on the clock. */
+        private fun shift(text: String): Duration? {
+            if (CLOCK_TIME.containsMatchIn(text)) return null
+            val length = DurationParser.parse(text.replace(DIRECTION, "").trim(), lang) ?: return null
+            return if (hasPhrase(padded(text), EARLIER) || s.contextHas(EARLIER)) length.negated() else length
+        }
+
+        /** The day or days [which] is on, or the ones of a phrase that is only about days ("the weekend"). */
+        private fun daysOf(which: DateTimeValue?): DateRange? =
+            if (which != null) statedDate(which)?.let { DateRange(it, it) } else s.joined("datetime")?.let { dates.parseRange(it, lang) }
+
+        private fun last(days: DateRange?) = days?.endInclusive?.takeIf { it != days.start }
+
+        private fun timerControl(): ControlTimer? {
+            val length = duration()
+            if (unread("duration", length)) return null
+            // "Take five minutes off" and "make it five minutes longer" change the time; they do not stop or set it.
+            val by = length?.let { if (s.contextHas(LESS_TIME) || TAKE_OFF.containsMatchIn(s.context)) it.negated() else if (s.contextHas(MORE_TIME)) it else null }
+            if (by != null) return ControlTimer(TimerAction.ADD, s.text("label"), by, several())
+            return s.find(TIMER_ACTIONS)?.let { ControlTimer(it, s.text("label"), length, several()) }
+        }
+
+        private fun cancelReminder(): CancelReminder? {
+            val which = datetime(TimeContext.REMINDER)
+            val days = daysOf(which)
+            if (which == null && unread("datetime", days)) return null
+            return CancelReminder(s.text("task"), days?.start, which?.time, listName(), s.contextHas(DONE), several(), last(days), which?.partOfDay == true)
         }
 
         private fun eventControl(): ControlEvent? {
-            val action = s.find(EVENT_ACTIONS) ?: return null
+            val text = newTimeText()
+            val action = if (text != null) EventAction.MOVE else s.find(EVENT_ACTIONS) ?: return null
             val which = datetime(TimeContext.EVENT)
-            val text = s.text("new_datetime")
-            var target = text?.let { dates.parse(it, lang, TimeContext.EVENT) }
+            val shift = text?.let { shift(it) }
+            var target = text?.takeIf { shift == null }?.let { dates.parse(it, lang, TimeContext.EVENT) }
             // "Move it to 5" says nothing about the day, so the hour reads as on any other day and not as the next one from now.
             if (target != null && target.assumedDate) target = dates.parse((if (lang == Lang.EN) "tomorrow " else "mañana ") + text, lang, TimeContext.EVENT)?.copy(date = null)
-            return ControlEvent(action, s.text("event_title"), statedDate(which), which?.takeIf { !it.partOfDay }?.time, target?.date, newTime(target, which?.time))
+            return ControlEvent(action, s.text("event_title")?.let { if (lang == Lang.EN) it.replace(OWNER, "") else it }, statedDate(which), which?.takeIf { !it.partOfDay }?.time, target?.date, newTime(target, which?.time), shift)
         }
 
         // ---- reminders and events ------------------------------------------------------------------------------------
@@ -214,7 +282,7 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
         private fun reminder(): CreateReminder {
             val dt = datetime(TimeContext.REMINDER)
             val trigger = s.text("trigger")?.let { lookup(padded(it), TRIGGERS) }
-            return CreateReminder(s.text("task"), dt?.let { firstOccurrence(it) }, dt?.repeat ?: ONE_OFF, listName(), trigger)
+            return CreateReminder(s.said("task"), dt?.let { firstOccurrence(it) }, dt?.repeat ?: ONE_OFF, listName(), trigger)
         }
 
         /** The list's own name: "my shopping list" and "la lista de la compra" are "shopping" and "compra". */
@@ -228,7 +296,7 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
                 allDay -> dt.date?.atStartOfDay()
                 else -> firstOccurrence(dt)
             }
-            return CreateEvent(s.text("event_title"), start, duration(), allDay, s.text("location"))
+            return CreateEvent(s.said("event_title"), start, duration(), allDay, s.text("location"))
         }
 
         // ---- device, media and the rest ------------------------------------------------------------------------------
@@ -246,8 +314,15 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
             return end.date?.let { Duration.between(now, it.atTime(end.time ?: MORNING)) }?.takeIf { it > Duration.ZERO }
         }
 
+        /** "Turn off silent mode" is the sound back on. */
+        private fun ringer(): Ringer? {
+            val mode = s.pick("ringer_mode", RINGER_MODES) ?: return null
+            return Ringer(if (s.text("ringer_mode") != null && s.find(TOGGLES) == Toggle.OFF) RingerMode.NORMAL else mode)
+        }
+
         private fun mediaControl(): ControlMedia? {
             val amount = duration()
+            lookup(padded(s.normalized), PLAY_AGAIN)?.let { return ControlMedia(it, null) }
             val action = s.pick("media_action", MEDIA_ACTIONS) ?: return null
             // "Skip 30 seconds" and "go back 15 seconds" move inside the song, not between songs.
             return when {
@@ -284,7 +359,7 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
             val stream = s.pick("volume_stream", VOLUME_STREAMS) ?: VolumeStream.MEDIA
             val level = s.text("level")
             if (level != null && hasPhrase(padded(level), MAX_WORDS)) return Volume(stream, VolumeAction.MAX, null)
-            percent(level)?.let { return Volume(stream, VolumeAction.SET, it) }
+            (percent(level) ?: contextLevel())?.let { return Volume(stream, VolumeAction.SET, it) }
             val action = s.pick("level", VOLUME_ACTIONS) ?: return null
             return Volume(stream, action, null)
         }
@@ -296,14 +371,22 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
                 if (hasPhrase(folded, MAX_WORDS)) return Brightness(LevelAction.MAX, null)
                 if (hasPhrase(folded, MIN_WORDS)) return Brightness(LevelAction.MIN, null)
             }
-            percent(level)?.let { return Brightness(LevelAction.SET, it) }
+            (percent(level) ?: contextLevel()?.takeIf { it > LOWEST })?.let { return Brightness(LevelAction.SET, it) }
             val action = s.pick("level", LEVEL_ACTIONS) ?: return null
             return Brightness(action, null)
         }
 
-        /** "50", "50%", "fifty percent", "30 por ciento", "half", "la mitad" -> 0..100, else null. */
+        /** "Volume to half" and "minimum volume" have no level of their own. The lowest one can still be heard. */
+        private fun contextLevel(): Int? = if (s.text("level") != null) null else if (s.contextHas(HALF)) 50 else if (s.contextHas(MIN_WORDS)) LOWEST else null
+
+        /** "50", "50%", "fifty percent", "30 por ciento", "half", "la mitad", "5 out of 10" -> 0..100, else null. */
         private fun percent(level: String?): Int? {
             if (level == null) return null
+            val part = OUT_OF.find(level)?.let { level.substring(0, it.range.first) to level.substring(it.range.last + 1) }
+            if (part != null) {
+                val most = NumberParser.parseInt(part.second, lang)?.takeIf { it > 0 } ?: return null
+                return percent(part.first)?.takeIf { it <= most }?.let { it * 100 / most }
+            }
             val words = Fold.key(level.replace("%", " ")).split(' ').filter { it.isNotEmpty() && it !in PERCENT_NOISE }
             if (words.isEmpty()) return null
             if (words.joinToString(" ") in HALF_WORDS) return 50
@@ -324,6 +407,9 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
         /** The trimmed text of the first [type] span. */
         fun text(type: String): String? = spans.firstOrNull { it.type == type && it.text.isNotBlank() }?.text?.trim()
 
+        /** Like [text], with the capitals and punctuation it was said with. */
+        fun said(type: String): String? = spans.firstOrNull { it.type == type && it.text.isNotBlank() }?.said?.trim()
+
         /** Every [type] span, in text order, as one phrase. */
         fun joined(type: String): String? = spans.filter { it.type == type && it.text.isNotBlank() }.ifEmpty { null }?.joinToString(" ") { it.text.trim() }
 
@@ -334,6 +420,11 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
                 val text = span.text.trim()
                 if (text.isEmpty()) continue
                 val inRange = span.start in 0..span.end && span.end <= chars.size
+                if (span.type == "task" && inRange) {
+                    // What to remember can have its day in the middle, and then it is not there as one text.
+                    for (i in span.start until span.end) chars[i] = ' '
+                    continue
+                }
                 val at = if (inRange && normalized.substring(span.start, span.end).contains(text)) {
                     normalized.indexOf(text, span.start)
                 } else {
@@ -356,7 +447,10 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
         }
     }
 
-    private companion object {
+    internal companion object {
+        /** The slots whose own words are kept: they are sent, saved or shown as they were said. */
+        val DICTATED = setOf("message_body", "note_text", "task", "event_title", "email_subject")
+
         val ONE_OFF = Recurrence(emptySet())
         val MORNING: LocalTime = LocalTime.of(8, 0)
         val LIST_WORDS = Regex("^(?:(?:my|the|our|mi|la|nuestra)(?: |$))?(?:lista (?:de |del )?(?:(?:la|el|las|los) )?)?|(?: list)$")
@@ -364,6 +458,11 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
         val MORE = Regex(" (?:more|extra|más|mas)\\b")
         val ANOTHER = Regex("\\b(?:another|other)\\b")
         val OTRO = Regex("\\botr[oa]\\b")
+        val OWNER = Regex("(?<=s)'$|'s$")
+        val TO_THE = Regex("^al ")
+        val TO_DAY = Regex("^a (?=mañana|pasado mañana|hoy|la semana|el )")
+        val CLOCK_TIME = Regex("\\d:\\d")
+        val DIRECTION = Regex("(?:^(?:by|to|for|back|forward|otr[oa]|en) )|(?: (?:later|earlier|sooner|before|after|back|forward|más tarde|mas tarde|más temprano|más pronto|antes|después|despues|más|mas))")
         val POSSESSIVE = Regex("\\b(today|tonight|tomorrow|[a-z]+day)'s\\b")
 
         /** Folded text with a space at both ends, so that finding a padded phrase in it is a whole-word match. */
@@ -376,6 +475,10 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
         fun <T> table(vararg groups: Pair<T, String>): List<Pair<String, T>> =
             groups.flatMap { (value, text) -> phrases(text).map { it to value } }.sortedByDescending { it.first.count { c -> c == ' ' } }
 
+        /** Spanish verbs with what they carry behind: "borra" is also "bórrala" and "bórramelo". */
+        fun forms(verbs: String): String =
+            verbs.split(',').map { it.trim() }.flatMap { verb -> listOf("", "la", "lo", "las", "los", "le", "me", "mela", "melo").map { verb + it } }.joinToString()
+
         fun <T> lookup(padded: String, table: List<Pair<String, T>>): T? = table.firstOrNull { it.first in padded }?.second
 
         fun hasPhrase(padded: String, phrases: List<String>): Boolean = phrases.any { it in padded }
@@ -387,19 +490,37 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
             return rest.trim()
         }
 
+        val EDIT = phrases("edit, change, modify, adjust, edita, editar, cambia, cambiar, modifica, modificar, ajusta")
+        val EARLIER = phrases("earlier, sooner, forward, bring, before, antes, mas temprano, mas pronto, adelanta, adelantar, adelantame, adelantala, adelantalo")
+        val LESS_TIME = phrases("subtract, shorten, shorter, reduce, less, quitale, restale, resta, restar, acorta, recorta, menos")
+        val MORE_TIME = phrases("longer, lengthen, extend, increase, bump, knock, on, onto, sube, subele, sumale, anadele, ponle, dale, alarga, amplia")
+        val TAKE_OFF = Regex(" (?:take|knock|shave|cut) .*\\boff ")
+        val CALLING = Regex(
+            " (?:(?:call|video|phone|telephone|ring|dial|redial|buzz|speak|talk|contact|connect|reach)\\w*|bell|line|through|number|" +
+                "(?:llam|rellam|videollam|marca|marque|telef|habl|comunic|contact|conect|devuelv|devolv)\\w*|toque|timbrazo|ponme con|pasame con|numero) ",
+        )
+        val REMOVING = phrases(
+            "delete, remove, cancel, clear, erase, drop, scrap, scratch, rid, dismiss, forget, never mind, dont, do not, no longer, off, stop, strike, wipe, empty, undo, " +
+                forms("borra, elimina, quita, cancela, anula, suprime, descarta, tacha, saca, vacia, olvida, limpia, desactiva") +
+                ", borrar, eliminar, quitar, cancelar, anular, tachar, sacar, olvidar, olvidate, deja de, no me, no hace, no necesito, fuera, deshaz",
+        )
         val WAKE = phrases("wake, despiertame, despertarme, despertador")
         val SPEAKER = phrases("speaker, speakerphone, loudspeaker, altavoz, manos libres")
-        val REDIAL = phrases("redial, call again, call them again, call it again, call that number again, last number, vuelve a llamar, volver a llamar, rellamar, rellama, remarca, ultimo numero, llama otra vez, llama de nuevo")
+        val REDIAL = phrases("redial, call again, call them again, call it again, call that number again, last number, vuelve a llamar, volver a llamar, vuelve a marcar, rellamar, rellama, remarca, ultimo numero, llama otra vez, llama de nuevo")
         val MISSED = phrases("missed, perdidas, perdida, perdido")
         val NEXT = phrases("next, proxima, proximo, siguiente")
         val ALL_DAY = phrases("all day, allday, todo el dia")
         val MAX_WORDS = phrases("max, maximum, full, maximo, tope, al maximo, a tope")
         val MIN_WORDS = phrases("min, minimum, lowest, minimo, al minimo")
         val ALL = phrases("all, every, both, todas, todos, ambas, ambos")
+        val PLURALS = phrases("alarms, timers, reminders, alarmas, despertadores, temporizadores, recordatorios")
         val DONE = phrases("done, complete, completed, finished, tick, tick off, check off, cross off, hecho, hecha, completa, completado, completada, terminado, terminada, tacha, ya he")
         val UNTIL = phrases("until, till, hasta")
         val COUNTDOWN = phrases("how many days, how long, how many weeks, days until, days till, days left, days to, cuantos dias, cuanto falta, cuanto queda, cuantas semanas")
         val SIDES = phrases("sided, side, sides, caras, lados")
+        val HALF = phrases("half, half way, halfway, mitad, a la mitad")
+        val OUT_OF = Regex(" (?:out of|of|sobre|de) ")
+        const val LOWEST = 10
         val PERCENT_NOISE = setOf("percent", "per", "cent", "por", "ciento", "porciento", "to", "at", "the", "al", "a", "el", "en", "level", "nivel")
         val HALF_WORDS = setOf("half", "mitad", "la mitad", "medio")
         val ONE_WORDS = setOf("a", "an", "one", "un", "una", "uno")
@@ -417,31 +538,34 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
         val MESSAGING_APPS = CALLING_APPS + table(MessagingApp.SMS to "sms")
         val INBOXES = MESSAGING_APPS + table(MessagingApp.EMAIL to "email, emails, e mail, mail, mails, inbox, correo, correos, bandeja de entrada")
         val CALL_ACTIONS = table(
-            CallAction.HANG_UP to "hang up, end, cuelga, colgar, termina, finaliza",
-            CallAction.REJECT to "reject, decline, ignore, dont answer, do not answer, dont pick up, voicemail, rechaza, rechazar, ignora, no contestes, no lo cojas, " +
-                "no cojas, no respondas, buzon",
-            CallAction.ANSWER to "answer, pick up, accept, take, get, contesta, contestar, coge, cogelo, descuelga, responde, acepta, atiende",
+            CallAction.HANG_UP to "hang up, end, finish, disconnect, terminate, cut, stop, drop, put the phone down, " + forms("cuelga, termina, finaliza, corta, acaba") + ", colgar, cortar, acabar, pon fin",
+            CallAction.REJECT to "reject, decline, refuse, ignore, dont answer, do not answer, dont pick up, voicemail, " + forms("rechaza, ignora, deniega") + ", rechazar, no contestes, " +
+                "no lo cojas, no la cojas, no le cojas, no cojas, no quiero coger, no puedo coger, no quiero contestar, no puedo contestar, no quiero hablar, no puedo hablar, " +
+                "no respondas, no atiendas, buzon, contestador",
+            CallAction.ANSWER to "answer, pick up, accept, take, get, " + forms("contesta, coge, descuelga, responde, acepta, atiende") + ", contestar, coger, descolgar, aceptar, atender",
         )
         val ALARM_ACTIONS = table(
-            AlarmAction.SNOOZE to "snooze, more minutes, let me sleep, sleep in, pospon, posponer, posponla, aplaza, aplazala, minutos mas, dejame dormir",
-            AlarmAction.MOVE to "move, change, reschedule, push, shift, bring forward, mueve, mover, cambia, cambiar, pasa, retrasa, adelanta",
-            AlarmAction.STOP to "stop, silence, shut off, para, parar, deten, detener, silencia, calla",
-            AlarmAction.OFF to "off, turn off, switch off, disable, deactivate, apaga, apagar, desactiva, desactivar, desconecta",
-            AlarmAction.DELETE to "delete, remove, cancel, clear, get rid of, erase, borra, borrar, elimina, eliminar, quita, quitar, cancela, cancelar, anula, anular",
-            AlarmAction.ON to "on, turn on, switch on, enable, activate, activa, activar, enciende, encender, reactiva",
+            AlarmAction.SNOOZE to "snooze, more minutes, let me sleep, sleep in, pospon, posponer, posponla, aplaza, aplazala, minutos mas, dejame dormir, minutitos mas",
+            AlarmAction.MOVE to "move, change, reschedule, push, shift, bring forward, delay, postpone, modify, adjust, edit, " + forms("mueve, cambia, pasa, retrasa, adelanta, atrasa, modifica, ajusta, edita") + ", mover, cambiar, retrasar, adelantar, atrasar, modificar",
+            AlarmAction.STOP to "stop, silence, shut off, shut, para, parar, deten, detener, silencia, calla",
+            AlarmAction.OFF to "off, turn off, switch off, disable, deactivate, dont need, do not need, no longer need, " + forms("apaga, desactiva, desconecta") + ", apagar, desactivar, no necesito",
+            AlarmAction.DELETE to "delete, remove, cancel, clear, get rid of, erase, kill, scrap, fuera, " + forms("borra, elimina, quita, cancela, anula") + ", borrar, eliminar, quitar, cancelar, anular",
+            AlarmAction.ON to "on, turn on, switch on, enable, activate, reactivate, " + forms("activa, enciende, reactiva") + ", activar, encender, reactivar",
         )
         val TIMER_ACTIONS = table(
-            TimerAction.PAUSE to "pause, hold, freeze, pausa, pausar, congela",
-            TimerAction.RESUME to "resume, continue, unpause, restart, reanuda, reanudar, continua, continuar, sigue, reactiva",
+            TimerAction.PAUSE to "pause, hold, freeze, pausa, pausar, congela, interrumpe",
+            TimerAction.RESUME to "resume, continue, unpause, restart, carry on, reanuda, reanudar, continua, continuar, sigue, reactiva, en marcha",
             TimerAction.ADD to "add, more, extend, give, put, anade, anadir, suma, sumale, agrega, alarga, amplia, dale, mas",
             TimerAction.SET to "change, reset, set, make, cambia, cambiar, ajusta, deja",
-            TimerAction.CANCEL to "cancel, stop, delete, remove, end, clear, kill, off, turn off, cancela, cancelar, para, parar, deten, detener, borra, borrar, " +
-                "elimina, eliminar, quita, quitar, apaga, anula, termina",
+            TimerAction.CANCEL to "cancel, stop, delete, remove, end, clear, kill, off, turn off, dismiss, get rid of, scrap, dont need, do not need, no longer need, " +
+                forms("cancela, para, deten, borra, elimina, quita, apaga, anula, termina, desactiva") +
+                ", cancelar, parar, detener, borrar, eliminar, quitar, apagar, desactivar, no necesito, fuera",
         )
         val EVENT_ACTIONS = table(
-            EventAction.MOVE to "move, reschedule, change, push, push back, postpone, shift, bring forward, mueve, mover, cambia, cambiar, pasa, pasar, aplaza, " +
-                "aplazar, retrasa, retrasar, adelanta, adelantar, reprograma",
-            EventAction.DELETE to "cancel, delete, remove, clear, cancela, cancelar, borra, borrar, elimina, eliminar, quita, quitar, anula, anular",
+            EventAction.MOVE to "move, reschedule, change, push, push back, postpone, delay, switch, shift, bring forward, " +
+                forms("mueve, cambia, pasa, aplaza, retrasa, adelanta, atrasa, reprograma") + ", mover, cambiar, pasar, aplazar, retrasar, adelantar, reprogramar",
+            EventAction.DELETE to "cancel, cancelled, canceled, delete, remove, clear, call off, scrap, get rid of, drop, unschedule, take, off, " +
+                forms("cancela, borra, elimina, quita, anula, saca, vacia, desconvoca, suspende") + ", cancelar, borrar, eliminar, quitar, anular, sacar, suspendido, anulado, cancelado",
         )
         val CONTACT_FIELDS = table(
             ContactField.EMAIL to "email, email address, e mail, mail, correo, correo electronico",
@@ -450,11 +574,11 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
             ContactField.PHONE to "number, numbers, phone, telephone, mobile, cell, numero, telefono, movil, fijo",
         )
         val TRIGGERS = table(
-            ReminderTrigger.LEAVE_CAR to "leave the car, leave my car, out of the car, out of my car, off the car, baje del coche, bajo del coche, salga del coche, deje el coche",
+            ReminderTrigger.LEAVE_CAR to "leave the car, leave my car, leaving the car, getting out of the car, bajar del coche, salir del coche, bajarme del coche, out of the car, out of my car, off the car, baje del coche, bajo del coche, salga del coche, deje el coche",
             ReminderTrigger.ENTER_CAR to "car, the car, coche, el coche",
-            ReminderTrigger.LEAVE_HOME to "leave home, leave the house, leave my house, leave my place, salga de casa, salgo de casa, vaya de casa, voy de casa",
+            ReminderTrigger.LEAVE_HOME to "leave home, leave the house, leave my house, leave my place, leaving home, leaving the house, leaving my house, salir de casa, salga de casa, salgo de casa, vaya de casa, voy de casa",
             ReminderTrigger.ARRIVE_HOME to "home, the house, my place, casa, a casa",
-            ReminderTrigger.LEAVE_WORK to "leave work, leave the office, leave my office, finish work, off work, out of work, salga del trabajo, salgo del trabajo, salga de trabajar, " +
+            ReminderTrigger.LEAVE_WORK to "leave work, leave the office, leave my office, leaving work, leaving the office, finish work, finishing work, off work, out of work, salir del trabajo, salir de trabajar, salir de la oficina, salga del trabajo, salgo del trabajo, salga de trabajar, " +
                 "salgo de trabajar, salga de la oficina, salgo de la oficina, vaya del trabajo",
             ReminderTrigger.ARRIVE_WORK to "work, the office, trabajo, trabajar, oficina",
         )
@@ -520,21 +644,21 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
             VolumeAction.MUTE to "mute, silence, silencia, silenciar, mutea, quita, quitale, quita el sonido, sin sonido",
             VolumeAction.MAX to "max, maximum, max out, full, all the way up, maximo, al maximo, a tope, tope",
             VolumeAction.UP to "up, louder, raise, increase, boost, higher, sube, subir, subele, subelo, subeme, aumenta, aumentar, " +
-                "mas alto, mas fuerte, mas volumen, arriba",
+                "mas alto, mas fuerte, mas volumen, arriba, too quiet, too low, cant hear, cannot hear, muy bajo, demasiado bajo, no oigo, no se oye, no lo oigo",
             VolumeAction.DOWN to "down, lower, quieter, softer, decrease, reduce, baja, bajar, bajale, bajalo, bajame, disminuye, " +
-                "disminuir, reducir, mas bajo, mas flojo, menos volumen, menos, abajo",
+                "disminuir, reducir, mas bajo, mas flojo, menos volumen, menos, abajo, too loud, muy alto, demasiado alto, muy fuerte, demasiado fuerte",
         )
         val LEVEL_ACTIONS = table(
             LevelAction.MAX to "max, maximum, max out, maximize, full, brightest, all the way up, maximo, al maximo, a tope, tope",
             LevelAction.MIN to "min, minimum, minimize, lowest, dimmest, all the way down, minimo, al minimo",
             LevelAction.DOWN to "down, darker, dimmer, dim, lower, decrease, reduce, baja, bajar, bajame, disminuye, disminuir, reducir, " +
-                "menos, mas oscura, mas oscuro, abajo",
+                "menos, mas oscura, mas oscuro, abajo, less, darken, too bright, oscurece, oscurecer, brilla mucho, brilla demasiado, deslumbra, muy brillante, demasiado brillante, muy clara, demasiado clara",
             LevelAction.UP to "up, brighter, brighten, lighter, increase, raise, boost, higher, sube, subir, subeme, aumenta, aumentar, " +
-                "mas, mas clara, mas claro, mas brillante, arriba",
+                "mas, mas clara, mas claro, mas brillante, arriba, more, too dark, too dim, aclara, aclarar, muy oscura, muy oscuro, demasiado oscura, demasiado oscuro",
         )
         val RINGER_MODES = table(
             RingerMode.NORMAL to "normal, sound, ring, loud, unmute, unsilence, sonido, timbre, quita el silencio",
-            RingerMode.SILENT to "silent, silence, mute, muted, silencio, silencia, silenciar, silenciado, sin sonido",
+            RingerMode.SILENT to "silent, silence, mute, muted, silencio, silencioso, silenciosa, silencia, silenciar, silenciado, sin sonido",
             RingerMode.VIBRATE to "vibrate, vibration, vibracion, vibrar, vibra, vibre, vibrador",
         )
         val SETTINGS = table(
@@ -548,6 +672,12 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
             SettingPanel.NFC to "nfc",
             SettingPanel.WIFI to "wifi, wi fi, wireless",
             SettingPanel.BLUETOOTH to "bluetooth",
+        )
+        val PLAY_AGAIN = table(
+            MediaAction.REPEAT_OR_SHUFFLE to "on repeat, repeat mode, loop, shuffle, bucle, modo repeticion, aleatorio, aleatoria",
+            MediaAction.RESTART to "it again, song again, song over, track over, track again, this again, that again, start over, over again, restart, replay, repeat, from the start, from the beginning, from the top, " +
+                "ponla otra vez, ponlo otra vez, cancion otra vez, tema otra vez, repite, repetir, repitela, repitelo, desde el principio, vuelve a poner, vuelve a ponerla, vuelve a ponerlo, " +
+                "ponla de nuevo, ponlo de nuevo, vuelve a empezar",
         )
         val MEDIA_ACTIONS = table(
             MediaAction.FORWARD to "fast forward, forward, skip ahead, skip forward, jump ahead, jump forward, go forward, adelanta, adelantar, avanza, avanzar",

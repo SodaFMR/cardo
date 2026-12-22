@@ -23,6 +23,8 @@ import io.github.sodafmr.cardo.brain.text.Fold
 /** From here on a match is good enough to act on without asking. */
 internal const val SURE = 0.85f
 
+internal fun sameNumber(a: String, b: String, country: String): Boolean = a == b || (a.isNotEmpty() && b.isNotEmpty() && PhoneNumberUtils.areSamePhoneNumber(a, b, country))
+
 /** Finds the person the user means, and asks when it could be more than one. */
 internal class People(private val env: ActionEnv, private val source: ContactSource) {
     private fun book(): AddressBook {
@@ -87,7 +89,7 @@ internal class People(private val env: ActionEnv, private val source: ContactSou
 
     fun nameOf(number: String): String? = known().contacts.firstOrNull { contact -> contact.phones.any { sameNumber(it.digits, number) } }?.name
 
-    fun sameNumber(a: String, b: String): Boolean = a == b || (a.isNotEmpty() && b.isNotEmpty() && PhoneNumberUtils.areSamePhoneNumber(a, b, env.country))
+    fun sameNumber(a: String, b: String): Boolean = sameNumber(a, b, env.country)
 
     /** True when [term] is somebody in the address book, so that it is not looked up on the internet. */
     fun isContact(term: String): Boolean {

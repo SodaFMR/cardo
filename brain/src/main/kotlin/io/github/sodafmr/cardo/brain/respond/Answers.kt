@@ -36,7 +36,7 @@ internal class Answers(private val w: ResponseWriter, private val clock: Clock, 
             is Outcome.CallControlled -> w.response(lang, t("done.call.${outcome.action}", lang))
             is Outcome.MessageSent -> {
                 val to = outcome.recipientName?.let { t("to.person", lang, it) }.orEmpty()
-                w.response(lang, w.vary("done.sent", lang, to + t("app.on.${outcome.app}", lang)))
+                w.response(lang, w.vary("done.sent", lang, to + w.onApp(outcome, lang)))
             }
             is Outcome.MessagesRead -> messagesRead(outcome.messages, command as? ReadMessages, lang)
 
@@ -60,7 +60,8 @@ internal class Answers(private val w: ResponseWriter, private val clock: Clock, 
                 w.response(lang, if (timer.label == null) w.vary("done.timer", lang, length) else t("done.timer.label", lang, length, timer.label), card = Card.Timers(listOf(timer)))
             }
             is Outcome.TimersListed -> timersListed(outcome.timers, command as? ShowTimers, lang)
-            is Outcome.TimerChanged -> timerChanged(outcome, lang)
+            is Outcome.TimerChanged -> timerChanged(outcome, (command as? ControlTimer)?.duration, lang)
+            Outcome.Restored -> w.response(lang, t("done.restored", lang))
             is Outcome.StopwatchStarted -> w.response(lang, t("done.stopwatch.started", lang))
             is Outcome.StopwatchStopped -> w.response(lang, t("done.stopwatch.stopped", lang, Formats.duration(outcome.elapsed, lang)))
 
@@ -71,6 +72,7 @@ internal class Answers(private val w: ResponseWriter, private val clock: Clock, 
                 both(lang) { spoken ->
                     val task = w.quote(outcome.task, lang, spoken)
                     when {
+                        outcome.count > 1 -> t(if (outcome.done) "done.reminder.done.other" else "done.reminder.cancelled.other", lang, outcome.count.toString())
                         outcome.done -> t("done.reminder.done", lang, task)
                         list != null -> t("done.list.removed", lang, outcome.task, w.listName(list, lang))
                         else -> t("done.reminder.cancelled", lang, task)
@@ -202,15 +204,18 @@ internal class Answers(private val w: ResponseWriter, private val clock: Clock, 
     private fun messagesRead(messages: List<IncomingMessage>, asked: ReadMessages?, lang: Lang): Response {
         if (messages.isEmpty()) return w.response(lang, w.noMessages(asked, lang))
         val header = if (messages.size > 1) t(if (messages.all { it.app == MessagingApp.EMAIL }) "done.emails.count" else "done.messages.count", lang, messages.size.toString()) else null
-        val lines = messages.map { m -> t("done.messages.line", lang, m.sender.shown, m.appLabel, m.text?.shown ?: t("done.messages.code.hidden", lang)) }
+        val lines = messages.map { m -> t("done.messages.line", lang, sender(m, "sender.unmatched.shown", lang), m.appLabel, m.text?.shown ?: t("done.messages.code.hidden", lang)) }
         val spoken =
             messages.take(MAX_SPOKEN).map { m ->
                 val says = "done.messages.says.${m.app}".takeIf { Phrasebook.find(it, lang) != null } ?: "done.messages.says"
-                if (m.text == null) t("done.messages.code", lang, m.sender.shown, m.appLabel) else w.endSentence(t(says, lang, m.sender.shown, m.appLabel, w.spokenBody(m.text.shown, lang)))
+                if (m.text == null) t("done.messages.code", lang, m.sender.shown, m.appLabel) else w.endSentence(t(says, lang, sender(m, "sender.unmatched", lang), m.appLabel, w.spokenBody(m.text.shown, lang)))
             }
         val speech = (listOfNotNull(header) + spoken + listOfNotNull(more(messages.size, MAX_SPOKEN, lang))).joinToString(" ")
         return w.response(lang, (listOfNotNull(header) + lines).joinToString("\n"), speech, Card.Messages(messages))
     }
+
+    /** Anybody can call themselves "Mum" in most apps, so a name that is not tied to a contact is said to be only that. */
+    private fun sender(m: IncomingMessage, unmatched: String, lang: Lang) = m.sender.shown.let { if (m.matched || it.none(Char::isLetter)) it else t(unmatched, lang, it) }
 
     private fun more(total: Int, said: Int, lang: Lang) = if (total > said) t("done.more", lang, (total - said).toString()) else null
 
@@ -279,13 +284,13 @@ internal class Answers(private val w: ResponseWriter, private val clock: Clock, 
         return w.response(lang, text, card = Card.Timers(timers))
     }
 
-    private fun timerChanged(o: Outcome.TimerChanged, lang: Lang): Response {
+    private fun timerChanged(o: Outcome.TimerChanged, amount: Duration?, lang: Lang): Response {
         val one = o.timers.singleOrNull()
         val key = "done.timer.${o.action}"
         if (o.action == TimerAction.CANCEL) {
             return w.response(lang, if (o.timers.size > 1) t("$key.other", lang, o.timers.size.toString()) else one?.label?.let { t("$key.label", lang, it) } ?: t(key, lang))
         }
-        val text = t(key, lang) + (one?.let { " " + w.sentenceCase(left(it, lang)) + "." }.orEmpty())
+        val text = t(if (o.action == TimerAction.ADD && amount?.isNegative == true) "$key.less" else key, lang) + (one?.let { " " + w.sentenceCase(left(it, lang)) + "." }.orEmpty())
         return w.response(lang, text, card = Card.Timers(o.timers).takeIf { o.timers.isNotEmpty() })
     }
 
@@ -304,7 +309,7 @@ internal class Answers(private val w: ResponseWriter, private val clock: Clock, 
         return both(lang, Card.Reminder(o.task, at)) { spoken -> text.replace("{task}", if (o.list != null && whenText == null) o.task else w.quote(o.task, lang, spoken)) }
     }
 
-    private fun reminderWhen(at: LocalDateTime, repeat: Recurrence, lang: Lang): String =
+    internal fun reminderWhen(at: LocalDateTime, repeat: Recurrence, lang: Lang): String =
         Formats.recurrence(repeat, lang)?.let { Formats.atTime(at.toLocalTime(), lang) + " " + it } ?: Formats.whenText(at, today, lang, on = true)
 
     private fun remindersListed(items: List<ReminderItem>, asked: ListReminders?, lang: Lang): Response {

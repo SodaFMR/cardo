@@ -23,6 +23,7 @@ import io.github.sodafmr.cardo.brain.schema.FailReason
 import io.github.sodafmr.cardo.brain.schema.NextAlarm
 import io.github.sodafmr.cardo.brain.schema.Outcome
 import io.github.sodafmr.cardo.brain.schema.Recurrence
+import io.github.sodafmr.cardo.brain.schema.Restore
 import io.github.sodafmr.cardo.brain.schema.ShowAlarms
 import java.time.DayOfWeek
 import java.time.Duration
@@ -160,12 +161,33 @@ class ClockTest : ActionsTest() {
         assertEquals("gym", done<Outcome.AlarmChanged>(change(AlarmAction.OFF, time = LocalTime.of(7, 0))).alarms.single().label)
         assertEquals(false, done<Outcome.AlarmsListed>(ShowAlarms).alarms.single { it.label == "gym" }.enabled)
         assertEquals(LocalTime.of(7, 0), done<Outcome.AlarmChanged>(change(AlarmAction.DELETE, label = "the gym")).alarms.single().time)
-        // There is none at seven now, so it is the one in the evening, and "to eight" is in the evening too.
-        assertEquals(LocalTime.of(20, 0), done<Outcome.AlarmChanged>(change(AlarmAction.MOVE, time = LocalTime.of(7, 0), newTime = LocalTime.of(8, 0))).alarms.single().time)
+        // There is none at seven now, so it asks about the one in the evening, and "to eight" is in the evening too.
+        assertEquals(LocalTime.of(20, 0), agreed<Outcome.AlarmChanged>(change(AlarmAction.MOVE, time = LocalTime.of(7, 0), newTime = LocalTime.of(8, 0))).alarms.single().time)
         assertEquals(listOf("2026-12-22T20:00", "2026-12-23T08:00"), asked.map { "$it" })
         assertFails(FailReason.NOT_FOUND, change(AlarmAction.DELETE, time = LocalTime.of(5, 0)))
-        assertEquals(2, done<Outcome.AlarmChanged>(change(AlarmAction.DELETE, all = true)).alarms.size)
+        assertEquals(2, agreed<Outcome.AlarmChanged>(change(AlarmAction.DELETE, all = true)).alarms.size)
         assertEquals(emptyList<LocalDateTime>(), asked)
+        done<Outcome.Restored>(Restore)
+        assertEquals(listOf("2026-12-22T20:00", "2026-12-23T08:00"), asked.map { "$it" })
+        assertFails(FailReason.NOT_FOUND, Restore)
+    }
+
+    @Test
+    fun `only the alarm that was said is changed without asking`() {
+        alarm(7, label = "gym", repeat = Recurrence(DayOfWeek.entries.toSet()))
+        alarm(21, label = "take the pills")
+        val nearly = listOf(
+            change(AlarmAction.DELETE, label = "pills"), change(AlarmAction.DELETE, time = LocalTime.of(9, 0)), change(AlarmAction.DELETE, time = LocalTime.of(7, 0), date = LocalDate.of(2026, 12, 24)),
+            change(AlarmAction.OFF, all = true), change(AlarmAction.MOVE, label = "pills", newTime = LocalTime.of(22, 0)),
+        )
+        for (command in nearly) assertTrue("$command", run(command) is ActionResult.NeedsConfirmation)
+        assertEquals(2, done<Outcome.AlarmsListed>(ShowAlarms).alarms.count { it.enabled })
+        // A yes is for the alarm that was read out, not for the best match at that moment.
+        val question = run(change(AlarmAction.DELETE, label = "pills")) as ActionResult.NeedsConfirmation
+        alarm(22, label = "pills")
+        assertEquals("take the pills", done<Outcome.AlarmChanged>(question.command, question.chosen, confirmed = true).alarms.single().label)
+        // An hour later is the same alarm at another time.
+        assertEquals(LocalTime.of(8, 0), done<Outcome.AlarmChanged>(change(AlarmAction.MOVE, label = "gym").copy(shift = Duration.ofHours(1))).alarms.single().time)
     }
 
     @Test
@@ -284,7 +306,8 @@ class ClockTest : ActionsTest() {
         assertEquals(clock.instant() + Duration.ofMinutes(6), done<Outcome.TimerChanged>(timer(TimerAction.RESUME)).timers.single().endsAt)
         assertEquals(11L, done<Outcome.TimerChanged>(timer(TimerAction.ADD, "pasta", 5)).timers.single().remaining.toMinutes())
         assertEquals(3L, done<Outcome.TimerChanged>(timer(TimerAction.SET, "pizza", 3)).timers.single().remaining.toMinutes())
-        assertEquals(2, done<Outcome.TimerChanged>(timer(TimerAction.CANCEL, all = true)).timers.size)
+        assertEquals(1L, done<Outcome.TimerChanged>(ControlTimer(TimerAction.ADD, "pizza", Duration.ofMinutes(-2), false)).timers.single().remaining.toMinutes())
+        assertEquals(2, agreed<Outcome.TimerChanged>(timer(TimerAction.CANCEL, all = true)).timers.size)
         assertEquals(emptyList<LocalDateTime>(), asked)
     }
 
@@ -314,8 +337,11 @@ class ClockTest : ActionsTest() {
         val id = core.entries.value.single().id
         assertEquals("pasta", title(id))
         assertEquals("Timer", notifications.getNotification("clock", id.toInt()).publicVersion.extras.getCharSequence(Notification.EXTRA_TITLE).toString())
+        // On a locked phone these need the unlock.
+        assertEquals(listOf(true, true), notifications.getNotification("clock", id.toInt()).actions.map { it.isAuthenticationRequired })
         hear(ClockReceiver.PAUSE, id)
         assertEquals(emptyList<LocalDateTime>(), asked)
+        assertEquals(listOf(true, true), notifications.getNotification("clock", id.toInt()).actions.map { it.isAuthenticationRequired })
         hear(ClockReceiver.RESUME, id)
         assertEquals(1, asked.size)
         hear(ClockReceiver.STOP, id)
@@ -340,6 +366,7 @@ class ClockTest : ActionsTest() {
         clock.advance(Duration.ofHours(8))
         hear(ClockReceiver.DUE, id)
         assertEquals("comprar pan", title(id))
+        assertEquals(listOf(true, true), notifications.getNotification("clock", id.toInt()).actions.map { it.isAuthenticationRequired })
         assertEquals("Recordatorio", notifications.getNotification("clock", id.toInt()).publicVersion.extras.getCharSequence(Notification.EXTRA_TITLE).toString())
         hear(ClockReceiver.SNOOZE, id)
         assertEquals(listOf("2026-12-22T18:10"), asked.map { "$it" })

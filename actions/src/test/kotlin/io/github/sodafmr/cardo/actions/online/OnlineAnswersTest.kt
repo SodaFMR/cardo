@@ -7,6 +7,7 @@ import io.github.sodafmr.cardo.brain.schema.ActionResult
 import io.github.sodafmr.cardo.brain.schema.AskFact
 import io.github.sodafmr.cardo.brain.schema.CardoPermission
 import io.github.sodafmr.cardo.brain.schema.Choice
+import io.github.sodafmr.cardo.brain.schema.FailReason
 import io.github.sodafmr.cardo.brain.schema.ConvertUnits
 import io.github.sodafmr.cardo.brain.schema.DateRange
 import io.github.sodafmr.cardo.brain.schema.FactAspect
@@ -79,8 +80,12 @@ class OnlineAnswersTest : ActionsTest() {
         assertEquals("zahara de los atunes", (net.asked.single() as NetQuery.WeatherInTown).town.text)
         // A contact is never a place to look up.
         net.asked.clear()
-        assertEquals(HandoffReason.NO_ANSWER, done<Outcome.HandedOff>(weather("Marta Ruiz")).reason)
+        for (phrase in listOf("Marta Ruiz", "my mother's house", "la casa de mi hermana", "calle Sol 3")) {
+            assertEquals(phrase, ActionResult.NeedsSlot("place"), run(weather(phrase)))
+            assertEquals(phrase, ActionResult.Failed(FailReason.NOT_FOUND), run(weather(phrase), chosen = Choice("place", phrase, null)))
+        }
         assertEquals(emptyList<NetQuery>(), net.asked)
+        assertEquals("nor to the browser", emptyList<Intent>(), started)
     }
 
     // ---- consent and failures --------------------------------------------------------------------------------------

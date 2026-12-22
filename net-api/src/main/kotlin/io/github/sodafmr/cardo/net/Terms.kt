@@ -23,7 +23,20 @@ value class SafeTerm private constructor(val text: String) {
         const val MAX_LENGTH = 60
         const val MAX_WORDS = 8
         private val WHITE_SPACE = Regex("\\s+")
+        private const val MAX_PLACE_LENGTH = 40
+        private const val MAX_PLACE_WORDS = 4
+        private val PLACE = Regex("[\\p{L}\\p{M}][\\p{L}\\p{M} '’-]*")
+        private val SOMEBODYS = Regex("(?i)(?<!\\p{L})(?:my|your|his|her|its|our|their|mi|mis|tu|tus|su|sus|nuestr[oa]s?|vuestr[oa]s?)(?!\\p{L})|['’]s(?!\\p{L})")
         private val DIGITS = Regex("\\d(?:[ .-]?\\d){4}")
+
+        /**
+         * [text] when it reads like the name of a town: a few words of letters, and nobody's ("my mother's house"). Null
+         * for anything else, and for somebody in the address book.
+         */
+        fun place(text: String, isContact: (String) -> Boolean): SafeTerm? =
+            from(text, said = "", isContact)?.takeIf { term ->
+                term.text.length <= MAX_PLACE_LENGTH && term.text.count { it == ' ' } < MAX_PLACE_WORDS && PLACE.matches(term.text) && !SOMEBODYS.containsMatchIn(term.text)
+            }
 
         /**
          * [text] when it is safe to send; null when it is long, has an email address or five digits in a row, is the

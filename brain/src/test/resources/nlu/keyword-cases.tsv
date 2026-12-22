@@ -736,7 +736,7 @@ es	pospón la alarma	alarm.control	-	ControlAlarm(action=SNOOZE)
 es	retrasa la alarma de las 7 a las 7 y media	alarm.control	datetime=de las 7|new_datetime=las 7 y media	ControlAlarm(action=MOVE, time=07:00, newTime=07:30)
 es	desactiva la alarma del viernes	alarm.control	datetime=del viernes	ControlAlarm(action=OFF, date=2026-11-06)
 es	déjame dormir un poco más	alarm.control	-	ControlAlarm(action=SNOOZE)
-es	activa mis alarmas	alarm.control	-	ControlAlarm(action=ON)
+es	activa mis alarmas	alarm.control	-	ControlAlarm(action=ON, all=true)
 es	cambia la alarma	alarm.control	-	ControlAlarm(action=MOVE)
 es	cambia la alarma de las 7	alarm.control	datetime=de las 7	ControlAlarm(action=MOVE, time=07:00)
 # timer.control

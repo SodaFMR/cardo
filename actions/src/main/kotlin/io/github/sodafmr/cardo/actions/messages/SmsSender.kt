@@ -18,6 +18,9 @@ class SmsSender(private val context: Context) {
     /** False on a tablet without a phone in it, where Android may take the message and do nothing. */
     val works: Boolean get() = context.packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY)
 
+    /** How many text messages [text] takes. */
+    fun parts(text: String): Int = context.getSystemService(SmsManager::class.java).divideMessage(text).size
+
     /** False when the phone says that it could not send it. No answer in time counts as sent: the phone goes on trying. */
     suspend fun send(digits: String, text: String): Boolean {
         val sms = context.getSystemService(SmsManager::class.java)

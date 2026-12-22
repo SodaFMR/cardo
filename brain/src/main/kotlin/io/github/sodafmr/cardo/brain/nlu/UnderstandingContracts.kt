@@ -3,8 +3,8 @@ package io.github.sodafmr.cardo.brain.nlu
 import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.brain.schema.Command
 
-/** [start] and [end] are offsets into the normalized text. */
-data class SlotSpan(val type: String, val text: String, val start: Int, val end: Int)
+/** [start] and [end] are offsets into the normalized text. [said] is [text] with the capitals and punctuation it had. */
+data class SlotSpan(val type: String, val text: String, val start: Int, val end: Int, val said: String = text)
 
 data class Interpretation(
     val intent: String,

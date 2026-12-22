@@ -109,6 +109,7 @@ class ResponseWriterTest {
             Outcome.TimersListed(listOf(pastaTimer)),
             Outcome.TimersListed(listOf(pastaTimer, pastaTimer.copy(id = 2, label = null, endsAt = null))),
             Outcome.NoteDeleted,
+            Outcome.Restored,
             Outcome.ReminderCreated(1, "milk", null, Recurrence(emptySet()), list = "shopping"),
             Outcome.ReminderCreated(1, "milk", null, Recurrence(emptySet()), trigger = ReminderTrigger.ARRIVE_HOME),
             Outcome.ReminderCancelled("milk", done = true),
@@ -542,13 +543,13 @@ class ResponseWriterTest {
     fun `confirm a message reads back body and recipient with exactly two buttons`() {
         val cmd = SendMessage(Recipient.Contact("Ana"), "running late", MessagingApp.SMS)
         val en = writer.confirm(cmd, null, Lang.EN)
-        assertEquals("Send “running late” to Ana?", en.display)
-        assertEquals("Send running late to Ana?", en.speech)
+        assertEquals("Send “running late” to Ana by text?", en.display)
+        assertEquals("Send running late to Ana by text?", en.speech)
         assertEquals(listOf(UiAction.Confirm, UiAction.CancelAction), en.buttons)
         assertEquals(Card.Message("Ana", "running late", MessagingApp.SMS), en.card)
         val es = writer.confirm(SendMessage(Recipient.Contact("Ana"), "llego tarde", MessagingApp.SMS), null, Lang.ES)
-        assertEquals("¿Envío «llego tarde» a Ana?", es.display)
-        assertEquals("Envío llego tarde a Ana?", es.speech)
+        assertEquals("¿Envío “llego tarde” a Ana por SMS?", es.display)
+        assertEquals("Envío llego tarde a Ana por SMS?", es.speech)
         assertEquals(listOf(UiAction.Confirm, UiAction.CancelAction), es.buttons)
     }
 
@@ -557,15 +558,15 @@ class ResponseWriterTest {
         val cmd = SendMessage(Recipient.Contact("ana"), "hi", MessagingApp.WHATSAPP)
         val r = writer.confirm(cmd, Outcome.MessageSent("Ana García", MessagingApp.WHATSAPP), Lang.EN)
         assertEquals("Send “hi” to Ana García on WhatsApp?", r.display)
-        assertEquals("¿Envío «hi» a Ana García por WhatsApp?", writer.confirm(cmd, Outcome.MessageSent("Ana García", MessagingApp.WHATSAPP), Lang.ES).display)
+        assertEquals("¿Envío “hi” a Ana García por WhatsApp?", writer.confirm(cmd, Outcome.MessageSent("Ana García", MessagingApp.WHATSAPP), Lang.ES).display)
     }
 
     @Test
     fun `confirm a message to a number speaks the digits`() {
         val cmd = SendMessage(Recipient.Number("612345678"), "hi", MessagingApp.SMS)
         val r = writer.confirm(cmd, null, Lang.EN)
-        assertEquals("Send “hi” to 612 345 678?", r.display)
-        assertEquals("Send hi to 6 1 2, 3 4 5, 6 7 8?", r.speech)
+        assertEquals("Send “hi” to 612 345 678 by text?", r.display)
+        assertEquals("Send hi to 6 1 2, 3 4 5, 6 7 8 by text?", r.speech)
         assertEquals(Card.Message("612 345 678", "hi", MessagingApp.SMS), r.card)
     }
 
@@ -573,7 +574,12 @@ class ResponseWriterTest {
     fun `confirm a reply`() {
         val r = writer.confirm(ReplyMessage("ok", "k1"), Outcome.MessageSent("Ana", MessagingApp.WHATSAPP), Lang.EN)
         assertEquals("Reply “ok” to Ana on WhatsApp?", r.display)
-        assertEquals("¿Respondo «ok»?", writer.confirm(ReplyMessage("ok"), null, Lang.ES).display)
+        assertEquals("¿Respondo “ok”?", writer.confirm(ReplyMessage("ok"), null, Lang.ES).display)
+        val other = Outcome.MessageSent("Mum", MessagingApp.ANY, "Flashlight")
+        assertEquals("Reply “ok” to Mum in the app Flashlight?", writer.confirm(ReplyMessage("ok"), other, Lang.EN).display)
+        assertEquals("¿Respondo “ok” a Mum en la aplicación Flashlight?", writer.confirm(ReplyMessage("ok"), other, Lang.ES).display)
+        val long = Outcome.MessageSent("Ana", MessagingApp.SMS, parts = 2)
+        assertEquals("Reply “ok” to Ana by text? It goes as 2 texts.", writer.confirm(ReplyMessage("ok"), long, Lang.EN).display)
         assertEquals(listOf(UiAction.Confirm, UiAction.CancelAction), r.buttons)
     }
 
@@ -588,13 +594,24 @@ class ResponseWriterTest {
     }
 
     @Test
+    fun `calling back says who or what number it is, and what a premium number is`() {
+        val back = CallLast(CallLastKind.CALL_BACK, "612345678")
+        assertEquals("Call Ana?", writer.confirm(back, Outcome.CallStarted("Ana", "612345678", null), Lang.EN).display)
+        assertEquals("¿Llamo a Ana?", writer.confirm(back, Outcome.CallStarted("Ana", "612345678", null), Lang.ES).display)
+        assertEquals("Call 6 1 2, 3 4 5, 6 7 8?", writer.confirm(back, Outcome.CallStarted(null, "612345678", null), Lang.EN).speech)
+        val premium = Outcome.CallStarted(null, "806123123", null, premium = true)
+        assertEquals("Call 806 123 123? It's a premium-rate number.", writer.confirm(back, premium, Lang.EN).display)
+        assertEquals("¿Llamo al 806 123 123? Es un número de tarificación especial.", writer.confirm(CallNumber("806123123", false), premium, Lang.ES).display)
+    }
+
+    @Test
     fun `confirm an event with an inferred time reads back title day and time`() {
         val cmd = CreateEvent("Dentist", LocalDateTime.of(2026, 11, 5, 15, 0), Duration.ofHours(1), false, null)
         assertEquals("Add “Dentist” tomorrow at 3:00 PM?", writer.confirm(cmd, null, Lang.EN).display)
-        assertEquals("¿Añado «Dentist» mañana a las 15:00?", writer.confirm(cmd, null, Lang.ES).display)
+        assertEquals("¿Añado “Dentist” mañana a las 15:00?", writer.confirm(cmd, null, Lang.ES).display)
         val friday = cmd.copy(start = LocalDateTime.of(2026, 11, 6, 15, 0))
         assertEquals("Add “Dentist” on Friday at 3:00 PM?", writer.confirm(friday, null, Lang.EN).display)
-        assertEquals("¿Añado «Dentist» el viernes a las 15:00?", writer.confirm(friday, null, Lang.ES).display)
+        assertEquals("¿Añado “Dentist” el viernes a las 15:00?", writer.confirm(friday, null, Lang.ES).display)
     }
 
     @Test

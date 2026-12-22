@@ -37,6 +37,8 @@ import java.time.Duration
 internal class Media(private val env: ActionEnv, private val apps: Apps) {
     fun control(command: ControlMedia): ActionResult {
         val action = command.action
+        // Android gives no way to change this in another app.
+        if (action == MediaAction.REPEAT_OR_SHUFFLE) fail(FailReason.NOT_SUPPORTED)
         if (!env.permissions.has(CardoPermission.NOTIFICATION_ACCESS)) {
             press(KEYS[action] ?: stop(ActionResult.NeedsPermission(CardoPermission.NOTIFICATION_ACCESS)))
             return Done(Outcome.MediaDone(action))
@@ -57,6 +59,8 @@ internal class Media(private val env: ActionEnv, private val apps: Apps) {
             MediaAction.PREVIOUS -> controls.skipToPrevious()
             MediaAction.FORWARD -> seek(player, command.amount ?: JUMP)
             MediaAction.BACK -> seek(player, (command.amount ?: JUMP).negated())
+            MediaAction.RESTART -> if (player.can(PlaybackState.ACTION_SEEK_TO)) controls.seekTo(0) else controls.skipToPrevious()
+            MediaAction.REPEAT_OR_SHUFFLE -> Unit
         }
         return Done(Outcome.MediaDone(action))
     }

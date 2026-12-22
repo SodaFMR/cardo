@@ -68,6 +68,15 @@ import io.github.sodafmr.cardo.brain.schema.VolumeStream
 import io.github.sodafmr.cardo.brain.schema.Weather
 import io.github.sodafmr.cardo.brain.schema.WeatherAspect
 import io.github.sodafmr.cardo.brain.schema.WebSearch
+import io.github.sodafmr.cardo.brain.schema.AlarmAction
+import io.github.sodafmr.cardo.brain.schema.ControlAlarm
+import io.github.sodafmr.cardo.brain.schema.ControlTimer
+import io.github.sodafmr.cardo.brain.schema.ReminderTrigger
+import io.github.sodafmr.cardo.brain.schema.ShowContact
+import io.github.sodafmr.cardo.brain.schema.TimerAction
+import io.github.sodafmr.cardo.brain.schema.ControlEvent
+import io.github.sodafmr.cardo.brain.schema.EventAction
+import io.github.sodafmr.cardo.brain.schema.ContactField
 import io.github.sodafmr.cardo.brain.schema.Yes
 import io.github.sodafmr.cardo.brain.text.TextNormalizer
 import java.time.Clock
@@ -417,6 +426,54 @@ class CommandBuilderTest {
         assertEquals(Directions("work", TravelMode.CYCLING), build("maps.directions", "directions to work by bike", Lang.EN, "destination" to "work", "travel_mode" to "bike"))
         // a mode word inside the destination does not count
         assertEquals(Directions("the train station", TravelMode.DRIVING), build("maps.directions", "navigate to the train station", Lang.EN, "destination" to "the train station"))
+    }
+
+    @Test
+    fun movingSomethingByAnAmount() {
+        fun alarm(text: String, lang: Lang, by: String) = (build("alarm.control", text, lang, "new_datetime" to by) as ControlAlarm).let { listOf(it.action, it.shift, it.newTime) }
+        val hour = Duration.ofHours(1)
+        assertEquals(listOf(AlarmAction.MOVE, hour, null), alarm("move my alarm an hour later", Lang.EN, "an hour later"))
+        assertEquals(listOf(AlarmAction.MOVE, hour.negated(), null), alarm("bring my alarm forward an hour", Lang.EN, "an hour"))
+        assertEquals(listOf(AlarmAction.MOVE, Duration.ofMinutes(30).negated(), null), alarm("pon la alarma media hora antes", Lang.ES, "media hora antes"))
+        assertEquals(listOf(AlarmAction.MOVE, null, LocalTime.of(7, 30)), alarm("push my alarm back to 7:30", Lang.EN, "7:30"))
+        val event = build("calendar.control", "push the dentist back half an hour", Lang.EN, "event_title" to "dentist", "new_datetime" to "half an hour") as ControlEvent
+        assertEquals(EventAction.MOVE to Duration.ofMinutes(30), event.action to event.shift)
+        val less = build("timer.control", "take five minutes off the timer", Lang.EN, "duration" to "five minutes")
+        assertEquals(ControlTimer(TimerAction.ADD, null, Duration.ofMinutes(-5), false), less)
+        val more = build("timer.control", "make the timer three minutes longer", Lang.EN, "duration" to "three minutes")
+        assertEquals(ControlTimer(TimerAction.ADD, null, Duration.ofMinutes(3), false), more)
+    }
+
+    @Test
+    fun leavingIsNotArriving() {
+        fun trigger(text: String, lang: Lang, words: String) = (build("reminder.create", text, lang, "task" to if (lang == Lang.EN) "buy bread" else "comprar pan", "trigger" to words) as CreateReminder).trigger
+        assertEquals(ReminderTrigger.LEAVE_WORK, trigger("recuérdame comprar pan al salir del trabajo", Lang.ES, "al salir del trabajo"))
+        assertEquals(ReminderTrigger.LEAVE_HOME, trigger("recuérdame comprar pan al salir de casa", Lang.ES, "al salir de casa"))
+        assertEquals(ReminderTrigger.LEAVE_WORK, trigger("remind me to buy bread when leaving work", Lang.EN, "leaving work"))
+        assertEquals(ReminderTrigger.ARRIVE_WORK, trigger("recuérdame comprar pan al llegar al trabajo", Lang.ES, "al llegar al trabajo"))
+        assertEquals(ReminderTrigger.ARRIVE_HOME, trigger("remind me to buy bread when i get home", Lang.EN, "when i get home"))
+    }
+
+    @Test
+    fun playingItAgain() {
+        for ((text, lang) in listOf("play that again" to Lang.EN, "start this song over" to Lang.EN, "ponla otra vez" to Lang.ES)) assertEquals(ControlMedia(MediaAction.RESTART), build("media.control", text, lang), text)
+        for ((text, lang) in listOf("put this song on repeat" to Lang.EN, "turn on shuffle" to Lang.EN, "pon el modo aleatorio" to Lang.ES)) assertEquals(ControlMedia(MediaAction.REPEAT_OR_SHUFFLE), build("media.control", text, lang), text)
+    }
+
+    @Test
+    fun whoseAddress() {
+        assertEquals(ShowContact("ella", ContactField.ADDRESS), build("contact.query", "what's ella's address", Lang.EN, "contact" to "ella's"))
+    }
+
+    @Test
+    fun silentModeOffIsLoud() {
+        assertEquals(Ringer(RingerMode.NORMAL), build("device.ringer", "turn off silent mode", Lang.EN, "ringer_mode" to "silent mode"))
+        assertEquals(Ringer(RingerMode.SILENT), build("device.ringer", "pon el móvil en silencioso", Lang.ES))
+    }
+
+    @Test
+    fun aWholeSentenceIsNotAPlace() {
+        assertNull((build("weather.query", "is it windy at my mother's", Lang.EN, "place" to "is it windy at my mother's") as Weather).place)
     }
 
     @Test

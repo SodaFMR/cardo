@@ -18,6 +18,7 @@ import io.github.sodafmr.cardo.actions.messages.Messengers
 import io.github.sodafmr.cardo.actions.messages.SmsSender
 import io.github.sodafmr.cardo.actions.online.OnlineAnswers
 import io.github.sodafmr.cardo.actions.people.AndroidContacts
+import io.github.sodafmr.cardo.actions.people.Callee
 import io.github.sodafmr.cardo.actions.people.Calls
 import io.github.sodafmr.cardo.actions.people.ContactSource
 import io.github.sodafmr.cardo.actions.people.People
@@ -33,7 +34,7 @@ import kotlinx.coroutines.withContext
 
 /** Everything Cardo can do on the phone. One for the whole app. */
 class CardoActions internal constructor(private val env: ActionEnv, online: OnlineServices, choices: NetChoices, contacts: ContactSource) : ActionExecutor {
-    constructor(env: ActionEnv, online: OnlineServices, choices: NetChoices) : this(env, online, choices, AndroidContacts(env.context.contentResolver))
+    constructor(env: ActionEnv, online: OnlineServices, choices: NetChoices) : this(env, online, choices, AndroidContacts.get(env.context))
 
     private val core = ClockCore.get(env.context)
     private val people = People(env, contacts)
@@ -64,31 +65,34 @@ class CardoActions internal constructor(private val env: ActionEnv, online: Onli
             run(command, chosen, confirmed)
         }
 
+    /** Whose number [digits] is, for the rules of the lock screen. */
+    suspend fun callee(digits: String): Callee = withContext(Dispatchers.IO) { calls.callee(digits) }
+
     /** Every command is here, and the compiler complains about one that is not. The permissions are the ones it can lose on the way. */
     private suspend fun run(command: Command, chosen: Choice?, confirmed: Boolean): ActionResult =
         when (command) {
-            is CallContact -> attempt(command, CONTACTS, CALL_PHONE) { calls.contact(command, chosen) }
+            is CallContact -> attempt(command, CONTACTS, CALL_PHONE) { calls.contact(command, chosen, confirmed) }
             is CallNumber -> attempt(command, CALL_PHONE, CONTACTS) { calls.number(command, confirmed) }
-            is CallLast -> attempt(command, CALL_LOG, CALL_PHONE) { calls.last(command) }
+            is CallLast -> attempt(command, CALL_LOG, CALL_PHONE) { calls.last(command, confirmed) }
             is CallHistory -> attempt(command, CALL_LOG, CONTACTS) { calls.history(command, chosen) }
             is ControlCall -> attempt(command, ANSWER_CALLS) { calls.control(command) }
             is SendMessage -> attempt(command, CONTACTS, SMS) { messages.send(command, chosen, confirmed) }
             is ReadMessages -> attempt(command, NOTIFICATION_ACCESS) { messages.read(command) }
-            is ReplyMessage -> attempt(command, NOTIFICATION_ACCESS) { messages.reply(command, confirmed) }
+            is ReplyMessage -> attempt(command, NOTIFICATION_ACCESS) { messages.reply(command, chosen, confirmed) }
             is ComposeEmail -> attempt(command, CONTACTS) { messages.email(command, chosen) }
 
             is SetAlarm -> attempt(command, EXACT_ALARMS) { alarms.set(command) }
             ShowAlarms -> attempt(command) { alarms.show() }
             NextAlarm -> attempt(command) { alarms.next() }
-            is ControlAlarm -> attempt(command, EXACT_ALARMS) { alarms.control(command, chosen) }
+            is ControlAlarm -> attempt(command, EXACT_ALARMS) { alarms.control(command, chosen, confirmed) }
             is SetTimer -> attempt(command, EXACT_ALARMS) { timers.set(command) }
             is ShowTimers -> attempt(command) { timers.show(command) }
-            is ControlTimer -> attempt(command, EXACT_ALARMS) { timers.control(command, chosen) }
+            is ControlTimer -> attempt(command, EXACT_ALARMS) { timers.control(command, chosen, confirmed) }
             StartStopwatch -> attempt(command) { stopwatch.start() }
             StopStopwatch -> attempt(command) { stopwatch.stop() }
             is CreateReminder -> attempt(command, EXACT_ALARMS) { reminders.create(command) }
             is ListReminders -> attempt(command) { reminders.list(command) }
-            is CancelReminder -> attempt(command) { reminders.cancel(command, chosen) }
+            is CancelReminder -> attempt(command) { reminders.cancel(command, chosen, confirmed) }
             is CreateNote -> attempt(command) { notes.create(command) }
             is ShowNotes -> attempt(command) { notes.show(command) }
 
@@ -125,6 +129,7 @@ class CardoActions internal constructor(private val env: ActionEnv, online: Onli
             is Directions -> attempt(command, CONTACTS) { maps.directions(command) }
 
             is OpenCardoSettings -> attempt(command) { settings(command) }
+            Restore -> attempt(command) { if (core.putBack()) ActionResult.Done(Outcome.Restored) else ActionResult.Failed(FailReason.NOT_FOUND) }
             // "Undo that" after a note. Any other "cancel" is for the conversation.
             Cancel -> attempt(command) { notes.undo(chosen) }
 

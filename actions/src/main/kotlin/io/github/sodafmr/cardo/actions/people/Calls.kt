@@ -13,6 +13,7 @@ import io.github.sodafmr.cardo.actions.fail
 import io.github.sodafmr.cardo.actions.messages.Messengers
 import io.github.sodafmr.cardo.actions.open
 import io.github.sodafmr.cardo.actions.rows
+import io.github.sodafmr.cardo.actions.shownName
 import io.github.sodafmr.cardo.actions.stop
 import io.github.sodafmr.cardo.actions.text
 import io.github.sodafmr.cardo.brain.schema.ActionResult
@@ -26,6 +27,7 @@ import io.github.sodafmr.cardo.brain.schema.CallLastKind
 import io.github.sodafmr.cardo.brain.schema.CallNumber
 import io.github.sodafmr.cardo.brain.schema.CardoPermission
 import io.github.sodafmr.cardo.brain.schema.Choice
+import io.github.sodafmr.cardo.brain.schema.Command
 import io.github.sodafmr.cardo.brain.schema.ControlCall
 import io.github.sodafmr.cardo.brain.schema.FailReason
 import io.github.sodafmr.cardo.brain.schema.MessagingApp
@@ -37,12 +39,15 @@ import java.time.LocalDateTime
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
 
+/** Who a number belongs to. A contact at a premium rate is [Callee.OTHER], and so is a code that changes the line. */
+enum class Callee { EMERGENCY, CONTACT, OTHER }
+
 internal class Calls(private val env: ActionEnv, private val people: People, private val messengers: Messengers) {
     private val telecom get() = env.context.getSystemService(TelecomManager::class.java)
     private val audio get() = env.context.getSystemService(AudioManager::class.java)
     private val resolver: ContentResolver get() = env.context.contentResolver
 
-    fun contact(command: CallContact, chosen: Choice?): ActionResult {
+    fun contact(command: CallContact, chosen: Choice?, confirmed: Boolean): ActionResult {
         val query = command.contact ?: stop(ActionResult.NeedsSlot("contact"))
         val app = command.app
         val contact = people.find(query, chosen) { it.phones.isNotEmpty() }
@@ -51,19 +56,39 @@ internal class Calls(private val env: ActionEnv, private val people: People, pri
         if (app != null && app != MessagingApp.SMS && app != MessagingApp.ANY && !isEmergency(phone.digits)) {
             return Done(Outcome.HandedOff(messengers.openChat(app, phone.digits, null) ?: fail(FailReason.NOT_SUPPORTED), contact.name))
         }
+        if (!opensDialer(phone.digits) && isPremium(phone.digits, env.country)) {
+            if (env.isLocked()) stop(ActionResult.NeedsUnlock(command))
+            if (!confirmed) return ActionResult.NeedsConfirmation(command, Outcome.CallStarted(contact.name, phone.digits, null, premium = true))
+        }
         return place(phone.digits, command.speaker, contact.name, phone.label.takeIf { contact.phones.size > 1 })
     }
 
     fun number(command: CallNumber, confirmed: Boolean): ActionResult {
         val digits = command.digits?.let(::dialable)?.ifEmpty { null } ?: stop(ActionResult.NeedsSlot("phone_number"))
-        if (!confirmed && !opensDialer(digits)) return ActionResult.NeedsConfirmation(command, Outcome.CallStarted(people.nameOf(digits), digits, null))
-        return place(digits, command.speaker, people.nameOf(digits), null)
+        return ask(command, digits, command.speaker, confirmed)
     }
 
-    fun last(command: CallLast): ActionResult {
+    fun last(command: CallLast, confirmed: Boolean): ActionResult {
         val wanted = if (command.kind == CallLastKind.REDIAL) setOf(CallLog.Calls.OUTGOING_TYPE) else RECEIVED
-        val entry = log().firstOrNull { it.type in wanted && it.digits.isNotEmpty() } ?: fail(FailReason.NOT_FOUND)
-        return place(entry.digits, speaker = false, entry.name, null)
+        // Once the user has been asked about a number, that is the one, whoever has called since.
+        val digits = command.digits ?: log().firstOrNull { it.type in wanted && it.digits.isNotEmpty() }?.digits ?: fail(FailReason.NOT_FOUND)
+        return ask(command.copy(digits = digits), digits, speaker = false, confirmed)
+    }
+
+    /** Calls a number that nobody chose by name, after saying whose it is. The name in the call log can be anybody's idea, so it is not used. */
+    private fun ask(command: Command, digits: String, speaker: Boolean, confirmed: Boolean): ActionResult {
+        val name = people.nameOf(digits)
+        if (!confirmed && !opensDialer(digits)) return ActionResult.NeedsConfirmation(command, Outcome.CallStarted(name, digits, null, isPremium(digits, env.country)))
+        return place(digits, speaker, name, null)
+    }
+
+    fun callee(digits: String): Callee {
+        val number = dialable(digits)
+        return when {
+            isEmergency(number) -> Callee.EMERGENCY
+            !opensDialer(number) && !isPremium(number, env.country) && people.nameOf(number) != null -> Callee.CONTACT
+            else -> Callee.OTHER
+        }
     }
 
     fun history(command: CallHistory, chosen: Choice?): ActionResult {
@@ -96,7 +121,10 @@ internal class Calls(private val env: ActionEnv, private val people: People, pri
 
     private fun place(digits: String, speaker: Boolean, name: String?, label: NumberLabel?): ActionResult {
         if (opensDialer(digits)) {
-            val dialer = Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", digits, null))
+            val number = Uri.fromParts("tel", digits, null)
+            // Over a locked phone only Android's own emergency dialer shows.
+            if (env.isLocked() && isEmergency(digits) && env.launcher.start(Intent(EMERGENCY_DIALER, number))) return Done(Outcome.HandedOff(digits, digits))
+            val dialer = Intent(Intent.ACTION_DIAL, number)
             return Done(Outcome.HandedOff(env.open(dialer) ?: fail(FailReason.NO_HANDLER_APP, "phone"), digits))
         }
         env.require(CardoPermission.CALL_PHONE)
@@ -126,11 +154,13 @@ internal class Calls(private val env: ActionEnv, private val people: People, pri
         val columns = arrayOf(CallLog.Calls.NUMBER, CallLog.Calls.CACHED_NAME, CallLog.Calls.TYPE, CallLog.Calls.DATE, CallLog.Calls.NUMBER_PRESENTATION)
         return resolver.rows(latest, columns, order = "${CallLog.Calls.DATE} DESC") {
             val shown = it.getInt(4) == CallLog.Calls.PRESENTATION_ALLOWED
-            LogRow(if (shown) dialable(it.text(0).orEmpty()) else "", it.text(1).takeIf { shown }, it.getInt(2), it.getLong(3))
+            LogRow(if (shown) dialable(it.text(0).orEmpty()) else "", it.text(1)?.takeIf { shown }?.let(::shownName), it.getInt(2), it.getLong(3))
         }
     }
 
     private companion object {
+        const val EMERGENCY_DIALER = "com.android.phone.EmergencyDialer.DIAL"
+
         /**
          * Added to the ones the phone knows from its network and country, which can be missing without a SIM card:
          * the European and other common ones, and those of Spain.
@@ -143,4 +173,20 @@ internal class Calls(private val env: ActionEnv, private val people: People, pri
         const val CALL_CHANGE_MILLIS = 3_000L
         const val POLL_MILLIS = 50L
     }
+}
+
+/** Numbers that cost more than a normal call, by country, as they are dialled there. One written with its country is found from anywhere. */
+private val PREMIUM = mapOf(
+    "ES" to Regex("(?:\\+34)?(?:80[367]|905|118|70)\\d*"),
+    "GB" to Regex("(?:\\+44|0)9\\d*|118\\d*"),
+    "FR" to Regex("(?:\\+33|0)89\\d*|118\\d*"),
+    "DE" to Regex("(?:\\+49|0)(?:900|137)\\d*|118\\d*"),
+    "US" to Regex("(?:\\+?1)?900\\d*"),
+    "CA" to Regex("(?:\\+?1)?900\\d*"),
+)
+
+/** False says little for a country that is not in the table, which is why a number that is not a contact is always read out. */
+internal fun isPremium(digits: String, country: String): Boolean {
+    val number = if (digits.startsWith("00")) "+" + digits.drop(2) else digits
+    return if (number.startsWith("+")) PREMIUM.values.any { it.matches(number) } else PREMIUM[country]?.matches(number) == true
 }

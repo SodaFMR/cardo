@@ -1,9 +1,9 @@
-package io.github.sodafmr.cardo.actions
+package io.github.sodafmr.cardo.brain.match
 
 import io.github.sodafmr.cardo.brain.text.Fold
 
 /** Finds a text by the words the user remembers of it: "the milk" finds "Buy milk and eggs". */
-internal object Words {
+object Words {
     private val EMPTY = setOf(
         "the", "a", "an", "my", "to", "of", "for", "with", "about", "on", "in", "at", "and", "that", "called",
         "el", "la", "los", "las", "un", "una", "mi", "mis", "de", "del", "a", "al", "para", "con", "sobre", "en", "y", "que", "lo",
@@ -13,10 +13,13 @@ internal object Words {
     fun <T> find(query: String, among: List<T>, text: (T) -> String): List<T> {
         val wanted = words(query)
         if (wanted.isEmpty()) return emptyList()
-        return among.filter { words(text(it)) == wanted }.ifEmpty {
+        return among.filter { same(query, text(it)) }.ifEmpty {
             among.filter { item -> tokens(text(item)).let { words -> wanted.all { word -> words.any { alike(word, it) } } } }
         }
     }
+
+    /** The same words in the same order, apart from the ones that say nothing. */
+    fun same(query: String, text: String): Boolean = words(query) == words(text)
 
     private fun tokens(text: String) = Fold.key(text).split(' ').filter { it.isNotEmpty() }
 

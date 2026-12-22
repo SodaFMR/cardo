@@ -361,8 +361,8 @@ class CardoDialogTest {
         for (words in listOf("thanks", "hello", "who are you", "what can you do")) {
             val confirming = dialog()
             confirming.onUtterance("text mum I'm late")
-            val question = confirming.onResult(ActionResult.NeedsConfirmation(textMum, null))
-            assertEquals(question, confirming.onUtterance(words), words)
+            confirming.onResult(ActionResult.NeedsConfirmation(textMum, null))
+            assertEquals(reply(expect.confirmAgain(textMum, null, Lang.EN), true), confirming.onUtterance(words), words)
             assertEquals(run(textMum, confirmed = true), confirming.onUtterance("yes"), words)
 
             val choosing = dialog()
@@ -428,14 +428,24 @@ class CardoDialogTest {
     }
 
     @Test
-    fun `an unclear answer to a confirmation is read back once more, then offers typing and stays pending`() {
-        val d = dialog()
-        d.onUtterance("text mum I'm late")
-        val asked = d.onResult(ActionResult.NeedsConfirmation(textMum, null))
-        assertEquals(asked, d.onUtterance("banana"))
-        assertEquals(reply(expect.notHeard(2, Lang.EN), true), d.onUtterance("banana"))
-        // A late yes still confirms the message instead of a bare "Okay." that reads as if it was sent.
-        assertEquals(run(textMum, confirmed = true), d.onUtterance("yes"))
+    fun `an unclear answer to a confirmation is asked once more, then it cancels`() {
+        fun pending() = dialog().also {
+            it.onUtterance("text mum I'm late")
+            it.onResult(ActionResult.NeedsConfirmation(textMum, null))
+            assertEquals(reply(expect.confirmAgain(textMum, null, Lang.EN), true), it.onUtterance("banana"))
+        }
+        assertEquals(run(textMum, confirmed = true), pending().onUtterance("yes"))
+        assertEquals(reply(expect.cancelled(Lang.EN), false), pending().onUtterance("banana"))
+    }
+
+    @Test
+    fun `only a sure yes confirms`() {
+        for ((words, confidence) in listOf("yes" to 0.6f, "he said yes" to 0.99f)) {
+            val d = dialog(understanding = fixed(words, confidence, "cardo.yes", "out_of_scope", null))
+            d.onUtterance("text mum I'm late")
+            d.onResult(ActionResult.NeedsConfirmation(textMum, null))
+            assertEquals(reply(expect.confirmAgain(textMum, null, Lang.EN), true), d.onUtterance(words), words)
+        }
     }
 
     @Test
@@ -494,7 +504,7 @@ class CardoDialogTest {
 
         val note = dialog()
         note.onUtterance("remind me")
-        assertEquals(run(CreateReminder("call ana", null, oneOff)), note.onUtterance("call Ana"))
+        assertEquals(run(CreateReminder("call Ana", null, oneOff)), note.onUtterance("call Ana"))
     }
 
     @Test

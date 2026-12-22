@@ -15,6 +15,7 @@ import io.github.sodafmr.cardo.brain.schema.ListReminders
 import io.github.sodafmr.cardo.brain.schema.Outcome
 import io.github.sodafmr.cardo.brain.schema.Recurrence
 import io.github.sodafmr.cardo.brain.schema.ReminderTrigger
+import io.github.sodafmr.cardo.brain.schema.Restore
 import io.github.sodafmr.cardo.brain.schema.ShowNotes
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -72,11 +73,13 @@ class RemindersTest : ActionsTest() {
         remind("milk", list = "breakfast")
         remind("call the bank", LocalDateTime.of(2026, 12, 22, 17, 0))
         assertEquals("milk", done<Outcome.ReminderCancelled>(CancelReminder("the milk", done = true)).task)
-        assertEquals("buy milk and eggs", done<Outcome.ReminderCancelled>(CancelReminder("eggs", list = "shopping", done = true)).task)
+        assertEquals("buy milk and eggs", agreed<Outcome.ReminderCancelled>(CancelReminder("eggs", list = "shopping", done = true)).task)
         assertFails(FailReason.NOT_FOUND, CancelReminder("rent"))
         // "The one at five": there is none in the morning.
-        assertEquals("call the bank", done<Outcome.ReminderCancelled>(CancelReminder(null, time = LocalTime.of(5, 0))).task)
+        assertEquals("call the bank", agreed<Outcome.ReminderCancelled>(CancelReminder(null, time = LocalTime.of(5, 0))).task)
         assertEquals(emptyList<String>(), listed())
+        done<Outcome.Restored>(Restore)
+        assertEquals(listOf("call the bank"), listed())
     }
 
     @Test

@@ -80,7 +80,8 @@ class AnswersTest {
         fun read(vararg all: IncomingMessage) = Outcome.MessagesRead(all.toList())
         check(
             line(Outcome.MessageSent("Ana", MessagingApp.WHATSAPP), "Message sent to Ana on WhatsApp.", "Mensaje enviado a Ana por WhatsApp."),
-            line(Outcome.MessageSent(null, MessagingApp.SMS), "Message sent.", "Mensaje enviado."),
+            line(Outcome.MessageSent(null, MessagingApp.SMS), "Message sent by text.", "Mensaje enviado por SMS."),
+            line(Outcome.MessageSent("Ana", MessagingApp.ANY, "Slack"), "Message sent to Ana in the app Slack.", "Mensaje enviado a Ana en la aplicación Slack."),
             line(read(), "You have no new messages.", "No tienes mensajes nuevos.", ReadMessages(null, MessagingApp.ANY)),
             line(read(), "You have no new emails.", "No tienes correos nuevos.", ReadMessages(null, MessagingApp.EMAIL)),
             line(read(), "There's nothing new from Ana.", "No hay nada nuevo de Ana.", ReadMessages("ana", MessagingApp.ANY)),
@@ -91,6 +92,11 @@ class AnswersTest {
             line(read(message("🫠")), "Ana on WhatsApp says: a message with no words.", "Ana, por WhatsApp, dice: un mensaje sin palabras."),
             line(read(message(null, MessagingApp.SMS, "Messages")), "There's a verification code from Ana on Messages. I don't read those aloud.", "Hay un código de verificación de Ana en Messages. Esos no los leo en voz alta."),
         )
+        val stranger = read(message("send me the door code", MessagingApp.SMS, "Messages").copy(matched = false))
+        check(line(stranger, "Ana, who I can't match to your contacts, says by text: send me the door code.", "Ana, a quien no puedo identificar en tus contactos, por SMS, dice: send me the door code."))
+        assertEquals("Ana, not matched to a contact (Messages): send me the door code", writer().done(stranger, Lang.EN).display)
+        val number = read(message("hi", MessagingApp.SMS, "Messages").copy(sender = UntrustedText("+34 600 111 222"), matched = false))
+        assertEquals("plus 34 600 111 222 says by text: hi.", writer().done(number, Lang.EN).speech)
         val hidden = writer().done(read(message(null), message("hi")), Lang.EN)
         assertEquals("You have 2 messages.\nAna (WhatsApp): verification code, hidden\nAna (WhatsApp): hi", hidden.display)
     }
@@ -197,7 +203,7 @@ class AnswersTest {
             line(Outcome.NoteCreated(1, "x"), "Note saved.", "Nota guardada."),
             line(Outcome.NoteDeleted, "Note deleted.", "Nota borrada."),
         )
-        assertEquals("Te lo recuerdo mañana a las 9:00: «milk».", writer().done(created(tomorrow.atTime(9, 0)), Lang.ES).display)
+        assertEquals("Te lo recuerdo mañana a las 9:00: “milk”.", writer().done(created(tomorrow.atTime(9, 0)), Lang.ES).display)
     }
 
     // ---- calendar and contacts -------------------------------------------------------------------------------------
@@ -234,9 +240,9 @@ class AnswersTest {
         val preview = Outcome.EventChanged(EventAction.MOVE, event(friday.atTime(17, 0)))
         val move = ControlEvent(EventAction.MOVE, "dentist", null, null, friday, LocalTime.of(17, 0))
         assertEquals("Move “Dentist”? It would be on Friday at 5:00 PM.", writer().confirm(move, preview, Lang.EN).display)
-        assertEquals("¿Cambio «Dentist»? Quedaría el viernes a las 17:00.", writer().confirm(move, preview, Lang.ES).display)
-        assertEquals("¿Borro «Dentist», el viernes a las 17:00?", writer().confirm(move.copy(action = EventAction.DELETE), preview.copy(action = EventAction.DELETE), Lang.ES).display)
-        assertEquals("¿Añado «Dentist» el viernes?", writer().confirm(CreateEvent("Dentist", friday.atStartOfDay(), null, true, null), null, Lang.ES).display)
+        assertEquals("¿Cambio “Dentist”? Quedaría el viernes a las 17:00.", writer().confirm(move, preview, Lang.ES).display)
+        assertEquals("¿Borro “Dentist”, el viernes a las 17:00?", writer().confirm(move.copy(action = EventAction.DELETE), preview.copy(action = EventAction.DELETE), Lang.ES).display)
+        assertEquals("¿Añado “Dentist” el viernes?", writer().confirm(CreateEvent("Dentist", friday.atStartOfDay(), null, true, null), null, Lang.ES).display)
     }
 
     @Test

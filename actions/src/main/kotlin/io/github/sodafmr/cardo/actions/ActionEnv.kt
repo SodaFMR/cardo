@@ -28,18 +28,20 @@ class ActionEnv(
     internal val today: LocalDate get() = LocalDate.now(clock)
     internal val now: LocalDateTime get() = LocalDateTime.now(clock)
 
-    /** The country the phone is in, for numbers written without a prefix. */
-    internal val country: String
-        get() {
-            val phone = context.getSystemService(TelephonyManager::class.java)
-            val iso = phone?.networkCountryIso?.ifEmpty { null } ?: phone?.simCountryIso?.ifEmpty { null } ?: Locale.getDefault().country
-            return iso.uppercase(Locale.ROOT)
-        }
+    internal val country: String get() = context.country
 
     internal fun require(vararg needed: CardoPermission) {
         needed.firstOrNull { !permissions.has(it) }?.let { stop(ActionResult.NeedsPermission(it)) }
     }
 }
+
+/** The country the phone is in, for numbers written without a prefix. */
+internal val Context.country: String
+    get() {
+        val phone = getSystemService(TelephonyManager::class.java)
+        val iso = phone?.networkCountryIso?.ifEmpty { null } ?: phone?.simCountryIso?.ifEmpty { null } ?: Locale.getDefault().country
+        return iso.uppercase(Locale.ROOT)
+    }
 
 /** Starts activities. The app starts them from its voice session, so that they may open from the background. */
 interface Launcher {
@@ -78,7 +80,10 @@ interface ActionSettings {
     val calendarId: Long?
     val searchEngine: SearchEngine
 
-    /** Off unless the user switched it on: a message is read back before it goes. */
+    /**
+     * Off unless the user switched it on: a message is read back before it goes. It counts only while the phone is
+     * unlocked and for somebody in the address book.
+     */
     val sendWithoutConfirming: Boolean
     val homeAddress: String?
     val workAddress: String?
