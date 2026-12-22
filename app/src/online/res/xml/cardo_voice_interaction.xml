@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- As in Cardo Offline, and it can look at the screen. From Android 17 on, an assistant that does not say so here gets nothing. -->
+<voice-interaction-service xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:sessionService="io.github.sodafmr.cardo.assistant.CardoSessionService"
+    android:recognitionService="io.github.sodafmr.cardo.assistant.CardoRecognitionService"
+    android:settingsActivity="io.github.sodafmr.cardo.MainActivity"
+    android:supportsAssist="true"
+    android:supportsLaunchVoiceAssistFromKeyguard="true"
+    android:usesAssistData="true"
+    android:usesAssistScreenshots="true"
+    tools:targetApi="37" />

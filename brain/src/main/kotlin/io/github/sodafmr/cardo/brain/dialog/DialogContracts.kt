@@ -14,8 +14,18 @@ import java.time.Duration
  * [lang] is the language chosen in settings; it fixes understanding and replies for the whole session. [ringing] is
  * what was ringing when the session opened, so that a bare "stop" or "answer" is about that. [bareWakeWord] is the
  * setting that also accepts "Cardo" on its own as the wake phrase.
+ *
+ * [external] is null unless the user has connected an AI of their own, which then gets what Cardo cannot do. It says
+ * whether some words are for it whatever command they sound like ("build me a timer for my workouts").
  */
-data class SessionInfo(val wokenByVoice: Boolean, val locked: Boolean, val lang: Lang, val ringing: Ringing? = null, val bareWakeWord: Boolean = false)
+data class SessionInfo(
+    val wokenByVoice: Boolean,
+    val locked: Boolean,
+    val lang: Lang,
+    val ringing: Ringing? = null,
+    val bareWakeWord: Boolean = false,
+    val external: ((words: String) -> Boolean)? = null,
+)
 
 sealed interface Turn {
     /**
@@ -31,6 +41,9 @@ sealed interface Turn {
      * [canUndo] = something was just created, and [DialogManager.onUndo] deletes it.
      */
     data class Reply(val response: Response, val listen: Boolean, val followUp: Boolean = false, val canUndo: Boolean = false) : Turn
+
+    /** [words] go to the user's own AI, as they were said. Whatever comes next is the next [DialogManager.onUtterance]. */
+    data class Ask(val words: String) : Turn
 
     data object Close : Turn
 }
@@ -52,4 +65,7 @@ interface DialogManager {
     fun onUndo(): Turn
 
     fun onResult(result: ActionResult): Turn
+
+    /** The user pressed something that is this [command]. It runs like a spoken one, in place of whatever was pending. */
+    fun onChosen(command: Command): Turn
 }

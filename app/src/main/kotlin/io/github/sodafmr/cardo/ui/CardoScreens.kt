@@ -149,8 +149,13 @@ internal fun CardoScreens(app: CardoApp, prefs: CardoPrefs, phone: PhoneState, d
     // One place tells the system and the alarms about the language, whichever screen changed it.
     LaunchedEffect(prefs.lang) { AppLanguage.apply(context, prefs.lang) }
     val decide: (NetMode) -> Unit = { mode ->
-        app.choices.decide(mode, app.online.hosts)
+        app.decide(mode)
         doors.refresh()
+    }
+    // Connecting an account chooses its mode, and disconnecting it goes back to the one before.
+    app.yourAi?.let { ai ->
+        val connected by ai.connected.collectAsState()
+        LaunchedEffect(connected) { doors.refresh() }
     }
     CardoTheme {
         InLanguage(prefs.lang) {
@@ -173,6 +178,7 @@ private fun Setup(app: CardoApp, prefs: CardoPrefs, phone: PhoneState, doors: Do
     val steps = onboardingSteps(phone.has(CardoPermission.MICROPHONE), voiceAvailable = true)
     val step = resumeStep(prefs.onboardingStep, steps)
     var micAsked by rememberSaveable { mutableStateOf(false) }
+    var connecting by rememberSaveable { mutableStateOf(false) }
     val state = OnboardingUiState(
         step, steps, prefs.lang, app.online.availableModes, phone.mode, phone.has(CardoPermission.MICROPHONE), micAsked,
         phone.isDefaultAssistant, phone.batteryUnrestricted, Build.MANUFACTURER, phone.permissions, prefs.bareWakeWord,
@@ -187,7 +193,10 @@ private fun Setup(app: CardoApp, prefs: CardoPrefs, phone: PhoneState, doors: Do
 
         override fun chooseLanguage(lang: Lang) = app.update { it.copy(lang = lang) }
 
-        override fun chooseMode(mode: NetMode) = decide(mode)
+        // An account comes first, and connecting it chooses the mode.
+        override fun chooseMode(mode: NetMode) {
+            if (mode == NetMode.YOUR_AI && !app.hasAccount) connecting = true else decide(mode)
+        }
 
         override fun requestMicrophone() {
             micAsked = true
@@ -202,7 +211,8 @@ private fun Setup(app: CardoApp, prefs: CardoPrefs, phone: PhoneState, doors: Do
 
         override fun finish() = app.update { it.copy(onboardingDone = true, onboardingStep = null) }
     }
-    OnboardingScreen(state, voice, callbacks)
+    val ai = app.yourAi
+    if (connecting && ai != null) ai.AccountScreen(onBack = { connecting = false }) else OnboardingScreen(state, voice, callbacks)
 }
 
 @Composable
@@ -237,6 +247,7 @@ private fun Screens(app: CardoApp, prefs: CardoPrefs, phone: PhoneState, doors: 
             PrivacyScreen(app.online.availableModes, phone.mode, phone.permissions, doors.asker::ask, { nav.go(Routes.settings(SettingsPage.MODE)) }, nav::back)
         }
         composable(SettingsRoutes.ABOUT) { AboutScreen(app.versionName, doors.openLink, { nav.go(SettingsRoutes.LICENSES) }, nav::back) }
+        app.yourAi?.let { ai -> composable(SettingsRoutes.YOUR_AI) { ai.AccountScreen(nav::back) } }
         composable(SettingsRoutes.LICENSES) { LicensesScreen(online = NetMode.ONLINE_ANSWERS in app.online.availableModes, onBack = nav::back) }
         composable(SettingsRoutes.VOICE_STEP) {
             VoiceStepScreen(app.voiceprint, prefs.lang, prefs.bareWakeWord, nav::back)
@@ -267,6 +278,8 @@ private fun Screens(app: CardoApp, prefs: CardoPrefs, phone: PhoneState, doors: 
         app.creations?.let { creationScreens(it, nav::back) }
     }
 }
+
+private val CardoApp.hasAccount get() = yourAi?.connected?.value == true
 
 /** Opens [route] once, however often it is asked for. A screen this build does not have is not opened. */
 private fun NavHostController.go(route: String) {
@@ -357,7 +370,7 @@ private fun Settings(app: CardoApp, prefs: CardoPrefs, phone: PhoneState, doors:
     val callbacks = object : SettingsCallbacks {
         override fun update(transform: (CardoPrefs) -> CardoPrefs) = app.update(transform)
 
-        override fun chooseMode(mode: NetMode) = decide(mode)
+        override fun chooseMode(mode: NetMode) = if (mode == NetMode.YOUR_AI && !app.hasAccount) nav.go(SettingsRoutes.YOUR_AI) else decide(mode)
 
         override fun grant(permission: CardoPermission) = doors.asker.ask(permission)
 

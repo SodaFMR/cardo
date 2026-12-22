@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
+import io.github.sodafmr.cardo.ai.PanelExtra
 import io.github.sodafmr.cardo.brain.schema.Response
 import io.github.sodafmr.cardo.ui.flower.FlowerState
 import kotlinx.coroutines.delay
@@ -45,6 +46,7 @@ fun PanelPhase.toFlower(): FlowerState = when (this) {
  *   flower's Success bloom once, and the flower then settles back to [phase]'s state. Pulses are counted from the value
  *   the panel first sees, so a count carried over from an earlier exchange does not replay.
  * @param canUndo what was just done can be taken back ("undo that" would work): the sheet offers it as a button.
+ * @param extra what the user's own AI answers. It is shown while there is no [response].
  * @param haptics the user has haptics on: a click when Cardo starts to listen, and one when the answer is there.
  */
 data class PanelUiState(
@@ -56,7 +58,11 @@ data class PanelUiState(
     val successPulse: Int = 0,
     val canUndo: Boolean = false,
     val haptics: Boolean = true,
-)
+    val extra: PanelExtra? = null,
+) {
+    /** A tap on the bloom stops what Cardo or the user's own AI says or writes, and Cardo listens. */
+    val canInterrupt get() = phase in setOf(PanelPhase.Speaking, PanelPhase.Result, PanelPhase.Error) || (phase == PanelPhase.Thinking && extra != null)
+}
 
 /** Test tags for the parts of the panel that tests find by structure rather than by text. */
 object PanelTags {

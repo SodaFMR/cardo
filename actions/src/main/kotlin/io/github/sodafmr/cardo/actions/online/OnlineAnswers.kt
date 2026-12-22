@@ -91,14 +91,18 @@ internal class OnlineAnswers(private val env: ActionEnv, private val services: O
 
     suspend fun fact(command: AskFact, confirmed: Boolean): ActionResult {
         // Results, markets and news: no service that Cardo could use for everybody has them.
-        if (command.aspect == FactAspect.LIVE) return handOff(command, command.question, if (offline) HandoffReason.ONLINE_OFF else null, confirmed)
+        if (command.aspect == FactAspect.LIVE) return unknown(command, if (offline) HandoffReason.ONLINE_OFF else null, confirmed)
         val topic = command.topic ?: stop(ActionResult.NeedsSlot("search_query"))
         if (offline) return handOff(command, command.question, HandoffReason.ONLINE_OFF, confirmed)
-        val term = SafeTerm.from(topic, command.question, people::isContact) ?: return handOff(command, command.question, HandoffReason.NO_ANSWER, confirmed)
+        val term = SafeTerm.from(topic, command.question, people::isContact) ?: return unknown(command, HandoffReason.NO_ANSWER, confirmed)
         val answer = ask(command, NetQuery.Fact(term, property(command.aspect, Fold.key(command.question), Fold.key(topic)), languageTag))
-        if (answer !is NetAnswer.Fact) return handOff(command, command.question, reason(answer), confirmed)
+        if (answer !is NetAnswer.Fact) return unknown(command, reason(answer), confirmed)
         return Done(Outcome.FactIs(answer.title.shown, aspect(answer.property), answer.text?.shown, answer.date, answer.amount, answer.unit, answer.url))
     }
+
+    /** The user's own AI gets the question next when there is one, and the browser when there is not. */
+    private fun unknown(command: AskFact, reason: HandoffReason?, confirmed: Boolean): ActionResult =
+        if (choices.mode == NetMode.YOUR_AI) ActionResult.Failed(FailReason.NOT_FOUND) else handOff(command, command.question, reason, confirmed)
 
     /** One aspect can be several properties, and the words of the [question] say which. */
     private fun property(aspect: FactAspect, question: String, topic: String): FactProperty {

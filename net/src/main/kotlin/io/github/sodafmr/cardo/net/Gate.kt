@@ -7,6 +7,9 @@ import java.net.URL
 /** Which modes may use a host. */
 enum class Channel(val modes: Set<NetMode>) {
     ANSWERS(setOf(NetMode.ONLINE_ANSWERS, NetMode.YOUR_AI)),
+
+    /** The user's own account with an AI. */
+    AI(setOf(NetMode.YOUR_AI)),
 }
 
 /** Every host Cardo can talk to. The network security file of the app and `gradle/privacy/hosts.txt` list the same ones. */
@@ -17,6 +20,10 @@ enum class NetHost(val host: String, val channel: Channel = Channel.ANSWERS) {
     WIKIPEDIA_ES("es.wikipedia.org"),
     WIKIDATA("www.wikidata.org"),
     RATES("www.ecb.europa.eu"),
+    OPENAI("api.openai.com", Channel.AI),
+    OPENAI_SIGN_IN("auth.openai.com", Channel.AI),
+    CLAUDE("api.anthropic.com", Channel.AI),
+    OPENROUTER("openrouter.ai", Channel.AI),
 }
 
 /** Thrown before anything is opened when the user's choice does not allow it. */

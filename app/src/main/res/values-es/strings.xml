@@ -183,7 +183,7 @@
     <string name="mode_online_detail">Cardo envía la ciudad o el tema por el que preguntas a Open-Meteo, Wikipedia, Wikidata y el Banco Central Europeo. No envía tu voz, tus contactos ni tus mensajes.</string>
     <string name="mode_your_ai">Tu IA</string>
     <string name="mode_your_ai_body">Respuestas en línea, y tu IA para lo demás.</string>
-    <string name="mode_your_ai_detail">Cuando Cardo no tiene respuesta propia, envía el texto de tu pregunta al servicio de IA que conectes con tu clave.</string>
+    <string name="mode_your_ai_detail">Cuando Cardo no tiene respuesta propia, envía el texto de tu pregunta a una cuenta de IA que conectas tú. Esa cuenta la pagas tú, y Cardo no cobra nada.</string>
     <string name="onboarding_offline_title">Esto es Cardo Offline</string>
     <string name="onboarding_offline_body">Esta versión no tiene permiso de internet, así que Android le impide enviar nada. Las llamadas, los mensajes, las alarmas, los recordatorios y las notas funcionan igual.</string>
 
@@ -448,8 +448,8 @@
     <string name="settings_music_app_ask">Preguntarme la primera vez</string>
     <string name="settings_send_without_confirming">Enviar sin confirmar</string>
     <string name="settings_send_without_confirming_body">Cardo envía el mensaje dictado sin leértelo antes.</string>
-    <string name="settings_mode_your_ai">Conectar tu IA</string>
-    <string name="settings_mode_your_ai_body">El servicio y tu clave</string>
+    <string name="settings_mode_your_ai">Tu cuenta de IA</string>
+    <string name="settings_mode_your_ai_body">Conéctala, mira lo que ha gastado y pon sus límites</string>
 
     <!-- Settings: sounds and haptics -->
     <string name="settings_earcons">Sonidos</string>
@@ -460,7 +460,7 @@
     <!-- Settings: privacy -->
     <string name="settings_history">Guardar un historial</string>
     <string name="settings_history_body">Recuerda lo que preguntas, solo en este móvil. Desactivado por defecto.</string>
-    <string name="settings_low_battery">Pausar con menos del 10 % de batería</string>
+    <string name="settings_low_battery" formatted="false">Pausar con menos del 10 % de batería</string>
     <string name="settings_low_battery_body">Ahorra batería. Cardo vuelve en cuanto cargas.</string>
     <string name="settings_clear_data">Borrar los datos de Cardo</string>
     <string name="settings_clear_data_body">Elimina el historial, los recordatorios y las notas de este móvil</string>
@@ -546,7 +546,7 @@
     <string name="privacy_online_rates">Cardo descarga la tabla completa del día del Banco Central Europeo, que no sabe por qué monedas has preguntado.</string>
     <string name="privacy_online_address">Cada uno de estos servicios ve la dirección de internet del móvil, como cualquier página web.</string>
     <string name="privacy_online_never">Cardo no envía tu voz, la frase que has dicho, tus contactos, tus mensajes ni tu posición.</string>
-    <string name="privacy_your_ai">Cuando Cardo no tiene respuesta propia, envía el texto de tu pregunta al servicio de IA que has conectado con tu propia clave. El tiempo, los datos y el cambio de moneda funcionan como en Respuestas en línea.</string>
+    <string name="privacy_your_ai">Cuando Cardo no tiene respuesta propia, envía el texto de tu pregunta y la conversación abierta a la cuenta de IA que has conectado. Tu pantalla solo se envía si lo pides y aceptas la imagen. El tiempo, los datos y el cambio de moneda funcionan como en Respuestas en línea.</string>
     <string name="privacy_change_mode">Cambiar el modo</string>
     <string name="privacy_permissions_title">A qué puede acceder Cardo</string>
     <string name="privacy_permissions_body">Cardo pide cada permiso solo cuando una función lo necesita. Toca uno sin conceder para permitirlo.</string>

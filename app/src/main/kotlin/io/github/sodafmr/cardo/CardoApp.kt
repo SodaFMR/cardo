@@ -18,6 +18,7 @@ import io.github.sodafmr.cardo.actions.clock.PhoneClock
 import io.github.sodafmr.cardo.actions.clock.RingingLook
 import io.github.sodafmr.cardo.actions.messages.MessageStore
 import io.github.sodafmr.cardo.actions.online.OnlineChoices
+import io.github.sodafmr.cardo.ai.YourAi
 import io.github.sodafmr.cardo.assistant.CarAudioLink
 import io.github.sodafmr.cardo.assistant.CardoSession
 import io.github.sodafmr.cardo.assistant.CardoVoiceInteractionService
@@ -31,6 +32,7 @@ import io.github.sodafmr.cardo.assistant.WakeListener
 import io.github.sodafmr.cardo.assistant.loadUnderstanding
 import io.github.sodafmr.cardo.brain.schema.ActionExecutor
 import io.github.sodafmr.cardo.creations.CreationLibrary
+import io.github.sodafmr.cardo.net.NetMode
 import io.github.sodafmr.cardo.net.OnlineServices
 import io.github.sodafmr.cardo.settings.CardoPrefs
 import io.github.sodafmr.cardo.settings.SettingsRepository
@@ -61,6 +63,9 @@ class CardoApp : Application() {
 
     /** The small apps the user keeps in Cardo; null in Cardo Offline. */
     val creations: CreationLibrary? by lazy { createCreationLibrary(this) }
+
+    /** The user's own AI; null in the app that cannot go online. */
+    val yourAi: YourAi? by lazy { createYourAi(this) }
 
     private val loaded = MutableStateFlow<CardoPrefs?>(null)
 
@@ -108,6 +113,7 @@ class CardoApp : Application() {
         RingingLook.bloom = { context -> RingingBloom(context) }
         scope.launch { ClockCore.get(this@CardoApp).restore() }
         MessageStore.allowed = { current.messageApps }
+        MessageStore.followed = { yourAi?.follows.orEmpty() }
         if (getSystemService(UserManager::class.java).isUserUnlocked) {
             read()
         } else {
@@ -142,6 +148,9 @@ class CardoApp : Application() {
         super.onTrimMemory(level)
         if (getProcessName() == packageName && level == TRIM_MEMORY_BACKGROUND) engine.voice.value?.speech?.unload()
     }
+
+    /** What may leave the phone from now on. The hosts are the ones the user was told about with this [mode]. */
+    fun decide(mode: NetMode) = choices.decide(mode, online.hosts + if (mode == NetMode.YOUR_AI) yourAi?.hosts.orEmpty() else emptySet())
 
     /** Changes the settings. What reads them next already sees the change, before it is on disk. */
     fun update(transform: (CardoPrefs) -> CardoPrefs) {

@@ -640,6 +640,9 @@ private fun ModePage(state: SettingsUiState, callbacks: SettingsCallbacks) {
     }
 }
 
+/** The language of Cardo says nothing about the country, so this asks the phone. */
+private fun unitOfThisPhone() = TemperatureUnit.of(Locale.getDefault().country)
+
 /**
  * What the weather is told in, for the edition that can look it up, and the three places Cardo remembers. The row of a
  * place opens a field to type it, change it or remove it.
@@ -659,7 +662,7 @@ private fun PlacesPage(state: SettingsUiState, callbacks: SettingsCallbacks) {
             tile { shape ->
                 SegmentedTile(
                     stringResource(R.string.settings_temperature), stringResource(R.string.settings_temperature_body),
-                    TemperatureUnit.entries.map { it to it.label }, prefs.temperatureUnit ?: TemperatureUnit.of(Locale.getDefault().country),
+                    TemperatureUnit.entries.map { it to it.label }, prefs.temperatureUnit ?: unitOfThisPhone(),
                     { value -> callbacks.update { it.copy(temperatureUnit = value) } }, shape, Modifier.testTag(SettingsTags.TEMPERATURE),
                 )
             }

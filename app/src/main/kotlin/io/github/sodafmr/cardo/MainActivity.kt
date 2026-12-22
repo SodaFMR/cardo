@@ -28,6 +28,7 @@ import io.github.sodafmr.cardo.ui.PhoneState
 import io.github.sodafmr.cardo.ui.Routes
 import io.github.sodafmr.cardo.ui.settings.AppOption
 import io.github.sodafmr.cardo.ui.settings.SettingsPage
+import io.github.sodafmr.cardo.ui.settings.SettingsRoutes
 
 /**
  * The window of the app. It shows the screens, reads from the phone what they need to know, and takes them to the
@@ -119,7 +120,7 @@ class MainActivity : ComponentActivity() {
         AppScreens.SHOW_ALARMS -> Routes.CLOCK
         AppScreens.SHOW_REMINDERS -> Routes.REMINDERS
         AppScreens.SHOW_NOTES -> Routes.notes(intent?.getStringExtra(AppScreens.EXTRA_QUERY)?.take(MAX_QUERY))
-        AppScreens.SHOW_SETTINGS -> SettingsPage.named(intent?.getStringExtra(AppScreens.EXTRA_PAGE))?.let(Routes::settings) ?: Routes.SETTINGS
+        AppScreens.SHOW_SETTINGS -> intent?.getStringExtra(AppScreens.EXTRA_PAGE).let { page -> if (page == SettingsRoutes.YOUR_AI) page else SettingsPage.named(page)?.let(Routes::settings) ?: Routes.SETTINGS }
         else -> null
     }
 
