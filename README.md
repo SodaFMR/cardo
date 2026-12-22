@@ -11,6 +11,8 @@ A private voice assistant for Android, in English and Spanish. Your voice is pro
 
 Say "Hey Cardo" (or "Oye Cardo" in Spanish), use the assistant gesture, or type. A thistle bloom opens at the bottom of the screen and Cardo handles calls, messages, alarms, timers, reminders, notes, calendar, apps, music, maps and phone settings. When something is missing it asks one short question, and it confirms before it sends a message or dials a number you dictated.
 
+You can connect an AI account of your own (ChatGPT, OpenRouter, OpenAI or Claude). Cardo sends it the requests that it cannot answer by itself and reads you the answer. The AI can also propose reminders, events or messages for you to accept, and write small tools that you ask for. You pay your provider with your own account, and Cardo has no server in between. [docs/your-ai.md](docs/your-ai.md) says how it works.
+
 The app starts in English. You can choose Spanish on the first screen or in settings.
 
 Requires Android 12 or newer on a 64-bit ARM phone.
@@ -21,9 +23,10 @@ The full list of what can leave the phone is in [PRIVACY.md](PRIVACY.md).
 
 - The wake word, speech recognition, understanding and Cardo's voice all run on the phone.
 - Audio stays in a short memory buffer that is overwritten. It is never saved.
-- No account, analytics, telemetry, crash reporting or ads. The build fails if a library adds a telemetry component.
+- No account of its own, analytics, telemetry, crash reporting or ads. The build fails if a library adds a telemetry component.
 - Reminders, notes and settings stay in the app's private storage.
 - Some questions, such as the weather, need the internet. Cardo asks before it goes online for the first time and sends only the city or search term to a short list of public services. It never sends your voice, contacts, messages or calendar. You can switch this off in settings, and everything else keeps working.
+- Your own AI is off until you connect an account and choose that mode. The panel says "Sent to" and the name of the provider before anything leaves.
 
 There are two apps:
 
@@ -47,6 +50,7 @@ Both can be installed at the same time. Reminders, notes and settings do not mov
 | Calls, messages, alarms, calendar and the other actions | Done |
 | Car voice button over Bluetooth, use alongside Android Auto | Built, not tried in a car yet |
 | Spoken answers from the internet | Done |
+| Your own AI account: conversation, proposals, small tools | Built and tested against a simulated provider, not with a real account yet |
 | Integration and end-to-end tests | In progress |
 
 A part is marked done when it works in the app. So far everything has been tested on an emulator, not on a real phone.

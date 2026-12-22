@@ -33,9 +33,22 @@ The panel shows "Sent to" and the name of the provider before the first byte lea
 
 It can answer, and it can propose from a closed list: notes, reminders, alarms, timers, calendar events, a draft of a message or an email, directions, and a creation or a document. Cardo checks each proposal again, shows it on a card and waits for a tap. A spoken "yes" is not enough. Each accepted step runs through the same checks as a spoken command, including the ones of the lock screen.
 
-After a picture of the screen or a web search, the AI can no longer propose messages, emails or directions until the conversation closes, because what it read may have been written by somebody else.
+After a picture of the screen or a web search, the AI can only propose notes, reminders, alarms and timers until the conversation closes, because what it read may have been written by somebody else.
 
 With the phone locked, or in the car, it only answers.
+
+## Stopping it
+
+A tap on the flower ends the answer. While it is being said, Cardo also listens for "stop", "be quiet", "shut up" or "enough" ("para", "cállate", "basta" or "silencio" in Spanish). The microphone hears Cardo's own voice too, so a word that is part of the sentence being said does not count. How well this works depends on the speaker and the microphone of each phone, and it has only been tested with text.
+
+## A dot of the user
+
+For a user who has a dot at OpenAI and writes down its address in the account screen:
+
+- "Tell my dot to book a table for two" opens the mail app with an email to that address, ready to send. Email is the channel that OpenAI documents. Cardo does not send it.
+- "What did my dot say?" reads aloud the notifications of the ChatGPT app, if Cardo has notification access. They are not sent to any AI.
+
+OpenAI documents no public way for an app to talk to a dot, so there is nothing more than this. Reading those notifications has been tested with made-up ones, not with the ones that the ChatGPT app really shows.
 
 ## Limits in Cardo
 
