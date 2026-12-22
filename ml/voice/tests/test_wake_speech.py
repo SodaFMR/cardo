@@ -2,9 +2,10 @@ import json
 
 import numpy as np
 
-from cardo_voice import wake_audit, wake_embed
+from cardo_voice import synth, wake_audit, wake_data, wake_embed
 from cardo_voice.foreign import NEAR, adapt
 from cardo_voice.spanish_phonemes import phonemes
+from cardo_voice.wake_data import DATA
 
 
 def test_other_voices_only_get_sounds_they_know():
@@ -36,3 +37,11 @@ def test_other_people_in_the_background(monkeypatch):
     monkeypatch.setattr(wake_embed, "rir_bank", lambda: room)
     levels = [np.sqrt((wake_embed.talkers(16000, rng) ** 2).mean()) for _ in range(30)]
     assert min(levels) > 0.02 and max(levels) > 2 * min(levels)
+
+
+def test_similar_names_are_trained_but_never_the_tested_sentences():
+    tested = {line.split("|")[-1].strip().lower() for line in synth.read_lines(DATA / "hard_negatives.txt")}
+    for lang in ("en", "es"):
+        lines = wake_data.script(lang, "names", np.random.default_rng(0))
+        assert {kind for kind, _ in lines} == {"near"}
+        assert not {text.lower() for text in synth.read_lines(DATA / "wake" / f"names_{lang}.txt")} & tested
