@@ -1,4 +1,5 @@
-"""Reads the sentences with the chosen voices: the training speech. It can be stopped and started again.
+"""Reads the sentences with the chosen voices, without emotion. For Spanish it only gives the way of speaking that lively.py copies. It can be stopped and
+started again.
 
     python speak.py <folder of Qwen3-TTS 1.7B Base> <work folder> <Spanish or English> <minutes>
 

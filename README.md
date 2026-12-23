@@ -15,7 +15,7 @@ Cardo also opens creations, which are small apps that run inside it. It comes wi
 
 You can connect an AI account of your own (ChatGPT, OpenRouter, OpenAI or Claude). Cardo sends it the requests that it cannot answer by itself and reads you the answer. The AI can also propose reminders, events or messages for you to accept, and write small tools that you ask for. You pay your provider with your own account, and Cardo has no server in between. [docs/your-ai.md](docs/your-ai.md) says how it works.
 
-The app starts in English. You can choose Spanish on the first screen or in settings. Each language has two voices, a woman and a man. In Spanish they are the ones of Google's text-to-speech app, which run on the phone and have the accent of Spain. Cardo has two of its own for phones without that app and for those who turn it off.
+The app starts in English. You can choose Spanish on the first screen or in settings. Each language has two voices, a woman and a man. The Spanish ones were made for Cardo and have the accent of Spain. If you prefer the Spanish voices of Google's text-to-speech app, you can choose them in settings.
 
 Requires Android 12 or newer on a 64-bit ARM phone.
 
@@ -23,7 +23,7 @@ Requires Android 12 or newer on a 64-bit ARM phone.
 
 The full list of what can leave the phone is in [PRIVACY.md](PRIVACY.md).
 
-- The wake word, speech recognition, understanding and the voice all run on the phone. In Spanish, Google's text-to-speech app receives the text of the answers, unless you turn it off.
+- The wake word, speech recognition, understanding and the voice all run on the phone. If you choose Google's Spanish voices, Google's text-to-speech app receives the text of the answers.
 - Audio stays in a short memory buffer that is overwritten. It is never saved.
 - No account of its own, analytics, telemetry, crash reporting or ads. The build fails if a library adds a telemetry component.
 - Reminders, notes and settings stay in the app's private storage.

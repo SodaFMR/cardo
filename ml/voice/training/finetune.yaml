@@ -1,4 +1,4 @@
-# Training of the published 6-layer Pocket TTS on speech made by speak.py. WORK is the work folder, STEPS and EVERY come from README.md.
+# Training of the published 6-layer Pocket TTS on speech made by lively.py. WORK is the work folder, STEPS and EVERY come from README.md.
 model_config: WORK/model.yaml
 start_from_pretrained: true
 data:

@@ -33,7 +33,7 @@ class PlainYesTest {
             assertEquals(emptyList<String>(), no.filter { sends(Lang.EN, it) })
             assertEquals(emptyList<String>(), listOf("si quieres", "bueno si", "que si hombre").filter { sends(Lang.ES, it) })
             assertEquals(emptyList<String>(), listOf("Yes.", "yes?", "yeah", "okay", "send it", "go ahead", "yes please", "do it").filterNot { sends(Lang.EN, it) })
-            assertEquals(emptyList<String>(), listOf("Sí.", "si", "vale", "claro", "envíalo", "sí, por favor", "hazlo", "por supuesto").filterNot { sends(Lang.ES, it) })
+            assertEquals(emptyList<String>(), listOf("Sí.", "si", "Sil.", "vale", "claro", "envíalo", "sí, por favor", "hazlo", "por supuesto").filterNot { sends(Lang.ES, it) })
         }
     }
 }

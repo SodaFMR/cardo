@@ -4,7 +4,7 @@ Cardo has no account of its own, no analytics, no crash reports and no ads. Ther
 
 ## What never leaves the phone
 
-Your voice, what Cardo heard, your contacts, messages, call history, calendar, notes, reminders and settings. Listening, understanding and speaking all run on the phone. In Spanish, an app of Google may do the speaking, as explained below. The microphone's audio sits in a short memory buffer that is overwritten and never saved.
+Your voice, what Cardo heard, your contacts, messages, call history, calendar, notes, reminders and settings. Listening, understanding and speaking all run on the phone. If you choose it, an app of Google does the speaking in Spanish, as explained below. The microphone's audio sits in a short memory buffer that is overwritten and never saved.
 
 If you teach Cardo your voice, it keeps a set of numbers calculated from it, encrypted with a key that stays in the phone. It does not keep the recordings. You can delete it in Settings.
 
@@ -55,9 +55,7 @@ When you ask for it, Cardo opens another app with what you said: a web search in
 
 ## Google's voice in Spanish
 
-In Spanish, Cardo speaks with a voice of Google's text-to-speech app when the phone has it. That app receives the text of each answer, also when Cardo reads you a message, and turns it into audio on the phone. Cardo only uses the voices that work without internet. Google's app has internet permission of its own, and Cardo cannot check what else it does with the text. If the voice is missing, Google's app downloads it, and Cardo speaks with its own voice until it is there. Cardo checks this before every answer, because without the voice on the phone Google's app sends the text to its servers. To warm the voice up, Cardo asks it for the word "Hola".
-
-You can turn it off under Settings, Voice and sounds, and Cardo then speaks with its own voice. In Cardo Offline it is off until you turn it on. English always uses Cardo's own voices.
+Cardo speaks with voices of its own, inside the app. Under Settings, Voice and sounds, you can choose a Spanish voice of Google's text-to-speech app instead. It is off until you turn it on. That app then receives the text of each answer, also when Cardo reads you a message, and turns it into audio on the phone. Cardo only uses the voices that work without internet. Google's app has internet permission of its own, and Cardo cannot check what else it does with the text. If the voice is missing, Google's app downloads it, and Cardo speaks with its own voice until it is there. Cardo checks this before every answer, because without the voice on the phone Google's app sends the text to its servers. To warm the voice up, Cardo asks it for the word "Hola".
 
 ## Creations
 

@@ -786,7 +786,7 @@ class CardoDialog(
                 "yes", "yes please", "yeah", "yea", "yep", "yup", "sure", "sure thing", "ok", "okay", "okey", "ok then", "correct", "right", "thats right", "exactly", "do it", "yes do it",
                 "go ahead", "yes go ahead", "confirm", "confirmed", "absolutely", "of course", "send it", "yes send it", "alright", "all right", "sounds good", "affirmative", "definitely", "perfect",
                 "si", "si por favor", "vale", "claro", "claro que si", "si claro", "por supuesto", "de acuerdo", "correcto", "exacto", "eso es", "hazlo", "si hazlo", "adelante", "si adelante",
-                "confirmo", "confirmar", "venga", "sip", "perfecto", "afirmativo", "mandalo", "si mandalo", "envialo", "si envialo",
+                "confirmo", "confirmar", "venga", "sip", "perfecto", "afirmativo", "mandalo", "si mandalo", "envialo", "si envialo", "dale",
             )
         val AGAIN_WORDS =
             setOf(

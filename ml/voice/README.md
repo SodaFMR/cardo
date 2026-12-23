@@ -284,31 +284,35 @@ pronunciation without espeak-ng, which is GPL. The app no longer has them, and `
 
 ## Training the voices
 
-The Spanish voices of the app come from here. A big model reads thousands of sentences with two voices made from a description, a recogniser throws
-away the clips with mistakes or without the accent of Spain, and the small model of the phone learns from the rest. It needs a card with 6 GB and
-about three hours. `W` is a work folder and everything else has these versions:
+The Spanish voices of the app come from here. A model makes voices from a description, a bigger one reads sentences with them, with emotion, a recogniser
+throws away the clips with mistakes or without the accent of Spain, and the small model of the phone learns from the rest. It needs a card with 6 GB and
+about four hours. `W` is a work folder and everything else has these versions:
 
 - [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) 1.7B VoiceDesign and Base, in an environment with `qwen-tts`.
+- [Chatterbox Multilingual](https://github.com/resemble-ai/chatterbox) V3 with [its weights for Spain](https://huggingface.co/ResembleAI/Chatterbox-Multilingual-es-es)
+  as `t3_mtl23ls_v3.safetensors`, in an environment of its own.
 - [pocket-tts](https://github.com/kyutai-labs/pocket-tts) at `796abfa`, with the packages of its `training/README.md`. With 6 GB,
   `MimiModel.encode_to_latent` has to work on four clips at a time.
 - `mimi_encoder.onnx` of [this English conversion](https://huggingface.co/rxdtech/pocket-tts-onnx), and the fp32 graphs and the bundle of
   [this Spanish one](https://huggingface.co/CaiThuocLa25/pocket-tts-onnx-web).
 
 ```
-python training/texts_es.py spa.tsv W/texts.txt                      # sentences; spa.tsv is the export of Tatoeba
 python training/voices.py <VoiceDesign> W/takes                      # choose by ear, then W/voices/woman.wav, woman.txt, man.wav, man.txt
-python training/speak.py <Base> W Spanish 80                         # W/speech/
+python training/texts_es.py spa.tsv W/texts.txt                      # everyday sentences; spa.tsv is the export of Tatoeba
+python training/texts_lively.py >> W/texts.txt                       # what Cardo says, with exclamations, jokes and doubts
+python training/speak.py <Base> W Spanish 5                          # a clip of the man with a clear "z" is W/way.wav, the way of speaking; then empty W/speech/
+python training/lively.py <Chatterbox> W 20                          # again until there is enough; 800 sentences are 2 hours of each voice
 uv run --with transformers python training/check.py es W/speech/woman W/texts.txt 0/1 <phoneme recogniser>   # and man
 python training/weights.py spanish <revision> mimi_encoder.onnx W/start.safetensors
 cp pocket_tts/config/spanish.yaml W/model.yaml                       # with weights_path: W/start.safetensors
 python training/manifest.py W W/model.yaml
 python -m training.scripts.align_data W/train_raw.jsonl W/train.jsonl --model jonatasgrosman/wav2vec2-large-xlsr-53-spanish   # and valid
-sed 's#WORK#W#; s#STEPS#1800#; s#EVERY#300#' training/finetune.yaml > W/finetune.yaml
+sed 's#WORK#W#; s#STEPS#900#; s#EVERY#300#' training/finetune.yaml > W/finetune.yaml
 python training/train.py W/finetune.yaml                             # in the folder of pocket-tts, like align_data
-python training/step.py W/run 600 W/600.safetensors                  # the step with the lowest flow_loss in the validation
-python training/export.py W/600.safetensors <fp32> <bundle> mimi_encoder.onnx W/phone
+python training/export.py W/run/model.safetensors <fp32> <bundle> mimi_encoder.onnx W/phone
 ```
 
 The bundle goes to `voice/src/main/assets/voice/es/speech/` and to `out/models/pocket-spanish/`, where `pocket_voice` finds it to make `woman.bin` and
-`man.bin`. The training starts to copy the
-clips by heart soon. With 6 hours of speech the validation is best at step 600 and with 1.4 hours at step 200.
+`man.bin` with `--seconds 10`, each from a lively clip of its voice that passed the check. The model of the app learned from 5.8 hours of four voices, the two that
+ship and two more women, chosen by ear between the ones the first script makes. The error on the validation clips stays the same from step 300 to 900. In longer
+trainings with less speech the model starts to copy the clips by heart, and `training/step.py` takes the weights of an earlier step.
