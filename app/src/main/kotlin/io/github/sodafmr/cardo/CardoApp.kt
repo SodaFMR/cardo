@@ -37,7 +37,7 @@ import io.github.sodafmr.cardo.net.OnlineServices
 import io.github.sodafmr.cardo.settings.CardoPrefs
 import io.github.sodafmr.cardo.settings.SettingsRepository
 import io.github.sodafmr.cardo.settings.cleanPlace
-import io.github.sodafmr.cardo.settings.wantsGoogleVoice
+import io.github.sodafmr.cardo.settings.googleSpeaks
 import io.github.sodafmr.cardo.ui.clock.RingingBloom
 import io.github.sodafmr.cardo.voice.VoiceChoice
 import kotlinx.coroutines.CoroutineScope
@@ -93,7 +93,7 @@ class CardoApp : Application() {
     /** The way from a spoken or typed command to [actions], which applies the rules of a locked phone. */
     val executor: ActionExecutor by lazy { LockPolicyExecutor(actions, keyguard::isKeyguardLocked, { current.lockRules }, actions::callee) }
 
-    val engine by lazy { VoiceEngine(this, scope) { VoiceChoice(current.speaker, current.wantsGoogleVoice(online.availableModes)) } }
+    val engine by lazy { VoiceEngine(this, scope) { VoiceChoice(current.speaker, current.googleSpeaks) } }
     val understanding by lazy { loadUnderstanding(this) }
     val conversation by lazy { Conversation(this, engine) }
 

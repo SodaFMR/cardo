@@ -45,7 +45,7 @@ import io.github.sodafmr.cardo.settings.LockGroup
 import io.github.sodafmr.cardo.settings.LockRule
 import io.github.sodafmr.cardo.settings.SensitivityPref
 import io.github.sodafmr.cardo.settings.VoiceFeedback
-import io.github.sodafmr.cardo.settings.wantsGoogleVoice
+import io.github.sodafmr.cardo.settings.googleSpeaks
 import io.github.sodafmr.cardo.ui.components.ActionTile
 import io.github.sodafmr.cardo.ui.components.CardoScreen
 import io.github.sodafmr.cardo.ui.components.ModeBadge
@@ -561,7 +561,7 @@ private fun SpeechPage(state: SettingsUiState, callbacks: SettingsCallbacks) {
             tile { shape ->
                 val sample = stringResource(R.string.settings_voice_sample)
                 SwitchTile(
-                    stringResource(R.string.settings_google_voice), stringResource(R.string.settings_google_voice_body), prefs.wantsGoogleVoice(state.modes),
+                    stringResource(R.string.settings_google_voice), stringResource(R.string.settings_google_voice_body), prefs.googleSpeaks,
                     { on ->
                         callbacks.update { it.copy(googleVoice = on) }
                         callbacks.chooseSpeaker(prefs.speaker, sample)

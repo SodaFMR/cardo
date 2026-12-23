@@ -213,11 +213,11 @@ class SettingsTest {
     }
 
     @Test
-    fun theVoiceOfGoogleCanBeTurnedOffAndTheOtherIsHeard() {
+    fun theVoiceOfGoogleCanBeTurnedOnAndIsHeard() {
         show(SettingsPage.SPEECH) { copy(prefs = prefs.copy(lang = Lang.ES)) }
         rule.onNodeWithTag(SettingsTags.GOOGLE_VOICE).performClick()
         settle()
-        assertEquals(false, host.prefs.googleVoice)
+        assertEquals(true, host.prefs.googleVoice)
         assertEquals(listOf("speaker WOMAN: ${text(R.string.settings_voice_sample)}"), host.calls)
     }
 

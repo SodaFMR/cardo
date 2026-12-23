@@ -116,7 +116,7 @@
     {
       "name": "speech-es-bundle",
       "url": "https://github.com/SodaFMR/cardo/releases/download/voices-1/es-bundle.json",
-      "sha256": "eb9d08ce7e84f7320c982a6d82457d34fce4e003157a96009d15cd1d1a1934cd",
+      "sha256": "efd37481ac491b02929fb830e5682a42597b032f68c0d3677ade2c2ba39cf52c",
       "dest": "voice/src/main/assets/voice/es/speech/bundle.json",
       "license": "CC-BY-4.0"
     },
@@ -130,21 +130,21 @@
     {
       "name": "speech-es-text-conditioner",
       "url": "https://github.com/SodaFMR/cardo/releases/download/voices-1/es-text_conditioner_int8.onnx",
-      "sha256": "8a88d0bce6efc14be57cf950a2b8d2beea1372738d83c13153cbe3fdb8e74b85",
+      "sha256": "5bb0205b027aa73731f0499cab368a0113bf2f8bea531df805a17c25a0bafac5",
       "dest": "voice/src/main/assets/voice/es/speech/text_conditioner_int8.onnx",
       "license": "CC-BY-4.0"
     },
     {
       "name": "speech-es-flow-lm-main",
       "url": "https://github.com/SodaFMR/cardo/releases/download/voices-1/es-flow_lm_main_int8.onnx",
-      "sha256": "b5a4578169e098ed35c3c4f16b83f1afadb2a68f7aef30f5cdbeb13a24001ca0",
+      "sha256": "925b3e3d968db282c07b0c097b6cdd409f19b73acf4e6bc180ff6ddb7c604ed5",
       "dest": "voice/src/main/assets/voice/es/speech/flow_lm_main_int8.onnx",
       "license": "CC-BY-4.0"
     },
     {
       "name": "speech-es-flow-lm-flow",
       "url": "https://github.com/SodaFMR/cardo/releases/download/voices-1/es-flow_lm_flow_int8.onnx",
-      "sha256": "689af2047f85672d3d0e019087ad5ba0c27be930d94e90b69bf9d854808cf57a",
+      "sha256": "243cfb80d34a47bd234dacdc55d6332b87c3f8d057b7b58cc5983b536affb9f7",
       "dest": "voice/src/main/assets/voice/es/speech/flow_lm_flow_int8.onnx",
       "license": "CC-BY-4.0"
     },
