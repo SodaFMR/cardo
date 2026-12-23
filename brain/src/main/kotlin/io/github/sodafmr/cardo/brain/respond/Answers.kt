@@ -182,11 +182,6 @@ internal class Answers(private val w: ResponseWriter, private val clock: Clock, 
             return w.response(lang, t(key, lang, person.orEmpty()))
         }
         fun who(e: CallEntry, spoken: Boolean) = e.name ?: e.digits.ifBlank { null }?.let { Formats.digits(it, spoken, lang) } ?: t("calls.unknown", lang)
-        val lines =
-            entries.joinToString("\n") { e ->
-                val kind = if (e.missed) ", " + t("calls.missed", lang) else if (e.outgoing) ", " + t("calls.outgoing", lang) else ""
-                t("calls.line", lang, who(e, false) + kind, Formats.whenText(e.at, today, lang))
-            }
         val latest = entries.first()
         val whenText = Formats.whenText(latest.at, today, lang)
         val key =
@@ -196,8 +191,7 @@ internal class Answers(private val w: ResponseWriter, private val clock: Clock, 
                 latest.outgoing -> "done.calls.last.outgoing"
                 else -> "done.calls.last"
             }
-        val header = t(if (asked?.missedOnly == true) "done.calls.header.missed" else "done.calls.header", lang)
-        return w.response(lang, header + "\n" + lines, w.sentenceCase(t(key, lang, who(latest, true), whenText, entries.size.toString())), Card.Calls(entries))
+        return both(lang, Card.Calls(entries)) { spoken -> w.sentenceCase(t(key, lang, who(latest, spoken), whenText, entries.size.toString())) }
     }
 
     /** Who and through which app come before the text, so that nothing in it can be taken for Cardo's own words. */
@@ -240,9 +234,7 @@ internal class Answers(private val w: ResponseWriter, private val clock: Clock, 
                 on.size == 1 -> t("done.alarms.one", lang)
                 else -> t("done.alarms.other", lang, on.size.toString())
             }
-        val display = (listOf(header) + alarms.map { item(it) + if (it.enabled) "" else ", " + t("alarm.off", lang) }).joinToString("\n")
-        val speech = if (on.isEmpty()) header else spokenList(header, on.map { item(it) }, lang)
-        return w.response(lang, display, speech, Card.Alarms(alarms))
+        return if (on.isEmpty()) w.response(lang, header, card = Card.Alarms(alarms)) else listed(header, on.map { item(it) }, MAX_SPOKEN, Card.Alarms(alarms), lang)
     }
 
     private fun alarmChanged(o: Outcome.AlarmChanged, lang: Lang): Response {
@@ -274,14 +266,15 @@ internal class Answers(private val w: ResponseWriter, private val clock: Clock, 
     private fun timersListed(timers: List<TimerItem>, asked: ShowTimers?, lang: Lang): Response {
         if (timers.isEmpty()) return w.response(lang, asked?.label?.let { t("done.timers.none.label", lang, it) } ?: t("done.timers.none", lang))
         val single = timers.singleOrNull()
+        val count = t("done.timers.other", lang, timers.size.toString())
         val text =
             if (single != null) {
                 w.sentenceCase(left(single, lang)) + single.label?.let { " " + t("timer.on", lang, it) }.orEmpty() + paused(single, lang) + "."
             } else {
                 val items = timers.take(MAX_SPOKEN).map { w.sentenceCase(timerName(it, lang)) + ", " + left(it, lang) + paused(it, lang) + "." }
-                (listOf(t("done.timers.other", lang, timers.size.toString())) + items + listOfNotNull(more(timers.size, MAX_SPOKEN, lang))).joinToString(" ")
+                (listOf(count) + items + listOfNotNull(more(timers.size, MAX_SPOKEN, lang))).joinToString(" ")
             }
-        return w.response(lang, text, card = Card.Timers(timers))
+        return w.response(lang, if (single != null) text else count, text, Card.Timers(timers))
     }
 
     private fun timerChanged(o: Outcome.TimerChanged, amount: Duration?, lang: Lang): Response {
@@ -326,8 +319,9 @@ internal class Answers(private val w: ResponseWriter, private val clock: Clock, 
         return listed(header, items.map { item(it) }, MAX_SPOKEN, Card.Reminders(items), lang)
     }
 
+    /** The voice says the items. The screen has them in the card, so the sentence above it only says how many. */
     private fun listed(header: String, items: List<String>, spoken: Int, card: Card, lang: Lang) =
-        w.response(lang, (listOf(header) + items).joinToString("\n"), spokenList(header, items, lang, spoken), card)
+        w.response(lang, w.endSentence(header.removeSuffix(":")), spokenList(header, items, lang, spoken), card)
 
     private fun spokenList(header: String, items: List<String>, lang: Lang, spoken: Int = MAX_SPOKEN): String =
         (listOf(w.endSentence(header.removeSuffix(":") + ": " + Formats.list(items.take(spoken), lang))) + listOfNotNull(more(items.size, spoken, lang))).joinToString(" ")
@@ -466,12 +460,8 @@ internal class Answers(private val w: ResponseWriter, private val clock: Clock, 
                 o.aspect == WeatherAspect.WIND -> weatherDay(o, o.days.maxBy { it.windKmh }, lang)
                 else -> weatherDays(o, lang)
             }
-        val lines = if (o.days.size > 1) o.days.joinToString("\n") { dayLine(it, lang) } else null
-        return w.response(lang, listOfNotNull(w.sentenceCase(text), lines).joinToString("\n"), w.sentenceCase(text), card)
+        return w.response(lang, w.sentenceCase(text), card = card)
     }
-
-    private fun dayLine(d: DayForecast, lang: Lang): String =
-        w.sentenceCase(Formats.day(d.date, today, lang)) + ", " + t("weather.day", lang, t("sky.${d.sky}", lang), degrees(d.minC).toString(), degrees(d.maxC).toString())
 
     private fun weatherDay(o: Outcome.WeatherIs, d: DayForecast, lang: Lang): String {
         val whenText = Formats.day(d.date, today, lang, on = true)

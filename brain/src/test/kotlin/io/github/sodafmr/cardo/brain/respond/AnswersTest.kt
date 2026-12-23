@@ -70,7 +70,7 @@ class AnswersTest {
             line(listed(call(name = null)), "6 1 2, 3 4 5, 6 7 8 called you today at 9:00 AM.", "La última llamada es de 6 1 2, 3 4 5, 6 7 8, hoy a las 9:00.", history),
             line(listed(call(name = null, digits = "")), "A hidden number called you today at 9:00 AM.", "La última llamada es de un número oculto, hoy a las 9:00.", history),
         )
-        assertEquals("Llamadas recientes:\nAna, saliente, hoy a las 9:00", writer().done(listed(call(outgoing = true)), Lang.ES, history).display)
+        assertEquals("La última llamada es de 612 345 678, hoy a las 9:00.", writer().done(listed(call(name = null)), Lang.ES, history).display)
     }
 
     private fun message(text: String?, app: MessagingApp = MessagingApp.WHATSAPP, label: String = "WhatsApp") = IncomingMessage("k", app, label, UntrustedText("Ana"), text?.let { UntrustedText(it) }, today.atTime(9, 0), true)
@@ -209,6 +209,17 @@ class AnswersTest {
     // ---- calendar and contacts -------------------------------------------------------------------------------------
 
     private fun event(start: LocalDateTime, title: String = "Dentist", allDay: Boolean = false, location: String? = null) = EventItem(1, title, start, start.plusHours(1), allDay, location)
+
+    @Test
+    fun `the sentence above a list says how many, and the card has the list`() {
+        val dentist = event(friday.atTime(9, 0))
+        val answers = listOf(
+            Outcome.EventsListed(DateRange(friday, friday), listOf(dentist, dentist.copy(id = 9))) to "El viernes tienes 2 eventos.",
+            Outcome.AlarmsListed(listOf(seven)) to "Tienes una alarma puesta.",
+            Outcome.TimersListed(listOf(timer(600, 200), timer(60, 20))) to "Tienes 2 temporizadores.",
+        )
+        for ((outcome, shown) in answers) assertEquals(shown, writer().done(outcome, Lang.ES).display)
+    }
 
     @Test
     fun calendar() {
@@ -361,7 +372,7 @@ class AnswersTest {
             assertTrue(answer.speech.startsWith("It's $now degrees in Madrid"), answer.speech)
             assertEquals(now, (answer.card as Card.Weather).unit.from(12))
         }
-        assertEquals("En Madrid habrá entre 8° y 15°. Se espera lluvia mañana.\nHoy, cielo despejado, de 8° a 15°\nMañana, lluvia, de 8° a 15°", writer().done(weather(general, day(today), day(tomorrow, Sky.RAIN)), Lang.ES).display)
+        assertEquals("En Madrid habrá entre 8° y 15°. Se espera lluvia mañana.", writer().done(weather(general, day(today), day(tomorrow, Sky.RAIN)), Lang.ES).display)
     }
 
     // ---- facts -----------------------------------------------------------------------------------------------------
