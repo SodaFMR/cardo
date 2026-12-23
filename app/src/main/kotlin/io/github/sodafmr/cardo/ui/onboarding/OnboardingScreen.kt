@@ -167,9 +167,9 @@ private fun TopBar(state: OnboardingUiState, first: OnboardingStep, onBack: () -
         if (state.step != first) {
             KeyButton(CardoIcons.ArrowBack, stringResource(R.string.onboarding_back), onBack, Modifier.align(Alignment.CenterStart))
         }
-        val counted = state.steps.filter { it != OnboardingStep.LANGUAGE }
-        val current = counted.indexOf(state.step) + 1
-        if (current > 0) ProgressLine(current, counted.size, Modifier.align(Alignment.Center))
+        // Every step counts, also the voice step that may be left out. Allowing the microphone adds it, and the line must not go back.
+        val current = state.step.ordinal
+        if (current > 0) ProgressLine(current, OnboardingStep.entries.lastIndex, Modifier.align(Alignment.Center))
     }
 }
 
