@@ -15,6 +15,7 @@ internal class SpokenText(language: VoiceLanguage) {
 
     fun of(text: String): String {
         var s = SILENT.replace(text, " ").replace("…", "...")
+        if (spanish) s = SpanishReading.of(s)
         s = DASH.replace(s, ", ")
         s = MINUS.replace(s, if (spanish) "menos " else "minus ")
         s = CODE.replace(s) { digits(it.value) }
@@ -94,9 +95,9 @@ internal class SpokenText(language: VoiceLanguage) {
         val SILENT = Regex("[\"«»“”()\\[\\]{}*_#`~|<>\\uFE0F\\u200D[\\p{So}&&[^°]]]")
         val DASH = Regex("\\s*[—–]\\s*|\\s+-\\s+")
         val MINUS = Regex("(?<![\\p{L}\\p{N}])[-−](?=[0-9])")
-        val HOUR = Regex("(?<![[0-9]:.,])([01]?[0-9]|2[0-3]):([0-5][0-9])(?![[0-9]:])")
+        val HOUR = Regex("(?<![[0-9]:.,])([01]?[0-9]|2[0-3]):([0-5][0-9])(?!:?[0-9])")
         val CLOCK = Regex(
-            "\\b(?:(son|es) )?(las?) ([01]?[0-9]|2[0-3]):([0-5][0-9])(?![[0-9]:]| (?:h|horas?|[ap]\\.? ?m|de la|del)\\b)", RegexOption.IGNORE_CASE,
+            "\\b(?:(son|es) )?(las?) ([01]?[0-9]|2[0-3]):([0-5][0-9])(?!:?[0-9]| (?:h|horas?|[ap]\\.? ?m|de la|del)\\b)", RegexOption.IGNORE_CASE,
         )
         val CODE = Regex("(?<![[0-9].,])(?:\\+[0-9][[0-9] ]{6,}[0-9]|0[0-9]{2,}|[0-9]{7,}|[0-9]{3}(?: [0-9]{2,3}){2,3})(?![[0-9].,:]*[0-9])")
         val NEXT_WORD = Regex("^ \\p{L}+")
