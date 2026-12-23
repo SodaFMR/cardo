@@ -142,9 +142,16 @@ class CardoDialog(
             get() = meaning.confidence >= ACT && meaning.intent in IntentCatalog.ids && meaning.intent !in DIALOG_WORDS && meaning.intent !in SMALL_TALK && meaning.intent != OUT_OF_SCOPE
     }
 
+    /** What the screen shows of [text], which the recogniser wrote, while it is still being said and at the end. */
+    fun heard(text: String): String = Written.heard(mended(text), lang)
+
+    /** An answer in the user's own words, such as a message, is no command. */
+    private fun mended(text: String) =
+        if (state is DialogState.AwaitingSlot || state is DialogState.AwaitingValue) Written.mend(text) else Written.mendCommand(text)
+
     private fun utterance(heard: String): Turn {
         if (state == DialogState.Ended) return Turn.Close
-        val text = Written.mend(heard)
+        val text = mended(heard)
         var rest = TextNormalizer.normalize(text)
         var woke = false
         if (needsWake) {

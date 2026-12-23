@@ -33,7 +33,6 @@ import io.github.sodafmr.cardo.brain.schema.PlayMedia
 import io.github.sodafmr.cardo.brain.schema.Response
 import io.github.sodafmr.cardo.brain.schema.Ringing
 import io.github.sodafmr.cardo.brain.schema.UiAction
-import io.github.sodafmr.cardo.brain.text.Written
 import io.github.sodafmr.cardo.net.NetMode
 import io.github.sodafmr.cardo.settings.CardoPrefs
 import io.github.sodafmr.cardo.settings.VoiceFeedback
@@ -510,10 +509,7 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
         return Turn.Close
     }
 
-    private suspend fun show(words: String) {
-        val shown = Written.heard(words, prefs().lang)
-        state.update { it.copy(transcript = shown, response = null, canUndo = false, extra = it.extra?.takeIf(PanelExtra::waits)) }
-    }
+    private fun show(words: String) = state.update { it.copy(transcript = dialog.heard(words), response = null, canUndo = false, extra = it.extra?.takeIf(PanelExtra::waits)) }
 
     private suspend fun cannotListen(why: Response): Turn? {
         state.update { it.copy(phase = PanelPhase.Error, response = why) }

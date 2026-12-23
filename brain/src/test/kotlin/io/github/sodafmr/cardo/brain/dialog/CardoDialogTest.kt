@@ -254,6 +254,15 @@ class CardoDialogTest {
     }
 
     @Test
+    fun `a command that lost its first sound is put right, and a message is not`() {
+        val d = dialog()
+        assertEquals("Set a reminder to call mom", d.heard("that a reminder to call mom"))
+        d.onUtterance("text ana")
+        assertEquals("That a reminder to call mom", d.heard("that a reminder to call mom"))
+        assertEquals(run(SendMessage(Recipient.Contact("ana"), "that a reminder to call mom", MessagingApp.SMS)), d.onUtterance("that a reminder to call mom"))
+    }
+
+    @Test
     fun `a number given for the recipient is a phone number`() {
         val d = dialog()
         assertEquals(reply(expect.ask("contact", SendMessage(null, null, MessagingApp.SMS), Lang.EN), true), d.onUtterance("write a message"))
