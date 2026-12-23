@@ -9,6 +9,7 @@ import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.net.NetMode
 import io.github.sodafmr.cardo.settings.ListeningMode
 import io.github.sodafmr.cardo.settings.VoiceFeedback
+import io.github.sodafmr.cardo.voice.Speaker
 import java.io.File
 import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.atomic.AtomicBoolean
@@ -43,12 +44,14 @@ class E2eReceiver : BroadcastReceiver() {
         val lang = intent.getStringExtra("lang")?.let { Lang.fromTag(it) }
         val listening = intent.getStringExtra("listening")?.let(ListeningMode::valueOf)
         val feedback = intent.getStringExtra("feedback")?.let(VoiceFeedback::valueOf)
+        val speaker = intent.getStringExtra("speaker")?.let(Speaker::valueOf)
         app.update {
             it.copy(
                 lang = lang ?: it.lang,
                 onboardingDone = it.onboardingDone || intent.getBooleanExtra("ready", false),
                 listeningMode = listening ?: it.listeningMode,
                 voiceFeedback = feedback ?: it.voiceFeedback,
+                speaker = speaker ?: it.speaker,
                 onlyMyVoice = intent.getBooleanExtra("onlyMyVoice", it.onlyMyVoice),
             )
         }

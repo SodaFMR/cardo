@@ -11,7 +11,7 @@ import java.math.BigDecimal
  *
  * Input is run through [TextNormalizer] first and number words are matched accent-insensitively
  * ("veintitrés" equals "veintitres"). Accepted forms: digits ("42", "1,500", "1,5"), words
- * ("twenty five", "mil novecientos noventa y nueve"), mixes ("2 mil", "twenty 5", "2.5 million"),
+ * ("twenty five", "mil novecientos noventa y nueve", "diez y ocho"), mixes ("2 mil", "twenty 5", "2.5 million"),
  * negatives ("minus/negative", "menos/negativo"), word decimals ("three point one four",
  * "tres coma cinco"), the fractions "half/medio/media" and "quarter/cuarto" (alone or after an
  * integer: "two and a half", "dos y medio"), and ordinals "first..tenth" / "primero..décimo"
@@ -167,6 +167,9 @@ object NumberParser {
         }
 
         var i = 0
+
+        // "diez y ocho" is the other spelling of "dieciocho", from sixteen to nineteen.
+        fun endsTeen(unit: BigDecimal) = lang == Lang.ES && i >= 2 && tokens[i - 1] == "y" && tokens[i - 2] == "diez" && unit >= SIX
         while (i < tokens.size) {
             val t = tokens[i]
             val isLast = i == tokens.size - 1
@@ -199,7 +202,7 @@ object NumberParser {
                     onlyScaleNext = true
                 } else when {
                     literal.signum() == 0 -> return if (tokens.size == 1) BigDecimal.ZERO else null
-                    literal < TEN -> if (unitFits()) current += literal else return null
+                    literal < TEN -> if (unitFits() || endsTeen(literal)) current += literal else return null
                     literal < HUNDRED -> if (current.remainder(HUNDRED).signum() == 0) current += literal else return null
                     literal < THOUSAND -> if (current.signum() == 0) current = literal else return null
                     else -> {
@@ -213,7 +216,7 @@ object NumberParser {
                 when (word.kind) {
                     WordKind.UNIT -> when {
                         word.value == 0L -> return if (tokens.size == 1) BigDecimal.ZERO else null
-                        unitFits() -> current += v
+                        unitFits() || endsTeen(v) -> current += v
                         else -> return null
                     }
                     WordKind.TEEN, WordKind.TENS ->
@@ -252,6 +255,7 @@ object NumberParser {
         return if (sawNumber) total + current else null
     }
 
+    private val SIX = BigDecimal(6)
     private val TEN = BigDecimal(10)
     private val NINE = BigDecimal(9)
     private val TWENTY = BigDecimal(20)

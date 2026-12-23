@@ -8,6 +8,7 @@ import io.github.sodafmr.cardo.actions.SearchEngine
 import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.brain.schema.TemperatureUnit
 import io.github.sodafmr.cardo.voice.Speaker
+import java.io.File
 import java.util.concurrent.CopyOnWriteArrayList
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -220,5 +221,17 @@ class SettingsRepositoryTest {
             }
         }
         assertEquals(listOf(null, "Vigo"), seen.map { it.homeCity })
+    }
+
+    /** A creation is open in a process of its own while the language changes in the main one. */
+    @Test
+    fun whatAnotherProcessWroteIsReadAgain() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        SettingsRepository(context).update { it.copy(lang = Lang.EN) }
+        val file = File(context.dataDir, "shared_prefs").listFiles().orEmpty().single { "\"lang\">EN<" in it.readText() }
+        file.writeText(file.readText().replace("\"lang\">EN<", "\"lang\">ES<"))
+        file.setLastModified(file.lastModified() + 60_000)
+        assertEquals(Lang.EN, SettingsRepository(context).prefs.first().lang)
+        assertEquals(Lang.ES, SettingsRepository.readAgain(context).prefs.first().lang)
     }
 }

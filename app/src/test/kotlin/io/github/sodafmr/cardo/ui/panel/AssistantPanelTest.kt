@@ -23,6 +23,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalGraphicsContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.click
@@ -34,8 +35,11 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.withKeyDown
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.height
 import androidx.core.graphics.createBitmap
@@ -176,6 +180,26 @@ class AssistantPanelTest {
         assertEquals(listOf<UiAction>(UiAction.Pick(choice)), actions)
     }
 
+    /** The window is what the keyboard leaves of a small phone. */
+    @Test
+    @Config(qualifiers = "w360dp-h330dp-xhdpi")
+    fun aQuestionWithOptionsShowsItsBeginningOverTheKeyboard() {
+        setPanel(result("Choices").copy(typing = true))
+        val sheet = rule.onNodeWithTag(PanelTags.CONTENT).getUnclippedBoundsInRoot()
+        val question = rule.onNodeWithText("Which Ana?").getUnclippedBoundsInRoot()
+        val lastOption = rule.onNodeWithContentDescription("Option 3", substring = true).getUnclippedBoundsInRoot()
+        assertTrue("the options at $lastOption must not fit in $sheet", lastOption.bottom > sheet.bottom)
+        assertTrue("$question must be inside $sheet", question.top >= sheet.top && question.bottom <= sheet.bottom)
+    }
+
+    /** The phone is in English and Cardo in Spanish. */
+    @Test
+    fun beforeTheAnswerThePanelIsAlreadyInCardosLanguage() {
+        setPanel(PanelUiState(PanelPhase.Listening, lang = Lang.ES))
+        rule.onNodeWithText("Te escucho…").assertIsDisplayed()
+        rule.onNodeWithContentDescription("Escribir a Cardo").assertIsDisplayed()
+    }
+
     /** An error always says so, even when the response has no text: reduced motion has no folding bloom to show it. */
     @Test
     fun errorWithBlankReplyStillSaysSo() {
@@ -246,6 +270,19 @@ class AssistantPanelTest {
         rule.onNodeWithTag(PanelTags.TYPE_FIELD).performTextInput("  hola  ")
         rule.onNodeWithTag(PanelTags.TYPE_FIELD).performImeAction()
         assertEquals(listOf("hola"), typed)
+    }
+
+    /** A keyboard with real keys has no Send. */
+    @Test
+    fun enterSubmitsAndShiftEnterBeginsALine() {
+        setPanel(PanelUiState(PanelPhase.Listening, typing = true))
+        val field = rule.onNodeWithTag(PanelTags.TYPE_FIELD)
+        field.performTextInput("hola")
+        field.performKeyInput { withKeyDown(Key.ShiftLeft) { pressKey(Key.Enter) } }
+        assertTrue(typed.isEmpty())
+        field.performTextInput("Cardo")
+        field.performKeyInput { pressKey(Key.Enter) }
+        assertEquals(listOf("hola\nCardo"), typed)
     }
 
     @Test

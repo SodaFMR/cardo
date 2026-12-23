@@ -49,7 +49,8 @@ class CardoSession(context: Context) : VoiceInteractionSession(context) {
         return ComposeView(context).apply {
             setContent {
                 val state by conversation.panel.collectAsState()
-                AssistantPanel(state.copy(blurBehind = blurred), conversation::level, conversation::press, conversation::type, conversation::undo, conversation::interrupt, conversation::close)
+                val prefs by app.prefs.collectAsState()
+                AssistantPanel(state.copy(blurBehind = blurred, lang = prefs?.lang), conversation::level, conversation::press, conversation::type, conversation::undo, conversation::interrupt, conversation::close)
             }
         }
     }
