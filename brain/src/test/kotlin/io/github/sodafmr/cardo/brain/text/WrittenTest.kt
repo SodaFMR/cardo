@@ -10,6 +10,7 @@ class WrittenTest {
         for ((heard, meant) in listOf(
             "Pon un tremporizador de diez minutos." to "Pon un temporizador de diez minutos.",
             "temporisador de 5 minutos" to "temporizador de 5 minutos",
+            "Cancela los trenporizadores" to "Cancela los temporizadores",
             "Temporizdor de 5 minutos" to "Temporizador de 5 minutos",
             "para el cronmetro" to "para el cronómetro",
             "start the stopwach" to "start the stopwatch",

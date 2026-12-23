@@ -7,12 +7,15 @@ object Written {
     /** Long words that a command hangs on, and that no other word is one letter away from. */
     private val WORDS = "temporizador temporizadores cronómetro recordatorio recordatorios despertador despertadores calendario calculadora stopwatch calculator flashlight"
         .split(' ').associateBy(Fold::ofNormalized)
+
+    /** The start is what the recogniser hears worst ("trenporizador"), and no other word ends like this one. */
+    private val TIMER = Regex("^t\\w{0,4}porizador(?=(es)?$)")
     private val LONG_WORD = Regex("\\p{L}{8,}")
 
     /** "Pon un tremporizador": a word with one letter wrong, too many or missing becomes the one it was. */
     fun mend(text: String): String = LONG_WORD.replace(text) { found ->
         val heard = Fold.key(found.value)
-        val meant = if (heard in WORDS) null else WORDS.entries.firstOrNull { oneApart(heard, it.key) }?.value
+        val meant = if (heard in WORDS) null else WORDS[heard.replace(TIMER, "temporizador")] ?: WORDS.entries.firstOrNull { oneApart(heard, it.key) }?.value
         if (meant == null) found.value else if (found.value[0].isUpperCase()) capital(meant) else meant
     }
 
