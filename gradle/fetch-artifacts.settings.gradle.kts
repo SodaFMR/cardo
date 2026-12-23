@@ -62,13 +62,16 @@ fun fetchArtifact(name: String, url: String, sha256: String, dest: File, cacheDi
             if (actual != sha256) {
                 throw GradleException("Checksum mismatch for $name: expected $sha256, got $actual")
             }
-            cacheDir.mkdirs()
-            val cacheTemp = File(cacheDir, "$sha256$unique")
-            try {
-                temp.copyTo(cacheTemp, overwrite = true)
-                Files.move(cacheTemp.toPath(), cached.toPath(), REPLACE_EXISTING)
-            } finally {
-                cacheTemp.delete()
+            // An archive goes straight to the cache. Its temp file already has the name of the copy, and copying it over itself deletes it.
+            if (dest != cached) {
+                cacheDir.mkdirs()
+                val cacheTemp = File(cacheDir, "$sha256$unique")
+                try {
+                    temp.copyTo(cacheTemp, overwrite = true)
+                    Files.move(cacheTemp.toPath(), cached.toPath(), REPLACE_EXISTING)
+                } finally {
+                    cacheTemp.delete()
+                }
             }
         }
         Files.move(temp.toPath(), dest.toPath(), REPLACE_EXISTING)
