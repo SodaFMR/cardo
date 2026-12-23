@@ -13,8 +13,15 @@ class SpokenTextTest {
     @Test
     fun `spanish figures become words`() = check(
         VoiceLanguage.ES,
-        "Alarma a las 7:15." to "Alarma a las siete quince.",
-        "Es la 1:05" to "Es la una cero cinco",
+        "Alarma a las 7:15." to "Alarma a las siete y cuarto.",
+        "Es la 1:05" to "Es la una y cinco",
+        "Son las 13:00." to "Es la una de la tarde.",
+        "Te aviso mañana a las 17:30." to "Te aviso mañana a las cinco y media de la tarde.",
+        "Comida a las 12:45 y cena a las 20:45." to "Comida a la una menos cuarto y cena a las nueve menos cuarto de la noche.",
+        "Son las 23:40" to "Son las doce menos veinte de la noche",
+        "Alarma puesta para las 0:07." to "Alarma puesta para las doce y siete de la noche.",
+        "Nos vemos a las 5:00 de la tarde" to "Nos vemos a las cinco de la tarde",
+        "De 9:00 a 10:30" to "De nueve a diez treinta",
         "Mañana, máxima de 31 °C y mínima de -1°." to "Mañana, máxima de treinta y un grados y mínima de menos un grado.",
         "El 18 % de 250 es 45." to "El dieciocho por ciento de doscientos cincuenta es cuarenta y cinco.",
         "Tienes 21 llamadas y 1 mensaje." to "Tienes veintiuna llamadas y un mensaje.",

@@ -18,6 +18,7 @@ internal class SpokenText(language: VoiceLanguage) {
         s = DASH.replace(s, ", ")
         s = MINUS.replace(s, if (spanish) "menos " else "minus ")
         s = CODE.replace(s) { digits(it.value) }
+        if (spanish) s = CLOCK.replace(s) { clock(it.groupValues[1], it.groupValues[2], it.groupValues[3].toInt(), it.groupValues[4].toInt()) }
         s = HOUR.replace(s) { hour(it.groupValues[1].toLong(), it.groupValues[2].toLong()) }
         val written = s
         s = amount.replace(s) { m ->
@@ -52,6 +53,27 @@ internal class SpokenText(language: VoiceLanguage) {
 
     private fun count(n: Long, unit: String) = words.cardinal(n, if (unit == "£") Gender.FEMININE else Gender.MASCULINE)
 
+    /** "Son las 17:30" is "son las cinco y media de la tarde". From 1:00 to 12:59 the half of the day is not said: in a message it can be the other one. */
+    private fun clock(verb: String, article: String, hour: Int, minute: Int): String {
+        val before = minute > 30 && minute % 5 == 0
+        val named = if (before) hour + 1 else hour
+        val number = (named + 11) % 12 + 1
+        val start = when {
+            verb.isEmpty() -> article.take(2) + if (number == 1) "" else "s"
+            number == 1 -> if (verb[0].isUpperCase()) "Es la" else "es la"
+            else -> if (verb[0].isUpperCase()) "Son las" else "son las"
+        }
+        val minutes = when (minute) {
+            0 -> ""
+            15 -> " y cuarto"
+            30 -> " y media"
+            45 -> " menos cuarto"
+            else -> if (before) " menos ${words.cardinal(60L - minute)}" else " y ${words.cardinal(minute.toLong())}"
+        }
+        val part = if (hour in 1..12) "" else if (named in 13..20) " de la tarde" else " de la noche"
+        return "$start ${words.cardinal(number.toLong(), Gender.FEMININE)}$minutes$part"
+    }
+
     private fun hour(hour: Long, minute: Long): String {
         val zero = if (minute !in 1..9) "" else if (spanish) "cero " else "oh "
         return words.cardinal(hour, Gender.FEMININE) + if (minute == 0L) "" else " $zero${words.cardinal(minute)}"
@@ -73,6 +95,9 @@ internal class SpokenText(language: VoiceLanguage) {
         val DASH = Regex("\\s*[—–]\\s*|\\s+-\\s+")
         val MINUS = Regex("(?<![\\p{L}\\p{N}])[-−](?=[0-9])")
         val HOUR = Regex("(?<![[0-9]:.,])([01]?[0-9]|2[0-3]):([0-5][0-9])(?![[0-9]:])")
+        val CLOCK = Regex(
+            "\\b(?:(son|es) )?(las?) ([01]?[0-9]|2[0-3]):([0-5][0-9])(?![[0-9]:]| (?:h|horas?|[ap]\\.? ?m|de la|del)\\b)", RegexOption.IGNORE_CASE,
+        )
         val CODE = Regex("(?<![[0-9].,])(?:\\+[0-9][[0-9] ]{6,}[0-9]|0[0-9]{2,}|[0-9]{7,}|[0-9]{3}(?: [0-9]{2,3}){2,3})(?![[0-9].,:]*[0-9])")
         val NEXT_WORD = Regex("^ \\p{L}+")
         val YEARS = 1100L..2099L
