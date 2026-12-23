@@ -26,8 +26,18 @@ object Formats {
         val minute = time.minute.toString().padStart(2, '0') // not String.format, which uses the phone's own digits
         if (lang == Lang.ES) return "${time.hour}:$minute"
         val hour = if (time.hour % 12 == 0) 12 else time.hour % 12
-        return "$hour:$minute ${if (time.hour < 12) "AM" else "PM"}"
+        return "$hour:$minute$NBSP${if (time.hour < 12) "AM" else "PM"}"
     }
+
+    /** The times that [time] wrote in [text], as a phone with the 24-hour clock shows them. The voice keeps saying "5 PM". */
+    fun on24Hours(text: String): String = TWELVE_HOURS.replace(text) {
+        val (hour, minute, half) = it.destructured
+        (hour.toInt() % 12 + if (half == "PM") 12 else 0).toString().padStart(2, '0') + ":" + minute
+    }
+
+    /** Keeps "5:00 PM" on one line, and tells Cardo's own times from those in a message. */
+    private const val NBSP = '\u00A0'
+    private val TWELVE_HOURS = Regex("(\\d{1,2}):(\\d{2})$NBSP(AM|PM)")
 
     /** "at 7:30 AM" / "a las 7:30" ("a la 1:05"). */
     fun atTime(time: LocalTime, lang: Lang): String = t(if (time.hour == 1) "time.at.one" else "time.at", lang, time(time, lang))

@@ -211,6 +211,16 @@ class AnswersTest {
     private fun event(start: LocalDateTime, title: String = "Dentist", allDay: Boolean = false, location: String? = null) = EventItem(1, title, start, start.plusHours(1), allDay, location)
 
     @Test
+    fun `the screen follows the clock of the phone, and the voice does not`() {
+        val writer = ResponseWriter(clock, firstWording, hours24 = { true })
+        val set = writer.done(alarmSet(LocalTime.of(0, 5), tomorrow, oneOff, null), Lang.EN)
+        assertEquals("Alarm set for tomorrow at 00:05.", set.display)
+        assertEquals("Alarm set for tomorrow at 12:05 AM.", set.speech)
+        assertEquals("17:30", (writer.done(Outcome.TimeIs(today.atTime(17, 30).atZone(clock.zone), null), Lang.EN).card as Card.Info).value)
+        assertEquals("“See you at 5:00 PM”", Formats.on24Hours("“See you at 5:00 PM”"))
+    }
+
+    @Test
     fun `the sentence above a list says how many, and the card has the list`() {
         val dentist = event(friday.atTime(9, 0))
         val answers = listOf(
@@ -250,7 +260,7 @@ class AnswersTest {
         )
         val preview = Outcome.EventChanged(EventAction.MOVE, event(friday.atTime(17, 0)))
         val move = ControlEvent(EventAction.MOVE, "dentist", null, null, friday, LocalTime.of(17, 0))
-        assertEquals("Move “Dentist”? It would be on Friday at 5:00 PM.", writer().confirm(move, preview, Lang.EN).display)
+        assertEquals("Move “Dentist”? It would be on Friday at 5:00\u00A0PM.", writer().confirm(move, preview, Lang.EN).display)
         assertEquals("¿Cambio “Dentist”? Quedaría el viernes a las 17:00.", writer().confirm(move, preview, Lang.ES).display)
         assertEquals("¿Borro “Dentist”, el viernes a las 17:00?", writer().confirm(move.copy(action = EventAction.DELETE), preview.copy(action = EventAction.DELETE), Lang.ES).display)
         assertEquals("¿Añado “Dentist” el viernes?", writer().confirm(CreateEvent("Dentist", friday.atStartOfDay(), null, true, null), null, Lang.ES).display)

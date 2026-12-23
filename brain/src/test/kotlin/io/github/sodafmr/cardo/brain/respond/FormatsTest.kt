@@ -14,11 +14,11 @@ class FormatsTest {
 
     @Test
     fun `times are 12 hour in English and 24 hour in Spanish`() {
-        assertEquals("7:30 AM", Formats.time(LocalTime.of(7, 30), Lang.EN))
+        assertEquals("7:30\u00A0AM", Formats.time(LocalTime.of(7, 30), Lang.EN))
         assertEquals("7:30", Formats.time(LocalTime.of(7, 30), Lang.ES))
-        assertEquals("12:00 PM", Formats.time(LocalTime.NOON, Lang.EN))
-        assertEquals("12:05 AM", Formats.time(LocalTime.of(0, 5), Lang.EN))
-        assertEquals("7:30 PM", Formats.time(LocalTime.of(19, 30), Lang.EN))
+        assertEquals("12:00\u00A0PM", Formats.time(LocalTime.NOON, Lang.EN))
+        assertEquals("12:05\u00A0AM", Formats.time(LocalTime.of(0, 5), Lang.EN))
+        assertEquals("7:30\u00A0PM", Formats.time(LocalTime.of(19, 30), Lang.EN))
         assertEquals("19:30", Formats.time(LocalTime.of(19, 30), Lang.ES))
         assertEquals("0:00", Formats.time(LocalTime.MIDNIGHT, Lang.ES))
     }
@@ -28,7 +28,7 @@ class FormatsTest {
         val before = Locale.getDefault()
         try {
             Locale.setDefault(Locale.forLanguageTag("ar-EG-u-nu-arab"))
-            assertEquals("7:05 AM", Formats.time(LocalTime.of(7, 5), Lang.EN))
+            assertEquals("7:05\u00A0AM", Formats.time(LocalTime.of(7, 5), Lang.EN))
             assertEquals("19:05", Formats.time(LocalTime.of(19, 5), Lang.ES))
         } finally {
             Locale.setDefault(before)
@@ -37,7 +37,7 @@ class FormatsTest {
 
     @Test
     fun `spoken time phrase`() {
-        assertEquals("at 7:30 AM", Formats.atTime(LocalTime.of(7, 30), Lang.EN))
+        assertEquals("at 7:30\u00A0AM", Formats.atTime(LocalTime.of(7, 30), Lang.EN))
         assertEquals("a las 7:30", Formats.atTime(LocalTime.of(7, 30), Lang.ES))
         assertEquals("a las 19:30", Formats.atTime(LocalTime.of(19, 30), Lang.ES))
         assertEquals("a la 1:05", Formats.atTime(LocalTime.of(1, 5), Lang.ES))
@@ -129,10 +129,10 @@ class FormatsTest {
     @Test
     fun `day and time together`() {
         val tomorrowAt9 = LocalDateTime.of(2026, 11, 5, 9, 0)
-        assertEquals("tomorrow at 9:00 AM", Formats.whenText(tomorrowAt9, today, Lang.EN))
+        assertEquals("tomorrow at 9:00\u00A0AM", Formats.whenText(tomorrowAt9, today, Lang.EN))
         assertEquals("mañana a las 9:00", Formats.whenText(tomorrowAt9, today, Lang.ES))
         val fri = LocalDateTime.of(2026, 11, 6, 15, 0)
-        assertEquals("on Friday at 3:00 PM", Formats.whenText(fri, today, Lang.EN, on = true))
+        assertEquals("on Friday at 3:00\u00A0PM", Formats.whenText(fri, today, Lang.EN, on = true))
         assertEquals("el viernes a las 15:00", Formats.whenText(fri, today, Lang.ES, on = true))
     }
 

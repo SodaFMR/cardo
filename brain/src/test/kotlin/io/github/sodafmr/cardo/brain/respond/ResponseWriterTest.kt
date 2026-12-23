@@ -323,7 +323,7 @@ class ResponseWriterTest {
     fun `alarm set shows the time in the language format and carries its date`() {
         val o = alarmSet(LocalTime.of(7, 0), today.plusDays(1), Recurrence(emptySet()), null)
         val en = writer.done(o, Lang.EN)
-        assertTrue(en.display.contains("7:00 AM"), en.display)
+        assertTrue(en.display.contains("7:00\u00A0AM"), en.display)
         assertEquals("Alarm set for tomorrow at 7:00 AM.", en.speech)
         assertEquals(Card.Alarm(LocalTime.of(7, 0), today.plusDays(1), Recurrence(emptySet()), null), en.card)
         val es = writer.done(o, Lang.ES)
@@ -608,10 +608,10 @@ class ResponseWriterTest {
     @Test
     fun `confirm an event with an inferred time reads back title day and time`() {
         val cmd = CreateEvent("Dentist", LocalDateTime.of(2026, 11, 5, 15, 0), Duration.ofHours(1), false, null)
-        assertEquals("Add “Dentist” tomorrow at 3:00 PM?", writer.confirm(cmd, null, Lang.EN).display)
+        assertEquals("Add “Dentist” tomorrow at 3:00\u00A0PM?", writer.confirm(cmd, null, Lang.EN).display)
         assertEquals("¿Añado “Dentist” mañana a las 15:00?", writer.confirm(cmd, null, Lang.ES).display)
         val friday = cmd.copy(start = LocalDateTime.of(2026, 11, 6, 15, 0))
-        assertEquals("Add “Dentist” on Friday at 3:00 PM?", writer.confirm(friday, null, Lang.EN).display)
+        assertEquals("Add “Dentist” on Friday at 3:00\u00A0PM?", writer.confirm(friday, null, Lang.EN).display)
         assertEquals("¿Añado “Dentist” el viernes a las 15:00?", writer.confirm(friday, null, Lang.ES).display)
     }
 

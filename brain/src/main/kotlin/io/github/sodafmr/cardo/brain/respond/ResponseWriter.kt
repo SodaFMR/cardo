@@ -19,12 +19,14 @@ import kotlin.random.Random
  * markdown whatever the user's own words (message bodies, names) contained.
  *
  * [region] is the country of the phone (ISO 3166). It decides between kilometers and miles, and between Celsius and
- * Fahrenheit while [temperatureUnit] is null, which means that the user has not chosen.
+ * Fahrenheit while [temperatureUnit] is null, which means that the user has not chosen. [hours24] is the clock of the phone,
+ * which the cards follow too.
  */
 class ResponseWriter(
     private val clock: Clock,
     private val random: Random,
     temperatureUnit: () -> TemperatureUnit? = { null },
+    private val hours24: () -> Boolean = { false },
     region: () -> String = { Locale.getDefault().country },
 ) {
     private val today: LocalDate get() = LocalDate.now(clock)
@@ -37,7 +39,9 @@ class ResponseWriter(
     // ---- building blocks -------------------------------------------------------------------------------------------
 
     internal fun response(lang: Lang, display: String, speech: String = display, card: Card? = null, buttons: List<UiAction> = emptyList()) = 
-        Response(display, cheerful(Formats.speakable(speech, lang), lang), lang, card, buttons)
+        Response(onPhoneClock(display), cheerful(Formats.speakable(speech, lang), lang), lang, if (card is Card.Info) card.copy(value = onPhoneClock(card.value)) else card, buttons)
+
+    private fun onPhoneClock(text: String) = if (hours24()) Formats.on24Hours(text) else text
 
     /** The voice follows the signs of the text, so a "Vale" or a "Hola" that opens an answer is said with energy. The screen does not show it. */
     private fun cheerful(speech: String, lang: Lang) = if (lang == Lang.ES) OPENING.replace(speech, "¡$1$2!") else speech

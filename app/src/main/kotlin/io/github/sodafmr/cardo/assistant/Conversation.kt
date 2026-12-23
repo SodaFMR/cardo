@@ -9,6 +9,7 @@ import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.os.PowerManager
 import android.os.SystemClock
+import android.text.format.DateFormat
 import android.view.accessibility.AccessibilityManager
 import io.github.sodafmr.cardo.CardoApp
 import io.github.sodafmr.cardo.actions.clock.ClockCore
@@ -86,7 +87,7 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
         )
         .build()
 
-    private val writer = writer { app.prefs.value }
+    private val writer = writer({ DateFormat.is24HourFormat(app) }) { app.prefs.value }
     private val dialog by lazy { CardoDialog(app.understanding, writer, PhoneClock) { CardoLog.event(CardoLog.Event.DIALOG_FAILED) } }
 
     /** The last request was typed, so the answer is not spoken unless the user always wants it. */
@@ -597,8 +598,9 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
     }
 }
 
-/** What Cardo says, with the degrees the user chose in the settings. */
-internal fun writer(prefs: () -> CardoPrefs?) = ResponseWriter(PhoneClock, Random.Default, { prefs()?.temperatureUnit })
+/** What Cardo says, with the degrees the user chose in the settings and the clock of the phone. */
+internal fun writer(hours24: () -> Boolean = { false }, prefs: () -> CardoPrefs?) =
+    ResponseWriter(PhoneClock, Random.Default, { prefs()?.temperatureUnit }, hours24 = hours24)
 
 /** Something on the phone is different now, and the bloom celebrates it. */
 private val Outcome?.changedSomething: Boolean
