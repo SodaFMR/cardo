@@ -19,7 +19,15 @@ class WakeText(private val language: VoiceLanguage) {
      */
     fun command(text: String, limit: Float): String? {
         val match = closest(text)
-        return if (match.distance > limit) null else text.substring(match.end).trimStart { !it.isLetterOrDigit() && it !in "¿¡" }
+        return if (match.distance > limit) null else text.substring(withName(text, match.end)).trimStart { !it.isLetterOrDigit() && it !in "¿¡" }
+    }
+
+    /** "Eight Cardos had a timer": the first word can be the closest to the whole phrase. The name goes with it when it only comes after. */
+    private fun withName(text: String, end: Int): Int {
+        fun fromName(word: MatchResult) = distance(sounds(word.value), "kardo")
+        val next = WORD.find(text, end) ?: return end
+        val last = WORD.findAll(text.substring(0, end)).lastOrNull() ?: return end
+        return if (fromName(next) <= 1f && fromName(next) < fromName(last)) next.range.last + 1 else end
     }
 
     internal fun closest(text: String): Match {

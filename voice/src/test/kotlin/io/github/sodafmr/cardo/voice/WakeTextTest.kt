@@ -15,6 +15,8 @@ class WakeTextTest {
         assertEquals("¿qué tiempo hará?", spanish.command("Oye, Cardo, ¿qué tiempo hará?", WakeText.UNSURE))
         assertEquals("", spanish.command("¡Oye cardó!", WakeText.UNSURE))
         assertEquals("play music", english.command("hey car do play music", WakeText.UNSURE))
+        assertEquals("had a timer", english.command("Eight Cardos had a timer", WakeText.CONFIRMED))
+        assertEquals("cargo los datos", spanish.command("Oye Cardo, cargo los datos", WakeText.UNSURE))
     }
 
     @Test
