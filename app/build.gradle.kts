@@ -119,6 +119,8 @@ android {
         unitTests {
             // Roborazzi/Robolectric need merged resources, assets and the manifest on the unit-test classpath.
             isIncludeAndroidResources = true
+            // All the screens are drawn in one process, and the default is 512 MB.
+            all { it.maxHeapSize = "2g" }
         }
     }
 }
