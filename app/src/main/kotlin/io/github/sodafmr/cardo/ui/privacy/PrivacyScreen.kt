@@ -68,11 +68,13 @@ internal object PrivacyTags {
  *
  * @param modes what this app can offer.
  * @param mode what the user chose to let out of the phone, null while undecided.
+ * @param googleVoice whether Google's app speaks the answers.
  */
 @Composable
 fun PrivacyScreen(
     modes: Set<NetMode>,
     mode: NetMode?,
+    googleVoice: Boolean,
     permissionStatus: Map<CardoPermission, Boolean>,
     onGrant: (CardoPermission) -> Unit,
     onChangeMode: () -> Unit,
@@ -93,6 +95,7 @@ fun PrivacyScreen(
                 verticalArrangement = Arrangement.spacedBy(Space.L),
             ) {
                 Fact(CardoIcons.Mic, stringResource(R.string.privacy_local_voice))
+                if (googleVoice) Fact(CardoIcons.VolumeUp, stringResource(R.string.privacy_google_voice))
                 Fact(CardoIcons.Fingerprint, stringResource(R.string.privacy_local_voiceprint))
                 Fact(CardoIcons.History, stringResource(R.string.privacy_local_history))
             }

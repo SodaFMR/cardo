@@ -207,6 +207,11 @@ abstract class PrivacyRulesTask : DefaultTask() {
     )
 
     fun isForTheBox(className: String, what: String, offline: Boolean) = !offline && className.startsWith(boxPackage) && what.substringBefore('$') in typesOfBox
+
+    /** The one class that may hand a text to Google's text-to-speech app, for the voice the user can turn off in both apps. */
+    fun isForTheVoice(className: String, what: String) =
+        className.substringBefore('$') == "io/github/sodafmr/cardo/voice/engine/GoogleVoice" && what == "android/speech/tts/TextToSpeech"
+
     /** The one class that may listen for the answer of a sign-in in the browser, and the types it needs for that. */
     @get:Internal
     val loopbackClass = "io/github/sodafmr/cardo/net/ai/Loopback"
@@ -536,6 +541,7 @@ abstract class VerifyPrivacyTask : PrivacyRulesTask() {
             when {
                 allowed.any(hit.className::startsWith) -> true
                 hit.component == "project :net" && !offline.get() -> allowedInNet(hit.className, hit.what) || hit.what in networkCalls
+                hit.component == "project :voice" -> isForTheVoice(hit.className, hit.what)
                 hit.component == "app" -> isForTheBox(hit.className, hit.what, offline.get())
                 else -> false
             }
@@ -596,7 +602,7 @@ abstract class VerifyApkPrivacyTask : PrivacyRulesTask() {
     @get:InputDirectory @get:PathSensitive(PathSensitivity.RELATIVE) abstract val apkDirectory: DirectoryProperty
 
     /** Which class uses what is checked before packaging. In the finished app only the names are left, so this is the closed list of them. */
-    private fun isKnown(what: String) = !offline.get() &&
+    private fun isKnown(what: String) = what == "android/speech/tts/TextToSpeech" || !offline.get() &&
         (allowedInNet(loopbackClass, what) || what == "java/net/URL.openConnection" || what.substringBefore('$') in typesOfBox || what == TABLE_OF_FILE_TYPES)
 
     private fun forbiddenInDex(dex: ByteArray): List<String> {
@@ -676,6 +682,7 @@ abstract class ProvePrivacyRulesTask : PrivacyRulesTask() {
             if (found.isEmpty()) problems += "proof: $name passed"
             // Once as code of the app, and once as code of `:net`. Each may do something of its own.
             if (found.all { allowedInNet(name, it) }) problems += "proof: $name passed in :net"
+            if (found.any { isForTheVoice(name, it) }) problems += "proof: $name passed as the voice"
             val left = found.filterNot { isForTheBox(name, it, offline = false) }
             if (allowed && left.isNotEmpty()) problems += "proof: $name is allowed and was refused for $left"
             if (!allowed && left.isEmpty()) problems += "proof: $name passed with the rules of the box"

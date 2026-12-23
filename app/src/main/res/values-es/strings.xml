@@ -404,6 +404,8 @@
     <string name="settings_voice_woman">Mujer</string>
     <string name="settings_voice_man">Hombre</string>
     <string name="settings_voice_sample">Hola, soy Cardo. Así sueno.</string>
+    <string name="settings_google_voice">Voz de Google</string>
+    <string name="settings_google_voice_body">La aplicación de Google recibe el texto de cada respuesta y lo convierte en audio en este móvil. Si falta la voz, esa aplicación la descarga.</string>
     <string name="settings_speech_rate">Velocidad al hablar</string>
     <string name="settings_speech_rate_value">%1$s×</string>
     <string name="settings_speech_slower">Más lenta</string>
@@ -534,6 +536,7 @@
     <string name="privacy_title">Privacidad</string>
     <string name="privacy_local_title">En este móvil</string>
     <string name="privacy_local_voice">Cardo escucha, entiende y habla en este móvil. El audio no se guarda.</string>
+    <string name="privacy_google_voice">Con la voz de Google, su aplicación de síntesis de voz recibe el texto de cada respuesta, también cuando Cardo te lee un mensaje. Lo convierte en audio en este móvil, y Cardo no puede comprobar qué más hace con él. Puedes desactivarla en Voz y sonidos.</string>
     <string name="privacy_local_voiceprint">La huella de tu voz se guarda cifrada en este móvil.</string>
     <string name="privacy_local_history">El historial está desactivado hasta que lo actives, y se queda en este móvil.</string>
     <string name="privacy_sends_title">Qué envía Cardo</string>

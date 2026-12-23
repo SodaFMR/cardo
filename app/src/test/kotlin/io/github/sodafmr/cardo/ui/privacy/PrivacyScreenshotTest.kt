@@ -38,15 +38,16 @@ class PrivacyScreenshotTest {
         dark: Boolean = false,
         status: Map<CardoPermission, Boolean> = ScreenSamples.someMissing,
         scrollTo: String? = null,
+        googleVoice: Boolean = false,
     ) {
-        rule.themed(dark) { PrivacyScreen(modes, mode, status, {}, {}, {}) }
+        rule.themed(dark) { PrivacyScreen(modes, mode, googleVoice, status, {}, {}, {}) }
         rule.mainClock.advanceTimeBy(1_000)
         if (scrollTo != null) rule.onNodeWithTag(scrollTo).performScrollTo()
         rule.record("privacy", "Privacy", variant)
     }
 
     @Test fun topEnLight() = shot("top_en_light")
-    @Config(qualifiers = Devices.PHONE_ES) @Test fun topEsDark() = shot("top_es_dark", dark = true)
+    @Config(qualifiers = Devices.PHONE_ES) @Test fun topEsDark() = shot("top_es_dark", dark = true, googleVoice = true)
     @Test fun sendsEnLight() = shot("sends_en_light", scrollTo = sends)
     @Config(qualifiers = Devices.PHONE_ES) @Test fun sendsEsDark() = shot("sends_es_dark", dark = true, scrollTo = sends)
     @Test fun undecidedEnDark() = shot("undecided_en_dark", mode = null, dark = true, scrollTo = PrivacyTags.mode(NetMode.OFFLINE))

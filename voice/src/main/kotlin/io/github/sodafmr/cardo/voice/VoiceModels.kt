@@ -6,6 +6,7 @@ import com.k2fsa.sherpa.onnx.OfflineModelConfig
 import com.k2fsa.sherpa.onnx.OfflineTransducerModelConfig
 import io.github.sodafmr.cardo.voice.audio.SAMPLE_RATE
 import io.github.sodafmr.cardo.voice.engine.OnnxWakeWordDetector
+import io.github.sodafmr.cardo.voice.engine.GoogleVoice
 import io.github.sodafmr.cardo.voice.engine.PocketVoice
 import io.github.sodafmr.cardo.voice.engine.RereadingRecognizer
 import io.github.sodafmr.cardo.voice.engine.Sensitivity
@@ -91,10 +92,13 @@ class VoiceModels(context: Context, val language: VoiceLanguage) : ListeningEngi
             Sensitivity.HIGH to WakeThresholds(possible = 0.2f, certain = 0.9f),
         )
 
-        /** Cardo's voice in [language], of the [speaker] of each moment. The model loads on the first use and runs on [dispatcher]. */
-        fun speakingVoice(context: Context, language: VoiceLanguage, dispatcher: CoroutineDispatcher, speaker: () -> Speaker = { Speaker.WOMAN }): SpeakingVoice {
-            val assets = context.applicationContext.assets
-            return SpeakingVoice(dispatcher, speaker) { voiceModel(assets, language, it) }
+        /** Cardo's voice in [language], the [choice] of each moment. The model loads on the first use and runs on [dispatcher]. */
+        fun speakingVoice(context: Context, language: VoiceLanguage, dispatcher: CoroutineDispatcher, choice: () -> VoiceChoice = { VoiceChoice() }): SpeakingVoice {
+            val app = context.applicationContext
+            return SpeakingVoice(dispatcher, choice) { (speaker, google) ->
+                val own = { voiceModel(app.assets, language, speaker) }
+                if (google) GoogleVoice.openOr(app, language, speaker, own) else own()
+            }
         }
 
         internal fun voiceModel(assets: AssetManager, language: VoiceLanguage, speaker: Speaker = Speaker.WOMAN): VoiceModel {

@@ -225,7 +225,7 @@ class ResponseWriterTest {
 
     @Test
     fun `speech never contains emoji, symbols or markdown`() {
-        val forbidden = "%°*#/«»\"“”()[]{}<>\\|~`^_=+&@$€¿¡\n".toSet()
+        val forbidden = "%°*#/«»\"“”()[]{}<>\\|~`^_=+&@$€\n".toSet()
         for (lang in langs) for (r in allResponses(lang)) {
             val bad = r.speech.filter { it in forbidden || Character.getType(it) == Character.SURROGATE.toInt() || Character.getType(it) == Character.OTHER_SYMBOL.toInt() }
             assertEquals("", bad, "forbidden characters in $lang speech: ${r.speech}")
@@ -489,7 +489,7 @@ class ResponseWriterTest {
     @Test
     fun `listening prompt after a bare wake word`() {
         assertEquals(Response("Yes?", "Yes?", Lang.EN), writer.listening(Lang.EN))
-        assertEquals(Response("¿Sí?", "Sí?", Lang.ES), writer.listening(Lang.ES)) // speech drops the opening ¿ like every reply
+        assertEquals(Response("¿Sí?", "¿Sí?", Lang.ES), writer.listening(Lang.ES))
     }
 
     @Test
@@ -525,7 +525,7 @@ class ResponseWriterTest {
         assertEquals("Ana's mobile, home or work?", writer.askChoice("phone_number", listOf(ana, anaHome, anaWork), Lang.EN).speech)
         assertEquals("Ana or Luis?", writer.askChoice("contact", listOf(Choice("1", "Ana", null), luis), Lang.EN).speech)
         assertEquals("¿Ana o Luis?", writer.askChoice("contact", listOf(Choice("1", "Ana", null), luis), Lang.ES).display)
-        assertEquals("Ana o Luis?", writer.askChoice("contact", listOf(Choice("1", "Ana", null), luis), Lang.ES).speech)
+        assertEquals("¿Ana o Luis?", writer.askChoice("contact", listOf(Choice("1", "Ana", null), luis), Lang.ES).speech)
     }
 
     @Test
@@ -550,7 +550,7 @@ class ResponseWriterTest {
         assertEquals(Card.Message("Ana", "running late", MessagingApp.SMS), en.card)
         val es = writer.confirm(SendMessage(Recipient.Contact("Ana"), "llego tarde", MessagingApp.SMS), null, Lang.ES)
         assertEquals("¿Envío “llego tarde” a Ana por SMS?", es.display)
-        assertEquals("Envío llego tarde a Ana por SMS?", es.speech)
+        assertEquals("¿Envío llego tarde a Ana por SMS?", es.speech)
         assertEquals(listOf(UiAction.Confirm, UiAction.CancelAction), es.buttons)
     }
 

@@ -44,8 +44,8 @@ class PrivacyTest {
     private val online = setOf(NetMode.OFFLINE, NetMode.ONLINE_ANSWERS)
     private val listed = CardoPermission.entries - CardoPermission.ONLINE
 
-    private fun show(modes: Set<NetMode> = online, mode: NetMode? = NetMode.ONLINE_ANSWERS, status: Map<CardoPermission, Boolean> = ScreenSamples.someMissing) {
-        rule.themed { PrivacyScreen(modes, mode, status, { calls += "grant:$it" }, { calls += "mode" }, { calls += "back" }) }
+    private fun show(modes: Set<NetMode> = online, mode: NetMode? = NetMode.ONLINE_ANSWERS, status: Map<CardoPermission, Boolean> = ScreenSamples.someMissing, googleVoice: Boolean = false) {
+        rule.themed { PrivacyScreen(modes, mode, googleVoice, status, { calls += "grant:$it" }, { calls += "mode" }, { calls += "back" }) }
         rule.waitForIdle()
     }
 
@@ -55,6 +55,12 @@ class PrivacyTest {
     fun itSaysWhatStaysOnThePhone() {
         show()
         for (fact in listOf(R.string.privacy_local_voice, R.string.privacy_local_voiceprint, R.string.privacy_local_history)) within(PrivacyTags.LOCAL, fact).assertExists()
+    }
+
+    @Test
+    fun itSaysWhenAnAppOfGoogleReceivesTheAnswers() {
+        show(googleVoice = true)
+        within(PrivacyTags.LOCAL, R.string.privacy_google_voice).assertExists()
     }
 
     @Test

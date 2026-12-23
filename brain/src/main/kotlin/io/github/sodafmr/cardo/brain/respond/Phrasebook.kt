@@ -168,7 +168,7 @@ object Phrasebook {
 
         // ---- answers: alarms, timers, stopwatch --------------------------------------------------------------------
         p("done.alarm.1", "Alarm set {0}.", "Alarma puesta {0}.")
-        p("done.alarm.2", "Your alarm's set {0}.", "Listo, alarma {0}.")
+        p("done.alarm.2", "Your alarm's set {0}.", "Listo, tienes la alarma {0}.")
         p("done.alarm.3", "Okay, alarm {0}.", "Vale, alarma puesta {0}.")
         p("done.alarm.silent", "Your alarm volume is at zero, so you won't hear it.", "Tienes el volumen de las alarmas a cero, así que no la vas a oír.")
         p("done.alarm.label", "Your {1} alarm is set {0}.", "Alarma “{1}” puesta {0}.")
@@ -193,7 +193,7 @@ object Phrasebook {
         p("done.alarm.SNOOZE", "Snoozed. I'll ring again in a bit.", "Vale, vuelvo a sonar en un rato.")
         p("done.timer.1", "Timer set for {0}.", "Temporizador de {0} en marcha.")
         p("done.timer.2", "{0} and counting.", "Te aviso dentro de {0}.")
-        p("done.timer.3", "Okay, {0} from now.", "Vale, {0} desde ahora.")
+        p("done.timer.3", "Okay, {0} from now.", "Vale, {0}. Empiezo a contar ya.")
         p("done.timer.label", "Your {1} timer is set for {0}.", "Temporizador “{1}” de {0} en marcha.")
         p("done.timers.none", "There are no timers running.", "No hay ningún temporizador en marcha.")
         p("done.timers.none.label", "There's no {0} timer running.", "No hay ningún temporizador de {0} en marcha.")
@@ -239,7 +239,7 @@ object Phrasebook {
         p("done.list.empty", "Your {0} is empty.", "{0} está vacía.")
         p("done.list.one", "There's one thing on your {0}:", "Hay una cosa en {0}:")
         p("done.list.other", "There are {1} things on your {0}:", "Hay {1} cosas en {0}:")
-        p("done.note.1", "Note saved.", "Nota guardada.")
+        p("done.note.1", "Note saved.", "Listo, nota guardada.")
         p("done.note.2", "Got it, that's noted.", "Apuntado.")
         p("done.note.3", "I've written that down.", "Ya lo tengo anotado.")
         p("done.note.deleted", "Note deleted.", "Nota borrada.")

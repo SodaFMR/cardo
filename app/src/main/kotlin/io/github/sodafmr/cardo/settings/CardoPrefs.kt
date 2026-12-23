@@ -3,6 +3,7 @@ package io.github.sodafmr.cardo.settings
 import io.github.sodafmr.cardo.actions.SearchEngine
 import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.brain.schema.TemperatureUnit
+import io.github.sodafmr.cardo.net.NetMode
 import io.github.sodafmr.cardo.voice.Speaker
 
 enum class ListeningMode { ALWAYS, SCREEN_ON_OR_CHARGING, CHARGING_ONLY, OFF }
@@ -28,6 +29,7 @@ val DefaultLockRules: Map<LockGroup, LockRule> = mapOf(
  * @param bareWakeWord also wake on "Cardo" alone, without "Hey" or "Oye".
  * @param onlyMyVoice answer the wake phrase only when the enrolled voice says it.
  * @param speaker whose voice Cardo speaks with, in both languages.
+ * @param googleVoice speak with the voice of Google's app where there is one; null is what each app does by itself.
  * @param messageApps the packages, besides the messengers Cardo knows, whose messages it may read.
  * @param sendWithoutConfirming send a dictated message without reading it back first.
  * @param temperatureUnit what the weather is told in; null is the one of the country of the phone.
@@ -42,6 +44,7 @@ data class CardoPrefs(
     val bareWakeWord: Boolean = false,
     val onlyMyVoice: Boolean = true,
     val speaker: Speaker = Speaker.WOMAN,
+    val googleVoice: Boolean? = null,
     val speechRate: Float = 1.0f,
     val voiceFeedback: VoiceFeedback = VoiceFeedback.AUTOMATIC,
     val lockRules: Map<LockGroup, LockRule> = DefaultLockRules,
@@ -59,6 +62,9 @@ data class CardoPrefs(
     val historyEnabled: Boolean = false,
     val lowBatteryPause: Boolean = true,
 )
+
+/** Whether to speak with the voice of Google's app. Cardo Offline, which only has one of [modes], does it only when asked: that app has internet. */
+fun CardoPrefs.wantsGoogleVoice(modes: Set<NetMode>): Boolean = lang == Lang.ES && (googleVoice ?: (modes.size > 1))
 
 /** The longest place name or address Cardo keeps. */
 const val MAX_PLACE_LENGTH = 120

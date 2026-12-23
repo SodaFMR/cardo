@@ -35,7 +35,11 @@ class ResponseWriter(
 
     // ---- building blocks -------------------------------------------------------------------------------------------
 
-    internal fun response(lang: Lang, display: String, speech: String = display, card: Card? = null, buttons: List<UiAction> = emptyList()) = Response(display, Formats.speakable(speech, lang), lang, card, buttons)
+    internal fun response(lang: Lang, display: String, speech: String = display, card: Card? = null, buttons: List<UiAction> = emptyList()) = 
+        Response(display, cheerful(Formats.speakable(speech, lang), lang), lang, card, buttons)
+
+    /** The voice follows the signs of the text, so a "Vale" or a "Hola" that opens an answer is said with energy. The screen does not show it. */
+    private fun cheerful(speech: String, lang: Lang) = if (lang == Lang.ES) OPENING.replace(speech, "¡$1$2!") else speech
 
     internal fun quote(text: String, lang: Lang, spoken: Boolean) = if (spoken) text else t("quote", lang, text)
 
@@ -292,6 +296,7 @@ class ResponseWriter(
 
     private companion object {
         const val MAX_SPOKEN_CHOICES = 3
+        val OPENING = Regex("^(?:(Vale|Listo),|(Hola|Buenas|Hecho|De nada)\\.)")
         val YOURS = mapOf("my" to (Lang.EN to "your"), "mi" to (Lang.ES to "tu"), "mis" to (Lang.ES to "tus"))
 
         /** Left as they are inside a name; at the start, they make it a description ("the plumber", "el fontanero"). */

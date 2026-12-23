@@ -133,7 +133,7 @@ class AnswersTest {
             line(changed(AlarmAction.MOVE, seven), "Your alarm is now set for tomorrow at 7:00 AM.", "Alarma cambiada para mañana a las 7:00."),
             line(changed(AlarmAction.MOVE, seven.copy(date = null, repeat = daily)), "Your alarm is now set for 7:00 AM every day.", "Alarma cambiada a las 7:00 todos los días."),
             line(changed(AlarmAction.STOP, seven), "Alarm stopped.", "Alarma parada."),
-            line(changed(AlarmAction.SNOOZE, seven), "Snoozed. I'll ring again in a bit.", "Vale, vuelvo a sonar en un rato."),
+            line(changed(AlarmAction.SNOOZE, seven), "Snoozed. I'll ring again in a bit.", "¡Vale! vuelvo a sonar en un rato."),
         )
     }
 
@@ -200,7 +200,7 @@ class AnswersTest {
             line(Outcome.ReminderCancelled("milk"), "Reminder deleted: milk.", "Recordatorio borrado: milk."),
             line(Outcome.ReminderCancelled("milk", done = true), "Marked milk as done.", "He marcado milk como hecho."),
             line(Outcome.ReminderCancelled("milk"), "I've taken milk off your compra list.", "He quitado milk de la lista de la compra.", CancelReminder("milk", list = "compra")),
-            line(Outcome.NoteCreated(1, "x"), "Note saved.", "Nota guardada."),
+            line(Outcome.NoteCreated(1, "x"), "Note saved.", "¡Listo! nota guardada."),
             line(Outcome.NoteDeleted, "Note deleted.", "Nota borrada."),
         )
         assertEquals("Te lo recuerdo mañana a las 9:00: “milk”.", writer().done(created(tomorrow.atTime(9, 0)), Lang.ES).display)
@@ -440,7 +440,7 @@ class AnswersTest {
     fun frequentAnswersDoNotRepeatTheirWording() {
         val w = ResponseWriter(clock, Random(1))
         val said = (1..20).map { w.done(timerSet(Duration.ofMinutes(5), null), Lang.ES).speech }
-        assertEquals(setOf("Temporizador de 5 minutos en marcha.", "Te aviso dentro de 5 minutos.", "Vale, 5 minutos desde ahora."), said.toSet())
+        assertEquals(setOf("Temporizador de 5 minutos en marcha.", "Te aviso dentro de 5 minutos.", "¡Vale! 5 minutos. Empiezo a contar ya."), said.toSet())
         assertTrue(said.zipWithNext().none { (a, b) -> a == b }, "$said")
     }
 

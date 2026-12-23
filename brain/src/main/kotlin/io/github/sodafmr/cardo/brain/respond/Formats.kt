@@ -206,7 +206,7 @@ object Formats {
 
     private val ONE_DEGREE = Regex("(?<![\\d.,])1\\s*°")
     private val NEGATIVE = Regex("(?<![\\p{L}\\p{Nd}])[-−](?=\\d)")
-    private val allowedPunctuation = ".,;:!?'’-"
+    private val allowedPunctuation = ".,;:!?¿¡'’-"
 
     /**
      * Turns display text into something a voice can read: "%" and "°" become words, "&" and "+" too, and every

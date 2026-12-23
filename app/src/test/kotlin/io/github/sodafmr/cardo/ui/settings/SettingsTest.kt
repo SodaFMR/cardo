@@ -207,6 +207,21 @@ class SettingsTest {
     }
 
     @Test
+    fun theVoiceOfGoogleIsOnlyOfferedInSpanish() {
+        show(SettingsPage.SPEECH)
+        rule.onNodeWithTag(SettingsTags.GOOGLE_VOICE).assertDoesNotExist()
+    }
+
+    @Test
+    fun theVoiceOfGoogleCanBeTurnedOffAndTheOtherIsHeard() {
+        show(SettingsPage.SPEECH) { copy(prefs = prefs.copy(lang = Lang.ES)) }
+        rule.onNodeWithTag(SettingsTags.GOOGLE_VOICE).performClick()
+        settle()
+        assertEquals(false, host.prefs.googleVoice)
+        assertEquals(listOf("speaker WOMAN: ${text(R.string.settings_voice_sample)}"), host.calls)
+    }
+
+    @Test
     fun theWeatherIsToldInTheUnitOfTheCountryUntilTheUserPicks() {
         show(SettingsPage.PLACES)
         rule.onNodeWithText("Fahrenheit").assertIsSelected() // the phone of the tests is from the United States

@@ -150,7 +150,7 @@ class FormatsTest {
         assertEquals("15 percent of 80", Formats.speakable("15% of 80", Lang.EN))
         assertEquals("el 15 por ciento de 80", Formats.speakable("el 15% de 80", Lang.ES))
         assertEquals("It is 21 degrees", Formats.speakable("It is 21°", Lang.EN))
-        assertEquals("Hola, qué tal!", Formats.speakable("¡Hola, *qué* tal!", Lang.ES))
+        assertEquals("¡Hola, qué tal!", Formats.speakable("¡Hola, *qué* tal!", Lang.ES))
         assertEquals("llego tarde", Formats.speakable("«llego tarde»", Lang.ES))
         assertEquals("Bring it", Formats.speakable("**Bring** it 😀", Lang.EN))
         assertEquals("Don't go", Formats.speakable("\"Don't go\"", Lang.EN))

@@ -5,7 +5,7 @@ import android.media.AudioDeviceInfo
 import android.media.AudioFormat
 import android.media.AudioTrack
 import android.media.PlaybackParams
-import io.github.sodafmr.cardo.voice.Speaker
+import io.github.sodafmr.cardo.voice.VoiceChoice
 import io.github.sodafmr.cardo.voice.audio.levelOf
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -23,15 +23,18 @@ import kotlinx.coroutines.withContext
 interface VoiceModel : AutoCloseable {
     val sampleRate: Int
 
+    /** Whether it has to load again before the next text. */
+    val spent: Boolean get() = false
+
     /** Speaks [text] in pieces, in order, until [onAudio] returns false. */
     fun generate(text: String, onAudio: (FloatArray) -> Boolean)
 }
 
 /**
  * Plays a [VoiceModel] while it is still generating. The model loads on the first [speak], or before with [prepare], and runs on
- * [dispatcher]. When [speaker] is another one, it loads again.
+ * [dispatcher]. When [choice] is another one or the model is [VoiceModel.spent], it loads again.
  */
-class SpeakingVoice(private val dispatcher: CoroutineDispatcher, private val speaker: () -> Speaker, private val load: (Speaker) -> VoiceModel) : SpeechSynthesizer {
+class SpeakingVoice(private val dispatcher: CoroutineDispatcher, private val choice: () -> VoiceChoice, private val load: (VoiceChoice) -> VoiceModel) : SpeechSynthesizer {
     private val _level = MutableStateFlow(0f)
     private val _speaking = MutableStateFlow(false)
     override val level = _level.asStateFlow()
@@ -50,7 +53,7 @@ class SpeakingVoice(private val dispatcher: CoroutineDispatcher, private val spe
     private var playing: AudioTrack? = null
     private val busy = Mutex()
     private var model: VoiceModel? = null
-    private var loaded: Speaker? = null
+    private var loaded: VoiceChoice? = null
 
     @Volatile
     private var unloading = false
@@ -67,9 +70,9 @@ class SpeakingVoice(private val dispatcher: CoroutineDispatcher, private val spe
         }
 
     private fun ready(): VoiceModel {
-        val who = speaker()
+        val who = choice()
         model?.let {
-            if (who == loaded) return it
+            if (who == loaded && !it.spent) return it
             it.close()
             model = null
         }

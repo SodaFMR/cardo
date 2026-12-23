@@ -29,6 +29,7 @@ private object Keys {
     const val BARE_WAKE_WORD = "bare_wake_word"
     const val ONLY_MY_VOICE = "only_my_voice"
     const val SPEAKER = "speaker"
+    const val GOOGLE_VOICE = "google_voice"
     const val SPEECH_RATE = "speech_rate"
     const val VOICE_FEEDBACK = "voice_feedback"
     const val EARCONS = "earcons"
@@ -64,6 +65,7 @@ private fun Map<String, *>.toCardoPrefs(): CardoPrefs {
         bareWakeWord = this[Keys.BARE_WAKE_WORD] as? Boolean ?: d.bareWakeWord,
         onlyMyVoice = this[Keys.ONLY_MY_VOICE] as? Boolean ?: d.onlyMyVoice,
         speaker = enumOrNull<Speaker>(Keys.SPEAKER) ?: d.speaker,
+        googleVoice = this[Keys.GOOGLE_VOICE] as? Boolean,
         speechRate = this[Keys.SPEECH_RATE] as? Float ?: d.speechRate,
         voiceFeedback = enumOrNull<VoiceFeedback>(Keys.VOICE_FEEDBACK) ?: d.voiceFeedback,
         lockRules = LockGroup.entries.associateWith { group ->
@@ -95,6 +97,7 @@ private fun SharedPreferences.Editor.write(p: CardoPrefs) {
     putBoolean(Keys.BARE_WAKE_WORD, p.bareWakeWord)
     putBoolean(Keys.ONLY_MY_VOICE, p.onlyMyVoice)
     putString(Keys.SPEAKER, p.speaker.name)
+    p.googleVoice?.let { putBoolean(Keys.GOOGLE_VOICE, it) } ?: remove(Keys.GOOGLE_VOICE)
     putFloat(Keys.SPEECH_RATE, p.speechRate)
     putString(Keys.VOICE_FEEDBACK, p.voiceFeedback.name)
     for (group in LockGroup.entries) {

@@ -45,6 +45,7 @@ import io.github.sodafmr.cardo.settings.LockGroup
 import io.github.sodafmr.cardo.settings.LockRule
 import io.github.sodafmr.cardo.settings.SensitivityPref
 import io.github.sodafmr.cardo.settings.VoiceFeedback
+import io.github.sodafmr.cardo.settings.wantsGoogleVoice
 import io.github.sodafmr.cardo.ui.components.ActionTile
 import io.github.sodafmr.cardo.ui.components.CardoScreen
 import io.github.sodafmr.cardo.ui.components.ModeBadge
@@ -158,6 +159,7 @@ internal object SettingsTags {
     const val VOICE_STEP = "settings_voice_step"
     const val VOICE_DELETE = "settings_voice_delete"
     const val VOICE = "settings_voice"
+    const val GOOGLE_VOICE = "settings_google_voice"
     const val SPEECH_RATE = "settings_speech_rate"
     const val FEEDBACK = "settings_feedback"
     const val EARCONS = "settings_earcons"
@@ -554,6 +556,19 @@ private fun SpeechPage(state: SettingsUiState, callbacks: SettingsCallbacks) {
                 stringResource(R.string.settings_voice), stringResource(R.string.settings_voice_body),
                 Speaker.entries.map { it to stringResource(it.labelRes) }, prefs.speaker, { callbacks.chooseSpeaker(it, sample) }, shape, Modifier.testTag(SettingsTags.VOICE),
             )
+        }
+        if (prefs.lang == Lang.ES) {
+            tile { shape ->
+                val sample = stringResource(R.string.settings_voice_sample)
+                SwitchTile(
+                    stringResource(R.string.settings_google_voice), stringResource(R.string.settings_google_voice_body), prefs.wantsGoogleVoice(state.modes),
+                    { on ->
+                        callbacks.update { it.copy(googleVoice = on) }
+                        callbacks.chooseSpeaker(prefs.speaker, sample)
+                    },
+                    shape, Modifier.testTag(SettingsTags.GOOGLE_VOICE),
+                )
+            }
         }
         tile { shape ->
             SliderTile(

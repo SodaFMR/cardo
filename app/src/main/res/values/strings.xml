@@ -404,6 +404,8 @@
     <string name="settings_voice_woman">Woman</string>
     <string name="settings_voice_man">Man</string>
     <string name="settings_voice_sample">Hi, I’m Cardo. This is how I sound.</string>
+    <string name="settings_google_voice">Google voice</string>
+    <string name="settings_google_voice_body">Google’s app receives the text of each answer and turns it into audio on this phone. If the voice is missing, that app downloads it.</string>
     <string name="settings_speech_rate">Speaking speed</string>
     <string name="settings_speech_rate_value">%1$s×</string>
     <string name="settings_speech_slower">Slower</string>
@@ -534,6 +536,7 @@
     <string name="privacy_title">Privacy</string>
     <string name="privacy_local_title">On this phone</string>
     <string name="privacy_local_voice">Cardo listens, understands and speaks on this phone. The audio is not kept.</string>
+    <string name="privacy_google_voice">With the Google voice, Google’s text-to-speech app receives the text of each answer, also when Cardo reads you a message. It turns it into audio on this phone, and Cardo cannot check what else it does with it. You can turn it off under Voice and sounds.</string>
     <string name="privacy_local_voiceprint">The voiceprint of your voice is stored encrypted on this phone.</string>
     <string name="privacy_local_history">History is off until you turn it on, and it stays on this phone.</string>
     <string name="privacy_sends_title">What Cardo sends</string>

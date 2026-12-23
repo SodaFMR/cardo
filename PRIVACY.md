@@ -4,7 +4,7 @@ Cardo has no account of its own, no analytics, no crash reports and no ads. Ther
 
 ## What never leaves the phone
 
-Your voice, what Cardo heard, your contacts, messages, call history, calendar, notes, reminders and settings. Listening, understanding and speaking all run on the phone. The microphone's audio sits in a short memory buffer that is overwritten and never saved.
+Your voice, what Cardo heard, your contacts, messages, call history, calendar, notes, reminders and settings. Listening, understanding and speaking all run on the phone. In Spanish, an app of Google may do the speaking, as explained below. The microphone's audio sits in a short memory buffer that is overwritten and never saved.
 
 If you teach Cardo your voice, it keeps a set of numbers calculated from it, encrypted with a key that stays in the phone. It does not keep the recordings. You can delete it in Settings.
 
@@ -52,6 +52,12 @@ If you wrote down the address of a dot of yours, "tell my dot to..." opens your 
 ## What Cardo hands to other apps
 
 When you ask for it, Cardo opens another app with what you said: a web search in your browser, a route in your maps app, a draft in your mail app or a chat in your messaging app. From there that app's own policy applies.
+
+## Google's voice in Spanish
+
+In Spanish, Cardo speaks with a voice of Google's text-to-speech app when the phone has it. That app receives the text of each answer, also when Cardo reads you a message, and turns it into audio on the phone. Cardo only uses the voices that work without internet. Google's app has internet permission of its own, and Cardo cannot check what else it does with the text. If the voice is missing, Google's app downloads it the first time. Cardo asks for it with the word "Hola" and not with an answer of yours.
+
+You can turn it off under Settings, Voice and sounds, and Cardo then speaks with its own voice. In Cardo Offline it is off until you turn it on. English always uses Cardo's own voices.
 
 ## Creations
 

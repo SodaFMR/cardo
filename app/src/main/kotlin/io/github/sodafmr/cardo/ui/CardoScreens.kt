@@ -47,6 +47,7 @@ import io.github.sodafmr.cardo.net.NetMode
 import io.github.sodafmr.cardo.settings.AppLanguage
 import io.github.sodafmr.cardo.settings.CardoPrefs
 import io.github.sodafmr.cardo.settings.ListeningMode
+import io.github.sodafmr.cardo.settings.wantsGoogleVoice
 import io.github.sodafmr.cardo.system.PermissionAsker
 import io.github.sodafmr.cardo.ui.about.AboutScreen
 import io.github.sodafmr.cardo.ui.about.LicensesScreen
@@ -245,7 +246,7 @@ private fun Screens(app: CardoApp, prefs: CardoPrefs, phone: PhoneState, doors: 
             Settings(app, prefs, phone, doors, decide, nav, SettingsPage.named(entry.arguments?.getString("page")))
         }
         composable(SettingsRoutes.PRIVACY) {
-            PrivacyScreen(app.online.availableModes, phone.mode, phone.permissions, doors.asker::ask, { nav.go(Routes.settings(SettingsPage.MODE)) }, nav::back)
+            PrivacyScreen(app.online.availableModes, phone.mode, prefs.wantsGoogleVoice(app.online.availableModes), phone.permissions, doors.asker::ask, { nav.go(Routes.settings(SettingsPage.MODE)) }, nav::back)
         }
         composable(SettingsRoutes.ABOUT) { AboutScreen(app.versionName, doors.openLink, { nav.go(SettingsRoutes.LICENSES) }, nav::back) }
         app.yourAi?.let { ai -> composable(SettingsRoutes.YOUR_AI) { ai.AccountScreen(nav::back) } }

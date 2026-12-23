@@ -41,6 +41,7 @@ class SettingsRepositoryTest {
         assertEquals(false, p.bareWakeWord)
         assertEquals(true, p.onlyMyVoice)
         assertEquals(Speaker.WOMAN, p.speaker)
+        assertNull(p.googleVoice)
         assertEquals(1.0f, p.speechRate, 0f)
         assertEquals(VoiceFeedback.AUTOMATIC, p.voiceFeedback)
         assertEquals(true, p.earcons)
@@ -86,6 +87,7 @@ class SettingsRepositoryTest {
             bareWakeWord = true,
             onlyMyVoice = false,
             speaker = Speaker.MAN,
+            googleVoice = false,
             speechRate = 1.25f,
             voiceFeedback = VoiceFeedback.NEVER,
             lockRules = mapOf(

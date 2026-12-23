@@ -263,6 +263,8 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
         dialog.start(SessionInfo(wokenByVoice = false, locked = keyguard.isKeyguardLocked, lang = prefs.lang, ringing = ringing(), bareWakeWord = prefs.bareWakeWord, external = external(prefs.lang)))
         audio.requestAudioFocus(focus)
         app.scope.launch { app.actions.warmUp() }
+        // Android may have asked for its memory back, or closed the app it comes from.
+        app.scope.launch { engine.voice.value?.speech?.prepare() }
     }
 
     /** Which words are always for the user's own AI; null when there is none to ask. */
