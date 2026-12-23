@@ -380,6 +380,9 @@ class CommandBuilderTest {
         assertEquals(weather("london", tomorrow), build("weather.query", "what will the weather be tomorrow in London", Lang.EN, "place" to "london"))
         assertEquals(weather(null, today.plusDays(2)), build("weather.query", "el tiempo de pasado mañana", Lang.ES))
         assertEquals(DateRange(tomorrow, tomorrow), (build("calendar.query", "qué tengo mañana", Lang.ES) as QueryCalendar).range)
+        assertEquals(weather("london", tomorrow), build("weather.query", "what will the weather be tomorrow in London", Lang.EN, "datetime" to "tomorrow in", "place" to "london"))
+        // One day is not all that was asked.
+        assertEquals(weather(null, null), build("weather.query", "will it rain between monday and wednesday", Lang.EN, "datetime" to "between monday and wednesday"))
         // The morning, and the sun.
         assertEquals(weather(null, null), build("weather.query", "el tiempo de esta mañana", Lang.ES))
         assertEquals(weather(null, null), build("weather.query", "weather and sun", Lang.EN))

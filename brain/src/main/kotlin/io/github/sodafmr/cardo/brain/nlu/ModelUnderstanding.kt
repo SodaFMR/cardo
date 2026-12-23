@@ -1,6 +1,7 @@
 package io.github.sodafmr.cardo.brain.nlu
 
 import io.github.sodafmr.cardo.brain.Lang
+import io.github.sodafmr.cardo.brain.text.Fold
 import io.github.sodafmr.cardo.brain.text.SpanishAccents
 import io.github.sodafmr.cardo.brain.text.TextNormalizer
 import kotlin.math.exp
@@ -53,12 +54,14 @@ class ModelUnderstanding(
 
         val probabilities = softmax(output.intentLogits)
         val ranked = probabilities.indices.sortedByDescending { probabilities[it] } // stable: lower index first
-        val intent = labels.intents[ranked[0]]
+        val forecast = FORECAST.matches(Fold.key(normalized))
+        val intent = if (forecast) WEATHER else labels.intents[ranked[0]]
         val confidence = probabilities[ranked[0]].toFloat()
         val alternatives = ranked.take(ALTERNATIVES).map { labels.intents[it] to probabilities[it].toFloat() }
 
         val read = encoding.offsets.maxOf { it?.last ?: -1 } + 1
         val slots = Dictation.whole(intent, decodeSlots(encoding, output.slotLogits, normalized), normalized, read)
+            .map { if (forecast && it.type == "search_query") it.copy(type = "place") else it }
             .map { if (it.type in CommandBuilder.DICTATED) it.copy(said = Dictation.asSaid(text, it.text)) else it }
         return Interpretation(intent, confidence, alternatives, slots, builder.build(intent, slots, lang, normalized))
     }
@@ -141,5 +144,12 @@ class ModelUnderstanding(
         const val EOS = 2L
         const val OUT_OF_SCOPE = "out_of_scope"
         const val WEB_SEARCH = "web.search"
+        const val WEATHER = "weather.query"
+
+        /** The model hardly knows "la previsión" on its own. That of sales or of the stock market is not this one. */
+        val FORECAST = Regex(
+            "(?:(?:y|oye|dime|cual es|cual sera|que dice|como es|como esta) )*(?:la |el )?(?:prevision|pronostico)" +
+                "(?: del tiempo| meteorologic[ao])?(?: (?:para|en|hoy|manana|pasado|el|esta|este|la|de hoy|de manana|de esta|de este)(?: .+)?)?",
+        )
     }
 }

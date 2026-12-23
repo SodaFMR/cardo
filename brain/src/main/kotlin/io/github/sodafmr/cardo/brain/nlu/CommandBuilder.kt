@@ -179,17 +179,21 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
         /** "This week" and the like, or the one day a phrase with a time falls on ("tomorrow morning"). */
         private fun range(): DateRange? {
             val text = s.joined("datetime") ?: return missedDay()
-            return dates.parseRange(text, lang) ?: datetime(TimeContext.QUERY)?.date?.let { DateRange(it, it) }
+            return dates.parseRange(text, lang) ?: datetime(TimeContext.QUERY).let { if (it == null) missedDay() else it.date?.let { day -> DateRange(day, day) } }
         }
 
-        /** The model sometimes passes over "mañana" in "qué tiempo hará mañana en Madrid": the longest words outside the slots that name a day. */
+        /**
+         * The longest words that name a day, outside the other slots. The model sometimes passes over "mañana" in "qué tiempo
+         * hará mañana en Madrid", or takes "tomorrow in" for the day. Of "between monday and wednesday" one day is not enough.
+         */
         private fun missedDay(): DateRange? {
-            val words = s.context.trim().split(' ')
+            val words = s.without("datetime").context.trim().split(' ')
+            val said = s.joined("datetime")?.let(Fold::key)?.split(' ').orEmpty() - LINKS
             for (length in minOf(5, words.size) downTo 1) {
                 for (from in 0..words.size - length) {
                     val phrase = words.subList(from, from + length)
                     // "Esta mañana" and "last friday" are not tomorrow and the next one. "Sun" is hardly ever Sunday here.
-                    if (words.getOrNull(from - 1) in OTHER_DAY || phrase.none { it.length > 3 || it == "hoy" }) continue
+                    if (words.getOrNull(from - 1) in OTHER_DAY || phrase.none { it.length > 3 || it == "hoy" } || !phrase.containsAll(said)) continue
                     dates.parseRange(phrase.joinToString(" "), lang)?.let { return it }
                 }
             }
@@ -418,6 +422,8 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
     private class Slots(spans: List<SlotSpan>, val normalized: String) {
         private val spans = spans.sortedBy { it.start }
 
+        fun without(type: String) = Slots(spans.filter { it.type != type }, normalized)
+
         /** The trimmed text of the first [type] span. */
         fun text(type: String): String? = spans.firstOrNull { it.type == type && it.text.isNotBlank() }?.text?.trim()
 
@@ -475,6 +481,7 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
         val OWNER = Regex("(?<=s)'$|'s$")
         val TO_THE = Regex("^al ")
         val OTHER_DAY = setOf("la", "esta", "este", "this", "last", "past", "next", "every", "each", "cada", "pasado", "pasada", "proximo", "proxima")
+        val LINKS = setOf("in", "on", "at", "for", "from", "of", "the", "en", "a", "de", "del", "desde", "para", "el", "la")
         val TO_DAY = Regex("^a (?=ma[ñn]ana|pasado ma[ñn]ana|hoy|la semana|el )")
         val CLOCK_TIME = Regex("\\d:\\d")
         val DIRECTION = Regex("(?:^(?:by|to|for|back|forward|otr[oa]|en) )|(?: (?:later|earlier|sooner|before|after|back|forward|más tarde|mas tarde|más temprano|más pronto|antes|después|despues|más|mas))")

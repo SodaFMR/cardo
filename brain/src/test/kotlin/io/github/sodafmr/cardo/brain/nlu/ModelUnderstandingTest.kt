@@ -224,12 +224,16 @@ class ModelUnderstandingTest {
     }
 
     @Test
-    fun `Spanish typed without accents is understood and what is dictated stays as typed`() {
+    fun `what the trained model gets wrong is put right`() {
         TrainedModel.open().use { model ->
             val understanding = TrainedModel.understanding(model, clock)
             val tomorrow = LocalDate.now(clock).plusDays(1)
             val weather = understanding.interpret("que tiempo hara manana en Madrid", Lang.ES)
             assertEquals(Weather("madrid", DateRange(tomorrow, tomorrow), WeatherAspect.GENERAL), weather.command)
+            assertEquals(weather.command, understanding.interpret("cuál es la previsión en Madrid mañana", Lang.ES).command)
+            for (text in listOf("recuérdame comprar pan mañana", "recuérdame comprar pan para mañana")) {
+                assertEquals(mapOf("task" to "comprar pan", "datetime" to "mañana"), understanding.interpret(text, Lang.ES).slots.associate { it.type to it.text }, text)
+            }
             val message = understanding.interpret("manda un mensaje a Ana diciendo que manana llego a la reunion", Lang.ES)
             assertEquals("manana llego a la reunion", message.slots.single { it.type == "message_body" }.said)
         }

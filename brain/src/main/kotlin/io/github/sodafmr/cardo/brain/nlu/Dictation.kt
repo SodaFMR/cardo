@@ -22,7 +22,7 @@ internal object Dictation {
         val start = pieces.firstOrNull()?.start ?: return slots
         val rest = slots.filter { it.type != type }
         fun toTheEnd(from: Int) = read < normalized.length || normalized.substring(from).let { it.isNotBlank() && !COURTESY.matches(it) }
-        if (type == "task") return listOf(task(pieces, rest, normalized, ::toTheEnd)) + rest
+        if (type == "task") return withItsDay(task(pieces, rest, normalized, ::toTheEnd), rest) + rest
         // "Text mom I'm late on WhatsApp": the last thing said is the app, unless there was one before the text.
         val end = pieces.last().end
         val last = rest.filter { it.start >= end }.maxByOrNull { it.end }
@@ -30,6 +30,20 @@ internal object Dictation {
         val until = if (last == null && toTheEnd(end)) normalized.length else end
         return listOf(SlotSpan(type, normalized.substring(start, until).trim(), start, until)) + rest.filter { it.end <= start || it == last }
     }
+
+    /** "Comprar pan mañana": the model can take the day for the end of what to remember. "La cena de mañana" does end there. */
+    private fun withItsDay(task: SlotSpan, rest: List<SlotSpan>): List<SlotSpan> {
+        val day = if (rest.any { it.type == "datetime" } || task.end - task.start != task.text.length) null else LAST_DAY.find(task.text)?.groups?.get(1)
+        if (day == null) return listOf(task)
+        val what = task.text.substring(0, day.range.first).trimEnd()
+        return listOf(SlotSpan("task", what, task.start, task.start + what.length), SlotSpan("datetime", day.value, task.start + day.range.first, task.end))
+    }
+
+    private const val WEEKDAYS = "lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo"
+    private val LAST_DAY = Regex(
+        "(?<=[^ ])(?<! (?:de|del|para|por|la|el|of|for|the|by|until|hasta)) " +
+            "((?:pasado )?ma[ñn]ana|hoy|esta (?:ma[ñn]ana|tarde|noche)|(?:este|el) (?:$WEEKDAYS)|tomorrow|today|tonight|on (?:mon|tues|wednes|thurs|fri|satur|sun)day)$",
+    )
 
     /** The day and time can come before, after or in the middle of what to remember. */
     private fun task(pieces: List<SlotSpan>, rest: List<SlotSpan>, normalized: String, toTheEnd: (Int) -> Boolean): SlotSpan {
@@ -44,7 +58,7 @@ internal object Dictation {
             at = other.end
         }
         text += normalized.substring(minOf(at, until), until)
-        return SlotSpan("task", text.trim().replace(SPACES, " "), start, until)
+        return SlotSpan("task", text.trim().replace(SPACES, " ").replace(LINK, ""), start, until)
     }
 
     /**
@@ -75,5 +89,7 @@ internal object Dictation {
         return if (bare.endsWith('.') && bare.dropLast(1).none { it in ".!?…" }) bare.dropLast(1) else bare
     }
 
+    /** What joined it to the day: "comprar pan para" mañana. */
+    private val LINK = Regex(" (?:para|de|a|en|el|la|the)$")
     private val SPACES = Regex("\\s+")
 }
