@@ -108,7 +108,7 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
             "media.play" -> PlayMedia(s.text("media_query"), s.text("app_name"))
             "media.now" -> NowPlaying
             "info.time" -> TellTime(s.text("place"))
-            "info.date" -> TellDate(datetime(TimeContext.QUERY)?.date, s.contextHas(COUNTDOWN))
+            "info.date" -> TellDate(datetime(TimeContext.QUERY)?.date ?: missedDay()?.start, s.contextHas(COUNTDOWN))
             "info.briefing" -> Briefing
             "calc.evaluate" -> Calculate(s.text("expression"))
             "convert.units" -> conversion()
@@ -162,7 +162,7 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
         fun datetime(context: TimeContext, strip: List<String> = emptyList()): DateTimeValue? {
             val whenText = s.joined("datetime")?.replace(POSSESSIVE, "$1")?.let { removePhrases(it, strip) }?.ifBlank { null }
             val recurrence = s.joined("recurrence")
-            val together = listOfNotNull(whenText, recurrence).joinToString(" ").let { if (it == "la mañana") "por la mañana" else it }
+            val together = listOfNotNull(whenText, recurrence).joinToString(" ").let { if (it == "la mañana" || it == "la manana") "por la mañana" else it }
             if (together.isEmpty()) return null
             dates.parse(together, lang, context)?.let { return it }
             // The two phrases may not combine into one sentence; read them apart and merge the days.
@@ -178,8 +178,22 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
 
         /** "This week" and the like, or the one day a phrase with a time falls on ("tomorrow morning"). */
         private fun range(): DateRange? {
-            val text = s.joined("datetime") ?: return null
+            val text = s.joined("datetime") ?: return missedDay()
             return dates.parseRange(text, lang) ?: datetime(TimeContext.QUERY)?.date?.let { DateRange(it, it) }
+        }
+
+        /** The model sometimes passes over "mañana" in "qué tiempo hará mañana en Madrid": the longest words outside the slots that name a day. */
+        private fun missedDay(): DateRange? {
+            val words = s.context.trim().split(' ')
+            for (length in minOf(5, words.size) downTo 1) {
+                for (from in 0..words.size - length) {
+                    val phrase = words.subList(from, from + length)
+                    // "Esta mañana" and "last friday" are not tomorrow and the next one. "Sun" is hardly ever Sunday here.
+                    if (words.getOrNull(from - 1) in OTHER_DAY || phrase.none { it.length > 3 || it == "hoy" }) continue
+                    dates.parseRange(phrase.joinToString(" "), lang)?.let { return it }
+                }
+            }
+            return null
         }
 
         /** Only a resolved time gives a moment; a date alone stays null (the dialog asks for the time). */
@@ -460,7 +474,8 @@ class CommandBuilder(private val clock: Clock, private val homeCurrency: () -> S
         val OTRO = Regex("\\botr[oa]\\b")
         val OWNER = Regex("(?<=s)'$|'s$")
         val TO_THE = Regex("^al ")
-        val TO_DAY = Regex("^a (?=mañana|pasado mañana|hoy|la semana|el )")
+        val OTHER_DAY = setOf("la", "esta", "este", "this", "last", "past", "next", "every", "each", "cada", "pasado", "pasada", "proximo", "proxima")
+        val TO_DAY = Regex("^a (?=ma[ñn]ana|pasado ma[ñn]ana|hoy|la semana|el )")
         val CLOCK_TIME = Regex("\\d:\\d")
         val DIRECTION = Regex("(?:^(?:by|to|for|back|forward|otr[oa]|en) )|(?: (?:later|earlier|sooner|before|after|back|forward|más tarde|mas tarde|más temprano|más pronto|antes|después|despues|más|mas))")
         val POSSESSIVE = Regex("\\b(today|tonight|tomorrow|[a-z]+day)'s\\b")

@@ -1,13 +1,14 @@
 package io.github.sodafmr.cardo.brain.nlu
 
 import io.github.sodafmr.cardo.brain.Lang
+import io.github.sodafmr.cardo.brain.text.SpanishAccents
 import io.github.sodafmr.cardo.brain.text.TextNormalizer
 import kotlin.math.exp
 
 /**
  * The production [Understanding]: the on-device NLU model behind [IntentModel].
  *
- * Pipeline: [TextNormalizer.normalize]; [UnigramTokenizer.encode]; [IntentModel.run]; then
+ * Pipeline: [TextNormalizer.normalize]; in Spanish [SpanishAccents.restore]; [UnigramTokenizer.encode]; [IntentModel.run]; then
  *  - intent: softmax of `intent_logits`; `confidence` is the probability of the argmax (first index on a
  *    tie) and `alternatives` the top 3 `(intent, probability)` in descending order;
  *  - slots: argmax tag per real piece (`<s>`, `</s>` and pads are skipped). `B-x` always starts a span;
@@ -40,7 +41,8 @@ class ModelUnderstanding(
         val normalized = TextNormalizer.normalize(text)
         if (normalized.isBlank()) return outOfScope(normalized, lang)
 
-        val encoding = tokenizer.encode(normalized)
+        // The slots are cut from the text without changes: the accents only help the model.
+        val encoding = tokenizer.encode(if (lang == Lang.ES) SpanishAccents.restore(normalized) else normalized)
         val output = try {
             model.run(encoding.ids, encoding.mask)
         } catch (e: Exception) {

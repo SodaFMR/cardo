@@ -2,10 +2,14 @@ package io.github.sodafmr.cardo.brain.nlu
 
 import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.brain.schema.CallContact
+import io.github.sodafmr.cardo.brain.schema.DateRange
 import io.github.sodafmr.cardo.brain.schema.IntentCatalog
 import io.github.sodafmr.cardo.brain.schema.OutOfScope
 import io.github.sodafmr.cardo.brain.schema.SetAlarm
+import io.github.sodafmr.cardo.brain.schema.Weather
+import io.github.sodafmr.cardo.brain.schema.WeatherAspect
 import java.time.Clock
+import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
 import kotlin.math.abs
@@ -217,6 +221,18 @@ class ModelUnderstandingTest {
     private fun labelsJson(intents: List<String>, slots: List<String>): String {
         fun arr(xs: List<String>) = xs.joinToString(",", "[", "]") { "\"$it\"" }
         return """{"intents":${arr(intents)},"slots":${arr(slots)}}"""
+    }
+
+    @Test
+    fun `Spanish typed without accents is understood and what is dictated stays as typed`() {
+        TrainedModel.open().use { model ->
+            val understanding = TrainedModel.understanding(model, clock)
+            val tomorrow = LocalDate.now(clock).plusDays(1)
+            val weather = understanding.interpret("que tiempo hara manana en Madrid", Lang.ES)
+            assertEquals(Weather("madrid", DateRange(tomorrow, tomorrow), WeatherAspect.GENERAL), weather.command)
+            val message = understanding.interpret("manda un mensaje a Ana diciendo que manana llego a la reunion", Lang.ES)
+            assertEquals("manana llego a la reunion", message.slots.single { it.type == "message_body" }.said)
+        }
     }
 
     @Test

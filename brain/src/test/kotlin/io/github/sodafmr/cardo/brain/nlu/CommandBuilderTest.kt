@@ -374,6 +374,18 @@ class CommandBuilderTest {
     }
 
     @Test
+    fun `a day the model passed over still counts`() {
+        fun weather(place: String?, day: LocalDate?) = Weather(place, day?.let { DateRange(it, it) }, WeatherAspect.GENERAL)
+        assertEquals(weather("madrid", tomorrow), build("weather.query", "qué tiempo hará mañana en Madrid", Lang.ES, "place" to "madrid"))
+        assertEquals(weather("london", tomorrow), build("weather.query", "what will the weather be tomorrow in London", Lang.EN, "place" to "london"))
+        assertEquals(weather(null, today.plusDays(2)), build("weather.query", "el tiempo de pasado mañana", Lang.ES))
+        assertEquals(DateRange(tomorrow, tomorrow), (build("calendar.query", "qué tengo mañana", Lang.ES) as QueryCalendar).range)
+        // The morning, and the sun.
+        assertEquals(weather(null, null), build("weather.query", "el tiempo de esta mañana", Lang.ES))
+        assertEquals(weather(null, null), build("weather.query", "weather and sun", Lang.EN))
+    }
+
+    @Test
     fun wakingUpIsInTheMorning() {
         val seven = SetAlarm(LocalTime.of(7, 0), tomorrow, oneOff, null)
         assertEquals(seven, build("alarm.set", "wake me up at 7", Lang.EN, "datetime" to "at 7"))
