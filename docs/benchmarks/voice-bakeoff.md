@@ -120,8 +120,8 @@ error of two recognisers that read the audio back. Times are processor time with
 
 | Voice | UTMOS mean (lowest) | WER % | First audio, ms | RTF | Result |
 |---|---|---|---|---|---|
-| **Pocket TTS trained again, man** | 3.75 (3.29) | 0.5 | 131 | 0.50 | **Chosen** |
-| **Pocket TTS trained again, woman** | 3.65 (3.13) | 1.0 | 132 | 0.51 | **Chosen** |
+| **Pocket TTS trained again, man** | 3.75 (3.10) | 0.0 | 65 | 0.26 | **Chosen** |
+| **Pocket TTS trained again, woman** | 3.91 (3.28) | 2.1 | 65 | 0.26 | **Chosen** |
 | Piper `carlfm`, 2026 | 3.50 (3.19) | 1.0 | 194 | 0.19 | The voice of the first versions |
 | Piper `sharvard` F, 2026 | 3.62 (3.08) | 0.0 | 170 | 0.18 | Says questions like statements |
 | Piper `sharvard` M, 2026 | 2.91 (2.37) | 0.0 | 166 | 0.18 | |
@@ -132,18 +132,24 @@ error of two recognisers that read the audio back. Times are processor time with
 
 **Pocket TTS in Spanish.** The model of April was unreliable. With the `davefx` recording, 10 of 36 clips had more than 30 % of their words
 wrong (WER 19.5 %). Kyutai published a new Spanish model in October that reads well (WER 0 to 3 % with eight voices), but its "z" is an "s" in 16 to 21 of the 26
-cases, as in Latin America. So Cardo trains it again on 6 hours of speech with the accent of Spain. The steps are in `ml/voice/README.md`.
+cases, as in Latin America. So Cardo trains it again on 5.8 hours of speech with the accent of Spain. The steps are in `ml/voice/README.md`.
+The two chosen rows were measured later than the others, on the same computer with less work running, so their times are not comparable.
 
 60 sentences that the training never saw, read by the int8 model as in the app:
 
 | Voice | "z" as in Spain | "z" heard as "s" | WER % | UTMOS mean |
 |---|---|---|---|---|
-| Woman | 74 % | 5 % | 1.1 | 3.71 |
-| Man | 76 % | 11 % | 1.1 | 3.79 |
-| The big model that made the training speech, woman and man | 92 %, 91 % | 1 %, 3 % | 2.3, 2.6 | 3.97, 4.01 |
+| Woman | 77 % | 2 % | 0.0 | 3.92 |
+| Man | 77 % | 4 % | 0.3 | 3.83 |
+| The big model that made the training speech, woman and man | 84 %, 89 % | 2 %, 1 % | 3.0, 3.1 | |
 
-The values of the big model are for its 2,676 training clips. The rest of the "z" were heard as another sound. More training did not help. The error on the validation clips was lowest after 600 of 1,800
-steps, and that version is the one in the app.
+The values of the big model are for the 778 clips of each voice, before the ones with mistakes were thrown away. The rest of the "z" were heard as another
+sound. The voices were chosen by ear between one man and three women. An earlier training, with calm speech of another model, had similar values and was rejected
+by ear: the woman sounded like a man and both had noise. So the values only serve to find mistakes.
+
+**The end of the speech.** The model says when it has finished. With the published limit, −4, the woman left out the last question in 3 of 48 readings, because the
+signal passed −4 in the pause before it. In 121 sentences with the two Spanish voices the signal passed 8 at the end, and in the false ends seen it stayed under 0.
+The limit of the Spanish model is 3, and 180 of 180 readings were whole. The signal of the English model grows little by little, so it keeps −4.
 
 **Questions.** Measured with the Piper voices only. `bench_questions` says six phrases as a question and as a statement, six times each. A question ends 2.3 ± 0.4
 semitones higher in `carlfm`, 2.9 ± 0.4 in `davefx` and −0.1 ± 0.3 in `sharvard` F, whose training text has no questions.
