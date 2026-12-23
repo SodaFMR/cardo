@@ -55,7 +55,7 @@ When you ask for it, Cardo opens another app with what you said: a web search in
 
 ## Google's voice in Spanish
 
-In Spanish, Cardo speaks with a voice of Google's text-to-speech app when the phone has it. That app receives the text of each answer, also when Cardo reads you a message, and turns it into audio on the phone. Cardo only uses the voices that work without internet. Google's app has internet permission of its own, and Cardo cannot check what else it does with the text. If the voice is missing, Google's app downloads it the first time. Cardo asks for it with the word "Hola" and not with an answer of yours.
+In Spanish, Cardo speaks with a voice of Google's text-to-speech app when the phone has it. That app receives the text of each answer, also when Cardo reads you a message, and turns it into audio on the phone. Cardo only uses the voices that work without internet. Google's app has internet permission of its own, and Cardo cannot check what else it does with the text. If the voice is missing, Google's app downloads it, and Cardo speaks with its own voice until it is there. Cardo checks this before every answer, because without the voice on the phone Google's app sends the text to its servers. To warm the voice up, Cardo asks it for the word "Hola".
 
 You can turn it off under Settings, Voice and sounds, and Cardo then speaks with its own voice. In Cardo Offline it is off until you turn it on. English always uses Cardo's own voices.
 
