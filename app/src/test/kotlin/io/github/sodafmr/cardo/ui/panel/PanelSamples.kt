@@ -191,8 +191,7 @@ internal object PanelSamples {
                 if (es) "El Mulhacén mide 3479 metros." else "Mulhacén is 3,479 metres tall.",
                 Card.Fact(
                     "Mulhacén",
-                    if (es) "Con 3479 metros, es la montaña más alta de la península ibérica. Está en Sierra Nevada, en la provincia de Granada."
-                    else "At 3,479 metres it is the highest mountain in the Iberian Peninsula. It stands in the Sierra Nevada, in the province of Granada.",
+                    if (es) "3479 metros" else "3,479 metres",
                     if (es) "https://es.wikipedia.org/wiki/Mulhac%C3%A9n" else "https://en.wikipedia.org/wiki/Mulhac%C3%A9n",
                 ),
             ),

@@ -235,7 +235,9 @@ class ModelUnderstandingTest {
                 assertEquals(mapOf("task" to "comprar pan", "datetime" to "mañana"), understanding.interpret(text, Lang.ES).slots.associate { it.type to it.text }, text)
             }
             val message = understanding.interpret("manda un mensaje a Ana diciendo que manana llego a la reunion", Lang.ES)
-            assertEquals("manana llego a la reunion", message.slots.single { it.type == "message_body" }.said)
+            assertEquals("Manana llego a la reunion", message.slots.single { it.type == "message_body" }.said)
+            assertEquals("Comprar pan", understanding.interpret("recuérdame comprar pan mañana", Lang.ES).slots.single { it.type == "task" }.said)
+            assertEquals("leche", understanding.interpret("añade leche a la lista de la compra", Lang.ES).slots.single { it.type == "task" }.said)
         }
     }
 

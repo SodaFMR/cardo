@@ -653,12 +653,12 @@ class ResponseWriterTest {
     fun `askIntent between two intents offers two choices`() {
         val r = writer.askIntent("alarm.set", "timer.set", Lang.EN)
         assertEquals("Do you want to set an alarm or set a timer?", r.display)
-        val choices = listOf(Choice("alarm.set", "set an alarm", null), Choice("timer.set", "set a timer", null))
+        val choices = listOf(Choice("alarm.set", "Set an alarm", null), Choice("timer.set", "Set a timer", null))
         assertEquals(Card.Choices(choices), r.card)
         assertEquals(choices.map { UiAction.Pick(it) }, r.buttons)
         val es = writer.askIntent("alarm.set", "timer.set", Lang.ES)
         assertEquals("¿Quieres poner una alarma o poner un temporizador?", es.display)
-        assertEquals("poner una alarma", (es.card as Card.Choices).options[0].label)
+        assertEquals("Poner una alarma", (es.card as Card.Choices).options[0].label)
     }
 
     // ---- permission, unlock, failed, out of scope, not heard, help, cancelled, canned -----------------------------

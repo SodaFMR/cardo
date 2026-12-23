@@ -22,27 +22,15 @@ import io.github.sodafmr.cardo.ui.icons.CardoIcons
 import io.github.sodafmr.cardo.ui.theme.Space
 import java.net.URI
 
-/** A fact from an encyclopedia article: its title, the text, and the article credited and linked below. */
+/** A fact from an encyclopedia article: its title, the name or the figure asked for, and the article credited and linked below. */
 @Composable
 fun FactCard(card: Card.Fact, modifier: Modifier = Modifier) {
     PanelCard(modifier) {
         CardHeader(CardoIcons.Public, card.title)
-        // A short answer (a name, a figure) repeats the title's size; a summary reads as body text.
-        if (card.text != card.title) {
-            val short = card.text.length <= SHORT_FACT
-            Text(
-                card.text,
-                style = if (short) PanelType.Title else PanelType.Body,
-                color = PanelPalette.Text,
-                maxLines = if (short) 3 else 8,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
+        if (card.text != card.title) Text(card.text, style = PanelType.Title, color = PanelPalette.Text, maxLines = 3, overflow = TextOverflow.Ellipsis)
         SourceCredit(stringResource(R.string.credit_fact), card.url)
     }
 }
-
-private const val SHORT_FACT = 48
 
 /**
  * Where an answer comes from, as its licence asks: one small line that opens [url] in the browser. The address comes

@@ -32,6 +32,7 @@ import io.github.sodafmr.cardo.brain.schema.PlayMedia
 import io.github.sodafmr.cardo.brain.schema.Response
 import io.github.sodafmr.cardo.brain.schema.Ringing
 import io.github.sodafmr.cardo.brain.schema.UiAction
+import io.github.sodafmr.cardo.brain.text.Written
 import io.github.sodafmr.cardo.net.NetMode
 import io.github.sodafmr.cardo.settings.CardoPrefs
 import io.github.sodafmr.cardo.settings.VoiceFeedback
@@ -508,8 +509,10 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
         return Turn.Close
     }
 
-    /** Without "hey Cardo", what is left starts in lower case. */
-    private fun show(words: String) = state.update { it.copy(transcript = words.withCapital(), response = null, canUndo = false, extra = it.extra?.takeIf(PanelExtra::waits)) }
+    private suspend fun show(words: String) {
+        val shown = Written.heard(words, prefs().lang)
+        state.update { it.copy(transcript = shown, response = null, canUndo = false, extra = it.extra?.takeIf(PanelExtra::waits)) }
+    }
 
     private suspend fun cannotListen(why: Response): Turn? {
         state.update { it.copy(phase = PanelPhase.Error, response = why) }
@@ -612,9 +615,3 @@ private val Outcome?.showsSomethingElse: Boolean
         is Outcome.CallStarted, is Outcome.CallControlled, is Outcome.HandedOff, is Outcome.AppOpened, is Outcome.PanelOpened, is Outcome.MediaDone, Outcome.Screen -> true
         else -> false
     }
-
-/** With its first letter in upper case, also behind "¿". */
-internal fun String.withCapital(): String {
-    val at = indexOfFirst(Char::isLetterOrDigit)
-    return if (at < 0) this else replaceRange(at, at + 1, this[at].uppercase())
-}

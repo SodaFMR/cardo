@@ -391,6 +391,10 @@ class AnswersTest {
                 "Según Wikipedia: A rainbow is an optical phenomenon. It is caused by refraction.",
             ),
         )
+        val rainbow = writer().done(fact(FactAspect.SUMMARY, "Rainbow", "A rainbow (from Old English) is an optical phenomenon."), Lang.EN)
+        assertEquals("A rainbow is an optical phenomenon.", rainbow.display)
+        assertEquals("Rainbow", (rainbow.card as Card.Fact).text)
+        assertEquals("8848.86 meters", (writer().done(fact(FactAspect.HEIGHT, "Everest", amount = 8848.86, unit = "meter"), Lang.EN).card as Card.Fact).text)
         val long = "A ${"very ".repeat(60)}long sentence. And another."
         assertEquals("According to Wikipedia: ${long.removeSuffix(" And another.")}", writer().done(fact(FactAspect.SUMMARY, "X", long), Lang.EN).speech)
     }

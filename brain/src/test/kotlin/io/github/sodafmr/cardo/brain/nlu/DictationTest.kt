@@ -6,6 +6,7 @@ import io.github.sodafmr.cardo.brain.schema.CreateReminder
 import io.github.sodafmr.cardo.brain.schema.MessagingApp
 import io.github.sodafmr.cardo.brain.schema.ReplyMessage
 import io.github.sodafmr.cardo.brain.schema.SendMessage
+import io.github.sodafmr.cardo.brain.text.Written
 import java.time.Clock
 import java.time.Instant
 import java.time.ZoneId
@@ -35,9 +36,9 @@ class DictationTest {
         TrainedModel.open().use { model ->
             val understanding = TrainedModel.understanding(model, clock)
             assertEquals(english, dictated(understanding, "Tell mom $english.", Lang.EN))
-            assertEquals(more, dictated(understanding, "Take a note: $more.", Lang.EN))
-            assertEquals(spanish, dictated(understanding, "Dile a mamá que $spanish.", Lang.ES))
-            assertEquals(nota, dictated(understanding, "Apunta que $nota.", Lang.ES))
+            assertEquals(Written.capital(more), dictated(understanding, "Take a note: $more.", Lang.EN))
+            assertEquals(Written.capital(spanish), dictated(understanding, "Dile a mamá que $spanish.", Lang.ES))
+            assertEquals(Written.capital(nota), dictated(understanding, "Apunta que $nota.", Lang.ES))
         }
     }
 

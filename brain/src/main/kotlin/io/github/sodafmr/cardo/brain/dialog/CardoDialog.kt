@@ -21,6 +21,7 @@ import io.github.sodafmr.cardo.brain.text.Emoji
 import io.github.sodafmr.cardo.brain.text.Fold
 import io.github.sodafmr.cardo.brain.text.TextNormalizer
 import io.github.sodafmr.cardo.brain.text.WakeWord
+import io.github.sodafmr.cardo.brain.text.Written
 import java.time.Clock
 import java.time.Duration
 
@@ -141,8 +142,9 @@ class CardoDialog(
             get() = meaning.confidence >= ACT && meaning.intent in IntentCatalog.ids && meaning.intent !in DIALOG_WORDS && meaning.intent !in SMALL_TALK && meaning.intent != OUT_OF_SCOPE
     }
 
-    private fun utterance(text: String): Turn {
+    private fun utterance(heard: String): Turn {
         if (state == DialogState.Ended) return Turn.Close
+        val text = Written.mend(heard)
         var rest = TextNormalizer.normalize(text)
         var woke = false
         if (needsWake) {

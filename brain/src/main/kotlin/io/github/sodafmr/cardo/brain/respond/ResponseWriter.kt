@@ -4,6 +4,7 @@ import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.brain.schema.*
 import io.github.sodafmr.cardo.brain.text.Emoji
 import io.github.sodafmr.cardo.brain.text.Fold
+import io.github.sodafmr.cardo.brain.text.Written
 import java.time.Clock
 import java.time.LocalDate
 import java.util.Locale
@@ -45,10 +46,7 @@ class ResponseWriter(
 
     internal fun endSentence(text: String) = if (text.trimEnd().lastOrNull() in setOf('.', '!', '?', '…')) text.trim() else text.trim() + "."
 
-    internal fun sentenceCase(text: String): String {
-        val i = text.indexOfFirst { it.isLetterOrDigit() }
-        return if (i < 0) text else text.substring(0, i) + text[i].uppercaseChar() + text.substring(i + 1)
-    }
+    internal fun sentenceCase(text: String): String = Written.capital(text)
 
     /** A person as the user said it, said back: "my mum" is "your mum", "ana garcía" is "Ana García". */
     internal fun person(text: String, lang: Lang): String {
@@ -134,8 +132,8 @@ class ResponseWriter(
     /** "Did you want to set a timer?" with yes/no, or a two-way pick between intents [a] and [b] (intent ids). */
     fun askIntent(a: String, b: String, lang: Lang): Response {
         if (b == "out_of_scope") return response(lang, t("askintent.yesno", lang, intentPhrase(a, lang)), buttons = confirmButtons)
-        val choices = listOf(a, b).map { Choice(it, intentPhrase(it, lang), null) }
-        val text = t("askintent.either", lang, Formats.listOr(choices.map { it.label }, lang))
+        val choices = listOf(a, b).map { Choice(it, sentenceCase(intentPhrase(it, lang)), null) }
+        val text = t("askintent.either", lang, Formats.listOr(listOf(a, b).map { intentPhrase(it, lang) }, lang))
         return response(lang, text, card = Card.Choices(choices), buttons = choices.map { UiAction.Pick(it) })
     }
 

@@ -534,23 +534,22 @@ internal class Answers(private val w: ResponseWriter, private val clock: Clock, 
         val key = "fact.${o.aspect}"
         val amount = o.amount
         val date = o.date
-        val short: String? =
+        val year = date == null && amount != null && o.aspect in listOf(FactAspect.BORN, FactAspect.DIED, FactAspect.FOUNDED)
+        val value: String? =
             when (o.aspect) {
-                FactAspect.CAPITAL, FactAspect.AUTHOR, FactAspect.CREATOR, FactAspect.LEADER -> o.text?.let { t(key, lang, o.title, it) }
-                FactAspect.POPULATION -> amount?.let { t(key, lang, o.title, Formats.big(it, lang)) }
-                FactAspect.AREA, FactAspect.HEIGHT -> amount?.let { t(key, lang, o.title, Formats.big(it, lang) + o.unit?.let { unit -> " " + Units.name(unit, amount, lang) }.orEmpty()) }
+                FactAspect.CAPITAL, FactAspect.AUTHOR, FactAspect.CREATOR, FactAspect.LEADER -> o.text
+                FactAspect.POPULATION -> amount?.let { Formats.big(it, lang) }
+                FactAspect.AREA, FactAspect.HEIGHT -> amount?.let { Formats.big(it, lang) + o.unit?.let { unit -> " " + Units.name(unit, amount, lang) }.orEmpty() }
                 FactAspect.BORN, FactAspect.DIED, FactAspect.FOUNDED ->
-                    when {
-                        date != null -> t(key, lang, o.title, Formats.longDate(date, lang))
-                        amount != null -> t("$key.year", lang, o.title, if (amount < 0) t("year.bc", lang, (-amount).toInt().toString()) else amount.toInt().toString())
-                        else -> null
-                    }
-                FactAspect.AGE -> (amount?.toInt() ?: date?.let { Period.between(it, today).years })?.let { t(key, lang, o.title, it.toString()) }
+                    date?.let { Formats.longDate(it, lang) } ?: amount?.toInt()?.let { if (it < 0) t("year.bc", lang, (-it).toString()) else it.toString() }
+                FactAspect.AGE -> (amount?.toInt() ?: date?.let { Period.between(it, today).years })?.toString()
                 FactAspect.SUMMARY, FactAspect.LIVE -> null
             }
-        if (short != null) return w.response(lang, short, card = Card.Fact(o.title, short, o.url))
-        val text = o.text ?: return w.response(lang, t("done.screen", lang), card = Card.Fact(o.title, o.title, o.url))
-        return w.response(lang, text, t("fact.SUMMARY", lang) + " " + firstSentences(text, lang), Card.Fact(o.title, text, o.url))
+        // The card never repeats the sentence above it: it has the name or the figure alone, or just the article.
+        if (value != null) return w.response(lang, t(if (year) "$key.year" else key, lang, o.title, value), card = Card.Fact(o.title, value, o.url))
+        val card = Card.Fact(o.title, o.title, o.url)
+        val text = firstSentences(o.text ?: return w.response(lang, t("done.screen", lang), card = card), lang)
+        return w.response(lang, text, t("fact.SUMMARY", lang) + " " + text, card)
     }
 
     /** The start of an article without its brackets (dates, pronunciation), short enough to listen to. */

@@ -4,6 +4,7 @@ import io.github.sodafmr.cardo.brain.Lang
 import io.github.sodafmr.cardo.brain.text.Fold
 import io.github.sodafmr.cardo.brain.text.SpanishAccents
 import io.github.sodafmr.cardo.brain.text.TextNormalizer
+import io.github.sodafmr.cardo.brain.text.Written
 import kotlin.math.exp
 
 /**
@@ -62,8 +63,14 @@ class ModelUnderstanding(
         val read = encoding.offsets.maxOf { it?.last ?: -1 } + 1
         val slots = Dictation.whole(intent, decodeSlots(encoding, output.slotLogits, normalized), normalized, read)
             .map { if (forecast && it.type == "search_query") it.copy(type = "place") else it }
-            .map { if (it.type in CommandBuilder.DICTATED) it.copy(said = Dictation.asSaid(text, it.text)) else it }
+            .let { all -> all.map { if (it.type in CommandBuilder.DICTATED) it.copy(said = dictated(text, it, all)) else it } }
         return Interpretation(intent, confidence, alternatives, slots, builder.build(intent, slots, lang, normalized))
+    }
+
+    /** A text of its own starts with a capital. What goes on a list is a word of the answer: "I've added milk to your list". */
+    private fun dictated(text: String, slot: SlotSpan, all: List<SlotSpan>): String {
+        val said = Dictation.asSaid(text, slot.text)
+        return if (slot.type == "task" && all.any { it.type == "list_name" }) said else Written.capital(said)
     }
 
     /** Hands a swallowed model exception to [onError] (the app logs it); a hook that throws is ignored. */
