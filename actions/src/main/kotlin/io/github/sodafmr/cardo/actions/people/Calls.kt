@@ -1,5 +1,6 @@
 package io.github.sodafmr.cardo.actions.people
 
+import android.annotation.SuppressLint
 import android.content.ContentResolver
 import android.content.Intent
 import android.media.AudioManager
@@ -108,6 +109,7 @@ internal class Calls(private val env: ActionEnv, private val people: People, pri
 
     /** Only calls of the phone itself: other apps manage theirs and Android does not let Cardo touch them. */
     @Suppress("DEPRECATION") // There is no replacement for an app that is not the dialer.
+    @SuppressLint("MissingPermission") // env.require asks for it.
     suspend fun control(command: ControlCall): ActionResult {
         val ringing = audio.mode == AudioManager.MODE_RINGTONE
         val talking = audio.mode == AudioManager.MODE_IN_CALL
@@ -120,6 +122,7 @@ internal class Calls(private val env: ActionEnv, private val people: People, pri
         return Done(Outcome.CallControlled(command.action, name = null))
     }
 
+    @SuppressLint("MissingPermission") // env.require asks for it.
     private fun place(digits: String, speaker: Boolean, name: String?, label: NumberLabel?): ActionResult {
         if (opensDialer(digits)) {
             val number = Uri.fromParts("tel", digits, null)

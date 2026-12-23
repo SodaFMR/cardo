@@ -1,6 +1,7 @@
 package io.github.sodafmr.cardo.voice.audio
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.pm.PackageManager
 import android.media.AudioDeviceInfo
@@ -34,6 +35,7 @@ class MicAudioSource(context: Context, private val preferredDevice: AudioDeviceI
     override val available: Boolean
         get() = recorder != null || audioManager.activeRecordingConfigurations.isEmpty()
 
+    @SuppressLint("MissingPermission") // It is checked first, and the app that uses this module declares it.
     override fun start() {
         if (recorder != null) return
         if (context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {

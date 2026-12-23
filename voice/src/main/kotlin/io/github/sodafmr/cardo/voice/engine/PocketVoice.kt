@@ -2,6 +2,7 @@ package io.github.sodafmr.cardo.voice.engine
 
 import ai.onnxruntime.OnnxTensor
 import ai.onnxruntime.OrtSession
+import android.annotation.SuppressLint
 import android.content.res.AssetManager
 import android.util.Half
 import io.github.sodafmr.cardo.voice.VoiceLanguage
@@ -180,6 +181,7 @@ class PocketVoice(assets: AssetManager, language: VoiceLanguage, folder: String,
         }
 
         /** Starts from now on after what [file] holds: the number of frames, and the half-precision keys and values of each layer. */
+        @SuppressLint("HalfFloat") // Half.toFloat is the conversion that this check asks for.
         fun remember(file: ByteArray): Int {
             val data = ByteBuffer.wrap(file).order(ByteOrder.LITTLE_ENDIAN)
             val frames = data.getInt()
