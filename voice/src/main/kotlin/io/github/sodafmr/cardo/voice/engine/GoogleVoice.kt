@@ -7,7 +7,6 @@ import android.os.ParcelFileDescriptor
 import android.os.ParcelFileDescriptor.MODE_WRITE_ONLY
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
-import android.speech.tts.Voice
 import io.github.sodafmr.cardo.voice.Speaker
 import io.github.sodafmr.cardo.voice.VoiceLanguage
 import java.io.File
@@ -17,24 +16,25 @@ import java.nio.ByteOrder
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit.SECONDS
+import java.util.concurrent.TimeoutException
 
 /**
  * A voice of Google's text-to-speech app, which phones with Google's apps have. That app receives the text and turns it into audio on the
- * phone: only the voices that work without internet are used. An answer it cannot say is said by [own], and then
- * this voice has to be opened again, because Android may have closed or updated that app.
+ * phone: only the voices that work without internet are used. What it cannot say is said by [own]. After a failure this voice has to be
+ * opened again, because Android may have closed or updated that app.
  */
-internal class GoogleVoice private constructor(context: Context, language: VoiceLanguage, private val name: String, private val own: () -> VoiceModel) : VoiceModel {
+internal class GoogleVoice private constructor(context: Context, language: VoiceLanguage, private val name: String, own: () -> VoiceModel) : VoiceModel {
     private class Event(val id: String, val audio: ByteArray? = null, val failed: Boolean = false)
 
     private val events = LinkedBlockingQueue<Event>()
     private val started = CompletableFuture<Int>()
     private val engine = TextToSpeech(context, { started.complete(it) }, APP)
     private val spoken = SpokenText(language)
+    private val spare = lazy(own)
     private var asked = 0
-    private var spare: VoiceModel? = null
 
-    /** False when the phone had the voice before it was asked for a word. If it fails then, it is not a matter of waiting for it. */
-    private var awaited = true
+    /** The voice is on the phone and says nothing, so nobody has to wait for it again. */
+    private var silent = false
 
     override val sampleRate = RATE
     override var spent = false
@@ -63,53 +63,53 @@ internal class GoogleVoice private constructor(context: Context, language: Voice
         }
     }
 
-    private fun voice() = engine.voices?.firstOrNull { it.name == name && !it.isNetworkConnectionRequired }
-
-    private fun Voice.isMissing() = features?.contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED) != false
-
-    /** Whether the phone has the voice. The first time, Google's app downloads it, and this waits a while for that. */
-    private fun choose(): Boolean {
-        if (started.get(START_SECONDS, SECONDS) != TextToSpeech.SUCCESS) return false
+    init {
         engine.setOnUtteranceProgressListener(listener)
         // The pitch and the speed of the phone's settings make these voices sound like a robot.
         engine.setPitch(1f)
         engine.setSpeechRate(1f)
-        val voice = voice() ?: return false
-        awaited = voice.isMissing()
-        if (engine.setVoice(voice) != TextToSpeech.SUCCESS) return false
-        // Asking for a word makes the app download the voice, and later it warms it up. It is never a word of the user.
-        say(FIRST_WORD, DOWNLOAD_SECONDS) { true }
-        return voice()?.isMissing() == false
     }
 
-    /** Whether the voice came after [choose] gave up. Choosing it makes Google's app try its download again, and nobody waits for that. */
-    private fun came(): Boolean {
-        val voice = voice() ?: return false
-        if (voice.isMissing()) engine.setVoice(voice)
-        return !voice.isMissing()
+    /**
+     * Whether the phone has the voice at this moment. Choosing one it does not have makes Google's app download it, and nobody waits for
+     * that. This is looked at before every answer, because for a voice that is gone Google's app sends the text to its servers.
+     */
+    private fun isHere(): Boolean {
+        val voices = engine.voices
+        // The connection was there and is lost.
+        if (voices == null && started.getNow(TextToSpeech.ERROR) == TextToSpeech.SUCCESS) spent = true
+        val voice = voices?.firstOrNull { it.name == name && !it.isNetworkConnectionRequired } ?: return false
+        return engine.setVoice(voice) == TextToSpeech.SUCCESS && voice.features?.contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED) == false
     }
 
-    /** Cardo's own voice until Google's comes to the phone. */
-    private inner class StandIn(private val own: VoiceModel) : VoiceModel by own {
-        override val spent get() = awaited && came()
-
-        override fun close() {
-            own.close()
-            this@GoogleVoice.close()
+    /** Waits for Google's app and warms its voice up, or Cardo's own while there is no other. */
+    private fun warmUp() {
+        try {
+            if (started.get(START_SECONDS, SECONDS) == TextToSpeech.SUCCESS && isHere()) {
+                say(FIRST_WORD, ANSWER_SECONDS) { true }
+                return
+            }
+        } catch (_: TimeoutException) {
+            // An app that starts slowly can still speak the next answer.
+        } catch (_: IOException) {
+            silent = true
         }
+        spare.value
     }
 
     override fun generate(text: String, onAudio: (FloatArray) -> Boolean) {
         var heard = false
-        try {
-            for (part in sentences(spoken.of(text)) { it.length <= LONGEST_TEXT }) {
-                if (!say(part, ANSWER_SECONDS) { heard = true; onAudio(it) }) return
+        if (!silent && isHere()) {
+            try {
+                for (part in sentences(spoken.of(text)) { it.length <= LONGEST_TEXT }) {
+                    if (!say(part, ANSWER_SECONDS) { heard = true; onAudio(it) }) return
+                }
+                return
+            } catch (_: IOException) {
+                spent = true
             }
-            return
-        } catch (_: IOException) {
-            spent = true
         }
-        if (!heard) (spare ?: own().also { spare = it }).generate(text, onAudio)
+        if (!heard) spare.value.generate(text, onAudio)
     }
 
     private fun say(text: String, patience: Long, onAudio: (FloatArray) -> Boolean): Boolean {
@@ -131,25 +131,24 @@ internal class GoogleVoice private constructor(context: Context, language: Voice
 
     override fun close() {
         engine.shutdown()
-        spare?.close()
+        if (spare.isInitialized()) spare.value.close()
     }
 
     companion object {
         private const val APP = "com.google.android.tts"
         private const val RATE = 24_000
         private const val START_SECONDS = 5L
-        private const val DOWNLOAD_SECONDS = 15L
         private const val ANSWER_SECONDS = 6L
         private const val LONGEST_TEXT = 300
+
+        /** Never a word of the user. */
         private const val FIRST_WORD = "Hola."
         private val NAMES = mapOf(VoiceLanguage.ES to mapOf(Speaker.WOMAN to "es-es-x-eec-local", Speaker.MAN to "es-es-x-eed-local"))
 
-        /** The voice of Google for [speaker], or [own] for as long as the phone does not have it. Waits for the app, so never on the main thread. */
+        /** The voice of Google for [speaker]. [own] speaks while the phone does not have it. Waits for the app, so never on the main thread. */
         fun openOr(context: Context, language: VoiceLanguage, speaker: Speaker, own: () -> VoiceModel): VoiceModel {
             val name = NAMES[language]?.get(speaker) ?: return own()
-            val voice = GoogleVoice(context, language, name, own)
-            val ready = runCatching { voice.choose() }.getOrDefault(false)
-            return if (ready) voice else voice.StandIn(own())
+            return GoogleVoice(context, language, name, own).apply { warmUp() }
         }
     }
 }
