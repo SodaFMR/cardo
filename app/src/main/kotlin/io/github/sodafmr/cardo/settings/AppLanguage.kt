@@ -22,9 +22,12 @@ object AppLanguage {
         ClockCore.get(context).language = lang
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
         val manager = context.getSystemService(LocaleManager::class.java) ?: return
-        // A phone already in that language keeps its own region for dates and numbers.
+        // The region is always the one of the phone, because degrees, miles and money go by it.
         val phone = manager.systemLocales.takeIf { !it.isEmpty }?.get(0)
-        val wanted = if (phone != null && phone.language == tag(lang)) LocaleList.getEmptyLocaleList() else LocaleList.forLanguageTags(tag(lang))
+        val wanted = when (phone?.language) {
+            tag(lang) -> LocaleList.getEmptyLocaleList()
+            else -> LocaleList(Locale.Builder().setLanguage(tag(lang)).setRegion(phone?.country).build())
+        }
         if (manager.applicationLocales != wanted) manager.applicationLocales = wanted
     }
 

@@ -35,7 +35,7 @@ class AppLanguageTest {
     fun theOtherLanguageBecomesTheLanguageOfTheAppAndOfWhatRingsLater() {
         assertNull(AppLanguage.pickedInSystem(context))
         AppLanguage.apply(context, Lang.ES)
-        assertEquals("es", locales.applicationLocales.toLanguageTags())
+        assertEquals("es-US", locales.applicationLocales.toLanguageTags())
         assertEquals(Lang.ES, AppLanguage.pickedInSystem(context))
         assertEquals(Lang.ES, ClockCore.get(context).language)
         AppLanguage.apply(context, Lang.EN)
