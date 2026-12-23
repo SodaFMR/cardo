@@ -34,6 +34,9 @@ class PocketVoice(assets: AssetManager, language: VoiceLanguage, folder: String,
     private val decoder: Memory
     private val voiceFrames: Int
     private val random = Random()
+
+    /** Above this the model says that it has finished. The one trained for Cardo is surer, and with less it stops at a pause now and then. */
+    private val endLogit = about.optDouble("end_logit", END_LOGIT).toFloat()
     private val spoken = SpokenText(language)
 
     /** Signs that the texts it learned from did not have, like the ones that open a question in Spanish, and what they had instead. */
@@ -85,7 +88,7 @@ class PocketVoice(assets: AssetManager, language: VoiceLanguage, folder: String,
         floats(0, 1, 0, about.getInt("conditioning_dim")).use { noText ->
             for (i in 0 until longest) {
                 val step = tensor(frame, 1, 1, frameSize).use { speaker.run(mapOf("sequence" to it, "text_embeddings" to noText)) }
-                if (last == Int.MAX_VALUE && (step.get(1) as OnnxTensor).floatBuffer.get(0) > END_LOGIT) last = i + extra
+                if (last == Int.MAX_VALUE && (step.get(1) as OnnxTensor).floatBuffer.get(0) > endLogit) last = i + extra
                 if (i >= last) break
                 next(step.get(0) as OnnxTensor, frame)
                 frame.copyInto(pending, waiting++ * frameSize)
@@ -225,7 +228,7 @@ class PocketVoice(assets: AssetManager, language: VoiceLanguage, folder: String,
 
         /** Pieces of text in one go. With the voice and the longest audio for that text it fits in [MEMORY]. */
         const val LONGEST_TEXT = 50
-        private const val END_LOGIT = -4f
+        private const val END_LOGIT = -4.0
         private val NOISE = sqrt(0.7)
 
         /** Frames in each piece of audio. The first are short, so that Cardo starts to speak soon. */

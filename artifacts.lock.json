@@ -116,7 +116,7 @@
     {
       "name": "speech-es-bundle",
       "url": "https://github.com/SodaFMR/cardo/releases/download/voices-1/es-bundle.json",
-      "sha256": "efd37481ac491b02929fb830e5682a42597b032f68c0d3677ade2c2ba39cf52c",
+      "sha256": "d4153b0cc90b5cd451f0ff31008141ef95cb7ec09ba7588035cefa527cce3425",
       "dest": "voice/src/main/assets/voice/es/speech/bundle.json",
       "license": "CC-BY-4.0"
     },

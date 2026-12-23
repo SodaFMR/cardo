@@ -100,7 +100,7 @@ class PocketTts:
         current, eos = np.full((1, 1, self.latent_dim), np.nan, np.float32), None
         for i in range(int((ids.shape[1] / 3 + 2) * self.meta["frame_rate"])):
             hidden, logit, state = self._step(state, current, no_text)
-            if eos is None and logit[0][0] > EOS_LOGIT:
+            if eos is None and logit[0][0] > self.meta.get("end_logit", EOS_LOGIT):
                 eos = i
             if eos is not None and i >= eos + after_eos:
                 return

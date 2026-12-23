@@ -5,6 +5,7 @@
 The fp32 graphs are flow_lm_main, flow_lm_flow and text_conditioner of the published Spanish conversion, and each weight finds its place by its value.
 The graphs of both languages are the same. The bundle gives the audio decoder, the tokenizer and bundle.json, which do not change.
 """
+import json
 import shutil
 import sys
 from pathlib import Path
@@ -57,8 +58,10 @@ for name in GRAPHS:
 left = sorted(set(old) - used - {"flow_lm.speaker_proj_weight", "flow_lm.bos_before_voice", "flow_lm.emb_mean", "flow_lm.emb_std"})
 print(len(used), "weights placed, without a place:", left)
 np.save(out / "bos_before_voice.npy", new["flow_lm.bos_before_voice"].astype(np.float32))
-for name in ("mimi_decoder_int8.onnx", "bundle.json", "tokenizer.model"):
+for name in ("mimi_decoder_int8.onnx", "tokenizer.model"):
     shutil.copy(bundle / name, out / name)
+# At the end the signal of the trained model passes 8. The published limit, -4, also cuts at a pause in 1 of 25 sentences.
+(out / "bundle.json").write_text(json.dumps(json.loads((bundle / "bundle.json").read_text()) | {"end_logit": 3}))
 graph = onnx.load(encoder)  # only used to make the voice files: the projection of the speaker is trained too
 projection = next(i for i in graph.graph.initializer if i.name == "val_419")
 projection.CopyFrom(numpy_helper.from_array(np.ascontiguousarray(new["flow_lm.speaker_proj_weight"].T), projection.name))
