@@ -35,9 +35,19 @@ object Formats {
         (hour.toInt() % 12 + if (half == "PM") 12 else 0).toString().padStart(2, '0') + ":" + minute
     }
 
+    /** The other way round for Spanish, which [time] writes with 24 hours: "a las 13:05." is "a la 1:05 p. m.". What stands in quotes is not Cardo's. */
+    fun on12Hours(text: String): String = SPANISH_HOURS.replace(text) {
+        val (article, time, minute) = it.destructured
+        if (time.isEmpty()) return@replace it.value
+        val hour = (time.toInt() + 11) % 12 + 1
+        val start = if (article.isEmpty()) "" else article + (if (hour == 1) "a " else "as ")
+        "$start$hour:$minute$NBSP${if (time.toInt() < 12) "a" else "p"}.${NBSP}m."
+    }
+
     /** Keeps "5:00 PM" on one line, and tells Cardo's own times from those in a message. */
     private const val NBSP = '\u00A0'
     private val TWELVE_HOURS = Regex("(\\d{1,2}):(\\d{2})$NBSP(AM|PM)")
+    private val SPANISH_HOURS = Regex("“[^”]*”|(?:\\b([Ll])as? |^)(\\d{1,2}):(\\d{2})\\b\\.?")
 
     /** "at 7:30 AM" / "a las 7:30" ("a la 1:05"). */
     fun atTime(time: LocalTime, lang: Lang): String = t(if (time.hour == 1) "time.at.one" else "time.at", lang, time(time, lang))

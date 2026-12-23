@@ -245,6 +245,8 @@ internal class Answers(private val w: ResponseWriter, private val clock: Clock, 
                 one != null && o.action == AlarmAction.MOVE -> t("$key.one", lang, Formats.scheduleFor(one.time, one.date, one.repeat, today, lang))
                 one != null && Phrasebook.find("$key.one", lang) != null -> t("$key.one", lang, Formats.ofTime(one.time, lang))
                 o.alarms.size > 1 && Phrasebook.find("$key.other", lang) != null -> t("$key.other", lang, o.alarms.size.toString())
+                // What rang was a timer or a reminder.
+                o.action == AlarmAction.STOP && o.alarms.isEmpty() -> t("$key.none", lang)
                 else -> t(key, lang)
             }
         val card = one?.takeIf { o.action == AlarmAction.MOVE || o.action == AlarmAction.ON }?.let { Card.Alarm(it.time, it.date, it.repeat, it.label) }

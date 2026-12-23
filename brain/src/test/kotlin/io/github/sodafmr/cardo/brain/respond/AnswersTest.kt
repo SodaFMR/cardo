@@ -133,6 +133,7 @@ class AnswersTest {
             line(changed(AlarmAction.MOVE, seven), "Your alarm is now set for tomorrow at 7:00 AM.", "Alarma cambiada para mañana a las 7:00."),
             line(changed(AlarmAction.MOVE, seven.copy(date = null, repeat = daily)), "Your alarm is now set for 7:00 AM every day.", "Alarma cambiada a las 7:00 todos los días."),
             line(changed(AlarmAction.STOP, seven), "Alarm stopped.", "Alarma parada."),
+            line(changed(AlarmAction.STOP), "Stopped.", "Parado."),
             line(changed(AlarmAction.SNOOZE, seven), "Snoozed. I'll ring again in a bit.", "¡Vale! vuelvo a sonar en un rato."),
         )
     }
@@ -218,6 +219,12 @@ class AnswersTest {
         assertEquals("Alarm set for tomorrow at 12:05 AM.", set.speech)
         assertEquals("17:30", (writer.done(Outcome.TimeIs(today.atTime(17, 30).atZone(clock.zone), null), Lang.EN).card as Card.Info).value)
         assertEquals("“See you at 5:00 PM”", Formats.on24Hours("“See you at 5:00 PM”"))
+        val twelve = ResponseWriter(clock, firstWording, hours24 = { false })
+        val one = twelve.done(alarmSet(LocalTime.of(13, 5), tomorrow, oneOff, null), Lang.ES)
+        assertEquals("Alarma puesta para mañana a la 1:05\u00A0p.\u00A0m.", one.display)
+        assertEquals("Alarma puesta para mañana a las 13:05.", one.speech)
+        assertEquals("5:30\u00A0p.\u00A0m.", (twelve.done(Outcome.TimeIs(today.atTime(17, 30).atZone(clock.zone), null), Lang.ES).card as Card.Info).value)
+        assertEquals("Mañana a las 12:00\u00A0a.\u00A0m.: “a las 17:00”", Formats.on12Hours("Mañana a las 0:00: “a las 17:00”"))
     }
 
     @Test
@@ -448,7 +455,12 @@ class AnswersTest {
     fun failuresSayWhatWasMissing() {
         fun failed(reason: FailReason, command: Command, lang: Lang, detail: String? = null) = writer().failed(reason, detail, lang, command = command).speech
         val alarm = ControlAlarm(AlarmAction.OFF, null, null, null, null, false)
-        assertEquals("I can't find that alarm.", failed(FailReason.NOT_FOUND, alarm, Lang.EN))
+        assertEquals("You have no alarms set.", failed(FailReason.NOT_FOUND, alarm, Lang.EN))
+        assertEquals("I can't find that alarm.", failed(FailReason.NOT_FOUND, alarm.copy(label = "gym"), Lang.EN))
+        assertEquals("I can't find that alarm.", failed(FailReason.NOT_FOUND, alarm.copy(action = AlarmAction.STOP), Lang.EN))
+        val timers = ControlTimer(TimerAction.CANCEL, null, null, all = true)
+        assertEquals("No hay ningún temporizador en marcha.", failed(FailReason.NOT_FOUND, timers, Lang.ES))
+        assertEquals("No encuentro ese temporizador.", failed(FailReason.NOT_FOUND, timers.copy(label = "pasta"), Lang.ES))
         assertEquals("Ahora mismo no suena nada.", failed(FailReason.NOT_FOUND, NowPlaying, Lang.ES))
         assertEquals("Eso no está en la lista de la compra.", failed(FailReason.NOT_FOUND, CancelReminder("leche", list = "compra"), Lang.ES))
         assertEquals("I couldn't find narnia.", failed(FailReason.NOT_FOUND, TellTime("narnia"), Lang.EN, "narnia"))

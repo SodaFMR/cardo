@@ -184,6 +184,7 @@ object Phrasebook {
         p("done.alarm.MOVE", "Your alarm has changed.", "Alarma cambiada.")
         p("done.alarm.MOVE.one", "Your alarm is now set {0}.", "Alarma cambiada {0}.")
         p("done.alarm.STOP", "Alarm stopped.", "Alarma parada.")
+        p("done.alarm.STOP.none", "Stopped.", "Parado.")
         p("done.alarm.SNOOZE", "Snoozed. I'll ring again in a bit.", "Vale, vuelvo a sonar en un rato.")
         p("done.timer.1", "Timer set for {0}.", "Temporizador de {0} en marcha.")
         p("done.timer.2", "{0} and counting.", "Te aviso dentro de {0}.")

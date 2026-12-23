@@ -595,7 +595,7 @@ class Conversation(private val app: CardoApp, private val engine: VoiceEngine) {
 }
 
 /** What Cardo says, with the degrees the user chose in the settings and the clock of the phone. */
-internal fun writer(hours24: () -> Boolean = { false }, prefs: () -> CardoPrefs?) =
+internal fun writer(hours24: () -> Boolean? = { null }, prefs: () -> CardoPrefs?) =
     ResponseWriter(PhoneClock, Random.Default, { prefs()?.temperatureUnit }, hours24 = hours24)
 
 /** Something on the phone is different now, and the bloom celebrates it. */

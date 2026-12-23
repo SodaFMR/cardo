@@ -20,13 +20,13 @@ import kotlin.random.Random
  *
  * [region] is the country of the phone (ISO 3166). It decides between kilometers and miles, and between Celsius and
  * Fahrenheit while [temperatureUnit] is null, which means that the user has not chosen. [hours24] is the clock of the phone,
- * which the cards follow too.
+ * which the cards follow too; null writes the hours as each language does.
  */
 class ResponseWriter(
     private val clock: Clock,
     private val random: Random,
     temperatureUnit: () -> TemperatureUnit? = { null },
-    private val hours24: () -> Boolean = { false },
+    private val hours24: () -> Boolean? = { null },
     region: () -> String = { Locale.getDefault().country },
 ) {
     private val today: LocalDate get() = LocalDate.now(clock)
@@ -39,9 +39,14 @@ class ResponseWriter(
     // ---- building blocks -------------------------------------------------------------------------------------------
 
     internal fun response(lang: Lang, display: String, speech: String = display, card: Card? = null, buttons: List<UiAction> = emptyList()) = 
-        Response(onPhoneClock(display), cheerful(Formats.speakable(speech, lang), lang), lang, if (card is Card.Info) card.copy(value = onPhoneClock(card.value)) else card, buttons)
+        Response(onPhoneClock(display, lang), cheerful(Formats.speakable(speech, lang), lang), lang, if (card is Card.Info) card.copy(value = onPhoneClock(card.value, lang)) else card, buttons)
 
-    private fun onPhoneClock(text: String) = if (hours24()) Formats.on24Hours(text) else text
+    private fun onPhoneClock(text: String, lang: Lang) =
+        when (hours24()) {
+            true -> Formats.on24Hours(text)
+            false -> if (lang == Lang.ES) Formats.on12Hours(text) else text
+            null -> text
+        }
 
     /** The voice follows the signs of the text, so a "Vale" or a "Hola" that opens an answer is said with energy. The screen does not show it. */
     private fun cheerful(speech: String, lang: Lang) = if (lang == Lang.ES) OPENING.replace(speech, "¡$1$2!") else speech
@@ -252,6 +257,10 @@ class ResponseWriter(
         return when {
             reason == FailReason.NOTHING_TO_READ -> noMessages(command as? ReadMessages, lang)
             reason == FailReason.NOT_FOUND && list != null -> t("failed.NOT_FOUND.list", lang, listName(list, lang))
+            // Nothing was named and nothing was found, so there is none.
+            reason == FailReason.NOT_FOUND && command is ControlTimer && command.action != TimerAction.RESUME && command.label == null && command.duration == null -> t("done.timers.none", lang)
+            reason == FailReason.NOT_FOUND && command is ControlAlarm && command.action != AlarmAction.STOP && command.action != AlarmAction.SNOOZE &&
+                listOfNotNull(command.time, command.date, command.until, command.label).isEmpty() -> t("done.nextalarm.none", lang)
             reason == FailReason.NO_HANDLER_APP && detail != null -> {
                 val english = Phrasebook.find("appkind.${detail.lowercase()}", Lang.EN) ?: detail
                 val article = if (english.first().lowercaseChar() in "aeiou") "an $english" else "a $english"
