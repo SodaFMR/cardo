@@ -65,15 +65,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.draw.dropShadow
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.center
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.addOutline
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.shadow.Shadow
+import androidx.compose.ui.graphics.shadow.ShadowContext
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -84,6 +88,7 @@ import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
@@ -114,7 +119,7 @@ import io.github.sodafmr.cardo.ui.theme.Space
  * Layout, bottom to top:
  * - the bloom, floating at the bottom centre over a faint haze of its colour, with the keyboard (bottom-left) and close
  *   (bottom-right) buttons in the corners; while typing, the bloom sinks away and the type bar takes the bottom;
- * - one compact sheet just above the bloom, on its own near-opaque Coal fill so its text meets contrast over any
+ * - one compact sheet just above the bloom, of smoked glass, dark enough that its text meets contrast over any
  *   app: the transcript in small type, Cardo's reply (both revealed word by word), the result cards and the response
  *   buttons (Send/Call/Yes, Cancel, …) pinned at its foot so they never scroll away. The sheet grows out of the bloom
  *   on the bloom's own spring, and what is in it arrives in reading order. With only a transcript or a status line it
@@ -310,6 +315,15 @@ private const val CROSSFADE_MS = 250
 private val SheetMaxWidth = 560.dp
 private val SheetShape = RoundedCornerShape(Corners.Sheet)
 
+/** The shadow of the sheet, only around it: under the glass it would darken what is seen through it. */
+private fun Modifier.shadowAround(shadows: ShadowContext): Modifier = drawWithCache {
+    val shadow = shadows.createDropShadowPainter(SheetShape, Shadow(radius = 32.dp, color = Color.Black, spread = -14.dp, offset = DpOffset(0.dp, 18.dp), alpha = 0.5f))
+    val sheet = Path().apply { addOutline(SheetShape.createOutline(size, layoutDirection, this@drawWithCache)) }
+    onDrawBehind {
+        clipPath(sheet, ClipOp.Difference) { with(shadow) { draw(size) } }
+    }
+}
+
 /** The edge of the glass, brighter where the light falls on it. */
 private val SheetRim = Brush.verticalGradient(0f to Color.White.copy(alpha = 0.34f), 0.35f to Color.White.copy(alpha = 0.12f), 1f to Color.White.copy(alpha = 0.16f))
 
@@ -364,13 +378,7 @@ private fun PanelContent(
             .widthIn(max = SheetMaxWidth)
             .heightIn(max = maxHeight)
             .testTag(PanelTags.CONTENT)
-            .dropShadow(SheetShape) {
-                color = Color.Black
-                radius = 32.dp.toPx()
-                spread = -14.dp.toPx()
-                offset = Offset(0f, 18.dp.toPx())
-                alpha = if (empty) 0f else 0.5f
-            }
+            .then(if (empty) Modifier else Modifier.shadowAround(shadows))
             .clip(SheetShape)
             .background(if (empty) Color.Transparent else sheet)
             // Over a dark app the fill alone has no edge.
@@ -555,7 +563,8 @@ private val ShadeTint = CardoColors.Thistle
  * colours against it composited over white. The round controls and the type field have opaque fills of their own.
  */
 internal object SheetTint {
-    const val SOLID = 1f
+    /** Without a blur behind, what is seen through it must not compete with the text. */
+    const val SOLID = 0.9f
 
     /** With a real blur behind: lighter, yet the status line keeps 4.5:1 even if the blur were missing. */
     const val BLUR = 0.8f
